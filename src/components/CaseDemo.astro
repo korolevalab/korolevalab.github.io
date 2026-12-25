@@ -1,0 +1,46 @@
+---
+/** A check of an invented company, step by step. Everything named here is in the demo copy of the program. */
+import Owners from './Owners.astro';
+const looked: [where: string, found: string, step: number, mark?: boolean][] = [
+  ['Company register', 'Active since 2016', 1], ['6 sanctions lists', 'No match', 2], ['News and courts', '2 suppliers sued', 3, true],
+  ['Environmental authority', '1 fine', 4, true], ['Owners and investors', 'Founder on both sides', 5, true], ['Domain and mail', '2 lookalikes', 6, true],
+  ['Offshore leaks', 'No match', 7], ['Public contracts', '1 possible match', 7],
+];
+---
+<div class="demo case" id="try" data-case>
+  <div class="ask-box">
+    <p>A solar company in Chile asks you for a deposit. The website is beautiful.</p>
+    <div class="field"><span>Solar Altiplano</span><button type="button" class="btn" data-run>Check</button></div>
+    <ul>{looked.map(([where, found, step, mark]) => <li data-step={step} class:list={[mark && 'mark']}><span>{where}</span><b>{found}</b></li>)}</ul>
+  </div>
+  <div class="found">
+    <h2>What the website did not mention</h2>
+    <ol>
+      <li data-step="3"><h3>Two suppliers took it to court over late payments</h3><p>Ask for the claims and for its payment terms. <span>Energía Diaria</span></p></li>
+      <li data-step="4"><h3>It was fined for working without an environmental permit</h3><p>Ask whether the permit was granted later. <span>Environmental authority</span></p></li>
+      <li data-step="5" class="wide"><h3>Its outside investor is partly owned by its founder</h3><p>Ask who agreed to that investment. <span>Company register, sector report</span></p><Owners /></li>
+      <li data-step="6"><h3>Two lookalike domains can receive mail</h3><p>An invoice from solar<em>r</em>altiplano or solara<em>1</em>tiplano is not from them. Confirm bank details by phone. <span>Domain records</span></p></li>
+    </ol>
+    <p class="after" data-step="7"><a class="btn" href="/gotha/demo/reports/8/">Open the full file</a><a class="btn line" href="/gotha/demo/graph/">See all connections</a></p>
+  </div>
+</div>
+<p class="demo-note">The company and the people are invented. The report behind the button is the real program, copied for the web.</p>
+
+<script>
+  const box = document.querySelector<HTMLElement>('[data-case]')!, run = box.querySelector<HTMLButtonElement>('[data-run]')!;
+  const steps = [...box.querySelectorAll<HTMLElement>('[data-step]')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timers: number[] = [];
+  function play() {
+    timers.forEach(clearTimeout);
+    if (still) return;
+    steps.forEach((x) => x.classList.add('wait'));
+    run.textContent = 'Checking…'; run.disabled = true;
+    timers = [1, 2, 3, 4, 5, 6, 7].map((n) => window.setTimeout(() => {
+      steps.filter((x) => Number(x.dataset.step) === n).forEach((x) => x.classList.remove('wait'));
+      if (n === 7) { run.textContent = 'Check again'; run.disabled = false; }
+    }, 350 + n * 520));
+  }
+  run.addEventListener('click', play);
+  new IntersectionObserver((entries, watch) => { if (entries.some((x) => x.isIntersecting)) { watch.disconnect(); play(); } }, { threshold: 0.25 }).observe(box);
+</script>

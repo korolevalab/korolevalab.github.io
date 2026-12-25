@@ -1,0 +1,94 @@
+{
+  "asOf": "2026-12-25",
+  "fomc": [
+    {"date": "2027-01-27", "meeting": "26–27 January", "note": ""},
+    {"date": "2027-03-17", "meeting": "16–17 March", "note": ""},
+    {"date": "2027-04-28", "meeting": "27–28 April", "note": ""},
+    {"date": "2027-06-09", "meeting": "8–9 June", "note": ""},
+    {"date": "2027-07-28", "meeting": "27–28 July", "note": ""},
+    {"date": "2027-09-15", "meeting": "14–15 September", "note": ""},
+    {"date": "2027-10-27", "meeting": "26–27 October", "note": "Strategy meeting: no rate decision or statement expected"},
+    {"date": "2027-11-17", "meeting": "16–17 November", "note": "Last meeting of the year"}
+  ],
+  "ecb": [
+    {"date": "2027-02-04"},
+    {"date": "2027-03-18"},
+    {"date": "2027-04-29"},
+    {"date": "2027-06-10"},
+    {"date": "2027-07-22"},
+    {"date": "2027-09-09"},
+    {"date": "2027-10-28"},
+    {"date": "2027-12-16"}
+  ],
+  "boe": [
+    {"date": "2027-02-04", "report": true},
+    {"date": "2027-03-18", "report": false},
+    {"date": "2027-04-29", "report": true},
+    {"date": "2027-06-17", "report": false},
+    {"date": "2027-07-29", "report": true},
+    {"date": "2027-09-16", "report": false},
+    {"date": "2027-11-04", "report": true},
+    {"date": "2027-12-16", "report": false}
+  ],
+  "boj": [
+    {"date": "2027-01-22", "report": true},
+    {"date": "2027-03-18", "report": false},
+    {"date": "2027-04-28", "report": true},
+    {"date": "2027-06-11", "report": false},
+    {"date": "2027-07-22", "report": true},
+    {"date": "2027-09-22", "report": false},
+    {"date": "2027-10-29", "report": true},
+    {"date": "2027-12-17", "report": false}
+  ],
+  "cpi": [
+    {"ref": "December 2026", "date": "2027-01-13"},
+    {"ref": "January", "date": "2027-02-11"},
+    {"ref": "February", "date": "2027-03-10"},
+    {"ref": "March", "date": "2027-04-13"},
+    {"ref": "April", "date": "2027-05-12"},
+    {"ref": "May", "date": "2027-06-10"},
+    {"ref": "June", "date": "2027-07-14"},
+    {"ref": "July", "date": "2027-08-11"},
+    {"ref": "August", "date": "2027-09-14"},
+    {"ref": "September", "date": "2027-10-14"},
+    {"ref": "October", "date": "2027-11-10"},
+    {"ref": "November", "date": "2027-12-10"}
+  ],
+  "jobs": [
+    {"ref": "December 2026", "date": "2027-01-08"},
+    {"ref": "January", "date": "2027-02-05"},
+    {"ref": "February", "date": "2027-03-05"},
+    {"ref": "March", "date": "2027-04-02"},
+    {"ref": "April", "date": "2027-05-07"},
+    {"ref": "May", "date": "2027-06-04"},
+    {"ref": "June", "date": "2027-07-02"},
+    {"ref": "July", "date": "2027-08-06"},
+    {"ref": "August", "date": "2027-09-03"},
+    {"ref": "September", "date": "2027-10-08"},
+    {"ref": "October", "date": "2027-11-05"},
+    {"ref": "November", "date": "2027-12-03"}
+  ],
+  "nyse": [
+    {"date": "2027-01-01", "name": "New Year's Day", "status": "Closed"},
+    {"date": "2027-01-18", "name": "Martin Luther King Jr. Day", "status": "Closed"},
+    {"date": "2027-02-15", "name": "Washington's Birthday", "status": "Closed"},
+    {"date": "2027-03-26", "name": "Good Friday", "status": "Closed"},
+    {"date": "2027-05-31", "name": "Memorial Day", "status": "Closed"},
+    {"date": "2027-06-18", "name": "Juneteenth (observed)", "status": "Closed"},
+    {"date": "2027-07-05", "name": "Independence Day (observed)", "status": "Closed"},
+    {"date": "2027-09-06", "name": "Labor Day", "status": "Closed"},
+    {"date": "2027-11-25", "name": "Thanksgiving Day", "status": "Closed"},
+    {"date": "2027-11-26", "name": "Day after Thanksgiving", "status": "Early close at 13:00 ET"},
+    {"date": "2027-12-24", "name": "Christmas Day (observed)", "status": "Closed"}
+  ],
+  "sources": {
+    "fed": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+    "press": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261028.pdf",
+    "ecb": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+    "boe": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates",
+    "boj": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
+    "cpi": "https://www.bls.gov/schedule/news_release/cpi.htm",
+    "emp": "https://www.bls.gov/schedule/news_release/empsit.htm",
+    "nyse": "https://www.nyse.com/markets/hours-calendars"
+  }
+}

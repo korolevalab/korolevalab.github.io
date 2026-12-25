@@ -1,0 +1,68 @@
+---
+import { existsSync } from 'node:fs';
+import '../styles/global.css';
+import Queen from '../components/Queen.astro';
+import { SCHEDULES } from '../lib/schedules';
+import { EMAIL, NAME, NAV, URL_, VIOLET, mail, ld as toLd } from '../lib/site';
+
+interface Props {
+  /** The whole title for search results and the browser tab: 60 characters at most. */
+  title: string;
+  description: string;
+  /** The picture for links in messages, without its folder and ending. */
+  card?: string;
+  type?: 'website' | 'article';
+  ld?: object[];
+  noindex?: boolean;
+  published?: string;
+  modified?: string;
+}
+const { title, description, card = 'home', type = 'website', ld = [], noindex = false, published, modified } = Astro.props;
+if (!existsSync(`public/og/${card}.png`)) throw new Error(`public/og/${card}.png is missing. Draw it with python/cards.py (see README.md).`);
+const path = Astro.url.pathname;
+const canonical = URL_ + path;
+const on = (href: string) => (path.startsWith(href) ? 'page' : undefined);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <Fragment><meta name="robots" content="max-image-preview:large, max-snippet:-1" /><link rel="canonical" href={canonical} /></Fragment>}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <link rel="alternate" type="application/rss+xml" title={`${NAME} blog`} href="/feed.xml" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={`${URL_}/og/${card}.png`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    {published && <meta property="article:published_time" content={published} />}
+    {modified && <meta property="article:modified_time" content={modified} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
+    {ld.map((x) => <script is:inline type="application/ld+json" set:html={toLd(x)} />)}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the text</a>
+    <header class="top"><div class="wrap">
+      <a class="brand" href="/"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><Queen size={30} color={VIOLET} /></svg>{NAME}</a>
+      <nav class="main" aria-label="Main">{NAV.map(([href, label]) => <a href={href} aria-current={on(href)}>{label}</a>)}<a class="btn" href="/contact/">Request access</a></nav>
+      <details class="menu"><summary>Menu</summary><nav aria-label="Menu">{[...NAV, ['/contact/', 'Request access']].map(([href, label]) => <a href={href} aria-current={on(href)}>{label}</a>)}</nav></details>
+    </div></header>
+    <main id="main"><slot /></main>
+    <footer class="foot"><div class="wrap">
+      <div class="who"><a class="brand" href="/"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><Queen size={30} color="#fff" /></svg>{NAME}</a><p>Intelligence for people and markets.</p><a href={mail('Koroleva Lab')}>{EMAIL}</a></div>
+      <nav aria-label="Products"><b>Products</b><a href="/gotha/">Gotha</a><a href="/gotha/sources/">Registries and lists by country</a><a href="/luft/">Luft</a><a href="/luft/tested-setups/">32 tested trading setups</a></nav>
+      <nav aria-label="Reading"><b>Reading</b><a href="/blog/">Blog</a><a href="/feed.xml">RSS feed</a>{SCHEDULES.map((s) => <a href={`/calendar/${s.slug}/`}>{s.title}</a>)}</nav>
+      <nav aria-label="Company"><b>Company</b><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/legal/">Legal and privacy</a><a href="https://github.com/korolevalab">GitHub</a></nav>
+      <p class="small">© {new Date().getFullYear()} {NAME}. Luft and everything on this site about trading are for information and practice, and are no investment advice.</p>
+    </div></footer>
+  </body>
+</html>

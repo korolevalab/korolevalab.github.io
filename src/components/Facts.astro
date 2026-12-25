@@ -1,0 +1,5 @@
+---
+/** Terms on the left, one or two plain sentences on the right. Texts may contain HTML. */
+interface Props { items: [term: string, text: string][] }
+---
+<dl class="facts">{Astro.props.items.map(([t, x]) => <div><dt>{t}</dt><dd set:html={x} /></div>)}</dl>

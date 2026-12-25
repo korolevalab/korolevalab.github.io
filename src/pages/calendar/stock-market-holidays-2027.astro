@@ -1,0 +1,17 @@
+---
+import Schedule from '../../layouts/Schedule.astro';
+import Table from '../../components/Table.astro';
+import { day, weekday, word } from '../../lib/dates';
+import { S } from '../../lib/schedules';
+
+const closed = S.nyse.filter((h) => h.status === 'Closed');
+const mondays = closed.filter((h) => weekday(h.date) === 1).length;
+---
+<Schedule slug="stock-market-holidays-2027" title="US stock market holidays 2027"
+  lead="The days the New York Stock Exchange is closed in 2027, the one early close, and the holidays that move to a Friday or Monday."
+  sources={[['New York Stock Exchange, holidays and trading hours', S.sources.nyse], ['Cboe, US options holidays', 'https://www.cboe.com/about/hours/us-options/']]}>
+  <p>The New York Stock Exchange is closed on {word(closed.length)} weekdays in 2027 and closes early once, at 1:00 p.m. Eastern Time on the day after Thanksgiving. Cboe's options holiday list for 2027 matches the NYSE schedule. {word(mondays, true)} of the closures fall on a Monday, which makes for long weekends.</p>
+  <Table head={['Date', 'Holiday', 'Market']} rows={S.nyse.map((h) => [day(h.date), h.name, h.status])} />
+  <p>Three holidays move because they fall on a weekend. Juneteenth (19 June) is a Saturday, so markets close on Friday 18 June; Independence Day (4 July) is a Sunday, so they close on Monday 5 July; and Christmas Day is a Saturday, so they close on Friday 24 December. New Year's Day 2028 is also a Saturday and is not observed on the Friday before.</p>
+  <p>Bond markets follow a separate schedule recommended by SIFMA, with more early closes, and markets abroad keep their own holidays.</p>
+</Schedule>

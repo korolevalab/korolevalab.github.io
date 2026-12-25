@@ -1,0 +1,191 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex">
+  <script src="/gotha/demo/demo.js"></script>
+  <link rel="stylesheet" href="/gotha/demo/demo.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>People: map — Gotha</title>
+  <link rel="icon" href="/gotha/demo/static/img/icon-48.png?v=97171b5c5511" sizes="48x48" type="image/png">
+  <link rel="icon" href="/gotha/demo/static/img/logo.svg?v=403898fdea06" sizes="any" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/gotha/demo/static/img/icon-180.png?v=12acb6f05aac">
+  <link rel="stylesheet" href="/gotha/demo/static/css/gotha.css?v=e7aa77830d8d">
+  <script src="/gotha/demo/static/js/jump.js?v=60a94278138e" defer></script>
+  <script src="/gotha/demo/static/js/pictures.js?v=bf283b60bcf4" defer></script>
+  <script src="/gotha/demo/static/js/lists.js?v=f7e507897f8f" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to the page</a>
+<aside class="sidebar">
+  <a class="brand" href="/gotha/demo/"><img src="/gotha/demo/static/img/logo.svg?v=403898fdea06" alt="" width="28" height="28">Gotha</a>
+  <button type="button" class="jump-button" data-jump aria-keyshortcuts="Meta+K Control+K"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Go to…</span><kbd data-jump-key>Ctrl K</kbd></button>
+  <nav class="menu" aria-label="Main">
+    <a href="/gotha/demo/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="/gotha/demo/research/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Search</span></a><a href="/gotha/demo/review/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13l3-8h10l3 8v6H4zM4 13h5l1 2.5h4l1-2.5h5"/></svg><span>Review</span><span class="menu-count" aria-label="3 to review">3</span></a><a href="/gotha/demo/people/" class="active" aria-current="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 20c0-3.6 2.7-5.5 6-5.5s6 1.9 6 5.5M16 5.5a3.5 3.5 0 010 6M18 15c2 .7 3 2.4 3 5"/></svg><span>Records</span></a><a href="/gotha/demo/reports/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6zM9 12h6M9 16h6"/></svg><span>Reports</span></a>
+  </nav>
+  <nav class="menu service" aria-label="Service">
+    <a href="#" data-off><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg><span>Activity</span></a><a href="#" data-off><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Sources</span></a>
+  </nav>
+</aside>
+<main id="content">
+<div class="page-header">
+  <div class="page-title">
+    <h1>Records</h1>
+  </div>
+  <div class="page-actions">
+  <a class="button secondary" href="#" data-off>Add a person</a>
+</div>
+</div>
+<nav class="subnav" aria-label="Records"><a href="/gotha/demo/map/sector-investment/" class="active" aria-current="page">People <span class="muted">2</span></a><a href="#" data-off>Organizations <span class="muted">2</span></a><a href="/gotha/demo/links/">Hidden links</a></nav>
+
+<form class="tools" id="browse" method="get" action="/map" role="search">
+  
+  
+  <label class="search-field">
+  <span class="visually-hidden">Name, role or alias</span>
+  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+  <input type="search" name="q" value="" placeholder="Name, role or alias" autocomplete="off" spellcheck="false">
+</label>
+  
+  <details class="filters">
+    <summary class="button secondary">Filters <span class="filter-count">1</span></summary>
+    <div class="filters-panel">
+      
+      <div class="filter-grid">
+        <label>Country
+  <select name="country">
+    <option value="">All countries</option>
+    <option value="AR">Argentina</option>
+    <option value="CL">Chile</option>
+    <option value="MX">Mexico</option>
+    <option value="ES">Spain</option>
+    <option value="US">United States</option>
+  </select>
+</label>
+        <label>City
+  <select name="city">
+    <option value="">All cities</option>
+    <option value="Buenos Aires">Buenos Aires</option>
+    <option value="Denver">Denver</option>
+    <option value="Madrid">Madrid</option>
+    <option value="Monterrey">Monterrey</option>
+    <option value="Santiago">Santiago</option>
+  </select>
+</label>
+        <label>Sector
+  <select name="sector">
+    <option value="">All sectors</option>
+    <option value="Energy storage">Energy storage</option>
+    <option value="Infrastructure">Infrastructure</option>
+    <option value="Investment" selected>Investment</option>
+    <option value="Philanthropy">Philanthropy</option>
+    <option value="Renewable energy">Renewable energy</option>
+  </select>
+</label>
+        
+        <label>Net worth at least<input name="min_net_worth" value="" placeholder="500M or 1.2B" inputmode="decimal">
+        </label>
+        <label>Your relationship
+  <select name="relationship">
+    <option value="">Everyone</option>
+    <option value="known">Known personally</option>
+    <option value="constructive">Constructive relationship</option>
+    <option value="neutral">Neutral relationship</option>
+    <option value="adverse">Adverse relationship</option>
+  </select>
+</label>
+        <label>Status
+  <select name="status">
+    <option value="">Any status</option>
+    <option value="trusted contact">trusted contact</option>
+  </select>
+</label>
+        
+      </div>
+      <fieldset class="filter-set"><legend>Only with</legend>
+        <span class="toggle-group"><label class="toggle"><input type="checkbox" name="has_photo" value="true"><span>Photo</span></label><label class="toggle"><input type="checkbox" name="has_contact" value="true"><span>Public contact</span></label><label class="toggle"><input type="checkbox" name="has_social" value="true"><span>Social profile</span></label></span>
+      </fieldset>
+      
+      
+      <div class="form-actions"><button type="submit">Show results</button><a class="quiet-link" href="/gotha/demo/map/">Clear all</a></div>
+    </div>
+  </details>
+  <nav class="segmented" aria-label="View">
+    <a href="/gotha/demo/people/sector-investment/">List</a>
+    <a href="/gotha/demo/graph/sector-investment/">Network</a>
+    <a href="/gotha/demo/map/sector-investment/" class="active" aria-current="page">Map</a>
+  </nav>
+</form>
+<div class="results-bar">
+  <p class="results-count" role="status"><strong>2</strong> people on the map</p>
+  
+  
+  <ul class="active-filters" aria-label="Filters in force">
+    
+    
+    <li><a class="filter-chip" href="/gotha/demo/map/" title="Remove this filter" aria-label="Remove filter: Investment">Investment<span aria-hidden="true">×</span></a></li>
+    
+  </ul>
+  
+  
+</div>
+
+
+<div class="map-layout">
+  <figure class="picture">
+    <div class="world-map" id="world-map" role="group" aria-label="World map of approximate places">
+      <div class="map-zoom" role="group" aria-label="Zoom">
+        <button type="button" class="small secondary" data-zoom="in" aria-label="Zoom in">+</button>
+        <button type="button" class="small secondary" data-zoom="out" aria-label="Zoom out">−</button>
+        <button type="button" class="small secondary" data-zoom="all">Show all</button>
+      </div>
+      <div class="map-tooltip" id="map-tooltip" hidden></div>
+    </div>
+    <figcaption>
+      <ul class="legend">
+        
+        
+        <li><i class="tone-dot constructive"></i>Constructive relationship</li>
+        
+        <li><i class="tone-dot public"></i>Public figure</li>
+        
+        
+        
+        <li class="muted">Places are approximate: the city or else the country, never precise personal locations.</li>
+      </ul>
+      <p class="muted small" id="map-unplaced" hidden></p>
+    </figcaption>
+  </figure>
+  <aside class="map-side" aria-label="Who is on the map">
+    <div id="map-overview">
+      <div class="segmented map-tabs" role="group" aria-label="List">
+        <button type="button" data-tab="view" aria-pressed="true">In view <span class="muted" id="map-view-count"></span></button>
+        <button type="button" data-tab="countries" aria-pressed="false">Countries <span class="muted">2</span></button>
+      </div>
+      <div id="map-view"></div>
+      <ul class="map-countries" id="map-countries" hidden>
+        <li><button type="button" data-zoom-country="840"><span class="row-text"><strong>United States</strong><span class="row-sub">Denver</span></span><span class="muted">1</span></button></li><li><button type="button" data-zoom-country="724"><span class="row-text"><strong>Spain</strong><span class="row-sub">Madrid</span></span><span class="muted">1</span></button></li>
+      </ul>
+    </div>
+    <div id="map-selection" aria-live="polite" hidden></div>
+  </aside>
+</div>
+<script type="application/json" id="map-data">{"kind": "people", "points": [{"city": "Denver", "connections": 1, "country": "840", "id": 14, "initials": "GH", "lat": 39.74, "lon": -104.98, "name": "Grace Harlan", "photo": "", "place": "Denver, United States", "role": "Partner at Harlan Ridge", "tone": "public", "url": "/gotha/demo/entities/14/", "worth": 0, "worth_text": ""}, {"city": "Madrid", "connections": 1, "country": "724", "id": 5, "initials": "NF", "lat": 40.42, "lon": -3.7, "name": "Nora Feldmann", "photo": "", "place": "Madrid, Spain", "role": "Managing partner of Lumbre Capital", "tone": "constructive", "url": "/gotha/demo/entities/5/", "worth": 0, "worth_text": ""}]}</script>
+<script src="/gotha/demo/static/vendor/d3.min.js?v=f2094bbf6141"></script>
+<script src="/gotha/demo/static/vendor/topojson-client.min.js?v=25cd02ae486c"></script>
+<script src="/gotha/demo/static/js/map.js?v=d4bca36bf61c"></script>
+
+
+</main>
+<dialog class="jump" id="jump" aria-label="Go to">
+  <input type="search" id="jump-query" role="combobox" aria-expanded="true" aria-controls="jump-results" aria-label="Person, company, page, domain or username" placeholder="Person, company, page, domain or username" autocomplete="off" spellcheck="false">
+  <ul id="jump-results" role="listbox" aria-label="Results">
+    <li role="option" data-page><a href="/gotha/demo/" tabindex="-1">Home</a></li><li role="option" data-page><a href="/gotha/demo/research/" tabindex="-1">Search</a></li><li role="option" data-page><a href="/gotha/demo/review/" tabindex="-1">Review</a></li><li role="option" data-page><a href="/gotha/demo/people/" tabindex="-1">Records</a></li><li role="option" data-page><a href="/gotha/demo/reports/" tabindex="-1">Reports</a></li><li role="option" data-page><a href="#" data-off tabindex="-1">Activity</a></li><li role="option" data-page><a href="#" data-off tabindex="-1">Sources</a></li>
+    <li role="option" data-page><a href="/gotha/demo/organizations/" tabindex="-1">Organizations</a></li><li role="option" data-page><a href="/gotha/demo/graph/" tabindex="-1">Network</a></li><li role="option" data-page><a href="/gotha/demo/map/" tabindex="-1">Map</a></li><li role="option" data-page><a href="/gotha/demo/links/" tabindex="-1">Hidden links</a></li><li role="option" data-page><a href="#" data-off tabindex="-1">What&#39;s new</a></li>
+    <li role="option" data-quick hidden><form method="post" action="/lookups"><input type="hidden" name="q"><button type="submit" tabindex="-1"><strong>Quick check: <span></span></strong><span class="row-sub">In open sources, as a domain, a username, an IP address, a wallet or a name</span></button></form></li>
+  </ul>
+  <p class="muted small" id="jump-empty" hidden>Nothing found.</p>
+</dialog>
+</body>
+</html>

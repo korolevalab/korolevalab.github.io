@@ -1,0 +1,5 @@
+---
+interface Props { items: string[] }
+const { items } = Astro.props;
+---
+{items.length > 0 && <section class="refs"><h2>Sources</h2>{items.map((s) => <p set:html={s} />)}</section>}

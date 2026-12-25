@@ -1,0 +1,5 @@
+---
+/** Formulas, one per line; <sub> is allowed. */
+interface Props { lines: string[] }
+---
+<div class="eq">{Astro.props.lines.map((l) => <span set:html={l} />)}</div>

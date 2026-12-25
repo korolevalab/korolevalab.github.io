@@ -1,0 +1,38 @@
+---
+import { render } from 'astro:content';
+import MdTable from '../../components/MdTable.astro';
+import PageHead from '../../components/PageHead.astro';
+import Sources from '../../components/Sources.astro';
+import Base from '../../layouts/Base.astro';
+import { minutes, posts } from '../../lib/blog';
+import { longDate } from '../../lib/dates';
+import { breadcrumbs, ORG } from '../../lib/schema';
+import { URL_ } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const all = await posts();
+  return all.map((post) => ({ params: { slug: post.id }, props: { post, others: all.filter((p) => p.id !== post.id).slice(0, 4) } }));
+}
+const { post, others } = Astro.props;
+const p = post.data;
+const { Content, headings } = await render(post);
+const path = Astro.url.pathname;
+const article = {
+  '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.summary, datePublished: p.date, dateModified: p.updated ?? p.date,
+  articleSection: p.topic, author: ORG, publisher: ORG, mainEntityOfPage: URL_ + path, image: `${URL_}/og/${post.id}.png`, isPartOf: { '@id': `${URL_}/blog/#blog` }, inLanguage: 'en',
+};
+---
+<Base title={`${p.search} · Koroleva Lab`} description={p.summary} card={post.id} type="article" published={p.date} modified={p.updated ?? p.date}
+  ld={[article, breadcrumbs([['Blog', '/blog/'], [p.search, path]])]}>
+  <PageHead title={p.title} lead={p.summary} crumbs={[['/blog/', 'Blog']]}>
+    <div class="meta"><span>{p.topic}</span><time datetime={p.date}>{longDate(p.date)}</time>{p.updated && <span>Updated {longDate(p.updated)}</span>}<span>{minutes(post.body)} minutes to read</span></div>
+  </PageHead>
+  <div class="wrap cols">
+    <article class="prose"><Content components={{ table: MdTable }} /><Sources items={p.sources} /></article>
+    <aside>
+      <div><b>On this page</b>{headings.filter((h) => h.depth === 2).map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}</div>
+      {others.length > 0 && <div><b>More posts</b>{others.map((o) => <a href={`/blog/${o.id}/`}>{o.data.title}</a>)}</div>}
+      <div><b>Software</b><a href="/gotha/">Gotha for due diligence</a><a href="/luft/">Luft for futures traders</a></div>
+    </aside>
+  </div>
+</Base>

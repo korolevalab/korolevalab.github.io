@@ -1,0 +1,7 @@
+---
+/** The closing band of a page: a line, the button for a letter and, with `demo`, a second button. The text is optional. */
+import { mail } from '../lib/site';
+interface Props { title: string; subject: string; label: string; demo?: [href: string, label: string] }
+const { title, subject, label, demo } = Astro.props;
+---
+<section class="ask"><div class="wrap"><div><h2>{title}</h2>{Astro.slots.has('default') && <p><slot /></p>}</div><div class="row"><a class="btn" href={mail(subject)}>{label}</a>{demo && <a class="btn line" href={demo[0]}>{demo[1]}</a>}</div></div></section>

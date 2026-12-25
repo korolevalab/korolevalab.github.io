@@ -1,0 +1,52 @@
+{
+  "registries": [
+    { "place": "Worldwide", "name": "GLEIF, Global LEI Index", "url": "https://search.gleif.org/", "gives": "Company data, parents and subsidiaries, the national registration", "by": "Name, LEI, national number" },
+    { "place": "Brazil", "name": "Receita Federal", "url": "https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/cnpjreva_solicitacao.asp", "gives": "Company data, partners and directors", "by": "CNPJ number only" },
+    { "place": "Canada, British Columbia", "name": "OrgBook BC", "url": "https://orgbook.gov.bc.ca/", "gives": "Registered companies", "by": "Name, number" },
+    { "place": "Chile", "name": "Registro de Empresas y Sociedades", "url": "https://www.registrodeempresasysociedades.cl/", "gives": "Companies formed online since 2013", "by": "Name" },
+    { "place": "Colombia", "name": "RUES, chambers of commerce", "url": "https://www.rues.org.co/", "gives": "Company data, legal representative", "by": "Name, NIT, person" },
+    { "place": "Czechia", "name": "ARES", "url": "https://ares.gov.cz/", "gives": "Company data, directors, owners", "by": "Name, IČO" },
+    { "place": "Finland", "name": "PRH, Business Information System", "url": "https://tietopalvelu.ytj.fi/", "gives": "Company data", "by": "Name, business ID" },
+    { "place": "France", "name": "Annuaire des Entreprises", "url": "https://annuaire-entreprises.data.gouv.fr/", "gives": "Company data, directors, turnover", "by": "Name, SIREN, person" },
+    { "place": "Hong Kong", "name": "Companies Registry", "url": "https://www.e-services.cr.gov.hk/ICRIS3EP/system/home.do", "gives": "Live companies", "by": "Name" },
+    { "place": "Ireland", "name": "Companies Registration Office", "url": "https://core.cro.ie/", "gives": "Company data", "by": "Name, number" },
+    { "place": "Israel", "name": "Registrar of Companies", "url": "https://ica.justice.gov.il/GenericCorporarionInfo/SearchCorporation?unit=8", "gives": "Company data", "by": "Name, number" },
+    { "place": "Latvia", "name": "Register of Enterprises", "url": "https://info.ur.gov.lv/", "gives": "Company data, directors, owners", "by": "Name, number, person" },
+    { "place": "Norway", "name": "Brønnøysund Register Centre", "url": "https://www.brreg.no/en/", "gives": "Company data, directors, published contacts", "by": "Name, number" },
+    { "place": "Poland", "name": "National Court Register, KRS", "url": "https://wyszukiwarka-krs.ms.gov.pl/", "gives": "Company data. The register masks the names of officers", "by": "KRS number only" },
+    { "place": "Singapore", "name": "ACRA", "url": "https://www.bizfile.gov.sg/", "gives": "Company data", "by": "Name, UEN" },
+    { "place": "Slovakia", "name": "Register of Legal Entities, RPO", "url": "https://rpo.statistics.sk/", "gives": "Company data, directors, owners", "by": "Name, IČO" },
+    { "place": "Switzerland", "name": "Zefix", "url": "https://www.zefix.ch/en/search/entity/welcome", "gives": "Company data", "by": "Name, UID" },
+    { "place": "Taiwan", "name": "GCIS", "url": "https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do", "gives": "Company data, representative", "by": "Chinese name, number" },
+    { "place": "United Kingdom", "name": "Companies House", "url": "https://find-and-update.company-information.service.gov.uk/", "gives": "Company data, officers, persons with significant control", "by": "Name, number, person" },
+    { "place": "USA, federal", "name": "SEC EDGAR", "url": "https://www.sec.gov/edgar/search/", "gives": "Companies that file with the SEC, and insiders from Forms 3, 4 and 5", "by": "Name, CIK, person" },
+    { "place": "USA, Colorado", "name": "Secretary of State", "url": "https://www.coloradosos.gov/biz/BusinessEntityCriteriaExt.do", "gives": "Company data", "by": "Name, number" },
+    { "place": "USA, Connecticut", "name": "Business Services", "url": "https://service.ct.gov/business/s/onlinebusinesssearch", "gives": "Company data and the people a filing names", "by": "Name, number, person" },
+    { "place": "USA, New York", "name": "Department of State", "url": "https://apps.dos.ny.gov/publicInquiry/", "gives": "Company data", "by": "Name, number" },
+    { "place": "USA, Oregon", "name": "Secretary of State", "url": "https://sos.oregon.gov/business/Pages/find.aspx", "gives": "Company data and the people a filing names", "by": "Name, number, person" },
+    { "place": "USA, Pennsylvania", "name": "Department of State", "url": "https://file.dos.pa.gov/search/business", "gives": "Company data and the people a filing names", "by": "Name, number, person" },
+    { "place": "USA, Texas", "name": "Comptroller", "url": "https://comptroller.texas.gov/taxes/franchise/account-status/search", "gives": "Company data", "by": "Name, number" }
+  ],
+  "sanctions": [
+    { "place": "United Nations", "name": "Security Council Consolidated List", "url": "https://main.un.org/securitycouncil/en/content/un-sc-consolidated-list", "gives": "People and entities under UN sanctions" },
+    { "place": "USA", "name": "OFAC sanctions lists", "url": "https://sanctionssearch.ofac.treas.gov/", "gives": "The SDN list and the consolidated list of all other programmes" },
+    { "place": "USA", "name": "Consolidated Screening List", "url": "https://www.trade.gov/consolidated-screening-list", "gives": "Export control lists of the Departments of Commerce and State. It has no birth years, so a match on a person stays a question" },
+    { "place": "European Union", "name": "Consolidated financial sanctions list", "url": "https://data.europa.eu/data/datasets/consolidated-list-of-persons-groups-and-entities-subject-to-eu-financial-sanctions", "gives": "People, groups and entities under EU financial sanctions" },
+    { "place": "United Kingdom", "name": "UK Sanctions List", "url": "https://www.gov.uk/government/publications/the-uk-sanctions-list", "gives": "Everybody designated by the United Kingdom" },
+    { "place": "Canada", "name": "Consolidated Canadian Autonomous Sanctions List", "url": "https://www.international.gc.ca/world-monde/international_relations-relations_internationales/sanctions/consolidated-consolide.aspx?lang=eng", "gives": "Autonomous sanctions of Canada, without nationalities" }
+  ],
+  "records": [
+    { "topic": "Court records", "name": "CourtListener", "url": "https://www.courtlistener.com/", "gives": "Opinions of US courts" },
+    { "topic": "Offshore companies", "name": "ICIJ Offshore Leaks Database", "url": "https://offshoreleaks.icij.org/", "gives": "Names from the Panama, Paradise and Pandora Papers. A listing is no evidence of wrongdoing" },
+    { "topic": "Public contracts", "name": "USAspending", "url": "https://www.usaspending.gov/", "gives": "US federal contracts and grants since 2007" },
+    { "topic": "Public contracts", "name": "TED", "url": "https://ted.europa.eu/", "gives": "Public contracts in the EU" },
+    { "topic": "Public contracts", "name": "Contracts Finder", "url": "https://www.contractsfinder.service.gov.uk/", "gives": "Public contracts in the United Kingdom" },
+    { "topic": "Lobbying", "name": "LDA", "url": "https://lda.gov/", "gives": "US lobbying filings, as client and as lobbyist" },
+    { "topic": "Regulators", "name": "Federal Register", "url": "https://www.federalregister.gov/", "gives": "Notices, orders and settlements of US agencies" },
+    { "topic": "Product recalls", "name": "openFDA", "url": "https://open.fda.gov/", "gives": "US recalls of food, drugs and devices by company" },
+    { "topic": "Nonprofits", "name": "ProPublica Nonprofit Explorer", "url": "https://projects.propublica.org/nonprofits/", "gives": "US nonprofits with their last reported revenue" },
+    { "topic": "Clinical trials", "name": "ClinicalTrials.gov", "url": "https://clinicaltrials.gov/", "gives": "Trials that a company leads" },
+    { "topic": "Research", "name": "OpenAlex", "url": "https://openalex.org/", "gives": "Publications of a person" },
+    { "topic": "Research grants", "name": "NIH RePORTER", "url": "https://reporter.nih.gov/", "gives": "US grants in medical research" }
+  ]
+}

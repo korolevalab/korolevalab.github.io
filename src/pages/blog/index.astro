@@ -1,0 +1,22 @@
+---
+import PageHead from '../../components/PageHead.astro';
+import PostRow from '../../components/PostRow.astro';
+import Base from '../../layouts/Base.astro';
+import { posts } from '../../lib/blog';
+import { breadcrumbs, ORG } from '../../lib/schema';
+import { NAME, URL_ } from '../../lib/site';
+
+const all = await posts();
+const lead = 'What we find in public records, in market risk and in trading strategies that look too good, with the sources and the calculations.';
+const blog = {
+  '@context': 'https://schema.org', '@type': 'Blog', '@id': `${URL_}/blog/#blog`, name: `${NAME} blog`, url: `${URL_}/blog/`, description: lead, publisher: ORG,
+  blogPost: all.map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: `${URL_}/blog/${p.id}/`, datePublished: p.data.date })),
+};
+---
+<Base title="Blog on due diligence and trading risk · Koroleva Lab" description={lead} card="blog" ld={[blog, breadcrumbs([['Blog', '/blog/']])]}>
+  <PageHead title="Notes from the lab" lead={lead} />
+  <div class="wrap"><div class="list" style="padding:28px 0 104px">
+    {all.map((p) => <PostRow post={p} level="h2" />)}
+    <p style="margin-top:32px;color:var(--muted)">New posts also appear in the <a class="more" href="/feed.xml">RSS feed</a>.</p>
+  </div></div>
+</Base>

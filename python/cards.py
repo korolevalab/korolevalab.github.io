@@ -1,0 +1,79 @@
+"""Draws the pictures for links in messages (public/og), the logo and the favicon in the brand violet.
+
+    uv run --with playwright python python/cards.py
+
+Needs a Chromium for Playwright (`playwright install chromium`), or the path of one in CHROMIUM.
+A new post gets its card here too: the title and the topic are read from its head.
+"""
+import asyncio
+import os
+import re
+from html import escape
+from pathlib import Path
+
+from playwright.async_api import async_playwright
+
+ROOT = Path(__file__).resolve().parent.parent
+PUBLIC = ROOT / "public"
+VIOLET, INK = "#5b2da3", "#17131f"
+CARDS = {
+    "home": ("See the whole board", "Intelligence for people and markets"),
+    "gotha": ("Every name leads somewhere", "Gotha, OSINT and due diligence"),
+    "luft": ("Most of it is noise", "Luft, a risk desk for futures traders"),
+    "setups": ("32 famous trading setups went on trial. None survived", "Luft"),
+    "blog": ("Notes from the lab", "Blog"),
+    "calendar": ("Economic calendar 2027 with Fed and CPI dates", "Dates for 2027"),
+}
+
+
+def rays(x, y, far, width, colour, square):
+    """The queen's eight moves from one square."""
+    ways = [(1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)]
+    lines = "".join(f'<line x1="{x}" y1="{y}" x2="{x + a * far}" y2="{y + b * far}" stroke="{colour}" stroke-width="{width}"/>' for a, b in ways)
+    return lines + f'<rect x="{x - square / 2}" y="{y - square / 2}" width="{square}" height="{square}" fill="{colour}"/>'
+
+
+def mark(size, colour=INK, stroke=None):
+    """The mark of the site: a board with the queen's moves from its third column and fourth row."""
+    s, c = stroke or size * .055, size / 8
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}" width="{size}" height="{size}"><defs><clipPath id="b"><rect width="{size}" height="{size}"/></clipPath></defs>'
+            f'<g clip-path="url(#b)">{rays(2.5 * c, 3.5 * c, size, s, colour, c * .9)}</g><rect x="{s / 2}" y="{s / 2}" width="{size - s}" height="{size - s}" fill="none" stroke="{colour}" stroke-width="{s}"/></svg>')
+
+
+def card(title, label):
+    font = (PUBLIC / "fonts" / "manrope-latin.woff2").as_uri()
+    size = 104 if len(title) < 30 else 74 if len(title) < 50 else 64
+    return f"""<style>@font-face{{font-family:M;src:url({font});font-weight:400 700}}*{{box-sizing:border-box;margin:0}}
+      body{{width:1200px;height:630px;background:#fff;color:{INK};font:600 30px M;position:relative;overflow:hidden}}
+      h1{{position:absolute;left:72px;top:72px;width:960px;font:600 {size}px/1.12 M;letter-spacing:-.035em;text-wrap:balance}}
+      .f{{position:absolute;left:72px;right:72px;bottom:56px;padding-top:36px;border-top:2px solid #e3e0e9;display:flex;align-items:center;gap:20px}}.f span:last-child{{margin-left:auto;font-weight:500;color:#6a6476}}</style>
+      <h1>{escape(title)}</h1><div class="f">{mark(48, VIOLET)}<span>Koroleva Lab</span><span>{escape(label)}</span></div>"""
+
+
+async def main():
+    cards = dict(CARDS)
+    for post in (ROOT / "src/content/blog").glob("*.mdx"):
+        head = post.read_text().split("---")[1]
+        cards[post.stem] = tuple(re.search(rf'^{k}: "(.+)"$', head, re.M)[1] for k in ("title", "topic"))
+    (PUBLIC / "og").mkdir(exist_ok=True)
+    tile = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="{VIOLET}"/><g transform="translate(5 5)">{mark(22, "#fff", 1.7)}</g></svg>'
+    (PUBLIC / "favicon.svg").write_text(tile + "\n")
+    async with async_playwright() as pw:
+        browser = await pw.chromium.launch(executable_path=os.environ.get("CHROMIUM"))
+        work = ROOT / "public" / "og" / "_.html"
+        page = await browser.new_page(viewport={"width": 1200, "height": 630})
+        for name, (title, label) in cards.items():
+            work.write_text(card(title, label))
+            await page.goto(work.as_uri())
+            await page.evaluate("document.fonts.ready")
+            await page.screenshot(path=PUBLIC / "og" / f"{name}.png")
+        await page.set_viewport_size({"width": 512, "height": 512})
+        await page.set_content(f'<body style="margin:0;background:{VIOLET};display:grid;place-items:center;height:512px">{mark(320, "#fff")}</body>')
+        await page.screenshot(path=PUBLIC / "logo.png")
+        work.unlink()
+        await browser.close()
+    print("wrote", ", ".join(sorted(cards)))
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

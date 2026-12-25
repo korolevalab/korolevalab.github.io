@@ -1,0 +1,164 @@
+---
+title: "How the deflated Sharpe ratio corrects a backtest for the number of attempts"
+search: "Deflated Sharpe ratio with Python code"
+summary: "The best of a hundred strategies without an edge shows a Sharpe ratio above 1 over five years. The deflated Sharpe ratio corrects a backtest for that search."
+topic: "Testing strategies"
+date: "2026-12-25"
+sources:
+  - "Bailey, D. H. and López de Prado, M. (2012). The Sharpe ratio efficient frontier. <i>Journal of Risk</i>, 15(2), 3–44. <a href=\"https://doi.org/10.21314/JOR.2012.255\">doi:10.21314/JOR.2012.255</a>"
+  - "Bailey, D. H. and López de Prado, M. (2014). The deflated Sharpe ratio: correcting for selection bias, backtest overfitting and non-normality. <i>Journal of Portfolio Management</i>, 40(5), 94–107. <a href=\"https://doi.org/10.3905/jpm.2014.40.5.094\">doi:10.3905/jpm.2014.40.5.094</a>"
+  - "Bailey, D. H., Borwein, J. M., López de Prado, M. and Zhu, Q. J. (2017). The probability of backtest overfitting. <i>Journal of Computational Finance</i>, 20(4). <a href=\"https://doi.org/10.21314/JCF.2016.322\">doi:10.21314/JCF.2016.322</a>"
+  - "Harvey, C. R., Liu, Y. and Zhu, H. (2016). … and the cross-section of expected returns. <i>Review of Financial Studies</i>, 29(1), 5–68. <a href=\"https://doi.org/10.1093/rfs/hhv059\">doi:10.1093/rfs/hhv059</a>"
+  - "López de Prado, M. and Lewis, M. J. (2019). Detection of false investment strategies using unsupervised learning methods. <i>Quantitative Finance</i>, 19(9), 1555–1565. <a href=\"https://doi.org/10.1080/14697688.2019.1622311\">doi:10.1080/14697688.2019.1622311</a>"
+  - "McLean, R. D. and Pontiff, J. (2016). Does academic research destroy stock return predictability? <i>Journal of Finance</i>, 71(1), 5–32. <a href=\"https://doi.org/10.1111/jofi.12365\">doi:10.1111/jofi.12365</a>"
+  - "Mertens, E. (2002). Comments on variance of the IID estimator in Lo (2002). Working paper, University of Basel."
+---
+
+import Eq from '../../components/Eq.astro';
+import Figure from '../../components/Figure.astro';
+import Key from '../../components/Key.astro';
+import Table from '../../components/Table.astro';
+import d from '../../generated/deflated-sharpe.json';
+import bestOfN from '../../generated/deflated-sharpe-best-of-n.svg?raw';
+import curve from '../../generated/deflated-sharpe-curve.svg?raw';
+
+{/* Every number computed for this post comes from python/build_data.py: run `npm run data` after changing it. */}
+
+A backtest is usually reported as if it were the only one. In practice a researcher tries lookback windows, universes,
+thresholds and holding periods, keeps the version that looks best and reports its Sharpe ratio. The number on the slide is
+the maximum of many estimates, and the maximum of many noisy estimates is biased upward even when none of the strategies has
+any edge.
+
+Bailey and López de Prado (2014) turned this into a test. Their deflated Sharpe ratio asks one question: given how many
+strategies were tried, how long the track record is and how far its returns are from normal, what is the probability that
+the true Sharpe ratio is above what the search alone would produce? This post works through the parts of that question with
+numbers you can reproduce, and the Python code is included.
+
+## The best of a hundred strategies that do nothing
+
+Take strategies whose daily returns are pure noise, with a mean of zero and therefore a true Sharpe ratio of zero. Measure
+each over {d.years} years of daily data ({d.days} trading days) and keep the best. We simulated this 400 times for each number of
+strategies. The best annualised Sharpe ratio grows quickly with the number tried: about {d.sim[10]} for ten strategies,
+{d.sim[100]} for a hundred and {d.sim[1000]} for a thousand.
+
+<Figure title="The best of N noise strategies" sub={`Mean of the best annualised Sharpe ratio, ${d.years} years of daily returns, true Sharpe ratio zero`} svg={bestOfN}>
+  The line is the expected-maximum formula below; the dots are 400 simulated searches per point. Computed for this post.
+</Figure>
+
+The growth follows from extreme-value statistics. If N Sharpe ratio estimates scatter around a true value of zero with
+variance V, their expected maximum is approximately
+
+<Eq lines={["E[max SR] ≈ √V · ( (1 − γ) · Φ⁻¹(1 − 1/N) + γ · Φ⁻¹(1 − 1/(N·e)) )"]} />
+
+where Φ⁻¹ is the inverse of the standard normal distribution function, e is Euler's number and γ ≈ 0.5772 is the
+Euler–Mascheroni constant. For noise measured over T periods the variance of a Sharpe estimate is close to 1/T per period,
+which for {d.years} years of daily data is {d.variance} in annualised terms. The formula then gives {d.formula[100]} for a hundred
+trials, and across all the points of the chart it stays within {d.gap} of the simulation.
+
+So an annualised Sharpe ratio of about 1 over five years, a figure that usually reads as a good result, is what a search
+through fifty strategies with no edge is expected to produce ({d.formula[50]} by the formula).
+
+## How much one Sharpe ratio can be trusted
+
+The second ingredient is the uncertainty of a single estimate. A Sharpe ratio estimated from T returns has a standard error
+that shrinks with √T and grows when returns are skewed or fat-tailed. Bailey and López de Prado (2012) used the asymptotic
+distribution derived for non-normal returns by Mertens (2002) to define the probabilistic Sharpe ratio, the probability that
+the true Sharpe ratio exceeds a benchmark SR*:
+
+<Eq lines={["PSR(SR*) = Φ( (SR − SR*) · √(T − 1) / √(1 − γ₃·SR + (γ₄ − 1)/4 · SR²) )"]} />
+
+Here SR is the estimated Sharpe ratio per period (not annualised), γ₃ is the skewness and γ₄ the kurtosis of returns
+(3 for a normal distribution). Negative skew and fat tails enlarge the denominator and lower the probability.
+
+The table holds the annualised Sharpe ratio at 1.0 and asks how likely the true value is to be above zero. The length of the
+record matters most. Fat tails matter for monthly data and hardly at all for daily data, because the correction scales with
+the per-period Sharpe ratio, which is small for daily returns.
+
+<Table head={['Track record', 'Daily, normal', 'Monthly, normal', 'Monthly, skew −1, kurtosis 6', 'Monthly, skew −2, kurtosis 10']} rows={d.psrRows} num={[1, 2, 3, 4]} />
+
+Five years at a Sharpe ratio of 1 is strong evidence against zero. The difficulty is that zero is the wrong benchmark once a
+search has taken place.
+
+## How deflation replaces zero with the expected best
+
+The deflated Sharpe ratio joins the two parts. It is the probabilistic Sharpe ratio measured against the level that the
+search alone would be expected to reach, DSR = PSR(SR₀) with SR₀ = E[max SR] for the trials actually run.
+
+The paper's worked example has a researcher run N = {d.example.n} independent trials whose annualised Sharpe ratios have a variance
+of {d.example.variance}. The best trial shows an annualised Sharpe ratio of {d.example.sr} over {d.example.days} daily observations, with
+skewness {d.example.skew} and kurtosis {d.example.kurt}. Against zero, its probabilistic Sharpe ratio is {d.example.psr}. The expected best of
+the search, SR₀, comes to {d.example.sr0} per day, or {d.example.sr0Annual} annualised, and the deflated Sharpe ratio is {d.example.dsr}.
+
+<Key items={[
+  [d.example.sr, `reported annualised Sharpe ratio, best of ${d.example.n} trials`],
+  [d.example.sr0Annual, 'annualised Sharpe ratio expected from the search alone'],
+  [d.example.dsrPct, 'probability of skill after deflation, short of the usual 95%'],
+]} />
+
+The same strategy with the same record clears the 95% bar while the search is small and fails once it is large. The chart
+traces the deflated Sharpe ratio as the number of trials grows with everything else held fixed.
+
+<Figure title="The same backtest, deflated by a growing search" sub={`Annualised SR ${d.example.sr}, ${d.example.days} daily observations, skew ${d.example.skew}, kurtosis ${d.example.kurt}, variance of trial SRs ${d.example.variance}`} svg={curve}>
+  Computed for this post from the formulas above, with the paper's example inputs. The dashed line is 0.95.
+</Figure>
+
+## The calculation in Python
+
+The whole method fits in three functions and the standard library. The last line reproduces the paper's example.
+
+```python
+from math import e, sqrt
+from statistics import NormalDist
+
+N01 = NormalDist()
+EULER_GAMMA = 0.5772156649015329
+
+
+# Probability that the true Sharpe ratio exceeds sr_star. Sharpe ratios are per period.
+def psr(sr, sr_star, t, skew=0.0, kurt=3.0):
+    return N01.cdf((sr - sr_star) * sqrt(t - 1) / sqrt(1 - skew * sr + (kurt - 1) / 4 * sr**2))
+
+
+# Expected best Sharpe ratio among n trials without skill; var_sr is the variance across trials.
+def expected_max_sr(n, var_sr):
+    return sqrt(var_sr) * ((1 - EULER_GAMMA) * N01.inv_cdf(1 - 1 / n)
+                           + EULER_GAMMA * N01.inv_cdf(1 - 1 / (n * e)))
+
+
+def dsr(sr, t, n, var_sr, skew=0.0, kurt=3.0):
+    return psr(sr, expected_max_sr(n, var_sr), t, skew, kurt)
+
+
+print(dsr(2.5 / sqrt(250), t=1250, n=100, var_sr=0.5 / 250, skew=-3, kurt=10))  # 0.9004
+```
+
+## Choosing N and V
+
+The test needs two inputs that only the researcher knows. N is the number of independent configurations evaluated, including every
+variant that was discarded, every universe tested and every point of a parameter sweep. Trials that differ by a small
+change of lookback are highly correlated and count for less than one each. López de Prado and Lewis (2019) estimate the
+effective number of trials by clustering the trials' return series and counting the clusters.
+
+V is the variance of the Sharpe ratios across those trials, measured rather than assumed. Measuring it needs a record of
+every backtest, and that is the practical point of the method: the log of attempts is part of the result. A research process
+that keeps only its winners cannot compute its own deflated Sharpe ratio.
+
+## When every trial's returns are available
+
+The deflated Sharpe ratio needs only summary numbers. When the returns of every trial have been kept, a more direct check
+is possible. Bailey, Borwein, López de Prado and Zhu (2017) split the history into blocks, rebuild the selection on every
+way of choosing half the blocks, and count how often the in-sample winner ends up below the median trial on the other half.
+That share is the probability of backtest overfitting. For a search over pure noise it averages one half; a selection process
+that finds something real pushes it towards zero.
+
+[Luft](/luft/) uses another safeguard against the same problem: a later part of the history stays locked, and a strategy may ask it only one question. The [exam of 32 popular trading setups](/luft/tested-setups/) shows what a search through 1,234 combinations produces when the number of attempts is counted.
+
+## What deflation does not catch
+
+The deflated Sharpe ratio corrects for selection and for non-normal returns. It does not detect look-ahead bias,
+survivorship bias in the universe or trading costs that were left out, and a strategy with any of these problems fails before
+the statistics begin.
+
+Nor does it say whether an edge will last. McLean and Pontiff (2016) followed 97 published return predictors and found their
+returns 26% lower out of sample and 58% lower after publication. Harvey, Liu and Zhu (2016) drew the field-wide conclusion:
+with hundreds of factors already tested, a new one should clear a t-statistic of about 3.0 rather than the customary 2.0.

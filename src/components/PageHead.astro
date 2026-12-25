@@ -1,0 +1,13 @@
+---
+/** The head that opens every page. */
+interface Props { title: string; lead?: string; crumbs?: [href: string, label: string][] }
+const { title, lead, crumbs = [] } = Astro.props;
+---
+<section class="head">
+  <div class="wrap">
+    {crumbs.length > 0 && <nav class="crumbs" aria-label="Breadcrumb">{crumbs.map(([href, label]) => <a href={href}>{label}</a>)}</nav>}
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+  </div>
+</section>

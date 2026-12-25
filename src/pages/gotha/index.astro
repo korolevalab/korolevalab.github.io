@@ -1,0 +1,93 @@
+---
+import Ask from '../../components/Ask.astro';
+import CaseDemo from '../../components/CaseDemo.astro';
+import Facts from '../../components/Facts.astro';
+import PageHead from '../../components/PageHead.astro';
+import Shot from '../../components/Shot.astro';
+import report from '../../assets/gotha-report-part.webp';
+import review from '../../assets/gotha-review.webp';
+import Base from '../../layouts/Base.astro';
+import { breadcrumbs, software } from '../../lib/schema';
+
+const description = 'Gotha maps the people, companies and money behind a name: OSINT and due diligence in registries, sanctions lists, courts and the press, with proof.';
+const records: [group: string, sources: string][] = [
+  ['Power', 'Who runs it, who owns it and who else sits at the table. Company registries of 19 countries and territories, and the global LEI index.'],
+  ['Sanctions', 'The lists of the US, UN, UK, EU and Canada, US export controls and OpenSanctions.'],
+  ['Conflict', 'US court opinions, regulators, product recalls, offshore leaks, and the press in the language of the country.'],
+  ['Money', 'Public contracts and grants, lobbying registers, filings.'],
+  ['Traces', 'The age of a domain, its doubles, published breaches, mail that can be forged.'],
+  ['People', 'Positions, publications, professional licences and public profiles.'],
+];
+const questions = ['Who profits if this port is sold?', 'Who left the board a month before the collapse?', 'Which three people connect these two families?', 'Who has been here before, under another company?'];
+---
+<Base title="OSINT and due diligence software · Gotha" description={description} card="gotha"
+  ld={[software('Gotha', '/gotha/', 'BusinessApplication', description, ['Company and person background research', 'Due diligence reports with numbered sources', 'Sanctions list screening', 'Link analysis', 'Monitoring of public sources'], '/og/gotha.png'), breadcrumbs([['Gotha', '/gotha/']])]}>
+  <PageHead title="Every name leads somewhere"
+    lead="Gotha follows a person or a company through registries, courts, sanctions lists and the press, and brings back the network behind the name." />
+  <div class="stage one"><div class="wrap"><CaseDemo /></div></div>
+
+  <section class="sec"><div class="wrap pair even creed">
+    <h2>For almost two centuries, power had a directory</h2>
+    <div class="copy">
+      <p>The Almanach de Gotha first appeared in 1763. It recorded the ruling houses of Europe: who held the title, who had married whom, who stood next in line. Governments, armies and embassies had their pages too.</p>
+      <p>Power has since moved into companies, funds and boards, and it no longer prints its own directory. Gotha draws it from the public record.</p>
+    </div>
+  </div></section>
+
+  <section class="sec tint"><div class="wrap pair even">
+    <div class="copy">
+      <h2>One living map of power</h2>
+      <p>That is where Gotha is going: people, companies, capital and property in every country, in a picture that redraws itself as the world moves.</p>
+      <p>You will question it the way you would question an analyst who has read everything, and it will answer with names and with proof.</p>
+    </div>
+    <ul class="asks">{questions.map((q) => <li>{q}</li>)}</ul>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <h2>The world keeps records. Gotha reads them</h2>
+    <div class="grid3">{records.map(([group, sources]) => <div><h3>{group}</h3><p>{sources}</p></div>)}</div>
+    <p style="margin-top:36px"><a class="more" href="/gotha/sources/">Every source, country by country</a></p>
+  </div></section>
+
+  <section class="sec"><div class="wrap pair">
+    <div class="copy">
+      <h2>Same name, different life</h2>
+      <p>A name is a crowd. Gotha weighs every page against the employer, the place, the age and the field it already knows, sets the strangers aside and keeps the one you came for. When it cannot be sure, it asks you.</p>
+      <p>In the picture, a rowing coach and the founder of a battery company share a name.</p>
+    </div>
+    <Shot part src={review} alt="Gotha asks whether a page about a rowing coach is about the same Iván Robledo, and marks the facts that may belong to another person" />
+  </div></section>
+  <section class="sec"><div class="wrap pair flip">
+    <div class="copy">
+      <h2>A file that holds when someone pushes back</h2>
+      <p>Every line has a number, a source and a dated copy of the page, kept even if the original disappears. A sentence without proof does not stay in the analysis.</p>
+      <p>What was not checked is named as well, so silence never passes for innocence.</p>
+      <div class="row"><a class="btn" href="/gotha/demo/reports/8/">Open a file</a></div>
+    </div>
+    <Shot part src={report} alt="Part of a due diligence report: two suppliers sued over late payments, a fine, and an analysis whose sentences cite numbered facts" />
+  </div></section>
+
+  <section class="sec"><div class="wrap pair even">
+    <div class="copy">
+      <h2>The case stays open</h2>
+      <p>Your records are held against the sanctions lists every day, and the other free checks run again every 30 days. A new listing, a contract, a page that was quietly changed or taken down: it will be waiting for you.</p>
+    </div>
+    <div class="copy">
+      <h2>What you know stays yours</h2>
+      <p>Records and reports are files on your own computer. Sanctions lists are downloaded whole and searched there, so no list operator learns whom you are looking at.</p>
+    </div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <h2>The fine print</h2>
+    <div class="wide"><Facts items={[
+      ['Access', 'By request, while Gotha is in private development. It runs on a Mac and opens in the browser.'],
+      ['The model', 'Reading the press takes a language model from a provider you choose, who bills you for it. Registries, sanctions lists and the regular checks are free.'],
+      ['Who sees a name', 'The registries and search services you ask, and your language model. Koroleva Lab does not.'],
+      ['Beneficial owners', 'Shown where a register publishes them, as in the United Kingdom, Czechia, Slovakia and Latvia. Many countries keep theirs closed.'],
+      ['Never collected', 'Home addresses, leaked data, anything about people under 18. Faces are never compared.'],
+      ['Not for', 'Decisions on employment, credit, insurance or housing. A report is not a consumer report and no legal advice.'],
+    ]} /></div>
+  </div></section>
+  <Ask title="Whose name would you enter first?" subject="Access to Gotha" label="Request access" demo={['/gotha/demo/', 'Enter the demo']} />
+</Base>

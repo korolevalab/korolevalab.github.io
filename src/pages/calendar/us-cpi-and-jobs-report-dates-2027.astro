@@ -1,0 +1,21 @@
+---
+import Schedule from '../../layouts/Schedule.astro';
+import Table from '../../components/Table.astro';
+import { day, daysBetween, weekday, word } from '../../lib/dates';
+import { decisions, S } from '../../lib/schedules';
+
+const releases = S.cpi.map(({ ref, date }) => {
+  const next = decisions.find((m) => m.date > date)?.date;
+  return { ref, date, jobs: S.jobs.find((j) => j.ref === ref)!.date, next, gap: next ? daysBetween(date, next) : undefined };
+});
+const rows = releases.map((r) => [r.ref, day(r.jobs), day(r.date), r.next ? `${day(r.next)} (${r.gap} days after CPI)` : 'after the 17 November meeting']);
+const close = releases.filter((r) => r.gap !== undefined && r.gap <= 7).length;
+const fridays = S.jobs.filter((j) => weekday(j.date) === 5).length;
+---
+<Schedule slug="us-cpi-and-jobs-report-dates-2027" title="US CPI and jobs report release dates 2027"
+  lead="When the Bureau of Labor Statistics publishes consumer prices and the employment report in 2027, with the Federal Reserve decision that follows each."
+  sources={[['Bureau of Labor Statistics, CPI release schedule', S.sources.cpi], ['Bureau of Labor Statistics, Employment Situation release schedule', S.sources.emp], ['Federal Reserve, meeting calendars', S.sources.fed]]}>
+  <p>The Bureau of Labor Statistics publishes two monthly releases that interest rate and currency traders follow closely, the Consumer Price Index and the Employment Situation, better known as the jobs report. Both come out at 8:30 a.m. Eastern Time. The table lists the 2027 dates by reference month, with the next Federal Reserve decision after each CPI release.</p>
+  <Table head={['Reference month', 'Jobs report', 'CPI', 'Next FOMC decision']} rows={rows} />
+  <p>All {word(fridays)} jobs reports fall on a Friday. {word(close, true)} of the CPI releases come in the week before an FOMC decision, so the committee votes with a fresh inflation reading in hand. The release for December 2027 is not yet on the BLS schedule.</p>
+</Schedule>

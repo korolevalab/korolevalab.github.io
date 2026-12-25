@@ -1,0 +1,22 @@
+---
+import Facts from '../components/Facts.astro';
+import PageHead from '../components/PageHead.astro';
+import Base from '../layouts/Base.astro';
+import { breadcrumbs } from '../lib/schema';
+import { EMAIL, mail } from '../lib/site';
+---
+<Base title="Request access or contact us · Koroleva Lab" description="Write to Koroleva Lab to try Gotha or Luft, to report an error on this site or a security problem in one of the programs, or with a press question."
+  card="home" ld={[breadcrumbs([['Contact', '/contact/']])]}>
+  <PageHead title="Request access">
+    <div class="row"><a class="btn" href={mail('Access to Gotha')}>Gotha</a><a class="btn" href={mail('Access to Luft')}>Luft</a></div>
+  </PageHead>
+  <div class="wrap"><div class="plain">
+    <h2>Write about something else</h2>
+    <Facts items={[
+      ['Email', `<a href="${mail('Koroleva Lab')}">${EMAIL}</a>`],
+      ['An error on this site', 'The address of the page, what is wrong and, if you have one, a source.'],
+      ['A security problem', 'What you found and how to repeat it. Please give us time to repair it before you publish it.'],
+      ['A record about you', 'Gotha runs on its users\' computers, and we have no access to what they store. We can answer questions about how the program works.'],
+    ]} />
+  </div></div>
+</Base>

@@ -1,0 +1,4 @@
+.demo-bar { position: fixed; z-index: 50; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; width: max-content; max-width: calc(100vw - 24px); padding: 10px 10px 10px 18px; border-radius: 12px; background: #fff; color: #17131f; font: 600 14px/1.35 inherit; box-shadow: 0 10px 40px rgba(0, 0, 0, .5); }
+.demo-bar a { flex: none; padding: 8px 14px; border-radius: 8px; background: #5b2da3; color: #fff; text-decoration: none; }
+main { padding-bottom: 90px !important; }
+@media print { .demo-bar { display: none; } }

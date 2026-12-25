@@ -1,0 +1,5 @@
+---
+interface Props { title: string; sub?: string; svg: string }
+const { title, sub, svg } = Astro.props;
+---
+<figure><div class="frame"><p class="fig-title">{title}</p>{sub && <p class="fig-sub">{sub}</p>}<Fragment set:html={svg} /></div><figcaption><slot /></figcaption></figure>

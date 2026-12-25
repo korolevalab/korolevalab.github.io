@@ -1,0 +1,1132 @@
+{
+ "tests": 1234,
+ "candidates": 17,
+ "passed": 0,
+ "noise": 0.041,
+ "shuffled": 0.016,
+ "sums": {
+  "5m": {
+   "n": 68156,
+   "net": -0.32,
+   "gross": -0.009
+  },
+  "15m": {
+   "n": 42234,
+   "net": -0.181,
+   "gross": 0.013
+  },
+  "1h": {
+   "n": 70573,
+   "net": -0.068,
+   "gross": 0.003
+  },
+  "4h": {
+   "n": 17585,
+   "net": -0.017,
+   "gross": 0.018
+  },
+  "1d": {
+   "n": 11968,
+   "net": 0.025,
+   "gross": 0.039
+  }
+ },
+ "setups": [
+  {
+   "key": "cross",
+   "name": "Averages cross, 20 and 50",
+   "kind": "trend",
+   "buys": "The 20-candle average rises above the 50-candle average.",
+   "cells": {
+    "5m": {
+     "n": 2034,
+     "r": -0.339,
+     "older": -0.4166,
+     "faded": false
+    },
+    "15m": {
+     "n": 1168,
+     "r": -0.1662,
+     "older": -0.168,
+     "faded": false
+    },
+    "1h": {
+     "n": 1749,
+     "r": -0.03024,
+     "older": -0.02149,
+     "faded": false
+    },
+    "4h": {
+     "n": 562,
+     "r": 0.03994,
+     "older": 0.04016,
+     "faded": false
+    },
+    "1d": {
+     "n": 349,
+     "r": 0.2976,
+     "older": 0.04401,
+     "faded": false
+    }
+   }
+  },
+  {
+   "key": "golden",
+   "name": "Golden cross, 50 and 200",
+   "kind": "trend",
+   "buys": "The 50-candle average rises above the 200-candle average.",
+   "cells": {
+    "5m": {
+     "n": 667,
+     "r": -0.3565,
+     "older": -0.4919,
+     "faded": false
+    },
+    "15m": {
+     "n": 390,
+     "r": -0.149,
+     "older": -0.1282,
+     "faded": false
+    },
+    "1h": {
+     "n": 584,
+     "r": -0.04161,
+     "older": -0.09286,
+     "faded": false
+    },
+    "4h": {
+     "n": 158,
+     "r": 0.02914,
+     "older": 0.0882,
+     "faded": false
+    },
+    "1d": {
+     "n": 105,
+     "r": 0.2759,
+     "older": -0.07192,
+     "faded": false
+    }
+   }
+  },
+  {
+   "key": "supertrend",
+   "name": "Supertrend turns",
+   "kind": "trend",
+   "buys": "The Supertrend line jumps below the price.",
+   "cells": {
+    "5m": {
+     "n": 2303,
+     "r": -0.3836,
+     "older": -0.4614,
+     "faded": false
+    },
+    "15m": {
+     "n": 1218,
+     "r": -0.1449,
+     "older": -0.2384,
+     "faded": false
+    },
+    "1h": {
+     "n": 1898,
+     "r": -0.02426,
+     "older": -0.05693,
+     "faded": false
+    },
+    "4h": {
+     "n": 587,
+     "r": -0.002928,
+     "older": 0.06336,
+     "faded": false
+    },
+    "1d": {
+     "n": 409,
+     "r": 0.245,
+     "older": 0.1515,
+     "faded": true
+    }
+   }
+  },
+  {
+   "key": "psar",
+   "name": "Parabolic SAR turns",
+   "kind": "trend",
+   "buys": "The dots jump below the price.",
+   "cells": {
+    "5m": {
+     "n": 3557,
+     "r": -0.2844,
+     "older": -0.3924,
+     "faded": false
+    },
+    "15m": {
+     "n": 2106,
+     "r": -0.1742,
+     "older": -0.1111,
+     "faded": false
+    },
+    "1h": {
+     "n": 3202,
+     "r": -0.09375,
+     "older": -0.07908,
+     "faded": false
+    },
+    "4h": {
+     "n": 978,
+     "r": -0.05604,
+     "older": -0.02357,
+     "faded": false
+    },
+    "1d": {
+     "n": 697,
+     "r": -0.08087,
+     "older": -0.001203,
+     "faded": false
+    }
+   }
+  },
+  {
+   "key": "cloud",
+   "name": "Price leaves the Ichimoku cloud",
+   "kind": "trend",
+   "buys": "The close rises above the cloud while the conversion line is above the base line.",
+   "cells": {
+    "5m": {
+     "n": 2005,
+     "r": -0.3485,
+     "older": -0.5155,
+     "faded": false
+    },
+    "15m": {
+     "n": 1167,
+     "r": -0.1469,
+     "older": -0.129,
+     "faded": false
+    },
+    "1h": {
+     "n": 1726,
+     "r": -0.0234,
+     "older": -0.05889,
+     "faded": false
+    },
+    "4h": {
+     "n": 571,
+     "r": -0.02886,
+     "older": 0.0397,
+     "faded": false
+    },
+    "1d": {
+     "n": 308,
+     "r": 0.3027,
+     "older": 0.05105,
+     "faded": false
+    }
+   }
+  },
+  {
+   "key": "macd",
+   "name": "MACD crosses its signal",
+   "kind": "trend",
+   "buys": "MACD rises above its signal line.",
+   "cells": {
+    "5m": {
+     "n": 3408,
+     "r": -0.2647,
+     "older": -0.4277,
+     "faded": false
+    },
+    "15m": {
+     "n": 1972,
+     "r": -0.1178,
+     "older": -0.1147,
+     "faded": false
+    },
+    "1h": {
+     "n": 3093,
+     "r": -0.09145,
+     "older": -0.04404,
+     "faded": false
+    },
+    "4h": {
+     "n": 934,
+     "r": -0.06702,
+     "older": -0.05101,
+     "faded": false
+    },
+    "1d": {
+     "n": 641,
+     "r": 0.02593,
+     "older": 0.02742,
+     "faded": false
+    }
+   }
+  },
+  {
+   "key": "adx",
+   "name": "Direction changes in a strong trend",
+   "kind": "trend",
+   "buys": "The upward share rises above the downward share while ADX is over 25.",
+   "cells": {
+    "5m": {
+     "n": 985,
+     "r": -0.3112,
+     "older": -0.4383,
+     "faded": false
+    },
+    "15m": {
+     "n": 606,
+     "r": -0.1769,
+     "older": -0.2542,
+     "faded": false
+    },
+    "1h": {
+     "n": 1022,
+     "r": -0.08708,
+     "older": -0.159,
+     "faded": false
+    },
+    "4h": {
+     "n": 321,
+     "r": -0.04141,
+     "older": 0.07594,
+     "faded": false
+    },
+    "1d": {
+     "n": 209,
+     "r": 0.2022,
+     "older": -0.01433,
+     "faded": false
+    }
+   }
+  },
+  {
+   "key": "range20",
+   "name": "Break of the 20-candle range",
+   "kind": "trend",
+   "buys": "The close rises above the highest high of the 20 candles before.",
+   "cells": {
+    "5m": {
+     "n": 3311,
+     "r": -0.307,
+     "older": -0.4765,
+     "faded": false
+    },
+    "15m": {
+     "n": 1950,
+     "r": -0.1842,
+     "older": -0.1711,
+     "faded": false
+    },
+    "1h": {
+     "n": 2896,
+     "r": -0.004499,
+     "older": -0.0414,
+     "faded": false
+    },
+    "4h": {
+     "n": 947,
+     "r": 0.02253,
+     "older": 0.1073,
+     "faded": false
+    },
+    "1d": {
+     "n": 636,
+     "r": 0.1099,
+     "older": 0.1614,
+     "faded": false
+    }
+   }
+  },
+  {
+   "key": "range55",
+   "name": "Break of the 55-candle range",
+   "kind": "trend",
+   "buys": "The close rises above the highest high of the 55 candles before.",
+   "cells": {
+    "5m": {
+     "n": 2096,
+     "r": -0.3101,
+     "older": -0.4508,
+     "faded": false
+    },
+    "15m": {
+     "n": 1203,
+     "r": -0.148,
+     "older": -0.1481,
+     "faded": false
+    },
+    "1h": {
+     "n": 1901,
+     "r": -0.02376,
+     "older": -0.02919,
+     "faded": false
+    },
+    "4h": {
+     "n": 588,
+     "r": 0.01353,
+     "older": 0.1174,
+     "faded": false
+    },
+    "1d": {
+     "n": 428,
+     "r": 0.2179,
+     "older": 0.1996,
+     "faded": false
+    }
+   }
+  },
+  {
+   "key": "squeeze",
+   "name": "Break out of a squeeze",
+   "kind": "trend",
+   "buys": "The close leaves the upper Bollinger band after the bands were at their narrowest in 100 candles.",
+   "cells": {
+    "5m": {
+     "n": 945,
+     "r": -0.4673,
+     "older": -0.5203,
+     "faded": false
+    },
+    "15m": {
+     "n": 557,
+     "r": -0.1498,
+     "older": -0.1716,
+     "faded": false
+    },
+    "1h": {
+     "n": 801,
+     "r": -0.07595,
+     "older": -0.122,
+     "faded": false
+    },
+    "4h": {
+     "n": 272,
+     "r": -0.07473,
+     "older": 0.06272,
+     "faded": false
+    },
+    "1d": {
+     "n": 169,
+     "r": 0.006895,
+     "older": 0.1091,
+     "faded": false
+    }
+   }
+  },
+  {
+   "key": "keltner",
+   "name": "Close outside the Keltner channel",
+   "kind": "trend",
+   "buys": "The close rises above the average by more than two ATR.",
+   "cells": {
+    "5m": {
+     "n": 2412,
+     "r": -0.3287,
+     "older": -0.4625,
+     "faded": false
+    },
+    "15m": {
+     "n": 1320,
+     "r": -0.1471,
+     "older": -0.1414,
+     "faded": false
+    },
+    "1h": {
+     "n": 2091,
+     "r": 0.0209,
+     "older": 0.01847,
+     "faded": false
+    },
+    "4h": {
+     "n": 642,
+     "r": 0.0818,
+     "older": 0.184,
+     "faded": true
+    },
+    "1d": {
+     "n": 442,
+     "r": 0.1415,
+     "older": 0.106,
+     "faded": false
+    }
+   }
+  },
+  {
+   "key": "momentum",
+   "name": "Momentum turns",
+   "kind": "trend",
+   "buys": "The price rises above where it was 100 candles ago.",
+   "cells": {
+    "5m": {
+     "n": 1640,
+     "r": -0.2933,
+     "older": -0.4668,
+     "faded": false
+    },
+    "15m": {
+     "n": 923,
+     "r": -0.2007,
+     "older": -0.1803,
+     "faded": false
+    },
+    "1h": {
+     "n": 1421,
+     "r": -0.08827,
+     "older": 0.002473,
+     "faded": false
+    },
+    "4h": {
+     "n": 410,
+     "r": -0.03936,
+     "older": -0.02989,
+     "faded": false
+    },
+    "1d": {
+     "n": 229,
+     "r": 0.1241,
+     "older": 0.09837,
+     "faded": false
+    }
+   }
+  },
+  {
+   "key": "volume",
+   "name": "Close at the edge on heavy volume",
+   "kind": "trend",
+   "buys": "Volume is three times its average and the close is in the top quarter of the candle.",
+   "cells": {
+    "5m": {
+     "n": 1619,
+     "r": -0.3859,
+     "older": -0.4595,
+     "faded": false
+    },
+    "15m": {
+     "n": 1033,
+     "r": -0.2302,
+     "older": -0.1047,
+     "faded": false
+    },
+    "1h": {
+     "n": 1820,
+     "r": -0.005548,
+     "older": 0.03342,
+     "faded": false
+    },
+    "4h": {
+     "n": 391,
+     "r": 0.1073,
+     "older": 0.1873,
+     "faded": true
+    },
+    "1d": {
+     "n": 100,
+     "r": -0.04248,
+     "older": -0.04859,
+     "faded": false
+    }
+   }
+  },
+  {
+   "key": "shock",
+   "name": "Follow a giant candle",
+   "kind": "trend",
+   "buys": "A rising candle is three times as large as the average one.",
+   "cells": {
+    "5m": {
+     "n": 1099,
+     "r": -0.2861,
+     "older": -0.4544,
+     "faded": false
+    },
+    "15m": {
+     "n": 843,
+     "r": -0.1158,
+     "older": -0.08807,
+     "faded": false
+    },
+    "1h": {
+     "n": 1295,
+     "r": 0.045,
+     "older": 0.04915,
+     "faded": false
+    },
+    "4h": {
+     "n": 382,
+     "r": 0.1424,
+     "older": 0.3799,
+     "faded": true
+    },
+    "1d": {
+     "n": 122,
+     "r": 0.1588,
+     "older": 0.1159,
+     "faded": false
+    }
+   }
+  },
+  {
+   "key": "opening",
+   "name": "Break of the opening range",
+   "kind": "trend",
+   "buys": "The first close of the day above the high of the first 30 minutes.",
+   "cells": {
+    "5m": {
+     "n": 382,
+     "r": -0.3816,
+     "older": -0.4821,
+     "faded": false
+    },
+    "15m": {
+     "n": 641,
+     "r": -0.1092,
+     "older": -0.1783,
+     "faded": false
+    }
+   }
+  },
+  {
+   "key": "dayrange",
+   "name": "Break of yesterday's range",
+   "kind": "trend",
+   "buys": "The first close of the day above yesterday's high.",
+   "cells": {
+    "5m": {
+     "n": 338,
+     "r": -0.3628,
+     "older": -0.307,
+     "faded": false
+    },
+    "15m": {
+     "n": 530,
+     "r": -0.1257,
+     "older": -0.154,
+     "faded": false
+    },
+    "1h": {
+     "n": 2285,
+     "r": -0.02979,
+     "older": -0.06455,
+     "faded": false
+    }
+   }
+  },
+  {
+   "key": "vwap",
+   "name": "Price crosses VWAP",
+   "kind": "trend",
+   "buys": "The close rises above the average price of the day.",
+   "cells": {
+    "5m": {
+     "n": 1889,
+     "r": -0.3356,
+     "older": -0.45,
+     "faded": false
+    },
+    "15m": {
+     "n": 1566,
+     "r": -0.2216,
+     "older": -0.1685,
+     "faded": false
+    },
+    "1h": {
+     "n": 3175,
+     "r": -0.06996,
+     "older": -0.0166,
+     "faded": false
+    }
+   }
+  },
+  {
+   "key": "rsi",
+   "name": "RSI returns from an extreme",
+   "kind": "turn",
+   "buys": "RSI rises back above 30.",
+   "cells": {
+    "5m": {
+     "n": 2265,
+     "r": -0.318,
+     "older": -0.3782,
+     "faded": false
+    },
+    "15m": {
+     "n": 1372,
+     "r": -0.1822,
+     "older": -0.1369,
+     "faded": false
+    },
+    "1h": {
+     "n": 2310,
+     "r": -0.08517,
+     "older": -0.1219,
+     "faded": false
+    },
+    "4h": {
+     "n": 748,
+     "r": -0.03988,
+     "older": -0.09409,
+     "faded": false
+    },
+    "1d": {
+     "n": 459,
+     "r": -0.1091,
+     "older": -0.1636,
+     "faded": false
+    }
+   }
+  },
+  {
+   "key": "rsi2",
+   "name": "Short dip in a trend, RSI(2)",
+   "kind": "turn",
+   "buys": "RSI over two candles falls below 10 while the price is above its 200-candle average.",
+   "cells": {
+    "5m": {
+     "n": 3860,
+     "r": -0.3125,
+     "older": -0.3909,
+     "faded": false
+    },
+    "15m": {
+     "n": 2244,
+     "r": -0.1891,
+     "older": -0.1645,
+     "faded": false
+    },
+    "1h": {
+     "n": 3435,
+     "r": -0.08774,
+     "older": -0.06796,
+     "faded": false
+    },
+    "4h": {
+     "n": 1124,
+     "r": -0.01431,
+     "older": 0.01289,
+     "faded": false
+    },
+    "1d": {
+     "n": 719,
+     "r": -0.02427,
+     "older": -0.007047,
+     "faded": false
+    }
+   }
+  },
+  {
+   "key": "bands",
+   "name": "Close back inside the Bollinger bands",
+   "kind": "turn",
+   "buys": "The close returns above the lower band.",
+   "cells": {
+    "5m": {
+     "n": 5396,
+     "r": -0.3269,
+     "older": -0.375,
+     "faded": false
+    },
+    "15m": {
+     "n": 3183,
+     "r": -0.1861,
+     "older": -0.191,
+     "faded": false
+    },
+    "1h": {
+     "n": 4926,
+     "r": -0.08639,
+     "older": -0.08487,
+     "faded": false
+    },
+    "4h": {
+     "n": 1555,
+     "r": 0.008611,
+     "older": -0.05274,
+     "faded": false
+    },
+    "1d": {
+     "n": 1013,
+     "r": -0.03135,
+     "older": -0.05436,
+     "faded": false
+    }
+   }
+  },
+  {
+   "key": "stochastic",
+   "name": "Stochastic turns at an extreme",
+   "kind": "turn",
+   "buys": "The stochastic rises above its signal line while below 20.",
+   "cells": {
+    "5m": {
+     "n": 6761,
+     "r": -0.3313,
+     "older": -0.3783,
+     "faded": false
+    },
+    "15m": {
+     "n": 3657,
+     "r": -0.1729,
+     "older": -0.1574,
+     "faded": false
+    },
+    "1h": {
+     "n": 5715,
+     "r": -0.09108,
+     "older": -0.1032,
+     "faded": false
+    },
+    "4h": {
+     "n": 1871,
+     "r": -0.0186,
+     "older": -0.05648,
+     "faded": false
+    },
+    "1d": {
+     "n": 1438,
+     "r": -0.02335,
+     "older": -0.106,
+     "faded": false
+    }
+   }
+  },
+  {
+   "key": "mfi",
+   "name": "Money flow returns from an extreme",
+   "kind": "turn",
+   "buys": "The money flow index rises back above 20.",
+   "cells": {
+    "5m": {
+     "n": 2792,
+     "r": -0.3345,
+     "older": -0.4099,
+     "faded": false
+    },
+    "15m": {
+     "n": 1588,
+     "r": -0.2043,
+     "older": -0.1339,
+     "faded": false
+    },
+    "1h": {
+     "n": 2835,
+     "r": -0.1183,
+     "older": -0.1122,
+     "faded": false
+    },
+    "4h": {
+     "n": 765,
+     "r": -0.05635,
+     "older": -0.08584,
+     "faded": false
+    },
+    "1d": {
+     "n": 412,
+     "r": -0.08535,
+     "older": -0.1486,
+     "faded": false
+    }
+   }
+  },
+  {
+   "key": "falsebreak",
+   "name": "False break of the 20-candle range",
+   "kind": "turn",
+   "buys": "The low goes below the lowest low of the 20 candles before, and the close is back above it.",
+   "cells": {
+    "5m": {
+     "n": 5857,
+     "r": -0.2764,
+     "older": -0.363,
+     "faded": false
+    },
+    "15m": {
+     "n": 3617,
+     "r": -0.2006,
+     "older": -0.1907,
+     "faded": false
+    },
+    "1h": {
+     "n": 5673,
+     "r": -0.07775,
+     "older": -0.09281,
+     "faded": false
+    },
+    "4h": {
+     "n": 1793,
+     "r": -0.02761,
+     "older": -0.04553,
+     "faded": false
+    },
+    "1d": {
+     "n": 1278,
+     "r": -0.0814,
+     "older": -0.1125,
+     "faded": false
+    }
+   }
+  },
+  {
+   "key": "sweep",
+   "name": "Yesterday's level is swept",
+   "kind": "turn",
+   "buys": "The price dips below yesterday's low and closes back above it.",
+   "cells": {
+    "5m": {
+     "n": 1092,
+     "r": -0.2796,
+     "older": -0.3716,
+     "faded": false
+    },
+    "15m": {
+     "n": 1138,
+     "r": -0.1762,
+     "older": -0.2043,
+     "faded": false
+    },
+    "1h": {
+     "n": 3633,
+     "r": -0.08534,
+     "older": -0.05828,
+     "faded": false
+    }
+   }
+  },
+  {
+   "key": "vwapfade",
+   "name": "Return from the outer VWAP band",
+   "kind": "turn",
+   "buys": "The close returns above the band two standard deviations below VWAP.",
+   "cells": {
+    "5m": {
+     "n": 1984,
+     "r": -0.3491,
+     "older": -0.3273,
+     "faded": false
+    },
+    "15m": {
+     "n": 1749,
+     "r": -0.1837,
+     "older": -0.1223,
+     "faded": false
+    },
+    "1h": {
+     "n": 3889,
+     "r": -0.07279,
+     "older": -0.07601,
+     "faded": false
+    }
+   }
+  },
+  {
+   "key": "shockfade",
+   "name": "Fade a giant candle",
+   "kind": "turn",
+   "buys": "A falling candle is three times as large as the average one.",
+   "cells": {
+    "5m": {
+     "n": 1320,
+     "r": -0.3144,
+     "older": -0.4654,
+     "faded": false
+    },
+    "15m": {
+     "n": 1022,
+     "r": -0.2095,
+     "older": -0.232,
+     "faded": false
+    },
+    "1h": {
+     "n": 1582,
+     "r": -0.1367,
+     "older": -0.1352,
+     "faded": false
+    },
+    "4h": {
+     "n": 459,
+     "r": -0.0754,
+     "older": -0.1943,
+     "faded": false
+    },
+    "1d": {
+     "n": 140,
+     "r": -0.08195,
+     "older": -0.1569,
+     "faded": false
+    }
+   }
+  },
+  {
+   "key": "divergence",
+   "name": "RSI divergence",
+   "kind": "turn",
+   "buys": "The price makes a lower low and RSI a higher one, five candles after the second low.",
+   "cells": {
+    "5m": {
+     "n": 1115,
+     "r": -0.2642,
+     "older": -0.3672,
+     "faded": false
+    },
+    "15m": {
+     "n": 681,
+     "r": -0.1705,
+     "older": -0.2004,
+     "faded": false
+    },
+    "1h": {
+     "n": 1098,
+     "r": -0.05887,
+     "older": -0.01377,
+     "faded": false
+    },
+    "4h": {
+     "n": 338,
+     "r": -0.1098,
+     "older": 0.0309,
+     "faded": false
+    },
+    "1d": {
+     "n": 254,
+     "r": -0.02917,
+     "older": -0.1505,
+     "faded": false
+    }
+   }
+  },
+  {
+   "key": "engulfing",
+   "name": "Engulfing candle at an extreme",
+   "kind": "turn",
+   "buys": "At a 20-candle low, a rising candle covers the whole body of the falling one before.",
+   "cells": {
+    "5m": {
+     "n": 2534,
+     "r": -0.3168,
+     "older": -0.3749,
+     "faded": false
+    },
+    "15m": {
+     "n": 1335,
+     "r": -0.2481,
+     "older": -0.1939,
+     "faded": false
+    },
+    "1h": {
+     "n": 2107,
+     "r": -0.09868,
+     "older": -0.1095,
+     "faded": false
+    },
+    "4h": {
+     "n": 633,
+     "r": -0.05937,
+     "older": 0.04279,
+     "faded": false
+    },
+    "1d": {
+     "n": 378,
+     "r": -0.009905,
+     "older": -0.09075,
+     "faded": false
+    }
+   }
+  },
+  {
+   "key": "pin",
+   "name": "Pin bar at an extreme",
+   "kind": "turn",
+   "buys": "At a 20-candle low, the lower wick makes up two thirds of the candle.",
+   "cells": {
+    "5m": {
+     "n": 2178,
+     "r": -0.3342,
+     "older": -0.4052,
+     "faded": false
+    },
+    "15m": {
+     "n": 1287,
+     "r": -0.2741,
+     "older": -0.2325,
+     "faded": false
+    },
+    "1h": {
+     "n": 1762,
+     "r": -0.1029,
+     "older": -0.09622,
+     "faded": false
+    },
+    "4h": {
+     "n": 524,
+     "r": -0.0819,
+     "older": -0.1008,
+     "faded": false
+    },
+    "1d": {
+     "n": 272,
+     "r": -0.07463,
+     "older": -0.174,
+     "faded": false
+    }
+   }
+  },
+  {
+   "key": "absorption",
+   "name": "Hurried selling is absorbed",
+   "kind": "turn",
+   "buys": "Sellers were in an unusual hurry, and the candle still closed higher.",
+   "cells": {
+    "5m": {
+     "n": 312,
+     "r": -0.4337,
+     "older": -0.6614,
+     "faded": false
+    },
+    "15m": {
+     "n": 168,
+     "r": -0.307,
+     "older": -0.2215,
+     "faded": false
+    },
+    "1h": {
+     "n": 153,
+     "r": -0.06714,
+     "older": -0.05631,
+     "faded": false
+    },
+    "4h": {
+     "n": 32,
+     "r": -0.06823,
+     "older": -0.01703,
+     "faded": false
+    }
+   }
+  },
+  {
+   "key": "overnight",
+   "name": "Stock indices overnight",
+   "kind": "calendar",
+   "buys": "Buy when the New York session closes at 16:00, sell the next morning.",
+   "cells": {
+    "1h": {
+     "n": 496,
+     "r": -0.0062,
+     "older": 0.0134,
+     "faded": false
+    }
+   }
+  },
+  {
+   "key": "month",
+   "name": "Turn of the month",
+   "kind": "calendar",
+   "buys": "Buy one trading day before the last one of the month and hold for four days.",
+   "cells": {
+    "1d": {
+     "n": 753,
+     "r": 0.007797,
+     "older": 0.03271,
+     "faded": false
+    }
+   }
+  }
+ ]
+}

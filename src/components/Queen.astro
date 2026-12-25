@@ -1,0 +1,18 @@
+---
+/** The mark: an 8 x 8 board and the queen's eight moves from one square. */
+import { INK } from '../lib/site';
+interface Props { size: number; color?: string; fill?: string; sw?: number }
+const { size, color = INK, fill, sw = 1.6 } = Astro.props;
+const c = size / 8;
+const [qx, qy] = [2.5 * c, 3.5 * c];
+const f = (n: number) => n.toFixed(2);
+const rays = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]].map(([dx, dy]) => {
+  const tx = dx ? (dx > 0 ? size - qx : qx) : Infinity;
+  const ty = dy ? (dy > 0 ? size - qy : qy) : Infinity;
+  const t = Math.min(tx, ty);
+  return [f(qx + dx * t), f(qy + dy * t)];
+});
+---
+<rect x={sw / 2} y={sw / 2} width={size - sw} height={size - sw} fill="none" stroke={color} stroke-width={sw} />
+{rays.map(([x, y]) => <line x1={f(qx)} y1={f(qy)} x2={x} y2={y} stroke={color} stroke-width={sw} />)}
+<rect x={f(qx - c * 0.36)} y={f(qy - c * 0.36)} width={f(c * 0.72)} height={f(c * 0.72)} fill={fill ?? color} />

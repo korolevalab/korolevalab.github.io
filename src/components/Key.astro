@@ -1,0 +1,5 @@
+---
+/** Three figures that carry the argument. */
+interface Props { items: [value: string, text: string][] }
+---
+<div class="key">{Astro.props.items.map(([b, t]) => <div><b>{b}</b><span>{t}</span></div>)}</div>

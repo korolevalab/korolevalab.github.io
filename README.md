@@ -1,0 +1,45 @@
+# korolevalab.com
+
+The site of Koroleva Lab: the products Gotha and Luft, the blog and the calendar of market dates. Built with Astro and served by GitHub Pages.
+
+```bash
+npm ci
+npm run dev      # http://localhost:4321, shows drafts as well
+npm run build    # checks the types and writes dist/
+```
+
+A push to `main` builds the site and publishes it (`.github/workflows/deploy.yml`). The source of GitHub Pages in the repository settings has to be "GitHub Actions".
+
+## Add a post
+
+1. Create `src/content/blog/<address>.mdx`. The file name becomes the address: `/blog/<address>/`.
+
+   ```yaml
+   ---
+   title: "The heading on the page"
+   search: "The title in search results, up to 45 characters"
+   summary: "One or two sentences, 70 to 165 characters. They appear under the heading and in search results."
+   topic: "Due diligence"   # or "Trading risk", "Testing strategies"
+   date: "2027-01-15"
+   sources:
+     - "Author (year). <i>Title</i>. <a href=\"https://…\">host</a>"
+   draft: true              # remove it to publish
+   ---
+   ```
+
+2. Draw its picture for links in messages: `uv run --with playwright python python/cards.py`. The build stops if the picture is missing.
+3. The blog page, the home page, the RSS feed and the sitemap pick the post up by themselves.
+
+## Where things are
+
+| What | Where |
+|---|---|
+| Colours and all styles | `src/styles/global.css` |
+| Name, address, menu | `src/lib/site.ts` |
+| Data for search engines | `src/lib/schema.ts` |
+| Registries and lists Gotha reads | `src/data/registries.json` |
+| Results of the tested setups | `src/data/setups.json`, written by `python/setups.py` from a checkout of Luft |
+| Dates for 2027 | `src/data/schedules.json`; `asOf` is the day they were last compared with the official pages |
+| Prices and forecasts of the demo on `/luft/` | `src/data/luft-demo.json`, written by `python/luft_demo.py` from a checkout of Luft |
+| The copy of Gotha in `/gotha/demo/` | `public/gotha/demo`, written by `python/gotha_demo.py` from a running Gotha that holds invented records only |
+| Charts of the first post | `npm run data` |

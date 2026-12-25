@@ -1,0 +1,7 @@
+---
+/** `num` holds the indexes of numeric columns, right-aligned. Cells may contain HTML. */
+interface Props { head: string[]; rows: string[][]; num?: number[] }
+const { head, rows, num = [] } = Astro.props;
+const cls = (i: number) => (num.includes(i) ? 'n' : undefined);
+---
+<div class="tablewrap"><table class="tbl md"><thead><tr>{head.map((h, i) => <th class={cls(i)}>{h}</th>)}</tr></thead><tbody>{rows.map((r) => <tr>{r.map((c, i) => <td class={cls(i)} set:html={c} />)}</tr>)}</tbody></table></div>
