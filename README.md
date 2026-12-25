@@ -49,4 +49,5 @@ A push to `main` builds the site and publishes it (`.github/workflows/deploy.yml
 | Numbers of the post on ownership registers by country | `src/generated/registers.json`, written by `python/registers.py` from the open register of Latvia |
 | Numbers of the post on TradingView's backtest | `src/generated/backtest.json`, written by `python/backtest.py` from a checkout of Luft |
 | Numbers of the post on the ATR stop | `src/generated/atr-stop.json`, written by `python/atr_stop.py` from a checkout of Luft |
+| Numbers of the post on Maltego alternatives | `src/generated/osint-tools.json`, written by `python/osint_tools.py` from the public code on GitHub |
 | Numbers of the post on companies in the UAE | `src/generated/uae.json`, written by `python/uae.py` from the LEI index and the sanctions lists that Gotha has downloaded |

@@ -1,0 +1,152 @@
+---
+title: "Maltego alternatives, sorted by the job you need done"
+search: "Maltego alternatives"
+summary: "Prices of Maltego in 2026, the free tools that replace parts of it, how current their code is, and the paid ones. One of the tools is ours, with its gaps listed."
+topic: "Due diligence"
+date: "2026-12-25"
+sources:
+  - "Source code and release dates of Flowsint, OGI, SpiderFoot, theHarvester, Recon-ng, Gephi, Maigret and Sherlock on GitHub, read on 25 December 2026. Counted for this post."
+  - "Maltego. <i>Pricing</i>, plans and credits. <a href=\"https://www.maltego.com/pricing/\">maltego.com</a>"
+  - "Maltego. <i>What is Maltego Graph Community Edition (CE)?</i> Limits of the free plan, 20 February 2026. <a href=\"https://docs.maltego.com/en/support/solutions/articles/15000018947-what-is-maltego-graph-community-edition-ce-\">docs.maltego.com</a>"
+  - "Maltego. <i>FAQ</i> and <i>Release notes for Maltego Graph (Desktop)</i>. Commercial use of the free edition and the plans no longer sold. <a href=\"https://www.maltego.com/maltego-faq/\">maltego.com</a>, <a href=\"https://support.maltego.com/en/support/solutions/articles/15000053036-release-notes-for-maltego-graph-desktop-\">support.maltego.com</a>"
+  - "Intel 471. <i>Intel 471 Acquires SpiderFoot</i>, 2 November 2022. <a href=\"https://www.intel471.com/blog/intel-471-acquires-spiderfoot\">intel471.com</a>"
+  - "Price pages: <a href=\"https://lampyre.io/pricing/\">Lampyre</a>, <a href=\"https://www.osint.industries/pricing\">OSINT Industries</a>, <a href=\"https://linkurious.com/pricing/\">Linkurious</a>, <a href=\"https://hunch.ly/pricing\">Hunchly</a>, <a href=\"https://www.flowsint.io/en/pricing\">Flowsint</a>. Read on 25 December 2026."
+---
+
+import Key from '../../components/Key.astro';
+import Table from '../../components/Table.astro';
+import { longDate } from '../../lib/dates';
+import d from '../../generated/osint-tools.json';
+
+{/* Every number about the open-source tools comes from python/osint_tools.py. */}
+
+export const n0 = (x) => x.toLocaleString('en');
+export const link = (url, name) => `<a href="${url}">${name}</a>`;
+export const when = (date) => new Date(date).toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+
+Maltego draws a network and fills it with lookups, so the right alternative depends on the half you use. For a graph with lookups, take Flowsint. For an automatic scan of a domain, SpiderFoot. For drawing data you already have,
+Gephi. All three are free.
+
+If the price brought you here, look at Maltego's own free plan first. Commercial use has been allowed since August 2024.
+
+One of the tools below, Gotha, is ours. It checks companies and people, and it does not replace Maltego for mapping servers and
+domains. Its gaps are listed next to its strengths.
+
+<Key items={[
+  ['€3,000 a year', "Maltego's first paid plan"],
+  [`${d.spiderfoot.keys} of ${d.spiderfoot.modules}`, 'SpiderFoot modules that take an API key'],
+  [when(d.spiderfoot.release[1]), "SpiderFoot's last release"],
+]} />
+
+## What Maltego costs in 2026
+
+<Table head={['Plan', 'Price', 'Credits a month']} num={[2]}
+  rows={[
+    ['Basic', 'Free, with registration', '200'],
+    ['Entry', '€3,000 a year, for vetted users', '10,000'],
+    ['Professional', '€7,500 a year per seat, up to 5 users', '20,000 or 40,000'],
+    ['Enterprise', 'On request', 'By agreement'],
+  ]} />
+
+Credits pay for Maltego's own data. How many a single lookup takes is shown only after signing in. Entry and Professional include Hunchly,
+the tool that keeps copies of the pages you visit, which costs €149 a year on its own.
+
+The free plan includes the desktop program. It returns up to 24 results per lookup and holds up to 10,000 entities on a graph, and it
+exports to PDF, images and tables. Holders of an official government or organisation address can apply for 1,000 credits. Registration is closed
+in some countries, which Maltego does not name.
+
+Pages that quote about $999 a year describe the old Pro plan. Maltego stopped selling it in May 2024.
+
+## Which Maltego alternative for which job
+
+<Table head={['Job', 'Tool', 'Price']}
+  rows={[
+    ['A graph with lookups', `${link('https://github.com/flowsint/flowsint', 'Flowsint')}, ${link('https://github.com/khashashin/ogi', 'OpenGraph Intel (OGI)')}`, 'Free, open source'],
+    ['An automatic scan of a domain', `${link('https://github.com/smicallef/spiderfoot', 'SpiderFoot')}, ${link('https://github.com/laramies/theHarvester', 'theHarvester')}`, 'Free, open source'],
+    ['Drawing and measuring a network', link('https://gephi.org/', 'Gephi'), 'Free, open source'],
+    ['Accounts behind a username', `${link('https://github.com/soxoj/maigret', 'Maigret')}, ${link('https://github.com/sherlock-project/sherlock', 'Sherlock')}`, 'Free, open source'],
+    ['Accounts behind an e-mail or phone number', link('https://www.osint.industries/', 'OSINT Industries'), '£19 to £99 a month'],
+    ['A background check of a company or person', '<a href="/gotha/">Gotha</a>, our own', 'Access on request'],
+    ['Searching large sets of documents', link('https://openaleph.org/', 'OpenAleph'), 'Free, open source'],
+    ['Case work in police and large teams', `${link('https://i2group.com/solutions/i2-analysts-notebook', "i2 Analyst's Notebook")}, ${link('https://sociallinks.io/products/sl-crimewall', 'SL Crimewall')}, ${link('https://blackdotsolutions.com/videris/', 'Videris')}`, 'On request'],
+  ]} />
+
+## How current the open-source tools are
+
+Lists of alternatives rarely say whether a tool is still being worked on. We read the source code of five of them and counted what they
+contain. A module, enricher or transform is one kind of lookup. Many ask for a key from the service behind them, and some of those services
+charge for it.
+
+<Table head={['Tool', 'Last release', 'Lookups', 'Ask for a key']} num={[2, 3]}
+  rows={[
+    ['Flowsint', when(d.flowsint.release[1]), n0(d.flowsint.modules), n0(d.flowsint.keys)],
+    ['OGI, with its hub', when(d.ogi.release[1]), n0(d.ogi.modules), n0(d.ogi.keys)],
+    ['theHarvester', when(d.harvester.release[1]), n0(d.harvester.modules), n0(d.harvester.keys)],
+    ['SpiderFoot', when(d.spiderfoot.release[1]), n0(d.spiderfoot.modules), n0(d.spiderfoot.keys)],
+    ['Recon-ng', `No releases, newest module ${when(d.recon.newest)}`, n0(d.recon.modules), n0(d.recon.keys)],
+  ]} />
+
+**SpiderFoot** is on almost every list of alternatives, and it still has the most lookups. The company behind it was bought by Intel 471 in November
+2022. The last change to the main version dates from {longDate(d.spiderfoot.commit)}, and {d.spiderfoot.open} issues and proposed changes are open.
+Of {d.spiderfoot.asked} modules that ask a named web service, {d.spiderfoot.gone.length} ask one whose address no longer exists: {d.spiderfoot.gone.slice(0, -1).join(', ')} and {d.spiderfoot.gone.at(-1)}. More may have
+changed their interface since. A fork called spiderfoot-ng was published in June 2026 and has one maintainer. We have not tried it.
+
+**Flowsint** is the closest in the way it works. You put a domain, a person or a wallet on a canvas and start a lookup from there. The open-source
+version runs in Docker on your own machine, and its authors describe it as early development. Next to it there is now a free desktop
+app that keeps the graph on your computer and sends the lookups to Flowsint's servers, where the first ten are free.
+
+**OGI** is younger and smaller, with {n0(d.ogi.stars)} stars on GitHub against {n0(d.flowsint.stars)} for Flowsint. According to its documentation it opens Maltego's own files (MTGX), so an
+old graph can move over.
+
+**Gephi** collects nothing. It lays out large networks and computes who is central in them and which groups they fall into. Its last
+release is from {longDate(d.gephi.release[1])}.
+
+## Paid alternatives with a published price
+
+<Table head={['Tool', 'What it does', 'Price']}
+  rows={[
+    ['Lampyre', 'Lookups and a graph on the desktop', '$807 a year for one device, small packages from $8 a month'],
+    ['OSINT Industries', 'Lookups by e-mail, phone, username and wallet, no graph', '£19 to £99 a month, for 30 to 300 credits'],
+    ['Linkurious', 'A graph over a database you already run', '€490 a month per user'],
+  ]} />
+
+i2, SL Crimewall and Videris show no price and offer a demo. They are sold to agencies, banks and large companies.
+
+## Company checks are the weak spot of the free tools
+
+If you came to Maltego to find out who is behind a company, most of this page will not help. Among the lookups we counted, SpiderFoot
+has two for company data, OpenCorporates and the global LEI index. Flowsint has two for the French register. We found none in OGI, theHarvester or
+Recon-ng. Maltego itself lists OpenCorporates and Orbis among its data sources, and it does not say on those pages what they cost.
+
+This is the job we built Gotha for.
+
+- It asks the company registries of 19 countries and territories directly and compares names with six sanctions lists. [The full list](/gotha/sources/) is public.
+- It adds court opinions, public contracts, lobbying registers, the offshore leaks that journalists have published, and the press.
+- Every fact carries its source and a dated copy of the page. People with the same name are kept apart, and doubtful matches are put to you as a question.
+- Records stay on your computer. The result is a report you can print, with a network and a map of the records behind it.
+
+## What Gotha does not do
+
+- **No infrastructure mapping.** It checks a single domain or IP address. It does not walk from server to server on a canvas, which is the core of Maltego.
+- **No marketplace.** There are no connectors for commercial threat data and no way to plug in your own.
+- **No teamwork.** It runs for one person on one Mac.
+- **No import of Maltego graphs.**
+- **No leaked passwords or contacts, no home addresses.** They are blocked in the code. If your work needs them, use another tool.
+- **No instant download.** Access is on request, and reading the press takes a language model that you pay for separately.
+
+You can judge the output without asking us. The [demo](/gotha/demo/) opens the file of an invented company in the browser.
+
+## When to stay with Maltego
+
+Stay if you investigate infrastructure and threats, if your team already pays for data that plugs into Maltego, or if several analysts
+have to work on one graph at the same time. The free edition covers the last point too, since it can share a graph in real time. For
+occasional work, try the free plan together with one of the open-source tools above before paying for either.
+
+For a company check without any special software, start with the registers themselves. We described how to [find the owner of a company](/blog/how-to-find-out-who-owns-a-company/)
+and [which countries still show owners](/blog/beneficial-ownership-register-by-country/).
+
+## How we compared
+
+Prices, limits and plans come from the vendors' own pages on {longDate(d.asOf)}. The counts come from the public source code of the same day.
+A service counts as gone when three public name servers know no address for it. We did not run the tools against each other, so this page says
+nothing about which one finds more. Epieos is missing because its site did not let us read the prices. None of the links pays us anything.
