@@ -1,0 +1,148 @@
+---
+title: "Is a TradingView backtest accurate? We fed its rules a coin flip"
+search: "Is TradingView backtesting accurate?"
+summary: "The strategy tester guesses how the price moved inside a candle. We rebuilt its rules and measured what trailing stops, repainting and Heikin Ashi do to a result."
+topic: "Testing strategies"
+date: "2026-12-25"
+sources:
+  - "TradingView. <i>Pine Script User Manual</i>: <a href=\"https://www.tradingview.com/pine-script-docs/concepts/strategies/\">Strategies</a> (broker emulator, trailing stops, commission, slippage), <a href=\"https://www.tradingview.com/pine-script-docs/concepts/repainting/\">Repainting</a>, <a href=\"https://www.tradingview.com/pine-script-docs/concepts/alerts/\">Alerts</a> and <a href=\"https://www.tradingview.com/pine-script-docs/concepts/other-timeframes-and-data/\">Other timeframes and data</a>"
+  - "TradingView Help Center. <a href=\"https://www.tradingview.com/support/solutions/43000786180-detalization-and-execution/\"><i>Detalization and execution</i></a> and <a href=\"https://www.tradingview.com/support/solutions/43000628599-strategy-properties/\"><i>Strategy properties</i></a>"
+  - "Prices: Yahoo Finance (front contracts of NQ and ES, five-minute candles, 15 October to 24 December 2026) and Binance (Bitcoin perpetual, five-minute candles of one year and one-minute candles from 5 to 25 December 2026). One wrong candle of Yahoo, on 30 October, was left out. All results were computed for this post."
+---
+
+import Key from '../../components/Key.astro';
+import Table from '../../components/Table.astro';
+import d from '../../generated/backtest.json';
+
+{/* Every number computed for this post comes from python/backtest.py. */}
+
+export const big = (x) => x.toLocaleString('en');
+export const signed = (x) => `${x < 0 ? '−' : '+'}${Math.abs(x)}`;
+export const at = (m, minutes) => { const x = d.coin[m].by.find((b) => b.minutes === minutes); return x ? signed(x.mean) : ''; };
+export const nq = d.coin.NQ;
+export const hour = nq.by[0].mean;
+export const hourly = d.bracket.filter((b) => b.minutes === 60);
+export const quarter = d.bracket.filter((b) => b.minutes === 15);
+export const side = (x) => [big(x.trades), `${x.won}%`, signed(x.mean)];
+
+It depends on where the trade happens. If the script decides at the close of a candle, enters at the next open and is charged fees and slippage,
+the test is close to what the prices allowed. Whatever happens inside a candle is a guess. A script that knows the future or trades on
+Heikin Ashi candles gets results nobody could have had.
+
+We took the rules from TradingView's documentation, rebuilt them and held them against finer prices.
+
+<Key items={[
+  [`${signed(hour)}`, `NQ points a trade for a coin flip with a trailing stop, on hourly candles under the default rules`],
+  [`${hourly[0].right}%`, `of the time the tester named the right exit when stop and target lay in the same hourly candle`],
+  [`${d.vanish.high.futures[1]}%`, 'of the breakouts seen during an hourly candle in NQ and ES were gone at its close'],
+]} />
+
+## What the tester sees
+
+A finished candle holds four prices. The tester does not know in which order the high and the low were made, so it follows a rule. If the
+open is closer to the high, the price went to the high first and then to the low. Otherwise it went to the low first. Between these four points
+the price moves in a straight line, and every price on the way counts as traded.
+
+For an entry at the open this changes nothing. For stops, targets and trailing stops it decides the result.
+
+## A coin flip that makes money
+
+At every full hour we bought and sold one NQ contract and gave both trades a trailing stop of {nq.distance} points. The average of the two is what
+somebody gets who flips a coin. Before costs that is nothing, so whatever the test shows above zero is its own error.
+
+<Table head={['Prices inside the hour', 'NQ, points', 'ES, points', 'Bitcoin, $']} num={[1, 2, 3]} rows={[
+  ['Default, 4 prices', at('NQ', 60), at('ES', 60), at('BTC', 60)],
+  ['10-minute candles', at('NQ', 10), at('ES', 10), at('BTC', 10)],
+  ['5-minute candles', at('NQ', 5), at('ES', 5), at('BTC', 5)],
+  ['1-minute candles', '', '', at('BTC', 1)],
+]} />
+
+The trailing stops are {nq.distance} points in NQ, {d.coin.ES.distance} in ES and ${d.coin.BTC.distance} in Bitcoin. Each column holds the same trades in every row, {big(nq.trades)} of them in NQ. On hourly candles
+the coin earned {hour} points a trade there, or ${Math.round(hour * 20)} with one contract. The finer the prices, the less is left, and with one-minute candles in Bitcoin it is
+almost gone.
+
+The straight line is to blame. On its way from the low to the high the price never falls back, so the trailing stop follows it to the
+top and sells {nq.distance} points below. The real price falls back many times and gets stopped early. The typical hourly candle in NQ was {Math.round(nq.candle)} points long, six times the
+distance of the stop.
+
+The row with 10-minute candles is what TradingView uses for an hourly chart if you switch the bar detalization to High, which needs a Premium plan. It
+halves the error and does not remove it.
+
+## Stop and target in the same candle
+
+If one candle reaches both the stop and the target, the tester has to choose. We looked up in the five-minute prices which one came first.
+
+<Table head={['Stop and target, NQ points', 'Both hit, hourly', 'Tester right', 'Both hit, 15 min', 'Tester right']} num={[1, 2, 3, 4]}
+  rows={hourly.map((b, i) => [`${b.stop} / ${b.target}`, `${b.both}%`, `${b.right}%`, `${quarter[i].both}%`, `${quarter[i].right}%`])} />
+
+With a stop of {hourly[0].stop} points on an hourly chart, almost every second trade had both levels in its first candle, and the tester chose correctly in {hourly[0].right} of
+100 such cases. Writing down a loss every time would have been right in {hourly[0].stopped}.
+
+The way out is distance. With a stop of {quarter[2].stop} points on 15-minute candles only {quarter[2].both} trade in 100 had both levels in its first candle.
+
+## Repainting, the harmless kind and the other
+
+TradingView calls it repainting when a script behaves differently on old candles and on live ones, and estimates that this holds for more than 95% of all indicators. Most of it is ordinary. An
+RSI moves with every tick until its candle closes, and only the last value stays on the chart.
+
+What this means for a signal can be counted. We read three signals every five minutes while an hourly candle was still forming, and once more at its close.
+
+<Table head={['Signal on hourly candles', 'Gone at the close, NQ and ES', 'Gone at the close, Bitcoin']} num={[1, 2]} rows={[
+  ['EMA 9 crosses EMA 21', `${d.vanish.cross.futures[1]}%`, `${d.vanish.cross.BTC[1]}%`],
+  ['RSI(14) comes back over 30 or under 70', `${d.vanish.rsi.futures[1]}%`, `${d.vanish.rsi.BTC[1]}%`],
+  ['Price leaves the range of 20 candles', `${d.vanish.high.futures[1]}%`, `${d.vanish.high.BTC[1]}%`],
+]} />
+
+A strategy with default settings acts at the close, so its backtest contains only the signals that stayed. If you act on the arrow while the candle is
+still open, you also take the other third. Set the alert to "Once Per Bar Close" and the two agree.
+
+The setting to avoid is `calc_on_every_tick`. It lets a strategy trade inside live candles. After a reload the same candles count as
+finished, the ticks inside them are gone, and the trades can come out differently.
+
+## Scripts that know the future
+
+Two mistakes produce the curves that look too good. We gave each a simple rule and traded it twice, once with the mistake and once without.
+
+<Table head={['Rule', 'Market', 'Trades', 'Won', 'Points a trade']} num={[2, 3, 4]} rows={[
+  ['Hour above its average, known early', 'NQ', ...side(d.leak.NQ.knows)],
+  ['The same, known at the close', 'NQ', ...side(d.leak.NQ.honest)],
+  ['Hour above its average, known early', 'ES', ...side(d.leak.ES.knows)],
+  ['The same, known at the close', 'ES', ...side(d.leak.ES.honest)],
+  ['Heikin Ashi colour, its own prices', 'NQ', ...side(d.heikin.NQ.made)],
+  ['The same, real prices', 'NQ', ...side(d.heikin.NQ.real)],
+  ['Heikin Ashi colour, its own prices', 'ES', ...side(d.heikin.ES.made)],
+  ['The same, real prices', 'ES', ...side(d.heikin.ES.real)],
+]} />
+
+**The longer timeframe.** The first rule runs on five-minute candles and is long while the hourly close stands above its 20-hour average. If the script asks
+for the hour with `barmerge.lookahead_on` and without the offset `[1]`, it gets the close of the hour at the beginning of that hour. It then wins {d.leak.NQ.knows.won} trades of 100 in NQ. With the
+close known only when the hour is over, it wins {d.leak.NQ.honest.won} and loses money. TradingView does not allow such scripts to be published. That does not help
+with the ones that are sent around privately.
+
+**Heikin Ashi.** These candles are averages. On such a chart the tester fills orders at the averaged prices by default, and nobody ever traded those. Going long when the 15-minute candle turns up and short when it turns down made {d.heikin.NQ.made.mean} points a trade in
+NQ. At the real opening prices of the same candles it lost {Math.abs(d.heikin.NQ.real.mean)}. In the properties, set the Heikin Ashi mode to "Standard bars".
+
+## Costs are zero until you enter them
+
+Commission and slippage are both zero by default. For one NQ contract, $4.50 for the round trip and one tick on each side come to ${d.cost.NQ.toFixed(2)}. A strategy
+with 500 trades owes ${big(500 * d.cost.NQ)} that its curve does not show.
+
+Limit orders are treated kindly as well. They count as filled as soon as the price touches them, although in the market others stood in the queue before you. The
+properties have an option that asks for one tick beyond.
+
+## How to check a strategy
+
+1. **Open its properties.** Look for the commission, the slippage, the execution of limit orders and the chart type.
+2. **Look at the exits.** With a trailing stop, or a stop smaller than a typical candle, repeat the test on a shorter timeframe or with High detail. A result that falls apart was made inside the candles.
+3. **Search the code.** `lookahead_on` without `[1]`, `calc_on_every_tick`, `calc_on_order_fills` and `process_orders_on_close` each need a reason.
+4. **Export the list of trades twice,** a week or two apart. Old trades that have moved or disappeared were rewritten. Only the very first ones may change by themselves, because the history on the chart starts later every day. This works for scripts whose code is hidden, too.
+5. **Look at the win rate next to the holding time.** Somebody who is right about the next candle nine times out of ten has seen it.
+6. **Count from today.** The past was known when the strategy was chosen. Trades that come after the first export were not. How many attempts a good past is worth is the subject of the post on the [deflated Sharpe ratio](/blog/deflated-sharpe-ratio/).
+
+## What we did not test
+
+We rebuilt the rules from the documentation and did not run these trades inside TradingView, whose prices come from another source. The
+futures cover ten weeks, so the honest lines of the last table say little about whether those two rules are any good. The size of the errors is another matter, because every pair holds the same signals.
+
+[Luft](/luft/) reads an exported list of trades and looks for these traces, from prices nobody traded to entries that knew the next candle. We tried it on {big(d.detector.honest)} honest lists of our own
+making, and none of them was accused of such a trace.

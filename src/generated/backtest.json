@@ -1,0 +1,256 @@
+{
+ "span": {
+  "NQ": [
+   "2026-10-15",
+   "2026-12-24"
+  ],
+  "ES": [
+   "2026-10-15",
+   "2026-12-24"
+  ],
+  "BTC": [
+   "2025-12-24",
+   "2026-12-24"
+  ],
+  "BTC, minutes": [
+   "2026-12-05",
+   "2026-12-25"
+  ]
+ },
+ "dropped": {
+  "NQ": 1,
+  "ES": 1,
+  "BTC": 0,
+  "BTC, minutes": 0
+ },
+ "coin": {
+  "NQ": {
+   "distance": 20,
+   "trades": 2244,
+   "candle": 119.5,
+   "by": [
+    {
+     "minutes": 60,
+     "mean": 21.1,
+     "won": 50
+    },
+    {
+     "minutes": 10,
+     "mean": 9.8,
+     "won": 46
+    },
+    {
+     "minutes": 5,
+     "mean": 6.6,
+     "won": 44
+    }
+   ]
+  },
+  "ES": {
+   "distance": 5,
+   "trades": 2248,
+   "candle": 19.0,
+   "by": [
+    {
+     "minutes": 60,
+     "mean": 3.3,
+     "won": 47
+    },
+    {
+     "minutes": 10,
+     "mean": 1.2,
+     "won": 41
+    },
+    {
+     "minutes": 5,
+     "mean": 0.6,
+     "won": 39
+    }
+   ]
+  },
+  "BTC": {
+   "distance": 100,
+   "trades": 1000,
+   "candle": 430.6,
+   "by": [
+    {
+     "minutes": 60,
+     "mean": 87.3,
+     "won": 49
+    },
+    {
+     "minutes": 10,
+     "mean": 30.5,
+     "won": 43
+    },
+    {
+     "minutes": 5,
+     "mean": 15.0,
+     "won": 39
+    },
+    {
+     "minutes": 1,
+     "mean": 3.9,
+     "won": 38
+    }
+   ]
+  }
+ },
+ "bracket": [
+  {
+   "minutes": 15,
+   "stop": 20,
+   "target": 30.0,
+   "both": 16,
+   "known": 958,
+   "right": 59,
+   "stopped": 60
+  },
+  {
+   "minutes": 15,
+   "stop": 40,
+   "target": 60.0,
+   "both": 3,
+   "known": 235,
+   "right": 65,
+   "stopped": 63
+  },
+  {
+   "minutes": 15,
+   "stop": 60,
+   "target": 90.0,
+   "both": 1,
+   "known": 75,
+   "right": 72,
+   "stopped": 67
+  },
+  {
+   "minutes": 60,
+   "stop": 20,
+   "target": 30.0,
+   "both": 48,
+   "known": 923,
+   "right": 55,
+   "stopped": 58
+  },
+  {
+   "minutes": 60,
+   "stop": 40,
+   "target": 60.0,
+   "both": 18,
+   "known": 383,
+   "right": 60,
+   "stopped": 60
+  },
+  {
+   "minutes": 60,
+   "stop": 60,
+   "target": 90.0,
+   "both": 7,
+   "known": 150,
+   "right": 64,
+   "stopped": 60
+  }
+ ],
+ "vanish": {
+  "cross": {
+   "futures": [
+    135,
+    30
+   ],
+   "BTC": [
+    554,
+    30
+   ]
+  },
+  "rsi": {
+   "futures": [
+    125,
+    42
+   ],
+   "BTC": [
+    420,
+    37
+   ]
+  },
+  "high": {
+   "futures": [
+    470,
+    36
+   ],
+   "BTC": [
+    1215,
+    40
+   ]
+  }
+ },
+ "leak": {
+  "NQ": {
+   "knows": {
+    "trades": 140,
+    "mean": 216.7,
+    "total": 30331,
+    "won": 92
+   },
+   "honest": {
+    "trades": 140,
+    "mean": -15.0,
+    "total": -2107,
+    "won": 18
+   }
+  },
+  "ES": {
+   "knows": {
+    "trades": 134,
+    "mean": 42.0,
+    "total": 5634,
+    "won": 93
+   },
+   "honest": {
+    "trades": 134,
+    "mean": 4.0,
+    "total": 540,
+    "won": 31
+   }
+  }
+ },
+ "heikin": {
+  "NQ": {
+   "minutes": 15,
+   "made": {
+    "trades": 1098,
+    "mean": 53.0,
+    "total": 58228,
+    "won": 67
+   },
+   "real": {
+    "trades": 1098,
+    "mean": -2.0,
+    "total": -2204,
+    "won": 35
+   }
+  },
+  "ES": {
+   "minutes": 15,
+   "made": {
+    "trades": 1110,
+    "mean": 8.9,
+    "total": 9894,
+    "won": 67
+   },
+   "real": {
+    "trades": 1110,
+    "mean": 0.1,
+    "total": 129,
+    "won": 36
+   }
+  }
+ },
+ "cost": {
+  "NQ": 14.5
+ },
+ "detector": {
+  "honest": 3933,
+  "accused": 0.0
+ }
+}
