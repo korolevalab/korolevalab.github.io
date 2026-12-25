@@ -1,0 +1,152 @@
+---
+title: "Apex and Topstep trailing drawdown: the same trades under three limits"
+search: "Apex vs Topstep trailing drawdown, tested"
+summary: "Three $50,000 evaluations give you $2,000 of room and move the limit in different ways. We ran 20,000 accounts through each of them on real NQ prices."
+topic: "Trading risk"
+date: "2026-12-25"
+sources:
+  - "Topstep Help Center. <a href=\"https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit\">Maximum Loss Limit</a>, <a href=\"https://help.topstep.com/en/articles/8284197-trading-combine-parameters\">Trading Combine parameters</a>, <a href=\"https://help.topstep.com/en/articles/8284208-consistency-at-topstep\">Consistency</a>."
+  - "Apex Trader Funding Help Center, end-of-day accounts. <a href=\"https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-drawdown-explained/\">Drawdown explained</a>, <a href=\"https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/\">evaluations</a>, <a href=\"https://apextraderfunding.com/help-center/additional-helpful-items/daily-loss-limit-explained/\">daily loss limit</a>."
+  - "Apex Trader Funding Help Center, intraday accounts. <a href=\"https://apextraderfunding.com/help-center/intraday-trailing-drawdown-accounts/intraday-trailing-drawdown-explained/\">Drawdown explained</a>, <a href=\"https://apextraderfunding.com/help-center/evaluation-accounts-ea/intraday-trailing-drawdown-evaluations/\">evaluations</a>, <a href=\"https://apextraderfunding.com/help-center/intraday-trailing-drawdown-accounts/intraday-trailing-drawdown-performance-accounts-pa/\">performance accounts</a>."
+  - "Prices: front contract of the E-mini Nasdaq 100 (NQ) from Yahoo Finance, every five minutes, 15 October to 23 December 2026. All results were computed for this post."
+---
+
+import Figure from '../../components/Figure.astro';
+import Key from '../../components/Key.astro';
+import Table from '../../components/Table.astro';
+import { longDate } from '../../lib/dates';
+import d from '../../generated/prop-limit.json';
+import account from '../../generated/prop-limit-account.svg?raw';
+
+{/* Every number computed for this post comes from python/prop_limit.py. */}
+
+export const n0 = (x) => Math.round(x).toLocaleString('en');
+export const usd = (x) => `$${n0(x)}`;
+export const main = d.edge[d.main];
+export const coin = d.coin[d.main];
+export const names = { topstep: 'Topstep', close: 'Apex, end of day', intraday: 'Apex, intraday' };
+export const fate = (r) => [n0(r.hit), n0(r.passed), String(100 - Math.round(r.hit) - Math.round(r.passed))];
+export const acc = d.by_account.edge;
+
+Topstep and Apex both sell a $50,000 evaluation in which you may lose $2,000 and have to earn $3,000. The $2,000 is measured from
+your best balance, and the firms disagree on what "best" means. Topstep looks at the balance at the end of the day. Apex
+sells one account that does the same and one that follows every open profit, minute by minute.
+
+We gave the same trades to all three. For a trader with a small advantage who trades {d.main} micro contracts of NQ, the intraday limit ended
+{n0(main.intraday.hit)} of 100 accounts, the two end-of-day limits {n0(main.close.hit)} and {n0(main.topstep.hit)}. The number of
+contracts changed the outcome far more than the choice of the firm.
+
+<Key items={[
+  [`${n0(main.intraday.hit)} of 100`, 'accounts ended by the intraday limit of Apex'],
+  [`${n0(main.topstep.hit)} of 100`, 'ended by the limit of Topstep, with the same trades'],
+  [`${n0(d.edge[1].topstep.passed)} against ${n0(d.edge[10].topstep.passed)}`, 'of 100 pass at Topstep with one micro contract and with ten'],
+]} />
+
+## What moves the limit
+
+<Table head={['$50,000 evaluation', 'Topstep', 'Apex, end of day', 'Apex, intraday']}
+  rows={[
+    ['Room at the start', '$2,000', '$2,000', '$2,000'],
+    ['Profit target', '$3,000', '$3,000', '$3,000'],
+    ['Limit follows', 'The best closing balance', 'The best closing balance', 'The best balance at any moment, with open profit'],
+    ['Stops rising at', '$50,000', '$53,000', '$53,000, on Tradovate never'],
+    ['Daily loss limit', 'Optional', '$1,000, ends only the day', 'None'],
+    ['Time', 'No deadline', '30 days', '30 days'],
+    ['Fastest pass', 'Two days', 'One day', 'One day'],
+  ]} />
+
+All three are checked at every moment, and open losses count. An end-of-day limit stands still during the day, but the
+account ends the second you touch it, even if the price turns a minute later.
+
+At Topstep the best day may bring at most 55% of the profit, or the target goes up. The $53,000 of Apex apply on Rithmic and WealthCharts.
+From time to time Topstep also sells accounts with a static limit that never moves.
+
+## The open profit that you pay for
+
+In a fresh account, buy one NQ contract and watch it go 75 points your way. You are $1,500 ahead. Then the price returns to your entry and you get out
+with nothing won and nothing lost.
+
+Under an end-of-day limit you still have $2,000 of room. Under the intraday limit you have $500, because the limit went
+up by $1,500 with the open profit and does not come down.
+
+Losing trades do this all the time. In our test half of the trades that ended at a 40-point stop had first been at least
+{n0(d.losers.median_best)} points ahead. When the account stands at its high, such a loss costs {40 + Math.round(d.losers.median_best)} points of room and not 40.
+
+<Figure title="One account, two limits" sub={`Simulated account with ${d.main} micro contracts of NQ, open profit and loss included`} svg={account}>
+  The intraday limit closes this account on day {d.drawing.closed_day} at {usd(d.drawing.closed_at)}, when it is {usd(d.drawing.closed_at - 50000)} ahead. Under the
+  end-of-day limit of Apex it lives on and passes on day {d.drawing.passed_day}. In our test {n0(main.saved.hit_intraday_not_close)} of 100 accounts were ended by the first limit and not by the second.
+</Figure>
+
+## How often does an account hit the limit?
+
+We tested two traders. One tosses a coin for every trade. The other has a small advantage and earns 0.10 R a trade after costs, a tenth of
+the money at risk. Both risk 40 points to win 60, up to three times a day, with {d.main} micro contracts. That is {usd(80 * d.main)} at risk in every trade.
+
+<Table head={['Of 100 accounts', 'Hit the limit', 'Passed', 'Ran out of time']} num={[1, 2, 3]}
+  rows={[...Object.keys(names).map((k) => [`Small advantage, ${names[k]}`, ...fate(main[k])]), ...Object.keys(names).map((k) => [`Coin, ${names[k]}`, ...fate(coin[k])])]} />
+
+Between the two accounts of Apex, the intraday limit costs the better trader {n0(main.close.passed - main.intraday.passed)} passes in 100. It costs
+the coin {n0(coin.close.passed - coin.intraday.passed)}.
+
+The coin still passes {n0(coin.topstep.passed)} times out of 100 at Topstep. Whoever has passed one evaluation has shown little about the method, and
+whoever has failed one has shown little too.
+
+## The size decides more than the firm
+
+The same trader with the same small advantage, and only the number of contracts changes. The table shows how many accounts pass.
+
+<Table head={['Micro contracts', 'At risk', 'Topstep', 'Apex, end of day', 'Apex, intraday']} num={[1, 2, 3, 4]}
+  rows={Object.keys(d.edge).map((k) => [k, usd(80 * k), ...Object.keys(names).map((r) => `${n0(d.edge[k][r].passed)}%`)])} />
+
+At Topstep the smallest size wins, because an advantage needs many trades to show and nothing hurries you. The price is patience. With
+one micro contract half of the passes took longer than {d.edge[1].topstep.day_passed} trading days, and the subscription runs on for all of them. With two it was {d.edge[2].topstep.day_passed} days.
+
+At Apex the 30 days turn this around. One or two micro contracts seldom reach $3,000 in that time, and the account simply expires. The best
+size in the table is four, or six under the end-of-day limit, and at both more than half of the accounts end at the limit. With ten contracts
+Apex's end-of-day account overtakes Topstep, where one very good day only raises the target.
+
+Ten micro contracts are one NQ contract. A 40-point stop then costs $800, and three losing trades use up the $2,000. At 9:30 noise alone reaches such a stop
+within 15 minutes [in 70 of 100 cases](/blog/best-time-to-trade-nq-es-futures/).
+
+## A bigger account is a harder test
+
+The label grows faster than the room. The $50,000 account asks you to earn 1.5 times what you may lose. The $150,000 account of Apex asks for 2.25 times.
+We kept the share of the room at risk the same, 16% in every trade, and counted the passes of the better trader.
+
+<Table head={['Account', 'Room', 'Target', 'Ratio', 'End of day', 'Intraday']} num={[1, 2, 3, 4, 5]}
+  rows={[...Object.entries(acc.topstep).map(([k, v]) => [`Topstep $${k}`, usd(v.limit), usd(v.target), (v.target / v.limit).toFixed(2), `${n0(v.topstep.passed)}%`, '–']),
+    ...Object.entries(acc.apex).map(([k, v]) => [`Apex $${k}`, usd(v.limit), usd(v.target), (v.target / v.limit).toFixed(2), `${n0(v['apex-close'].passed)}%`, `${n0(v['apex-intraday'].passed)}%`])]} />
+
+For the coin there is a formula. If the limit follows every open profit and nothing costs anything, the chance to pass is e to the power of minus the target divided by
+the room. That gives {d.theory.trailing.toFixed(0)}% for the $50,000 account and 11% for the $150,000 account of Apex. With a limit that never
+moves the $50,000 account would pass in {n0(d.theory.static)}% of cases.
+
+## After you pass
+
+- **Topstep** starts the funded account at $0 with the limit at minus $2,000. Once a day ends with $2,000 or more, the limit stays at $0 for good. After the first payout it is $0 in any case.
+- **Apex** lets the limit of a $50,000 performance account rise to $50,100, where it stays. In the intraday version it gets there when the balance touches $52,100, open profit included.
+- **A payout is taken from your room.** With $4,000 in a Topstep account and the limit at $0 you may lose $4,000. Withdraw $2,000 and you may lose $2,000.
+
+## Before you pay for an evaluation
+
+1. Divide the room by the loss of one trade at your stop, fees included. Our {d.main} micro contracts left room for {Math.floor(2000 / (82.2 * d.main))} losing trades, and {n0(main.topstep.hit)} of 100 accounts at Topstep hit the limit. One contract left room for {Math.floor(2000 / 82.2)}, and {n0(d.edge[1].topstep.hit)} did.
+2. Check whether open profit moves the limit. If it does, a wide target and a trade held through pullbacks cost you room even when you win.
+3. Compare the target with the room, and ignore the size on the label.
+4. Count the days. If your usual size cannot earn the target in the time allowed, a larger size will bring you to the limit sooner.
+
+## How this was measured
+
+Each account was put together from whole trading days drawn at random out of {d.days} sessions of NQ between {longDate(d.from)} and {longDate(d.to)}. Entries fall at random
+between 9:30 a.m. and 3 p.m. in New York, and every trade is closed by 3:55 p.m. We charged $1.20 in fees for a micro contract, one tick of slippage on each
+market order and two on a stop. The advantage was built in by giving a part of the trades the better side. There are {n0(d.accounts)} accounts in every
+row, and all rules see the same trades. Thirty calendar days count as 21 trading days, and an account at Topstep was followed for up to 250.
+
+Inside a five-minute candle the order of the high and the low is unknown. If it always favours the trader or never does, the intraday limit ends {n0(d.checks.peak.edge.intraday.hit)} to {n0(d.checks.dip.edge.intraday.hit)} of 100
+accounts, and its distance to the end-of-day limit of Apex stays at {n0(d.checks.dip.edge.intraday.hit - d.checks.dip.edge.close.hit)} to {n0(d.checks.peak.edge.intraday.hit - d.checks.peak.edge.close.hit)}.
+
+The simulated trader never gets angry, never doubles up and never skips a day. Another stop, another target or another market will move every number here.
+The rules are those we found in the help centers in December 2026. Both firms change them often, so read the current page before you pay. We have no
+connection to either firm. These are figures about the past and no advice to buy or sell.
+
+[Luft](/luft/) counts the room you have left, with a limit that stands still, follows your closing balance or follows open profit, and compares it with the loss at your stop
+before the order goes out. It cannot see the rules of your firm, so you enter them once.

@@ -9,7 +9,10 @@ import Base from '../layouts/Base.astro';
 import { posts } from '../lib/blog';
 import { organization } from '../lib/schema';
 
-const latest = (await posts()).slice(0, 4);
+// The newest post of every topic, so that both products are on the page, then the next newest
+const all = await posts();
+const first = all.filter((p, i) => all.findIndex((q) => q.data.topic === p.data.topic) === i);
+const latest = [...new Set([...first, ...all])].slice(0, 4).sort((a, b) => all.indexOf(a) - all.indexOf(b));
 ---
 <Base title="OSINT and market risk intelligence · Koroleva Lab" card="home" ld={[organization]}
   description="Koroleva Lab builds intelligence software. Gotha maps the people, companies and money behind a name. Luft is a risk desk for futures traders who work alone.">

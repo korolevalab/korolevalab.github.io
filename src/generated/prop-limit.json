@@ -1,0 +1,950 @@
+{
+ "date": "2026-12-25",
+ "days": 47,
+ "from": "2026-10-15",
+ "to": "2026-12-23",
+ "accounts": 20000,
+ "stop": 40.0,
+ "target": 60.0,
+ "fee": 1.2,
+ "mean_gross": -0.008,
+ "net": {
+  "coin": -0.019,
+  "edge": 0.101
+ },
+ "skill": 0.118,
+ "trades_a_day": 2.6,
+ "losers": {
+  "n": 3749,
+  "median_best": 17.0,
+  "mean_best": 20.4,
+  "ahead20": 44.2
+ },
+ "coin": {
+  "1": {
+   "topstep": {
+    "passed": 12.3,
+    "hit": 78.4,
+    "open": 9.3,
+    "day_hit": 91,
+    "day_passed": 138,
+    "hit21": 0.8,
+    "passed21": 0.0,
+    "room": {
+     "5": 1827,
+     "10": 1717
+    }
+   },
+   "close": {
+    "passed": 0.0,
+    "hit": 0.8,
+    "open": 99.2,
+    "day_hit": 19,
+    "day_passed": null,
+    "hit21": 0.8,
+    "passed21": 0.0,
+    "room": {
+     "5": 1827,
+     "10": 1717
+    }
+   },
+   "intraday": {
+    "passed": 0.0,
+    "hit": 1.2,
+    "open": 98.8,
+    "day_hit": 19,
+    "day_passed": null,
+    "hit21": 1.2,
+    "passed21": 0.0,
+    "room": {
+     "5": 1743,
+     "10": 1633
+    }
+   },
+   "saved": {
+    "hit_intraday_not_close": 0.4,
+    "hit_intraday_passed_close": 0.0,
+    "reverse": 0.0
+   }
+  },
+  "2": {
+   "topstep": {
+    "passed": 20.3,
+    "hit": 79.7,
+    "open": 0.0,
+    "day_hit": 28,
+    "day_passed": 42,
+    "hit21": 29.1,
+    "passed21": 2.8,
+    "room": {
+     "5": 1658,
+     "10": 1489
+    }
+   },
+   "close": {
+    "passed": 2.8,
+    "hit": 29.3,
+    "open": 68.0,
+    "day_hit": 15,
+    "day_passed": 17,
+    "hit21": 29.3,
+    "passed21": 2.8,
+    "room": {
+     "5": 1657,
+     "10": 1489
+    }
+   },
+   "intraday": {
+    "passed": 2.8,
+    "hit": 36.0,
+    "open": 61.2,
+    "day_hit": 14,
+    "day_passed": 17,
+    "hit21": 36.0,
+    "passed21": 2.8,
+    "room": {
+     "5": 1489,
+     "10": 1334
+    }
+   },
+   "saved": {
+    "hit_intraday_not_close": 6.7,
+    "hit_intraday_passed_close": 0.0,
+    "reverse": 0.0
+   }
+  },
+  "3": {
+   "topstep": {
+    "passed": 22.4,
+    "hit": 77.5,
+    "open": 0.0,
+    "day_hit": 14,
+    "day_passed": 20,
+    "hit21": 58.4,
+    "passed21": 12.6,
+    "room": {
+     "5": 1563,
+     "10": 1453
+    }
+   },
+   "close": {
+    "passed": 12.5,
+    "hit": 59.9,
+    "open": 27.6,
+    "day_hit": 11,
+    "day_passed": 14,
+    "hit21": 59.9,
+    "passed21": 12.5,
+    "room": {
+     "5": 1563,
+     "10": 1426
+    }
+   },
+   "intraday": {
+    "passed": 12.1,
+    "hit": 69.6,
+    "open": 18.3,
+    "day_hit": 10,
+    "day_passed": 14,
+    "hit21": 69.6,
+    "passed21": 12.1,
+    "room": {
+     "5": 1316,
+     "10": 1250
+    }
+   },
+   "saved": {
+    "hit_intraday_not_close": 9.8,
+    "hit_intraday_passed_close": 0.5,
+    "reverse": 0.0
+   }
+  },
+  "4": {
+   "topstep": {
+    "passed": 24.0,
+    "hit": 76.0,
+    "open": 0.0,
+    "day_hit": 8,
+    "day_passed": 12,
+    "hit21": 71.2,
+    "passed21": 21.0,
+    "room": {
+     "5": 1599,
+     "10": 1491
+    }
+   },
+   "close": {
+    "passed": 20.5,
+    "hit": 73.0,
+    "open": 6.5,
+    "day_hit": 8,
+    "day_passed": 10,
+    "hit21": 73.0,
+    "passed21": 20.5,
+    "room": {
+     "5": 1565,
+     "10": 1453
+    }
+   },
+   "intraday": {
+    "passed": 17.3,
+    "hit": 80.5,
+    "open": 2.2,
+    "day_hit": 7,
+    "day_passed": 10,
+    "hit21": 80.5,
+    "passed21": 17.3,
+    "room": {
+     "5": 1257,
+     "10": 1206
+    }
+   },
+   "saved": {
+    "hit_intraday_not_close": 7.5,
+    "hit_intraday_passed_close": 3.2,
+    "reverse": 0.0
+   }
+  },
+  "6": {
+   "topstep": {
+    "passed": 23.5,
+    "hit": 76.5,
+    "open": 0.0,
+    "day_hit": 5,
+    "day_passed": 7,
+    "hit21": 76.2,
+    "passed21": 23.3,
+    "room": {
+     "5": 1726,
+     "10": 1726
+    }
+   },
+   "close": {
+    "passed": 24.9,
+    "hit": 75.0,
+    "open": 0.2,
+    "day_hit": 5,
+    "day_passed": 6,
+    "hit21": 75.0,
+    "passed21": 24.9,
+    "room": {
+     "5": 1453,
+     "10": 1331
+    }
+   },
+   "intraday": {
+    "passed": 18.2,
+    "hit": 81.8,
+    "open": 0.0,
+    "day_hit": 3,
+    "day_passed": 5,
+    "hit21": 81.8,
+    "passed21": 18.2,
+    "room": {
+     "5": 1158,
+     "10": 990
+    }
+   },
+   "saved": {
+    "hit_intraday_not_close": 8.7,
+    "hit_intraday_passed_close": 8.6,
+    "reverse": 1.9
+   }
+  },
+  "10": {
+   "topstep": {
+    "passed": 21.6,
+    "hit": 78.4,
+    "open": 0.0,
+    "day_hit": 2,
+    "day_passed": 4,
+    "hit21": 78.3,
+    "passed21": 21.6,
+    "room": {
+     "5": 2196,
+     "10": 3114
+    }
+   },
+   "close": {
+    "passed": 27.4,
+    "hit": 72.6,
+    "open": 0.0,
+    "day_hit": 3,
+    "day_passed": 3,
+    "hit21": 72.6,
+    "passed21": 27.4,
+    "room": {
+     "5": 1000,
+     "10": 1000
+    }
+   },
+   "intraday": {
+    "passed": 16.2,
+    "hit": 83.8,
+    "open": 0.0,
+    "day_hit": 2,
+    "day_passed": 2,
+    "hit21": 83.8,
+    "passed21": 16.2,
+    "room": {
+     "5": 758
+    }
+   },
+   "saved": {
+    "hit_intraday_not_close": 13.6,
+    "hit_intraday_passed_close": 13.6,
+    "reverse": 2.4
+   }
+  }
+ },
+ "edge": {
+  "1": {
+   "topstep": {
+    "passed": 83.1,
+    "hit": 11.9,
+    "open": 5.0,
+    "day_hit": 89,
+    "day_passed": 107,
+    "hit21": 0.1,
+    "passed21": 0.1,
+    "room": {
+     "5": 1909,
+     "10": 1836
+    }
+   },
+   "close": {
+    "passed": 0.1,
+    "hit": 0.1,
+    "open": 99.9,
+    "day_hit": 20,
+    "day_passed": 20,
+    "hit21": 0.1,
+    "passed21": 0.1,
+    "room": {
+     "5": 1909,
+     "10": 1836
+    }
+   },
+   "intraday": {
+    "passed": 0.1,
+    "hit": 0.1,
+    "open": 99.8,
+    "day_hit": 19,
+    "day_passed": 20,
+    "hit21": 0.1,
+    "passed21": 0.1,
+    "room": {
+     "5": 1805,
+     "10": 1747
+    }
+   },
+   "saved": {
+    "hit_intraday_not_close": 0.0,
+    "hit_intraday_passed_close": 0.0,
+    "reverse": 0.0
+   }
+  },
+  "2": {
+   "topstep": {
+    "passed": 63.6,
+    "hit": 36.4,
+    "open": 0.0,
+    "day_hit": 29,
+    "day_passed": 37,
+    "hit21": 12.0,
+    "passed21": 10.9,
+    "room": {
+     "5": 1818,
+     "10": 1708
+    }
+   },
+   "close": {
+    "passed": 10.9,
+    "hit": 12.3,
+    "open": 76.8,
+    "day_hit": 15,
+    "day_passed": 17,
+    "hit21": 12.3,
+    "passed21": 10.9,
+    "room": {
+     "5": 1818,
+     "10": 1687
+    }
+   },
+   "intraday": {
+    "passed": 10.9,
+    "hit": 16.9,
+    "open": 72.1,
+    "day_hit": 15,
+    "day_passed": 17,
+    "hit21": 16.9,
+    "passed21": 10.9,
+    "room": {
+     "5": 1610,
+     "10": 1513
+    }
+   },
+   "saved": {
+    "hit_intraday_not_close": 4.7,
+    "hit_intraday_passed_close": 0.0,
+    "reverse": 0.0
+   }
+  },
+  "3": {
+   "topstep": {
+    "passed": 52.6,
+    "hit": 47.4,
+    "open": 0.0,
+    "day_hit": 15,
+    "day_passed": 19,
+    "hit21": 34.9,
+    "passed21": 31.3,
+    "room": {
+     "5": 1726,
+     "10": 1675
+    }
+   },
+   "close": {
+    "passed": 31.1,
+    "hit": 36.5,
+    "open": 32.4,
+    "day_hit": 12,
+    "day_passed": 14,
+    "hit21": 36.5,
+    "passed21": 31.1,
+    "room": {
+     "5": 1726,
+     "10": 1617
+    }
+   },
+   "intraday": {
+    "passed": 29.9,
+    "hit": 46.8,
+    "open": 23.3,
+    "day_hit": 11,
+    "day_passed": 13,
+    "hit21": 46.8,
+    "passed21": 29.9,
+    "room": {
+     "5": 1444,
+     "10": 1387
+    }
+   },
+   "saved": {
+    "hit_intraday_not_close": 10.4,
+    "hit_intraday_passed_close": 1.3,
+    "reverse": 0.0
+   }
+  },
+  "4": {
+   "topstep": {
+    "passed": 46.9,
+    "hit": 53.0,
+    "open": 0.0,
+    "day_hit": 9,
+    "day_passed": 11,
+    "hit21": 49.3,
+    "passed21": 41.5,
+    "room": {
+     "5": 1746,
+     "10": 1674
+    }
+   },
+   "close": {
+    "passed": 40.5,
+    "hit": 51.7,
+    "open": 7.8,
+    "day_hit": 9,
+    "day_passed": 10,
+    "hit21": 51.7,
+    "passed21": 40.5,
+    "room": {
+     "5": 1671,
+     "10": 1635
+    }
+   },
+   "intraday": {
+    "passed": 34.3,
+    "hit": 63.0,
+    "open": 2.6,
+    "day_hit": 7,
+    "day_passed": 9,
+    "hit21": 63.0,
+    "passed21": 34.3,
+    "room": {
+     "5": 1338,
+     "10": 1289
+    }
+   },
+   "saved": {
+    "hit_intraday_not_close": 11.3,
+    "hit_intraday_passed_close": 6.2,
+    "reverse": 0.0
+   }
+  },
+  "6": {
+   "topstep": {
+    "passed": 39.8,
+    "hit": 60.2,
+    "open": 0.0,
+    "day_hit": 5,
+    "day_passed": 7,
+    "hit21": 59.9,
+    "passed21": 39.4,
+    "room": {
+     "5": 1726,
+     "10": 1868
+    }
+   },
+   "close": {
+    "passed": 40.7,
+    "hit": 59.2,
+    "open": 0.1,
+    "day_hit": 5,
+    "day_passed": 6,
+    "hit21": 59.2,
+    "passed21": 40.7,
+    "room": {
+     "5": 1605,
+     "10": 1453
+    }
+   },
+   "intraday": {
+    "passed": 29.7,
+    "hit": 70.3,
+    "open": 0.0,
+    "day_hit": 3,
+    "day_passed": 5,
+    "hit21": 70.3,
+    "passed21": 29.7,
+    "room": {
+     "5": 1225,
+     "10": 1114
+    }
+   },
+   "saved": {
+    "hit_intraday_not_close": 13.5,
+    "hit_intraday_passed_close": 13.4,
+    "reverse": 2.3
+   }
+  },
+  "10": {
+   "topstep": {
+    "passed": 32.7,
+    "hit": 67.3,
+    "open": 0.0,
+    "day_hit": 2,
+    "day_passed": 4,
+    "hit21": 67.2,
+    "passed21": 32.6,
+    "room": {
+     "5": 2556,
+     "10": 3518
+    }
+   },
+   "close": {
+    "passed": 38.1,
+    "hit": 61.9,
+    "open": 0.0,
+    "day_hit": 3,
+    "day_passed": 3,
+    "hit21": 61.9,
+    "passed21": 38.1,
+    "room": {
+     "5": 1000,
+     "10": 1000
+    }
+   },
+   "intraday": {
+    "passed": 22.6,
+    "hit": 77.4,
+    "open": 0.0,
+    "day_hit": 2,
+    "day_passed": 2,
+    "hit21": 77.4,
+    "passed21": 22.6,
+    "room": {
+     "5": 633
+    }
+   },
+   "saved": {
+    "hit_intraday_not_close": 18.2,
+    "hit_intraday_passed_close": 18.2,
+    "reverse": 2.8
+   }
+  }
+ },
+ "checks": {
+  "peak": {
+   "coin": {
+    "topstep": {
+     "passed": 28.4,
+     "hit": 71.6,
+     "open": 0.0,
+     "day_hit": 9,
+     "day_passed": 12,
+     "hit21": 66.7,
+     "passed21": 24.6,
+     "room": {
+      "5": 1599,
+      "10": 1527
+     }
+    },
+    "close": {
+     "passed": 24.1,
+     "hit": 68.6,
+     "open": 7.3,
+     "day_hit": 8,
+     "day_passed": 10,
+     "hit21": 68.6,
+     "passed21": 24.1,
+     "room": {
+      "5": 1599,
+      "10": 1453
+     }
+    },
+    "intraday": {
+     "passed": 20.3,
+     "hit": 77.3,
+     "open": 2.4,
+     "day_hit": 7,
+     "day_passed": 10,
+     "hit21": 77.3,
+     "passed21": 20.3,
+     "room": {
+      "5": 1267,
+      "10": 1207
+     }
+    },
+    "saved": {
+     "hit_intraday_not_close": 8.7,
+     "hit_intraday_passed_close": 3.8,
+     "reverse": 0.0
+    }
+   },
+   "edge": {
+    "topstep": {
+     "passed": 52.7,
+     "hit": 47.3,
+     "open": 0.0,
+     "day_hit": 9,
+     "day_passed": 11,
+     "hit21": 44.0,
+     "passed21": 46.9,
+     "room": {
+      "5": 1782,
+      "10": 1721
+     }
+    },
+    "close": {
+     "passed": 45.9,
+     "hit": 46.3,
+     "open": 7.8,
+     "day_hit": 9,
+     "day_passed": 10,
+     "hit21": 46.3,
+     "passed21": 45.9,
+     "room": {
+      "5": 1746,
+      "10": 1635
+     }
+    },
+    "intraday": {
+     "passed": 39.2,
+     "hit": 58.0,
+     "open": 2.8,
+     "day_hit": 7,
+     "day_passed": 9,
+     "hit21": 58.0,
+     "passed21": 39.2,
+     "room": {
+      "5": 1343,
+      "10": 1293
+     }
+    },
+    "saved": {
+     "hit_intraday_not_close": 11.7,
+     "hit_intraday_passed_close": 6.7,
+     "reverse": 0.0
+    }
+   }
+  },
+  "dip": {
+   "coin": {
+    "topstep": {
+     "passed": 22.5,
+     "hit": 77.5,
+     "open": 0.0,
+     "day_hit": 8,
+     "day_passed": 12,
+     "hit21": 72.7,
+     "passed21": 19.7,
+     "room": {
+      "5": 1571,
+      "10": 1489
+     }
+    },
+    "close": {
+     "passed": 19.3,
+     "hit": 74.4,
+     "open": 6.4,
+     "day_hit": 8,
+     "day_passed": 10,
+     "hit21": 74.4,
+     "passed21": 19.3,
+     "room": {
+      "5": 1491,
+      "10": 1453
+     }
+    },
+    "intraday": {
+     "passed": 16.5,
+     "hit": 81.0,
+     "open": 2.5,
+     "day_hit": 7,
+     "day_passed": 10,
+     "hit21": 81.0,
+     "passed21": 16.5,
+     "room": {
+      "5": 1267,
+      "10": 1213
+     }
+    },
+    "saved": {
+     "hit_intraday_not_close": 6.6,
+     "hit_intraday_passed_close": 2.8,
+     "reverse": 0.0
+    }
+   },
+   "edge": {
+    "topstep": {
+     "passed": 45.0,
+     "hit": 55.0,
+     "open": 0.0,
+     "day_hit": 9,
+     "day_passed": 11,
+     "hit21": 51.2,
+     "passed21": 39.7,
+     "room": {
+      "5": 1746,
+      "10": 1671
+     }
+    },
+    "close": {
+     "passed": 38.7,
+     "hit": 53.6,
+     "open": 7.7,
+     "day_hit": 8,
+     "day_passed": 10,
+     "hit21": 53.6,
+     "passed21": 38.7,
+     "room": {
+      "5": 1671,
+      "10": 1634
+     }
+    },
+    "intraday": {
+     "passed": 33.3,
+     "hit": 63.7,
+     "open": 2.9,
+     "day_hit": 7,
+     "day_passed": 10,
+     "hit21": 63.7,
+     "passed21": 33.3,
+     "room": {
+      "5": 1338,
+      "10": 1303
+     }
+    },
+    "saved": {
+     "hit_intraday_not_close": 10.1,
+     "hit_intraday_passed_close": 5.3,
+     "reverse": 0.0
+    }
+   }
+  }
+ },
+ "theory": {
+  "static": 40.0,
+  "trailing": 22.3
+ },
+ "main": 4,
+ "drawing": {
+  "closed_day": 9,
+  "closed_at": 51110,
+  "passed_day": 11,
+  "account": 77
+ },
+ "by_account": {
+  "coin": {
+   "topstep": {
+    "50K": {
+     "limit": 2000,
+     "target": 3000,
+     "size": 4,
+     "topstep": {
+      "passed": 23.8,
+      "hit": 76.2
+     }
+    },
+    "100K": {
+     "limit": 3000,
+     "target": 6000,
+     "size": 6,
+     "topstep": {
+      "passed": 17.3,
+      "hit": 82.7
+     }
+    },
+    "150K": {
+     "limit": 4500,
+     "target": 9000,
+     "size": 9,
+     "topstep": {
+      "passed": 17.3,
+      "hit": 82.7
+     }
+    }
+   },
+   "apex": {
+    "25K": {
+     "limit": 1000,
+     "target": 1500,
+     "size": 2,
+     "apex-close": {
+      "passed": 20.2,
+      "hit": 73.3
+     },
+     "apex-intraday": {
+      "passed": 17.2,
+      "hit": 80.9
+     }
+    },
+    "50K": {
+     "limit": 2000,
+     "target": 3000,
+     "size": 4,
+     "apex-close": {
+      "passed": 20.2,
+      "hit": 73.3
+     },
+     "apex-intraday": {
+      "passed": 17.2,
+      "hit": 80.9
+     }
+    },
+    "100K": {
+     "limit": 3000,
+     "target": 6000,
+     "size": 6,
+     "apex-close": {
+      "passed": 10.8,
+      "hit": 78.9
+     },
+     "apex-intraday": {
+      "passed": 9.0,
+      "hit": 87.2
+     }
+    },
+    "150K": {
+     "limit": 4000,
+     "target": 9000,
+     "size": 8,
+     "apex-close": {
+      "passed": 7.6,
+      "hit": 80.4
+     },
+     "apex-intraday": {
+      "passed": 6.4,
+      "hit": 89.0
+     }
+    }
+   }
+  },
+  "edge": {
+   "topstep": {
+    "50K": {
+     "limit": 2000,
+     "target": 3000,
+     "size": 4,
+     "topstep": {
+      "passed": 47.1,
+      "hit": 52.9
+     }
+    },
+    "100K": {
+     "limit": 3000,
+     "target": 6000,
+     "size": 6,
+     "topstep": {
+      "passed": 42.3,
+      "hit": 57.7
+     }
+    },
+    "150K": {
+     "limit": 4500,
+     "target": 9000,
+     "size": 9,
+     "topstep": {
+      "passed": 42.3,
+      "hit": 57.7
+     }
+    }
+   },
+   "apex": {
+    "25K": {
+     "limit": 1000,
+     "target": 1500,
+     "size": 2,
+     "apex-close": {
+      "passed": 40.6,
+      "hit": 51.8
+     },
+     "apex-intraday": {
+      "passed": 34.8,
+      "hit": 62.7
+     }
+    },
+    "50K": {
+     "limit": 2000,
+     "target": 3000,
+     "size": 4,
+     "apex-close": {
+      "passed": 40.6,
+      "hit": 51.8
+     },
+     "apex-intraday": {
+      "passed": 34.8,
+      "hit": 62.7
+     }
+    },
+    "100K": {
+     "limit": 3000,
+     "target": 6000,
+     "size": 6,
+     "apex-close": {
+      "passed": 27.7,
+      "hit": 58.2
+     },
+     "apex-intraday": {
+      "passed": 23.4,
+      "hit": 70.9
+     }
+    },
+    "150K": {
+     "limit": 4000,
+     "target": 9000,
+     "size": 8,
+     "apex-close": {
+      "passed": 22.3,
+      "hit": 60.4
+     },
+     "apex-intraday": {
+      "passed": 18.9,
+      "hit": 73.6
+     }
+    }
+   }
+  }
+ }
+}
