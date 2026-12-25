@@ -1,13 +1,11 @@
 ---
 /** How often a 10-point stop on the E-mini S&P 500 was reached within 15 minutes, by the half hour of the entry. */
 import data from '../data/luft-demo.json';
-interface Props { small?: boolean }
-const { small = false } = Astro.props;
 const rows = data.es.rows as [string, number, number][];
 const max = Math.max(...rows.map((r) => r[2]));
 const named: Record<string, string> = { '9:30': '9:30 a.m.', '13:00': '1 p.m.' };
 ---
-<figure class:list={['hours', small && 'small']}>
+<figure class="hours">
   <div class="bars" role="img" aria-label={`Share of trades stopped within 15 minutes: ${rows.map((r) => `${r[0]} ${r[2]}%`).join(', ')}`}>
     {rows.map(([time, , hit]) => <i class:list={[named[time] && 'on']} style={`height:${(100 * hit) / max}%`} title={`${time}: ${hit} of 100`}>{named[time] && <b>{hit}<small>{named[time]}</small></b>}</i>)}
   </div>

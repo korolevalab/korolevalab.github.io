@@ -320,13 +320,12 @@ button.btn:disabled { opacity: .55; cursor: default; }
 .bars i.on ~ i.on b { left: 0; transform: none; text-align: left; }
 .axis { position: relative; height: 26px; margin-top: 8px; font-size: 13.5px; color: var(--muted); }
 .axis span { position: absolute; }
-.hours.small .bars { height: 216px; gap: 2px; }
 
 /* the home page */
 .find { display: flex; flex-direction: column; padding: 30px 32px 28px; border: 1px solid var(--line); border-radius: 12px; background: #fff; box-shadow: 0 1px 2px rgba(23, 19, 31, .05), 0 24px 48px -24px rgba(23, 19, 31, .18); }
 .find:hover { border-color: #c9c4d2; }
 .find h2 { font-size: 26px; line-height: 1.2; }
-.find .owners, .find .hours { margin: 24px 0 20px; }
+.find .shot { margin: 22px -14px 24px; }
 .find p { margin-top: auto; font-size: 16px; color: var(--muted); }
 .find .more { white-space: nowrap; }
 .uses { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; }
@@ -360,6 +359,10 @@ button.btn:disabled { opacity: .55; cursor: default; }
   .plot { min-height: 340px; }
   .find { padding: 24px 20px; }
   .find h2 { font-size: 24px; }
+  /* a phone shows the part of the screen that matters, large enough to read */
+  .find .shot { margin: 18px -8px 20px; }
+  .find .shot img { aspect-ratio: 1.12; object-fit: cover; object-position: 0 0; }
+  .find + .find .shot img { object-position: 100% 0; }
   .bars { height: 230px; gap: 1px; }
   .uses { grid-template-columns: minmax(0, 1fr); gap: 56px; }
   .grid3 { grid-template-columns: minmax(0, 1fr); gap: 26px; }
