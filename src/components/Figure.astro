@@ -1,5 +1,6 @@
 ---
-interface Props { title: string; sub?: string; svg: string }
+/** `svg` is a drawing from src/generated; a chart made of elements goes into the slot "chart" instead. */
+interface Props { title: string; sub?: string; svg?: string }
 const { title, sub, svg } = Astro.props;
 ---
-<figure><div class="frame"><p class="fig-title">{title}</p>{sub && <p class="fig-sub">{sub}</p>}<Fragment set:html={svg} /></div><figcaption><slot /></figcaption></figure>
+<figure><div class="frame"><p class="fig-title">{title}</p>{sub && <p class="fig-sub">{sub}</p>}{svg && <Fragment set:html={svg} />}<slot name="chart" /></div><figcaption><slot /></figcaption></figure>

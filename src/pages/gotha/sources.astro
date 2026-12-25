@@ -16,7 +16,7 @@ import { breadcrumbs } from '../../lib/schema';
     <div class="tablewrap"><table class="tbl stack"><thead><tr><th>Country or state</th><th>Registry</th><th>What it publishes</th><th>Search by</th></tr></thead>
       <tbody>{data.registries.map((x) => <tr><th scope="row">{x.place}</th><td><a href={x.url}>{x.name}</a></td><td>{x.gives}</td><td data-label="Search by">{x.by}</td></tr>)}</tbody></table></div>
     <h2>Countries without an open registry</h2>
-    <p style="max-width:800px">Germany, Spain, Italy, Mexico, Argentina and the United Arab Emirates, among others, have no interface that a program may use, or they ask for an account, a payment or a CAPTCHA. For companies there, Gotha reads the global LEI index, which knows only companies that have an LEI, and links the official search page for you to open.</p>
+    <p style="max-width:800px">Germany, Spain, Italy, Mexico, Argentina and the United Arab Emirates, among others, have no interface that a program may use, or they ask for an account, a payment or a CAPTCHA. For companies there, Gotha reads the global LEI index, which knows only companies that have an LEI, and links the official search page for you to open. For the Emirates there is a guide: <a href="/blog/how-to-check-if-a-company-is-legit-in-uae/">how to check a company in the UAE by hand</a>.</p>
     <h2>Sanctions and export control lists</h2>
     <p style="max-width:800px">Gotha downloads these lists whole and compares them on your computer. A similar name is shown as a question, because many people share a name.</p>
     <div class="tablewrap"><table class="tbl stack"><thead><tr><th>Issued by</th><th>List</th><th>What it contains</th></tr></thead>

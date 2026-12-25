@@ -1,0 +1,124 @@
+---
+title: "Does RSI work on a 5-minute chart? We counted 14,335 trades"
+search: "Does RSI work on a 5-minute chart?"
+summary: "RSI(14), RSI(2) and divergence on eight markets. Before costs the signals were worth about nothing. After costs the average trade lost a third of its risk."
+topic: "Testing strategies"
+date: "2026-12-25"
+sources:
+  - "Prices: Binance perpetuals (Bitcoin, Ether, Solana) and Yahoo Finance (front futures contracts), to 24 December 2026. All results were computed for this post and for Luft's exam."
+  - "Wilder, J. W. (1978). <i>New Concepts in Technical Trading Systems</i>. Trend Research. The book that introduced RSI and ATR."
+  - "Connors, L. and Alvarez, C. (2009). <i>Short Term Trading Strategies That Work</i>. TradingMarkets. The two-period RSI."
+---
+
+import Key from '../../components/Key.astro';
+import Table from '../../components/Table.astro';
+import { r as R, TFS } from '../../lib/setups';
+import d from '../../generated/rsi.json';
+
+{/* Every number computed for this post comes from python/rsi.py and from the exam of Luft. */}
+
+export const big = (x) => x.toLocaleString('en');
+export const v = d.versions;
+export const net = ['rsi', 'rsi2', 'divergence'].reduce((sum, k) => sum + d.setups[k]['5m'].n * d.setups[k]['5m'].net, 0) / d.total;
+export const market = (name) => d.markets.find((m) => m.name === name);
+export const btc = market('Bitcoin perpetual');
+export const es = market('E-mini S&P 500');
+export const nq = market('E-mini Nasdaq 100');
+
+On its own, no. We traded the three RSI signals that most traders know on five-minute candles of eight markets, {big(d.total)} trades in all.
+Before costs the signals were worth about nothing. After fees and slippage the average trade lost about a third of the money at risk.
+
+The details are of more use than the verdict. RSI does the least harm where costs are small. One version of it did well enough on
+index futures to deserve another look. And the setting that wins a backtest is seldom the one that wins afterwards.
+
+<Key items={[
+  [big(d.total), 'trades with RSI signals on five-minute candles'],
+  [`${R(net)} R`, 'average result of a trade after costs'],
+  [`${v.all.older_up} of ${v.all.tried}`, 'RSI settings that earned money on eight markets together'],
+]} />
+
+Results are in R, the distance from the entry to the stop. With $250 at risk, {R(net)} R is a loss of ${Math.round(-net * 250)} a trade.
+
+## What we tested
+
+- **RSI(14) at 30 and 70.** Buy when RSI rises back above 30, sell short when it falls back below 70.
+- **RSI(2) with a trend filter.** Buy when the two-candle RSI drops below 10 while the price is above its 200-candle average, and the reverse for shorts. Larry Connors made this rule popular.
+- **RSI divergence.** Buy when the price makes a lower low and RSI a higher one, and the reverse at highs.
+
+Each trade enters at the open of the next candle. The stop is two average candles (ATR) away, the target is as far as the stop, and
+after 16 candles the trade is closed. Fees and slippage are charged on every fill, and a stop slips twice as far as other orders.
+
+## Results of RSI(14) by market
+
+<Table head={['Market', 'Trades', 'Won', 'Before costs', 'After costs', 'Costs, share of the stop']} num={[1, 2, 3, 4, 5]}
+  rows={d.markets.map((m) => [m.name, big(m.n), `${m.win}%`, R(m.gross), R(m.net), `${m.cost}%`])} />
+
+The column before costs holds small numbers on both sides of zero. The column after costs follows the last one. On a five-minute
+chart the stop is close and the fee stays the same, so a trade in Bitcoin starts with {btc.cost}% of its risk already spent. In
+Nasdaq futures it is {nq.cost}%.
+
+That is why RSI looks harmless in NQ and ES. It lost {R(Math.abs(nq.net)).slice(1)} R a trade in NQ and {R(Math.abs(es.net)).slice(1)} R in ES. Wins and
+losses nearly cancel out there, and a trader can spend months finding out that nothing is left.
+
+## What the price does in the next hour
+
+RSI below 30 is read as "oversold", so a rebound should follow. We counted how often the price stood higher one hour after RSI had
+crossed back above 30.
+
+<Table head={['Market', 'Higher an hour later, after RSI rose above 30', 'After RSI fell below 70', 'After any candle']} num={[1, 2, 3]}
+  rows={d.next.map((m) => [m.name, `${m.after30[1]}% of ${m.after30[0]}`, `${m.after70[1]}% of ${m.after70[0]}`, `${m.any[1]}%`])} />
+
+In ES the price was higher {d.next[0].after30[1]} times out of 100, against {d.next[0].any[1]} after any candle. With {d.next[0].after30[0]} signals, a fair coin does as well about once in 11
+tries. In Bitcoin, with almost five times as many signals, nothing is left of the rebound.
+
+RSI falling back below 70 is supposed to announce a decline. In ES and NQ the price was still higher an hour later in more than half of
+the cases. Only Bitcoin fell a little more often than it rose.
+
+## Would other settings do better?
+
+Most advice about RSI is advice about settings: 9 instead of 14, 20 and 80 instead of 30 and 70, only with the trend. So we tried 168
+versions, with periods from 2 to 21, levels from 10/90 to 35/65, entries on the way into the zone or back out of it, with and without
+the 200-candle average. {v.all.tried} of them traded often enough to be judged on all eight markets. We cut the history in half and
+looked at the older half first.
+
+**On eight markets together, {v.all.older_up === 0 ? 'none' : v.all.older_up} of the {v.all.tried} versions earned money**, although we were free to pick the best one.
+
+**On ES and NQ alone, {v.index.older_up} of {v.index.tried} did.** The ten best of them earned {R(v.index.top_older)} R a trade in the older half. The same ten earned {R(v.index.top_newer)} R in the
+newer one. About three quarters of the advantage had been the luck of the search.
+
+One version kept its result. RSI({v.held.period}), bought on the way back above {v.held.level} and sold short on the way back below {100 - v.held.level}, earned {R(v.held.older)} R in the older half and {R(v.held.newer)} R in the newer half, over {v.held.n}
+trades in 60 days. To see how much that means, we moved the signals of all versions to random other times and repeated the whole search
+{v.luck.runs} times. In {v.luck.as_good} of 100 searches, some version did at least as well in both halves with signals that meant nothing. The usual limit is 5 of 100.
+It is a version to watch on new prices, and too little to put money on.
+
+## RSI on 15-minute, hourly and daily charts
+
+The same three signals on all eight markets, average result in R after costs.
+
+<Table head={['Signal', ...TFS.map(([, name]) => name.replace('minutes', 'min'))]} num={[1, 2, 3, 4, 5]}
+  rows={[['RSI(14)', 'rsi'], ['RSI(2)', 'rsi2'], ['Divergence', 'divergence']].map(([name, k]) => [name, ...TFS.map(([tf]) => R(d.setups[k][tf].net))])} />
+
+Longer candles lose less, because the stop is wider and the same costs weigh less. None of the 15 results is above zero.
+
+RSI comes closest to working where Connors used it: RSI(2) on daily candles of the S&P 500. It earned {R(d.daily.older)} R a trade in the older half
+of the history since {d.daily.from} and {R(d.daily.newer)} R in the newer half, {d.daily.n} trades in all. The S&P 500 also rose for most of that time. Measured against
+buying on any other day, the advantage in the newer half is one that luck produces in {d.daily.p.toFixed(0)} of 100 cases.
+
+We did not test the one-minute chart. The costs of a trade are the same there and the stop is closer still, so the table by market
+gives an idea of what to expect.
+
+## How to test your own RSI rule
+
+1. **Write the rule down first**, with the entry, the stop, the exit and the market, so that a computer could trade it.
+2. **Charge real costs.** Divide the fees and slippage of a round trip by the distance to your stop. Above 10%, the rule needs a large advantage to survive.
+3. **Count the versions you tried.** Forty settings tried and one kept is a search, and the best of forty looks good without any advantage. The [deflated Sharpe ratio](/blog/deflated-sharpe-ratio/) puts a number on it.
+4. **Keep the newest prices locked** until the rule is final, and look at them once.
+
+## What this test leaves open
+
+Futures prices for five-minute candles cover 60 days, about 250 trades per market for RSI(14), so a small advantage in ES or NQ could hide in them. The
+exits are the same for every signal, and a trader who combines RSI with other information trades something we did not test. "Not
+proven" is less than "proven useless".
+
+The results are simulated, were computed after the fact and are no advice to buy or sell. RSI is one of [32 popular setups](/luft/tested-setups/) that
+[Luft](/luft/) has put on trial, and none has passed so far. A setup that has not passed is never suggested for a trade.

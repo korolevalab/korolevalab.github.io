@@ -1,0 +1,140 @@
+---
+title: "How to check if a company in the UAE or Dubai is legit"
+search: "How to check if a UAE company is legit"
+summary: "The UAE has dozens of company registers. Which one to open for Dubai, a free zone or a financial firm, what each one shows, and what stays hidden by law."
+topic: "Due diligence"
+date: "2026-12-25"
+sources:
+  - "UAE Government. <i>Verify business licences</i>, updated 27 October 2026. <a href=\"https://u.ae/en/information-and-services/business/important-digital-services/inquire-about-licences-names-and-activities\">u.ae</a>"
+  - "Cabinet Decision No. 109 of 2023 on regulating the beneficial owner procedures, articles 3, 4, 5, 13 and 16, English translation. <a href=\"https://dda.gov.ae/-/media/C7E07BE214574CDF87DA256B57575056.pdf\">dda.gov.ae</a>"
+  - "Capital Market Authority. <i>New CMA law</i>, on Federal Decree-Laws 32 and 33 of 2025. <a href=\"https://www.uaecma.gov.ae/en/new-cma-law\">uaecma.gov.ae</a>"
+  - "DFSA alerts on <a href=\"https://www.dfsa.ae/alerts/false-claim-dfsa-authorisation-and-use-cloned-public-register-lyfelete-ltd\">a cloned public register</a> and <a href=\"https://www.dfsa.ae/alerts/fake-licence-used-scam-impersonating-dfsa-1\">a fake licence</a>."
+  - "Khaleej Times on <a href=\"https://www.khaleejtimes.com/life-and-living/dubai-trade-licence\">the Dubai licence search</a> (15 March 2025) and <a href=\"https://www.khaleejtimes.com/business/price-looks-normal-it-could-still-be-a-scam-dubai-residents-warned\">the advice of Dubai's consumer protection</a> (15 December 2026)."
+  - "UAE Government. <i>Tips to stay safe from labour and visa fraud</i>, updated 10 November 2026. <a href=\"https://u.ae/en/information-and-services/visa-and-emirates-id/Visa-information/tips-to-avoid-labour-and-visa-fraud\">u.ae</a>"
+  - "Global LEI Index of GLEIF, 25 December 2026, open data. <a href=\"https://search.gleif.org/\">search.gleif.org</a>. The register named by each company was counted for this post."
+  - "Sanctions lists of <a href=\"https://sanctionssearch.ofac.treas.gov/\">the USA</a>, <a href=\"https://search-uk-sanctions-list.service.gov.uk/\">the United Kingdom</a> and <a href=\"https://data.europa.eu/apps/eusanctionstracker/\">the EU</a> and the <a href=\"https://www.trade.gov/consolidated-screening-list\">US export control lists</a>, 25 December 2026. Counted for this post."
+---
+
+import Key from '../../components/Key.astro';
+import Table from '../../components/Table.astro';
+import d from '../../generated/uae.json';
+
+{/* The counts come from python/uae.py. */}
+
+export const big = (x) => x.toLocaleString('en');
+export const link = (url, text) => `<a href="${url}">${text}</a>`;
+
+Ask for the trade licence and look at the top of it for the authority that issued it. Then open the register of that authority
+yourself, by typing its address, and compare the name, the licence number, the activity and the expiry date. If the company
+handles money or investments, check its regulator as well.
+
+The step that goes wrong is the second one. The UAE has no single register of companies. Each emirate licenses its own, each
+free zone has its own list, and a company that is missing from one register may stand in another.
+
+<Key items={[
+  [d.registers, 'UAE registers and authorities named by companies in the global LEI index'],
+  ['2', 'financial zones, DIFC and ADGM, that are exempt from the federal rule on keeping owners secret'],
+  [d.lists.us.n, 'organisations with a UAE address on the US sanctions list'],
+]} />
+
+## Which register to open
+
+<Table head={['Licensed in', 'Where to look', 'What you can check']} rows={[
+  ['Any emirate', link('https://growth.gov.ae/g2c/', 'National Economic Register'), 'By the English or the Arabic name. This is the federal search of the Ministry of Economy and Tourism and a good first try'],
+  ['Dubai, mainland', link('https://eservices.dubaided.gov.ae/Pages/Anon/GstHme.aspx?dedqs=+hIT8PbbhgiVs8aemgXW4hlVuaoANJCU', 'Licence search of Dubai Economy and Tourism'), 'By name or licence number: status, expiry date, legal type, activities and contact details'],
+  ['Dubai, mainland', link('https://app.invest.dubai.ae/wip/search', 'Invest in Dubai'), 'Trade name, contact details, office location and licensed activities'],
+  ['Abu Dhabi, mainland', link('https://www.tamm.abudhabi/wb/ded/tahaqaq/reference-number', 'Economic licences on TAMM'), 'By reference number'],
+  ['Sharjah, mainland', link('https://eservices.sedd.ae/eservicesweb/general-inquiry/trade-name-inquiry/trade-name-inquiry.xhtml', 'Trade name search'), 'By trade name'],
+  ['DIFC', link('https://www.difc.com/business/public-register', 'DIFC public register'), 'By name or registered number: status, licence validity, directors, shareholders, share capital, auditor, and former directors with dates'],
+  ['ADGM', link('https://www.adgm.com/public-registers', 'ADGM public registers'), 'Companies and their details, and a separate list of financial firms'],
+  ['DMCC', link('https://dmcc.ae/public-register', 'DMCC public register'), 'Member companies of the zone, more than 26,000 by its own count'],
+]} />
+
+The links come from official pages as of 25 December 2026. If one of them has moved, start from the [government's list of licence
+searches](https://u.ae/en/information-and-services/business/important-digital-services/inquire-about-licences-names-and-activities), which also covers Ajman, Umm Al Quwain and Fujairah. Ras Al Khaimah is missing there, so try the federal register. For another free zone, go to the website of the zone
+and look for a company directory or a licence check. If there is none, write to the zone, at an address from its own website,
+and ask whether the licence is valid.
+
+## Why one register is never enough
+
+The global LEI index holds companies that needed an identifier for the financial markets, and it names the register in which each one was found. On
+25 December 2026 it held {big(d.companies)} companies with a legal address in the UAE. They name {d.registers} different UAE registers and authorities.
+
+<Table head={['Register named by the company', 'Companies in the LEI index']} num={[1]} rows={d.top.map(([name, n]) => [name, big(n)])} />
+
+Only {Math.round((100 * d.top[0][1]) / d.companies)}% name the federal register. So "not found" in one search says little until you know which authority the licence comes from. The
+[LEI index](https://search.gleif.org/) itself is a free second source. For the companies it knows, it shows the legal name, the
+address, the register and the number there. Check the status too, because {Math.round((100 * d.lapsed) / d.companies)}% of the UAE entries have lapsed and their data is no longer renewed.
+
+## How to read a trade licence
+
+1. **Name and legal form.** They have to match the contract, the invoice and the bank account to the letter. A name that differs only in LLC, FZE or FZCO can be another company.
+2. **Licence number.** Search by the number when the register allows it. Forged licences borrow the number of a real firm, and then the register shows another name or another address.
+3. **Activity.** A licence covers named activities. A general trading licence does not permit managing your savings.
+4. **Expiry date.** Licences have to be renewed. Ask for the current one when the copy has expired.
+5. **Address and contacts.** Compare them with the register and call the number that the register gives, not the one in the message you received.
+
+A valid licence shows that the company exists and may do what the licence says. It does not show that the company can pay or will
+deliver.
+
+## Who owns the company
+
+For most UAE companies the public cannot find out. Cabinet Decision 109 of 2023 obliges every company to report its beneficial
+owners, meaning the people with 25% or more or with control by other means. Article 16 forbids the registrar to disclose that record,
+or the register of shareholders, without the owner's written approval.
+
+What has to be public under article 13 is basic data, namely the name, the legal form, the articles, the address and the names of the managers who may
+decide for the company.
+
+The financial free zones, DIFC and ADGM, are exempt from this decision and have company laws of their own. The DIFC register shows directors and shareholders of a
+private company to anyone. If one of the shareholders is again a mainland company, the trail ends there.
+
+So ask the company. It can give you an extract of its shareholders and beneficial owners with the owner's approval, and for a
+serious contract this is an ordinary request. A refusal belongs in your decision.
+
+## If the company handles money or investments
+
+A trade licence is not enough for a broker, an adviser, an exchange or a lender. They also need a licence from one of these five regulators.
+
+<Table head={['Regulator', 'Register', 'Responsible for']} rows={[
+  ['Central Bank', link('https://www.centralbank.ae/', 'Register of licensed institutions'), 'Banks, exchange houses, finance and insurance companies. The register is published as a PDF'],
+  ['Capital Market Authority', `${link('https://www.uaecma.gov.ae/en/open-data/licensed-companies', 'Licensed companies')} and ${link('https://www.uaecma.gov.ae/en/open-data/warnings', 'warnings')}`, 'Brokers, funds and advisers outside the financial free zones. Called Securities and Commodities Authority until 2026'],
+  ['DFSA', link('https://www.dfsa.ae/public-register/firms', 'Public register'), 'Financial firms in DIFC'],
+  ['FSRA', link('https://www.adgm.com/public-registers/fsra', 'Public register'), 'Financial firms in ADGM'],
+  ['VARA', link('https://www.vara.ae/en/licenses-and-register/public-register/', 'Public register'), 'Crypto firms in Dubai. An "in-principle approval" does not permit business yet'],
+]} />
+
+The DFSA has warned of forged licences that carry the number and address of a real firm, and of a copied public register on another
+domain that listed invented firms. Its real register is on dfsa.ae and nowhere else. This is the reason to type the address yourself. A link to
+"the register" that comes from the seller proves nothing.
+
+## Sanctions lists
+
+A UAE address is common on sanctions lists. On 25 December 2026 we counted {d.lists.us.n} organisations with an address in the UAE on the lists of
+the US Treasury, {d.lists.uk.n} on the British list and {d.lists.eu.n} on that of the EU. Another {d.lists.us_trade.n} names with a UAE address stood on the export control lists of the USA.
+
+Search the company, its directors and its shareholders in [the US](https://sanctionssearch.ofac.treas.gov/), [the British](https://search-uk-sanctions-list.service.gov.uk/) and [the EU list](https://data.europa.eu/apps/eusanctionstracker/). A matching name alone is no proof, since many people
+and companies share one. Compare the address, the date of birth or the licence number before you conclude anything.
+
+## If the company offers you a job
+
+According to the UAE government, a job starts with an offer letter from the Ministry of Human Resources and Emiratisation. Its reference number can be checked in the [ministry's
+enquiry service](https://inquiry.mohre.gov.ae/). The employer pays the costs of recruitment by law, so a request for a visa, training or processing fee is a
+reason to stop. Dubai Police takes reports of fake offers on [ecrimehub.gov.ae](https://www.ecrimehub.gov.ae/).
+
+## Signs to stop and ask
+
+- The bank account belongs to a person or to a company with another name. Dubai's consumer protection says that money for a licensed business should go to the company's own account.
+- The seller sends a link to the register along with the licence.
+- The domain of the website is younger than the company claims to be, or differs from the one in the register by a letter.
+- The licence is a photo or a cropped scan, and a full copy "is being renewed".
+- The activity on the licence has nothing to do with the offer.
+
+## What you will not find
+
+Accounts of private companies, their debts and most of their owners are not public in the UAE. For a large payment, add what a register cannot
+give you, such as bank confirmation of the account holder, references from customers you have found yourself and a lawyer who can request
+documents from the company.
+
+[Gotha](/gotha/) puts such traces together. For companies in the UAE it reads the LEI index and the sanctions lists, checks the people and
+companies it finds in the registers of [other countries](/gotha/sources/), and links the official search pages for you to open.

@@ -1,0 +1,68 @@
+{
+ "date": "2026-12-25",
+ "companies": 9729,
+ "lapsed": 4253,
+ "registers": 43,
+ "none": 924,
+ "top": [
+  [
+   "National Economic Register",
+   2125
+  ],
+  [
+   "Dubai mainland (DET)",
+   1252
+  ],
+  [
+   "DMCC",
+   1231
+  ],
+  [
+   "DIFC",
+   915
+  ],
+  [
+   "ADGM",
+   661
+  ],
+  [
+   "RAKEZ",
+   369
+  ],
+  [
+   "Abu Dhabi mainland (ADDED)",
+   329
+  ],
+  [
+   "Dubai Silicon Oasis",
+   254
+  ],
+  [
+   "Ajman Free Zone",
+   242
+  ],
+  [
+   "Meydan Free Zone",
+   158
+  ]
+ ],
+ "parent": 596,
+ "lists": {
+  "us": {
+   "date": "2026-12-25",
+   "n": 596
+  },
+  "uk": {
+   "date": "2026-12-25",
+   "n": 182
+  },
+  "eu": {
+   "date": "2026-12-25",
+   "n": 43
+  },
+  "us_trade": {
+   "date": "2026-12-25",
+   "n": 269
+  }
+ }
+}

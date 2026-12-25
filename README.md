@@ -42,4 +42,6 @@ A push to `main` builds the site and publishes it (`.github/workflows/deploy.yml
 | Dates for 2027 | `src/data/schedules.json`; `asOf` is the day they were last compared with the official pages |
 | Prices and forecasts of the demo on `/luft/` | `src/data/luft-demo.json`, written by `python/luft_demo.py` from a checkout of Luft |
 | The copy of Gotha in `/gotha/demo/` | `public/gotha/demo`, written by `python/gotha_demo.py` from a running Gotha that holds invented records only |
-| Charts of the first post | `npm run data` |
+| Charts of the post on the deflated Sharpe ratio | `npm run data` |
+| Numbers of the posts on trading hours and RSI | `src/generated/best-hours.json` and `rsi.json`, written by `python/best_hours.py` and `python/rsi.py` from a checkout of Luft |
+| Numbers of the post on companies in the UAE | `src/generated/uae.json`, written by `python/uae.py` from the LEI index and the sanctions lists that Gotha has downloaded |

@@ -9,7 +9,7 @@ import Base from '../layouts/Base.astro';
 import { posts } from '../lib/blog';
 import { organization } from '../lib/schema';
 
-const latest = (await posts()).slice(0, 3);
+const latest = (await posts()).slice(0, 4);
 ---
 <Base title="OSINT and market risk intelligence · Koroleva Lab" card="home" ld={[organization]}
   description="Koroleva Lab builds intelligence software. Gotha maps the people, companies and money behind a name. Luft is a risk desk for futures traders who work alone.">

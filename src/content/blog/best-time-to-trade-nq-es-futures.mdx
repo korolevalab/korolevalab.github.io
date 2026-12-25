@@ -1,0 +1,117 @@
+---
+title: "The best time to trade NQ and ES futures, measured hour by hour"
+search: "Best time to trade NQ and ES futures"
+summary: "Around the New York open, NQ covers almost four times the distance it covers at midnight. Every hour in points, and the stop that each half hour asks for."
+topic: "Trading risk"
+date: "2026-12-25"
+sources:
+  - "Prices: front contracts of the E-mini Nasdaq 100 (NQ) and the E-mini S&amp;P 500 (ES) from Yahoo Finance, hourly from 26 December 2024 and every five minutes from 15 October 2026, both to 24 December 2026. Computed for this post."
+  - "Federal Reserve. <i>FOMC calendars, statements and minutes</i>. Decision days of 2025 and 2026. <a href=\"https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm\">federalreserve.gov</a>"
+---
+
+import Bars from '../../components/Bars.astro';
+import Figure from '../../components/Figure.astro';
+import Key from '../../components/Key.astro';
+import Table from '../../components/Table.astro';
+import { longDate } from '../../lib/dates';
+import d from '../../generated/best-hours.json';
+
+{/* Every number computed for this post comes from python/best_hours.py. */}
+
+export const nq = d.NQ.hours.rows;
+export const es = d.ES.hours.rows;
+export const at = (rows, time) => rows.find((r) => r[0] === time);
+export const half = (key, time) => at(d[key].halves.rows, time);
+export const n0 = (x) => Math.round(x).toLocaleString('en');
+export const clock = (t) => { if (t === '0:00') return 'Midnight'; if (t === '12:00') return 'Noon'; const [h, m] = t.split(':').map(Number); return `${h % 12 || 12}${m ? `:${String(m).padStart(2, '0')}` : ''} ${h < 12 ? 'a.m.' : 'p.m.'}`; };
+export const dollars = (points, each) => `$${Math.round(points * each)}`;
+export const picked = ['0:00', '3:00', '8:30', '9:00', '9:30', '10:00', '10:30', '11:00', '11:30', '12:00', '13:00', '14:00', '15:00', '15:30', '16:00', '18:00', '20:00', '22:00', '23:30'];
+
+NQ and ES move most from 9:30 to 11:30 a.m. in New York. A typical hour in that stretch covers {n0(at(nq, '11:00')[2])} to {n0(at(nq, '9:00')[2])} points
+in NQ and {n0(at(es, '11:00')[2])} to {n0(at(es, '10:00')[2])} in ES. Around midnight it is about {n0(at(nq, '0:00')[2])} points in NQ and {n0(at(es, '0:00')[2])} in ES.
+
+Movement pays the trader who is right and stops out the one who is right too early. A 40-point stop in NQ was reached within
+15 minutes in {half('NQ', '9:30')[2]} of 100 entries at the open and in {half('NQ', '13:00')[2]} of 100 at 1 p.m. The best hour is therefore the
+one whose noise your stop can bear, and the tables below show both sides of that choice.
+
+<Key items={[
+  [`${n0(at(nq, '9:00')[2])} points`, 'NQ in the hour from 9 a.m., New York time'],
+  [`${n0(at(nq, '13:00')[2])} points`, 'NQ in the hour from 1 p.m.'],
+  [`${n0(at(nq, '0:00')[2])} points`, 'NQ in the hour from midnight'],
+]} />
+
+## How far NQ and ES move in each hour
+
+<Figure title="A day of NQ, hour by hour" sub="Points between the high and the low of a typical hour, New York time, last 12 months">
+  <Bars slot="chart" rows={nq.map((r) => [r[0], r[2]])} named={{ '9:00': '9 a.m.', '13:00': '1 p.m.', '20:00': '8 p.m.' }} unit="points" ticks={['0:00', '6:00', '12:00', '18:00']} />
+  Median range of about 250 hours each, {longDate(d.NQ.hours.from)} to {longDate(d.NQ.hours.to)}. The market is closed from 5 p.m. to 6 p.m.
+</Figure>
+
+The table gives the same day in numbers. "One in ten" is the range that only every tenth hour exceeds, which is the size of a
+rough day at that time.
+
+<Table head={['Hour, New York', 'NQ, typical', 'NQ, one in ten', 'ES, typical', 'ES, one in ten']} num={[1, 2, 3, 4]}
+  rows={nq.map((r, i) => [clock(r[0]), n0(r[2]), n0(r[3]), es[i][2].toFixed(0), es[i][3].toFixed(0)])} />
+
+The hour from 9 a.m. holds only 30 minutes of the regular session and is still the widest of the day in NQ. Points grow with the
+price of the index, but the shape of the day stays. In the 12 months before, the hours stood in almost the same order (rank
+correlation {d.NQ.hours.same_order.toFixed(2)} for NQ and {d.ES.hours.same_order.toFixed(2)} for ES).
+
+## The same stop at different hours
+
+A stop has to survive the noise of the minutes after the entry. We entered at the close of every five-minute candle, once long
+and once short, and checked whether the stop was reached within 15 minutes. The columns "one in four" turn the question around
+and give the distance that noise reached in 25 of 100 cases.
+
+<Table head={['Entry from, New York', 'NQ, 40-point stop hit', 'NQ stop, one in four', 'ES, 10-point stop hit', 'ES stop, one in four']} num={[1, 2, 3, 4]}
+  rows={picked.map((t) => [clock(t), `${half('NQ', t)[2]} of 100`, half('NQ', t)[3].toFixed(0), `${half('ES', t)[2]} of 100`, half('ES', t)[3].toFixed(1)])} />
+
+In the first half hour after the open, a stop that noise reaches one time in four is {n0(half('NQ', '9:30')[3])} points wide in NQ, or {dollars(half('NQ', '9:30')[3], 2)} on
+one micro contract. At 1 p.m. it is {n0(half('NQ', '13:00')[3])} points, or {dollars(half('NQ', '13:00')[3], 2)}. Whoever risks the same money on both trades has to be about
+two and a half times smaller at the open. Traders who keep the size and the stop of a quiet afternoon at 9:30 are taking a
+different bet from the one they planned.
+
+## No hour favours buyers or sellers
+
+If some hour rose more often than others, that would be worth more than any table of ranges. We looked for it in two years of
+prices. NQ closed higher in {Math.min(...d.NQ.hours.tilt.map((x) => x[1]))}% to {Math.max(...d.NQ.hours.tilt.map((x) => x[1]))}% of the hours, depending on the time of day, and ES in {Math.min(...d.ES.hours.tilt.map((x) => x[1]))}% to {Math.max(...d.ES.hours.tilt.map((x) => x[1]))}%.
+
+That spread is what chance produces. We measured 46 averages, 23 hours in each market, and the furthest from zero lies {Math.max(...[...d.NQ.hours.tilt, ...d.ES.hours.tilt].map((x) => Math.abs(x[2]))).toFixed(1)}
+standard errors away. Among 46 hours without any tilt, two or three would lie that far out. The clock tells you how far the price
+is likely to go and is silent about the direction.
+
+## The best time to trade futures at night
+
+The liveliest hour of the evening starts at 8 p.m. in New York, when Asia is at work. NQ then covers {n0(at(nq, '20:00')[2])} points, about as much as
+at 1 p.m. The European morning from 3 a.m. to 5 a.m. is close behind with {n0(at(nq, '3:00')[2])} to {n0(at(nq, '4:00')[2])}. From 10 p.m. to 1 a.m. little happens in
+either market.
+
+Costs weigh more in quiet hours. A round trip in ES costs about {d.ES.halves.cost.toFixed(1)} points with typical fees and one tick of slippage on each
+side. In the first 15 minutes after an entry at the open, the price typically covers {half('ES', '9:30')[4].toFixed(0)} points, so the costs take {half('ES', '9:30')[5].toFixed(0)}% of
+that distance. After midnight it covers {half('ES', '0:30')[4].toFixed(0)}, and the costs take {half('ES', '0:30')[5].toFixed(0)}%. In NQ the share is smaller at any hour, {half('NQ', '9:30')[5].toFixed(1)}% at the
+open and {half('NQ', '0:30')[5].toFixed(1)}% after midnight.
+
+## Fed days, reports and the last half hour
+
+- **Fed decisions, 2 p.m.** On the {d.NQ.hours.fed.days} decision days of 2025 and 2026, the hour from 2 p.m. was {(d.NQ.hours.fed.with / d.NQ.hours.fed.without).toFixed(1)} times as wide as on other days in NQ and {(d.ES.hours.fed.with / d.ES.hours.fed.without).toFixed(1)} times in ES. The [dates for 2027](/calendar/fomc-meeting-dates-2027/) are known.
+- **US reports, 8:30 a.m.** Inflation and jobs data come out an hour before the open. The [CPI and jobs report dates](/calendar/us-cpi-and-jobs-report-dates-2027/) tell you which mornings to treat differently.
+- **The close, 3:30 p.m.** The last half hour is the only part of the afternoon that comes near the morning. A 40-point stop in NQ was hit in {half('NQ', '15:30')[2]} of 100 cases, as often as between 11:30 and noon.
+
+The weekday matters far less than the hour. The regular session of NQ was widest on Thursdays in both years, with {d.NQ.hours.week[3][2]}% of the
+price from high to low in the last 12 months. The narrowest day, Tuesday, still had {d.NQ.hours.week[1][2]}%, and a year earlier the narrowest was Monday.
+
+## The New York open on your clock
+
+The two busiest hours, 9:30 to 11:30 a.m. in New York, fall on these times elsewhere. Clocks change on different dates in the USA,
+Europe and Australia, so for a few weeks in March, October and November the difference is an hour off.
+
+<Table head={['City', 'January', 'July']} rows={d.clocks} />
+
+## How this was measured
+
+The ranges come from hourly prices of the last 12 months, the stops from five-minute prices of {d.NQ.halves.days} trading days between 15 October
+and 24 December 2026. That is enough to see the shape of a day and too little to know a rare one. The stop is counted as hit when
+a candle touches it, without slippage, and a wilder or a calmer market will move every number in the tables.
+
+These are figures about the past and no advice to buy or sell. [Luft](/luft/) makes the same measurement for the minute you are
+in. It reads the last candles and the hour and shows how likely noise alone is to reach your stop, before the order goes out.

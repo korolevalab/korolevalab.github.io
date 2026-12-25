@@ -1,0 +1,245 @@
+{
+ "setups": {
+  "rsi": {
+   "5m": {
+    "n": 4512,
+    "net": -0.348,
+    "newer": -0.063
+   },
+   "15m": {
+    "n": 2715,
+    "net": -0.16,
+    "newer": -0.018
+   },
+   "1h": {
+    "n": 4631,
+    "net": -0.104,
+    "newer": -0.022
+   },
+   "4h": {
+    "n": 1550,
+    "net": -0.068,
+    "newer": -0.01
+   },
+   "1d": {
+    "n": 950,
+    "net": -0.137,
+    "newer": -0.102
+   }
+  },
+  "rsi2": {
+   "5m": {
+    "n": 7661,
+    "net": -0.351,
+    "newer": 0.002
+   },
+   "15m": {
+    "n": 4419,
+    "net": -0.177,
+    "newer": 0.008
+   },
+   "1h": {
+    "n": 6816,
+    "net": -0.078,
+    "newer": -0.016
+   },
+   "4h": {
+    "n": 2176,
+    "net": -0.001,
+    "newer": 0.022
+   },
+   "1d": {
+    "n": 1382,
+    "net": -0.016,
+    "newer": -0.008
+   }
+  },
+  "divergence": {
+   "5m": {
+    "n": 2162,
+    "net": -0.314,
+    "newer": 0.011
+   },
+   "15m": {
+    "n": 1289,
+    "net": -0.185,
+    "newer": 0.002
+   },
+   "1h": {
+    "n": 2151,
+    "net": -0.037,
+    "newer": 0.003
+   },
+   "4h": {
+    "n": 694,
+    "net": -0.038,
+    "newer": -0.078
+   },
+   "1d": {
+    "n": 460,
+    "net": -0.084,
+    "newer": -0.021
+   }
+  }
+ },
+ "total": 14335,
+ "markets": [
+  {
+   "name": "Bitcoin perpetual",
+   "n": 1104,
+   "win": 39,
+   "gross": -0.047,
+   "net": -0.551,
+   "cost": 42,
+   "days": 180
+  },
+  {
+   "name": "Ether perpetual",
+   "n": 1069,
+   "win": 42,
+   "gross": -0.057,
+   "net": -0.375,
+   "cost": 32,
+   "days": 180
+  },
+  {
+   "name": "Solana perpetual",
+   "n": 1071,
+   "win": 43,
+   "gross": -0.058,
+   "net": -0.321,
+   "cost": 26,
+   "days": 180
+  },
+  {
+   "name": "E-mini S&P 500",
+   "n": 265,
+   "win": 49,
+   "gross": 0.035,
+   "net": -0.021,
+   "cost": 5,
+   "days": 60
+  },
+  {
+   "name": "E-mini Nasdaq 100",
+   "n": 249,
+   "win": 47,
+   "gross": -0.046,
+   "net": -0.056,
+   "cost": 1,
+   "days": 60
+  },
+  {
+   "name": "Crude oil",
+   "n": 260,
+   "win": 44,
+   "gross": -0.078,
+   "net": -0.166,
+   "cost": 7,
+   "days": 60
+  },
+  {
+   "name": "Gold",
+   "n": 271,
+   "win": 44,
+   "gross": -0.078,
+   "net": -0.107,
+   "cost": 3,
+   "days": 60
+  },
+  {
+   "name": "10-year Treasury note",
+   "n": 223,
+   "win": 40,
+   "gross": 0.026,
+   "net": -0.559,
+   "cost": 53,
+   "days": 60
+  }
+ ],
+ "versions": {
+  "all": {
+   "tried": 142,
+   "older_up": 0,
+   "both_up": 0,
+   "top_older": -0.23,
+   "top_newer": -0.41
+  },
+  "index": {
+   "tried": 123,
+   "older_up": 40,
+   "both_up": 14,
+   "top_older": 0.18,
+   "top_newer": 0.04
+  },
+  "held": {
+   "period": 21,
+   "level": 30,
+   "way": "back",
+   "trend": false,
+   "n": 218,
+   "older": 0.17,
+   "newer": 0.17
+  },
+  "luck": {
+   "runs": 400,
+   "as_good": 8
+  }
+ },
+ "next": [
+  {
+   "name": "E-mini S&P 500",
+   "after30": [
+    143,
+    56
+   ],
+   "after70": [
+    165,
+    53
+   ],
+   "any": [
+    10494,
+    50
+   ]
+  },
+  {
+   "name": "E-mini Nasdaq 100",
+   "after30": [
+    134,
+    55
+   ],
+   "after70": [
+    147,
+    52
+   ],
+   "any": [
+    10494,
+    50
+   ]
+  },
+  {
+   "name": "Bitcoin perpetual",
+   "after30": [
+    676,
+    49
+   ],
+   "after70": [
+    649,
+    46
+   ],
+   "any": [
+    51827,
+    50
+   ]
+  }
+ ],
+ "daily": {
+  "n": 235,
+  "older": 0.16,
+  "newer": 0.12,
+  "p": 28.0,
+  "needed": 0.7,
+  "from": "2000"
+ },
+ "to": "2026-12-24"
+}

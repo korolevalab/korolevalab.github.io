@@ -1,0 +1,12 @@
+---
+/** One bar per row, with the figure printed on the bars named in `named`. The numbers of all bars belong in a table next to it. */
+interface Props { rows: [label: string, value: number][]; named: Record<string, string>; unit: string; ticks: string[] }
+const { rows, named, unit, ticks } = Astro.props;
+const max = Math.max(...rows.map((r) => r[1]));
+---
+<div class="hours">
+  <div class="bars" role="img" aria-label={rows.map((r) => `${r[0]} ${Math.round(r[1])} ${unit}`).join(', ')}>
+    {rows.map(([label, v]) => <i class:list={[named[label] && 'on']} style={`height:${(100 * v) / max}%`} title={`${label}: ${Math.round(v)} ${unit}`}>{named[label] && <b>{Math.round(v)}<small>{named[label]}</small></b>}</i>)}
+  </div>
+  <div class="axis" aria-hidden="true">{ticks.map((t) => <span style={`left:${(100 * rows.findIndex((r) => r[0] === t)) / rows.length}%`}>{t}</span>)}</div>
+</div>
