@@ -1,0 +1,141 @@
+---
+title: "ATR stop loss multiplier: how often 1.5, 2 and 3 ATR get hit"
+search: "ATR stop loss multiplier"
+summary: "Noise hits a 2 ATR stop in 9 of 100 trades held for 3 candles and in 65 of 100 held for 48. Hit rates on 32 charts, and what the time of day does to them."
+topic: "Trading risk"
+date: "2026-12-25"
+sources:
+  - "Prices: five-minute, 15-minute, hourly and daily candles of eight markets. Futures (NQ, ES, CL, GC, ZN) from Yahoo Finance, Bitcoin, Ether and Solana from Binance, all to 24 December 2026. Computed for this post."
+  - "Wilder, J. W. (1978). <i>New Concepts in Technical Trading Systems</i>. Trend Research. The book that introduced ATR."
+  - "StockCharts. <i>Average True Range (ATR)</i>. Wilder's definition and his smoothing. <a href=\"https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/average-true-range-atr-and-average-true-range-percent-atrp\">chartschool.stockcharts.com</a>"
+  - "TradingView. <i>Average True Range (ATR)</i>. The default length and smoothing on its charts. <a href=\"https://www.tradingview.com/support/solutions/43000501823-average-true-range-atr/\">tradingview.com</a>"
+  - "Guides with the usual multipliers: <a href=\"https://www.daytrading.com/calculators/atr-stop-loss\">DayTrading.com</a>, <a href=\"https://www.quantvps.com/blog/atr-stop-loss\">QuantVPS</a>, <a href=\"https://crosstrade.io/learn/risk-management/stop-loss-placement\">CrossTrade</a>. Read on 25 December 2026."
+---
+
+import Bars from '../../components/Bars.astro';
+import Eq from '../../components/Eq.astro';
+import Figure from '../../components/Figure.astro';
+import Key from '../../components/Key.astro';
+import Table from '../../components/Table.astro';
+import { longDate } from '../../lib/dates';
+import d from '../../generated/atr-stop.json';
+
+{/* Every number computed for this post comes from python/atr_stop.py. */}
+
+export const hit = (m, k, of = d.hits) => of[d.held.indexOf(k)][d.times.indexOf(m)];
+export const quarter = (k) => d.quarter[d.held.indexOf(k)][0].toFixed(1);
+export const span = (k) => d.quarter_span.map((x) => x[d.held.indexOf(k)].toFixed(1)).join(' to ');
+export const nq = d.time.NQ;
+export const es = d.time.ES;
+export const at = (m, time) => m.rows.find((r) => r[0] === time);
+export const clock = (t) => { if (t === '0:00') return 'Midnight'; if (t === '12:00') return 'Noon'; const [h, m] = t.split(':').map(Number); return `${h % 12 || 12}${m ? `:${String(m).padStart(2, '0')}` : ''} ${h < 12 ? 'a.m.' : 'p.m.'}`; };
+export const picked = ['0:00', '3:00', '6:30', '8:30', '9:00', '9:30', '10:00', '11:00', '12:30', '14:00', '15:00', '18:00', '20:00', '22:30'];
+export const lasts = { 3: '15 minutes', 6: '30 minutes', 12: '1 hour', 24: '2 hours', 48: '4 hours' };
+export const names = { NQ: 'Nasdaq 100 (NQ)', ES: 'S&amp;P 500 (ES)', CL: 'Crude oil (CL)', GC: 'Gold (GC)' };
+
+A stop of 2 ATR is hit by noise in {hit(2, 3)} of 100 trades held for three candles, in {hit(2, 12)} of 100 held for twelve and in {hit(2, 48)} of 100
+held for 48. The multiplier therefore depends on how long you stay in the trade. For a stop that noise reaches one time in four, take
+about {quarter(3)} ATR for three candles, {quarter(6)} for six, {quarter(12)} for twelve and {quarter(24)} for 24.
+
+On intraday charts of futures the hour matters just as much. In NQ, the same 2 ATR stop was hit within an hour in {at(nq, '9:00')[1]} of 100 entries
+between 9 and 9:30 a.m. and in {at(nq, '11:00')[1]} of 100 between 11 and 11:30. No multiplier repairs that, because ATR only knows the candles behind it.
+
+<Key items={[
+  [`${hit(2, 3)} of 100`, '2 ATR stops hit within 3 candles'],
+  [`${hit(2, 12)} of 100`, 'within 12 candles'],
+  [`${hit(2, 48)} of 100`, 'within 48 candles'],
+]} />
+
+## How often a 1, 1.5, 2 or 3 ATR stop is hit
+
+We took {d.charts} charts, eight markets with candles of five minutes, 15 minutes, an hour and a day, {Math.floor(d.candles / 1000)},000 candles in all. At the
+close of every candle we opened one trade long and one short, with the stop at a multiple of ATR(14). These trades have no opinion,
+so whatever hits their stop is noise.
+
+<Table head={['Candles held', '1 ATR', '1.5 ATR', '2 ATR', '3 ATR']} num={[1, 2, 3, 4]}
+  rows={d.held.map((k) => [String(k), ...[1, 1.5, 2, 3].map((m) => String(hit(m, k)))])} />
+
+The numbers are hits per 100 trades, averaged over the {d.charts} charts. They hardly depend on the market. Half of the results of single charts lie
+within {d.typical} points of this average, and the 2 ATR stop held for twelve candles was hit in {hit(2, 12, d.low)} to {hit(2, 12, d.high)} of 100 trades, depending on the chart. A
+price made of coin flips gives {hit(2, 3, d.coin)}, {hit(2, 12, d.coin)} and {hit(2, 48, d.coin)} in the column for 2 ATR.
+
+The usual guides recommend 1.5 to 2 ATR for day trades and 2 to 3 for swing trades. The three we read do not say for how many candles,
+and that decides the result. A day trade on a five-minute chart that lasts two hours has 24 candles ahead of it. Noise reaches its 1.5 ATR
+stop in {hit(1.5, 24)} of 100 cases and its 2 ATR stop in {hit(2, 24)}.
+
+## Which ATR multiplier to use
+
+Decide first how long the trade may take and how often you accept to be stopped out by noise. Then read off the multiplier.
+
+<Table head={['Candles held', 'On a 5-minute chart', 'Hit 1 time in 4', 'Hit 1 time in 2']} num={[2, 3]}
+  rows={d.held.map((k, i) => [String(k), lasts[k], `${d.quarter[i][0].toFixed(1)} ATR`, `${d.quarter[i][1].toFixed(1)} ATR`])} />
+
+For one time in four there is a short formula that stays within {d.rule_off}% of the table:
+
+<Eq lines={['multiplier = 0.75 × √candles', '12 candles: 0.75 × 3.46 = 2.6 ATR']} />
+
+The square root means that twice the multiplier buys four times the time. Single charts differ from the average. For twelve candles they
+asked for {span(12)} ATR, for 48 candles for {span(48)}.
+
+A wider stop needs a smaller position, or it raises the loss along with the odds. Someone who goes from 1.5 to 3 ATR and wants to risk the same
+money trades half the size.
+
+## ATR stops and the time of day
+
+The table above averages over all hours. On an intraday chart of futures that hides the largest error. ATR(14) on five-minute candles takes half of its
+value from the last 50 minutes or so. Before the New York open it has seen a quiet morning, and at 11 a.m. it still remembers the open.
+
+<Figure title="The same 2 ATR stop in NQ, by hour of entry" sub="Stops hit within one hour per 100 entries, five-minute chart, New York time">
+  <Bars slot="chart" rows={nq.rows.map((r) => [r[0], r[1]])} named={{ '9:00': '9 a.m.', '11:00': '11 a.m.', '20:00': '8 p.m.' }} unit="of 100" ticks={['0:00', '6:00', '12:00', '18:00']} />
+  Entries at every five-minute close on {nq.days} trading days, {longDate(nq.from)} to {longDate(nq.to)}, long and short. Entries from 4 p.m. to 6 p.m. and after 11 p.m. are missing, because most of them have no complete hour of prices ahead.
+</Figure>
+
+<Table head={['Entry from, New York', 'NQ, hits per 100', 'NQ, stop in points', 'ES, hits per 100', 'ES, stop in points']} num={[1, 2, 3, 4]}
+  rows={picked.map((t) => [clock(t), String(at(nq, t)[1]), at(nq, t)[3].toFixed(0), String(at(es, t)[1]), at(es, t)[3].toFixed(1)])} />
+
+The stop is narrow when the danger is ahead and wide when it is over. Between 9 and 9:30 a.m. the 2 ATR stop in NQ is {at(nq, '9:00')[3].toFixed(0)} points wide and the
+open is still to come. At 11 a.m. it is {at(nq, '11:00')[3].toFixed(0)} points wide, almost twice as much, and the market is calming down.
+
+Crude oil and gold show the same pattern, with {d.time.CL.atr[0]} to {d.time.CL.atr[1]} hits per 100 in oil and {d.time.GC.atr[0]} to {d.time.GC.atr[1]} in gold, depending on the half hour.
+
+## Another ATR length or session does not fix it
+
+- **Length.** With ATR(7) the hits in NQ ran from {nq.lengths[7][0]} to {nq.lengths[7][1]} of 100 through the day, with ATR(14) from {nq.lengths[14][0]} to {nq.lengths[14][1]} and with ATR(50) from {nq.lengths[50][0]} to {nq.lengths[50][1]}. A longer average is smoother and even later.
+- **Overnight candles.** A chart that shows only the regular session has a larger ATR after the open, because it remembers yesterday's session and not the night. For NQ entries from 9:35 to 9:55 a.m. it was {nq.session[0][3].toFixed(0)} points instead of {nq.session[0][1].toFixed(0)}, and the 2 ATR stop was hit in {nq.session[0][4]} of 100 cases instead of {nq.session[0][2]}. By 1 p.m. the two charts agree.
+
+The second point explains why two traders with the same settings can have different stops. If yours looks wrong at the open, check first
+whether the chart includes the night.
+
+## A stop from the same hour of earlier days
+
+The coming hour can also be judged by the same hour of earlier days. We measured how far the
+price ranged in the hour after each entry time on the days of the last two weeks, and used a share of that average as the stop.
+
+<Table head={['Hits per 100, by half hour', '2 ATR', 'Same hour, earlier days']} num={[1, 2]}
+  rows={Object.keys(names).map((k) => [names[k], `${d.time[k].atr[0]} to ${d.time[k].atr[1]}`, `${d.time[k].hour[0]} to ${d.time[k].hour[1]}`])} />
+
+Both stops are hit equally often over the whole day, {nq.share} of 100 in NQ. The second one stays much closer to that figure at every hour. With
+some {nq.days} days per half hour, about {nq.off} points up or down are chance.
+
+As a rule for these four markets, 70% of the average range of that hour gave a stop that was hit in {Math.min(...Object.values(d.time).map((x) => x.seventy[0]))} to {Math.max(...Object.values(d.time).map((x) => x.seventy[0]))} of 100 trades within the hour. The typical
+range of every hour in NQ and ES is in our post on [the best time to trade](/blog/best-time-to-trade-nq-es-futures/).
+
+## What a tight ATR stop costs
+
+- **Trades that would have come back.** Of the 1 ATR stops hit within twelve candles, {hit(1, 12, d.back)} of 100 belonged to trades that stood in profit at the end of the twelve. At 2 ATR it was {hit(2, 12, d.back)}, at 3 ATR {hit(3, 12, d.back)}. Most of the stopped trades would have ended in the red anyway.
+- **Fees.** A round trip in ES costs about {d.cost.ES.points.toFixed(1)} points with typical fees and one tick of slippage on each side. A typical ATR on its five-minute chart is {d.cost.ES.atr.toFixed(1)} points, so costs take {d.cost.ES.share[0]}% of the risk with a 1 ATR stop and {d.cost.ES.share[2]}% with 2 ATR. In NQ it is {Math.round(d.cost.NQ.share[0])}% and {Math.round(d.cost.NQ.share[2])}%.
+
+Neither figure says that a wide stop earns more. It is hit less often and loses more each time.
+
+## How this was measured
+
+ATR(14) uses Wilder's smoothing, the default on TradingView. A stop counts as hit when a candle touches it. The daily futures charts go
+back to 2000, the hourly ones two years and the five-minute ones two months, counted from {longDate(nq.from)} for the hours of the day. Crypto goes back to 2019, five years and six months. The {d.charts} charts are not
+independent of each other, since NQ and ES move together and the same weeks appear in several candle sizes. We left out {d.left_out} candles with an
+obviously wrong price.
+
+The share of the range in the table of the four markets was set on the same two months it was tested on, as was the multiplier it
+is compared with. A trade with a real edge would be stopped out less often than these. How often yours are is something only your own trades can show.
+
+These are figures about the past and no advice to buy or sell. [Luft](/luft/) estimates the noise from both sources, the last candles and the same hour
+of earlier days. Asked for a stop in ES that is hit one time in four within 15 minutes, its stops were hit 22% to 28% of the time, depending on the hour. With ATR it was 9% to 49%.
