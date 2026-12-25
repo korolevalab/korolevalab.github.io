@@ -12,7 +12,7 @@ import { breadcrumbs } from '../../lib/schema';
     lead="These are the public sources Gotha asks, what each one publishes and what you can search by. Every link opens the source itself, so the list is also of use without Gotha." />
   <div class="wrap"><div class="plain" style="max-width:none">
     <h2>Company registries</h2>
-    <p style="max-width:800px">All of them are official or open data. Some give directors and owners, others only the name, number and status of a company. A guide shows <a href="/blog/how-to-find-out-who-owns-a-company/">how to find the owner in four of them</a>.</p>
+    <p style="max-width:800px">All of them are official or open data. Some give directors and owners, others only the name, number and status of a company. A guide shows <a href="/blog/how-to-find-out-who-owns-a-company/">how to find the owner in four of them</a>, and another lists <a href="/blog/beneficial-ownership-register-by-country/">which countries show the owners</a>.</p>
     <div class="tablewrap"><table class="tbl stack"><thead><tr><th>Country or state</th><th>Registry</th><th>What it publishes</th><th>Search by</th></tr></thead>
       <tbody>{data.registries.map((x) => <tr><th scope="row">{x.place}</th><td><a href={x.url}>{x.name}</a></td><td>{x.gives}</td><td data-label="Search by">{x.by}</td></tr>)}</tbody></table></div>
     <h2>Countries without an open registry</h2>
