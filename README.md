@@ -45,4 +45,5 @@ A push to `main` builds the site and publishes it (`.github/workflows/deploy.yml
 | Charts of the post on the deflated Sharpe ratio | `npm run data` |
 | Numbers of the posts on trading hours and RSI | `src/generated/best-hours.json` and `rsi.json`, written by `python/best_hours.py` and `python/rsi.py` from a checkout of Luft |
 | Numbers and the drawing of the post on trailing drawdown | `src/generated/prop-limit.json` and `prop-limit-account.svg`, written by `python/prop_limit.py` from a checkout of Luft |
+| Numbers of the post on finding the owner of a company | `src/generated/owners.json`, written by `python/owners.py` from the open data of Ireland, Texas and British Columbia |
 | Numbers of the post on companies in the UAE | `src/generated/uae.json`, written by `python/uae.py` from the LEI index and the sanctions lists that Gotha has downloaded |

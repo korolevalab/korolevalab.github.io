@@ -1,0 +1,155 @@
+---
+title: "How to find out who owns a company: UK, Ireland, Texas, BC"
+search: "How to find out who owns a company"
+summary: "The UK names owners free of charge, Ireland sells the list of shareholders for €2.50, Texas shows who runs a company, and British Columbia keeps owners private."
+topic: "Due diligence"
+date: "2026-12-25"
+sources:
+  - "Companies House. <i>People with significant control</i>, updated 30 July 2026. <a href=\"https://www.gov.uk/guidance/people-with-significant-control-pscs\">gov.uk</a>"
+  - "Department for Business and Trade. <i>Register of People with Significant Control. Guidance for registered and unregistered companies</i>, version 5, sections 1.2, 2.2, 5.1 and 6.4. <a href=\"https://assets.publishing.service.gov.uk/media/691c9c97e39a085bda43ef2b/register-of-people-with-significant-control-guidance-for-registered-unregistered-companies.pdf\">gov.uk, PDF</a>"
+  - "Companies House. <i>Confirmation statement</i>. <a href=\"https://www.gov.uk/running-a-limited-company/confirmation-statement\">gov.uk</a>"
+  - "Companies Registration Office. <i>Company fees</i>. <a href=\"https://cro.ie/publications/fees/company/\">cro.ie</a>. What the annual return holds: <a href=\"https://cro.ie/annual-return/filing-an-annual-return/\">cro.ie</a>"
+  - "Register of Beneficial Ownership. <i>Search facility access</i>. <a href=\"https://rbo.gov.ie/faqs/access-to-the-search-facility-on-the-rbo-register/\">rbo.gov.ie</a>. The rules on legitimate interest: <a href=\"https://www.irishstatutebook.ie/eli/2026/si/406/made/en/print\">S.I. No. 406 of 2026</a>"
+  - "Texas Comptroller. <i>Public Information Report and Ownership Information Report</i>. <a href=\"https://comptroller.texas.gov/taxes/franchise/pir-oir-filing-req.php\">Who files them</a> and <a href=\"https://comptroller.texas.gov/help/franchise/public-info-report.php?category=taxes\">what goes into them</a>"
+  - "Texas Secretary of State. <i>Search and order records</i>. <a href=\"https://www.sos.texas.gov/business/search-and-order-records\">sos.texas.gov</a>"
+  - "FinCEN. <i>Beneficial ownership information reporting</i>, updated 11 August 2026. <a href=\"https://www.fincen.gov/boi\">fincen.gov</a>"
+  - "Province of British Columbia. <a href=\"https://www2.gov.bc.ca/gov/content/employment-business/business/managing-a-business/permits-licences/businesses-incorporated-companies/searches-certificates\">Requests for company records</a>, <a href=\"https://www2.gov.bc.ca/gov/content/employment-business/business/bc-companies/transparency-register\">the transparency register</a> and <a href=\"https://www2.gov.bc.ca/gov/content/justice/anti-money-laundering/quick-glance-government-actions/corporate-ownership-transparency\">the plan for a public one</a>, updated 21 April 2026"
+  - "British Columbia. <i>Bill 20, Business Corporations Amendment Act, 2023</i>, section 399.44. <a href=\"https://www.bclaws.gov.bc.ca/civix/document/id/bills/billsprevious/4th42nd:gov20-1\">bclaws.gov.bc.ca</a>"
+  - "Electronic Arts. <i>Completion of acquisition by PIF, Silver Lake, and Affinity Partners</i>, 4 August 2026. <a href=\"https://www.ea.com/news/ea-announces-completion-of-acquisition\">ea.com</a>"
+  - "Open data of <a href=\"https://opendata.cro.ie/dataset/companies\">Ireland</a>, <a href=\"https://data.texas.gov/d/9cir-efmm\">Texas</a> and <a href=\"https://orgbook.gov.bc.ca/\">British Columbia</a>, and the page of <a href=\"https://find-and-update.company-information.service.gov.uk/company/02057591/persons-with-significant-control\">Electronic Arts Limited</a> at Companies House, 25 December 2026. Read for this post."
+---
+
+import Key from '../../components/Key.astro';
+import Table from '../../components/Table.astro';
+import d from '../../generated/owners.json';
+import { longDate } from '../../lib/dates';
+
+{/* The counts and dates of Ireland, Texas and British Columbia come from python/owners.py. The British lines were read on the page of the company. */}
+
+export const big = (x) => x.toLocaleString('en');
+export const link = (url, text) => `<a href="${url}">${text}</a>`;
+export const llc = Math.round((100 * d.texas.llc) / d.texas.taxpayers);
+export const now = d.canada.find((c) => c.active);
+export const chain = d.canada.filter((c) => c.same);
+
+Of these four registries, only the British one names the owner on a free page. Ireland sells the list of shareholders inside a
+€2.50 document. Texas shows who runs a company and, in a report you have to request, which other companies hold 10% or more of
+it. British Columbia gives out nothing about owners.
+
+<Key items={[
+  ['1 of 4', 'registries names the owner on a free page, and it is Companies House in the UK'],
+  ['€2.50', 'price of an Irish annual return, the document that lists the shareholders'],
+  [`${llc}%`, 'of active Texas taxpayers are LLCs, which have to name their members only if the members run the company'],
+]} />
+
+## What each registry gives out
+
+<Table head={['Registry', 'Owners', 'Directors', 'Price']} rows={[
+  [link('https://find-and-update.company-information.service.gov.uk/', 'UK, Companies House'), 'Whoever holds more than 25%', 'Yes', 'Free'],
+  [link('https://core.cro.ie/', 'Ireland, CRO'), 'Shareholders, in the annual return', 'In the same return', '€2.50'],
+  [link('https://comptroller.texas.gov/taxes/franchise/account-status/search', 'Texas, Comptroller'), 'Only companies with 10% or more, on request', 'Yes', 'Free search'],
+  [link('https://orgbook.gov.bc.ca/', 'British Columbia, OrgBook'), 'None', 'In a paid summary', 'Free search'],
+]} />
+
+A shareholder and an owner can be two different people. The shareholder is the name in the company's books, which may be a
+holding company or a nominee. The beneficial owner is the person at the end of the chain. Ireland sells the first and
+restricts the second, while the UK publishes both, in different places.
+
+## One group in four registries
+
+On {longDate(d.date)} we looked up the companies of Electronic Arts, the maker of video games, in all four.
+
+<Table head={['Registry', 'Company', 'What it says about the owner']} rows={[
+  ['UK', 'Electronic Arts Limited', 'Nobody to register since 4 August 2026. Until that day Electronic Arts, Inc. of Delaware, with 75% or more'],
+  ['Ireland', 'Electronic Arts Ireland Limited', `Nothing in the open data. Registered on ${longDate(d.ireland.since)}, last annual return ${longDate(d.ireland.returned)}`],
+  ['Texas', 'Electronic Arts Inc.', `Nothing in the open data. A corporation from outside Texas, registered there on ${longDate(d.texas.since)}`],
+  ['British Columbia', 'Electronic Arts (Canada), Inc.', `Nothing. Active, registered on ${longDate(now.since)}`],
+]} />
+
+We read the free pages and the open data. We did not buy the Irish annual return or request the Texas report.
+
+On 4 August 2026 the sale of Electronic Arts to three investors closed and its shares stopped trading. From the same day its
+British subsidiary has no owner on the register. The British rules allow for this. A foreign parent is entered only while its
+shares trade on one of the markets the rules recognise, and the American exchanges are among them. Without a listing, the
+company has to look further up for someone with a majority, and if it finds nobody who can be registered, it has to say so.
+
+The register does not say who stands in between. The names of the investors, PIF, Silver Lake and Affinity Partners, came from
+a press release. The former parent is still on the page, marked as ceased, so read the ceased entries before you decide that a
+register knows nothing.
+
+The Canadian line is misleading in another way. {longDate(now.since)} is the date of a merger inside the group. OrgBook holds {['no', 'one', 'two', 'three', 'four', 'five'][chain.length]} registrations
+under the same business number, and the oldest dates from {longDate(chain[0].since)}. A company that looks four years old there can be
+thirty.
+
+## United Kingdom
+
+1. Search [Companies House](https://find-and-update.company-information.service.gov.uk/) by name or number, open People and then Persons with significant control.
+2. Read the nature of control. Shares and votes come in three bands, namely over 25% and up to 50%, more than 50% and less than 75%, and 75% or more. The right to appoint or remove most of the directors is listed separately.
+3. If the owner is a British company, open that company and repeat.
+4. For smaller holdings, open Filing history. The shareholders are in the incorporation documents, and the changes are in the yearly confirmation statements. All of these are free PDFs.
+
+The page does not show anyone with 25% or less, a foreign parent without a listing, or a person who has been granted protection because of
+a risk of violence. The day of birth and the home address are always hidden.
+
+Since 18 November 2025 the people on this register have to verify their identity. That says who they are. It does not say that the
+percentage is right, and Companies House states on its own pages that it does not check the accuracy of what is filed.
+
+## Ireland
+
+Ireland has two registers. The [Companies Registration Office](https://core.cro.ie/) shows the name, the address and the status of a company for
+free. The shareholders are in the annual return, form B1, together with the directors, the secretary and the share capital. Take the
+latest one. If its list of shareholders was filed as an attachment and is missing from your copy, the office sends it on request
+from info@cro.ie.
+
+The people behind the shareholders are in the [Register of Beneficial Ownership](https://rbo.gov.ie/). There the public sees only how many beneficial owners a
+company has filed. For the names you need a certificate of legitimate interest, which means an interest in preventing money laundering.
+Regulations of 2026 list who is presumed to have one. Among them are journalists and civil society organisations working on the subject, and people who are about
+to do business with a company and want to rule out a link to money laundering. Since 10 November 2026 the register has to
+answer within 12 working days, and longer when many requests arrive at once. A certificate is valid for up to three years and covers any company. It opens the name, the
+month and year of birth, the nationality, the country of residence and the size of the interest.
+
+The free [open data](https://opendata.cro.ie/dataset/companies) of the registry covers {big(d.ireland.companies)} companies, {big(d.ireland.normal)} of them with normal status. None of its {d.ireland.columns} columns is
+about a person.
+
+## Texas
+
+The [search of the Comptroller](https://comptroller.texas.gov/taxes/franchise/account-status/search) is free and shows whether a company may do business in Texas. It also gives the officers and directors
+from the latest Public Information Report.
+
+The report itself says more than the search. It has a section for every company that holds 10% or more of this one, with
+the percentage, and another for the companies this one holds. It is open to the public, and the Comptroller sends copies on request from
+open.records@cpa.texas.gov. A person who owns shares in a corporation does not appear in either section.
+
+For an LLC it depends on who runs it. The managers are always listed, and the members only when they manage the company
+themselves. Of {big(d.texas.taxpayers)} active taxpayers in the [state's open data](https://data.texas.gov/d/9cir-efmm), {big(d.texas.llc)} are LLCs. A limited partnership lists its general partners.
+Other partnerships file an Ownership Information Report, and that one is confidential.
+
+Formation documents are at the [Secretary of State](https://www.sos.texas.gov/business/search-and-order-records), at $1 for each search and 10 cents a page for plain copies. A federal register will not fill the gap. A
+final rule in force since 14 August 2026 exempts US companies from reporting their owners to FinCEN.
+
+## British Columbia
+
+[OrgBook](https://orgbook.gov.bc.ca/) is free and gives the name, the number, the status, the date of registration and the home jurisdiction. It has no people in it. The directors are in
+a company summary that BC Registries sells, and for a single request the office quotes the price by phone or email. Its page adds that
+information about shareholders is not available and sends you to the registered office of the company.
+
+Since October 2020 every private company in the province has had to keep a transparency register of the people who control it. It
+stays at the company's records office, and only directors, police, tax authorities and regulators may see it.
+
+A law of 2023 provides for a public one, with the name, the year of birth and the citizenship. Some websites say it opened in October 2025. The
+province's own page, updated on 21 April 2026, still describes it as a plan, and we found no announcement of a start.
+
+Two things help in the meantime:
+
+- **The home jurisdiction.** If OrgBook shows that the company comes from elsewhere, look there. For companies under the federal law, [Corporations Canada](https://ised-isde.canada.ca/site/corporations-canada/en/individuals-significant-control) has collected the individuals with significant control since January 2024 and publishes part of the record.
+- **Land.** If the company owns land in the province, the [Land Owner Transparency Registry](https://www2.gov.bc.ca/gov/content/housing-tenancy/real-estate-bc/land-owner-transparency-registry) names the people behind it, and its search is free.
+
+## When the register names nobody
+
+1. **Read what has ceased.** Former owners stay on the British page, and old annual returns stay on file in Ireland. A change shortly before your deal is worth a question.
+2. **Go up one level.** Look for the parent in its own country. The [LEI index](https://search.gleif.org/) is free and gives the parent of many companies that have an identifier.
+3. **Check whether the group is listed.** Annual reports and proxy statements name the large shareholders.
+4. **Ask the company.** Request a chart of ownership that goes down to people, with a document for each step. In a serious contract this is an ordinary request, and a refusal belongs in your decision.
+
+[Gotha](/gotha/) asks these four registries together with [the others it reads](/gotha/sources/) and keeps the link to every record, so you can open the
+source of each name.

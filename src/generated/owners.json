@@ -1,0 +1,46 @@
+{
+ "date": "2026-12-25",
+ "texas": {
+  "taxpayers": 3587725,
+  "llc": 2618154,
+  "columns": 18,
+  "updated": "2026-12-24",
+  "since": "1987-03-09",
+  "active": true,
+  "foreign": true
+ },
+ "ireland": {
+  "companies": 832433,
+  "normal": 320294,
+  "columns": 21,
+  "since": "2010-04-16",
+  "returned": "2026-10-02",
+  "status": "Normal"
+ },
+ "canada": [
+  {
+   "number": "BC0403653",
+   "since": "1991-04-05",
+   "active": false,
+   "same": false
+  },
+  {
+   "number": "BC0423031",
+   "since": "1992-03-29",
+   "active": false,
+   "same": true
+  },
+  {
+   "number": "BC1112753",
+   "since": "2017-04-02",
+   "active": false,
+   "same": true
+  },
+  {
+   "number": "BC1356290",
+   "since": "2022-04-03",
+   "active": true,
+   "same": true
+  }
+ ]
+}
