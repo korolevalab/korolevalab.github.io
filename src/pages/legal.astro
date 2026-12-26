@@ -1,31 +1,20 @@
 ---
 import PageHead from '../components/PageHead.astro';
 import Base from '../layouts/Base.astro';
+import { longDate } from '../lib/dates';
+import { documents } from '../lib/legal';
 import { breadcrumbs } from '../lib/schema';
-import { EMAIL } from '../lib/site';
+import { EMAIL, mail } from '../lib/site';
+const all = await documents();
+const part = (group: string) => all.filter((x) => x.data.group === group);
 ---
-<Base title="Legal and privacy · Koroleva Lab" description="Terms for this site, what Gotha and Luft may be used for, and what happens to your data. No cookies: Cloudflare counts visits without them."
-  ld={[breadcrumbs([['Legal and privacy', '/legal/']])]}>
-  <PageHead title="Legal and privacy" lead="This site sets no cookies. Cloudflare counts its visits without them. Below are the terms for its content and for the two programs it describes." />
-  <div class="wrap"><div class="plain">
-    <h2>Privacy on this site</h2>
-    <p>The site sets no cookies and carries no advertising. Fonts and pictures come from the site itself.</p>
-    <p>Cloudflare, which delivers the pages, adds its Web Analytics script to count visits. We see which pages were opened, from which site and country, on what kind of device, browser and operating system, and how fast they loaded. Cloudflare states that it uses <a href="https://www.cloudflare.com/web-analytics/">no cookies or local storage for this and does not fingerprint visitors</a>.</p>
-    <p>The site is hosted on GitHub Pages and delivered through Cloudflare. Both process visitors' IP addresses to deliver the pages and to protect them from abuse, under their own statements (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>, <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>).</p>
-    <p>If you write to us, we use your address to reply and do not pass it on. To have your messages deleted, write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
-    <h2>No investment advice</h2>
-    <p>Nothing on this site and nothing in Luft is investment, legal, tax or accounting advice, a recommendation to buy or sell a financial instrument, or an offer of any kind. It does not take your aims or your financial situation into account. Trading futures and perpetuals carries a high risk, and losses can exceed the money deposited.</p>
-    <h2>Simulated results</h2>
-    <p>Backtests, simulations and practice trades are hypothetical. They are computed with hindsight, with assumed costs and without the effect that real orders have on the market. They do not show what an account has earned or will earn.</p>
-    <h2>Use of Gotha</h2>
-    <p>Gotha is made for research on public figures, companies and business partners from public sources. Its reports are not consumer reports as defined in the US Fair Credit Reporting Act and must not be used to decide on employment, credit, insurance, housing or similar matters. They are no legal advice.</p>
-    <p>Whoever uses Gotha is responsible for having a lawful reason to process personal data and for following the data protection law that applies to them, such as the GDPR.</p>
-    <h2>Accuracy</h2>
-    <p>We check facts and link sources, but give no warranty that the content is accurate, complete or current. Data from others can contain errors, and pages describe the state on the date they carry.</p>
-    <h2>Liability</h2>
-    <p>To the extent permitted by law, Koroleva Lab accepts no liability for losses that arise from the use of this site or its content.</p>
-    <h2>Copyright and trademarks</h2>
-    <p>Texts, charts and pictures are the work of Koroleva Lab unless stated otherwise. You may quote short passages with a link. NinjaTrader, Maltego, Binance, Yahoo and other names belong to their owners, who have no connection with Koroleva Lab.</p>
-    <p>The typefaces Manrope and JetBrains Mono are used under the SIL Open Font License (<a href="/fonts/OFL-Manrope.txt">Manrope</a>, <a href="/fonts/OFL-JetBrainsMono.txt">JetBrains Mono</a>).</p>
-  </div></div>
+<Base title="Trust and legal · Koroleva Lab" description="Privacy, terms, risk disclosure, security, responsible use of Gotha, accessibility and research standards of Koroleva Lab in one place."
+  ld={[breadcrumbs([['Trust and legal', '/legal/']])]}>
+  <PageHead title="Trust and legal" lead="What we do with data, what we ask of people who use our programs, and what we do not promise." />
+  <div class="wrap papers">
+    {([['Trust', 'How we work'], ['Legal', 'Terms and notices']] as const).map(([group, title]) => (
+      <section><h2>{title}</h2>
+        <div class="list">{part(group).map((x) => <a class="post" href={`/${x.id}/`}><span>{longDate(x.data.updated)}</span><div><h3>{x.data.title}</h3><p>{x.data.short}</p></div></a>)}</div></section>))}
+    <section><h2>Something is missing</h2><p class="last">Write to <a href={mail('Trust and legal')}>{EMAIL}</a> if you need an answer that is not here.</p></section>
+  </div>
 </Base>

@@ -1,6 +1,6 @@
 """Draws the pictures for links in messages (public/og), the logo and the favicon in the brand violet.
 
-    uv run --with playwright python python/cards.py
+    uv run --with playwright --with pillow python python/cards.py
 
 Needs a Chromium for Playwright (`playwright install chromium`), or the path of one in CHROMIUM.
 A new post gets its card here too: the title and the topic are read from its head.
@@ -10,7 +10,9 @@ import os
 import re
 from html import escape
 from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
+from PIL import Image
 from playwright.async_api import async_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -71,8 +73,29 @@ async def main():
         await page.set_content(f'<body style="margin:0;background:{VIOLET};display:grid;place-items:center;height:512px">{mark(320, "#fff")}</body>')
         await page.screenshot(path=PUBLIC / "logo.png")
         work.unlink()
+        await press(browser)
         await browser.close()
     print("wrote", ", ".join(sorted(cards)))
+
+
+async def press(browser):
+    """The files behind /press/: logos as SVG and PNG, screenshots as PNG, and all of them in one archive."""
+    folder = PUBLIC / "press"
+    folder.mkdir(exist_ok=True)
+    assets = ROOT / "src" / "assets"
+    for name, svg in {"koroleva-lab": mark(512, VIOLET), "koroleva-lab-white": mark(512, "#fff"), **{n: (assets / f"{n}.svg").read_text() for n in ("gotha", "luft")}}.items():
+        (folder / f"{name}.svg").write_text(svg.strip() + "\n")
+        page = await browser.new_page(viewport={"width": 1024, "height": 1024})
+        await page.goto((PUBLIC / "CNAME").as_uri())
+        await page.set_content(f'<style>body{{margin:0}}svg{{display:block;width:1024px;height:1024px}}</style>{svg}')
+        await page.screenshot(path=folder / f"{name}.png", omit_background=True)
+        await page.close()
+    for name in ("gotha-network", "gotha-review", "luft-open", "luft-twins"):
+        Image.open(assets / f"{name}.webp").convert("RGB").quantize(256, dither=Image.Dither.NONE).save(folder / f"{name}.png", optimize=True)
+    with ZipFile(folder / "koroleva-lab-press.zip", "w", ZIP_DEFLATED) as archive:
+        for file in sorted(folder.iterdir()):
+            if file.suffix in (".svg", ".png"):
+                archive.writestr(ZipInfo(f"koroleva-lab-press/{file.name}", (2026, 12, 26, 0, 0, 0)), file.read_bytes(), ZIP_DEFLATED)
 
 
 if __name__ == "__main__":

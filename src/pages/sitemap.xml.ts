@@ -1,4 +1,5 @@
 import { posts } from '../lib/blog';
+import { documents } from '../lib/legal';
 import { S, SCHEDULES } from '../lib/schedules';
 import { URL_ } from '../lib/site';
 
@@ -9,7 +10,7 @@ export async function GET() {
     ['/'], ['/gotha/'], ['/gotha/sources/'], ['/luft/'], ['/luft/tested-setups/', '2026-12-25'],
     ['/blog/', all[0]?.data.updated ?? all[0]?.data.date], ...all.map((p): [string, string] => [`/blog/${p.id}/`, p.data.updated ?? p.data.date]),
     ['/calendar/', S.asOf], ...SCHEDULES.map((s): [string, string] => [`/calendar/${s.slug}/`, S.asOf]),
-    ['/about/'], ['/contact/'], ['/legal/'],
+    ['/releases/'], ['/about/'], ['/contact/'], ['/press/'], ['/legal/'], ...(await documents()).map((x): [string, string] => [`/${x.id}/`, x.data.updated]),
   ];
   const urls = pages.map(([p, date]) => `<url><loc>${URL_}${p}</loc>${date ? `<lastmod>${date}</lastmod>` : ''}</url>`).join('');
   return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>\n`,

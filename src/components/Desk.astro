@@ -1,0 +1,112 @@
+---
+/** Luft's practice desk on real hours of Bitcoin: the chart with the reach of noise, a stop, a target and the ticket. */
+import logo from '../assets/luft.svg?url';
+import { begin, candle, BEFORE, draw, entry, HOURS, look, RISK, usd, words } from '../lib/desk';
+const s = begin(0), w = words(s), c = candle(s, BEFORE - 1);
+---
+<div class="screen desk" id="try" data-desk>
+  <div class="screen-bar">
+    <span class="app"><img src={logo} alt="" width="26" height="26" />Luft</span>
+    <div class="hour"><button type="button" data-hour="-1" aria-label="The hour before"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" /></svg></button><span><b data-when>{w.when}</b> <small><span class="long">New York, hour </span><i data-number>1</i> of {HOURS.length}</small></span><button type="button" data-hour="1" aria-label="The hour after"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" /></svg></button></div>
+    <button type="button" class="enter play" data-play><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" /></svg><span data-play-word>Play the hour</span></button>
+  </div>
+  <div class="desk-body">
+    <div class="chart">
+      <div class="legend"><b>BTC</b> <span>Bitcoin perpetual, 5 minutes</span><p data-legend class={c.up ? 'up' : 'down'}><span>O</span> <i>{c.o}</i> <span>H</span> <i>{c.h}</i> <span>L</span> <i>{c.l}</i> <span>C</span> <i>{c.c}</i> <i class="change">{c.change}</i></p></div>
+      <div class="canvas" data-chart set:html={draw(s, look(800, 520))} />
+      <div class="grip" data-grip="target"></div><div class="grip" data-grip="stop"></div>
+    </div>
+    <form class="ticket" autocomplete="off" data-ticket>
+      <p class="mark"><b>Bitcoin perpetual</b><b data-price>{usd(entry(s), 1)}</b></p>
+      <div class="seg side" role="group" aria-label="Direction"><button type="button" data-side="1" aria-pressed="true">Buy</button><button type="button" data-side="-1" aria-pressed="false">Sell short</button></div>
+      <div class="two">
+        <label>Stop, dollars away<input inputmode="numeric" data-in="stop" value={s.stop} /></label>
+        <label>Target, dollars away<input inputmode="numeric" data-in="target" value={s.target} /></label>
+        <div class="pills" role="group" aria-label="Put the stop where noise reaches it"><span>Noise reaches it</span>{[2, 4, 10].map((k) => <button type="button" data-noise={k}>1 in {k}</button>)}</div>
+        <div class="pills" role="group" aria-label="Put the target at a multiple of the stop"><span>Times the stop</span>{[1, 2, 3].map((k) => <button type="button" data-times={k} aria-pressed={k === s.times ? 'true' : 'false'}>{k}×</button>)}</div>
+      </div>
+      <div class="sum"><dl><div><dt>If stopped</dt><dd class="bad" data-stopped>{w.stopped}</dd></div><div><dt>At the target</dt><dd class="good" data-reached>{w.reached}</dd></div><div><dt>Noise stops it</dt><dd data-share>{w.share}</dd></div></dl>
+        <div class="split" aria-hidden="true"><i data-split style={`width:${w.split}%`}></i></div></div>
+      <dl class="rows"><div><dt>Size for a ${RISK} loss</dt><dd data-size>{w.size}</dd></div><div><dt>Fees</dt><dd data-cost>{w.cost}</dd></div></dl>
+      <div class="verdict" data-verdict={w.verdict} role="status"><p><b data-title>{w.title}</b><span data-text>{w.text}</span></p></div>
+      <button type="submit" class="send" data-send aria-disabled={w.verdict === 'no' ? 'true' : 'false'}>{w.button}</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  import { begin, BEFORE, candle, distance, draw, entry, hold, HOURS, look, outcome, place, pull, under, usd, words } from '../lib/desk';
+  const box = document.querySelector<HTMLElement>('[data-desk]')!;
+  const at = <T extends HTMLElement>(name: string) => box.querySelector<T>(`[data-${name}]`)!;
+  const all = <T extends HTMLElement>(name: string) => [...box.querySelectorAll<T>(`[data-${name}]`)];
+  const chart = at('chart'), legend = at('legend'), send = at<HTMLButtonElement>('send'), play = at<HTMLButtonElement>('play');
+  const field = (name: string) => box.querySelector<HTMLInputElement>(`[data-in="${name}"]`)!, grip = (name: string) => box.querySelector<HTMLElement>(`[data-grip="${name}"]`)!;
+  let s = begin(0), running = false, cross: { x: number; y: number } | undefined;
+
+  const size = () => look(Math.max(300, chart.clientWidth), Math.max(320, chart.clientHeight));
+  function show() {
+    const w = words(s), l = size(), e = entry(s), locked = s.shown > 0, i = cross ? under(s, l, cross.x) : BEFORE + s.shown - 1, c = candle(s, i);
+    chart.innerHTML = draw(s, l, cross);
+    grip('stop').style.top = `${place(s, l, e - s.side * s.stop)}px`; grip('target').style.top = `${place(s, l, e + s.side * s.target)}px`;
+    grip('stop').hidden = grip('target').hidden = locked;
+    legend.className = c.up ? 'up' : 'down';
+    [c.o, c.h, c.l, c.c, c.change].forEach((x, k) => { legend.querySelectorAll('i')[k].textContent = x; });
+    for (const [name, text] of Object.entries({ when: w.when, number: String(s.hour + 1), price: usd(HOURS[s.hour].bars[BEFORE + s.shown - 1][3], 1), stopped: w.stopped, reached: w.reached, share: w.share, size: w.size, cost: w.cost, title: w.title, text: w.text, send: w.button })) if (at(name).textContent !== text) at(name).textContent = text;
+    at('split').style.width = `${w.split}%`;
+    at('verdict').dataset.verdict = w.verdict;
+    send.setAttribute('aria-disabled', String(w.verdict === 'no' || running));
+    play.disabled = running;
+    at('play-word').textContent = locked && !running ? 'Next hour' : 'Play the hour';
+    for (const name of ['stop', 'target'] as const) { const input = field(name); if (document.activeElement !== input) input.value = String(s[name]); input.disabled = locked; }
+    all<HTMLButtonElement>('side').forEach((b) => { b.disabled = locked; b.setAttribute('aria-pressed', String(Number(b.dataset.side) === s.side)); });
+    all<HTMLButtonElement>('times').forEach((b) => { b.disabled = locked; b.setAttribute('aria-pressed', String(Number(b.dataset.times) === s.times)); });
+    all<HTMLButtonElement>('noise').forEach((b) => { b.disabled = locked; b.setAttribute('aria-pressed', String(s.stop === hold(s, distance(s, 1 / Number(b.dataset.noise))))); });
+  }
+  function setStop(x: number) { s.stop = hold(s, x); if (s.times) s.target = s.stop * s.times; show(); }
+  function setTarget(x: number) { s.target = hold(s, x); s.times = 0; show(); }
+  function go(hour: number) { if (running) return; s = begin((hour + HOURS.length) % HOURS.length); cross = undefined; show(); }
+  function run() {
+    if (running) return;
+    if (s.shown) return go(s.hour + 1);
+    running = true; cross = undefined;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const tick = (): void => {
+      s.shown += 1;
+      if (!outcome(s).over) { show(); if (still) tick(); else setTimeout(tick, 190); return; }
+      running = false;
+      show();
+    };
+    tick();
+  }
+  play.addEventListener('click', run);
+  at('ticket').addEventListener('submit', (event) => { event.preventDefault(); if (send.getAttribute('aria-disabled') === 'false') run(); });
+  all('hour').forEach((b) => b.addEventListener('click', () => go(s.hour + Number(b.dataset.hour))));
+  all('side').forEach((b) => b.addEventListener('click', () => { s.side = Number(b.dataset.side) as 1 | -1; show(); }));
+  all('noise').forEach((b) => b.addEventListener('click', () => setStop(distance(s, 1 / Number(b.dataset.noise)))));
+  all('times').forEach((b) => b.addEventListener('click', () => { s.times = Number(b.dataset.times); s.target = s.stop * s.times; show(); }));
+  for (const [name, set] of [['stop', setStop], ['target', setTarget]] as const) {
+    const input = field(name), read = () => Number(input.value.replace(/[^\d.]/g, ''));
+    input.addEventListener('input', () => { if (read() > 0) set(read()); });
+    input.addEventListener('blur', show);
+    input.addEventListener('keydown', (event) => {
+      const by = { ArrowUp: 10, ArrowDown: -10 }[event.key];
+      if (by) { event.preventDefault(); set(s[name] + by); input.value = String(s[name]); }
+    });
+    // The handle stays the same element while the picture is drawn anew, so a finger keeps hold of it.
+    const handle = grip(name);
+    handle.addEventListener('pointerdown', (event) => { event.preventDefault(); (document.activeElement as HTMLElement)?.blur(); handle.setPointerCapture(event.pointerId); });
+    handle.addEventListener('pointermove', (event) => {
+      if (!handle.hasPointerCapture(event.pointerId)) return;
+      const away = (pull(s, size(), event.clientY - chart.getBoundingClientRect().top) - entry(s)) * s.side;
+      set(name === 'stop' ? -away : away);
+    });
+  }
+  chart.addEventListener('pointermove', (event) => {
+    if (running || event.pointerType === 'touch') return;
+    const r = chart.getBoundingClientRect();
+    cross = { x: event.clientX - r.left, y: event.clientY - r.top }; show();
+  });
+  chart.addEventListener('pointerleave', () => { if (cross) { cross = undefined; show(); } });
+  addEventListener('resize', show);
+  show();
+</script>

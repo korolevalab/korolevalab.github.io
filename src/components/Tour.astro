@@ -1,0 +1,77 @@
+---
+/** One case in the real program, step by step. The screens are taken by python/gotha_tour.py; everything named in them is invented. */
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+import focus from '../data/tour.json';
+
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/tour/*.webp', { eager: true });
+const file = (name: string) => files[`../assets/tour/${name}.webp`].default;
+type Name = keyof typeof focus;
+const steps: { name: Name; label: string; title: string; text: string; alt: string }[] = [
+  { name: 'ask', label: 'Ask', title: 'A solar company in Chile wants a deposit', text: 'Its website is beautiful. You have one name.',
+    alt: 'The search of Gotha with the name Solar Altiplano entered as a company' },
+  { name: 'dig', label: 'Dig', title: 'Two suppliers took it to court. An authority fined it', text: 'The website mentions neither.',
+    alt: 'The report on Solar Altiplano: a lawsuit over late payments and a fine for work without an environmental permit, both of medium weight' },
+  { name: 'connect', label: 'Connect', title: 'Its outside investor is partly owned by its own founder', text: 'She sat on both sides of the table.',
+    alt: 'The network around Elena Márquez: she is tied to Solar Altiplano and to Lumbre Capital, and Lumbre Capital is tied to Solar Altiplano' },
+  { name: 'suspect', label: 'Suspect', title: 'Two domains, one character away, can receive mail', text: 'The next invoice may not come from the company.',
+    alt: 'The security page of Solar Altiplano with three domains that look like its own, two of them able to receive mail' },
+  { name: 'prove', label: 'Prove', title: 'Fourteen facts, seven sources, one number for each', text: 'A sentence without proof does not stay.',
+    alt: 'The end of the report: findings with their numbers, and the list of seven sources behind them' },
+];
+const srcset = async (src: ImageMetadata, widths: number[], format: 'avif' | 'webp') =>
+  (await Promise.all(widths.map(async (w) => `${(await getImage({ src, width: w, format, quality: 70 })).src} ${w}w`))).join(', ');
+const shots = await Promise.all(steps.map(async ({ name }) => {
+  const wide = file(name), phone = file(`${name}-phone`), w = [900, 1280, 1840, 2560], p = [420, 780];
+  return { wide, avif: await srcset(wide, w, 'avif'), webp: await srcset(wide, w, 'webp'), phoneAvif: await srcset(phone, p, 'avif'), phoneWebp: await srcset(phone, p, 'webp'),
+    src: (await getImage({ src: wide, width: 1280, format: 'webp', quality: 70 })).src };
+}));
+const sizes = '(max-width: 1240px) calc(100vw - 64px), 1176px';
+const place = (name: Name) => { const f = focus[name]; return `left:${f[0]}%;top:${f[1]}%;width:${f[2]}%;height:${f[3]}%`; };
+---
+<div class="screen tour" id="try" data-tour>
+  <div class="screen-bar">
+    <span class="app">One case, five steps</span>
+    <div class="steps" role="tablist" aria-label="One case, step by step">
+      {steps.map((s, i) => <button type="button" role="tab" id={`step-${s.name}`} aria-controls={`part-${s.name}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{s.label}</button>)}
+    </div>
+    <a class="enter" href="/gotha/demo/entities/2/">Open the demo</a>
+  </div>
+  <div class="parts">
+    {steps.map((s, i) => (
+      <div class:list={['part', i === 0 && 'on']} role="tabpanel" id={`part-${s.name}`} aria-labelledby={`step-${s.name}`}>
+        <div class="say"><div><h2>{s.title}</h2><p>{s.text}</p></div>
+          {i < steps.length - 1 ? <button type="button" class="next" data-next>{steps[i + 1].label}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></button> : <a class="next" href="/gotha/demo/reports/8/">Read the whole file</a>}
+        </div>
+        <div class="view">
+          <picture>
+            <source media="(max-width: 760px)" type="image/avif" srcset={shots[i].phoneAvif} sizes="calc(100vw - 40px)" width="780" height="1000" />
+            <source media="(max-width: 760px)" type="image/webp" srcset={shots[i].phoneWebp} sizes="calc(100vw - 40px)" width="780" height="1000" />
+            <source type="image/avif" srcset={shots[i].avif} sizes={sizes} />
+            <img src={shots[i].src} srcset={shots[i].webp} sizes={sizes} alt={s.alt} width={shots[i].wide.width} height={shots[i].wide.height} loading={i ? 'lazy' : 'eager'} fetchpriority={i ? 'low' : 'high'} decoding="async" />
+          </picture>
+          <i class="spot" style={place(s.name)}></i>
+        </div>
+      </div>))}
+  </div>
+</div>
+
+<script>
+  const box = document.querySelector<HTMLElement>('[data-tour]')!;
+  const tabs = [...box.querySelectorAll<HTMLButtonElement>('[role="tab"]')], parts = [...box.querySelectorAll<HTMLElement>('.part')];
+  function show(n: number, focus = false) {
+    tabs.forEach((t, i) => { t.setAttribute('aria-selected', String(i === n)); t.tabIndex = i === n ? 0 : -1; });
+    parts.forEach((p, i) => p.classList.toggle('on', i === n));
+    if (focus) tabs[n].focus({ preventScroll: true });
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(i));
+    t.addEventListener('keydown', (event) => {
+      const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[event.key];
+      if (to === undefined) return;
+      event.preventDefault();
+      show((to + tabs.length) % tabs.length, true);
+    });
+  });
+  box.querySelectorAll('[data-next]').forEach((b, i) => b.addEventListener('click', () => show(i + 1, true)));
+</script>

@@ -1,0 +1,31 @@
+---
+import { render } from 'astro:content';
+import PageHead from '../components/PageHead.astro';
+import Base from '../layouts/Base.astro';
+import { longDate } from '../lib/dates';
+import { documents } from '../lib/legal';
+import { breadcrumbs, ORG } from '../lib/schema';
+import { URL_ } from '../lib/site';
+
+export async function getStaticPaths() {
+  const all = await documents();
+  return all.map((doc) => ({ params: { document: doc.id }, props: { doc, others: all.filter((x) => x.id !== doc.id) } }));
+}
+const { doc, others } = Astro.props;
+const x = doc.data;
+const { Content, headings } = await render(doc);
+const path = `/${doc.id}/`;
+const page = { '@context': 'https://schema.org', '@type': 'WebPage', name: x.title, description: x.description, url: URL_ + path, dateModified: x.updated, publisher: ORG, inLanguage: 'en' };
+---
+<Base title={`${x.title} · Koroleva Lab`} description={x.description} modified={x.updated} ld={[page, breadcrumbs([['Trust and legal', '/legal/'], [x.title, path]])]}>
+  <PageHead title={x.title} lead={x.lead} crumbs={[['/legal/', 'Trust and legal']]}>
+    <div class="meta"><span>Last changed on <time datetime={x.updated}>{longDate(x.updated)}</time></span></div>
+  </PageHead>
+  <div class="wrap cols">
+    <article class="prose"><Content /></article>
+    <aside>
+      <nav aria-label="On this page"><b>On this page</b>{headings.filter((h) => h.depth === 2).map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}</nav>
+      <nav aria-label="Other documents"><b>Other documents</b>{others.map((o) => <a href={`/${o.id}/`}>{o.data.title}</a>)}</nav>
+    </aside>
+  </div>
+</Base>

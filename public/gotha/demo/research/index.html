@@ -3,7 +3,6 @@
 <head>
   <meta name="robots" content="noindex">
   <script src="/gotha/demo/demo.js"></script>
-  <link rel="stylesheet" href="/gotha/demo/demo.css">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Search — Gotha</title>
@@ -14,6 +13,7 @@
   <script src="/gotha/demo/static/js/jump.js?v=60a94278138e" defer></script>
   <script src="/gotha/demo/static/js/pictures.js?v=bf283b60bcf4" defer></script>
   <script src="/gotha/demo/static/js/search-box.js?v=fcbdf8f6cb68" defer></script><script src="/gotha/demo/static/js/live.js?v=e3ab2760d55a" defer></script><script src="/gotha/demo/static/js/lists.js?v=f7e507897f8f" defer></script>
+  <link rel="stylesheet" href="/gotha/demo/demo.css">
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to the page</a>
@@ -24,7 +24,7 @@
     <a href="/gotha/demo/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="/gotha/demo/research/" class="active" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Search</span></a><a href="/gotha/demo/review/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13l3-8h10l3 8v6H4zM4 13h5l1 2.5h4l1-2.5h5"/></svg><span>Review</span><span class="menu-count" aria-label="3 to review">3</span></a><a href="/gotha/demo/people/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 20c0-3.6 2.7-5.5 6-5.5s6 1.9 6 5.5M16 5.5a3.5 3.5 0 010 6M18 15c2 .7 3 2.4 3 5"/></svg><span>Records</span></a><a href="/gotha/demo/reports/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6zM9 12h6M9 16h6"/></svg><span>Reports</span></a>
   </nav>
   <nav class="menu service" aria-label="Service">
-    <a href="#" data-off><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg><span>Activity</span></a><a href="#" data-off><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Sources</span></a>
+    <a data-off><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg><span>Activity</span></a><a href="/gotha/sources/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Sources</span></a>
   </nav>
 </aside>
 <main id="content">
@@ -111,7 +111,7 @@
     <div class="rows">
       
       <div class="row">
-        <a class="row-text" href="#" data-off><strong>Sector report 2026</strong><span class="row-sub">24 December 2026, 15 found</span></a>
+        <a class="row-text" data-off><strong>Sector report 2026</strong><span class="row-sub">24 December 2026, 15 found</span></a>
         
       </div>
       
@@ -123,8 +123,8 @@
 <dialog class="jump" id="jump" aria-label="Go to">
   <input type="search" id="jump-query" role="combobox" aria-expanded="true" aria-controls="jump-results" aria-label="Person, company, page, domain or username" placeholder="Person, company, page, domain or username" autocomplete="off" spellcheck="false">
   <ul id="jump-results" role="listbox" aria-label="Results">
-    <li role="option" data-page><a href="/gotha/demo/" tabindex="-1">Home</a></li><li role="option" data-page><a href="/gotha/demo/research/" tabindex="-1">Search</a></li><li role="option" data-page><a href="/gotha/demo/review/" tabindex="-1">Review</a></li><li role="option" data-page><a href="/gotha/demo/people/" tabindex="-1">Records</a></li><li role="option" data-page><a href="/gotha/demo/reports/" tabindex="-1">Reports</a></li><li role="option" data-page><a href="#" data-off tabindex="-1">Activity</a></li><li role="option" data-page><a href="#" data-off tabindex="-1">Sources</a></li>
-    <li role="option" data-page><a href="/gotha/demo/organizations/" tabindex="-1">Organizations</a></li><li role="option" data-page><a href="/gotha/demo/graph/" tabindex="-1">Network</a></li><li role="option" data-page><a href="/gotha/demo/map/" tabindex="-1">Map</a></li><li role="option" data-page><a href="/gotha/demo/links/" tabindex="-1">Hidden links</a></li><li role="option" data-page><a href="#" data-off tabindex="-1">What&#39;s new</a></li>
+    <li role="option" data-page><a href="/gotha/demo/" tabindex="-1">Home</a></li><li role="option" data-page><a href="/gotha/demo/research/" tabindex="-1">Search</a></li><li role="option" data-page><a href="/gotha/demo/review/" tabindex="-1">Review</a></li><li role="option" data-page><a href="/gotha/demo/people/" tabindex="-1">Records</a></li><li role="option" data-page><a href="/gotha/demo/reports/" tabindex="-1">Reports</a></li><li role="option" data-page><a data-off tabindex="-1">Activity</a></li><li role="option" data-page><a href="/gotha/sources/" tabindex="-1">Sources</a></li>
+    <li role="option" data-page><a href="/gotha/demo/organizations/" tabindex="-1">Organizations</a></li><li role="option" data-page><a href="/gotha/demo/graph/" tabindex="-1">Network</a></li><li role="option" data-page><a href="/gotha/demo/map/" tabindex="-1">Map</a></li><li role="option" data-page><a href="/gotha/demo/links/" tabindex="-1">Hidden links</a></li><li role="option" data-page><a data-off tabindex="-1">What&#39;s new</a></li>
     <li role="option" data-quick hidden><form method="post" action="/lookups"><input type="hidden" name="q"><button type="submit" tabindex="-1"><strong>Quick check: <span></span></strong><span class="row-sub">In open sources, as a domain, a username, an IP address, a wallet or a name</span></button></form></li>
   </ul>
   <p class="muted small" id="jump-empty" hidden>Nothing found.</p>

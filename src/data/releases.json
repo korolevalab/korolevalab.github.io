@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Gotha",
+    "version": "0.1.0",
+    "date": "2026-12-25",
+    "page": "/gotha/",
+    "lead": "The first release. One computer, and nothing reaches the records without your decision.",
+    "added": [
+      ["Investigate", "Every search Gotha has behind one button. Each follows what the others have proved."],
+      ["Registries", "Company registers and registers of professional licences, asked directly and free of charge."],
+      ["Checks by themselves", "Sanctions lists, public contracts, lobbying and publications after a record is accepted, and again every 30 days. The lists are compared daily."],
+      ["Hidden links", "What two records share although nothing connects them, each with its proof."],
+      ["Review", "Every finding with its quote, accepted or rejected on its own. Namesakes are told apart."],
+      ["Reports", "Numbered facts, fixed rules for what deserves attention, and a list of the checks that were not made."],
+      ["Copies", "The cited page is kept with its SHA-256, so a fact can be shown when its page is gone."]
+    ],
+    "limits": [
+      "Searches with a model need a key of your own for the service, and cost money there.",
+      "The Mac app is not signed or notarised, so it is for the Mac it was built on."
+    ]
+  },
+  {
+    "name": "Luft",
+    "version": "0.1.0",
+    "date": "2026-12-25",
+    "page": "/luft/",
+    "lead": "The first release. Practice trading only: no order leaves the computer.",
+    "added": [
+      ["Charts", "Perpetuals from Binance, futures, shares and currencies from Yahoo, from one minute to one week, with 26 indicators and replay."],
+      ["The reach of noise", "How far the price is likely to travel, drawn into the chart. It never says where to."],
+      ["The desk", "A trade is checked before you take it: the chance that noise reaches the stop, the largest size your rules allow, the limits of the day."],
+      ["Evidence", "32 well-known setups tested after costs. None held up, and Luft shows why."],
+      ["The Lab", "Your own strategies, with a sealed part of the history that answers one question."],
+      ["Twins", "Your trades beside a thousand random copies of you."],
+      ["Your account, read only", "Through an indicator for NinjaTrader 8."]
+    ],
+    "limits": [
+      "The indicator for NinjaTrader has been run against a stand-in only, not inside NinjaTrader.",
+      "Twins, the Detector and the Apprentice were measured on invented traders. No real trader has been through them.",
+      "Prices of CME futures are about ten minutes late without a platform of your own.",
+      "Luft has not been run on Windows. The Mac app is not signed or notarised."
+    ]
+  }
+]

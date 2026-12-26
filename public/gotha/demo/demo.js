@@ -20,43 +20,64 @@
     if (url.pathname === "/links/count") return json(known.links);
     return ask(base + url.pathname, options);
   };
-  let bar, text, timer;
-  const usual = "A demo with invented people and companies";
-  function say(words) {
-    text.textContent = words;
+
+  let toast, timer;
+  function say(words, address, label) {
+    toast.replaceChildren(Object.assign(document.createElement("span"), {textContent: words}));
+    if (address) toast.append(Object.assign(document.createElement("a"), {href: `${base}/${address}`, textContent: label}));
+    toast.hidden = false;
     clearTimeout(timer);
-    timer = setTimeout(() => { text.textContent = usual; }, 4000);
+    timer = setTimeout(() => { toast.hidden = true; }, address ? 9000 : 5000);
   }
+  // What a button of the program would start, and a finished example of it.
+  const answers = [
+    [/\/investigate$|\/research$/, "Gotha would now ask every source it has.", "investigations/20/", "See a finished one"],
+    [/^\/research/, "Gotha would now search the web and the registries.", "review/search-1/", "See a finished search"],
+    [/^\/lookups/, "Gotha would now ask the open sources.", "lookups/19/", "See a finished check"],
+    [/\/reports(\/checks|\/new)?$/, "Gotha would now make the checks and write the report.", "reports/8/", "See a finished report"],
+    [/\/security$/, "Gotha would now read the public records of the domain.", "entities/2/security/", "See a finished check"],
+    [/\/save$/, "In the program, this goes into your records now."],
+    [/^\/updates|^\/links/, "In the program, this is remembered."],
+  ];
   document.addEventListener("submit", event => {
-    if (event.target.method === "dialog" || (event.target.elements.from && event.target.elements.to)) return;
+    const form = event.target;
+    if (form.method === "dialog" || (form.elements.from && form.elements.to)) return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    say("The program does this. The demo saves and searches nothing.");
+    form.closest("dialog")?.close();
+    if (form.id === "browse") return sift(form);
+    const answer = answers.find(([pattern]) => pattern.test(form.getAttribute("action") || ""));
+    say(...(answer ? answer.slice(1) : ["The demo keeps nothing."]));
   }, true);
+  // The search above a list: rows without the words are hidden.
+  function sift(form) {
+    const words = (form.querySelector("input[type=search]")?.value || "").trim().toLowerCase();
+    const rows = [...document.querySelectorAll("main tr[data-href], main .rows > .row")];
+    rows.forEach(row => { row.hidden = !row.textContent.toLowerCase().includes(words); });
+    if (!rows.length) say("The search works in the list.", "people/", "Open the list");
+    else if (rows.every(row => row.hidden)) { rows.forEach(row => { row.hidden = false; }); say("Nobody of that name is in the demo."); }
+  }
   document.addEventListener("click", async event => {
     const link = event.target.closest("a[href]");
-    if (!link) return;
+    if (!link || link.closest(".demo-bar")) return;
     const address = link.getAttribute("href");
-    if (link.hasAttribute("data-off")) { event.preventDefault(); say("This page is not part of the demo."); return; }
-    if (!address.startsWith("/") || address.startsWith(`${base}/`) || link.closest(".demo-bar")) {
-      if (/^https?:/.test(address)) { event.preventDefault(); say("Links to invented pages lead nowhere."); }
-      return;
-    }
+    if (/^https?:/.test(address)) { event.preventDefault(); say("Sources do not open in the demo."); return; }
+    if (/^(mailto|tel):/.test(address)) { event.preventDefault(); say("Contacts do not open in the demo."); return; }
+    if (!address.startsWith("/") || address.startsWith("/gotha/")) return;
     event.preventDefault();
     const page = (await data).pages[address];
-    if (page === undefined) say("This page is not part of the demo.");
-    else location.href = `${base}/${page}`;
+    if (page !== undefined) location.href = `${base}/${page}`;
   }, true);
   document.addEventListener("DOMContentLoaded", () => {
-    bar = document.createElement("div");
+    const bar = document.createElement("div");
     bar.className = "demo-bar";
-    text = document.createElement("span");
-    text.setAttribute("role", "status");
-    text.textContent = usual;
-    const back = document.createElement("a");
-    back.href = "/gotha/";
-    back.textContent = "About Gotha";
-    bar.append(text, back);
-    document.body.append(bar);
+    bar.innerHTML = '<a class="back" href="/gotha/"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8 1.5L3.5 6 8 10.5"/></svg>Koroleva Lab</a>'
+      + '<span>Demo</span><a class="go" href="/contact/">Request access</a>';
+    document.querySelector(".skip-link")?.after(bar);
+    toast = document.createElement("div");
+    toast.className = "demo-toast";
+    toast.setAttribute("role", "status");
+    toast.hidden = true;
+    document.body.append(toast);
   });
 })();

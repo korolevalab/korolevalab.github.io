@@ -23,4 +23,20 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { blog };
+/** Documents at the top level of the site: /privacy/, /terms/ and so on. The hub /legal/ lists them. */
+const legal = defineCollection({
+  loader: glob({ base: './src/content/legal', pattern: '*.md' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string().min(70).max(165),
+    lead: z.string(),
+    /** One line for the list on /legal/. */
+    short: z.string(),
+    group: z.enum(['Legal', 'Trust']),
+    order: z.number(),
+    /** The day of the last change in what the document says. */
+    updated: isoDate,
+  }),
+});
+
+export const collections = { blog, legal };

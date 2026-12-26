@@ -4,12 +4,10 @@ import Facts from '../../components/Facts.astro';
 import HitByHour from '../../components/HitByHour.astro';
 import PageHead from '../../components/PageHead.astro';
 import Shot from '../../components/Shot.astro';
-import StopDemo from '../../components/StopDemo.astro';
+import Desk from '../../components/Desk.astro';
 import trade from '../../assets/luft-trade.webp';
 import twins from '../../assets/luft-twins.webp';
-import demo from '../../data/luft-demo.json';
 import Base from '../../layouts/Base.astro';
-import { longDate } from '../../lib/dates';
 import { breadcrumbs, software } from '../../lib/schema';
 
 const description = 'Most of the market is noise. Luft is a risk desk for futures traders who work alone: stops against noise, size against your limits, results against luck.';
@@ -19,7 +17,7 @@ const questions = ['How far can this travel before Friday?', 'What is wrong with
   ld={[software('Luft', '/luft/', 'FinanceApplication', description, ['Chance that a stop is hit by market noise', 'Position size from loss limits', 'Drawdown rules', 'Backtesting with a sealed test period', 'Trading journal'], '/og/luft.png'), breadcrumbs([['Luft', '/luft/']])]}>
   <PageHead title="Most of it is noise"
     lead="Luft is a risk desk for futures traders who work alone. It measures how far the market wanders without meaning anything, and holds your trade against that before the order goes out." />
-  <div class="stage one"><div class="wrap"><StopDemo /></div></div>
+  <div class="stage one"><div class="wrap"><Desk /></div></div>
 
   <section class="sec"><div class="wrap pair even creed">
     <h2>In chess, luft is the square that lets a cornered king breathe</h2>
@@ -44,7 +42,7 @@ const questions = ['How far can this travel before Friday?', 'What is wrong with
       <p>In the first half hour of New York, noise reached a 10-point stop on the E-mini S&amp;P 500 within 15 minutes in 52 of 100 cases. At 1 p.m. it was 22. ATR reads the candles that have already closed. Luft reads the hour in front of you.</p>
       <p>Asked for a stop that is hit one time in four, ATR gave stops that were hit 9% to 49% of the time, depending on the hour. Luft's were hit 22% to 28%. How often stops of 1.5, 2 and 3 ATR are hit is <a href="/blog/atr-stop-loss-multiplier/">measured in the blog</a>.</p>
     </div>
-    <div><HitByHour /><p class="demo-note" style="color:var(--muted)">Share of entries whose stop was reached within 15 minutes, by half hour, New York time. {demo.es.days} trading days, {longDate(demo.es.from)} to {longDate(demo.es.to)}, both directions.</p></div>
+    <HitByHour />
   </div></section>
 
   <section class="sec"><div class="wrap pair">
@@ -59,7 +57,7 @@ const questions = ['How far can this travel before Friday?', 'What is wrong with
     <div class="copy">
       <h2>Meet a thousand other versions of you</h2>
       <p>They trade the same markets, the same sides, the same sizes, at the same hours, on other days. Luft lets them all play out and shows where you stand among them. A good month looks different from there.</p>
-      <p>In the picture, a coin made every decision and still finished $690 ahead. 206 of its thousand twins did at least as well.</p>
+      <p>Here a coin made every decision and still finished $690 ahead. 206 of its thousand twins did at least as well.</p>
     </div>
     <Shot src={twins} alt="1,000 copies of a trading record as dots by their result, 206 of them at least as good as the trader" />
   </div></section>

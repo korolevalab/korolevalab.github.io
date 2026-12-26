@@ -27,7 +27,7 @@ A push to `main` builds the site and publishes it (`.github/workflows/deploy.yml
    ---
    ```
 
-2. Draw its picture for links in messages: `uv run --with playwright python python/cards.py`. The build stops if the picture is missing.
+2. Draw its picture for links in messages: `uv run --with playwright --with pillow python python/cards.py`. The build stops if the picture is missing.
 3. The blog page, the home page, the RSS feed and the sitemap pick the post up by themselves.
 
 ## Where things are
@@ -37,11 +37,17 @@ A push to `main` builds the site and publishes it (`.github/workflows/deploy.yml
 | Colours and all styles | `src/styles/global.css` |
 | Name, address, menu | `src/lib/site.ts` |
 | Data for search engines | `src/lib/schema.ts` |
+| Privacy, terms and the other documents | `src/content/legal/*.md`; change `updated` with every change in what they say |
+| Versions of the programs | `src/data/releases.json`, from the changelogs of Gotha and Luft |
+| Address for security reports | `public/.well-known/security.txt` and its copy `public/security.txt`; renew `Expires` before December 2027 |
+| Logos, screenshots and the archive on `/press/` | `public/press`, written by `python/cards.py` |
 | Registries and lists Gotha reads | `src/data/registries.json` |
 | Results of the tested setups | `src/data/setups.json`, written by `python/setups.py` from a checkout of Luft |
 | Dates for 2027 | `src/data/schedules.json`; `asOf` is the day they were last compared with the official pages |
 | Prices and forecasts of the demo on `/luft/` | `src/data/luft-demo.json`, written by `python/luft_demo.py` from a checkout of Luft |
 | The copy of Gotha in `/gotha/demo/` | `public/gotha/demo`, written by `python/gotha_demo.py` from a running Gotha that holds invented records only |
+| The bar, the messages and the search in that copy | `python/gotha_demo_files` |
+| Pictures of the case on `/gotha/` | `src/assets/tour` and `src/data/tour.json`, written by `python/gotha_tour.py` from the same Gotha |
 | Charts of the post on the deflated Sharpe ratio | `npm run data` |
 | Numbers of the posts on trading hours and RSI | `src/generated/best-hours.json` and `rsi.json`, written by `python/best_hours.py` and `python/rsi.py` from a checkout of Luft |
 | Numbers and the drawing of the post on trailing drawdown | `src/generated/prop-limit.json` and `prop-limit-account.svg`, written by `python/prop_limit.py` from a checkout of Luft |

@@ -11,7 +11,8 @@ export const organization = {
       '@type': 'Organization', ...ORG, name: NAME, alternateName: 'Koroleva Research', url: `${URL_}/`,
       logo: { '@type': 'ImageObject', url: `${URL_}/logo.png`, width: 512, height: 512 }, image: `${URL_}/og/home.png`, email: EMAIL,
       description: 'Koroleva Lab builds intelligence software: Gotha for OSINT and due diligence, Luft for risk management in futures trading.',
-      founder: PERSON, brand: ['Gotha', 'Luft'].map((name) => ({ '@type': 'Brand', name })),
+      founder: PERSON, publishingPrinciples: `${URL_}/research-standards/`, contactPoint: { '@type': 'ContactPoint', email: EMAIL, contactType: 'customer support', availableLanguage: 'en' },
+      brand: ['Gotha', 'Luft'].map((name) => ({ '@type': 'Brand', name })),
       sameAs: ['https://github.com/korolevalab', 'https://www.crunchbase.com/organization/koroleva-research'],
     },
     {
