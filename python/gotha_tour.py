@@ -105,13 +105,26 @@ async def narrow(browser):
     await page.close()
 
 
+async def home(browser):
+    """The network alone, for the panel on the home page: its left side is quiet, since the text stands there."""
+    places = {"Elena Márquez": (335, 150), "Lumbre Capital": (185, 275), "Solar Altiplano": (450, 290), "Nora Feldmann": (85, 170), "Pampa Storage": (125, 390),
+              "Iván Robledo": (290, 395), "Costa Grid": (415, 405), "Harlan Ridge": (540, 400), "Andrés Quiroga": (555, 315), "Universidad del Cerro": (545, 215),
+              "Tomás Márquez": (555, 125), "Márquez Foundation": (480, 45), "Andean Energy Council": (225, 50), "Paula Santacruz": (95, 75), "Grace Harlan": (600, 440)}
+    page = await browser.new_page(viewport={"width": WIDE[0], "height": WIDE[1]}, device_scale_factor=3, color_scheme="dark")
+    x, y, *_ = await connect(page, places)
+    await page.evaluate("getSelection().removeAllRanges()")
+    shot = await page.screenshot(clip={"x": x - 100 + 8, "y": y - 80 + 8, "width": 620, "height": 446})
+    Image.open(io.BytesIO(shot)).convert("RGB").save(ROOT / "src" / "assets" / "home" / "gotha.webp", quality=92, method=6)
+    await page.close()
+
+
 async def main():
     OUT.mkdir(parents=True, exist_ok=True)
     steps = {"ask": ask, "dig": dig, "connect": connect, "suspect": suspect, "prove": prove}
     focus = {}
     async with async_playwright() as pw:
         browser = await pw.chromium.launch(executable_path=os.environ.get("CHROMIUM"))
-        await asyncio.gather(*(take(browser, n, s, size, focus) for n, s in steps.items() for size in (WIDE, PHONE) if (n, size) != ("connect", PHONE)), narrow(browser))
+        await asyncio.gather(*(take(browser, n, s, size, focus) for n, s in steps.items() for size in (WIDE, PHONE) if (n, size) != ("connect", PHONE)), narrow(browser), home(browser))
         await browser.close()
     (ROOT / "src" / "data" / "tour.json").write_text(json.dumps({n: focus.get(n) for n in steps}, indent=1) + "\n")
     print(focus, [(f.name, f.stat().st_size // 1000) for f in sorted(OUT.iterdir())])

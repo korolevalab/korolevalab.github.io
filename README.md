@@ -47,7 +47,7 @@ A push to `main` builds the site and publishes it (`.github/workflows/deploy.yml
 | Prices and forecasts of the demo on `/luft/` | `src/data/luft-demo.json`, written by `python/luft_demo.py` from a checkout of Luft |
 | The copy of Gotha in `/gotha/demo/` | `public/gotha/demo`, written by `python/gotha_demo.py` from a running Gotha that holds invented records only |
 | The bar, the messages and the search in that copy | `python/gotha_demo_files` |
-| Pictures of the case on `/gotha/` | `src/assets/tour` and `src/data/tour.json`, written by `python/gotha_tour.py` from the same Gotha |
+| Pictures of the case on `/gotha/` and of the network on the home page | `src/assets/tour`, `src/data/tour.json` and `src/assets/home/gotha.webp`, written by `python/gotha_tour.py` from the same Gotha |
 | Charts of the post on the deflated Sharpe ratio | `npm run data` |
 | Numbers of the posts on trading hours and RSI | `src/generated/best-hours.json` and `rsi.json`, written by `python/best_hours.py` and `python/rsi.py` from a checkout of Luft |
 | Numbers and the drawing of the post on trailing drawdown | `src/generated/prop-limit.json` and `prop-limit-account.svg`, written by `python/prop_limit.py` from a checkout of Luft |

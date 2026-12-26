@@ -1,16 +1,16 @@
 ---
 import Ask from '../components/Ask.astro';
 import PageHead from '../components/PageHead.astro';
-import Shot from '../components/Shot.astro';
-import network from '../assets/gotha-network.webp';
+import Panel from '../components/Panel.astro';
+import network from '../assets/home/gotha.webp';
 import gothaLogo from '../assets/gotha.svg?url';
 import luftLogo from '../assets/luft.svg?url';
-import ticket from '../assets/luft-open.webp';
+import cone from '../assets/home/luft.webp';
+import conePhone from '../assets/home/luft-phone.webp';
+import networkPhone from '../assets/tour/connect-phone.webp';
 import Base from '../layouts/Base.astro';
 import { posts } from '../lib/blog';
 import { organization } from '../lib/schema';
-
-const sizes = '(max-width: 760px) 480px, 560px';
 
 // The newest post of every topic, so that both products are on the page, then the next newest
 const all = await posts();
@@ -23,19 +23,11 @@ const latest = [...new Set([...first, ...all])].slice(0, 4).sort((a, b) => all.i
     lead="Behind every deal there is a network. Behind every price there is noise.">
     <div class="row"><a class="btn" href="/gotha/">Enter Gotha</a><a class="btn line" href="/luft/">Enter Luft</a></div>
   </PageHead>
-  <div class="stage finds"><div class="wrap">
-    <a class="find" href="/gotha/">
-      <span class="name"><img src={gothaLogo} alt="" width="38" height="38" />Gotha</span>
-      <h2>Every name leads somewhere</h2>
-      <Shot first src={network} sizes={sizes} alt="The network around Elena Márquez in Gotha: lines tie her to Solar Altiplano, the company she founded, to Lumbre Capital, which invested in it, and to the people and organizations behind both" />
-      <p>A founder, and the outside investor she never said she partly owns. One thread of the case. <b class="more">Pull the others</b></p>
-    </a>
-    <a class="find" href="/luft/">
-      <span class="name"><img src={luftLogo} alt="" width="38" height="38" />Luft</span>
-      <h2>Most of it is noise</h2>
-      <Shot first src={ticket} sizes={sizes} alt="Luft at the market open of 23 December 2026: a cone shows how far noise reaches on the E-mini S&P 500, and the ticket says that noise takes a 10-point stop 52% of the time" />
-      <p>One 10-point stop on the E-mini S&amp;P 500, hour by hour. At the open, noise takes it 52 times in 100. At 1 p.m., 22. <b class="more">Put your own stop in its way</b></p>
-    </a>
+  <div class="stage one"><div class="wrap panels">
+    <Panel first href="/gotha/" name="Gotha" logo={gothaLogo} title="Every name leads somewhere" wide={network} phone={networkPhone} go="Pull the thread"
+      alt="The network around Elena Márquez in Gotha: lines tie her to Solar Altiplano, the company she founded, to Lumbre Capital, which invested in it, and to the people and organizations behind both">A founder, and the outside investor she never said she partly owns.</Panel>
+    <Panel href="/luft/" name="Luft" logo={luftLogo} title="Most of it is noise" wide={cone} phone={conePhone} go="Put your own stop in its way"
+      alt="A chart of the E-mini S&P 500 in Luft at the market open of 23 December 2026: a cone shows how far noise reaches, and a 10-point stop lies inside it">At the open, noise takes a <span class="keep">10-point</span> stop on the E-mini S&amp;P 500 in 52 cases of 100. At 1&nbsp;p.m., in 22.</Panel>
   </div></div>
 
   <section class="sec"><div class="wrap pair even creed">

@@ -1,0 +1,26 @@
+---
+/** A program on the home page: its name and one line on the left, and on the right the thing it is made for, large and without the lists around it. */
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+interface Props { href: string; name: string; logo: string; title: string; wide: ImageMetadata; phone: ImageMetadata; alt: string; go: string; first?: boolean }
+const { href, name, logo, title, wide, phone, alt, go, first = false } = Astro.props;
+const set = async (src: ImageMetadata, widths: number[], format: 'avif' | 'webp') =>
+  (await Promise.all(widths.map(async (w) => `${(await getImage({ src, width: w, format, quality: 78 })).src} ${w}w`))).join(', ');
+const w = [760, 1140, 1520, 1840], p = [390, 780, 936].filter((x) => x <= phone.width);
+const sizes = '(max-width: 1240px) 62vw, 770px';
+const plain = (await getImage({ src: wide, width: 1140, format: 'webp', quality: 78 })).src;
+---
+<a class:list={['panel', name.toLowerCase()]} href={href}>
+  <div class="panel-text">
+    <span class="name"><img src={logo} alt="" width="34" height="34" />{name}</span>
+    <h2>{title}</h2>
+    <p><slot /></p>
+    <span class="go">{go}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></span>
+  </div>
+  <picture>
+    <source media="(max-width: 760px)" type="image/avif" srcset={await set(phone, p, 'avif')} sizes="calc(100vw - 40px)" width={phone.width} height={phone.height} />
+    <source media="(max-width: 760px)" type="image/webp" srcset={await set(phone, p, 'webp')} sizes="calc(100vw - 40px)" width={phone.width} height={phone.height} />
+    <source type="image/avif" srcset={await set(wide, w, 'avif')} sizes={sizes} />
+    <img src={plain} srcset={await set(wide, w, 'webp')} sizes={sizes} alt={alt} width={wide.width} height={wide.height} loading={first ? 'eager' : 'lazy'} fetchpriority={first ? 'high' : 'auto'} decoding="async" />
+  </picture>
+</a>
