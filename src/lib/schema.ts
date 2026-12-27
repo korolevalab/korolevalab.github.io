@@ -17,7 +17,7 @@ export const organization = {
       sameAs: ['https://github.com/korolevalab', 'https://www.crunchbase.com/organization/koroleva-research'],
     },
     {
-      '@type': 'Person', ...PERSON, name: 'Eva Koroleva', url: 'https://evakoroleva.com/', jobTitle: 'Machine learning engineer and cognitive scientist',
+      '@type': 'Person', ...PERSON, name: 'Eva Koroleva', alternateName: ['Ева Королева', 'Elizaveta Koroleva', 'E. V. Koroleva'], url: 'https://evakoroleva.com/', jobTitle: 'Machine learning engineer and cognitive scientist',
       description: 'Eva Koroleva is a machine learning engineer and cognitive scientist. She founded Koroleva Lab and writes Models of Mind, a blog on machine learning and the mind with three free courses.',
       image: 'https://evakoroleva.com/eva-koroleva.jpg', worksFor: ORG,
       sameAs: ['https://github.com/xmarva', 'https://www.linkedin.com/in/e-koroleva', 'https://scholar.google.com/citations?user=q9sm0sgAAAAJ', 'https://www.kaggle.com/qmarva',
