@@ -8,7 +8,7 @@ npm run dev      # http://localhost:4321, shows drafts as well
 npm run build    # checks the types and writes dist/
 ```
 
-A push to `main` makes Cloudflare build the site and publish it (Worker `korolevalab`, settings in `wrangler.jsonc`). GitHub Pages stays on (`.github/workflows/deploy.yml`) so that korolevalab.github.io keeps leading to korolevalab.com.
+A push to `main` makes Cloudflare build the site and publish it (Worker `korolevalab-github-io`, settings in `wrangler.jsonc`). GitHub Pages stays on (`.github/workflows/deploy.yml`) so that korolevalab.github.io keeps leading to korolevalab.com.
 
 ## Add a post
 
