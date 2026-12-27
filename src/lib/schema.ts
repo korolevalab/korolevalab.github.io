@@ -1,8 +1,9 @@
-/** Structured data for search engines. The organization and the founder keep one @id across the site and the founder's blog. */
+/** Structured data for search engines. The organization and the founder keep one @id across korolevalab.com, evakoroleva.com and modelsofmind.com. */
 import { EMAIL, NAME, URL_ } from './site';
 
 export const ORG = { '@id': `${URL_}/#organization` };
-const PERSON = { '@id': 'https://modelsofmind.com/#person' };
+/** The founder's own site, evakoroleva.com, holds the full record of the person (src/lib/site.ts there); the words here are the same. */
+const PERSON = { '@id': 'https://evakoroleva.com/#person' };
 
 export const organization = {
   '@context': 'https://schema.org',
@@ -16,11 +17,12 @@ export const organization = {
       sameAs: ['https://github.com/korolevalab', 'https://www.crunchbase.com/organization/koroleva-research'],
     },
     {
-      '@type': 'Person', ...PERSON, name: 'Eva Koroleva', url: 'https://modelsofmind.com/about/',
-      image: 'https://modelsofmind.com/assets/img/eva_koroleva.jpg', worksFor: ORG,
-      sameAs: ['https://modelsofmind.com/', 'https://orcid.org/0009-0005-4637-4176', 'https://scholar.google.com/citations?user=q9sm0sgAAAAJ',
-        'https://github.com/xmarva', 'https://www.linkedin.com/in/e-koroleva', 'https://twitter.com/crazyruskaya', 'https://www.wikidata.org/wiki/Q142104051',
-        'https://www.crunchbase.com/person/eva-koroleva', 'https://huggingface.co/xmarva', 'https://www.kaggle.com/qmarva'],
+      '@type': 'Person', ...PERSON, name: 'Eva Koroleva', url: 'https://evakoroleva.com/', jobTitle: 'Machine learning engineer and cognitive scientist',
+      description: 'Eva Koroleva is a machine learning engineer and cognitive scientist. She founded Koroleva Lab and writes Models of Mind, a blog on machine learning and the mind with three free courses.',
+      image: 'https://evakoroleva.com/eva-koroleva.jpg', worksFor: ORG,
+      sameAs: ['https://github.com/xmarva', 'https://www.linkedin.com/in/e-koroleva', 'https://scholar.google.com/citations?user=q9sm0sgAAAAJ', 'https://www.kaggle.com/qmarva',
+        'https://huggingface.co/xmarva', 'https://orcid.org/0009-0005-4637-4176', 'https://twitter.com/crazyruskaya', 'https://www.wikidata.org/wiki/Q142104051',
+        'https://www.crunchbase.com/person/eva-koroleva'],
     },
     { '@type': 'WebSite', '@id': `${URL_}/#website`, name: NAME, url: `${URL_}/`, inLanguage: 'en', publisher: ORG },
   ],
