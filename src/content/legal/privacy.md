@@ -24,9 +24,9 @@ We rely on our legitimate interest in a site that works, is protected from abuse
 
 ## When you write to us
 
-We receive your address, your message and whatever you put in it. We use them to answer you and, if you ask for access to a program, to arrange it. The legal basis is the step towards a contract that you asked for (Article 6(1)(b)), or our legitimate interest in answering letters (Article 6(1)(f)).
+We receive your address, your message and whatever you put in it. We use them to answer you and, if you ask for access to a program, to arrange it. The form on the [contact page](/contact/) sends us the program you chose, your name, your address, your company or profession if you gave it, what you wrote and the language of the page. It reaches our mailbox as a letter, and the site keeps no copy. The legal basis is the step towards a contract that you asked for (Article 6(1)(b)), or our legitimate interest in answering letters (Article 6(1)(f)).
 
-Mail to our address passes through Cloudflare, which forwards it to our mailbox.
+Mail to our address and the letters from the form pass through Cloudflare, which forwards them to our mailbox. To keep out floods of requests, Cloudflare counts for a minute how many came from one IP address.
 
 We keep a letter for as long as its matter is open and for as long as a law obliges us to. Then we delete it, or earlier if you ask and no law stands against it. There is no newsletter, and we do not sell or rent addresses.
 

@@ -48,7 +48,7 @@ const en = {
       ['/luft/tested-setups/', 'Measured with Luft', '32 famous trading setups went on trial. None survived', 'Golden cross, RSI, MACD, Bollinger bands and breakouts on 420,000 trades after costs, with the result of each by timeframe.'],
       ['/gotha/sources/', 'Used by Gotha', 'Where the world keeps its records', 'Company registries and sanctions lists by country: 27 registries and 6 lists with links, what each one publishes and how to search it.'],
     ],
-    ask: 'Make your move', subject: 'Access to Gotha or Luft',
+    ask: 'Make your move',
   },
   gotha: {
     title: 'OSINT and due diligence software · Gotha',
@@ -117,7 +117,7 @@ const en = {
       ['On your phone', 'If you like, a Telegram bot of your own tells you that a check has found something: how many findings and of what kind, never about whom.'],
       ['Latest version', '0.2.0 of 27 December 2026. <a href="/releases/#gotha-0.2.0">What is new</a>.'],
     ] as Pairs,
-    ask: 'Whose name would you enter first?', subject: 'Access to Gotha', demo: 'Enter the demo',
+    ask: 'Whose name would you enter first?', demo: 'Enter the demo',
   },
   tour: {
     name: 'One case, five steps', label: 'One case, step by step', demo: 'Open the demo', file: 'Read the whole file',
@@ -209,7 +209,7 @@ const en = {
       ['Latest version', '0.2.0 of 27 December 2026. <a href="/releases/#luft-0.2.0">What is new</a>.'],
       ['No advice', 'A forecast can be wrong, and past hours do not promise future ones. Nothing here is advice to buy or sell.'],
     ] as Pairs,
-    ask: 'Where does it usually go wrong?', subject: 'Access to Luft', demo: 'Face another hour',
+    ask: 'Where does it usually go wrong?', demo: 'Face another hour',
   },
   /** The practice desk on /luft/. It goes to the browser as data, so it holds plain strings only. */
   desk: {
@@ -286,7 +286,13 @@ const en = {
   contact: {
     title: 'Request access or contact us · Koroleva Lab',
     description: 'Write to Koroleva Lab to try Gotha or Luft, to report an error on this site or a security problem in one of the programs, or with a press question.',
-    crumb: 'Contact', h1: 'Request access', other: 'Write about something else', email: 'Email',
+    crumb: 'Contact', h1: 'Request access', lead: 'Tell us who you are and what you would use the program for. We answer by email.',
+    form: {
+      program: 'Program', name: 'Name', email: 'Email', work: 'Company or profession', optional: 'optional', use: 'What would you use it for?', rules: 'I will follow the <a href="/responsible-use/">rules for the use of Gotha</a>',
+      send: 'Send the request', sending: 'Sending', privacy: 'We use these details only to deal with your request. <a href="/privacy/">Privacy</a>', sent: 'Your request has arrived',
+      sentText: 'We will answer by email.', failed: 'The request did not go through', failedText: 'Please send it to {mail}.',
+    },
+    other: 'Write about something else', email: 'Email',
     facts: [
       ['An error on this site', 'The address of the page, what is wrong and, if you have one, a source.'],
       ['A security problem', 'What you found and how to repeat it. The <a href="/security/">rules for research</a> are short.'],

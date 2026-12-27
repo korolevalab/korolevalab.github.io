@@ -69,5 +69,5 @@ const { luft: t, ui } = words[lang];
     <h2>{t.fine}</h2>
     <div class="wide"><Facts items={t.facts.map(([k, x]) => [k, rich(lang, x)])} /></div>
   </div></section>
-  <Ask title={t.ask} subject={t.subject} label={ui.access} demo={['#try', t.demo]} />
+  <Ask title={t.ask} program="luft" label={ui.access} demo={['#try', t.demo]} />
 </Base>

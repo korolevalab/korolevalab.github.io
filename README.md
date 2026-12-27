@@ -49,6 +49,7 @@ The home page, Gotha, its sources, Luft, the tested setups, About and Contact al
 | Name and address | `src/lib/site.ts` |
 | Data for search engines | `src/lib/schema.ts` |
 | Privacy, terms and the other documents | `src/content/legal/*.md`; change `updated` with every change in what they say |
+| The form on `/contact/` | `src/components/Request.astro`; `worker/index.js` takes it and sends it as a letter. The mailbox is the secret `INBOX` of the Worker. To try it: `npm run build`, a file `.dev.vars` with `INBOX=you@example.com`, `npx wrangler dev` |
 | Versions of the programs | `src/data/releases.json`, from the changelogs of Gotha and Luft |
 | Address for security reports | `public/.well-known/security.txt` and its copy `public/security.txt`; renew `Expires` before December 2027 |
 | Logos, screenshots and the archive on `/press/` | `public/press`, written by `python/cards.py` |

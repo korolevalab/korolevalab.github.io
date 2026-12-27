@@ -48,7 +48,7 @@ const es: Words = {
       ['/luft/tested-setups/', 'Medido con Luft', '32 setups famosos fueron a juicio. Ninguno sobrevivió', 'Cruce dorado, RSI, MACD, bandas de Bollinger y rupturas en 420.000 operaciones, ya con costos, y el resultado de cada uno por temporalidad.'],
       ['/gotha/sources/', 'Lo que lee Gotha', 'Donde el mundo guarda sus registros', 'Registros mercantiles y listas de sanciones por país: 27 registros y 6 listas con enlaces, qué publica cada uno y cómo buscar en él.'],
     ],
-    ask: 'Le toca mover', subject: 'Acceso a Gotha o Luft',
+    ask: 'Le toca mover',
   },
   gotha: {
     title: 'Software de OSINT y due diligence · Gotha',
@@ -116,7 +116,7 @@ const es: Words = {
       ['En su teléfono', 'Si lo desea, un bot de Telegram propio le avisa de que una comprobación encontró algo: cuántos hallazgos y de qué tipo, nunca sobre quién.'],
       ['Última versión', '0.2.0, del 27 de diciembre de 2026. <a href="/releases/#gotha-0.2.0">Qué hay de nuevo</a> (en inglés).'],
     ],
-    ask: '¿Qué nombre escribiría primero?', subject: 'Acceso a Gotha', demo: 'Entrar en la demo',
+    ask: '¿Qué nombre escribiría primero?', demo: 'Entrar en la demo',
   },
   tour: {
     name: 'Un caso, cinco pasos', label: 'Un caso, paso a paso', demo: 'Abrir la demo', file: 'Leer el expediente completo',
@@ -291,7 +291,7 @@ const es: Words = {
       ['Última versión', '0.2.0, del 27 de diciembre de 2026. <a href="/releases/#luft-0.2.0">Qué hay de nuevo</a> (en inglés).'],
       ['No es asesoramiento', 'Un pronóstico puede fallar, y las horas pasadas no prometen nada sobre las futuras. Nada de lo que hay aquí es una recomendación de comprar o vender.'],
     ],
-    ask: '¿Dónde suele torcerse la cosa?', subject: 'Acceso a Luft', demo: 'Enfrentar otra hora',
+    ask: '¿Dónde suele torcerse la cosa?', demo: 'Enfrentar otra hora',
   },
   desk: {
     numbers: 'es', dates: 'es', money: 'US${}', percent: '{}%',
@@ -398,7 +398,13 @@ const es: Words = {
   contact: {
     title: 'Solicitar acceso o escribirnos · Koroleva Lab',
     description: 'Escriba a Koroleva Lab para probar Gotha o Luft, para avisar de un error en este sitio o de un problema de seguridad en un programa, o si es de la prensa.',
-    crumb: 'Contacto', h1: 'Solicitar acceso', other: 'Escribir sobre otra cosa', email: 'Correo',
+    crumb: 'Contacto', h1: 'Solicitar acceso', lead: 'Cuéntenos quién es y para qué usaría el programa. Respondemos por correo.',
+    form: {
+      program: 'Programa', name: 'Nombre', email: 'Correo', work: 'Empresa o profesión', optional: 'opcional', use: '¿Para qué lo usaría?', rules: 'Cumpliré las <a href="/responsible-use/">reglas de uso de Gotha</a>',
+      send: 'Enviar la solicitud', sending: 'Enviando', privacy: 'Usamos estos datos solo para atender su solicitud. <a href="/privacy/">Privacidad</a>', sent: 'Su solicitud ha llegado',
+      sentText: 'Le responderemos por correo.', failed: 'La solicitud no se envió', failedText: 'Escríbanos, por favor, a {mail}.',
+    },
+    other: 'Escribir sobre otra cosa', email: 'Correo',
     facts: [
       ['Un error en este sitio', 'La dirección de la página, qué está mal y, si la tiene, una fuente.'],
       ['Un problema de seguridad', 'Qué encontró y cómo repetirlo. Las <a href="/security/">reglas para investigar fallos</a> son breves.'],

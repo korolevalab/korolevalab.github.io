@@ -48,7 +48,7 @@ const de: Words = {
       ['/luft/tested-setups/', 'Von Luft gemessen', '32 berühmte Setups standen vor Gericht. Keines kam durch', 'Golden Cross, RSI, MACD, Bollinger-Bänder und Ausbrüche in 420.000 Trades nach Kosten, mit dem Ergebnis jedes Setups nach Zeiteinheit.'],
       ['/gotha/sources/', 'Von Gotha gelesen', 'Wo die Welt ihre Akten führt', 'Handelsregister und Sanktionslisten nach Ländern: 27 Register und 6 Listen mit Links, was sie veröffentlichen und wie man darin sucht.'],
     ],
-    ask: 'Sie sind am Zug', subject: 'Zugang zu Gotha oder Luft',
+    ask: 'Sie sind am Zug',
   },
   gotha: {
     title: 'Software für OSINT und Due Diligence · Gotha',
@@ -116,7 +116,7 @@ const de: Words = {
       ['Auf Ihrem Telefon', 'Wenn Sie möchten, meldet Ihnen ein eigener Telegram-Bot, dass eine Prüfung etwas gefunden hat: wie viele Funde und welcher Art, nie über wen.'],
       ['Neueste Version', '0.2.0 vom 27. Dezember 2026. <a href="/releases/#gotha-0.2.0">Was neu ist</a> (auf Englisch).'],
     ],
-    ask: 'Welchen Namen würden Sie zuerst eingeben?', subject: 'Zugang zu Gotha', demo: 'Zur Demo',
+    ask: 'Welchen Namen würden Sie zuerst eingeben?', demo: 'Zur Demo',
   },
   tour: {
     name: 'Ein Fall, fünf Schritte', label: 'Ein Fall, Schritt für Schritt', demo: 'Demo öffnen', file: 'Die ganze Akte lesen',
@@ -291,7 +291,7 @@ const de: Words = {
       ['Neueste Version', '0.2.0 vom 27. Dezember 2026. <a href="/releases/#luft-0.2.0">Was neu ist</a> (auf Englisch).'],
       ['Keine Beratung', 'Eine Prognose kann falsch sein, und vergangene Stunden versprechen nichts über künftige. Nichts hier ist eine Empfehlung zum Kauf oder Verkauf.'],
     ],
-    ask: 'Woran scheitert es meistens?', subject: 'Zugang zu Luft', demo: 'Noch eine Stunde',
+    ask: 'Woran scheitert es meistens?', demo: 'Noch eine Stunde',
   },
   desk: {
     numbers: 'de', dates: 'de', money: '{}\u00a0$', percent: '{}\u00a0%',
@@ -398,7 +398,13 @@ const de: Words = {
   contact: {
     title: 'Zugang anfragen und Kontakt · Koroleva Lab',
     description: 'Schreiben Sie Koroleva Lab, wenn Sie Gotha oder Luft testen, einen Fehler auf dieser Website oder eine Sicherheitslücke melden möchten oder eine Presseanfrage haben.',
-    crumb: 'Kontakt', h1: 'Zugang anfragen', other: 'Etwas anderes', email: 'E-Mail',
+    crumb: 'Kontakt', h1: 'Zugang anfragen', lead: 'Sagen Sie uns, wer Sie sind und wofür Sie das Programm einsetzen würden. Wir antworten per E-Mail.',
+    form: {
+      program: 'Programm', name: 'Name', email: 'E-Mail', work: 'Unternehmen oder Beruf', optional: 'optional', use: 'Wofür würden Sie es einsetzen?', rules: 'Ich halte mich an die <a href="/responsible-use/">Regeln für den Einsatz von Gotha</a>',
+      send: 'Anfrage senden', sending: 'Wird gesendet', privacy: 'Wir verwenden diese Angaben nur, um Ihre Anfrage zu bearbeiten. <a href="/privacy/">Datenschutz</a>', sent: 'Ihre Anfrage ist angekommen',
+      sentText: 'Wir antworten Ihnen per E-Mail.', failed: 'Die Anfrage wurde nicht gesendet', failedText: 'Bitte schreiben Sie an {mail}.',
+    },
+    other: 'Etwas anderes', email: 'E-Mail',
     facts: [
       ['Ein Fehler auf dieser Website', 'Die Adresse der Seite, was falsch ist und, falls vorhanden, eine Quelle.'],
       ['Eine Sicherheitslücke', 'Was Sie gefunden haben und wie es sich nachstellen lässt. Die <a href="/security/">Regeln für die Sicherheitsforschung</a> sind kurz.'],

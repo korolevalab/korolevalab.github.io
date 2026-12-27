@@ -51,5 +51,5 @@ const setup = (s: (typeof data.setups)[number]) => {
       {t.after.map((p) => <p set:html={rich(lang, p)} />)}
     </div>
   </div></div>
-  <Ask title={t.ask} subject={words[lang].luft.subject} label={ui.access}>{t.askText}</Ask>
+  <Ask title={t.ask} program="luft" label={ui.access}>{t.askText}</Ask>
 </Base>

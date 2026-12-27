@@ -1,8 +1,9 @@
 ---
-/** The closing band of a page: a line, the button for a letter and, with `demo`, a second button. The text is optional. */
+/** The closing band of a page: a line, the button and, with `demo`, a second button. The text is optional. The button opens the form for access, for a `program` if one is named, or a letter with a `subject`. */
 import { langOf, to } from '../i18n';
 import { mail } from '../lib/site';
-interface Props { title: string; subject: string; label: string; demo?: [href: string, label: string] }
-const { title, subject, label, demo } = Astro.props;
+interface Props { title: string; subject?: string; program?: 'gotha' | 'luft'; label: string; demo?: [href: string, label: string] }
+const { title, subject, program, label, demo } = Astro.props, lang = langOf(Astro.url.pathname);
+const go = subject ? { href: mail(subject) } : to(lang, `/contact/${program ? `#${program}` : ''}`);
 ---
-<section class="ask"><div class="wrap"><div><h2>{title}</h2>{Astro.slots.has('default') && <p><slot /></p>}</div><div class="row"><a class="btn" href={mail(subject)}>{label}</a>{demo && <a class="btn line" {...to(langOf(Astro.url.pathname), demo[0])}>{demo[1]}</a>}</div></div></section>
+<section class="ask"><div class="wrap"><div><h2>{title}</h2>{Astro.slots.has('default') && <p><slot /></p>}</div><div class="row"><a class="btn" {...go}>{label}</a>{demo && <a class="btn line" {...to(lang, demo[0])}>{demo[1]}</a>}</div></div></section>
