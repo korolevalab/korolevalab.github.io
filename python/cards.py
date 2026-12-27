@@ -27,6 +27,28 @@ CARDS = {
     "calendar": ("Economic calendar 2027 with Fed and CPI dates", "Dates for 2027"),
 }
 
+# The same pages in the other languages (src/i18n), drawn into a folder of their own: public/og/es and so on.
+TRANSLATED = {
+    "es": {
+        "home": ("El tablero completo, a la vista", "Inteligencia para personas y mercados"),
+        "gotha": ("Cada nombre lleva a alguna parte", "Gotha, OSINT y due diligence"),
+        "luft": ("Casi todo es ruido", "Luft, una mesa de riesgo para traders"),
+        "setups": ("32 setups famosos fueron a juicio. Ninguno sobrevivió", "Luft"),
+    },
+    "pt-br": {
+        "home": ("Veja o tabuleiro inteiro", "Inteligência para pessoas e mercados"),
+        "gotha": ("Todo nome leva a algum lugar", "Gotha, OSINT e due diligence"),
+        "luft": ("Quase tudo é ruído", "Luft, uma mesa de risco para traders"),
+        "setups": ("32 setups famosos foram a julgamento. Nenhum sobreviveu", "Luft"),
+    },
+    "de": {
+        "home": ("Das ganze Brett im Blick", "Klarheit über Menschen und Märkte"),
+        "gotha": ("Jeder Name führt irgendwohin", "Gotha, OSINT und Due Diligence"),
+        "luft": ("Das meiste ist Rauschen", "Luft, ein Risk Desk für Futures-Trader"),
+        "setups": ("32 berühmte Setups standen vor Gericht. Keines kam durch", "Luft"),
+    },
+}
+
 
 def rays(x, y, far, width, colour, square):
     """The queen's eight moves from one square."""
@@ -57,7 +79,9 @@ async def main():
     for post in (ROOT / "src/content/blog").glob("*.mdx"):
         head = post.read_text().split("---")[1]
         cards[post.stem] = tuple(re.search(rf'^{k}: "(.+)"$', head, re.M)[1] for k in ("title", "topic"))
-    (PUBLIC / "og").mkdir(exist_ok=True)
+    for lang, pages in TRANSLATED.items():
+        cards |= {f"{lang}/{name}": words for name, words in pages.items()}
+        (PUBLIC / "og" / lang).mkdir(parents=True, exist_ok=True)
     tile = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="{VIOLET}"/><g transform="translate(5 5)">{mark(22, "#fff", 1.7)}</g></svg>'
     (PUBLIC / "favicon.svg").write_text(tile + "\n")
     async with async_playwright() as pw:

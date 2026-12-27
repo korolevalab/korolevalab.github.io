@@ -1,0 +1,55 @@
+---
+import Ask from '../../../components/Ask.astro';
+import PageHead from '../../../components/PageHead.astro';
+import data from '../../../data/setups.json';
+import { at, CODES, fill, langPaths, rich, words, type Lang } from '../../../i18n';
+import Base from '../../../layouts/Base.astro';
+import { breadcrumbs } from '../../../lib/schema';
+import { KINDS, r as signed, TFS } from '../../../lib/setups';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const { setups: t, ui } = words[lang];
+type Cell = { n: number; r: number; faded: boolean };
+const cell = (s: (typeof data.setups)[number], tf: string) => (s.cells as Record<string, Cell | undefined>)[tf];
+const point = (x: string) => (lang === 'en' ? x : x.replace('.', ','));
+const r = (x: number) => point(signed(x));
+const noise = words[lang].desk.percent.replace('{}', point((data.noise * 100).toFixed(1)));
+const setup = (s: (typeof data.setups)[number]) => {
+  const w = lang === 'en' ? [s.name, s.buys] : t.words[s.key];
+  if (!w) throw new Error(`src/i18n/${lang}.ts has no words for the setup "${s.key}" from src/data/setups.json`);
+  return w;
+};
+---
+<Base title={t.title} card="setups" description={t.description}
+  ld={[breadcrumbs([['Luft', '/luft/'], [t.crumb, '/luft/tested-setups/']], lang)]}>
+  <PageHead title={t.h1} crumbs={[[at(lang, '/luft/'), 'Luft']]} lead={t.lead}>
+    <div class="meta">{t.meta.map((x) => <span>{x}</span>)}</div>
+  </PageHead>
+  <div class="wrap"><div class="plain" style="max-width:none">
+    <div style="max-width:800px">
+      <h2>{t.byTime}</h2>
+      {t.byTimeText.map((p) => <p>{p}</p>)}
+    </div>
+    <div class="tablewrap" style="max-width:800px"><table class="tbl fit"><thead><tr>{t.byTimeHead.map((x, i) => <th class:list={[i > 0 && 'n']}>{x}</th>)}</tr></thead>
+      <tbody>{TFS.map(([k]) => { const s = data.sums[k]; return <tr><td>{t.frames[k]}</td><td class="n">{s.n.toLocaleString(CODES[lang])}</td><td class="n">{r(s.gross)}</td><td class="n">{r(s.net)}</td></tr>; })}</tbody></table></div>
+    <div style="max-width:800px">
+      <h2>{t.bySetup}</h2>
+      <p>{t.bySetupText}</p>
+    </div>
+    <div class="tablewrap"><table class="tbl five"><thead><tr><th>{t.bySetupHead}</th>{TFS.map(([k]) => <th class="n">{t.frames[k]}</th>)}</tr></thead>
+      <tbody>{KINDS.map((kind) => <Fragment><tr class="group"><th colspan="6" scope="colgroup">{t.kinds[kind]}</th></tr>{data.setups.filter((s) => s.kind === kind).map((s) => { const [name, buys] = setup(s); return (
+        <tr><th scope="row">{name}<small>{buys}</small></th>
+          {TFS.map(([tf]) => { const c = cell(s, tf); return <td class:list={['n', c && (c.faded ? 'near' : c.r > 0 ? 'up' : 'down')]}>{c ? r(c.r) : '–'}</td>; })}</tr>); })}</Fragment>)}</tbody></table></div>
+    <div style="max-width:800px">
+      <h2>{t.how}</h2>
+      <ul>{t.howText.map((x) => <li set:html={fill(x, { noise })} />)}</ul>
+      <h2>{t.closest}</h2>
+      <p>{t.closestText}</p>
+      <h2>{t.limits}</h2>
+      <ul>{t.limitsText.map((x) => <li>{x}</li>)}</ul>
+      {t.after.map((p) => <p set:html={rich(lang, p)} />)}
+    </div>
+  </div></div>
+  <Ask title={t.ask} subject={words[lang].luft.subject} label={ui.access}>{t.askText}</Ask>
+</Base>

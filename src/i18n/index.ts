@@ -1,0 +1,53 @@
+import de from './de';
+import en, { type Words } from './en';
+import es from './es';
+import pt from './pt-br';
+
+/** The languages of the site. English lives at the root, the others under /es/, /pt-br/ and /de/, with the same addresses after that. */
+export const LANGS = ['en', 'es', 'pt-br', 'de'] as const;
+export type Lang = (typeof LANGS)[number];
+export const LANG_NAMES: Record<Lang, string> = { en: 'English', es: 'Español', 'pt-br': 'Português (Brasil)', de: 'Deutsch' };
+/** The codes for `lang`, `hreflang` and links in messages. */
+export const CODES: Record<Lang, string> = { en: 'en', es: 'es', 'pt-br': 'pt-BR', de: 'de' };
+export const OG_LOCALES: Record<Lang, string> = { en: 'en_US', es: 'es_ES', 'pt-br': 'pt_BR', de: 'de_DE' };
+/** The pages that exist in every language. All others are in English only, and links to them stay as they are. */
+export const TRANSLATED = ['/', '/gotha/', '/gotha/sources/', '/luft/', '/luft/tested-setups/', '/about/', '/contact/'];
+
+export const words: Record<Lang, Words> = { en, es, 'pt-br': pt, de };
+
+/** Types see a missing key. This sees a list that is too short, and a link or a gap that a translation lost. */
+const marks = (s: string) => [...(s.match(/href="[^"]*"|\{\w*\}/g) ?? [])].sort().join(' ');
+function same(a: unknown, b: unknown, where: string): void {
+  if (where.endsWith('.words')) return;
+  if (typeof a === 'string' && typeof b === 'string') {
+    if (!b.trim()) throw new Error(`${where} is empty`);
+    if (marks(a) !== marks(b) || (/^(\/|https:)/.test(a) && a !== b)) throw new Error(`${where} has other links or gaps than English: ${b}`);
+  } else if (Array.isArray(a) && Array.isArray(b)) {
+    if (a.length !== b.length) throw new Error(`${where} has ${b.length} items, English has ${a.length}`);
+    a.forEach((x, i) => same(x, b[i], `${where}.${i}`));
+  } else for (const [k, v] of Object.entries(a as object)) same(v, (b as Record<string, unknown>)[k], `${where}.${k}`);
+}
+for (const lang of LANGS) same(en, words[lang], lang);
+
+/** The language of an address: '/es/gotha/' is Spanish. */
+export const langOf = (path: string): Lang => LANGS.find((l) => l !== 'en' && path.startsWith(`/${l}/`)) ?? 'en';
+/** The same address without its language. */
+export const bare = (path: string) => { const l = langOf(path); return l === 'en' ? path : path.slice(l.length + 1); };
+/** The address of a page in a language: '/gotha/' is '/es/gotha/' in Spanish. A page without a translation keeps its address. */
+export const at = (lang: Lang, href: string) => (lang !== 'en' && TRANSLATED.includes(href.split('#')[0]) ? `/${lang}${href}` : href);
+/** The attributes of a link, with a note for browsers when it leads to a page in English. */
+export const to = (lang: Lang, href: string) => ({ href: at(lang, href), hreflang: lang !== 'en' && href.startsWith('/') && at(lang, href) === href ? 'en' : undefined });
+/** A text with links, which lead to pages in the same language where they exist. */
+export const rich = (lang: Lang, html: string) => html.replace(/href="(\/[^"]*)"/g, (_, href) => { const a = to(lang, href); return `href="${a.href}"${a.hreflang ? ` hreflang="${a.hreflang}"` : ''}`; });
+export const fill = (text: string, values: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (_, k) => String(values[k]));
+
+/** For pages/[...lang]/: one page per language. */
+export const langPaths = () => LANGS.map((lang) => ({ params: { lang: lang === 'en' ? undefined : lang }, props: { lang } }));
+
+/** A word of a data file in a language. The files are in English. */
+export function term(lang: Lang, text: string) {
+  if (lang === 'en') return text;
+  const t = words[lang].sources.words[text];
+  if (!t) throw new Error(`src/i18n/${lang}.ts has no words for "${text}" from src/data/registries.json`);
+  return t;
+}

@@ -7,13 +7,6 @@ export const NAME = 'Koroleva Lab';
 export const VIOLET = '#5b2da3';
 export const INK = '#17131f';
 
-export const NAV: [href: string, label: string][] = [
-  ['/gotha/', 'Gotha'],
-  ['/luft/', 'Luft'],
-  ['/blog/', 'Blog'],
-  ['/about/', 'About'],
-];
-
 export const mail = (subject: string) => `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}`;
 
 export const slugify = (s: string) =>

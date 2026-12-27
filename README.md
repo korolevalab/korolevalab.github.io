@@ -30,12 +30,23 @@ A push to `main` makes Cloudflare build the site and publish it (Worker `korolev
 2. Draw its picture for links in messages: `uv run --with playwright --with pillow python python/cards.py`. The build stops if the picture is missing.
 3. The blog page, the home page, the RSS feed and the sitemap pick the post up by themselves.
 
+## Languages
+
+The home page, Gotha, its sources, Luft, the tested setups, About and Contact also stand in Spanish (`/es/`), Brazilian Portuguese (`/pt-br/`) and German (`/de/`). The blog, the documents, the demo and the pictures of the programs are in English only; there the flags lead to the home page of the language.
+
+- The words of a page are in `src/i18n/<language>.ts`, the page itself is in `src/pages/[...lang]/`. English is `en.ts`; the others have its shape.
+- A change in `en.ts` needs the same change in the other three. The build stops if a sentence, a link or a `{place for a number}` is missing.
+- It also stops if a registry in `src/data/registries.json` or a setup in `src/data/setups.json` has no words in a language: they go under `sources.words` and `setups.words`.
+- It cannot see a number that is out of date. How many registries and countries there are stands in every language, on the home page, on Gotha and on its sources.
+- Pictures for links in messages are in `public/og/<language>/`, with their headings in `python/cards.py`.
+
 ## Where things are
 
 | What | Where |
 |---|---|
 | Colours and all styles | `src/styles/global.css` |
-| Name, address, menu | `src/lib/site.ts` |
+| Texts of the main pages, in four languages | `src/i18n/*.ts` |
+| Name and address | `src/lib/site.ts` |
 | Data for search engines | `src/lib/schema.ts` |
 | Privacy, terms and the other documents | `src/content/legal/*.md`; change `updated` with every change in what they say |
 | Versions of the programs | `src/data/releases.json`, from the changelogs of Gotha and Luft |

@@ -1,0 +1,17 @@
+---
+import PageHead from '../../components/PageHead.astro';
+import Base from '../../layouts/Base.astro';
+import { langPaths, rich, words, type Lang } from '../../i18n';
+import { breadcrumbs, organization } from '../../lib/schema';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = words[lang].about;
+---
+<Base title={t.title} description={t.description} card="home"
+  ld={[organization, breadcrumbs([[t.crumb, '/about/']], lang)]}>
+  <PageHead title={t.h1} lead={t.lead} />
+  <div class="wrap"><div class="plain">
+    {t.parts.map(([title, ...texts]) => <Fragment><h2>{title}</h2>{texts.map((x) => <p set:html={rich(lang, x)} />)}</Fragment>)}
+  </div></div>
+</Base>

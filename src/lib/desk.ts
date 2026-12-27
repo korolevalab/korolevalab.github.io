@@ -1,5 +1,10 @@
 /** The arithmetic and the chart of the desk on /luft/. It runs at build time for the first picture and in the browser afterwards. */
 import data from '../data/luft-demo.json';
+import type { Words } from '../i18n/en';
+
+/** The words of the desk in one language, with its way to write numbers, dates and money. */
+export type Speech = Words['desk'];
+const fill = (text: string, values: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (_, k) => String(values[k]));
 
 export const HOURS = data.btc.hours;
 export const BEFORE = data.btc.before;
@@ -70,16 +75,23 @@ export const pull = (s: State, l: Look, y: number) => scale(s, l).price(y);
 export const under = (s: State, l: Look, x: number) => Math.min(BEFORE + s.shown - 1, Math.max(0, Math.floor(x / scale(s, l).step)));
 
 const n = (x: number) => x.toFixed(1);
-export const usd = (x: number, digits = 0) => x.toLocaleString('en', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+export const num = (x: number, t: Speech, digits = 0) => x.toLocaleString(t.numbers, { minimumFractionDigits: digits, maximumFractionDigits: digits });
+/** A number as somebody typed it: in most languages the comma is the decimal sign. */
+export const typed = (text: string, t: Speech) => Number((t.numbers === 'en' ? text : text.replace(/\./g, '').replace(',', '.')).replace(/[^\d.]/g, ''));
+const dollars = (x: number, t: Speech) => t.money.replace('{}', num(x, t));
+export const risk = (t: Speech) => dollars(RISK, t);
+const percent = (x: number, t: Speech, digits = 0) => t.percent.replace('{}', num(x, t, digits));
 const clock = (t: number) => new Date(t * 1000).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'America/New_York' });
 
 /** Open, high, low, close and the change of a candle. */
-export function candle(s: State, i: number) {
+export function candle(s: State, i: number, t: Speech) {
   const b = HOURS[s.hour].bars[i], change = b[3] - b[0];
-  return { o: usd(b[0], 1), h: usd(b[1], 1), l: usd(b[2], 1), c: usd(b[3], 1), up: change >= 0, change: `${change < 0 ? '−' : '+'}${usd(Math.abs(change), 1)} (${change < 0 ? '−' : '+'}${Math.abs((100 * change) / b[0]).toFixed(2)}%)`, time: clock(HOURS[s.hour].at + (i - BEFORE) * 300) };
+  return { o: num(b[0], t, 1), h: num(b[1], t, 1), l: num(b[2], t, 1), c: num(b[3], t, 1), up: change >= 0, change: `${change < 0 ? '−' : '+'}${num(Math.abs(change), t, 1)} (${change < 0 ? '−' : '+'}${percent(Math.abs((100 * change) / b[0]), t, 2)})`, time: clock(HOURS[s.hour].at + (i - BEFORE) * 300) };
 }
 
-export function draw(s: State, l: Look, cross?: { x: number; y: number }) {
+export const odds = (k: number, t: Speech) => t.odds.replace('{}', String(k));
+
+export function draw(s: State, l: Look, t: Speech, cross?: { x: number; y: number }) {
   const { y, step, price } = scale(s, l), right = l.width - l.axis, bottom = l.height - l.foot, e = entry(s);
   const bars = HOURS[s.hour].bars.slice(0, BEFORE + s.shown), x = (i: number) => (i + 0.5) * step, now = BEFORE * step;
   const tidy = [50, 100, 200, 250, 500, 1000, 2000].find((v) => (price(62) - price(bottom)) / v <= 7) ?? 5000;
@@ -98,42 +110,41 @@ export function draw(s: State, l: Look, cross?: { x: number; y: number }) {
   };
   const tag = (at: number, text: string, kind: string) => `<g transform="translate(${n(right + 4)} ${n(at)})"><rect class="${kind}" y="-12" width="${l.axis - 8}" height="24" rx="6"/><text class="on" x="${(l.axis - 8) / 2}" y="4.5" text-anchor="middle">${text}</text></g>`;
   const line = (p: number, name: string, kind: string) => {
-    const at = place(s, l, p), off = Math.abs(at - y(p)) > 1;
-    return `<path class="line ${kind}" d="M0 ${n(at)}H${n(right)}"/><g transform="translate(12 ${n(at)})"><rect class="${kind}" y="-13" width="64" height="26" rx="7"/><text class="on" x="32" y="4.5" text-anchor="middle">${name}${off ? (at > y(p) ? ' ↑' : ' ↓') : ''}</text></g>${tag(at, usd(p), kind)}`;
+    const at = place(s, l, p), off = Math.abs(at - y(p)) > 1, w = Math.max(64, name.length * 7.4 + 16);
+    return `<path class="line ${kind}" d="M0 ${n(at)}H${n(right)}"/><g transform="translate(12 ${n(at)})"><rect class="${kind}" y="-13" width="${n(w)}" height="26" rx="7"/><text class="on" x="${n(w / 2)}" y="4.5" text-anchor="middle">${name}${off ? (at > y(p) ? ' ↑' : ' ↓') : ''}</text></g>${tag(at, num(p, t), kind)}`;
   };
   const o = outcome(s), last = bars.at(-1)![3];
   const tags = [y(last), place(s, l, e + s.side * s.target), place(s, l, e - s.side * s.stop)];
   const mark = o.end ? `<circle class="end" cx="${n(x(BEFORE + o.minutes / 5 - 1))}" cy="${n(y(e + s.side * (o.end === 'stop' ? -s.stop : s.target)))}" r="7"/>` : '';
   const hair = cross && cross.x < right && cross.y > 62 && cross.y < bottom ? (() => {
     const i = under(s, l, cross.x);
-    return `<path class="hair" d="M${n(x(i))} 0V${n(bottom)}M0 ${n(cross.y)}H${n(right)}"/>${tag(cross.y, usd(price(cross.y)), 'plain')}<g transform="translate(${n(Math.max(28, x(i)))} ${n(bottom + 15)})"><rect class="plain" x="-26" y="-11" width="52" height="22" rx="6"/><text class="on" y="4.5" text-anchor="middle">${candle(s, i).time}</text></g>`;
+    return `<path class="hair" d="M${n(x(i))} 0V${n(bottom)}M0 ${n(cross.y)}H${n(right)}"/>${tag(cross.y, num(price(cross.y), t), 'plain')}<g transform="translate(${n(Math.max(28, x(i)))} ${n(bottom + 15)})"><rect class="plain" x="-26" y="-11" width="52" height="22" rx="6"/><text class="on" y="4.5" text-anchor="middle">${candle(s, i, t).time}</text></g>`;
   })() : '';
-  return `<svg viewBox="0 0 ${l.width} ${l.height}" width="${l.width}" height="${l.height}" role="img" aria-label="Five-minute chart of Bitcoin with the entry at ${usd(e)} dollars, a stop ${usd(s.stop)} and a target ${usd(s.target)} dollars away">
+  return `<svg viewBox="0 0 ${l.width} ${l.height}" width="${l.width}" height="${l.height}" role="img" aria-label="${fill(t.chart, { entry: num(e, t), stop: num(s.stop, t), target: num(s.target, t) })}">
     <path class="grid" d="${prices.map((p) => `M0 ${n(y(p))}H${n(right)}`).join('')}${hours.map((i) => `M${n(x(i))} 0V${n(bottom)}`).join('')}"/>
-    ${cone(0.1, 'far')}${cone(0.25, 'mid')}${cone(0.5, 'near')}${word(0.1, '1 in 10')}${word(0.25, '1 in 4')}${word(0.5, '1 in 2')}
+    ${cone(0.1, 'far')}${cone(0.25, 'mid')}${cone(0.5, 'near')}${word(0.1, odds(10, t))}${word(0.25, odds(4, t))}${word(0.5, odds(2, t))}
     ${bars.map(bar).join('')}
     <path class="grid" d="M${n(right)} 0V${l.height}M0 ${n(bottom)}H${l.width}"/>
-    ${prices.filter((p) => [...tags, cross?.y ?? -99].every((t) => Math.abs(t - y(p)) > 19)).map((p) => `<text x="${n(right + l.axis / 2)}" y="${n(y(p) + 4.5)}" text-anchor="middle">${usd(p)}</text>`).join('')}
+    ${prices.filter((p) => [...tags, cross?.y ?? -99].every((t) => Math.abs(t - y(p)) > 19)).map((p) => `<text x="${n(right + l.axis / 2)}" y="${n(y(p) + 4.5)}" text-anchor="middle">${num(p, t)}</text>`).join('')}
     ${hours.filter((i) => x(i) > 24 && x(i) < right - 20).map((i) => `<text x="${n(x(i))}" y="${n(bottom + 19)}" text-anchor="middle">${clock(first + i * 300)}</text>`).join('')}
-    <path class="now" d="M0 ${n(y(last))}H${n(right)}"/>${tag(y(last), usd(last), 'price')}
-    ${line(e + s.side * s.target, 'Target', 'win')}${line(e - s.side * s.stop, 'Stop', 'lose')}${mark}${hair}
+    <path class="now" d="M0 ${n(y(last))}H${n(right)}"/>${tag(y(last), num(last, t), 'price')}
+    ${line(e + s.side * s.target, t.target, 'win')}${line(e - s.side * s.stop, t.stop, 'lose')}${mark}${hair}
   </svg>`;
 }
 
-const money = (x: number) => `${x < 0 ? '−' : '+'}$${usd(Math.abs(x))}`;
-export interface Words { stopped: string; reached: string; share: string; split: number; verdict: 'no' | 'ok' | 'win' | 'lose'; title: string; text: string; size: string; cost: string; when: string; button: string }
+const money = (x: number, t: Speech) => `${x < 0 ? '−' : '+'}${dollars(Math.abs(x), t)}`;
+export interface Report { stopped: string; reached: string; share: string; split: number; verdict: 'no' | 'ok' | 'win' | 'lose'; title: string; text: string; size: string; cost: string; when: string; button: string }
 
-export function words(s: State): Words {
-  const chance = noise(s), no = chance > LIMIT, far = distance(s, LIMIT), o = outcome(s), done = s.shown > 0 && o.over;
+export function words(s: State, t: Speech): Report {
+  const chance = noise(s), no = chance > LIMIT, far = distance(s, LIMIT), o = outcome(s), done = s.shown > 0 && o.over, share = Math.round(chance * 100);
   const base = {
-    stopped: money(-(s.stop + fees(s)) * size(s)), reached: money((s.target - fees(s)) * size(s)), share: `${Math.round(chance * 100)}%`, split: (100 * s.stop) / (s.stop + s.target),
-    size: `${size(s).toFixed(3)} BTC`, cost: `${Math.round((fees(s) / s.stop) * 100)}% of the stop`,
-    when: new Date(HOURS[s.hour].at * 1000).toLocaleString('en-GB', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'America/New_York' }),
+    stopped: money(-(s.stop + fees(s)) * size(s), t), reached: money((s.target - fees(s)) * size(s), t), share: percent(share, t), split: (100 * s.stop) / (s.stop + s.target),
+    size: `${size(s).toLocaleString(t.numbers, { minimumFractionDigits: 3 })} BTC`, cost: t.cost.replace('{}', percent(Math.round((fees(s) / s.stop) * 100), t)),
+    when: new Date(HOURS[s.hour].at * 1000).toLocaleString(t.dates, { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'America/New_York' }),
   };
-  if (s.shown) return { ...base, verdict: !done ? 'ok' : o.money < 0 ? 'lose' : 'win', button: done ? 'Next hour' : 'The hour is running',
-    title: o.end === 'stop' ? `Stopped out after ${o.minutes} minutes, ${money(o.money)}` : o.end === 'target' ? `Target reached after ${o.minutes} minutes, ${money(o.money)}` : done ? `Closed after the hour, ${money(o.money)}` : `${o.minutes} minutes, ${money(o.money)}`,
-    text: done ? `Noise was expected to take this stop ${Math.round(chance * 100)} times in 100.` : 'This hour really happened.' };
-  return { ...base, verdict: no ? 'no' : 'ok', button: no ? 'Your rules say no' : 'Open the practice trade',
-    title: no ? 'The stop sits inside the noise' : 'The stop is outside most of the noise',
-    text: no ? `Your rule allows ${LIMIT * 100} in 100. That takes $${usd(Math.ceil(far / 10) * 10)}.` : `Your rule allows ${LIMIT * 100} in 100, and the size keeps the loss at $${RISK}.` };
+  const say = (text: string) => fill(text, { minutes: o.minutes, money: money(o.money, t), share, limit: LIMIT * 100, far: dollars(Math.ceil(far / 10) * 10, t), risk: risk(t) });
+  if (s.shown) return { ...base, verdict: !done ? 'ok' : o.money < 0 ? 'lose' : 'win', button: done ? t.next : t.running.button,
+    title: say(!done ? t.running.title : o.end === 'stop' ? t.done.stop : o.end === 'target' ? t.done.target : t.done.hour), text: say(done ? t.done.text : t.running.text) };
+  const now = no ? t.no : t.ok;
+  return { ...base, verdict: no ? 'no' : 'ok', button: now.button, title: now.title, text: say(now.text) };
 }

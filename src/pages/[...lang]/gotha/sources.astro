@@ -1,0 +1,39 @@
+---
+import Ask from '../../../components/Ask.astro';
+import PageHead from '../../../components/PageHead.astro';
+import data from '../../../data/registries.json';
+import { at, langPaths, rich, term, words, type Lang } from '../../../i18n';
+import Base from '../../../layouts/Base.astro';
+import { breadcrumbs } from '../../../lib/schema';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = words[lang].sources;
+const w = (text: string) => term(lang, text), name = (text: string) => t.words[text] ?? text;
+---
+<Base title={t.title} card="gotha" description={t.description}
+  ld={[breadcrumbs([['Gotha', '/gotha/'], [t.crumb, '/gotha/sources/']], lang)]}>
+  <PageHead title={t.h1} crumbs={[[at(lang, '/gotha/'), 'Gotha']]} lead={t.lead} />
+  <div class="wrap"><div class="plain" style="max-width:none">
+    <h2>{t.registries}</h2>
+    <p style="max-width:800px" set:html={rich(lang, t.registriesText)} />
+    <div class="tablewrap"><table class="tbl stack"><thead><tr>{t.registriesHead.map((x) => <th>{x}</th>)}</tr></thead>
+      <tbody>{data.registries.map((x) => <tr><th scope="row">{w(x.place)}</th><td><a href={x.url}>{name(x.name)}</a></td><td>{w(x.gives)}</td><td data-label={t.registriesHead[3]}>{w(x.by)}</td></tr>)}</tbody></table></div>
+    <h2>{t.closed}</h2>
+    <p style="max-width:800px" set:html={rich(lang, t.closedText)} />
+    <h2>{t.sanctions}</h2>
+    <p style="max-width:800px">{t.sanctionsText}</p>
+    <div class="tablewrap"><table class="tbl stack"><thead><tr>{t.sanctionsHead.map((x) => <th>{x}</th>)}</tr></thead>
+      <tbody>{data.sanctions.map((x) => <tr><th scope="row">{w(x.place)}</th><td><a href={x.url}>{name(x.name)}</a></td><td>{w(x.gives)}</td></tr>)}</tbody></table></div>
+    <h2>{t.records}</h2>
+    <div class="tablewrap"><table class="tbl stack"><thead><tr>{t.recordsHead.map((x) => <th>{x}</th>)}</tr></thead>
+      <tbody>{data.records.map((x) => <tr><th scope="row">{w(x.topic)}</th><td><a href={x.url}>{name(x.name)}</a></td><td>{w(x.gives)}</td></tr>)}</tbody></table></div>
+    <h2>{t.assets}</h2>
+    <p style="max-width:800px">{t.assetsText}</p>
+    <div class="tablewrap"><table class="tbl stack"><thead><tr>{t.recordsHead.map((x) => <th>{x}</th>)}</tr></thead>
+      <tbody>{data.assets.map((x) => <tr><th scope="row">{w(x.topic)}</th><td><a href={x.url}>{name(x.name)}</a></td><td>{w(x.gives)}</td></tr>)}</tbody></table></div>
+    <h2>{t.unused}</h2>
+    <p style="max-width:800px">{t.unusedText}</p>
+  </div></div>
+  <Ask title={t.ask} subject={t.subject} label={t.askGo}>{t.askText}</Ask>
+</Base>

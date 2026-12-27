@@ -1,8 +1,10 @@
 ---
 import { existsSync } from 'node:fs';
 import '../styles/global.css';
+import Languages from '../components/Languages.astro';
 import Queen from '../components/Queen.astro';
-import { EMAIL, NAME, NAV, URL_, VIOLET, mail, ld as toLd } from '../lib/site';
+import { at, bare, CODES, LANGS, langOf, OG_LOCALES, to, TRANSLATED, words } from '../i18n';
+import { EMAIL, NAME, URL_, VIOLET, mail, ld as toLd } from '../lib/site';
 
 interface Props {
   /** The whole title for search results and the browser tab: 60 characters at most. */
@@ -16,25 +18,32 @@ interface Props {
   published?: string;
   modified?: string;
 }
-const { title, description, card = 'home', type = 'website', ld = [], noindex = false, published, modified } = Astro.props;
+const lang = langOf(Astro.url.pathname), { ui } = words[lang];
+const { title, description, card: name = 'home', type = 'website', ld = [], noindex = false, published, modified } = Astro.props;
+const card = lang === 'en' ? name : `${lang}/${name}`;
 if (!existsSync(`public/og/${card}.png`)) throw new Error(`public/og/${card}.png is missing. Draw it with python/cards.py (see README.md).`);
 const path = Astro.url.pathname;
 const canonical = URL_ + path;
-const on = (href: string) => (path.startsWith(href) ? 'page' : undefined);
+const on = (href: string) => (path.startsWith(at(lang, href)) ? 'page' : undefined);
+/** The other languages of this page, for search engines and messages. */
+const others = TRANSLATED.includes(bare(path)) ? LANGS : [];
 ---
 <!doctype html>
-<html lang="en">
+<html lang={CODES[lang]}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <Fragment><meta name="robots" content="max-image-preview:large, max-snippet:-1" /><link rel="canonical" href={canonical} /></Fragment>}
+    {others.map((l) => <link rel="alternate" hreflang={CODES[l]} href={URL_ + at(l, bare(path))} />)}
+    {others.length > 0 && <link rel="alternate" hreflang="x-default" href={URL_ + bare(path)} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/logo.png" />
     <link rel="alternate" type="application/rss+xml" title={`${NAME} blog`} href="/feed.xml" />
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={NAME} />
+    {others.map((l) => <meta property={l === lang ? 'og:locale' : 'og:locale:alternate'} content={OG_LOCALES[l]} />)}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -49,20 +58,18 @@ const on = (href: string) => (path.startsWith(href) ? 'page' : undefined);
     {ld.map((x) => <script is:inline type="application/ld+json" set:html={toLd(x)} />)}
   </head>
   <body>
-    <a class="skip" href="#main">Skip to the text</a>
+    <a class="skip" href="#main">{ui.skip}</a>
     <header class="top"><div class="wrap">
-      <a class="brand" href="/"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><Queen size={30} color={VIOLET} /></svg>{NAME}</a>
-      <nav class="main" aria-label="Main">{NAV.map(([href, label]) => <a href={href} aria-current={on(href)}>{label}</a>)}<a class="btn" href="/contact/">Request access</a></nav>
-      <details class="menu"><summary>Menu</summary><nav aria-label="Menu">{[...NAV, ['/contact/', 'Request access']].map(([href, label]) => <a href={href} aria-current={on(href)}>{label}</a>)}</nav></details>
+      <a class="brand" href={at(lang, '/')}><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><Queen size={30} color={VIOLET} /></svg>{NAME}</a>
+      <nav class="main" aria-label={ui.main}>{ui.nav.map(([href, label]) => <a {...to(lang, href)} aria-current={on(href)}>{label}</a>)}<a class="btn" href={at(lang, '/contact/')}>{ui.access}</a></nav>
+      <Languages />
+      <details class="menu"><summary>{ui.menu}</summary><nav aria-label={ui.menu}>{[...ui.nav, ['/contact/', ui.access]].map(([href, label]) => <a {...to(lang, href)} aria-current={on(href)}>{label}</a>)}<Languages /></nav></details>
     </div></header>
     <main id="main"><slot /></main>
     <footer class="foot"><div class="wrap">
-      <div class="who"><a class="brand" href="/"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><Queen size={30} color="#fff" /></svg>{NAME}</a><p>Intelligence for people and markets.</p><a href={mail('Koroleva Lab')}>{EMAIL}</a></div>
-      <nav aria-label="Products"><b>Products</b><a href="/gotha/">Gotha</a><a href="/gotha/demo/">Demo of Gotha</a><a href="/gotha/sources/">Registries by country</a><a href="/luft/">Luft</a><a href="/luft/tested-setups/">32 tested trading setups</a><a href="/releases/">Releases</a></nav>
-      <nav aria-label="Research"><b>Research</b><a href="/blog/">Blog</a><a href="/calendar/">Economic calendar 2027</a><a href="/research-standards/">Research standards</a><a href="/feed.xml">RSS feed</a></nav>
-      <nav aria-label="Company"><b>Company</b><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/press/">Press</a><a href="https://github.com/korolevalab">GitHub</a></nav>
-      <nav aria-label="Trust and legal"><b>Trust</b><a href="/security/">Security</a><a href="/responsible-use/">Responsible use</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of use</a><a href="/risk-disclosure/">Risk disclosure</a><a href="/accessibility/">Accessibility</a></nav>
-      <p class="small">© {new Date().getFullYear()} {NAME}, founded by <a href="https://evakoroleva.com/">Eva Koroleva</a>. Luft and everything on this site about trading are for information and practice, and are no investment advice.</p>
+      <div class="who"><a class="brand" href={at(lang, '/')}><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><Queen size={30} color="#fff" /></svg>{NAME}</a><p>{ui.motto}</p><a href={mail('Koroleva Lab')}>{EMAIL}</a></div>
+      {ui.foot.map((x) => <nav aria-label={x.label}><b>{x.title}</b>{x.links.map(([href, label]) => <a {...to(lang, href)}>{label}</a>)}</nav>)}
+      <p class="small">© {new Date().getFullYear()} {NAME}, <Fragment set:html={ui.small} /></p>
     </div></footer>
   </body>
 </html>

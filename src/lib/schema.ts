@@ -1,4 +1,5 @@
 /** Structured data for search engines. The organization and the founder keep one @id across korolevalab.com, evakoroleva.com and modelsofmind.com. */
+import { at, CODES, LANGS, type Lang } from '../i18n';
 import { EMAIL, NAME, URL_ } from './site';
 
 export const ORG = { '@id': `${URL_}/#organization` };
@@ -24,14 +25,14 @@ export const organization = {
         'https://huggingface.co/xmarva', 'https://orcid.org/0009-0005-4637-4176', 'https://twitter.com/crazyruskaya', 'https://www.wikidata.org/wiki/Q142104051',
         'https://www.crunchbase.com/person/eva-koroleva'],
     },
-    { '@type': 'WebSite', '@id': `${URL_}/#website`, name: NAME, url: `${URL_}/`, inLanguage: 'en', publisher: ORG },
+    { '@type': 'WebSite', '@id': `${URL_}/#website`, name: NAME, url: `${URL_}/`, inLanguage: LANGS.map((l) => CODES[l]), publisher: ORG },
   ],
 };
 
-/** `trail` runs from the first level below the home page to the page itself. */
-export const breadcrumbs = (trail: [name: string, path: string][]) => ({
+/** `trail` runs from the first level below the home page to the page itself, with the addresses of the English pages. */
+export const breadcrumbs = (trail: [name: string, path: string][], lang: Lang = 'en') => ({
   '@context': 'https://schema.org', '@type': 'BreadcrumbList',
-  itemListElement: ([[NAME, '/'], ...trail] as [string, string][]).map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: URL_ + path })),
+  itemListElement: ([[NAME, '/'], ...trail] as [string, string][]).map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: URL_ + at(lang, path) })),
 });
 
 export const software = (name: string, path: string, category: string, description: string, features: string[], image: string) => ({

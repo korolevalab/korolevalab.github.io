@@ -1,13 +1,16 @@
 ---
 /** How often a 10-point stop on the E-mini S&P 500 was reached within 15 minutes, by the half hour of the entry. */
 import data from '../data/luft-demo.json';
+import { fill, words, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const t = words[lang].luft.hours, percent = (x: number) => words[lang].desk.percent.replace('{}', String(x));
 const rows = data.es.rows as [string, number, number][];
 const max = Math.max(...rows.map((r) => r[2]));
-const named: Record<string, string> = { '9:30': '9:30 a.m.', '13:00': '1 p.m.' };
+const named: Record<string, string> = { '9:30': t.open, '13:00': t.noon };
 ---
 <figure class="hours">
-  <div class="bars" role="img" aria-label={`Share of trades stopped within 15 minutes: ${rows.map((r) => `${r[0]} ${r[2]}%`).join(', ')}`}>
-    {rows.map(([time, , hit]) => <i class:list={[named[time] && 'on']} style={`height:${(100 * hit) / max}%`} title={`${time}: ${hit} of 100`}>{named[time] && <b>{hit}<small>{named[time]}</small></b>}</i>)}
+  <div class="bars" role="img" aria-label={`${t.label}: ${rows.map((r) => `${r[0]} ${percent(r[2])}`).join(', ')}`}>
+    {rows.map(([time, , hit]) => <i class:list={[named[time] && 'on']} style={`height:${(100 * hit) / max}%`} title={fill(t.of, { time, hit })}>{named[time] && <b>{hit}<small>{named[time]}</small></b>}</i>)}
   </div>
   <div class="axis" aria-hidden="true">{['0:00', '6:00', '12:00', '18:00'].map((t) => <span style={`left:${(100 * rows.findIndex((r) => r[0] === t)) / rows.length}%`}>{t}</span>)}</div>
 </figure>

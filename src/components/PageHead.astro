@@ -1,11 +1,12 @@
 ---
 /** The head that opens every page. */
+import { langOf, words } from '../i18n';
 interface Props { title: string; lead?: string; crumbs?: [href: string, label: string][] }
 const { title, lead, crumbs = [] } = Astro.props;
 ---
 <section class="head">
   <div class="wrap">
-    {crumbs.length > 0 && <nav class="crumbs" aria-label="Breadcrumb">{crumbs.map(([href, label]) => <a href={href}>{label}</a>)}</nav>}
+    {crumbs.length > 0 && <nav class="crumbs" aria-label={words[langOf(Astro.url.pathname)].ui.crumbs}>{crumbs.map(([href, label]) => <a href={href}>{label}</a>)}</nav>}
     <h1>{title}</h1>
     {lead && <p class="lead">{lead}</p>}
     <slot />
