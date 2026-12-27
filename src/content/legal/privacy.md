@@ -5,7 +5,7 @@ lead: "This site sets no cookies and shows no advertising. Gotha and Luft keep y
 short: "What we learn about you, why, and how to have it deleted."
 group: "Legal"
 order: 1
-updated: "2026-12-26"
+updated: "2026-12-27"
 ---
 
 ## Who is responsible
@@ -14,7 +14,7 @@ Koroleva Lab is responsible for the personal data described here. Write to [laun
 
 ## When you visit this site
 
-The pages are stored at GitHub and delivered through Cloudflare. To send you a page, both process your IP address, the address you opened and what your browser says about itself. GitHub [logs and stores visitors' IP addresses for security](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages). We do not see these logs. If a page fails to load, your browser may report the failure to Cloudflare.
+The pages are stored at Cloudflare and delivered by it. To send you a page, Cloudflare processes your IP address, the address you opened and what your browser says about itself. If a page fails to load, your browser may report the failure to Cloudflare.
 
 Cloudflare also counts visits with its Web Analytics. We see which pages were opened, from which site and country, on what kind of device, browser and operating system, and how fast they loaded. Cloudflare states that it uses [no cookies or local storage for this and does not fingerprint visitors](https://www.cloudflare.com/web-analytics/). We cannot tell from it who you are.
 
@@ -49,7 +49,7 @@ What Koroleva Lab itself holds about you is another matter. Ask us, and we will 
 
 ## Who else receives data
 
-GitHub stores this site. Cloudflare delivers it, counts its visits and forwards our mail. Both are companies in the United States. Both state that they take part in the EU-US Data Privacy Framework and use the standard contractual clauses of the European Commission ([GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement), [Cloudflare](https://www.cloudflare.com/privacypolicy/)).
+Cloudflare stores this site, delivers it, counts its visits and forwards our mail. It is a company in the United States. It states that it takes part in the EU-US Data Privacy Framework and uses the standard contractual clauses of the European Commission ([privacy policy](https://www.cloudflare.com/privacypolicy/)).
 
 We pass on data to an authority or a court only where a law obliges us to.
 

@@ -1,6 +1,6 @@
 # korolevalab.com
 
-The site of Koroleva Lab: the products Gotha and Luft, the blog and the calendar of market dates. Built with Astro and served by GitHub Pages.
+The site of Koroleva Lab: the products Gotha and Luft, the blog and the calendar of market dates. Built with Astro and served by Cloudflare.
 
 ```bash
 npm ci
@@ -8,7 +8,7 @@ npm run dev      # http://localhost:4321, shows drafts as well
 npm run build    # checks the types and writes dist/
 ```
 
-A push to `main` builds the site and publishes it (`.github/workflows/deploy.yml`). The source of GitHub Pages in the repository settings has to be "GitHub Actions".
+A push to `main` makes Cloudflare build the site and publish it (Worker `korolevalab`, settings in `wrangler.jsonc`). GitHub Pages stays on (`.github/workflows/deploy.yml`) so that korolevalab.github.io keeps leading to korolevalab.com.
 
 ## Add a post
 
