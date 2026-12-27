@@ -164,9 +164,6 @@ table.tbl .down { color: var(--muted); }
 .release { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 24px 64px; align-items: start; }
 .release > :first-child p { margin-top: 10px; color: var(--muted); }
 .release .lead { font-size: 19px; color: var(--ink); }
-.release h3 { margin-top: 36px; }
-.release ul { margin: 12px 0 0; padding-left: 20px; }
-.release li + li { margin-top: 6px; }
 .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 28px; }
 .tiles.wide { grid-template-columns: 1fr 1fr; gap: 32px 24px; }
 .tiles figure { margin: 0; }

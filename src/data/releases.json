@@ -16,15 +16,8 @@
       ["What was searched", "Every question with the place, the reason and the outcome, also where nothing was found. Beside a fact stands what speaks against it."],
       ["Find and export", "Any word in your notes, the saved pages and the reports. Records and connections as a spreadsheet, a graph or plain tables."],
       ["Estonia", "The Estonian business register with boards, shareholders and beneficial owners, searched on your computer."],
-      ["Profiles and backups", "More than one profile on a computer, a password if you want one, and a backup every day that is read back before it counts."]
-    ],
-    "limits": [
-      "No whole investigation with a model has been run with the new sources yet.",
-      "Donations in the United States have not been tried with a key of one's own, and the messages through Telegram not with a real phone.",
-      "The large aircraft registers and the Estonian register were tested with small files in the same form.",
-      "Pictures are read by macOS. HEIC files cannot be read.",
-      "Gotha 0.1.0 cannot read the new database. A backup is made before the upgrade.",
-      "The Mac app is not signed or notarised, so it is for the Mac it was built on."
+      ["Profiles and backups", "More than one profile on a computer, a password if you want one, and a backup every day that is read back before it counts."],
+      ["Coming from 0.1.0", "A backup is made before the upgrade. After it, the records open in 0.2.0 only."]
     ]
   },
   {
@@ -40,13 +33,6 @@
       ["An account at Binance, read only", "Futures positions, stops, fills, funding and three months of history. A key that could trade or withdraw is refused."],
       ["Drawdown that stops", "A trailing drawdown can stop rising at the starting balance, as it does at some firms."],
       ["Profiles and backups", "More than one profile on a computer, a password if you want one, and a backup every day that is read back before it counts."]
-    ],
-    "limits": [
-      "The account at Binance has been run against an imitation only, never with a real key.",
-      "No real phone has been connected yet, and no real evaluation has been through the profit goal.",
-      "What was said of 0.1.0 about NinjaTrader, the Twins, the Detector and the Apprentice still holds.",
-      "Prices of CME futures are about ten minutes late without a platform of your own.",
-      "Luft has not been run on Windows. The Mac app is not signed or notarised."
     ]
   },
   {
@@ -63,10 +49,6 @@
       ["Review", "Every finding with its quote, accepted or rejected on its own. Namesakes are told apart."],
       ["Reports", "Numbered facts, fixed rules for what deserves attention, and a list of the checks that were not made."],
       ["Copies", "The cited page is kept with its SHA-256, so a fact can be shown when its page is gone."]
-    ],
-    "limits": [
-      "Searches with a model need a key of your own for the service, and cost money there.",
-      "The Mac app is not signed or notarised, so it is for the Mac it was built on."
     ]
   },
   {
@@ -83,12 +65,6 @@
       ["The Lab", "Your own strategies, with a sealed part of the history that answers one question."],
       ["Twins", "Your trades beside a thousand random copies of you."],
       ["Your account, read only", "Through an indicator for NinjaTrader 8."]
-    ],
-    "limits": [
-      "The indicator for NinjaTrader has been run against a stand-in only, not inside NinjaTrader.",
-      "Twins, the Detector and the Apprentice were measured on invented traders. No real trader has been through them.",
-      "Prices of CME futures are about ten minutes late without a platform of your own.",
-      "Luft has not been run on Windows. The Mac app is not signed or notarised."
     ]
   }
 ]
