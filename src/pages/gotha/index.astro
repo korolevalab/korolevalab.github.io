@@ -11,17 +11,20 @@ import { breadcrumbs, software } from '../../lib/schema';
 
 const description = 'Gotha maps the people, companies and money behind a name: OSINT and due diligence in registries, sanctions lists, courts and the press, with proof.';
 const records: [group: string, sources: string][] = [
-  ['Power', 'Who runs it, who owns it and who else sits at the table. Company registries of 19 countries and territories, and the global LEI index.'],
+  ['Power', 'Who runs it, who owns it and who else sits at the table. Company registries of 20 countries and territories, and the global LEI index.'],
   ['Sanctions', 'The lists of the US, UN, UK, EU and Canada, US export controls and OpenSanctions.'],
   ['Conflict', 'US court opinions, regulators, product recalls, offshore leaks, and the press in the language of the country.'],
   ['Money', 'Public contracts and grants, lobbying registers, filings.'],
   ['Traces', 'The age of a domain, its doubles, published breaches, mail that can be forged.'],
   ['People', 'Positions, publications, professional licences and public profiles.'],
+  ['Possessions', 'Aircraft, ships and yachts, hotels, wineries, race horses and works of art.'],
+  ['Land', 'Tax rolls, deeds and sales in the United States, the land of companies in France. Never an address.'],
+  ['Influence', 'Donations, gifts to members of the House of Commons, stakes of more than 5%, and who is tied to whom.'],
 ];
 const questions = ['Who profits if this port is sold?', 'Who left the board a month before the collapse?', 'Which three people connect these two families?', 'Who has been here before, under another company?'];
 ---
 <Base title="OSINT and due diligence software · Gotha" description={description} card="gotha"
-  ld={[software('Gotha', '/gotha/', 'BusinessApplication', description, ['Company and person background research', 'Due diligence reports with numbered sources', 'Sanctions list screening', 'Link analysis', 'Monitoring of public sources'], '/og/gotha.png'), breadcrumbs([['Gotha', '/gotha/']])]}>
+  ld={[software('Gotha', '/gotha/', 'BusinessApplication', description, ['Company and person background research', 'Due diligence reports with numbered sources', 'Sanctions list screening', 'Link analysis', 'Monitoring of public sources', 'Case files and evidence packages', 'Search for aircraft, ships and land'], '/og/gotha.png'), breadcrumbs([['Gotha', '/gotha/']])]}>
   <PageHead title="Every name leads somewhere"
     lead="Gotha follows a person or a company through registries, courts, sanctions lists and the press, and brings back the network behind the name." />
   <div class="stage one"><div class="wrap"><Tour /></div></div>
@@ -69,6 +72,32 @@ const questions = ['Who profits if this port is sold?', 'Who left the board a mo
 
   <section class="sec"><div class="wrap pair even">
     <div class="copy">
+      <h2>A jet has papers too</h2>
+      <p>Aircraft, ships and land stand in registers of their own. Gotha holds a name, and the companies behind it, against eight registers of aircraft, the ships of Canada, the land rolls of American states and the land of companies in France.</p>
+      <p>Each find says what speaks for it and what against. It counts only after you have said that it is theirs.</p>
+    </div>
+    <div class="copy">
+      <h2>The photo says more than the caption</h2>
+      <p>A tail number behind a shoulder. A name on a hull. The same picture in somebody else's story. Gotha reads the public posts of an account and its pictures, and marks the place.</p>
+      <p>It reads letters, never faces. Where a platform lets no program in, you get the link and write down what you saw.</p>
+    </div>
+  </div></section>
+
+  <section class="sec tint"><div class="wrap pair even">
+    <div class="copy">
+      <h2>Hand over the whole case</h2>
+      <p>One file for a lawyer, a client or an editor: every fact in the words of its source, the saved pages, their screenshots and a checksum for each. It opens without Gotha.</p>
+      <p>Contacts, personal ties and what you wrote yourself stay out unless you put them in.</p>
+    </div>
+    <div class="copy">
+      <h2>Somebody will ask what speaks against it</h2>
+      <p>Gotha asks first. Only one source, the same words on two sites, a page that says otherwise, a page that is gone: the doubt stands beside the fact.</p>
+      <p>Every search is written down as well, with the place and the reason. Also the ones that found nothing.</p>
+    </div>
+  </div></section>
+
+  <section class="sec"><div class="wrap pair even">
+    <div class="copy">
       <h2>The case stays open</h2>
       <p>Your records are held against the sanctions lists every day, and the other free checks run again every 30 days. A new listing, a contract, a page that was quietly changed or taken down: it will be waiting for you.</p>
     </div>
@@ -87,6 +116,8 @@ const questions = ['Who profits if this port is sold?', 'Who left the board a mo
       ['Beneficial owners', 'Shown where a register publishes them, as in the United Kingdom, Czechia, Slovakia and Latvia. Many countries keep theirs closed.'],
       ['Never collected', 'Home addresses, leaked data, anything about people under 18. Faces are never compared.'],
       ['Not for', 'Decisions on employment, credit, insurance or housing. A report is not a consumer report and no legal advice.'],
+      ['On your phone', 'If you like, a Telegram bot of your own tells you that a check has found something: how many findings and of what kind, never about whom.'],
+      ['Latest version', '0.2.0 of 27 December 2026. <a href="/releases/#gotha-0.2.0">What is new, and what has not been tried yet</a>.'],
     ]} /></div>
   </div></section>
   <Ask title="Whose name would you enter first?" subject="Access to Gotha" label="Request access" demo={['/gotha/demo/', 'Enter the demo']} />

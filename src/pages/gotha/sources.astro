@@ -6,7 +6,7 @@ import Base from '../../layouts/Base.astro';
 import { breadcrumbs } from '../../lib/schema';
 ---
 <Base title="Company registries and sanctions lists by country · Gotha" card="gotha"
-  description="Official company registries in 19 countries and territories, six sanctions lists and public records: what each one publishes and how it can be searched."
+  description="Official company registries in 20 countries and territories, six sanctions lists and public records: what each one publishes and how it can be searched."
   ld={[breadcrumbs([['Gotha', '/gotha/'], ['Sources by country', '/gotha/sources/']])]}>
   <PageHead title="Company registries and sanctions lists by country" crumbs={[['/gotha/', 'Gotha']]}
     lead="These are the public sources Gotha asks, what each one publishes and what you can search by. Every link opens the source itself, so the list is also of use without Gotha." />
@@ -24,6 +24,10 @@ import { breadcrumbs } from '../../lib/schema';
     <h2>Courts, contracts and other public records</h2>
     <div class="tablewrap"><table class="tbl stack"><thead><tr><th>Subject</th><th>Source</th><th>What it contains</th></tr></thead>
       <tbody>{data.records.map((x) => <tr><th scope="row">{x.topic}</th><td><a href={x.url}>{x.name}</a></td><td>{x.gives}</td></tr>)}</tbody></table></div>
+    <h2>Aircraft, ships, land and influence</h2>
+    <p style="max-width:800px">Gotha also asks the tax rolls of Florida, New York State, Connecticut, Vermont, North Carolina, Wisconsin, Wyoming, Montana, Philadelphia, Washington, D.C., Aspen, Nantucket and Martha's Vineyard, and the sales of land in Illinois and France. It keeps the city, the kind, the value and the date, and never an address. A find counts only after you have confirmed it.</p>
+    <div class="tablewrap"><table class="tbl stack"><thead><tr><th>Subject</th><th>Source</th><th>What it contains</th></tr></thead>
+      <tbody>{data.assets.map((x) => <tr><th scope="row">{x.topic}</th><td><a href={x.url}>{x.name}</a></td><td>{x.gives}</td></tr>)}</tbody></table></div>
     <h2>Sources that are not used</h2>
     <p style="max-width:800px">People-search sites, contact brokers, databases of leaked passwords or addresses, and face search are blocked in the code. Interpol notices and the World Bank debarment list are missing because their sites refuse programs or need a key.</p>
   </div></div>

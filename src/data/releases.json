@@ -1,6 +1,56 @@
 [
   {
     "name": "Gotha",
+    "version": "0.2.0",
+    "date": "2026-12-27",
+    "page": "/gotha/",
+    "lead": "From records to whole investigations, and a file that you can hand to somebody else.",
+    "added": [
+      ["Cases", "One question with everything about it in one place: the records and why each is there, notes, open points, a chronology and a journal."],
+      ["Evidence packages", "One ZIP file with every fact, the words of its source, the saved pages, their screenshots and a checksum of every file. It can be read and checked without Gotha."],
+      ["Things of value", "Aircraft, ships and yachts, hotels, wineries, race horses and works of art. A find says what speaks for it and what against, and counts only after you have said that it is theirs."],
+      ["Land", "Tax rolls, deeds and sales in the United States and the land of companies in France: city, kind, value, price and date, never an address."],
+      ["Influence", "LittleSis, the interests of members of the House of Commons, donations in the United States, and owners of more than 5% from the papers at the SEC."],
+      ["Posts and pictures", "What stands out in the public posts of recorded accounts and on their pictures: names, tail numbers, codes, the same picture elsewhere. Nobody on a picture is recognized."],
+      ["Numbers and addresses", "What a phone number or an email address says by itself, and where it stands in your files. It leaves your computer only when you press the button for it."],
+      ["What was searched", "Every question with the place, the reason and the outcome, also where nothing was found. Beside a fact stands what speaks against it."],
+      ["Find and export", "Any word in your notes, the saved pages and the reports. Records and connections as a spreadsheet, a graph or plain tables."],
+      ["Estonia", "The Estonian business register with boards, shareholders and beneficial owners, searched on your computer."],
+      ["Profiles and backups", "More than one profile on a computer, a password if you want one, and a backup every day that is read back before it counts."]
+    ],
+    "limits": [
+      "No whole investigation with a model has been run with the new sources yet.",
+      "Donations in the United States have not been tried with a key of one's own, and the messages through Telegram not with a real phone.",
+      "The large aircraft registers and the Estonian register were tested with small files in the same form.",
+      "Pictures are read by macOS. HEIC files cannot be read.",
+      "Gotha 0.1.0 cannot read the new database. A backup is made before the upgrade.",
+      "The Mac app is not signed or notarised, so it is for the Mac it was built on."
+    ]
+  },
+  {
+    "name": "Luft",
+    "version": "0.2.0",
+    "date": "2026-12-27",
+    "page": "/luft/",
+    "lead": "The rules of prop firms, your phone and your own notes. Still practice trading only: no order leaves the computer.",
+    "added": [
+      ["The profit goal", "The sum, the most one day may bring, and the days it takes. The ticket warns before a trade whose target would raise the goal, and names the target at which it would not."],
+      ["Messages on your phone", "Trouble while you are in a trade, price alerts, news ahead, through a Telegram bot of your own. Without sums and account names, unless you want them."],
+      ["Notes, tags and pictures", "Your own words on every trade, with the chart at the entry and at the end. A tag is compared with luck only if it was there at the very start."],
+      ["An account at Binance, read only", "Futures positions, stops, fills, funding and three months of history. A key that could trade or withdraw is refused."],
+      ["Drawdown that stops", "A trailing drawdown can stop rising at the starting balance, as it does at some firms."],
+      ["Profiles and backups", "More than one profile on a computer, a password if you want one, and a backup every day that is read back before it counts."]
+    ],
+    "limits": [
+      "The account at Binance has been run against an imitation only, never with a real key.",
+      "No real phone has been connected yet, and no real evaluation has been through the profit goal.",
+      "What was said of 0.1.0 about NinjaTrader, the Twins, the Detector and the Apprentice still holds.",
+      "Prices of CME futures are about ten minutes late without a platform of your own.",
+      "Luft has not been run on Windows. The Mac app is not signed or notarised."
+    ]
+  },
+  {
+    "name": "Gotha",
     "version": "0.1.0",
     "date": "2026-12-25",
     "page": "/gotha/",

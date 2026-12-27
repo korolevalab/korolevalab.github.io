@@ -5,7 +5,7 @@ lead: "The safest server for your research is the one that does not exist. Gotha
 short: "How your data is protected, and how to report a weakness."
 group: "Trust"
 order: 2
-updated: "2026-12-26"
+updated: "2026-12-27"
 ---
 
 ## How the programs are built
@@ -13,15 +13,15 @@ updated: "2026-12-26"
 - **Local.** Both programs answer only on the address of your own computer. They refuse requests that come from other websites.
 - **Quiet.** Neither program reports to us. We have no copy of your data that could be stolen from us.
 - **Careful with the web.** Gotha opens public addresses only, never one in your own network, and checks every redirect again.
-- **Read only.** Luft can show the account in your trading platform and cannot place an order there.
+- **Read only.** Luft can show the account in your trading platform and cannot place an order there. A key for Binance that could trade or withdraw is refused.
 - **Tested.** Automated tests run on every change before a release.
 
 ## What is up to you
 
-- The data lies in ordinary files, and version 0.1.0 of the programs does not encrypt them. Turn on the encryption of your disk, such as FileVault on a Mac.
+- The data lies in ordinary files, and versions 0.1.0 and 0.2.0 of the programs do not encrypt them. The password of a profile closes the window and does not encrypt the files either. Turn on the encryption of your disk, such as FileVault on a Mac.
 - Keys for services you connect to Gotha lie in a settings file. Give each key a spending limit, and do not share the folder.
-- Make backups, and keep them as safe as the original.
-- The Mac app of version 0.1.0 is not signed with an Apple certificate. Accept a copy only from us.
+- Make backups, and keep them as safe as the original. Since version 0.2.0 both programs make one a day by themselves, but on the same disk. Keep another one elsewhere.
+- The Mac app of versions 0.1.0 and 0.2.0 is not signed with an Apple certificate. Accept a copy only from us.
 
 ## Reporting a problem
 

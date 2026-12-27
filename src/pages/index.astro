@@ -63,7 +63,7 @@ const latest = [...new Set([...first, ...all])].slice(0, 4).sort((a, b) => all.i
     <div class="split"><h2>From the lab</h2><a class="more" href="/blog/">Blog</a></div>
     <div class="list">
       <a class="post" href="/luft/tested-setups/"><span>Measured with Luft</span><div><h3>32 famous trading setups went on trial. None survived</h3><p>Golden cross, RSI, MACD, Bollinger bands and breakouts on 420,000 trades after costs, with the result of each by timeframe.</p></div></a>
-      <a class="post" href="/gotha/sources/"><span>Used by Gotha</span><div><h3>Where the world keeps its records</h3><p>Company registries and sanctions lists by country: 26 registries and 6 lists with links, what each one publishes and how to search it.</p></div></a>
+      <a class="post" href="/gotha/sources/"><span>Used by Gotha</span><div><h3>Where the world keeps its records</h3><p>Company registries and sanctions lists by country: 27 registries and 6 lists with links, what each one publishes and how to search it.</p></div></a>
       {latest.map((p) => <a class="post" href={`/blog/${p.id}/`}><span>{p.data.topic}</span><div><h3>{p.data.title}</h3><p>{p.data.summary}</p></div></a>)}
     </div>
   </div></section>

@@ -36,8 +36,9 @@ Records, reports, trades and settings are files on your computer. Neither progra
 
 Both programs ask other services for data when you use them. Those services learn your IP address and what was asked:
 
-- **Gotha** asks the registries, search services and public sources needed for a search. If you connect a language model, its provider receives the texts it is to read. Sanctions lists are downloaded whole and compared on your computer.
-- **Luft** asks Binance and Yahoo for prices. If you put a public signal channel to the test, it opens the page of that channel. If you switch on its assistants, Anthropic receives what you agreed to send, and Luft shows you the text word for word.
+- **Gotha** asks the registries, search services and public sources needed for a search. If you connect a language model, its provider receives the texts it is to read. Sanctions lists are downloaded whole and compared on your computer. A phone number or an email address that you check goes to directories only when you press the button for it.
+- **Luft** asks Binance and Yahoo for prices. If you put a public signal channel to the test, it opens the page of that channel. If you switch on its assistants, Anthropic receives what you agreed to send, and Luft shows you the text word for word. If you connect an account at Binance, your key goes to Binance and to nobody else.
+- **Messages on your phone** are off until you connect one. They go through Telegram and a bot of your own, and Telegram can read them. Those of Gotha say how many findings there are and of what kind, never about whom. Those of Luft leave out sums, account names and notes, unless you choose otherwise.
 
 You choose the provider of the model and hold the account there. Its terms and its privacy statement apply.
 

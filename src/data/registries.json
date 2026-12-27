@@ -6,6 +6,7 @@
     { "place": "Chile", "name": "Registro de Empresas y Sociedades", "url": "https://www.registrodeempresasysociedades.cl/", "gives": "Companies formed online since 2013", "by": "Name" },
     { "place": "Colombia", "name": "RUES, chambers of commerce", "url": "https://www.rues.org.co/", "gives": "Company data, legal representative", "by": "Name, NIT, person" },
     { "place": "Czechia", "name": "ARES", "url": "https://ares.gov.cz/", "gives": "Company data, directors, owners", "by": "Name, IČO" },
+    { "place": "Estonia", "name": "e-Business Register, open data", "url": "https://avaandmed.ariregister.rik.ee/en", "gives": "Company data, boards, shareholders, beneficial owners", "by": "Name, number, person" },
     { "place": "Finland", "name": "PRH, Business Information System", "url": "https://tietopalvelu.ytj.fi/", "gives": "Company data", "by": "Name, business ID" },
     { "place": "France", "name": "Annuaire des Entreprises", "url": "https://annuaire-entreprises.data.gouv.fr/", "gives": "Company data, directors, turnover", "by": "Name, SIREN, person" },
     { "place": "Hong Kong", "name": "Companies Registry", "url": "https://www.e-services.cr.gov.hk/ICRIS3EP/system/home.do", "gives": "Live companies", "by": "Name" },
@@ -48,5 +49,22 @@
     { "topic": "Clinical trials", "name": "ClinicalTrials.gov", "url": "https://clinicaltrials.gov/", "gives": "Trials that a company leads" },
     { "topic": "Research", "name": "OpenAlex", "url": "https://openalex.org/", "gives": "Publications of a person" },
     { "topic": "Research grants", "name": "NIH RePORTER", "url": "https://reporter.nih.gov/", "gives": "US grants in medical research" }
+  ],
+  "assets": [
+    { "topic": "Aircraft, USA", "name": "FAA", "url": "https://registry.faa.gov/", "gives": "Every registered aircraft with its owner. Many owners are trusts" },
+    { "topic": "Aircraft, Australia", "name": "CASA", "url": "https://www.casa.gov.au/", "gives": "Aircraft with holder and operator" },
+    { "topic": "Aircraft, Brazil", "name": "ANAC", "url": "https://www.anac.gov.br/", "gives": "Aircraft with owners and operators" },
+    { "topic": "Aircraft, Canada", "name": "Transport Canada", "url": "https://wwwapps.tc.gc.ca/Saf-Sec-Sur/2/CCARCS-RIACC/", "gives": "Aircraft with their owners" },
+    { "topic": "Aircraft, Cayman Islands", "name": "CAACI", "url": "https://www.caacayman.com/", "gives": "Aircraft with their owners" },
+    { "topic": "Aircraft, Guernsey", "name": "2-REG", "url": "https://www.2-reg.com/", "gives": "Aircraft with their owners, about one in ten without a name" },
+    { "topic": "Aircraft, Isle of Man", "name": "Aircraft Registry", "url": "https://ardis.iomaircraftregistry.com/", "gives": "Aircraft with their owners, former ones as well" },
+    { "topic": "Aircraft, Norway", "name": "Luftfartstilsynet", "url": "https://luftfartstilsynet.no/", "gives": "Aircraft with their owners" },
+    { "topic": "Ships, Canada", "name": "Transport Canada", "url": "https://wwwapps.tc.gc.ca/Saf-Sec-Sur/4/vrqs-srib/", "gives": "Ships and yachts with their owners" },
+    { "topic": "Possessions", "name": "Wikidata", "url": "https://www.wikidata.org/", "gives": "Yachts, islands, hotels, wineries, clubs, horses and works of art by owner" },
+    { "topic": "Land, New York City", "name": "ACRIS", "url": "https://www.nyc.gov/site/finance/property/acris.page", "gives": "Deeds: who bought, who sold, when and for how much" },
+    { "topic": "Land, France", "name": "Land of companies", "url": "https://opendata.koumoul.com/datasets/majic-p", "gives": "Land and buildings of companies. Private owners are not in it" },
+    { "topic": "Influence", "name": "LittleSis", "url": "https://littlesis.org/", "gives": "Posts, holdings, donations and ties, kept by volunteers who name their sources" },
+    { "topic": "Influence, United Kingdom", "name": "Register of Members' Financial Interests", "url": "https://members.parliament.uk/members/commons/interests", "gives": "Gifts, visits, paid work and shares of members of the House of Commons" },
+    { "topic": "Influence, USA", "name": "Federal Election Commission", "url": "https://www.fec.gov/data/", "gives": "Donations with the employer that the donor names" }
   ]
 }

@@ -14,7 +14,7 @@ const description = 'Most of the market is noise. Luft is a risk desk for future
 const questions = ['How far can this travel before Friday?', 'What is wrong with this trade?', 'Which of my habits costs the most?', 'When should I not be here at all?'];
 ---
 <Base title="Risk management software for futures traders · Luft" description={description} card="luft"
-  ld={[software('Luft', '/luft/', 'FinanceApplication', description, ['Chance that a stop is hit by market noise', 'Position size from loss limits', 'Drawdown rules', 'Backtesting with a sealed test period', 'Trading journal'], '/og/luft.png'), breadcrumbs([['Luft', '/luft/']])]}>
+  ld={[software('Luft', '/luft/', 'FinanceApplication', description, ['Chance that a stop is hit by market noise', 'Position size from loss limits', 'Drawdown rules', 'Backtesting with a sealed test period', 'Trading journal', 'Profit goal and consistency rule of prop firms'], '/og/luft.png'), breadcrumbs([['Luft', '/luft/']])]}>
   <PageHead title="Most of it is noise"
     lead="Luft is a risk desk for futures traders who work alone. It measures how far the market wanders without meaning anything, and holds your trade against that before the order goes out." />
   <div class="stage one"><div class="wrap"><Desk /></div></div>
@@ -62,6 +62,19 @@ const questions = ['How far can this travel before Friday?', 'What is wrong with
     <Shot src={twins} alt="1,000 copies of a trading record as dots by their result, 206 of them at least as good as the trader" />
   </div></section>
 
+  <section class="sec"><div class="wrap pair even">
+    <div class="copy">
+      <h2>A day can be too good</h2>
+      <p>Many prop firms want to see that one lucky day did not do all the work. If your best day brings too large a share, the goal moves away from you.</p>
+      <p>Luft does the sum before the trade. Where one day may bring 55%, a best day of $1,800 turns a goal of $3,000 into $3,273. The ticket names the target at which the goal stays where it is.</p>
+    </div>
+    <div class="copy">
+      <h2>Write it down before you know</h2>
+      <p>After a loss, every entry was an impulse. After a win, it was the plan. So a tag is compared with luck only if it was on the trade at its very start.</p>
+      <p>Beside your note Luft keeps the chart at the entry and at the end. You see what you saw then.</p>
+    </div>
+  </div></section>
+
   <section class="sec tint"><div class="wrap pair even">
     <div class="copy">
       <h2>32 famous setups went on trial. None survived</h2>
@@ -74,6 +87,19 @@ const questions = ['How far can this travel before Friday?', 'What is wrong with
     </div>
   </div></section>
 
+  <section class="sec"><div class="wrap pair even">
+    <div class="copy">
+      <h2>It finds you away from the desk</h2>
+      <p>Trouble while you are in a trade, a price you have waited for, news ahead: a message on your phone, through a Telegram bot of your own. Without sums and account names, unless you want them.</p>
+      <p>Nothing can be ordered from the phone.</p>
+    </div>
+    <div class="copy">
+      <h2>It sees your account and cannot touch it</h2>
+      <p>Luft reads futures at Binance with a key that can do nothing but read: positions, stops, fills, funding and three months of history.</p>
+      <p>A key that could trade or withdraw is refused.</p>
+    </div>
+  </div></section>
+
   <section class="sec"><div class="wrap">
     <h2>The fine print</h2>
     <div class="wide"><Facts items={[
@@ -82,6 +108,8 @@ const questions = ['How far can this travel before Friday?', 'What is wrong with
       ['Direction', 'Luft does not say where the price will go. We looked for a way to tell and found none that pays its costs.'],
       ['Markets', 'Bitcoin, Ether and Solana live from Binance. E-mini S&amp;P 500, Nasdaq 100, crude oil, gold and 10-year notes about ten minutes late from Yahoo. The live link to NinjaTrader 8 is built and has not yet been tried inside NinjaTrader.'],
       ['Your data', 'Trades and rules stay on your computer. An optional assistant sends your question to Anthropic and is off until you switch it on.'],
+      ['Not tried yet', 'The account at Binance has been run against an imitation only, never with a real key. No real phone has been connected so far.'],
+      ['Latest version', '0.2.0 of 27 December 2026. <a href="/releases/#luft-0.2.0">What is new, and what it cannot do yet</a>.'],
       ['No advice', 'A forecast can be wrong, and past hours do not promise future ones. Nothing here is advice to buy or sell.'],
     ]} /></div>
   </div></section>
