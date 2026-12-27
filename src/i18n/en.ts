@@ -300,6 +300,125 @@ const en = {
       ['Your personal data', 'What we hold about you, or that you want it corrected or deleted. <a href="/privacy/">Privacy</a> says how we answer, and what we cannot see.'],
     ] as Pairs,
   },
+  numbers: 'zero one two three four five six seven eight nine ten eleven twelve'.split(' '),
+  blog: {
+    title: 'Blog on due diligence and trading risk · Koroleva Lab', h1: 'Notes from the lab',
+    lead: 'What we find in public records, in market risk and in trading strategies that look too good, with the sources and the calculations.',
+    topics: { 'Due diligence': 'Due diligence', 'Trading risk': 'Trading risk', 'Testing strategies': 'Testing strategies' },
+    rss: 'New posts also appear in the <a class="more" href="/feed.xml">RSS feed</a>.',
+    feed: 'Koroleva Lab blog', feedText: 'Articles on due diligence, market risk and testing trading strategies.',
+    updated: 'Updated {date}', minutes: '{n} minutes to read', onPage: 'On this page', more: 'More posts', sources: 'Sources',
+    software: 'Software', programs: [['/gotha/', 'Gotha for due diligence'], ['/luft/', 'Luft for futures traders']] as Pairs,
+  },
+  releases: {
+    title: 'Releases of Gotha and Luft · Koroleva Lab', description: 'What is new in each version of Gotha and Luft, with the date and everything that came with it.',
+    h1: 'Releases', lead: 'What each version brought.', about: 'About {name}',
+    /** The texts of src/data/releases.json in the other languages, by program and version. */
+    words: {} as Record<string, { lead: string; added: Pairs }>,
+  },
+  legal: {
+    title: 'Trust and legal · Koroleva Lab', h1: 'Trust and legal', lead: 'What we do with data, what we ask of people who use our programs, and what we do not promise.',
+    description: 'Privacy, terms, risk disclosure, security, responsible use of Gotha, accessibility and research standards of Koroleva Lab in one place.',
+    trust: 'How we work', terms: 'Terms and notices', missing: 'Something is missing', missingText: 'Write to {mail} if you need an answer that is not here.',
+    changed: 'Last changed on {date}', others: 'Other documents',
+    /** Stands on translated documents only. */
+    translation: 'This is a translation. If it differs from <a href="{original}">the English text</a>, the English text applies.',
+  },
+  press: {
+    title: 'Press and logos · Koroleva Lab', description: 'A short description of Koroleva Lab, Gotha and Luft, facts, logos as SVG and PNG, screenshots and the address for press questions.',
+    h1: 'Press', lead: 'Texts, logos and pictures for articles about Koroleva Lab, Gotha and Luft.', ask: 'Ask a question', subject: 'Press question', all: 'Download everything',
+    short: 'In short',
+    facts: [
+      ['One sentence', 'Koroleva Lab builds intelligence software: Gotha for research on people and companies, Luft for risk in futures trading.'],
+      ['One paragraph', 'Koroleva Lab builds software for people who have to decide on incomplete evidence. Gotha follows a person or a company through registries, courts, sanctions lists and the press, and shows the network behind the name with a source for every line. Luft measures how far a market moves without meaning anything and holds a trade against that before the order goes out. Both run on the user\'s own computer.'],
+      ['Founder', '<a href="https://evakoroleva.com/">Eva Koroleva</a>, a machine learning engineer and cognitive scientist. She also writes <a href="https://modelsofmind.com/">Models of Mind</a>, a blog on machine learning and the mind.'],
+      ['Products', '<a href="/gotha/">Gotha</a> and <a href="/luft/">Luft</a>, both in private development. Version 0.1.0 of each appeared on 25 December 2026, version 0.2.0 on 27 December 2026.'],
+      ['Published results', '<a href="/luft/tested-setups/">32 well-known trading setups</a> tested after costs, of which none passed, and the <a href="/blog/">articles in the blog</a>.'],
+      ['Contact', '{mail}'],
+    ] as Pairs,
+    logos: 'Logos', dark: 'Koroleva Lab on dark', logo: 'Logo of {name}', as: '{name} as {format}',
+    logosText: 'Please leave the logos as they are: no other colours, no effects, and some free space around them. The names are written Koroleva Lab, Gotha and Luft.',
+    violet: 'Violet', ink: 'Ink', screens: 'Screenshots',
+    /** Title and description of each picture. */
+    pictures: {
+      'gotha-network': ['Gotha, the network around a record', 'A network of people and companies in Gotha'],
+      'gotha-review': ['Gotha, a finding with its quote', 'A finding in Gotha that waits for a decision'],
+      'luft-open': ['Luft, a practice trade before it opens', 'A chart in Luft with a planned trade that the rules refuse'],
+      'luft-twins': ['Luft, the random copies of a trader', 'The Twins page in Luft'],
+    } as Record<string, [string, string]>,
+  },
+  calendar: {
+    title: 'Economic calendar 2027 with Fed and CPI dates · Koroleva Lab', h1: 'Economic calendar 2027 with Fed and CPI dates', crumb: 'Dates for 2027',
+    lead: 'Fed, ECB, Bank of England and Bank of Japan decisions, US inflation and jobs reports and stock market holidays for 2027 in one table, from the official pages.',
+    note: '{n} dates, checked on {date}. Times are for New York.', head: ['Date', 'Event', 'Time'],
+    /** The banks in the order Fed, ECB, Bank of England, Bank of Japan: short name, full name for the sources, decision in the table, decision in the calendar file. */
+    banks: [
+      ['Fed', 'Federal Reserve', 'Federal Reserve decision', 'Fed decision'], ['ECB', 'European Central Bank', 'ECB decision', 'ECB decision'],
+      ['Bank of England', 'Bank of England', 'Bank of England decision', 'Bank of England decision'], ['Bank of Japan', 'Bank of Japan', 'Bank of Japan decision', 'Bank of Japan decision'],
+    ],
+    reports: ['', '', 'with Monetary Policy Report', 'with Outlook Report'],
+    cpi: 'US consumer prices for {month}', jobs: 'US jobs report for {month}', closed: '{name}: US stock market closed', early: '{name}: US stock market closes early',
+    files: 'Lists with calendar files', other: 'Other dates for 2027', all: 'All dates in one table', traders: 'For futures traders', luft: 'Luft warns when a trade runs into one of these dates',
+    download: 'Download for your calendar (.ics)', checked: 'Checked against the official pages on {date}.',
+    file: 'The <a href="{file}">calendar file</a> opens in Google Calendar, Outlook and Apple Calendar. Dates can change, and the official pages below decide.',
+    holidays: {
+      'New Year\'s Day': 'New Year\'s Day', 'Martin Luther King Jr. Day': 'Martin Luther King Jr. Day', 'Washington\'s Birthday': 'Washington\'s Birthday', 'Good Friday': 'Good Friday', 'Memorial Day': 'Memorial Day',
+      'Juneteenth (observed)': 'Juneteenth (observed)', 'Independence Day (observed)': 'Independence Day (observed)', 'Labor Day': 'Labor Day', 'Thanksgiving Day': 'Thanksgiving Day',
+      'Day after Thanksgiving': 'Day after Thanksgiving', 'Christmas Day (observed)': 'Christmas Day (observed)',
+    } as Record<string, string>,
+    status: { Closed: 'Closed', 'Early close at 13:00 ET': 'Early close at 13:00 ET' } as Record<string, string>,
+    /** The names and notes of the events in the calendar files. */
+    ics: {
+      names: ['FOMC 2027', 'Central banks 2027', 'US CPI and jobs 2027', 'US market holidays 2027'], source: 'Source: {url}',
+      fomc: 'FOMC decision', fomcText: 'Meeting {span}. Statement 14:00 ET, press conference 14:30 ET.', bankText: '{bank} monetary policy decision.',
+      cpi: 'US CPI ({month})', cpiText: 'Consumer Price Index, Bureau of Labor Statistics.', jobs: 'US jobs report ({month})', jobsText: 'Employment Situation, Bureau of Labor Statistics.',
+      holiday: 'US markets: {status} ({name})', holidayText: 'NYSE: {status}.',
+    },
+    fomc: {
+      short: 'FOMC meeting dates 2027', title: 'FOMC meeting dates 2027',
+      lead: 'The Federal Reserve\'s 2027 schedule: {n} rate decisions, a strategy meeting in October without one, and no December meeting.',
+      sources: ['Federal Reserve, meeting calendars', 'Federal Reserve, press conference of 28 October 2026', 'Federal Reserve, statement and press conference times'],
+      before: [
+        'The Federal Open Market Committee meets eight times in 2027, as usual, but only {count} of them set the federal funds rate. The meeting of 26–27 October is a monetary policy strategy meeting. Announcing the change on 28 October 2026, Chair Kevin Warsh said that he expects neither a vote on the rate nor a policy statement there, and that 2028 will have two such meetings.',
+        'There is no December meeting in 2027. The last rate decision of the year comes on {last}, and the next meeting after it is scheduled for 25–26 January 2028.',
+      ],
+      head: ['Meeting', 'Decision', 'Minutes', 'Notes'], none: 'No decision', sep: 'With projections (SEP)',
+      notes: { 'Strategy meeting: no rate decision or statement expected': 'Strategy meeting: no rate decision or statement expected', 'Last meeting of the year': 'Last meeting of the year' } as Record<string, string>,
+      after: [
+        'The statement is released at 2:00 p.m. Eastern Time on the second day of each meeting, and the Chair\'s press conference follows at 2:30. Minutes come out three weeks after each decision; the dates in the minutes column apply that rule. Every meeting date is tentative until it is confirmed at the meeting before it.',
+        'SEP stands for the Summary of Economic Projections, the quarterly forecasts that include the "dot plot". The Fed plans it for the March, June, September and November meetings, unless the committee decides otherwise.',
+      ],
+    },
+    central: {
+      short: 'Central bank meeting dates 2027', title: 'Central bank meeting dates 2027',
+      lead: 'Every scheduled 2027 decision of the Federal Reserve, the ECB, the Bank of England and the Bank of Japan, by month, with the days when several fall together.',
+      before: ['The four central banks behind the most traded currencies and bond markets have {total} scheduled policy decisions in 2027. The table lists them by month; the Bank of England\'s quarterly Monetary Policy Report and the Bank of Japan\'s quarterly Outlook Report are marked, because forecasts tend to make those meetings the larger events.'],
+      month: 'Month',
+      after: [
+        'Decisions bunch together. On {shared} days in 2027 two or more of the four banks decide: {days}. The busiest is {busiest}, with {most} of the four.',
+        'The Fed\'s dates are decision days; its 26–27 October meeting is a strategy meeting without a decision and is left out. The ECB, Bank of England and Bank of Japan pages give decision days without times.',
+      ],
+    },
+    data: {
+      short: 'US CPI and jobs report dates 2027', title: 'US CPI and jobs report release dates 2027',
+      lead: 'When the Bureau of Labor Statistics publishes consumer prices and the employment report in 2027, with the Federal Reserve decision that follows each.',
+      sources: ['Bureau of Labor Statistics, CPI release schedule', 'Bureau of Labor Statistics, Employment Situation release schedule', 'Federal Reserve, meeting calendars'],
+      before: ['The Bureau of Labor Statistics publishes two monthly releases that interest rate and currency traders follow closely, the Consumer Price Index and the Employment Situation, better known as the jobs report. Both come out at 8:30 a.m. Eastern Time. The table lists the 2027 dates by reference month, with the next Federal Reserve decision after each CPI release.'],
+      head: ['Reference month', 'Jobs report', 'CPI', 'Next FOMC decision'], gap: '{date} ({days} days after CPI)', one: '{date} (1 day after CPI)', none: 'after the 17 November meeting',
+      after: ['All {fridays} jobs reports fall on a Friday. {Close} of the CPI releases come in the week before an FOMC decision, so the committee votes with a fresh inflation reading in hand. The release for December 2027 is not yet on the BLS schedule.'],
+    },
+    markets: {
+      short: 'US stock market holidays 2027', title: 'US stock market holidays 2027',
+      lead: 'The days the New York Stock Exchange is closed in 2027, the one early close, and the holidays that move to a Friday or Monday.',
+      sources: ['New York Stock Exchange, holidays and trading hours', 'Cboe, US options holidays'],
+      before: ['The New York Stock Exchange is closed on {closed} weekdays in 2027 and closes early once, at 1:00 p.m. Eastern Time on the day after Thanksgiving. Cboe\'s options holiday list for 2027 matches the NYSE schedule. {Mondays} of the closures fall on a Monday, which makes for long weekends.'],
+      head: ['Date', 'Holiday', 'Market'],
+      after: [
+        'Three holidays move because they fall on a weekend. Juneteenth (19 June) is a Saturday, so markets close on Friday 18 June; Independence Day (4 July) is a Sunday, so they close on Monday 5 July; and Christmas Day is a Saturday, so they close on Friday 24 December. New Year\'s Day 2028 is also a Saturday and is not observed on the Friday before.',
+        'Bond markets follow a separate schedule recommended by SIFMA, with more early closes, and markets abroad keep their own holidays.',
+      ],
+    },
+  },
 };
 export default en;
 export type Words = typeof en;

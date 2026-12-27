@@ -1,0 +1,142 @@
+---
+title: "Cómo verificar si una empresa de los EAU o de Dubái es legítima"
+search: "Cómo verificar una empresa en Dubái y los EAU"
+summary: "Los EAU tienen decenas de registros de empresas. Cuál abrir para Dubái, una zona franca o una firma financiera, qué muestra cada uno y qué queda oculto por ley."
+topic: "Due diligence"
+date: "2026-12-25"
+sources:
+  - "Gobierno de los EAU. <i>Verify business licences</i>, actualizado el 27 de octubre de 2026. <a href=\"https://u.ae/en/information-and-services/business/important-digital-services/inquire-about-licences-names-and-activities\">u.ae</a>"
+  - "<i>Cabinet Decision No. 109 of 2023 on regulating the beneficial owner procedures</i>, artículos 3, 4, 5, 13 y 16, traducción al inglés. <a href=\"https://dda.gov.ae/-/media/C7E07BE214574CDF87DA256B57575056.pdf\">dda.gov.ae</a>"
+  - "Capital Market Authority. <i>New CMA law</i>, sobre los Decretos-Leyes Federales 32 y 33 de 2025. <a href=\"https://www.uaecma.gov.ae/en/new-cma-law\">uaecma.gov.ae</a>"
+  - "Alertas de la DFSA sobre <a href=\"https://www.dfsa.ae/alerts/false-claim-dfsa-authorisation-and-use-cloned-public-register-lyfelete-ltd\">un registro público clonado</a> y <a href=\"https://www.dfsa.ae/alerts/fake-licence-used-scam-impersonating-dfsa-1\">una licencia falsa</a>."
+  - "Khaleej Times sobre <a href=\"https://www.khaleejtimes.com/life-and-living/dubai-trade-licence\">la búsqueda de licencias de Dubái</a> (15 de marzo de 2025) y <a href=\"https://www.khaleejtimes.com/business/price-looks-normal-it-could-still-be-a-scam-dubai-residents-warned\">los consejos de protección al consumidor de Dubái</a> (15 de diciembre de 2026)."
+  - "Gobierno de los EAU. <i>Tips to stay safe from labour and visa fraud</i>, actualizado el 10 de noviembre de 2026. <a href=\"https://u.ae/en/information-and-services/visa-and-emirates-id/Visa-information/tips-to-avoid-labour-and-visa-fraud\">u.ae</a>"
+  - "Índice LEI mundial de GLEIF, 25 de diciembre de 2026, datos abiertos. <a href=\"https://search.gleif.org/\">search.gleif.org</a>. El registro que nombra cada empresa se contó para este artículo."
+  - "Listas de sanciones de <a href=\"https://sanctionssearch.ofac.treas.gov/\">Estados Unidos</a>, <a href=\"https://search-uk-sanctions-list.service.gov.uk/\">el Reino Unido</a> y <a href=\"https://data.europa.eu/apps/eusanctionstracker/\">la UE</a>, y las <a href=\"https://www.trade.gov/consolidated-screening-list\">listas de control de exportaciones de Estados Unidos</a>, 25 de diciembre de 2026. Contadas para este artículo."
+---
+
+import Key from '../../../components/Key.astro';
+import Table from '../../../components/Table.astro';
+import d from '../../../generated/uae.json';
+import { formats } from '../../../lib/format';
+
+{/* The counts come from python/uae.py. */}
+
+export const f = formats('es');
+export const link = (url, text) => `<a href="${url}">${text}</a>`;
+export const names = { 'National Economic Register': 'Registro Económico Nacional', 'Dubai mainland (DET)': 'Dubái, mainland (DET)', 'Abu Dhabi mainland (ADDED)': 'Abu Dabi, mainland (ADDED)' };
+
+Pida la licencia comercial y busque en la parte de arriba qué autoridad la emitió. Después abra usted el registro de esa autoridad, escribiendo la
+dirección en el navegador, y compare el nombre, el número de licencia, la actividad y la fecha de vencimiento. Si la empresa
+maneja dinero o inversiones, consulte también a su regulador.
+
+El paso que falla es el segundo. Los EAU no tienen un registro único de empresas. Cada emirato da las licencias de su territorio general, el llamado mainland, cada
+zona franca lleva su propia lista, y una empresa que falta en un registro puede estar en otro.
+
+<Key items={[
+  [f.n(d.registers), 'registros y autoridades de los EAU aparecen nombrados por las empresas en el índice LEI mundial'],
+  ['2', 'zonas financieras, DIFC y ADGM, están exentas de la norma federal que mantiene en secreto a los dueños'],
+  [f.n(d.lists.us.n), 'organizaciones con dirección en los EAU figuran en la lista de sanciones de Estados Unidos'],
+]} />
+
+## Qué registro consultar
+
+<Table head={['Licencia de', 'Dónde buscar', 'Qué se puede comprobar']} rows={[
+  ['Cualquier emirato', link('https://growth.gov.ae/g2c/', 'Registro Económico Nacional (National Economic Register)'), 'Por el nombre en inglés o en árabe. Es el buscador federal del Ministerio de Economía y Turismo y un buen primer intento'],
+  ['Dubái, mainland', link('https://eservices.dubaided.gov.ae/Pages/Anon/GstHme.aspx?dedqs=+hIT8PbbhgiVs8aemgXW4hlVuaoANJCU', 'Buscador de licencias de Dubai Economy and Tourism'), 'Por nombre o número de licencia: estado, fecha de vencimiento, forma jurídica, actividades y datos de contacto'],
+  ['Dubái, mainland', link('https://app.invest.dubai.ae/wip/search', 'Invest in Dubai'), 'Nombre comercial, datos de contacto, ubicación de la oficina y actividades autorizadas'],
+  ['Abu Dabi, mainland', link('https://www.tamm.abudhabi/wb/ded/tahaqaq/reference-number', 'Licencias económicas en TAMM'), 'Por número de referencia'],
+  ['Sharjah, mainland', link('https://eservices.sedd.ae/eservicesweb/general-inquiry/trade-name-inquiry/trade-name-inquiry.xhtml', 'Buscador de nombres comerciales'), 'Por nombre comercial'],
+  ['DIFC', link('https://www.difc.com/business/public-register', 'Registro público del DIFC'), 'Por nombre o número de registro: estado, vigencia de la licencia, administradores, accionistas, capital social, auditor, y antiguos administradores con fechas'],
+  ['ADGM', link('https://www.adgm.com/public-registers', 'Registros públicos del ADGM'), 'Las empresas y sus datos, y una lista aparte de firmas financieras'],
+  ['DMCC', link('https://dmcc.ae/public-register', 'Registro público del DMCC'), 'Empresas miembro de la zona, más de 26.000 según sus propias cifras'],
+]} />
+
+Los enlaces proceden de páginas oficiales y corresponden al 25 de diciembre de 2026. Si alguno ha cambiado de sitio, empiece por la [lista de buscadores de licencias
+del Gobierno](https://u.ae/en/information-and-services/business/important-digital-services/inquire-about-licences-names-and-activities), que incluye también Ajman, Umm Al Quwain y Fujairah. Ras Al Khaimah falta en ella, así que pruebe con el registro federal. Para otra zona franca, vaya al sitio web de la zona
+y busque un directorio de empresas o un servicio para comprobar licencias. Si no lo hay, escriba a la zona, a una dirección que figure en su propio sitio,
+y pregunte si la licencia es válida.
+
+## Por qué nunca basta un solo registro
+
+El índice LEI mundial reúne a las empresas que necesitaron un identificador para los mercados financieros, y nombra el registro en el que se encontró cada una. El
+25 de diciembre de 2026 contenía {f.n(d.companies)} empresas con domicilio legal en los EAU. Entre todas nombran {f.n(d.registers)} registros y autoridades distintos del país.
+
+<Table head={['Registro que nombra la empresa', 'Empresas en el índice LEI']} num={[1]} rows={d.top.map(([name, n]) => [names[name] ?? name, f.n(n)])} />
+
+Solo el {Math.round((100 * d.top[0][1]) / d.companies)}% nombra el registro federal. Por eso, que una búsqueda no encuentre nada dice poco mientras usted no sepa de qué autoridad viene la licencia. El propio
+[índice LEI](https://search.gleif.org/) es una segunda fuente, y gratuita. De las empresas que conoce muestra el nombre legal, la
+dirección, el registro y el número que tienen en él. Fíjese también en el estado, porque el {Math.round((100 * d.lapsed) / d.companies)}% de las entradas de los EAU ha caducado y sus datos ya no se renuevan.
+
+## Cómo leer una licencia comercial de los EAU
+
+1. **Nombre y forma jurídica.** Tienen que coincidir letra por letra con el contrato, la factura y la cuenta bancaria. Un nombre que solo se diferencia en LLC, FZE o FZCO puede ser otra empresa.
+2. **Número de licencia.** Busque por el número si el registro lo permite. Las licencias falsificadas toman prestado el número de una empresa real, y entonces el registro muestra otro nombre u otra dirección.
+3. **Actividad.** Una licencia abarca actividades concretas. Una licencia de comercio general no autoriza a administrar sus ahorros.
+4. **Fecha de vencimiento.** Las licencias hay que renovarlas. Si la copia está vencida, pida la vigente.
+5. **Dirección y contactos.** Compárelos con el registro y llame al número que da el registro, no al del mensaje que recibió.
+
+Una licencia válida demuestra que la empresa existe y que tiene permiso para hacer lo que dice la licencia. No demuestra que pueda pagar ni que vaya a
+cumplir.
+
+## Quién es el dueño de una empresa de los EAU
+
+En la mayoría de las empresas de los EAU, el público no puede averiguarlo. La Decisión del Gabinete 109 de 2023 obliga a toda empresa a declarar a sus beneficiarios
+finales, es decir, a las personas que tienen el 25% o más, o el control por otros medios. El artículo 16 prohíbe al registrador revelar esos datos,
+y también el registro de accionistas, sin la autorización del dueño por escrito.
+
+Lo que sí debe ser público, según el artículo 13, son los datos básicos: el nombre, la forma jurídica, los estatutos, la dirección y los nombres de los gerentes que pueden
+decidir por la empresa.
+
+Las zonas francas financieras, DIFC y ADGM, están exentas de esta decisión y tienen leyes de sociedades propias. El registro del DIFC muestra a cualquiera los administradores y los accionistas de una
+empresa privada. Si uno de los accionistas es a su vez una empresa del mainland, el rastro termina ahí.
+
+Así que pregunte a la empresa. Con la autorización del dueño, puede darle un extracto de sus accionistas y beneficiarios finales, y ante un
+contrato serio es una petición normal. Una negativa debe pesar en su decisión.
+
+## Si la empresa maneja dinero o inversiones
+
+Una licencia comercial no basta para un bróker, un asesor, una plataforma de intercambio o un prestamista. Necesitan además una licencia de uno de estos cinco reguladores.
+
+<Table head={['Regulador', 'Registro', 'De qué se ocupa']} rows={[
+  ['Banco Central', link('https://www.centralbank.ae/', 'Registro de instituciones autorizadas'), 'Bancos, casas de cambio, financieras y aseguradoras. El registro se publica en PDF'],
+  ['Capital Market Authority', `${link('https://www.uaecma.gov.ae/en/open-data/licensed-companies', 'Empresas autorizadas')} y ${link('https://www.uaecma.gov.ae/en/open-data/warnings', 'advertencias')}`, 'Brókeres, fondos y asesores fuera de las zonas francas financieras. Hasta 2026 se llamaba Securities and Commodities Authority'],
+  ['DFSA', link('https://www.dfsa.ae/public-register/firms', 'Registro público'), 'Firmas financieras en el DIFC'],
+  ['FSRA', link('https://www.adgm.com/public-registers/fsra', 'Registro público'), 'Firmas financieras en el ADGM'],
+  ['VARA', link('https://www.vara.ae/en/licenses-and-register/public-register/', 'Registro público'), 'Firmas de criptoactivos en Dubái. Una aprobación preliminar («in-principle approval») todavía no permite operar'],
+]} />
+
+La DFSA ha advertido de licencias falsificadas que llevan el número y la dirección de una firma real, y de una copia del registro público en otro
+dominio, con firmas inventadas. Su registro verdadero está en dfsa.ae y en ningún otro sitio. Por eso conviene que usted escriba la dirección. Un enlace
+«al registro» que viene del vendedor no prueba nada.
+
+## Empresas de los EAU en las listas de sanciones
+
+Las direcciones de los EAU son frecuentes en las listas de sanciones. El 25 de diciembre de 2026 contamos {f.n(d.lists.us.n)} organizaciones con dirección en los EAU en las listas del
+Tesoro de Estados Unidos, {f.n(d.lists.uk.n)} en la lista británica y {f.n(d.lists.eu.n)} en la de la UE. Otros {f.n(d.lists.us_trade.n)} nombres con dirección en los EAU figuraban en las listas de control de exportaciones de Estados Unidos.
+
+Busque a la empresa, a sus administradores y a sus accionistas en la lista de [Estados Unidos](https://sanctionssearch.ofac.treas.gov/), en la [británica](https://search-uk-sanctions-list.service.gov.uk/) y en la [de la UE](https://data.europa.eu/apps/eusanctionstracker/). Que coincida un nombre no prueba nada por sí solo, porque hay muchas personas
+y empresas que se llaman igual. Compare la dirección, la fecha de nacimiento o el número de licencia antes de sacar conclusiones.
+
+## Si la empresa le ofrece un trabajo
+
+Según el Gobierno de los EAU, un empleo comienza con una carta de oferta del Ministerio de Recursos Humanos y Emiratización. Su número de referencia se puede comprobar en el [servicio de
+consultas del ministerio](https://inquiry.mohre.gov.ae/). Por ley, los costos de contratación los paga el empleador, así que si le piden dinero por la visa, la capacitación o los trámites,
+tiene un motivo para detenerse. La policía de Dubái recibe denuncias de ofertas falsas en [ecrimehub.gov.ae](https://www.ecrimehub.gov.ae/).
+
+## Señales para detenerse y preguntar
+
+- La cuenta bancaria es de una persona o de una empresa con otro nombre. La oficina de protección al consumidor de Dubái dice que el dinero para un negocio con licencia debe ir a la cuenta de la propia empresa.
+- El vendedor envía, junto con la licencia, un enlace al registro.
+- El dominio del sitio web tiene menos años de los que la empresa dice tener, o se diferencia en una letra del que figura en el registro.
+- La licencia es una foto o un escaneo recortado, y la copia completa «se está renovando».
+- La actividad que figura en la licencia no tiene nada que ver con la oferta.
+
+## Lo que no va a encontrar
+
+En los EAU no son públicas las cuentas de las empresas privadas, ni sus deudas, ni la mayoría de sus dueños. Para un pago grande, añada lo que un registro no puede
+darle, como la confirmación del banco sobre el titular de la cuenta, referencias de clientes que haya encontrado por su cuenta y un abogado que pueda pedir
+documentos a la empresa.
+
+[Gotha](/es/gotha/) reúne rastros como estos. Para las empresas de los EAU lee el índice LEI y las listas de sanciones, comprueba en los registros de
+[otros países](/es/gotha/sources/) a las personas y empresas que encuentra, y enlaza las páginas oficiales de búsqueda para que usted las abra.

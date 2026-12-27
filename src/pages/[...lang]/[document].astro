@@ -1,0 +1,35 @@
+---
+import { render } from 'astro:content';
+import PageHead from '../../components/PageHead.astro';
+import { at, CODES, fill, LANGS, words } from '../../i18n';
+import Base from '../../layouts/Base.astro';
+import { slug } from '../../lib/blog';
+import { formats } from '../../lib/format';
+import { documents } from '../../lib/legal';
+import { breadcrumbs, ORG } from '../../lib/schema';
+import { URL_ } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const lists = await Promise.all(LANGS.map(async (lang) => ({ lang, all: await documents(lang) })));
+  return lists.flatMap(({ lang, all }) => all.map((doc) => ({ params: { lang: lang === 'en' ? undefined : lang, document: slug(doc.id) }, props: { lang, doc, others: all.filter((x) => x.id !== doc.id) } })));
+}
+const { lang, doc, others } = Astro.props;
+const x = doc.data, { legal: t, blog } = words[lang];
+const { Content, headings } = await render(doc);
+const path = `/${slug(doc.id)}/`;
+const page = { '@context': 'https://schema.org', '@type': 'WebPage', name: x.title, description: x.description, url: URL_ + at(lang, path), dateModified: x.updated, publisher: ORG, inLanguage: CODES[lang] };
+const [before, after] = t.changed.split('{date}');
+---
+<Base title={`${x.title} · Koroleva Lab`} description={x.description} modified={x.updated} ld={[page, breadcrumbs([[t.h1, '/legal/'], [x.title, path]], lang)]}>
+  <PageHead title={x.title} lead={x.lead} crumbs={[[at(lang, '/legal/'), t.h1]]}>
+    <div class="meta"><span>{before}<time datetime={x.updated}>{formats(lang).date(x.updated)}</time>{after}</span></div>
+    {lang !== 'en' && <p class="note" set:html={fill(t.translation, { original: `${path}" hreflang="en` })} />}
+  </PageHead>
+  <div class="wrap cols">
+    <article class="prose"><Content /></article>
+    <aside>
+      <nav aria-label={blog.onPage}><b>{blog.onPage}</b>{headings.filter((h) => h.depth === 2).map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}</nav>
+      <nav aria-label={t.others}><b>{t.others}</b>{others.map((o) => <a href={at(lang, `/${slug(o.id)}/`)}>{o.data.title}</a>)}</nav>
+    </aside>
+  </div>
+</Base>

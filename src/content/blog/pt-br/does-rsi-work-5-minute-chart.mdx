@@ -1,0 +1,133 @@
+---
+title: "O IFR (RSI) funciona no gráfico de 5 minutos? Contamos 14.335 operações"
+search: "IFR (RSI) funciona no gráfico de 5 minutos?"
+summary: "IFR(14), IFR(2) e divergência em oito mercados. Antes dos custos, os sinais não valiam quase nada. Depois deles, a operação média perdeu um terço do risco."
+topic: "Testing strategies"
+date: "2026-12-25"
+sources:
+  - "Preços: perpétuos da Binance (Bitcoin, Ether, Solana) e Yahoo Finance (contratos futuros mais próximos), até 24 de dezembro de 2026. Todos os resultados foram calculados para este post e para o exame do Luft."
+  - "Wilder, J. W. (1978). <i>New Concepts in Technical Trading Systems</i>. Trend Research. O livro que apresentou o IFR (RSI) e o ATR."
+  - "Connors, L. e Alvarez, C. (2009). <i>Short Term Trading Strategies That Work</i>. TradingMarkets. O IFR de dois períodos."
+---
+
+import Key from '../../../components/Key.astro';
+import Table from '../../../components/Table.astro';
+import { formats } from '../../../lib/format';
+import { r, TFS } from '../../../lib/setups';
+import d from '../../../generated/rsi.json';
+
+{/* Every number computed for this post comes from python/rsi.py and from the exam of Luft. */}
+
+export const f = formats('pt-br');
+export const big = (x) => f.n(x);
+export const R = (x) => f.point(r(x));
+export const v = d.versions;
+export const net = ['rsi', 'rsi2', 'divergence'].reduce((sum, k) => sum + d.setups[k]['5m'].n * d.setups[k]['5m'].net, 0) / d.total;
+export const market = (name) => d.markets.find((m) => m.name === name);
+export const btc = market('Bitcoin perpetual');
+export const es = market('E-mini S&P 500');
+export const nq = market('E-mini Nasdaq 100');
+export const names = {
+  'Bitcoin perpetual': 'Bitcoin perpétuo', 'Ether perpetual': 'Ether perpétuo', 'Solana perpetual': 'Solana perpétuo',
+  'Crude oil': 'Petróleo', Gold: 'Ouro', '10-year Treasury note': 'Título de 10 anos do Tesouro dos EUA',
+};
+export const called = (name) => names[name] ?? name;
+export const frames = { '5m': '5 min', '15m': '15 min', '1h': '1 hora', '4h': '4 horas', '1d': '1 dia' };
+
+Sozinho, não. Operamos os três sinais do IFR (RSI) que a maioria dos traders conhece, em candles de cinco minutos de oito mercados, {big(d.total)} operações ao todo.
+Antes dos custos, os sinais não valiam quase nada. Depois de taxas e slippage, a operação média perdeu cerca de um terço do dinheiro em risco.
+
+Os detalhes são mais úteis do que o veredicto. O IFR causa menos estrago onde os custos são baixos. Uma versão dele foi bem o bastante nos
+futuros de índice para merecer um segundo olhar. E o parâmetro que vence um backtest raramente é o que vence depois.
+
+<Key items={[
+  [big(d.total), 'operações com sinais do IFR em candles de cinco minutos'],
+  [`${R(net)} R`, 'resultado médio de uma operação depois dos custos'],
+  [`${v.all.older_up} de ${v.all.tried}`, 'configurações do IFR que ganharam dinheiro nos oito mercados juntos'],
+]} />
+
+Os resultados estão em R, a distância da entrada ao stop. Com US$ 250 em risco, {R(net)} R é uma perda de US$ {Math.round(-net * 250)} por operação.
+
+## O que testamos
+
+- **IFR(14) em 30 e 70.** Comprar quando o IFR volta a subir acima de 30, vender a descoberto quando ele volta a cair abaixo de 70.
+- **IFR(2) com filtro de tendência.** Comprar quando o IFR de dois candles cai abaixo de 10 com o preço acima da sua média de 200 candles, e o inverso na venda. Foi Larry Connors quem popularizou essa regra.
+- **Divergência do IFR.** Comprar quando o preço faz uma mínima mais baixa e o IFR, uma mais alta, e o inverso nas máximas.
+
+Cada operação entra na abertura do candle seguinte. O stop fica a dois candles médios (ATR), o alvo fica à mesma distância do stop, e
+depois de 16 candles a operação é encerrada. Taxas e slippage são cobrados em cada execução, e o slippage de um stop é o dobro do das outras ordens.
+
+## Resultados do IFR(14) por mercado
+
+<Table head={['Mercado', 'Operações', 'Acerto', 'Antes dos custos', 'Depois dos custos', 'Custos, parcela do stop']} num={[1, 2, 3, 4, 5]}
+  rows={d.markets.map((m) => [called(m.name), big(m.n), `${m.win}%`, R(m.gross), R(m.net), `${m.cost}%`])} />
+
+Na coluna antes dos custos há números pequenos dos dois lados do zero. A coluna depois dos custos segue a última. Em um gráfico de cinco
+minutos, o stop fica perto e a taxa continua a mesma, então uma operação em Bitcoin começa com {btc.cost}% do seu risco já gasto. Nos
+futuros do Nasdaq, é {nq.cost}%.
+
+Por isso o IFR parece inofensivo no NQ e no ES. Ele perdeu {R(Math.abs(nq.net)).slice(1)} R por operação no NQ e {R(Math.abs(es.net)).slice(1)} R no ES. Ganhos e
+perdas quase se anulam ali, e um trader pode levar meses para descobrir que não sobra nada.
+
+## O que o preço faz na hora seguinte
+
+Um IFR abaixo de 30 é lido como “sobrevendido”, então deveria vir um repique. Contamos quantas vezes o preço estava mais alto uma hora depois de o IFR
+voltar para cima de 30.
+
+<Table head={['Mercado', 'Mais alto uma hora depois, após o IFR subir acima de 30', 'Após o IFR cair abaixo de 70', 'Após um candle qualquer']} num={[1, 2, 3]}
+  rows={d.next.map((m) => [called(m.name), `${m.after30[1]}% de ${m.after30[0]}`, `${m.after70[1]}% de ${m.after70[0]}`, `${m.any[1]}%`])} />
+
+No ES, o preço estava mais alto {d.next[0].after30[1]} vezes em cada 100, contra {d.next[0].any[1]} após um candle qualquer. Com {d.next[0].after30[0]} sinais, uma moeda honesta consegue o mesmo cerca de uma vez em cada 11
+tentativas. No Bitcoin, com quase cinco vezes esse número de sinais, não sobra nada do repique.
+
+A volta do IFR para baixo de 70 deveria anunciar uma queda. No ES e no NQ, em mais da metade dos casos o preço ainda estava mais alto uma hora
+depois. Só o Bitcoin caiu um pouco mais vezes do que subiu.
+
+## Outros parâmetros dariam um resultado melhor?
+
+A maioria dos conselhos sobre o IFR trata de parâmetros: 9 em vez de 14, 20 e 80 em vez de 30 e 70, só a favor da tendência. Então testamos 168
+versões, com períodos de 2 a 21, níveis de 10/90 a 35/65, entradas na chegada à zona ou na saída dela, com e sem
+a média de 200 candles. Dessas, {v.all.tried} operaram o bastante para ser julgadas nos oito mercados. Cortamos o histórico ao meio e
+olhamos primeiro a metade mais antiga.
+
+**Nos oito mercados juntos, {v.all.older_up === 0 ? 'nenhuma' : v.all.older_up} das {v.all.tried} versões ganhou dinheiro**, embora pudéssemos escolher à vontade a melhor delas.
+
+**Só no ES e no NQ, {v.index.older_up} de {v.index.tried} ganharam.** As dez melhores renderam {R(v.index.top_older)} R por operação na metade mais antiga. As mesmas dez renderam {R(v.index.top_newer)} R na
+mais recente. Cerca de três quartos da vantagem tinham sido sorte da busca.
+
+Uma versão manteve o resultado. O IFR({v.held.period}), comprado na volta para cima de {v.held.level} e vendido a descoberto na volta para baixo de {100 - v.held.level}, rendeu {R(v.held.older)} R na metade mais antiga e {R(v.held.newer)} R na mais recente, em {v.held.n}
+operações ao longo de 60 dias. Para saber quanto isso significa, deslocamos os sinais de todas as versões para outros momentos, sorteados, e repetimos a busca inteira
+{v.luck.runs} vezes. Em {v.luck.as_good} de cada 100 buscas, alguma versão foi pelo menos tão bem quanto essa nas duas metades, com sinais que não significavam nada. O limite habitual é de 5 em 100.
+Vale observar essa versão em preços novos, mas isso é pouco para pôr dinheiro nela.
+
+## IFR nos gráficos de 15 minutos, de uma hora e diário
+
+Os mesmos três sinais nos oito mercados, resultado médio em R depois dos custos.
+
+<Table head={['Sinal', ...TFS.map(([tf]) => frames[tf])]} num={[1, 2, 3, 4, 5]}
+  rows={[['IFR(14)', 'rsi'], ['IFR(2)', 'rsi2'], ['Divergência', 'divergence']].map(([name, k]) => [name, ...TFS.map(([tf]) => R(d.setups[k][tf].net))])} />
+
+Candles mais longos perdem menos, porque o stop fica mais distante e os mesmos custos pesam menos. Nenhum dos 15 resultados está acima de zero.
+
+O IFR chega mais perto de funcionar onde Connors o usava: o IFR(2) em candles diários do S&P 500. Ele rendeu {R(d.daily.older)} R por operação na metade mais antiga
+do histórico, que começa em {d.daily.from}, e {R(d.daily.newer)} R na mais recente, com {d.daily.n} operações ao todo. O S&P 500 também subiu durante a maior parte desse tempo. Na comparação com
+comprar em qualquer outro dia, a vantagem da metade mais recente é do tamanho que a sorte produz em {f.n(d.daily.p)} de cada 100 casos.
+
+Não testamos o gráfico de um minuto. Ali os custos de uma operação são os mesmos e o stop fica ainda mais perto, então a tabela por mercado
+dá uma ideia do que esperar.
+
+## Como testar a sua própria regra de IFR
+
+1. **Escreva a regra primeiro**, com a entrada, o stop, a saída e o mercado, de modo que um computador pudesse operá-la.
+2. **Desconte os custos reais.** Divida as taxas e o slippage da entrada e da saída pela distância até o seu stop. Acima de 10%, a regra precisa de uma vantagem grande para sobreviver.
+3. **Conte as versões que você testou.** Testar quarenta configurações e ficar com uma é uma busca, e a melhor de quarenta parece boa sem vantagem nenhuma. O [índice de Sharpe deflacionado](/pt-br/blog/deflated-sharpe-ratio/) põe isso em números.
+4. **Mantenha os preços mais recentes lacrados** até a regra estar pronta, e olhe para eles uma única vez.
+
+## O que este teste deixa em aberto
+
+Os preços de futuros em candles de cinco minutos cobrem 60 dias, cerca de 250 operações por mercado no IFR(14), então uma pequena vantagem no ES ou no NQ poderia se esconder neles. As
+saídas são iguais para todos os sinais, e um trader que combina o IFR com outras informações opera algo que não testamos. “Não
+comprovado” é menos do que “comprovadamente inútil”.
+
+Os resultados são simulados, foram calculados a posteriori e não são recomendação de compra ou venda. O IFR é um dos [32 setups populares](/pt-br/luft/tested-setups/) que
+o [Luft](/pt-br/luft/) levou a julgamento, e nenhum passou até agora. Um setup que não passou nunca é sugerido para uma operação.

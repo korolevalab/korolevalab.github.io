@@ -1,0 +1,150 @@
+---
+title: "O backtest do TradingView é confiável? Testamos as regras dele com cara ou coroa"
+search: "O backtest do TradingView é confiável?"
+summary: "O testador de estratégias adivinha como o preço andou dentro do candle. Refizemos as regras e medimos o que trailing stop, repaint e Heikin Ashi mudam no resultado."
+topic: "Testing strategies"
+date: "2026-12-25"
+sources:
+  - "TradingView. <i>Pine Script User Manual</i>: <a href=\"https://www.tradingview.com/pine-script-docs/concepts/strategies/\">Strategies</a> (emulador de corretora, trailing stops, comissão, slippage), <a href=\"https://www.tradingview.com/pine-script-docs/concepts/repainting/\">Repainting</a>, <a href=\"https://www.tradingview.com/pine-script-docs/concepts/alerts/\">Alerts</a> e <a href=\"https://www.tradingview.com/pine-script-docs/concepts/other-timeframes-and-data/\">Other timeframes and data</a>"
+  - "TradingView Help Center. <a href=\"https://www.tradingview.com/support/solutions/43000786180-detalization-and-execution/\"><i>Detalization and execution</i></a> e <a href=\"https://www.tradingview.com/support/solutions/43000628599-strategy-properties/\"><i>Strategy properties</i></a>"
+  - "Preços: Yahoo Finance (contratos mais próximos de NQ e ES, candles de cinco minutos, de 15 de outubro a 24 de dezembro de 2026) e Binance (Bitcoin perpétuo, candles de cinco minutos de um ano e candles de um minuto de 5 a 25 de dezembro de 2026). Um candle errado do Yahoo, de 30 de outubro, ficou de fora. Todos os resultados foram calculados para este post."
+---
+
+import Key from '../../../components/Key.astro';
+import Table from '../../../components/Table.astro';
+import { formats } from '../../../lib/format';
+import d from '../../../generated/backtest.json';
+
+{/* Every number computed for this post comes from python/backtest.py. */}
+
+export const f = formats('pt-br');
+export const big = (x) => f.n(x);
+export const signed = f.signed;
+export const at = (m, minutes) => { const x = d.coin[m].by.find((b) => b.minutes === minutes); return x ? signed(x.mean) : ''; };
+export const nq = d.coin.NQ;
+export const hour = nq.by[0].mean;
+export const hourly = d.bracket.filter((b) => b.minutes === 60);
+export const quarter = d.bracket.filter((b) => b.minutes === 15);
+export const side = (x) => [big(x.trades), `${x.won}%`, signed(x.mean)];
+
+Depende de onde a operação acontece. Se o script decide no fechamento de um candle, entra na abertura seguinte e paga taxas e slippage,
+o teste fica perto do que os preços permitiam. O que acontece dentro de um candle é palpite. Um script que conhece o futuro ou opera em
+candles Heikin Ashi obtém resultados que ninguém poderia ter tido.
+
+Refizemos as regras descritas na documentação do TradingView e as confrontamos com preços mais detalhados.
+
+<Key items={[
+  [`${signed(hour)}`, `pontos de NQ por operação para um cara ou coroa com trailing stop, em candles de uma hora e com as regras padrão`],
+  [`${hourly[0].right}%`, `das vezes em que stop e alvo estavam no mesmo candle de uma hora, o testador apontou a saída certa`],
+  [`${d.vanish.high.futures[1]}%`, 'dos rompimentos vistos durante um candle de uma hora no NQ e no ES tinham sumido no fechamento'],
+]} />
+
+## O que o testador enxerga
+
+Um candle fechado guarda quatro preços. O testador não sabe em que ordem vieram a máxima e a mínima, então segue uma regra. Se a
+abertura está mais perto da máxima, o preço foi primeiro à máxima e depois à mínima. Caso contrário, foi primeiro à mínima. Entre esses quatro pontos,
+o preço anda em linha reta, e todo preço no caminho conta como negociado.
+
+Para uma entrada na abertura, isso não muda nada. Para stops, alvos e trailing stops, decide o resultado.
+
+## Um cara ou coroa que dá lucro
+
+A cada hora cheia, compramos e vendemos um contrato de NQ e demos às duas operações um trailing stop de {nq.distance} pontos. A média das duas é o que
+consegue quem joga uma moeda. Antes dos custos isso é zero, então tudo o que o teste mostra acima de zero é erro do próprio teste.
+
+<Table head={['Preços dentro da hora', 'NQ, pontos', 'ES, pontos', 'Bitcoin, US$']} num={[1, 2, 3]} rows={[
+  ['Padrão, 4 preços', at('NQ', 60), at('ES', 60), at('BTC', 60)],
+  ['Candles de 10 minutos', at('NQ', 10), at('ES', 10), at('BTC', 10)],
+  ['Candles de 5 minutos', at('NQ', 5), at('ES', 5), at('BTC', 5)],
+  ['Candles de 1 minuto', '', '', at('BTC', 1)],
+]} />
+
+Os trailing stops são de {nq.distance} pontos no NQ, de {d.coin.ES.distance} no ES e de US$ {d.coin.BTC.distance} no Bitcoin. Cada coluna traz as mesmas operações em todas as linhas, {big(nq.trades)} delas no NQ. Ali, em candles de uma hora,
+a moeda ganhou {f.point(hour)} pontos por operação, ou US$ {Math.round(hour * 20)} com um contrato. Quanto mais detalhados os preços, menos sobra, e com candles de um minuto no Bitcoin o lucro quase
+desaparece.
+
+A culpa é da linha reta. No caminho da mínima à máxima, o preço nunca recua, então o trailing stop o segue até o
+topo e vende {nq.distance} pontos abaixo. O preço real recua muitas vezes e é stopado cedo. O candle típico de uma hora no NQ tinha {f.n(nq.candle)} pontos, seis vezes a
+distância do stop.
+
+A linha com candles de 10 minutos é o que o TradingView usa em um gráfico de uma hora quando você muda o detalhamento das barras (bar detalization) para High, o que exige um plano Premium. Isso
+corta o erro pela metade e não o elimina.
+
+## Stop e alvo no mesmo candle
+
+Se um candle alcança tanto o stop quanto o alvo, o testador tem de escolher. Fomos ver nos preços de cinco minutos qual dos dois veio primeiro.
+
+<Table head={['Stop e alvo, pontos de NQ', 'Ambos atingidos, uma hora', 'Testador certo', 'Ambos atingidos, 15 min', 'Testador certo']} num={[1, 2, 3, 4]}
+  rows={hourly.map((b, i) => [`${b.stop} / ${b.target}`, `${b.both}%`, `${b.right}%`, `${quarter[i].both}%`, `${quarter[i].right}%`])} />
+
+Com um stop de {hourly[0].stop} pontos em um gráfico de uma hora, quase uma em cada duas operações teve os dois níveis no primeiro candle, e o testador escolheu certo em {hourly[0].right} de
+cada 100 desses casos. Anotar sempre uma perda teria acertado em {hourly[0].stopped}.
+
+A solução é a distância. Com um stop de {quarter[2].stop} pontos em candles de 15 minutos, só {quarter[2].both} operação em 100 teve os dois níveis no primeiro candle.
+
+## Repaint, o inofensivo e o outro
+
+O TradingView chama de repainting (ou repaint) o que acontece quando um script se comporta de um jeito nos candles antigos e de outro nos candles ao vivo, e estima que isso vale para mais de 95% de todos os indicadores. A maior parte é normal. Um
+IFR (RSI) se mexe a cada tick até o candle fechar, e só o último valor fica no gráfico.
+
+O que isso significa para um sinal pode ser contado. Lemos três sinais a cada cinco minutos, com o candle de uma hora ainda em formação, e mais uma vez no fechamento dele.
+
+<Table head={['Sinal em candles de uma hora', 'Sumiu no fechamento, NQ e ES', 'Sumiu no fechamento, Bitcoin']} num={[1, 2]} rows={[
+  ['A média exponencial de 9 cruza a de 21', `${d.vanish.cross.futures[1]}%`, `${d.vanish.cross.BTC[1]}%`],
+  ['O IFR(14) volta para cima de 30 ou para baixo de 70', `${d.vanish.rsi.futures[1]}%`, `${d.vanish.rsi.BTC[1]}%`],
+  ['O preço sai da faixa de 20 candles', `${d.vanish.high.futures[1]}%`, `${d.vanish.high.BTC[1]}%`],
+]} />
+
+Uma estratégia com as configurações padrão age no fechamento, então o backtest dela só contém os sinais que ficaram. Se você age ao ver a seta com o candle
+ainda aberto, leva também o outro terço. Configure o alerta como “Once Per Bar Close” (uma vez por fechamento de barra), e os dois passam a coincidir.
+
+A configuração a evitar é `calc_on_every_tick`. Ela permite que uma estratégia opere dentro de candles ao vivo. Depois que a página é recarregada, os mesmos candles contam como
+fechados, os ticks dentro deles já não existem, e as operações podem sair diferentes.
+
+## Scripts que conhecem o futuro
+
+Dois erros produzem as curvas que parecem boas demais. Demos a cada um uma regra simples e a operamos duas vezes, uma com o erro e outra sem ele.
+
+<Table head={['Regra', 'Mercado', 'Operações', 'Acerto', 'Pontos por operação']} num={[2, 3, 4]} rows={[
+  ['Hora acima da média, conhecida de antemão', 'NQ', ...side(d.leak.NQ.knows)],
+  ['A mesma, conhecida no fechamento', 'NQ', ...side(d.leak.NQ.honest)],
+  ['Hora acima da média, conhecida de antemão', 'ES', ...side(d.leak.ES.knows)],
+  ['A mesma, conhecida no fechamento', 'ES', ...side(d.leak.ES.honest)],
+  ['Cor do Heikin Ashi, nos preços dele', 'NQ', ...side(d.heikin.NQ.made)],
+  ['A mesma, em preços reais', 'NQ', ...side(d.heikin.NQ.real)],
+  ['Cor do Heikin Ashi, nos preços dele', 'ES', ...side(d.heikin.ES.made)],
+  ['A mesma, em preços reais', 'ES', ...side(d.heikin.ES.real)],
+]} />
+
+**O tempo gráfico maior.** A primeira regra roda em candles de cinco minutos e fica comprada enquanto o fechamento da hora está acima da sua média de 20 horas. Se o script pede
+a hora com `barmerge.lookahead_on` e sem o deslocamento `[1]`, recebe o fechamento da hora logo no começo dela. Assim ganha {d.leak.NQ.knows.won} de cada 100 operações no NQ. Quando
+o fechamento só é conhecido no fim da hora, ganha {d.leak.NQ.honest.won} e perde dinheiro. O TradingView não permite que scripts assim sejam publicados. Contra os que
+circulam em particular, isso não ajuda.
+
+**Heikin Ashi.** Esses candles são médias. Em um gráfico desses, o testador executa as ordens, por padrão, nos preços médios, e ninguém jamais negociou a esses preços. Comprar quando o candle de 15 minutos vira para cima e vender quando ele vira para baixo rendeu {f.point(d.heikin.NQ.made.mean)} pontos por operação no
+NQ. Nos preços reais de abertura dos mesmos candles, perdeu {f.point(Math.abs(d.heikin.NQ.real.mean))}. Nas propriedades, deixe o modo Heikin Ashi em “Standard bars” (barras padrão).
+
+## Os custos são zero até você informá-los
+
+Comissão e slippage são zero por padrão. Em um contrato de NQ, US$ 4,50 pela entrada e pela saída mais um tick de cada lado somam US$ {f.n(d.cost.NQ, 2)}. Uma estratégia
+com 500 operações deve US$ {big(500 * d.cost.NQ)} que a sua curva não mostra.
+
+As ordens limitadas também são tratadas com generosidade. Contam como executadas assim que o preço encosta nelas, embora no mercado houvesse outros na fila antes de você. As
+propriedades têm uma opção que exige um tick além.
+
+## Como verificar uma estratégia
+
+1. **Abra as propriedades dela.** Procure a comissão, o slippage, a execução das ordens limitadas e o tipo de gráfico.
+2. **Olhe as saídas.** Com um trailing stop, ou com um stop menor do que um candle típico, repita o teste em um tempo gráfico menor ou com o detalhamento High. Um resultado que desmorona foi feito dentro dos candles.
+3. **Vasculhe o código.** `lookahead_on` sem `[1]`, `calc_on_every_tick`, `calc_on_order_fills` e `process_orders_on_close` precisam, cada um, de um motivo.
+4. **Exporte a lista de operações duas vezes,** com uma ou duas semanas de intervalo. Operações antigas que mudaram de lugar ou sumiram foram reescritas. Só as primeiras de todas podem mudar sozinhas, porque o histórico no gráfico começa mais tarde a cada dia. Isso funciona também com scripts de código oculto.
+5. **Olhe a taxa de acerto ao lado do tempo na operação.** Quem acerta o próximo candle nove vezes em cada dez já o viu.
+6. **Conte a partir de hoje.** O passado já era conhecido quando a estratégia foi escolhida; as operações posteriores à primeira exportação, não. Quanto vale um bom passado depois de tantas tentativas é o assunto do post sobre o [índice de Sharpe deflacionado](/pt-br/blog/deflated-sharpe-ratio/).
+
+## O que não testamos
+
+Refizemos as regras a partir da documentação e não rodamos essas operações dentro do TradingView, cujos preços vêm de outra fonte. Os
+futuros cobrem dez semanas, então as linhas honestas da última tabela dizem pouco sobre o valor dessas duas regras. O tamanho dos erros é outra história, porque cada par traz os mesmos sinais.
+
+O [Luft](/pt-br/luft/) lê uma lista de operações exportada e procura esses rastros, de preços que ninguém negociou a entradas que já conheciam o próximo candle. Nós o testamos em {big(d.detector.honest)} listas honestas feitas
+por nós, e em nenhuma delas ele acusou um rastro desses.

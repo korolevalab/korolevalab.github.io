@@ -1,0 +1,24 @@
+---
+import PageHead from '../../components/PageHead.astro';
+import { at, fill, langPaths, words, type Lang } from '../../i18n';
+import Base from '../../layouts/Base.astro';
+import { slug } from '../../lib/blog';
+import { formats } from '../../lib/format';
+import { documents } from '../../lib/legal';
+import { breadcrumbs } from '../../lib/schema';
+import { EMAIL, mail } from '../../lib/site';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = words[lang].legal, all = await documents(lang), f = formats(lang);
+const part = (group: string) => all.filter((x) => x.data.group === group);
+---
+<Base title={t.title} description={t.description} ld={[breadcrumbs([[t.h1, '/legal/']], lang)]}>
+  <PageHead title={t.h1} lead={t.lead} />
+  <div class="wrap papers">
+    {([['Trust', t.trust], ['Legal', t.terms]] as const).map(([group, title]) => (
+      <section><h2>{title}</h2>
+        <div class="list">{part(group).map((x) => <a class="post" href={at(lang, `/${slug(x.id)}/`)}><span>{f.date(x.data.updated)}</span><div><h3>{x.data.title}</h3><p>{x.data.short}</p></div></a>)}</div></section>))}
+    <section><h2>{t.missing}</h2><p class="last" set:html={fill(t.missingText, { mail: `<a href="${mail(t.h1)}">${EMAIL}</a>` })} /></section>
+  </div>
+</Base>

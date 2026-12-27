@@ -527,6 +527,11 @@ button.btn { cursor: pointer; font-family: inherit; }
   .grid3 { grid-template-columns: minmax(0, 1fr); gap: 26px; }
 }
 /* Words of the other languages are longer than Ask, Dig, Connect, Suspect and Prove. */
+html:not([lang="en"]) .cols aside { overflow-wrap: anywhere; hyphens: auto; }
+@media (min-width: 1001px) and (max-width: 1240px) { html:not([lang="en"]) .cols { grid-template-columns: minmax(0, 1fr) 220px; gap: 56px; } }
+@media (max-width: 760px) { html:not([lang="en"]) .tbl :is(td, th) { hyphens: auto; overflow-wrap: break-word; } }
+@media (max-width: 400px) { html:not([lang="en"]) .tbl :is(td, th):not(.n) { padding-right: 9px; } }
+@media (max-width: 400px) { html:not([lang="en"]) h1 { overflow-wrap: anywhere; hyphens: auto; hyphenate-limit-chars: 12 5 5; } }
 @media (min-width: 761px) and (max-width: 840px) { html:not([lang="en"]) .tour .steps button { padding-inline: 7px; } }
 @media (max-width: 400px) { html:not([lang="en"]) .tour .steps button { padding-inline: 4px; font-size: 13.5px; } html:not([lang="en"]) .tour .steps button::after { left: 4px; right: 4px; } }
 @media (max-width: 350px) {

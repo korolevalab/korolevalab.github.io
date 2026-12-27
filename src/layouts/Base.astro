@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import '../styles/global.css';
 import Languages from '../components/Languages.astro';
 import Queen from '../components/Queen.astro';
-import { at, bare, CODES, LANGS, langOf, OG_LOCALES, to, TRANSLATED, words } from '../i18n';
+import { at, bare, CODES, langOf, langsOf, OG_LOCALES, to, words } from '../i18n';
 import { EMAIL, NAME, URL_, VIOLET, mail, ld as toLd } from '../lib/site';
 
 interface Props {
@@ -26,7 +26,7 @@ const path = Astro.url.pathname;
 const canonical = URL_ + path;
 const on = (href: string) => (path.startsWith(at(lang, href)) ? 'page' : undefined);
 /** The other languages of this page, for search engines and messages. */
-const others = TRANSLATED.includes(bare(path)) ? LANGS : [];
+const all = langsOf(bare(path)), others = all.length > 1 ? all : [];
 ---
 <!doctype html>
 <html lang={CODES[lang]}>
@@ -40,7 +40,7 @@ const others = TRANSLATED.includes(bare(path)) ? LANGS : [];
     {others.length > 0 && <link rel="alternate" hreflang="x-default" href={URL_ + bare(path)} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/logo.png" />
-    <link rel="alternate" type="application/rss+xml" title={`${NAME} blog`} href="/feed.xml" />
+    <link rel="alternate" type="application/rss+xml" title={words[lang].blog.feed} href={at(lang, '/feed.xml')} />
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={NAME} />
     {others.map((l) => <meta property={l === lang ? 'og:locale' : 'og:locale:alternate'} content={OG_LOCALES[l]} />)}

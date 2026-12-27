@@ -1,0 +1,185 @@
+---
+title: "Transparenzregister nach Ländern: welche offen sind"
+search: "Transparenzregister: Einsicht nach Ländern"
+summary: "Fünf der 27 EU-Register zeigen die Eigentümer einer Firma, ohne nach dem Grund zu fragen. Die Liste nach Ländern, der Weg zum Antrag und was anderswo hilft."
+topic: "Due diligence"
+date: "2026-12-25"
+sources:
+  - "Richtlinie (EU) 2024/1640, Artikel 11 bis 15. <a href=\"https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A32024L1640\">eur-lex.europa.eu</a>"
+  - "Europäische Kommission. <i>Infringements decisions</i>, 25. September 2026: Schreiben an 18 Länder, die nicht die vollständige Umsetzung dieser Artikel gemeldet hatten. <a href=\"https://ec.europa.eu/commission/presscorner/api/files/document/print/es/inf_26_1834/INF_26_1834_EN.pdf\">ec.europa.eu, PDF</a>"
+  - "Estland. <i>Change in access to beneficial ownership data from 10 July 2026</i>. <a href=\"https://abiinfo.rik.ee/en/node/366\">abiinfo.rik.ee</a>. Die Dateien, Stand 25. Dezember 2026: <a href=\"https://avaandmed.ariregister.rik.ee/en/downloading-open-data\">avaandmed.ariregister.rik.ee</a>"
+  - "Lettland. <i>Beneficial owners</i>, offene Daten unter CC0. <a href=\"https://data.gov.lv/dati/lv/dataset/patiesie-labuma-guveji\">data.gov.lv</a>. Die Regel für gefährdete Eigentümer: <a href=\"https://www.ur.gov.lv/en/explanation-beneficial-owners\">ur.gov.lv</a>"
+  - "Gazeta Prawna über die zehn Gesetze, die der polnische Präsident am 22. Dezember 2026 unterzeichnet hat, auf Polnisch. <a href=\"https://www.gazetaprawna.pl/prawnik/legislacja/artykuly/11421712,prezydent-karol-nawrocki-podpisal-dziesiec-ustaw-zamrozenie-cen-gazu-2027-leki-esg-zabytki.html\">gazetaprawna.pl</a>"
+  - "BTA. <i>Government approves amendments to Measures Against Money Laundering Act</i>, 16. Dezember 2026, in einem Suchergebnis gelesen. <a href=\"https://www.bta.bg/en/news/bulgaria/1268737-government-approves-amendments-to-measures-against-money-laundering-act\">bta.bg</a>"
+  - "Dänische Gewerbebehörde (Erhvervsstyrelsen). Leitfaden zum Zugang zu wirtschaftlich Berechtigten, Abschnitt 1.3.3, auf Dänisch. <a href=\"https://erhvervsstyrelsen.dk/vejledning-adgang-til-oplysninger-om-reelle-ejere\">erhvervsstyrelsen.dk</a>"
+  - "Niederlande. Verordnung vom 2. Dezember 2026, Staatsblad 2026, 440, auf Niederländisch. <a href=\"https://zoek.officielebekendmakingen.nl/stb-2026-440.html\">officielebekendmakingen.nl</a>"
+  - "Slowakei. Gesetz 73/2026, § 7b, auf Slowakisch. <a href=\"https://static.slov-lex.sk/pdf/SK/ZZ/2026/73/ZZ_2026_73.pdf\">slov-lex.sk, PDF</a>"
+  - "Tschechische Meldestelle für Geldwäsche (FAÚ). Informationen zum Register nach dem 17. Dezember 2025, auf Tschechisch. <a href=\"https://fau.gov.cz/assets/cs/cmsmedia/Souhrnn%C3%A9%20informace%20k%20ESM.pdf\">fau.gov.cz, PDF</a>"
+  - "Transparency International. <i>Testing progress on legitimate interest access</i>, 30. September 2025. <a href=\"https://www.transparency.org/en/news/countdown-to-new-eu-beneficial-ownership-rules\">transparency.org</a>"
+  - "Kyckr, ein Anbieter von Firmendaten. Tests aller 27 Register, von Großbritannien aus, im Juli, August und November 2026. <a href=\"https://kyckr.com/guides-and-reports/eu-ubo-register-access-for-obliged-entities\">kyckr.com</a>"
+  - "Cayman Finance über die ersten 14 Monate des Zugangs, 30. Juni 2026. <a href=\"https://caymanfinance.ky/2026/06/30/legitimate-access-to-caymans-beneficial-ownership-regime-in-practice-what-the-first-14-months-tell-us/\">caymanfinance.ky</a>"
+  - "Deutschland. <a href=\"https://www.gesetze-im-internet.de/gmbhg/__40.html\">§ 40 GmbHG</a> zur Gesellschafterliste und <a href=\"https://www.gesetze-im-internet.de/hgb/__9.html\">§ 9 HGB</a> dazu, wer sie einsehen darf"
+---
+
+import Key from '../../../components/Key.astro';
+import Table from '../../../components/Table.astro';
+import d from '../../../generated/registers.json';
+import { formats } from '../../../lib/format';
+
+{/* The Latvian counts come from python/registers.py. The rules were read on the pages the tables link to. */}
+
+export const f = formats('de');
+export const link = (url, text) => `<a href="${url}">${text}</a>`;
+export const share = f.n((100 * d.limited.with_owner) / d.limited.active, 1);
+export const tested = 'https://kyckr.com/guides-and-reports/eu-ubo-register-access-for-obliged-entities';
+export const lands = { Austria: 'Österreich', Belgium: 'Belgien', Cyprus: 'Zypern', Czechia: 'Tschechien', Denmark: 'Dänemark', Finland: 'Finnland', France: 'Frankreich', Germany: 'Deutschland', Greece: 'Griechenland', Hungary: 'Ungarn', Ireland: 'Irland', Italy: 'Italien', Lithuania: 'Litauen', Luxembourg: 'Luxemburg', Netherlands: 'Niederlande', Romania: 'Rumänien', Slovakia: 'Slowakei', Slovenia: 'Slowenien', Spain: 'Spanien', Sweden: 'Schweden' };
+
+Stand {f.date(d.date)} zeigen fünf der 27 EU-Länder, wem eine Firma gehört, ohne zu fragen, warum Sie das wissen wollen. Es sind Lettland,
+Estland, Polen, Bulgarien und Kroatien. In zwanzig Ländern müssen Sie einen Antrag stellen und einen Grund nennen. Italien hat sein Register
+ausgesetzt, und in Tschechien führt der Weg für die Öffentlichkeit über ein Gericht.
+
+Auf das, was die Ämter über ihr eigenes Register schreiben, ist nicht immer Verlass. Estland hatte angekündigt, seines am 10. Juli 2026 zu schließen. Am
+25. Dezember haben wir dort ohne Anmeldung die Seite einer Bank geöffnet, und der Abschnitt mit den Eigentümern stand noch da.
+
+<Key items={[
+  ['5 von 27', 'EU-Registern zeigen Eigentümer, ohne nach einem Grund zu fragen'],
+  ['1. Okt. 2027', 'der Tag, an dem Polen sein Register für die Öffentlichkeit schließt'],
+  [f.n(d.closed.n), 'Einträge im offenen Register Lettlands gehören zu Menschen, die in einem EU-Land ohne offenes Register leben'],
+]} />
+
+## EU-Register, die jedem offenstehen
+
+<Table head={['Land', 'So sehen Sie nach', 'Was sich ändert']} rows={[
+  [link('https://data.gov.lv/dati/lv/dataset/patiesie-labuma-guveji', 'Lettland'), 'Das ganze Register als Datei, ohne Anmeldung', 'Seit dem 1. Juli 2026 können gefährdete Eigentümer darum bitten, verborgen zu werden'],
+  [link('https://ariregister.rik.ee/eng', 'Estland'), 'Auf der Seite jeder Firma und als Datei', 'Schließung für den 10. Juli 2026 angekündigt, bisher nicht vollzogen'],
+  [link('https://crbr.podatki.gov.pl/adcrbr/#/', 'Polen'), 'Nach Firma oder bei Personen nach Nummer oder Geburtsdatum', 'Schließt am 1. Oktober 2027'],
+  [link('https://portal.registryagency.bg/CR/en/Reports/VerificationPersonOrg', 'Bulgarien'), 'Auf der Seite jeder Firma', 'Ein Gesetzentwurf soll den Zugang einschränken. Die Regierung hat ihn am 16. Dezember 2026 gebilligt'],
+  [link('https://gov.hr/hr/registar-stvarnih-vlasnika/2170?lang=hr', 'Kroatien'), 'Kostenlos, nach Anmeldung mit einer elektronischen ID (eID) aus Kroatien oder einem anderen EU-Land', 'Pläne für eine Schließung haben wir nicht gefunden'],
+]} />
+
+Die ersten vier haben wir selbst geöffnet. In Lettland unterscheiden sich Datei und Website. Die Website verlangt eine Anmeldung, bevor sie
+eine Person zeigt, die Datei mit denselben Namen steht jedem offen.
+
+## EU-Register, die nach einem Grund fragen
+
+Ein Stern bedeutet, dass wir keine amtliche Seite gefunden haben, die wir lesen konnten. Die Zeile stützt sich dann auf eine Anwaltskanzlei oder auf
+[Tests aus Großbritannien](https://kyckr.com/guides-and-reports/eu-ubo-register-access-for-obliged-entities) vom zweiten Halbjahr 2026.
+
+<Table head={['Land', 'Was Sie erwartet']} rows={[
+  [link('https://www.legal500.com/intelligence/belgium/corporate-commercial-law/can-anyone-access-the-ubo-register', 'Belgien') + '&nbsp;*', 'Immer nur eine Firma auf einmal, mit einer eID aus Belgien oder einem anderen EU-Land'],
+  [link('https://erhvervsstyrelsen.dk/vejledning-adgang-til-oplysninger-om-reelle-ejere', 'Dänemark'), 'Seit dem 1. September 2025. Mit MitID oder einer anderen eID aus der EU anmelden, den Grund auswählen und eine Erklärung unterschreiben'],
+  [link('https://www.gesetze-im-internet.de/gwg_2017/__23.html', 'Deutschland'), 'Online registrieren und das Interesse nachweisen. Jeder Auszug kostet eine Gebühr'],
+  [link('https://www.prh.fi/en/companiesandorganisations/beneficial_owner_details/information_services_and_details.html', 'Finnland'), 'Ein Auszug zu einer Firma, nur für die Zwecke des Geldwäschegesetzes'],
+  [link('https://www.inpi.fr/ressources/formalites-dentreprises/beneficiaires-effectifs', 'Frankreich'), 'Kostenlos. Ein Formular an das INPI, das den Zugang dann für drei Jahre gewährt'],
+  [link(tested, 'Griechenland') + '&nbsp;*', 'Seit Dezember 2025. Für die Anmeldung brauchen Sie ein griechisches Steuerkonto'],
+  [link('https://www.irishstatutebook.ie/eli/2026/si/406/made/en/print', 'Irland'), 'Eine Bescheinigung, die bis zu drei Jahre gilt'],
+  [link(tested, 'Litauen') + '&nbsp;*', 'Anmeldung mit einer eID aus der EU und eine Gebühr'],
+  [link('https://www.aoshearman.com/en/insights/ao-shearman-in-luxembourg/luxembourg-adapts-its-rcs-and-rbe-legislations-after-cjeu-ruling', 'Luxemburg') + '&nbsp;*', 'Seit Februar 2025. Das Portal öffnet sich nur mit einem elektronischen Zertifikat'],
+  [link('https://www.mbr.mt/post/informative-note-entry-into-force-of-legislation-3', 'Malta'), 'Neue Regeln seit dem 10. Juli 2026. Antrag per E-Mail'],
+  [link('https://zoek.officielebekendmakingen.nl/stb-2026-440.html', 'Niederlande'), 'Regeln seit dem 10. Dezember 2026. Das Register hatte gewarnt, dass es nicht rechtzeitig fertig wird'],
+  [link('https://www.bmf.gv.at/services/wiereg/berechtigtes-Interesse.html', 'Österreich'), 'Seit dem 5. November 2026. Online mit einer eID aus der EU und mit Nachweis'],
+  [link('https://files.diariodarepublica.pt/1s/2025/10/20700/0002200025.pdf', 'Portugal'), 'Ein Dekret vom Oktober 2025 verlangt einen Grund. Wie man den Antrag stellt, soll eine weitere Verordnung regeln'],
+  [link(tested, 'Rumänien') + '&nbsp;*', 'Seit Mai 2025. Online, mit einem Dokument, das Ihr Interesse belegt, gegen Gebühr'],
+  [link('https://data.riksdagen.se/dokument/HD01FiU35.html', 'Schweden'), 'Strengere Regeln seit dem 1. Juli 2026. Erst mit einer Genehmigung können Sie online nachsehen'],
+  [link('https://static.slov-lex.sk/pdf/SK/ZZ/2026/73/ZZ_2026_73.pdf', 'Slowakei'), 'Seit dem 1. Juni 2026. Ein schriftlicher Antrag für bis zu zehn Firmen'],
+  [link('https://www.ajpes.si/Registri/Drugi_registri/Register_dejanskih_lastnikov/Pogosta_vprasanja', 'Slowenien'), 'Ein unterschriebener Antrag, online, per E-Mail oder per Post'],
+  [link('https://www.mjusticia.gob.es/ciudadania/tramites/registro-central-titularidades-reales', 'Spanien'), 'Seit Oktober 2023. Nur online und mit einer eID'],
+  [link('https://net.jogtar.hu/jogszabaly?docid=a2100043.tv', 'Ungarn'), 'Ein Minister entscheidet innerhalb von 30 Tagen. Gebührenpflichtig'],
+  [link(tested, 'Zypern') + '&nbsp;*', 'Seit März 2026 im Gesetz. Im August ließ sich noch kein Antrag stellen'],
+]} />
+
+Bleiben noch zwei:
+
+- **Italien.** Der Staatsrat hat das Register ausgesetzt, und [niemand kann es einsehen](https://titolareeffettivo.registroimprese.it/home). Die [nächste Verhandlung](https://www.cn.camcom.it/registro-imprese/titolare-effettivo) ist für Mai 2027 angesetzt.
+- **Tschechien.** Das [Register](https://esm.justice.cz/) ist seit dem 17. Dezember 2025 für die Öffentlichkeit geschlossen. Behörden und geldwäscherechtlich verpflichtete Unternehmen haben weiter Zugang. Alle anderen müssen ihr Interesse vor Gericht nachweisen.
+
+All das geht auf ein Urteil des Europäischen Gerichtshofs vom 22. November 2022 zurück. Es beendete die Pflicht, die Eigentümer jedem zu zeigen. Die
+neuen Regeln mussten bis zum 10. Juli 2026 in nationalem Recht stehen. Im September schrieb die Kommission 18 Länder an, die das
+nicht vollständig gemeldet hatten. Rechnen Sie also mit weiteren Änderungen.
+
+## Berechtigtes Interesse: welcher Grund zählt
+
+Die Richtlinie spricht von einem berechtigten Interesse und knüpft es an Geldwäsche und die Straftaten dahinter. Drei der Gruppen, die sie nennt, sind
+für private Leser wichtig:
+
+- Journalisten, die zu diesem Thema arbeiten;
+- zivilgesellschaftliche Organisationen und Forscher, die das ebenfalls tun;
+- alle, die mit der Firma voraussichtlich Geschäfte machen und eine Verbindung zu Geldwäsche ausschließen wollen.
+
+Auch andere können einen Antrag stellen, über sie wird im Einzelfall entschieden. Die dänische Behörde erklärt die dritte Gruppe am Beispiel eines Dachs. Wer
+drei Baufirmen um ein Angebot bittet, darf bei allen dreien die Eigentümer nachschlagen. Neugier auf den Eigentümer eines Konkurrenten ist kein Grund.
+
+Das sollten Sie vorbereiten:
+
+1. **Wer Sie sind und was Sie tun.** Ein Ausweisdokument oder eine eID und ein Nachweis Ihres Berufs, wenn Sie den Antrag als Journalist oder Forscher stellen.
+2. **Was Sie mit dieser Firma verbindet.** Das slowakische Recht lässt Vertragsentwürfe gelten. Wenn Sie noch keinen Entwurf haben, schicken Sie das Angebot oder den Schriftwechsel über das Geschäft.
+3. **Um welche Firma es genau geht.** Name und Registernummer. Die meisten Register entscheiden für jede Firma einzeln.
+
+Sie erhalten den Namen, Geburtsmonat und Geburtsjahr, das Wohnsitzland, die Staatsangehörigkeit sowie Höhe und Art der Beteiligung. Eine Adresse bekommen Sie nicht.
+
+Seit dem 10. November 2026 muss ein Register innerhalb von 12 Arbeitstagen antworten. Gehen zu viele Anträge ein, darf es diese Frist zweimal
+verlängern. Eine Genehmigung gilt drei Jahre, und ein weiterer Antrag dauert dann höchstens 7 Arbeitstage. Haben Sie einem EU-Register nachgewiesen,
+wer Sie sind, gilt das auch bei den anderen. Was Sie mit der jeweiligen Firma verbindet, wird jedes Mal neu geprüft.
+
+**Der Eigentümer kann erfahren, dass Sie nachgesehen haben.** Das Register benachrichtigt die Firma nicht. Es führt aber Buch darüber, wer nachsieht, und
+wenn ein Eigentümer mit Berufung auf das Datenschutzrecht danach fragt, muss es ihm Auskunft geben. Von Journalisten und zivilgesellschaftlichen Organisationen erfährt er nur die Tätigkeit.
+
+## Wie es denen erging, die es versucht haben
+
+Transparency International stellte 2025, noch vor den neuen Fristen, in 14 Ländern Anträge. Schweden antwortete sofort, Belgien in weniger als einer Woche,
+Frankreich und Österreich nach etwa 20 Tagen. Irland lehnte noch am selben Tag ab, Ungarn nach vier Monaten.
+
+Eine eID aus einem EU-Land ist so wichtig wie der Grund selbst. Der Tester in Großbritannien kam in Österreich, Belgien, Litauen, Luxemburg, Rumänien,
+Slowenien, Spanien und Schweden nicht an der Anmeldung vorbei. Dänemark und Malta nehmen Anträge per E-Mail an, Slowenien nach Angaben seines
+Registers per Post.
+
+## Eigentümerregister außerhalb der EU
+
+Das ist eine Auswahl, nicht die ganze Welt.
+
+<Table head={['Land', 'Wer die Eigentümer sieht']} rows={[
+  [link('https://www.gov.uk/guidance/people-with-significant-control-pscs', 'Großbritannien'), 'Jeder, kostenlos. Beteiligungen über 25\u00a0%'],
+  [link('https://bor.cac.gov.ng/', 'Nigeria'), 'Jeder. Beteiligungen ab 5\u00a0%'],
+  [link('https://ised-isde.canada.ca/site/corporations-canada/en/individuals-significant-control', 'Kanada, Firmen nach Bundesrecht'), 'Jeder, aber nur einen Teil der Angaben. Beteiligungen ab 25\u00a0%'],
+  [link('https://www.quebec.ca/en/businesses-and-self-employed-workers/find-information-about-enterprise/search-enterprise-register/find-an-enterprise', 'Kanada, Québec'), 'Jeder, kostenlos. Sie können auch nach dem Namen einer Person suchen'],
+  [link('https://lovdata.no/dokument/SF/forskrift/2021-06-21-2056', 'Norwegen'), 'Behörden, geldwäscherechtlich verpflichtete Unternehmen, Medien, Universitäten und einige zivilgesellschaftliche Organisationen'],
+  [link('https://caymanfinance.ky/2026/06/30/legitimate-access-to-caymans-beneficial-ownership-regime-in-practice-what-the-first-14-months-tell-us/', 'Kaimaninseln'), 'Wer einen Grund hat, für etwa 91\u00a0US$ pro Firma. Bis zum 7. Mai 2026, nach 14 Monaten, gab es 12 Anträge'],
+  [link('https://www.sif.admin.ch/en/anti-money-laundering-act-amla', 'Schweiz'), 'Nicht die Öffentlichkeit. Das Gesetz gilt seit dem 1. Oktober 2026'],
+  [link('https://www.acra.gov.sg/news-events/news-announcements/563/', 'Singapur'), 'Nur Strafverfolgungsbehörden'],
+  [link('https://www.cr.gov.hk/en/legislation/scr/faq.htm', 'Hongkong'), 'Nur Strafverfolgungsbehörden. Jede Firma führt ihr eigenes Register'],
+  [link('https://www.fincen.gov/boi', 'USA'), 'Bei US-Firmen niemand. Sie müssen ihre Eigentümer nicht melden'],
+]} />
+
+Für zwei Orte gibt es hier eigene Anleitungen: [British Columbia](/de/blog/how-to-find-out-who-owns-a-company/#british-columbia) und
+[die Vereinigten Arabischen Emirate](/de/blog/how-to-check-if-a-company-is-legit-in-uae/).
+
+## Eigentümer aus geschlossenen Ländern in einem offenen Register
+
+Ein geschlossenes Register zu Hause verbirgt nicht, was jemandem im Land nebenan gehört. Lettland aktualisiert seine Datei jeden Tag, also haben wir sie am {f.date(d.date)} ausgezählt.
+
+Sie enthält {f.n(d.owners)} Einträge zu {f.n(d.firms)} Firmen und anderen Organisationen. Bei {share}&nbsp;% der {f.n(d.limited.active)} aktiven Gesellschaften mit beschränkter Haftung ist ein
+Eigentümer erfasst. {f.n(d.abroad.n)} Einträge gehören zu Menschen, die außerhalb Lettlands leben, {f.n(d.closed.n)} davon in den 22 EU-Ländern, deren eigenes Register
+nicht offen ist.
+
+<Table num={[1, 2]} head={['Wohnsitz des Eigentümers', 'Einträge', 'Lettische Firmen']} rows={d.places.map(([c, n, firms]) => [lands[c] ?? c, f.n(n), f.n(firms)])} />
+
+Ein Eintrag ist noch kein Mensch. Wem drei Firmen gehören, der steht dreimal in der Datei. Sie sagt auch nichts darüber, was derselben Person zu Hause
+gehört. Was Sie bekommen, sind der volle Name, die Staatsangehörigkeit, das Wohnsitzland und bei {Math.round((100 * d.born) / d.abroad.n)}&nbsp;% der Einträge zu Menschen im Ausland auch
+Geburtsmonat und Geburtsjahr. Das hilft, zwei Menschen mit demselben Namen auseinanderzuhalten.
+
+## Wenn Ihnen das Transparenzregister verschlossen bleibt
+
+1. **Suchen Sie stattdessen nach den Gesellschaftern.** Sie stehen oft in einem anderen Register. Eine deutsche GmbH muss eine Gesellschafterliste mit Namen, Geburtsdatum und Wohnort einreichen, und im Handelsregister darf sie jeder einsehen, der sich informieren will.
+2. **Suchen Sie eine Tochtergesellschaft in einem offenen Land.** Die bulgarische Seite von Nestlé Bulgaria nennt die beiden Schweizer Firmen darüber, eine davon mit Registernummer, bis hinauf zur börsennotierten Mutter.
+3. **Prüfen Sie öffentliche Aufträge.** Die Slowakei führt ein offenes [Register der Partner des öffentlichen Sektors](https://rpvs.gov.sk/rpvs/). Es nennt die Eigentümer von Firmen, die mit dem Staat Geschäfte machen.
+4. **Bitten Sie die Firma um ihren eigenen Auszug.** In Finnland können ihn alle, die eine Firma leiten, kostenlos und auf Englisch herunterladen. Ein Partner, der ablehnt, hat Ihnen auch damit etwas gesagt.
+
+Keines dieser Register beweist, dass ein Eigentümer der wirkliche ist. Darin steht, was die Firma angegeben hat.
+
+## Was wir nicht bestätigen konnten
+
+- Die Zeilen mit einem Stern und Kroatien, wo wir uns nicht angemeldet haben.
+- Warum Estland noch offen ist. Den Tests aus Großbritannien zufolge hat das Ministerium die Änderung im Juli verschoben. Eine amtliche Seite dazu haben wir nicht gefunden, das Register kann also jeden Tag schließen.
+- Ob das niederländische und das slowakische Register schon Anträge aus der Öffentlichkeit beantworten. Die Regeln erlauben es, aber das niederländische hatte eine Verspätung angekündigt, und in der Slowakei fanden die Tests vom August keinen Zugang.
+
+[Gotha](/de/gotha/) liest die Register von 20 Ländern und Gebieten, darunter Lettland und Estland, und behält zu jedem Eintrag den Link. Hier ist [die ganze Liste](/de/gotha/sources/).

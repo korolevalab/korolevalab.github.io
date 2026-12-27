@@ -1,0 +1,150 @@
+---
+title: "¿Es fiable un backtest de TradingView? Probamos sus reglas con una moneda"
+search: "¿Es fiable el backtesting de TradingView?"
+summary: "El simulador adivina cómo se movió el precio dentro de una vela. Rehicimos sus reglas y medimos el efecto de trailing stops, repintado y Heikin Ashi en el resultado."
+topic: "Testing strategies"
+date: "2026-12-25"
+sources:
+  - "TradingView. <i>Pine Script User Manual</i>: <a href=\"https://www.tradingview.com/pine-script-docs/concepts/strategies/\">Strategies</a> (emulador de bróker, trailing stops, comisión, deslizamiento), <a href=\"https://www.tradingview.com/pine-script-docs/concepts/repainting/\">Repainting</a>, <a href=\"https://www.tradingview.com/pine-script-docs/concepts/alerts/\">Alerts</a> y <a href=\"https://www.tradingview.com/pine-script-docs/concepts/other-timeframes-and-data/\">Other timeframes and data</a>"
+  - "Centro de ayuda de TradingView. <a href=\"https://www.tradingview.com/support/solutions/43000786180-detalization-and-execution/\"><i>Detalization and execution</i></a> y <a href=\"https://www.tradingview.com/support/solutions/43000628599-strategy-properties/\"><i>Strategy properties</i></a>"
+  - "Precios: Yahoo Finance (vencimientos más próximos del NQ y el ES, velas de cinco minutos, del 15 de octubre al 24 de diciembre de 2026) y Binance (Bitcoin perpetuo, velas de cinco minutos de un año y velas de un minuto del 5 al 25 de diciembre de 2026). Se dejó fuera una vela errónea de Yahoo, del 30 de octubre. Todos los resultados se calcularon para este artículo."
+---
+
+import Key from '../../../components/Key.astro';
+import Table from '../../../components/Table.astro';
+import { formats } from '../../../lib/format';
+import d from '../../../generated/backtest.json';
+
+{/* Every number computed for this post comes from python/backtest.py. */}
+
+export const f = formats('es');
+export const big = (x) => f.n(x);
+export const signed = (x) => f.signed(x);
+export const at = (m, minutes) => { const x = d.coin[m].by.find((b) => b.minutes === minutes); return x ? signed(x.mean) : ''; };
+export const nq = d.coin.NQ;
+export const hour = nq.by[0].mean;
+export const hourly = d.bracket.filter((b) => b.minutes === 60);
+export const quarter = d.bracket.filter((b) => b.minutes === 15);
+export const side = (x) => [big(x.trades), `${x.won}%`, signed(x.mean)];
+
+Depende de dónde ocurra la operación. Si el script decide al cierre de una vela, entra en la apertura siguiente y paga comisiones y deslizamiento,
+la prueba se acerca a lo que permitían los precios. Todo lo que ocurre dentro de una vela es una conjetura. Un script que conoce el futuro o que opera con
+velas Heikin Ashi obtiene resultados que nadie habría podido tener.
+
+Tomamos las reglas de la documentación de TradingView, las reconstruimos y las contrastamos con precios más finos.
+
+<Key items={[
+  [`${signed(hour)}`, `puntos del NQ por operación para una moneda al aire con trailing stop, en velas de una hora y con las reglas por defecto`],
+  [`${hourly[0].right}%`, `de las veces, el simulador acertó la salida cuando el stop y el objetivo estaban en la misma vela de una hora`],
+  [`${d.vanish.high.futures[1]}%`, 'de las rupturas vistas durante una vela de una hora en el NQ y el ES habían desaparecido al cierre'],
+]} />
+
+## Qué ve el simulador de estrategias
+
+Una vela terminada contiene cuatro precios. El simulador (Strategy Tester) no sabe en qué orden se marcaron el máximo y el mínimo, así que sigue una regla. Si la
+apertura está más cerca del máximo, el precio fue primero al máximo y después al mínimo. Si no, fue primero al mínimo. Entre esos cuatro puntos
+el precio se mueve en línea recta, y todos los precios del camino cuentan como negociados.
+
+Para una entrada en la apertura, esto no cambia nada. Para stops, objetivos y trailing stops, decide el resultado.
+
+## Una moneda al aire que gana dinero
+
+A cada hora en punto compramos y vendimos un contrato del NQ y pusimos a las dos operaciones un trailing stop de {nq.distance} puntos. La media de las dos es lo que
+obtiene quien lanza una moneda. Antes de costos eso es cero, así que todo lo que la prueba muestre por encima es error suyo.
+
+<Table head={['Precios dentro de la hora', 'NQ, puntos', 'ES, puntos', 'Bitcoin, US$']} num={[1, 2, 3]} rows={[
+  ['Por defecto, 4 precios', at('NQ', 60), at('ES', 60), at('BTC', 60)],
+  ['Velas de 10 minutos', at('NQ', 10), at('ES', 10), at('BTC', 10)],
+  ['Velas de 5 minutos', at('NQ', 5), at('ES', 5), at('BTC', 5)],
+  ['Velas de 1 minuto', '', '', at('BTC', 1)],
+]} />
+
+Los trailing stops son de {nq.distance} puntos en el NQ, {d.coin.ES.distance} en el ES y US${d.coin.BTC.distance} en Bitcoin. Cada columna contiene las mismas operaciones en todas las filas; en el NQ son {big(nq.trades)}. En velas de una hora,
+la moneda ganó ahí {f.point(hour)} puntos por operación, o US${Math.round(hour * 20)} con un contrato. Cuanto más finos son los precios, menos queda, y con velas de un minuto en Bitcoin
+ya no queda casi nada.
+
+La culpa es de la línea recta. En su camino del mínimo al máximo el precio nunca retrocede, así que el trailing stop lo sigue hasta
+arriba y vende {nq.distance} puntos más abajo. El precio real retrocede muchas veces, y el stop salta pronto. La vela típica de una hora en el NQ medía {Math.round(nq.candle)} puntos, seis veces la
+distancia del stop.
+
+La fila de las velas de 10 minutos es lo que TradingView usa en un gráfico de una hora si usted sube a High el detalle de las barras (bar detalization), para lo que hace falta un plan Premium.
+Reduce el error a la mitad y no lo elimina.
+
+## Stop y objetivo en la misma vela
+
+Si una sola vela alcanza el stop y el objetivo, el simulador tiene que elegir. Buscamos en los precios de cinco minutos cuál de los dos llegó primero.
+
+<Table head={['Stop y objetivo, puntos del NQ', 'Los dos, 1 hora', 'El simulador acierta', 'Los dos, 15 min', 'El simulador acierta']} num={[1, 2, 3, 4]}
+  rows={hourly.map((b, i) => [`${b.stop} / ${b.target}`, `${b.both}%`, `${b.right}%`, `${quarter[i].both}%`, `${quarter[i].right}%`])} />
+
+Con un stop de {hourly[0].stop} puntos en un gráfico de una hora, casi una de cada dos operaciones tenía los dos niveles en su primera vela, y el simulador eligió bien en {hourly[0].right} de
+cada 100 de esos casos. Anotar siempre una pérdida habría sido lo correcto en {hourly[0].stopped}.
+
+El remedio es la distancia. Con un stop de {quarter[2].stop} puntos en velas de 15 minutos, solo {quarter[2].both} operación de cada 100 tenía los dos niveles en su primera vela.
+
+## Repintado: el inofensivo y el otro
+
+TradingView llama repintado (repainting) a que un script se comporte de una manera en las velas antiguas y de otra en las que están en vivo, y calcula que eso les ocurre a más del 95% de todos los indicadores. Casi siempre es algo normal. Un
+RSI se mueve con cada tick hasta que su vela cierra, y en el gráfico queda solo el último valor.
+
+Lo que esto supone para una señal se puede contar. Leímos tres señales cada cinco minutos mientras una vela de una hora todavía se estaba formando, y una vez más a su cierre.
+
+<Table head={['Señal en velas de una hora', 'Desaparecida al cierre, NQ y ES', 'Desaparecida al cierre, Bitcoin']} num={[1, 2]} rows={[
+  ['La EMA 9 cruza la EMA 21', `${d.vanish.cross.futures[1]}%`, `${d.vanish.cross.BTC[1]}%`],
+  ['El RSI(14) vuelve por encima de 30 o por debajo de 70', `${d.vanish.rsi.futures[1]}%`, `${d.vanish.rsi.BTC[1]}%`],
+  ['El precio sale del rango de 20 velas', `${d.vanish.high.futures[1]}%`, `${d.vanish.high.BTC[1]}%`],
+]} />
+
+Una estrategia con los ajustes por defecto actúa al cierre, así que su backtest contiene solo las señales que se quedaron. Si usted hace caso a la flecha mientras la vela
+sigue abierta, se lleva también el otro tercio. Ponga la alerta en «Once Per Bar Close» (una vez por cierre de barra) y las dos cosas coincidirán.
+
+El ajuste que conviene evitar es `calc_on_every_tick`. Permite que una estrategia opere dentro de las velas en vivo. Al recargar, esas mismas velas cuentan como
+terminadas, los ticks que tenían dentro ya no están, y las operaciones pueden salir distintas.
+
+## Scripts que conocen el futuro
+
+Dos errores producen las curvas que se ven demasiado bien. A cada uno le dimos una regla sencilla y la operamos dos veces, una con el error y otra sin él.
+
+<Table head={['Regla', 'Mercado', 'Operaciones', 'Ganadas', 'Puntos por operación']} num={[2, 3, 4]} rows={[
+  ['Hora por encima de su media, conocida antes de tiempo', 'NQ', ...side(d.leak.NQ.knows)],
+  ['La misma, conocida al cierre', 'NQ', ...side(d.leak.NQ.honest)],
+  ['Hora por encima de su media, conocida antes de tiempo', 'ES', ...side(d.leak.ES.knows)],
+  ['La misma, conocida al cierre', 'ES', ...side(d.leak.ES.honest)],
+  ['Color de Heikin Ashi, con sus propios precios', 'NQ', ...side(d.heikin.NQ.made)],
+  ['La misma regla, con precios reales', 'NQ', ...side(d.heikin.NQ.real)],
+  ['Color de Heikin Ashi, con sus propios precios', 'ES', ...side(d.heikin.ES.made)],
+  ['La misma regla, con precios reales', 'ES', ...side(d.heikin.ES.real)],
+]} />
+
+**La temporalidad mayor.** La primera regla corre en velas de cinco minutos y está en largo mientras el cierre de la hora queda por encima de su media de 20 horas. Si el script pide
+la hora con `barmerge.lookahead_on` y sin el desplazamiento `[1]`, recibe el cierre de la hora al comienzo de esa misma hora. Entonces gana {d.leak.NQ.knows.won} operaciones de cada 100 en el NQ. Si el
+cierre se conoce solo cuando la hora ha terminado, gana {d.leak.NQ.honest.won} y pierde dinero. TradingView no permite publicar scripts así. Eso no ayuda
+con los que circulan en privado.
+
+**Heikin Ashi.** Estas velas son promedios. En un gráfico así, el simulador ejecuta por defecto las órdenes a los precios promediados, a los que nunca operó nadie. Ir en largo cuando la vela de 15 minutos gira al alza y en corto cuando gira a la baja ganó {f.point(d.heikin.NQ.made.mean)} puntos por operación en
+el NQ. A los precios reales de apertura de las mismas velas perdió {f.point(Math.abs(d.heikin.NQ.real.mean))}. En las propiedades, ponga el modo Heikin Ashi en «Standard bars».
+
+## Los costos son cero hasta que usted los introduce
+
+La comisión y el deslizamiento son cero por defecto. En un contrato del NQ, US$4,50 de ida y vuelta y un tick por lado suman US${f.n(d.cost.NQ, 2)}. Una estrategia
+con 500 operaciones debe US${big(500 * d.cost.NQ)} que su curva no muestra.
+
+Las órdenes limitadas también reciben un trato amable. Cuentan como ejecutadas en cuanto el precio las toca, aunque en el mercado había otros en la cola antes que usted. En las
+propiedades hay una opción que exige un tick más allá.
+
+## Cómo revisar una estrategia de TradingView
+
+1. **Abra sus propiedades.** Busque la comisión, el deslizamiento, la ejecución de las órdenes limitadas y el tipo de gráfico.
+2. **Mire las salidas.** Con un trailing stop, o con un stop más pequeño que una vela típica, repita la prueba en una temporalidad menor o con el detalle en High. Un resultado que se desmorona se fabricó dentro de las velas.
+3. **Busque en el código.** `lookahead_on` sin `[1]`, `calc_on_every_tick`, `calc_on_order_fills` y `process_orders_on_close` necesitan, cada uno, un motivo.
+4. **Exporte dos veces la lista de operaciones,** con una o dos semanas de diferencia. Las operaciones antiguas que se han movido o han desaparecido fueron reescritas. Solo las primeras de todas pueden cambiar por sí solas, porque el historial del gráfico empieza más tarde cada día. Esto sirve también para scripts con el código oculto.
+5. **Mire el porcentaje de aciertos junto a la duración de las operaciones.** Quien acierta la vela siguiente nueve de cada diez veces ya la ha visto.
+6. **Cuente desde hoy.** El pasado ya se conocía cuando se eligió la estrategia. Las operaciones que llegan después de la primera exportación, no. Cuánto vale un buen pasado según los intentos que hubo detrás es el tema del artículo sobre el [ratio de Sharpe deflactado](/es/blog/deflated-sharpe-ratio/).
+
+## Lo que no probamos
+
+Reconstruimos las reglas a partir de la documentación y no hicimos estas operaciones dentro de TradingView, cuyos precios vienen de otra fuente. Los
+futuros cubren diez semanas, así que las filas honestas de la última tabla dicen poco sobre si esas dos reglas sirven de algo. El tamaño de los errores es otro asunto, porque cada par contiene las mismas señales.
+
+[Luft](/es/luft/) lee una lista de operaciones exportada y busca estos rastros, desde precios a los que nadie operó hasta entradas que conocían la vela siguiente. Lo probamos con {big(d.detector.honest)} listas honestas hechas
+por nosotros, y en ninguna denunció un rastro así.

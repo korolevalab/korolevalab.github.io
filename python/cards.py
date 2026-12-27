@@ -3,7 +3,7 @@
     uv run --with playwright --with pillow python python/cards.py
 
 Needs a Chromium for Playwright (`playwright install chromium`), or the path of one in CHROMIUM.
-A new post gets its card here too: the title and the topic are read from its head.
+A new post gets its card here too, in every language it stands in: the title and the topic are read from its head.
 """
 import asyncio
 import os
@@ -34,19 +34,32 @@ TRANSLATED = {
         "gotha": ("Cada nombre lleva a alguna parte", "Gotha, OSINT y due diligence"),
         "luft": ("Casi todo es ruido", "Luft, una mesa de riesgo para traders"),
         "setups": ("32 setups famosos fueron a juicio. Ninguno sobrevivió", "Luft"),
+        "blog": ("Notas del laboratorio", "Blog"),
+        "calendar": ("Calendario económico 2027 con las fechas de la Fed y del IPC", "Fechas de 2027"),
     },
     "pt-br": {
         "home": ("Veja o tabuleiro inteiro", "Inteligência para pessoas e mercados"),
         "gotha": ("Todo nome leva a algum lugar", "Gotha, OSINT e due diligence"),
         "luft": ("Quase tudo é ruído", "Luft, uma mesa de risco para traders"),
         "setups": ("32 setups famosos foram a julgamento. Nenhum sobreviveu", "Luft"),
+        "blog": ("Notas do laboratório", "Blog"),
+        "calendar": ("Calendário econômico 2027 com as datas do Fed e do CPI", "Datas de 2027"),
     },
     "de": {
         "home": ("Das ganze Brett im Blick", "Klarheit über Menschen und Märkte"),
         "gotha": ("Jeder Name führt irgendwohin", "Gotha, OSINT und Due Diligence"),
         "luft": ("Das meiste ist Rauschen", "Luft, ein Risk Desk für Futures-Trader"),
         "setups": ("32 berühmte Setups standen vor Gericht. Keines kam durch", "Luft"),
+        "blog": ("Notizen aus dem Labor", "Blog"),
+        "calendar": ("Wirtschaftskalender 2027 mit den Terminen von Fed und CPI", "Termine 2027"),
     },
+}
+
+# The topics of the posts, as src/i18n names them.
+TOPICS = {
+    "es": {"Due diligence": "Due diligence", "Trading risk": "Riesgo de trading", "Testing strategies": "Estrategias a prueba"},
+    "pt-br": {"Due diligence": "Due diligence", "Trading risk": "Risco no trading", "Testing strategies": "Teste de estratégias"},
+    "de": {"Due diligence": "Due Diligence", "Trading risk": "Risiko im Trading", "Testing strategies": "Strategien im Test"},
 }
 
 
@@ -76,9 +89,10 @@ def card(title, label):
 
 async def main():
     cards = dict(CARDS)
-    for post in (ROOT / "src/content/blog").glob("*.mdx"):
-        head = post.read_text().split("---")[1]
-        cards[post.stem] = tuple(re.search(rf'^{k}: "(.+)"$', head, re.M)[1] for k in ("title", "topic"))
+    for post in (ROOT / "src/content/blog").rglob("*.mdx"):
+        head, lang = post.read_text().split("---")[1], post.parent.name
+        title, topic = (re.search(rf'^{k}: "(.+)"$', head, re.M)[1].replace('\\"', '"') for k in ("title", "topic"))
+        cards[post.stem if lang == "blog" else f"{lang}/{post.stem}"] = (title, TOPICS[lang][topic] if lang in TOPICS else topic)
     for lang, pages in TRANSLATED.items():
         cards |= {f"{lang}/{name}": words for name, words in pages.items()}
         (PUBLIC / "og" / lang).mkdir(parents=True, exist_ok=True)

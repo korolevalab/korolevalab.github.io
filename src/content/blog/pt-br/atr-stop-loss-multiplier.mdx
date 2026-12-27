@@ -1,0 +1,141 @@
+---
+title: "Multiplicador de ATR no stop loss: quantas vezes 1,5 ATR, 2 ATR e 3 ATR são atingidos"
+search: "Stop loss por ATR: qual multiplicador usar"
+summary: "O ruído atinge um stop de 2 ATR em 9 de cada 100 operações de 3 candles e em 65 de cada 100 de 48 candles. Os números de 32 gráficos, e o que a hora do dia muda."
+topic: "Trading risk"
+date: "2026-12-25"
+sources:
+  - "Preços: candles de cinco minutos, 15 minutos, uma hora e um dia de oito mercados. Futuros (NQ, ES, CL, GC, ZN) do Yahoo Finance; Bitcoin, Ether e Solana da Binance; todos até 24 de dezembro de 2026. Calculado para este post."
+  - "Wilder, J. W. (1978). <i>New Concepts in Technical Trading Systems</i>. Trend Research. O livro que apresentou o ATR."
+  - "StockCharts. <i>Average True Range (ATR)</i>. A definição de Wilder e a sua suavização. <a href=\"https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/average-true-range-atr-and-average-true-range-percent-atrp\">chartschool.stockcharts.com</a>"
+  - "TradingView. <i>Average True Range (ATR)</i>. O período e a suavização padrão nos seus gráficos. <a href=\"https://www.tradingview.com/support/solutions/43000501823-average-true-range-atr/\">tradingview.com</a>"
+  - "Guias com os multiplicadores habituais: <a href=\"https://www.daytrading.com/calculators/atr-stop-loss\">DayTrading.com</a>, <a href=\"https://www.quantvps.com/blog/atr-stop-loss\">QuantVPS</a>, <a href=\"https://crosstrade.io/learn/risk-management/stop-loss-placement\">CrossTrade</a>. Lidos em 25 de dezembro de 2026."
+---
+
+import Bars from '../../../components/Bars.astro';
+import Eq from '../../../components/Eq.astro';
+import Figure from '../../../components/Figure.astro';
+import Key from '../../../components/Key.astro';
+import Table from '../../../components/Table.astro';
+import { formats } from '../../../lib/format';
+import d from '../../../generated/atr-stop.json';
+
+{/* Every number computed for this post comes from python/atr_stop.py. */}
+
+export const f = formats('pt-br');
+export const hit = (m, k, of = d.hits) => of[d.held.indexOf(k)][d.times.indexOf(m)];
+export const quarter = (k) => f.n(d.quarter[d.held.indexOf(k)][0], 1);
+export const span = (k) => d.quarter_span.map((x) => f.n(x[d.held.indexOf(k)], 1)).join(' a ');
+export const nq = d.time.NQ;
+export const es = d.time.ES;
+export const at = (m, time) => m.rows.find((r) => r[0] === time);
+export const picked = ['0:00', '3:00', '6:30', '8:30', '9:00', '9:30', '10:00', '11:00', '12:30', '14:00', '15:00', '18:00', '20:00', '22:30'];
+export const lasts = { 3: '15 minutos', 6: '30 minutos', 12: '1 hora', 24: '2 horas', 48: '4 horas' };
+export const names = { NQ: 'Nasdaq 100 (NQ)', ES: 'S&amp;P 500 (ES)', CL: 'Petróleo (CL)', GC: 'Ouro (GC)' };
+
+O ruído atinge um stop de 2 ATR em {hit(2, 3)} de cada 100 operações mantidas por três candles, em {hit(2, 12)} de cada 100 mantidas por doze e em {hit(2, 48)} de cada 100
+mantidas por 48. O multiplicador depende, portanto, de quanto tempo você fica na operação. Para um stop que o ruído alcance uma vez em cada quatro, use
+cerca de {quarter(3)} ATR para três candles, {quarter(6)} para seis, {quarter(12)} para doze e {quarter(24)} para 24.
+
+Nos gráficos intraday de futuros, a hora importa tanto quanto isso. No NQ, o mesmo stop de 2 ATR foi atingido em até uma hora em {at(nq, '9:00')[1]} de cada 100 entradas
+feitas entre 9h e 9h30 e em {at(nq, '11:00')[1]} de cada 100 entre 11h e 11h30. Nenhum multiplicador corrige isso, porque o ATR só conhece os candles que já passaram.
+
+<Key items={[
+  [`${hit(2, 3)} em 100`, 'stops de 2 ATR atingidos em até 3 candles'],
+  [`${hit(2, 12)} em 100`, 'em até 12 candles'],
+  [`${hit(2, 48)} em 100`, 'em até 48 candles'],
+]} />
+
+## Com que frequência um stop de 1 ATR, de 1,5, de 2 ou de 3 é atingido
+
+Usamos {d.charts} gráficos, oito mercados com candles de cinco minutos, 15 minutos, uma hora e um dia, {f.n(Math.floor(d.candles / 1000) * 1000)} candles ao todo. No
+fechamento de cada candle abrimos uma operação comprada e uma vendida, com o stop em um múltiplo do ATR(14). Essas operações não têm opinião nenhuma,
+então tudo o que atinge o stop delas é ruído.
+
+<Table head={['Duração em candles', '1 ATR', '1,5 ATR', '2 ATR', '3 ATR']} num={[1, 2, 3, 4]}
+  rows={d.held.map((k) => [String(k), ...[1, 1.5, 2, 3].map((m) => String(hit(m, k)))])} />
+
+Os números são stops atingidos a cada 100 operações, na média dos {d.charts} gráficos. Eles quase não dependem do mercado. Metade dos resultados de gráficos isolados fica
+a no máximo {f.point(d.typical)} ponto dessa média, e o stop de 2 ATR mantido por doze candles foi atingido em {hit(2, 12, d.low)} a {hit(2, 12, d.high)} de cada 100 operações, conforme o gráfico. Um
+preço feito de lançamentos de moeda dá {hit(2, 3, d.coin)}, {hit(2, 12, d.coin)} e {hit(2, 48, d.coin)} na coluna de 2 ATR.
+
+Os guias costumam recomendar de 1,5 a 2 ATR para day trade e de 2 a 3 para swing trade. Os três que lemos não dizem para quantos candles,
+e é isso que decide o resultado. Um day trade de duas horas em um gráfico de cinco minutos tem 24 candles pela frente. O ruído alcança o stop de 1,5 ATR
+dele em {hit(1.5, 24)} de cada 100 casos, e o de 2 ATR, em {hit(2, 24)}.
+
+## Qual multiplicador de ATR usar
+
+Decida primeiro quanto tempo a operação pode durar e com que frequência você aceita ser stopado pelo ruído. Depois leia o multiplicador na tabela.
+
+<Table head={['Duração em candles', 'No gráfico de 5 minutos', 'Atingido 1 vez em 4', 'Atingido 1 vez em 2']} num={[2, 3]}
+  rows={d.held.map((k, i) => [String(k), lasts[k], `${f.n(d.quarter[i][0], 1)} ATR`, `${f.n(d.quarter[i][1], 1)} ATR`])} />
+
+Para uma vez em cada quatro existe uma fórmula curta, que não se afasta mais de {d.rule_off}% da tabela:
+
+<Eq lines={['multiplicador = 0,75 × √candles', '12 candles: 0,75 × 3,46 = 2,6 ATR']} />
+
+A raiz quadrada significa que o dobro do multiplicador compra quatro vezes o tempo. Gráficos isolados se afastam da média. Para doze candles, eles
+pediram de {span(12)} ATR; para 48, de {span(48)}.
+
+Um stop mais longo exige uma posição menor. Sem isso, as chances melhoram, mas a perda cresce junto. Quem passa de 1,5 para 3 ATR e quer arriscar o mesmo
+dinheiro opera metade do tamanho.
+
+## O stop por ATR e a hora do dia
+
+A tabela acima é uma média de todas as horas. Em um gráfico intraday de futuros, isso esconde o maior dos erros. Em candles de cinco minutos, o ATR(14) tira metade do seu
+valor dos últimos 50 minutos, mais ou menos. Antes da abertura de Nova York ele viu uma manhã calma, e às 11h ainda se lembra da abertura.
+
+<Figure title="O mesmo stop de 2 ATR no NQ, por hora de entrada" sub="Stops atingidos em até uma hora a cada 100 entradas, gráfico de cinco minutos, hora de Nova York">
+  <Bars slot="chart" rows={nq.rows.map((r) => [r[0], r[1]])} named={{ '9:00': '9h', '11:00': '11h', '20:00': '20h' }} unit="em 100" ticks={['0:00', '6:00', '12:00', '18:00']} />
+  Entradas em cada fechamento de cinco minutos de {nq.days} pregões, de {f.date(nq.from)} a {f.date(nq.to)}, na compra e na venda. Faltam as entradas das 16h às 18h e depois das 23h, porque a maioria delas não tem uma hora completa de preços pela frente.
+</Figure>
+
+<Table head={['Entrada a partir de, Nova York', 'NQ, atingidos em 100', 'NQ, stop em pontos', 'ES, atingidos em 100', 'ES, stop em pontos']} num={[1, 2, 3, 4]}
+  rows={picked.map((t) => [t, String(at(nq, t)[1]), f.n(at(nq, t)[3]), String(at(es, t)[1]), f.n(at(es, t)[3], 1)])} />
+
+O stop é curto quando o perigo ainda está por vir e longo quando ele já passou. Entre 9h e 9h30, o stop de 2 ATR no NQ tem {f.n(at(nq, '9:00')[3])} pontos, e a
+abertura ainda não aconteceu. Às 11h ele tem {f.n(at(nq, '11:00')[3])} pontos, quase o dobro, e o mercado já está se acalmando.
+
+O petróleo e o ouro mostram o mesmo padrão: de {d.time.CL.atr[0]} a {d.time.CL.atr[1]} stops atingidos em 100 no petróleo e de {d.time.GC.atr[0]} a {d.time.GC.atr[1]} no ouro, conforme a meia hora.
+
+## Trocar o período do ATR ou a sessão não resolve
+
+- **Período.** Com o ATR(7), os stops atingidos no NQ foram de {nq.lengths[7][0]} a {nq.lengths[7][1]} em 100 ao longo do dia; com o ATR(14), de {nq.lengths[14][0]} a {nq.lengths[14][1]}; com o ATR(50), de {nq.lengths[50][0]} a {nq.lengths[50][1]}. Uma média mais longa é mais suave e ainda mais atrasada.
+- **Candles do overnight.** Um gráfico que mostra só o pregão regular tem um ATR maior depois da abertura, porque se lembra da sessão de ontem, e não da noite. Nas entradas do NQ das 9h35 às 9h55, ele era de {f.n(nq.session[0][3])} pontos em vez de {f.n(nq.session[0][1])}, e o stop de 2 ATR foi atingido em {nq.session[0][4]} de cada 100 casos em vez de {nq.session[0][2]}. Às 13h, os dois gráficos já concordam.
+
+O segundo ponto explica por que dois traders com os mesmos parâmetros podem ter stops diferentes. Se o seu parece errado na abertura, verifique primeiro
+se o gráfico inclui a noite.
+
+## Um stop tirado da mesma hora dos dias anteriores
+
+A próxima hora também pode ser avaliada pela mesma hora dos dias anteriores. Medimos quanto o
+preço oscilou na hora seguinte a cada horário de entrada, nos dias das duas semanas anteriores, e usamos uma parcela dessa média como stop.
+
+<Table head={['Atingidos em 100, por meia hora', '2 ATR', 'Mesma hora, dias anteriores']} num={[1, 2]}
+  rows={Object.keys(names).map((k) => [names[k], `${d.time[k].atr[0]} a ${d.time[k].atr[1]}`, `${d.time[k].hour[0]} a ${d.time[k].hour[1]}`])} />
+
+No dia inteiro, os dois stops são atingidos com a mesma frequência, {nq.share} em 100 no NQ. O segundo fica muito mais perto desse número em todas as horas. Com
+uns {nq.days} dias para cada meia hora, cerca de {nq.off} pontos para cima ou para baixo são acaso.
+
+Como regra para esses quatro mercados, um stop de 70% da amplitude média daquela hora foi atingido em {Math.min(...Object.values(d.time).map((x) => x.seventy[0]))} a {Math.max(...Object.values(d.time).map((x) => x.seventy[0]))} de cada 100 operações em até uma hora. A
+amplitude típica de cada hora no NQ e no ES está no nosso post sobre [o melhor horário para operar](/pt-br/blog/best-time-to-trade-nq-es-futures/).
+
+## Quanto custa um stop curto de ATR
+
+- **Operações que teriam voltado.** Dos stops de 1 ATR atingidos em até doze candles, {hit(1, 12, d.back)} em 100 eram de operações que estavam no lucro ao fim dos doze. Com 2 ATR foram {hit(2, 12, d.back)}; com 3 ATR, {hit(3, 12, d.back)}. A maioria das operações stopadas teria terminado no vermelho de qualquer jeito.
+- **Taxas.** Entrar e sair de uma operação no ES custa cerca de {f.n(d.cost.ES.points, 1)} ponto, com taxas típicas e um tick de slippage de cada lado. No gráfico de cinco minutos do ES, um ATR típico é de {f.n(d.cost.ES.atr, 1)} pontos, então os custos levam {f.point(d.cost.ES.share[0])}% do risco com um stop de 1 ATR e {f.point(d.cost.ES.share[2])}% com 2 ATR. No NQ são {Math.round(d.cost.NQ.share[0])}% e {Math.round(d.cost.NQ.share[2])}%.
+
+Nenhum desses números diz que um stop longo ganha mais. Ele é atingido menos vezes e perde mais a cada vez.
+
+## Como isso foi medido
+
+O ATR(14) usa a suavização de Wilder, o padrão no TradingView. Um stop conta como atingido quando um candle encosta nele. Nos futuros, os gráficos diários
+começam em 2000, os de uma hora cobrem dois anos, e os de cinco minutos, dois meses, contados a partir de {f.date(nq.from)} no caso das horas do dia. Nas criptomoedas, na mesma ordem, são os preços desde 2019, cinco anos e seis meses. Os {d.charts} gráficos não são
+independentes entre si, já que o NQ e o ES andam juntos e as mesmas semanas aparecem em vários tempos gráficos. Deixamos de fora {d.left_out} candles com um
+preço claramente errado.
+
+A parcela da amplitude na tabela dos quatro mercados foi ajustada nos mesmos dois meses em que foi testada, e o multiplicador com que ela é
+comparada também. Uma operação com vantagem de verdade seria stopada menos vezes do que essas. Com que frequência isso acontece com as suas, só as suas próprias operações podem mostrar.
+
+Estes são números sobre o passado, e não recomendação de compra ou venda. O [Luft](/pt-br/luft/) estima o ruído a partir das duas fontes, os últimos candles e a mesma hora
+dos dias anteriores. Quando se pediu um stop no ES atingido uma vez em cada quatro em até 15 minutos, os stops dele foram atingidos de 22% a 28% das vezes, conforme a hora. Com o ATR, foram de 9% a 49%.

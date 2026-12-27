@@ -1,0 +1,28 @@
+---
+import Facts from '../../components/Facts.astro';
+import PageHead from '../../components/PageHead.astro';
+import releases from '../../data/releases.json';
+import { at, fill, langPaths, words, type Lang } from '../../i18n';
+import Base from '../../layouts/Base.astro';
+import { formats } from '../../lib/format';
+import { breadcrumbs } from '../../lib/schema';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = words[lang].releases, f = formats(lang);
+const all = releases.map((r) => {
+  const id = `${r.name.toLowerCase()}-${r.version}`, w = lang === 'en' ? { lead: r.lead, added: r.added.map(([term, text]): [string, string] => [term, text]) } : t.words[id];
+  if (w?.added.length !== r.added.length) throw new Error(`src/i18n/${lang}.ts does not have the ${r.added.length} news of ${id} from src/data/releases.json`);
+  return { ...r, id, lead: w.lead, added: w.added };
+});
+---
+<Base title={t.title} description={t.description} ld={[breadcrumbs([[t.h1, '/releases/']], lang)]}>
+  <PageHead title={t.h1} lead={t.lead} />
+  <div class="wrap papers">
+    {all.map((r) => (
+      <section class="release" id={r.id}>
+        <div><h2>{r.name} {r.version}</h2><p><time datetime={r.date}>{f.date(r.date)}</time></p><p><a href={at(lang, r.page)}>{fill(t.about, { name: r.name })}</a></p></div>
+        <div><p class="lead">{r.lead}</p><Facts items={r.added} /></div>
+      </section>))}
+  </div>
+</Base>

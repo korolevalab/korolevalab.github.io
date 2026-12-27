@@ -1,0 +1,182 @@
+---
+title: "Wie die Deflated Sharpe Ratio einen Backtest um die Zahl der Versuche korrigiert"
+search: "Deflated Sharpe Ratio mit Python-Code"
+summary: "Die beste von hundert Strategien ohne Vorteil zeigt über fünf Jahre eine Sharpe Ratio über 1. Die Deflated Sharpe Ratio korrigiert einen Backtest um diese Suche."
+topic: "Testing strategies"
+date: "2026-12-25"
+sources:
+  - "Bailey, D. H. und López de Prado, M. (2012). The Sharpe ratio efficient frontier. <i>Journal of Risk</i>, 15(2), 3–44. <a href=\"https://doi.org/10.21314/JOR.2012.255\">doi:10.21314/JOR.2012.255</a>"
+  - "Bailey, D. H. und López de Prado, M. (2014). The deflated Sharpe ratio: correcting for selection bias, backtest overfitting and non-normality. <i>Journal of Portfolio Management</i>, 40(5), 94–107. <a href=\"https://doi.org/10.3905/jpm.2014.40.5.094\">doi:10.3905/jpm.2014.40.5.094</a>"
+  - "Bailey, D. H., Borwein, J. M., López de Prado, M. und Zhu, Q. J. (2017). The probability of backtest overfitting. <i>Journal of Computational Finance</i>, 20(4). <a href=\"https://doi.org/10.21314/JCF.2016.322\">doi:10.21314/JCF.2016.322</a>"
+  - "Harvey, C. R., Liu, Y. und Zhu, H. (2016). … and the cross-section of expected returns. <i>Review of Financial Studies</i>, 29(1), 5–68. <a href=\"https://doi.org/10.1093/rfs/hhv059\">doi:10.1093/rfs/hhv059</a>"
+  - "López de Prado, M. und Lewis, M. J. (2019). Detection of false investment strategies using unsupervised learning methods. <i>Quantitative Finance</i>, 19(9), 1555–1565. <a href=\"https://doi.org/10.1080/14697688.2019.1622311\">doi:10.1080/14697688.2019.1622311</a>"
+  - "McLean, R. D. und Pontiff, J. (2016). Does academic research destroy stock return predictability? <i>Journal of Finance</i>, 71(1), 5–32. <a href=\"https://doi.org/10.1111/jofi.12365\">doi:10.1111/jofi.12365</a>"
+  - "Mertens, E. (2002). Comments on variance of the IID estimator in Lo (2002). Arbeitspapier, Universität Basel."
+---
+
+import Eq from '../../../components/Eq.astro';
+import Figure from '../../../components/Figure.astro';
+import Key from '../../../components/Key.astro';
+import Table from '../../../components/Table.astro';
+import { formats, relabel } from '../../../lib/format';
+import d from '../../../generated/deflated-sharpe.json';
+import bestOfN from '../../../generated/deflated-sharpe-best-of-n.svg?raw';
+import curve from '../../../generated/deflated-sharpe-curve.svg?raw';
+
+{/* Every number computed for this post comes from python/build_data.py: run `npm run data` after changing it. */}
+
+export const f = formats('de');
+export const days = (text) => f.n(Number(text.replace(',', '')));
+export const cell = (text) => f.point(text).replace(' years', ' Jahre').replace(' year', ' Jahr').replace('above', 'über').replace('%', '\u00a0%');
+export const drawnBest = relabel(bestOfN, {
+  'Best annualised Sharpe ratio against Number of strategies tried (log scale)': 'Beste annualisierte Sharpe Ratio nach der Zahl der ausprobierten Strategien (logarithmisch)',
+  '0.5': '0,5', '1.0': '1,0', '1.5': '1,5', '1,000': '1.000', 'Number of strategies tried (log scale)': 'Zahl der ausprobierten Strategien (logarithmisch)', 'Best annualised Sharpe ratio': 'Beste annualisierte Sharpe Ratio',
+  Formula: 'Formel', '1.13 for 100 tries': '1,13 bei 100 Versuchen',
+});
+export const drawnCurve = relabel(curve, {
+  'Deflated Sharpe ratio against Number of independent trials N (log scale)': 'Deflated Sharpe Ratio nach der Zahl der unabhängigen Versuche N (logarithmisch)',
+  '0.6': '0,6', '0.7': '0,7', '0.8': '0,8', '0.9': '0,9', '1.0': '1,0', '1,000': '1.000', 'Number of independent trials N (log scale)': 'Zahl der unabhängigen Versuche N (logarithmisch)', 'Deflated Sharpe ratio': 'Deflated Sharpe Ratio',
+  '95% bar': 'Hürde bei 95\u00a0%', 'below 95% from N = 47': 'unter 95\u00a0% ab N = 47', '0.900 at N = 100': '0,900 bei N = 100',
+});
+
+Ein Backtest wird meist so vorgestellt, als wäre er der einzige gewesen. In der Praxis probiert man Rückblickzeiträume, Anlageuniversen, Schwellenwerte
+und Haltedauern durch, behält die Version, die am besten aussieht, und nennt deren Sharpe Ratio. Die Zahl auf der Folie ist das
+Maximum vieler Schätzungen, und das Maximum vieler verrauschter Schätzungen ist nach oben verzerrt, selbst wenn keine der Strategien
+einen Vorteil hat.
+
+Bailey und López de Prado (2014) haben daraus einen Test gemacht. Ihre Deflated Sharpe Ratio stellt eine einzige Frage: Wie wahrscheinlich ist es, dass
+die wahre Sharpe Ratio über dem liegt, was allein die Suche hervorbringen würde, wenn man weiß, wie viele Strategien ausprobiert wurden, wie lang der
+Track Record ist und wie weit seine Renditen von der Normalverteilung abweichen? Dieser Beitrag geht die Teile der Frage mit Zahlen durch, die Sie
+nachrechnen können. Der Python-Code ist dabei.
+
+## Die beste von hundert Strategien, die nichts können
+
+Nehmen Sie Strategien, deren Tagesrenditen reines Rauschen sind, mit einem Mittelwert von null und damit einer wahren Sharpe Ratio von null. Messen Sie
+jede über {d.years} Jahre mit Tagesdaten ({days(d.days)} Handelstage) und behalten Sie die beste. Wir haben das für jede Anzahl von Strategien 400-mal
+simuliert. Die beste annualisierte Sharpe Ratio wächst schnell mit der Zahl der Versuche: etwa {f.point(d.sim[10])} bei zehn Strategien,
+{f.point(d.sim[100])} bei hundert und {f.point(d.sim[1000])} bei tausend.
+
+<Figure title="Die beste von N Strategien aus reinem Rauschen" sub={`Mittelwert der besten annualisierten Sharpe Ratio, ${d.years} Jahre mit Tagesrenditen, wahre Sharpe Ratio null`} svg={drawnBest}>
+  Die Linie ist die Formel für das erwartete Maximum weiter unten, jeder Punkt steht für 400 simulierte Suchen. Für diesen Beitrag berechnet.
+</Figure>
+
+Das Wachstum folgt aus der Extremwertstatistik. Streuen N Schätzungen der Sharpe Ratio mit der Varianz V um einen wahren Wert von null, ist ihr
+erwartetes Maximum näherungsweise
+
+<Eq lines={["E[max SR] ≈ √V · ( (1 − γ) · Φ⁻¹(1 − 1/N) + γ · Φ⁻¹(1 − 1/(N·e)) )"]} />
+
+Dabei ist Φ⁻¹ die Umkehrfunktion der Verteilungsfunktion der Standardnormalverteilung, e die Eulersche Zahl und γ ≈ 0,5772 die
+Euler-Mascheroni-Konstante. Für Rauschen, das über T Perioden gemessen wird, liegt die Varianz einer geschätzten Sharpe Ratio nahe bei 1/T pro Periode. Bei
+{d.years} Jahren mit Tagesdaten sind das annualisiert {f.point(d.variance)}. Die Formel ergibt dann {f.point(d.formula[100])} für hundert
+Versuche, und über alle Punkte der Grafik hinweg weicht sie höchstens {f.point(d.gap)} von der Simulation ab.
+
+Eine annualisierte Sharpe Ratio von etwa 1 über fünf Jahre gilt gewöhnlich als gutes Ergebnis. So viel ist aber schon zu erwarten, wenn man
+fünfzig Strategien ohne jeden Vorteil durchsucht ({f.point(d.formula[50])} nach der Formel).
+
+Echte Kurse zeigen dasselbe Bild. In [einem Test von 792 Lehrbuchregeln an zwölf Coins](https://modelsofmind.com/blog/2026/ai-crypto-trading/#the-backtest-that-flatters)
+hatten die zwanzig besten Regeln der Jahre 2021–2023 in diesen Jahren eine durchschnittliche Sharpe Ratio von 1,56 und danach von 0,19.
+
+## Wie weit man einer einzelnen Sharpe Ratio trauen kann
+
+Die zweite Zutat ist die Unsicherheit einer einzelnen Schätzung. Eine Sharpe Ratio, die aus T Renditen geschätzt wird, hat einen Standardfehler,
+der mit √T schrumpft und wächst, wenn die Renditen schief verteilt sind oder Fat Tails haben. Bailey und López de Prado (2012) nahmen die asymptotische
+Verteilung, die Mertens (2002) für nicht normalverteilte Renditen hergeleitet hat, und definierten damit die Probabilistic Sharpe Ratio, die Wahrscheinlichkeit,
+dass die wahre Sharpe Ratio einen Vergleichswert SR* übertrifft:
+
+<Eq lines={["PSR(SR*) = Φ( (SR − SR*) · √(T − 1) / √(1 − γ₃·SR + (γ₄ − 1)/4 · SR²) )"]} />
+
+SR ist hier die geschätzte Sharpe Ratio pro Periode (nicht annualisiert), γ₃ die Schiefe und γ₄ die Kurtosis der Renditen
+(3 bei einer Normalverteilung). Negative Schiefe und Fat Tails vergrößern den Nenner und senken die Wahrscheinlichkeit.
+
+Die Tabelle hält die annualisierte Sharpe Ratio bei 1,0 fest und fragt, wie wahrscheinlich der wahre Wert über null liegt. Am meisten zählt die Länge des
+Track Records. Fat Tails machen bei Monatsdaten etwas aus und bei Tagesdaten kaum, denn die Korrektur wächst mit
+der Sharpe Ratio pro Periode, und die ist bei Tagesrenditen klein.
+
+<Table head={['Track Record', 'Täglich, normal', 'Monatlich, normal', 'Monatlich, Schiefe −1, Kurtosis 6', 'Monatlich, Schiefe −2, Kurtosis 10']} rows={d.psrRows.map((row) => row.map(cell))} num={[1, 2, 3, 4]} />
+
+Fünf Jahre mit einer Sharpe Ratio von 1 sprechen stark gegen null. Die Schwierigkeit ist, dass null der falsche Maßstab ist, sobald
+gesucht wurde.
+
+## Deflated Sharpe Ratio: das erwartete Maximum statt null
+
+Die Deflated Sharpe Ratio fügt beide Teile zusammen. Sie ist die Probabilistic Sharpe Ratio, gemessen an dem Niveau, das allein
+die Suche erwarten lässt, also DSR = PSR(SR₀) mit SR₀ = E[max SR] für die Versuche, die tatsächlich gemacht wurden.
+
+Im Rechenbeispiel des Aufsatzes macht ein Forscher N = {d.example.n} unabhängige Versuche, deren annualisierte Sharpe Ratios eine Varianz
+von {f.point(d.example.variance)} haben. Der beste Versuch zeigt eine annualisierte Sharpe Ratio von {f.point(d.example.sr)} über {days(d.example.days)} Tageswerte, mit
+Schiefe {d.example.skew} und Kurtosis {d.example.kurt}. Gegen null gemessen liegt seine Probabilistic Sharpe Ratio {cell(d.example.psr)}. Das erwartete Maximum
+der Suche, SR₀, beträgt {f.point(d.example.sr0)} pro Tag oder annualisiert {f.point(d.example.sr0Annual)}, und die Deflated Sharpe Ratio ist {f.point(d.example.dsr)}.
+
+<Key items={[
+  [f.point(d.example.sr), `ausgewiesene annualisierte Sharpe Ratio, die beste aus ${d.example.n} Versuchen`],
+  [f.point(d.example.sr0Annual), 'annualisierte Sharpe Ratio, die allein die Suche erwarten lässt'],
+  [cell(d.example.dsrPct), 'Wahrscheinlichkeit für Können nach der Korrektur, weniger als die üblichen 95\u00a0%'],
+]} />
+
+Dieselbe Strategie mit demselben Track Record nimmt die Hürde von 95&nbsp;%, solange die Suche klein ist, und scheitert, sobald sie groß wird. Die Grafik
+zeigt, wie sich die Deflated Sharpe Ratio verändert, wenn die Zahl der Versuche wächst und alles andere gleich bleibt.
+
+<Figure title="Derselbe Backtest, je länger gesucht wurde" sub={`Annualisierte SR ${f.point(d.example.sr)}, ${days(d.example.days)} Tageswerte, Schiefe ${d.example.skew}, Kurtosis ${d.example.kurt}, Varianz der SR aller Versuche ${f.point(d.example.variance)}`} svg={drawnCurve}>
+  Für diesen Beitrag aus den Formeln oben berechnet, mit den Werten aus dem Beispiel des Aufsatzes. Die gestrichelte Linie liegt bei 0,95.
+</Figure>
+
+## Die Deflated Sharpe Ratio in Python berechnen
+
+Für die ganze Methode genügen drei Funktionen und die Standardbibliothek. Die letzte Zeile rechnet das Beispiel des Aufsatzes nach.
+
+```python
+from math import e, sqrt
+from statistics import NormalDist
+
+N01 = NormalDist()
+EULER_GAMMA = 0.5772156649015329
+
+
+# Wahrscheinlichkeit, dass die wahre Sharpe Ratio über sr_star liegt. Alle Sharpe Ratios pro Periode.
+def psr(sr, sr_star, t, skew=0.0, kurt=3.0):
+    return N01.cdf((sr - sr_star) * sqrt(t - 1) / sqrt(1 - skew * sr + (kurt - 1) / 4 * sr**2))
+
+
+# Erwartete beste Sharpe Ratio aus n Versuchen ohne Können; var_sr ist die Varianz über die Versuche.
+def expected_max_sr(n, var_sr):
+    return sqrt(var_sr) * ((1 - EULER_GAMMA) * N01.inv_cdf(1 - 1 / n)
+                           + EULER_GAMMA * N01.inv_cdf(1 - 1 / (n * e)))
+
+
+def dsr(sr, t, n, var_sr, skew=0.0, kurt=3.0):
+    return psr(sr, expected_max_sr(n, var_sr), t, skew, kurt)
+
+
+print(dsr(2.5 / sqrt(250), t=1250, n=100, var_sr=0.5 / 250, skew=-3, kurt=10))  # 0.9004
+```
+
+## Wie man N und V bestimmt
+
+Der Test braucht zwei Angaben, die nur kennt, wer selbst gesucht hat. N ist die Zahl der unabhängigen Konfigurationen, die geprüft wurden, einschließlich jeder
+verworfenen Variante, jedes getesteten Universums und jedes Punkts einer Parametersuche. Versuche, die sich nur durch einen etwas anderen
+Rückblickzeitraum unterscheiden, sind stark korreliert und zählen jeweils weniger als einer. López de Prado und Lewis (2019) schätzen die
+effektive Zahl der Versuche, indem sie deren Renditereihen zu Clustern zusammenfassen und die Cluster zählen.
+
+V ist die Varianz der Sharpe Ratios über diese Versuche, und zwar gemessen, nicht angenommen. Um sie zu messen, braucht man Aufzeichnungen von
+jedem Backtest, und darin liegt der praktische Kern der Methode: Das Protokoll der Versuche gehört zum Ergebnis. Wer nur
+die Gewinner aufhebt, kann die eigene Deflated Sharpe Ratio nicht berechnen.
+
+## Wenn die Renditen aller Versuche vorliegen
+
+Der Deflated Sharpe Ratio genügen wenige Kennzahlen. Sind die Renditen aller Versuche aufbewahrt worden, ist eine direktere Prüfung
+möglich. Bailey, Borwein, López de Prado und Zhu (2017) zerlegen die Historie in Blöcke, wiederholen die Auswahl für jede
+Möglichkeit, die Hälfte der Blöcke herauszugreifen, und zählen, wie oft der Sieger dieser Hälfte auf der anderen unter dem Median der Versuche landet.
+Dieser Anteil ist die Wahrscheinlichkeit, dass der Backtest überangepasst ist (Probability of Backtest Overfitting). Bei einer Suche in reinem Rauschen beträgt er
+im Schnitt die Hälfte. Ein Auswahlverfahren, das etwas Echtes findet, drückt ihn in Richtung null.
+
+[Luft](/de/luft/) schützt sich auf eine andere Weise vor demselben Problem: Ein späterer Teil der Historie bleibt versiegelt, und eine Strategie darf ihm nur eine einzige Frage stellen. Die [Prüfung von 32 bekannten Trading-Setups](/de/luft/tested-setups/) zeigt, was eine Suche durch 1.234 Kombinationen ergibt, wenn man die Versuche mitzählt.
+
+## Was die Deflated Sharpe Ratio nicht erkennt
+
+Die Deflated Sharpe Ratio korrigiert die Auswahl und die Abweichung der Renditen von der Normalverteilung. Sie erkennt keinen Look-ahead-Bias, keinen
+Survivorship-Bias im Anlageuniversum und keine vergessenen Handelskosten, und eine Strategie mit einem dieser Probleme ist gescheitert, bevor
+die Statistik beginnt.
+
+Sie sagt auch nicht, ob ein Vorteil von Dauer ist. McLean und Pontiff (2016) verfolgten 97 veröffentlichte Signale zur Vorhersage von Renditen. Deren
+Renditen lagen außerhalb der Stichprobe 26&nbsp;% niedriger und nach der Veröffentlichung 58&nbsp;%. Harvey, Liu und Zhu (2016) zogen den Schluss für das ganze Fach:
+Wo schon Hunderte von Faktoren getestet wurden, sollte ein neuer eine t-Statistik von etwa 3,0 erreichen statt der üblichen 2,0.

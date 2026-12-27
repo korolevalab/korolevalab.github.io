@@ -1,0 +1,20 @@
+---
+import Schedule from '../../../layouts/Schedule.astro';
+import Table from '../../../components/Table.astro';
+import { fill, langPaths, words, type Lang } from '../../../i18n';
+import { weekday } from '../../../lib/dates';
+import { formats } from '../../../lib/format';
+import { S, word } from '../../../lib/schedules';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const { calendar: c } = words[lang], t = c.markets, f = formats(lang);
+const closed = S.nyse.filter((h) => h.status === 'Closed');
+const values = { closed: f.word(closed.length), Mondays: f.word(closed.filter((h) => weekday(h.date) === 1).length, true) };
+const urls = [S.sources.nyse, 'https://www.cboe.com/about/hours/us-options/'];
+---
+<Schedule slug="stock-market-holidays-2027" lead={t.lead} sources={t.sources.map((name, i): [string, string] => [name, urls[i]])}>
+  {t.before.map((p) => <p>{fill(p, values)}</p>)}
+  <Table head={t.head} rows={S.nyse.map((h) => [f.day(h.date), word(c.holidays, h.name), word(c.status, h.status)])} />
+  {t.after.map((p) => <p>{fill(p, values)}</p>)}
+</Schedule>

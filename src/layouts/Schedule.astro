@@ -1,29 +1,33 @@
 ---
 /** A schedule for the year: the article, its calendar file and the official pages it was read from. */
 import PageHead from '../components/PageHead.astro';
-import { longDate } from '../lib/dates';
+import { at, fill, langOf, words } from '../i18n';
+import { formats } from '../lib/format';
 import { breadcrumbs } from '../lib/schema';
 import { S, SCHEDULES, type ScheduleSlug } from '../lib/schedules';
 import Base from './Base.astro';
 
-interface Props { slug: ScheduleSlug; title: string; lead: string; sources: [name: string, url: string][] }
-const { slug, title, lead, sources } = Astro.props;
-const file = `/calendar/${slug}/${SCHEDULES.find((s) => s.slug === slug)!.file}.ics`;
+interface Props { slug: ScheduleSlug; lead: string; sources: [name: string, url: string][] }
+const { slug, lead, sources } = Astro.props;
+const lang = langOf(Astro.url.pathname), { calendar: t, blog } = words[lang];
+const { key, file: name } = SCHEDULES.find((s) => s.slug === slug)!, { title } = t[key];
+const file = `${at(lang, `/calendar/${slug}/`)}${name}.ics`;
+const date = formats(lang).date(S.asOf);
 ---
-<Base title={`${title} · Koroleva Lab`} description={lead} card="calendar" ld={[breadcrumbs([['Dates for 2027', '/calendar/'], [title, `/calendar/${slug}/`]])]}>
-  <PageHead title={title} lead={lead} crumbs={[['/calendar/', 'Dates for 2027']]}>
-    <div class="row"><a class="btn" href={file}>Download for your calendar (.ics)</a></div>
-    <p class="note">Checked against the official pages on {longDate(S.asOf)}.</p>
+<Base title={`${title} · Koroleva Lab`} description={lead} card="calendar" ld={[breadcrumbs([[t.crumb, '/calendar/'], [title, `/calendar/${slug}/`]], lang)]}>
+  <PageHead title={title} lead={lead} crumbs={[[at(lang, '/calendar/'), t.crumb]]}>
+    <div class="row"><a class="btn" href={file}>{t.download}</a></div>
+    <p class="note">{fill(t.checked, { date })}</p>
   </PageHead>
   <div class="wrap cols">
     <article class="prose">
       <slot />
-      <p>The <a href={file}>calendar file</a> opens in Google Calendar, Outlook and Apple Calendar. Dates can change, and the official pages below decide.</p>
-      <section class="refs"><h2>Sources</h2>{sources.map(([n, u]) => <p>{n}. <a href={u}>{new URL(u).host}</a></p>)}</section>
+      <p set:html={fill(t.file, { file })} />
+      <section class="refs"><h2>{blog.sources}</h2>{sources.map(([n, u]) => <p>{n}. <a href={u}>{new URL(u).host}</a></p>)}</section>
     </article>
     <aside>
-      <div><b>Other dates for 2027</b>{SCHEDULES.filter((s) => s.slug !== slug).map((s) => <a href={`/calendar/${s.slug}/`}>{s.title}</a>)}<a href="/calendar/">All dates in one table</a></div>
-      <div><b>For futures traders</b><a href="/luft/">Luft warns when a trade runs into one of these dates</a></div>
+      <div><b>{t.other}</b>{SCHEDULES.filter((s) => s.slug !== slug).map((s) => <a href={at(lang, `/calendar/${s.slug}/`)}>{t[s.key].short}</a>)}<a href={at(lang, '/calendar/')}>{t.all}</a></div>
+      <div><b>{t.traders}</b><a href={at(lang, '/luft/')}>{t.luft}</a></div>
     </aside>
   </div>
 </Base>

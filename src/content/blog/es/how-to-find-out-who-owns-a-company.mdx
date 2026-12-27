@@ -1,0 +1,155 @@
+---
+title: "Cómo saber quién es el dueño de una empresa: Reino Unido, Irlanda, Texas y Columbia Británica"
+search: "Cómo saber quién es el dueño de una empresa"
+summary: "El Reino Unido nombra gratis a los dueños, Irlanda vende la lista de accionistas por 2,50 €, Texas muestra quién dirige y Columbia Británica no revela a los dueños."
+topic: "Due diligence"
+date: "2026-12-25"
+sources:
+  - "Companies House. <i>People with significant control</i>, actualizado el 30 de julio de 2026. <a href=\"https://www.gov.uk/guidance/people-with-significant-control-pscs\">gov.uk</a>"
+  - "Department for Business and Trade. <i>Register of People with Significant Control. Guidance for registered and unregistered companies</i>, versión 5, secciones 1.2, 2.2, 5.1 y 6.4. <a href=\"https://assets.publishing.service.gov.uk/media/691c9c97e39a085bda43ef2b/register-of-people-with-significant-control-guidance-for-registered-unregistered-companies.pdf\">gov.uk, PDF</a>"
+  - "Companies House. <i>Confirmation statement</i>. <a href=\"https://www.gov.uk/running-a-limited-company/confirmation-statement\">gov.uk</a>"
+  - "Companies Registration Office. <i>Company fees</i>. <a href=\"https://cro.ie/publications/fees/company/\">cro.ie</a>. Qué contiene la declaración anual: <a href=\"https://cro.ie/annual-return/filing-an-annual-return/\">cro.ie</a>"
+  - "Register of Beneficial Ownership. <i>Search facility access</i>. <a href=\"https://rbo.gov.ie/faqs/access-to-the-search-facility-on-the-rbo-register/\">rbo.gov.ie</a>. Las reglas sobre el interés legítimo: <a href=\"https://www.irishstatutebook.ie/eli/2026/si/406/made/en/print\">S.I. No. 406 of 2026</a>"
+  - "Texas Comptroller. <i>Public Information Report and Ownership Information Report</i>. <a href=\"https://comptroller.texas.gov/taxes/franchise/pir-oir-filing-req.php\">Quién los presenta</a> y <a href=\"https://comptroller.texas.gov/help/franchise/public-info-report.php?category=taxes\">qué se pone en ellos</a>"
+  - "Texas Secretary of State. <i>Search and order records</i>. <a href=\"https://www.sos.texas.gov/business/search-and-order-records\">sos.texas.gov</a>"
+  - "FinCEN. <i>Beneficial ownership information reporting</i>, actualizado el 11 de agosto de 2026. <a href=\"https://www.fincen.gov/boi\">fincen.gov</a>"
+  - "Provincia de Columbia Británica. <a href=\"https://www2.gov.bc.ca/gov/content/employment-business/business/managing-a-business/permits-licences/businesses-incorporated-companies/searches-certificates\">Solicitudes de documentos de empresas</a>, <a href=\"https://www2.gov.bc.ca/gov/content/employment-business/business/bc-companies/transparency-register\">el registro de transparencia</a> y <a href=\"https://www2.gov.bc.ca/gov/content/justice/anti-money-laundering/quick-glance-government-actions/corporate-ownership-transparency\">el plan de uno público</a>, actualizado el 21 de abril de 2026"
+  - "Columbia Británica. <i>Bill 20, Business Corporations Amendment Act, 2023</i>, artículo 399.44. <a href=\"https://www.bclaws.gov.bc.ca/civix/document/id/bills/billsprevious/4th42nd:gov20-1\">bclaws.gov.bc.ca</a>"
+  - "Electronic Arts. <i>Completion of acquisition by PIF, Silver Lake, and Affinity Partners</i>, 4 de agosto de 2026. <a href=\"https://www.ea.com/news/ea-announces-completion-of-acquisition\">ea.com</a>"
+  - "Datos abiertos de <a href=\"https://opendata.cro.ie/dataset/companies\">Irlanda</a>, <a href=\"https://data.texas.gov/d/9cir-efmm\">Texas</a> y <a href=\"https://orgbook.gov.bc.ca/\">Columbia Británica</a>, y la página de <a href=\"https://find-and-update.company-information.service.gov.uk/company/02057591/persons-with-significant-control\">Electronic Arts Limited</a> en Companies House, 25 de diciembre de 2026. Leídos para este artículo."
+---
+
+import Key from '../../../components/Key.astro';
+import Table from '../../../components/Table.astro';
+import d from '../../../generated/owners.json';
+import { formats } from '../../../lib/format';
+
+{/* The counts and dates of Ireland, Texas and British Columbia come from python/owners.py. The British lines were read on the page of the company. */}
+
+export const f = formats('es');
+export const link = (url, text) => `<a href="${url}">${text}</a>`;
+export const llc = Math.round((100 * d.texas.llc) / d.texas.taxpayers);
+export const now = d.canada.find((c) => c.active);
+export const chain = d.canada.filter((c) => c.same);
+
+De estos cuatro registros mercantiles, solo el británico nombra al dueño en una página gratuita. Irlanda vende la lista de accionistas dentro de un
+documento de 2,50 €. Texas muestra quién dirige una empresa y, en un informe que hay que solicitar, qué otras empresas tienen el 10% o más de
+ella. Columbia Británica no dice nada sobre los dueños.
+
+<Key items={[
+  ['1 de 4', 'registros nombra al dueño en una página gratuita, y es Companies House, en el Reino Unido'],
+  ['2,50 €', 'cuesta una declaración anual irlandesa, el documento que enumera a los accionistas'],
+  [`${llc}%`, 'de los contribuyentes activos de Texas son LLC, que solo tienen que nombrar a sus miembros si son ellos quienes dirigen la empresa'],
+]} />
+
+## Qué muestra cada registro mercantil
+
+<Table head={['Registro', 'Dueños', 'Administradores', 'Precio']} rows={[
+  [link('https://find-and-update.company-information.service.gov.uk/', 'Reino Unido, Companies House'), 'Quien tenga más del 25%', 'Sí', 'Gratis'],
+  [link('https://core.cro.ie/', 'Irlanda, CRO'), 'Accionistas, en la declaración anual', 'En la misma declaración', '2,50 €'],
+  [link('https://comptroller.texas.gov/taxes/franchise/account-status/search', 'Texas, Comptroller'), 'Solo empresas con el 10% o más, previa solicitud', 'Sí', 'Búsqueda gratuita'],
+  [link('https://orgbook.gov.bc.ca/', 'Columbia Británica, OrgBook'), 'Ninguno', 'En un resumen de pago', 'Búsqueda gratuita'],
+]} />
+
+Un accionista y un dueño pueden ser dos personas distintas. El accionista es el nombre que consta en los libros de la empresa, y puede ser
+una sociedad holding o alguien que solo presta su nombre (nominee). El beneficiario final es la persona al final de la cadena. Irlanda vende lo primero y
+restringe lo segundo, mientras que el Reino Unido publica ambas cosas, en lugares distintos.
+
+## Un grupo en cuatro registros
+
+El {f.date(d.date)} buscamos en los cuatro las empresas de Electronic Arts, la creadora de videojuegos.
+
+<Table head={['Registro', 'Empresa', 'Qué dice del dueño']} rows={[
+  ['Reino Unido', 'Electronic Arts Limited', 'Nadie que inscribir desde el 4 de agosto de 2026. Hasta ese día, Electronic Arts, Inc., de Delaware, con el 75% o más'],
+  ['Irlanda', 'Electronic Arts Ireland Limited', `Nada en los datos abiertos. Registrada el ${f.date(d.ireland.since)}; última declaración anual, el ${f.date(d.ireland.returned)}`],
+  ['Texas', 'Electronic Arts Inc.', `Nada en los datos abiertos. Una corporación de fuera de Texas, registrada allí el ${f.date(d.texas.since)}`],
+  ['Columbia Británica', 'Electronic Arts (Canada), Inc.', `Nada. Activa, registrada el ${f.date(now.since)}`],
+]} />
+
+Leímos las páginas gratuitas y los datos abiertos. No compramos la declaración anual irlandesa ni solicitamos el informe de Texas.
+
+El 4 de agosto de 2026 se cerró la venta de Electronic Arts a tres inversionistas y sus acciones dejaron de cotizar. Desde ese mismo día, su
+filial británica no tiene ningún dueño en el registro. Las reglas británicas lo prevén. Una matriz extranjera solo se inscribe mientras sus
+acciones coticen en uno de los mercados que las reglas reconocen, y las bolsas estadounidenses están entre ellos. Si no hay cotización, la
+empresa tiene que buscar más arriba a alguien con la mayoría, y si no encuentra a nadie que se pueda inscribir, tiene que hacerlo constar.
+
+El registro no dice quién está en medio. Los nombres de los inversionistas, PIF, Silver Lake y Affinity Partners, salieron de
+un comunicado de prensa. La antigua matriz sigue en la página, marcada como cesada («ceased»), así que lea las entradas cesadas antes de concluir que un
+registro no sabe nada.
+
+La línea canadiense engaña de otra manera. Su fecha, el {f.date(now.since)}, es la de una fusión dentro del grupo. OrgBook tiene {f.word(chain.length)} inscripciones
+con el mismo número de empresa, y la más antigua es del {f.date(chain[0].since)}. Una empresa que allí parece tener cuatro años puede tener
+treinta.
+
+## Reino Unido
+
+1. Busque en [Companies House](https://find-and-update.company-information.service.gov.uk/) por nombre o por número, abra «People» y luego «Persons with significant control».
+2. Lea la naturaleza del control. Las acciones y los votos se indican en tres tramos: más del 25% y hasta el 50%, más del 50% y menos del 75%, y el 75% o más. El derecho a nombrar o destituir a la mayoría de los administradores figura aparte.
+3. Si el dueño es una empresa británica, abra la página de esa empresa y repita.
+4. Para participaciones menores, abra «Filing history». Los accionistas están en los documentos de constitución, y los cambios, en las declaraciones de confirmación de cada año («confirmation statements»). Todos son PDF gratuitos.
+
+La página no muestra a quien tiene el 25% o menos, ni a una matriz extranjera que no cotiza, ni a una persona a la que se concedió protección por
+riesgo de violencia. El día de nacimiento y el domicilio particular siempre están ocultos.
+
+Desde el 18 de noviembre de 2025, las personas de este registro tienen que verificar su identidad. Así se sabe quiénes son. No se sabe si el
+porcentaje es correcto, y Companies House advierte en sus propias páginas que no comprueba la exactitud de lo que se presenta.
+
+## Irlanda
+
+Irlanda tiene dos registros. La [Companies Registration Office](https://core.cro.ie/) muestra gratis el nombre, la dirección y el estado de una
+empresa. Los accionistas están en la declaración anual (annual return), el formulario B1, junto con los administradores, el secretario y el capital social. Tome la
+más reciente. Si su lista de accionistas se presentó como anexo y falta en la copia que usted recibió, pídala a
+info@cro.ie y la oficina se la enviará.
+
+Las personas que hay detrás de los accionistas están en el registro de beneficiarios finales, el [Register of Beneficial Ownership](https://rbo.gov.ie/). Allí el público solo ve cuántos beneficiarios finales ha
+declarado una empresa. Para los nombres hace falta un certificado de interés legítimo, entendido como el interés en prevenir el lavado de dinero.
+Unas normas de 2026 enumeran a quiénes se les presume ese interés. Entre ellos están los periodistas y las organizaciones de la sociedad civil que trabajan sobre el tema, y quienes están a punto
+de hacer negocios con una empresa y quieren descartar un vínculo con el lavado de dinero. Desde el 10 de noviembre de 2026, el registro tiene que
+responder en un plazo de 12 días hábiles, o en uno más largo cuando llegan muchas solicitudes a la vez. El certificado vale tres años como máximo y sirve para cualquier empresa. Da acceso al nombre, el
+mes y el año de nacimiento, la nacionalidad, el país de residencia y el tamaño de la participación.
+
+Los [datos abiertos](https://opendata.cro.ie/dataset/companies) del registro mercantil son gratuitos y abarcan {f.n(d.ireland.companies)} empresas, {f.n(d.ireland.normal)} de ellas en estado normal. Ninguna de sus {f.n(d.ireland.columns)} columnas
+trata de una persona.
+
+## Texas
+
+El [buscador de la contraloría del estado (Comptroller)](https://comptroller.texas.gov/taxes/franchise/account-status/search) es gratuito y muestra si una empresa puede operar en Texas. Muestra también a los directivos y administradores
+que constan en el último Public Information Report.
+
+El informe en sí dice más que el buscador. Tiene una sección para cada empresa que posee el 10% o más de la que se consulta, con
+el porcentaje, y otra para las empresas que esta posee. Está abierto al público, y la contraloría envía copias a quien las pide a
+open.records@cpa.texas.gov. Una persona que tiene acciones de una corporación no aparece en ninguna de las dos secciones.
+
+En una LLC depende de quién la dirija. Los gerentes figuran siempre, y los miembros, solo cuando dirigen la empresa
+ellos mismos. De los {f.n(d.texas.taxpayers)} contribuyentes activos en los [datos abiertos del estado](https://data.texas.gov/d/9cir-efmm), {f.n(d.texas.llc)} son LLC. Una sociedad en comandita (limited partnership) nombra a sus socios generales.
+Las demás sociedades de personas (partnerships) presentan un Ownership Information Report, y ese es confidencial.
+
+Los documentos de constitución están en la [Secretaría de Estado](https://www.sos.texas.gov/business/search-and-order-records), a US$1 por búsqueda y 10 centavos por página en copias simples. Ningún registro federal va a llenar ese hueco. Una
+norma definitiva, en vigor desde el 14 de agosto de 2026, exime a las empresas estadounidenses de declarar a sus dueños ante la FinCEN.
+
+## Columbia Británica
+
+[OrgBook](https://orgbook.gov.bc.ca/) es gratuito y da el nombre, el número, el estado, la fecha de registro y la jurisdicción de origen. No contiene personas. Los administradores están en
+un resumen de la empresa que vende BC Registries, y para una solicitud suelta la oficina da el precio por teléfono o por correo electrónico. Su página añade que no hay
+información disponible sobre los accionistas y remite al domicilio social de la empresa.
+
+Desde octubre de 2020, toda empresa privada de la provincia tiene que llevar un registro de transparencia de las personas que la controlan. Se
+guarda en la oficina donde la empresa conserva sus archivos, y solo pueden verlo los administradores, la policía, las autoridades fiscales y los reguladores.
+
+Una ley de 2023 prevé uno público, con el nombre, el año de nacimiento y la ciudadanía. Algunos sitios web dicen que se abrió en octubre de 2025. La
+página de la propia provincia, actualizada el 21 de abril de 2026, todavía lo describe como un plan, y no encontramos ningún anuncio de que haya empezado.
+
+Mientras tanto, dos cosas ayudan:
+
+- **La jurisdicción de origen.** Si OrgBook muestra que la empresa viene de otro lugar, busque allí. De las empresas sujetas a la ley federal, [Corporations Canada](https://ised-isde.canada.ca/site/corporations-canada/en/individuals-significant-control) registra desde enero de 2024 a las personas con control significativo y publica una parte de los datos.
+- **Los terrenos.** Si la empresa tiene terrenos en la provincia, el [Land Owner Transparency Registry](https://www2.gov.bc.ca/gov/content/housing-tenancy/real-estate-bc/land-owner-transparency-registry) nombra a las personas que hay detrás, y la búsqueda es gratuita.
+
+## Cuando el registro no nombra a nadie
+
+1. **Lea lo que ha cesado.** Los antiguos dueños siguen en la página británica, y las declaraciones anuales de otros años siguen archivadas en Irlanda. Un cambio poco antes de su negocio merece una pregunta.
+2. **Suba un nivel.** Busque la matriz en su propio país. El [índice LEI](https://search.gleif.org/) es gratuito y da la matriz de muchas empresas que tienen un identificador.
+3. **Compruebe si el grupo cotiza en bolsa.** Los informes anuales y los documentos para la junta de accionistas (proxy statements) nombran a los grandes accionistas.
+4. **Pregunte a la empresa.** Pida un esquema de propiedad que llegue hasta las personas, con un documento para cada paso. Ante un contrato serio es una petición normal, y una negativa debe pesar en su decisión.
+
+[Gotha](/es/gotha/) consulta estos cuatro registros junto con [los demás que lee](/es/gotha/sources/) y conserva el enlace a cada inscripción, para que usted pueda abrir la
+fuente de cada nombre.

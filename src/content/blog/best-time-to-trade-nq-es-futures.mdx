@@ -27,7 +27,7 @@ export const clock = (t) => { if (t === '0:00') return 'Midnight'; if (t === '12
 export const dollars = (points, each) => `$${Math.round(points * each)}`;
 export const picked = ['0:00', '3:00', '8:30', '9:00', '9:30', '10:00', '10:30', '11:00', '11:30', '12:00', '13:00', '14:00', '15:00', '15:30', '16:00', '18:00', '20:00', '22:00', '23:30'];
 
-NQ and ES move most from 9:30 to 11:30 a.m. in New York. A typical hour in that stretch covers {n0(at(nq, '11:00')[2])} to {n0(at(nq, '9:00')[2])} points
+NQ and ES move most from 9:30 to 11:30 a.m. in New York. The hours that begin at 9, 10 and 11 a.m. typically cover {n0(at(nq, '11:00')[2])} to {n0(at(nq, '9:00')[2])} points
 in NQ and {n0(at(es, '11:00')[2])} to {n0(at(es, '10:00')[2])} in ES. Around midnight it is about {n0(at(nq, '0:00')[2])} points in NQ and {n0(at(es, '0:00')[2])} in ES.
 
 Movement pays the trader who is right and stops out the one who is right too early. A 40-point stop in NQ was reached within

@@ -1,3 +1,4 @@
+import { existsSync, readdirSync } from 'node:fs';
 import de from './de';
 import en, { type Words } from './en';
 import es from './es';
@@ -10,8 +11,13 @@ export const LANG_NAMES: Record<Lang, string> = { en: 'English', es: 'Español',
 /** The codes for `lang`, `hreflang` and links in messages. */
 export const CODES: Record<Lang, string> = { en: 'en', es: 'es', 'pt-br': 'pt-BR', de: 'de' };
 export const OG_LOCALES: Record<Lang, string> = { en: 'en_US', es: 'es_ES', 'pt-br': 'pt_BR', de: 'de_DE' };
-/** The pages that exist in every language. All others are in English only, and links to them stay as they are. */
-export const TRANSLATED = ['/', '/gotha/', '/gotha/sources/', '/luft/', '/luft/tested-setups/', '/about/', '/contact/'];
+/** The pages that exist in every language. Posts and documents are found by their files. */
+const PAGES = ['/', '/gotha/', '/gotha/sources/', '/luft/', '/luft/tested-setups/', '/about/', '/contact/', '/releases/', '/press/', '/legal/', '/blog/', '/feed.xml',
+  '/calendar/', '/calendar/fomc-meeting-dates-2027/', '/calendar/central-bank-meetings-2027/', '/calendar/us-cpi-and-jobs-report-dates-2027/', '/calendar/stock-market-holidays-2027/'];
+const files = (folder: string) => (existsSync(folder) ? readdirSync(folder).map((x) => x.replace(/\.mdx?$/, '')) : []);
+const translated = Object.fromEntries(LANGS.map((l) => [l, new Set([...PAGES, ...files(`src/content/blog/${l}`).map((x) => `/blog/${x}/`), ...files(`src/content/legal/${l}`).map((x) => `/${x}/`)])]));
+/** The languages in which the page at an English address can be read, English first. */
+export const langsOf = (path: string) => LANGS.filter((l) => l === 'en' || translated[l].has(path));
 
 export const words: Record<Lang, Words> = { en, es, 'pt-br': pt, de };
 
@@ -20,7 +26,7 @@ const marks = (s: string) => [...(s.match(/href="[^"]*"|\{\w*\}/g) ?? [])].sort(
 function same(a: unknown, b: unknown, where: string): void {
   if (where.endsWith('.words')) return;
   if (typeof a === 'string' && typeof b === 'string') {
-    if (!b.trim()) throw new Error(`${where} is empty`);
+    if (a.trim() && !b.trim()) throw new Error(`${where} is empty`);
     if (marks(a) !== marks(b) || (/^(\/|https:)/.test(a) && a !== b)) throw new Error(`${where} has other links or gaps than English: ${b}`);
   } else if (Array.isArray(a) && Array.isArray(b)) {
     if (a.length !== b.length) throw new Error(`${where} has ${b.length} items, English has ${a.length}`);
@@ -34,7 +40,7 @@ export const langOf = (path: string): Lang => LANGS.find((l) => l !== 'en' && pa
 /** The same address without its language. */
 export const bare = (path: string) => { const l = langOf(path); return l === 'en' ? path : path.slice(l.length + 1); };
 /** The address of a page in a language: '/gotha/' is '/es/gotha/' in Spanish. A page without a translation keeps its address. */
-export const at = (lang: Lang, href: string) => (lang !== 'en' && TRANSLATED.includes(href.split('#')[0]) ? `/${lang}${href}` : href);
+export const at = (lang: Lang, href: string) => (lang !== 'en' && translated[lang].has(href.split('#')[0]) ? `/${lang}${href}` : href);
 /** The attributes of a link, with a note for browsers when it leads to a page in English. */
 export const to = (lang: Lang, href: string) => ({ href: at(lang, href), hreflang: lang !== 'en' && href.startsWith('/') && at(lang, href) === href ? 'en' : undefined });
 /** A text with links, which lead to pages in the same language where they exist. */

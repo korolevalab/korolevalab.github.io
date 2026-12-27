@@ -1,0 +1,130 @@
+---
+title: "Funktioniert der RSI im 5-Minuten-Chart? Wir haben 14.335 Trades gezählt"
+search: "Funktioniert der RSI im 5-Minuten-Chart?"
+summary: "RSI(14), RSI(2) und Divergenz an acht Märkten. Vor Kosten waren die Signale so gut wie nichts wert. Nach Kosten verlor ein Trade im Schnitt ein Drittel des Risikos."
+topic: "Testing strategies"
+date: "2026-12-25"
+sources:
+  - "Kurse: Perpetuals von Binance (Bitcoin, Ether, Solana) und Yahoo Finance (die jeweils nächstfälligen Futures-Kontrakte), bis zum 24. Dezember 2026. Alle Ergebnisse wurden für diesen Beitrag und für die Setup-Prüfung von Luft berechnet."
+  - "Wilder, J. W. (1978). <i>New Concepts in Technical Trading Systems</i>. Trend Research. Das Buch, in dem RSI und ATR zum ersten Mal vorkamen."
+  - "Connors, L. und Alvarez, C. (2009). <i>Short Term Trading Strategies That Work</i>. TradingMarkets. Der RSI über zwei Perioden."
+---
+
+import Key from '../../../components/Key.astro';
+import Table from '../../../components/Table.astro';
+import { formats } from '../../../lib/format';
+import { r, TFS } from '../../../lib/setups';
+import d from '../../../generated/rsi.json';
+
+{/* Every number computed for this post comes from python/rsi.py and from the exam of Luft. */}
+
+export const f = formats('de');
+export const R = (x) => f.point(r(x));
+export const big = (x) => f.n(x);
+export const v = d.versions;
+export const net = ['rsi', 'rsi2', 'divergence'].reduce((sum, k) => sum + d.setups[k]['5m'].n * d.setups[k]['5m'].net, 0) / d.total;
+export const market = (name) => d.markets.find((m) => m.name === name);
+export const btc = market('Bitcoin perpetual');
+export const es = market('E-mini S&P 500');
+export const nq = market('E-mini Nasdaq 100');
+export const german = { 'Bitcoin perpetual': 'Bitcoin-Perpetual', 'Ether perpetual': 'Ether-Perpetual', 'Solana perpetual': 'Solana-Perpetual', 'Crude oil': 'Rohöl', '10-year Treasury note': '10-jährige US-Staatsanleihe' };
+export const named = (m) => german[m.name] ?? m.name;
+export const frames = { '5m': '5 Min.', '15m': '15 Min.', '1h': '1 Stunde', '4h': '4 Stunden', '1d': '1 Tag' };
+
+Für sich allein nicht. Wir haben die drei RSI-Signale, die den meisten Tradern vertraut sind, auf Fünf-Minuten-Kerzen von acht Märkten gehandelt, insgesamt {big(d.total)} Trades.
+Vor Kosten waren die Signale so gut wie nichts wert. Nach Gebühren und Slippage verlor der durchschnittliche Trade etwa ein Drittel des riskierten Geldes.
+
+Die Einzelheiten nützen mehr als das Urteil. Am wenigsten schadet der RSI dort, wo die Kosten klein sind. Eine Version schlug sich bei
+Index-Futures gut genug, um einen zweiten Blick zu verdienen. Und die Einstellung, die einen Backtest gewinnt, ist selten die, die danach gewinnt.
+
+<Key items={[
+  [big(d.total), 'Trades mit RSI-Signalen auf Fünf-Minuten-Kerzen'],
+  [`${R(net)} R`, 'durchschnittliches Ergebnis eines Trades nach Kosten'],
+  [`${v.all.older_up} von ${v.all.tried}`, 'RSI-Einstellungen verdienten an acht Märkten zusammen Geld'],
+]} />
+
+Die Ergebnisse stehen in R, dem Abstand vom Einstieg zum Stop. Bei 250&nbsp;$ Risiko sind {R(net)} R ein Verlust von {Math.round(-net * 250)}&nbsp;$ pro Trade.
+
+## Was wir getestet haben
+
+- **RSI(14) bei 30 und 70.** Kaufen, wenn der RSI wieder über 30 steigt, leerverkaufen, wenn er wieder unter 70 fällt.
+- **RSI(2) mit Trendfilter.** Kaufen, wenn der RSI über zwei Kerzen unter 10 fällt, während der Kurs über seinem 200-Kerzen-Durchschnitt liegt, bei Shorts umgekehrt. Larry Connors hat diese Regel bekannt gemacht.
+- **RSI-Divergenz.** Kaufen, wenn der Kurs ein tieferes Tief bildet und der RSI ein höheres, an Hochs umgekehrt.
+
+Jeder Trade beginnt zur Eröffnung der nächsten Kerze. Der Stop liegt zwei durchschnittliche Kerzen (ATR) entfernt, das Ziel genauso weit, und
+nach 16 Kerzen wird der Trade geschlossen. Gebühren und Slippage fallen bei jeder Ausführung an, und bei einem Stop ist die Slippage doppelt so groß wie bei anderen Orders.
+
+## Ergebnisse des RSI(14) nach Markt
+
+<Table head={['Markt', 'Trades', 'Gewonnen', 'Vor Kosten', 'Nach Kosten', 'Kosten, Anteil am Stop']} num={[1, 2, 3, 4, 5]}
+  rows={d.markets.map((m) => [named(m), big(m.n), `${f.point(m.win)}\u00a0%`, R(m.gross), R(m.net), `${f.point(m.cost)}\u00a0%`])} />
+
+In der Spalte vor Kosten stehen kleine Zahlen auf beiden Seiten der Null. Die Spalte nach Kosten folgt der letzten. Im Fünf-Minuten-Chart
+liegt der Stop nah, und die Gebühr bleibt dieselbe. Ein Trade in Bitcoin hat deshalb schon beim Start {f.point(btc.cost)}&nbsp;% seines Risikos ausgegeben, bei
+Nasdaq-Futures ist es {f.point(nq.cost)}&nbsp;%.
+
+Darum wirkt der RSI in NQ und ES harmlos. Er verlor im NQ {R(Math.abs(nq.net)).slice(1)} R pro Trade und im ES {R(Math.abs(es.net)).slice(1)} R. Gewinne und
+Verluste heben sich dort beinahe auf, und es kann Monate dauern, bis ein Trader merkt, dass nichts übrig bleibt.
+
+## Was der Kurs nach einem RSI-Signal macht
+
+Ein RSI unter 30 gilt als „überverkauft“, es müsste also eine Erholung folgen. Wir haben gezählt, wie oft der Kurs eine Stunde später höher stand, nachdem der RSI
+wieder über 30 gestiegen war.
+
+<Table head={['Markt', 'Eine Stunde später höher, nachdem der RSI über 30 stieg', 'Nachdem der RSI unter 70 fiel', 'Nach einer beliebigen Kerze']} num={[1, 2, 3]}
+  rows={d.next.map((m) => [named(m), `${m.after30[1]}\u00a0% von ${m.after30[0]}`, `${m.after70[1]}\u00a0% von ${m.after70[0]}`, `${m.any[1]}\u00a0%`])} />
+
+Im ES stand der Kurs in {d.next[0].after30[1]} von 100 Fällen höher, nach einer beliebigen Kerze in {d.next[0].any[1]}. Bei {d.next[0].after30[0]} Signalen gelingt das einer fairen Münze etwa in einem von 11
+Versuchen. In Bitcoin, mit fast fünfmal so vielen Signalen, ist von der Erholung nichts übrig.
+
+Fällt der RSI wieder unter 70, soll das einen Rückgang ankündigen. In ES und NQ stand der Kurs eine Stunde später trotzdem in mehr als der Hälfte
+der Fälle höher. Nur Bitcoin fiel etwas öfter, als es stieg.
+
+## Bringen andere RSI-Einstellungen mehr?
+
+Die meisten Ratschläge zum RSI betreffen seine Einstellungen: 9 statt 14, 20 und 80 statt 30 und 70, nur mit dem Trend. Also haben wir 168
+Versionen ausprobiert, mit Perioden von 2 bis 21, Schwellen von 10/90 bis 35/65, Einstiegen auf dem Weg in die Zone oder wieder aus ihr heraus, mit und ohne
+den 200-Kerzen-Durchschnitt. {v.all.tried} davon handelten oft genug, um sie an allen acht Märkten zu beurteilen. Wir haben die Historie in zwei Hälften geteilt und
+uns zuerst die ältere angesehen.
+
+**An allen acht Märkten zusammen {v.all.older_up === 0 ? 'verdiente keine' : `verdienten nur ${v.all.older_up}`} der {v.all.tried} Versionen Geld**, obwohl wir uns die beste frei aussuchen konnten.
+
+**An ES und NQ allein waren es {v.index.older_up} von {v.index.tried}.** Die zehn besten davon verdienten in der älteren Hälfte {R(v.index.top_older)} R pro Trade. Dieselben zehn verdienten in der
+jüngeren {R(v.index.top_newer)} R. Rund drei Viertel des Vorteils waren Glück bei der Suche gewesen.
+
+Eine Version hielt ihr Ergebnis. Der RSI({v.held.period}), gekauft auf dem Weg zurück über {v.held.level} und leerverkauft auf dem Weg zurück unter {100 - v.held.level}, verdiente {R(v.held.older)} R in der älteren Hälfte und {R(v.held.newer)} R in der jüngeren, mit {v.held.n}
+Trades in 60 Tagen. Um zu sehen, wie viel das bedeutet, haben wir die Signale aller Versionen auf zufällige andere Zeitpunkte verschoben und die ganze Suche
+{v.luck.runs}-mal wiederholt. In {v.luck.as_good} von 100 Suchen war irgendeine Version in beiden Hälften mindestens so gut, mit Signalen, die nichts bedeuteten. Die übliche Grenze liegt bei 5 von 100.
+Diese Version kann man an neuen Kursen weiter beobachten. Um Geld darauf zu setzen, ist das zu wenig.
+
+## RSI im 15-Minuten-, Stunden- und Tageschart
+
+Dieselben drei Signale an allen acht Märkten, durchschnittliches Ergebnis in R nach Kosten.
+
+<Table head={['Signal', ...TFS.map(([tf]) => frames[tf])]} num={[1, 2, 3, 4, 5]}
+  rows={[['RSI(14)', 'rsi'], ['RSI(2)', 'rsi2'], ['Divergenz', 'divergence']].map(([name, k]) => [name, ...TFS.map(([tf]) => R(d.setups[k][tf].net))])} />
+
+Längere Kerzen verlieren weniger, weil der Stop weiter entfernt ist und dieselben Kosten weniger wiegen. Keines der 15 Ergebnisse liegt über null.
+
+Am ehesten funktioniert der RSI dort, wo Connors ihn einsetzte: RSI(2) auf Tageskerzen des S&P 500. Er verdiente {R(d.daily.older)} R pro Trade in der älteren Hälfte
+der Historie seit {d.daily.from} und {R(d.daily.newer)} R in der jüngeren, insgesamt {d.daily.n} Trades. Allerdings ist auch der S&P 500 in dieser Zeit meistens gestiegen. Verglichen mit
+einem Kauf an irgendeinem anderen Tag bringt der Zufall einen Vorteil wie den in der jüngeren Hälfte in {f.n(d.daily.p)} von 100 Fällen hervor.
+
+Den Ein-Minuten-Chart haben wir nicht getestet. Die Kosten eines Trades sind dort dieselben, und der Stop liegt noch näher. Die Tabelle nach Märkten
+gibt also eine Vorstellung davon, was zu erwarten ist.
+
+## So testen Sie Ihre eigene RSI-Regel
+
+1. **Schreiben Sie die Regel zuerst auf**, mit Einstieg, Stop, Ausstieg und Markt, sodass ein Computer sie handeln könnte.
+2. **Rechnen Sie mit echten Kosten.** Teilen Sie Gebühren und Slippage für Kauf und Verkauf durch den Abstand zu Ihrem Stop. Bei mehr als 10&nbsp;% braucht die Regel einen großen Vorteil, um zu überleben.
+3. **Zählen Sie die Versionen, die Sie ausprobiert haben.** Vierzig Einstellungen probiert und eine behalten, das ist eine Suche, und die beste von vierzig sieht auch ohne jeden Vorteil gut aus. Die [Deflated Sharpe Ratio](/de/blog/deflated-sharpe-ratio/) macht daraus eine Zahl.
+4. **Halten Sie die neuesten Kurse unter Verschluss**, bis die Regel feststeht, und sehen Sie sie sich dann ein einziges Mal an.
+
+## Was dieser Test offen lässt
+
+Die Futures-Kurse für Fünf-Minuten-Kerzen decken 60 Tage ab, etwa 250 Trades pro Markt beim RSI(14). Ein kleiner Vorteil in ES oder NQ könnte sich also darin verbergen. Die
+Ausstiege sind bei allen Signalen gleich, und wer den RSI mit anderen Informationen verbindet, handelt etwas, das wir nicht getestet haben. „Nicht
+bewiesen“ ist weniger als „nachweislich nutzlos“.
+
+Die Ergebnisse sind simuliert, wurden im Nachhinein berechnet und sind keine Empfehlung zum Kauf oder Verkauf. Der RSI ist eines von [32 bekannten Setups](/de/luft/tested-setups/), die
+[Luft](/de/luft/) vor Gericht gestellt hat, und bisher hat keines bestanden. Ein Setup, das nicht bestanden hat, wird nie für einen Trade vorgeschlagen.

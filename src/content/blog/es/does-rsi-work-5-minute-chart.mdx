@@ -1,0 +1,129 @@
+---
+title: "¿Funciona el RSI en gráficos de 5 minutos? Contamos 14.335 operaciones"
+search: "¿Funciona el RSI en gráficos de 5 minutos?"
+summary: "RSI(14), RSI(2) y divergencias en ocho mercados. Antes de costos, las señales no valían casi nada. Después, la operación media perdió un tercio de su riesgo."
+topic: "Testing strategies"
+date: "2026-12-25"
+sources:
+  - "Precios: perpetuos de Binance (Bitcoin, Ether, Solana) y Yahoo Finance (futuros de vencimiento más próximo), hasta el 24 de diciembre de 2026. Todos los resultados se calcularon para este artículo y para el examen de Luft."
+  - "Wilder, J. W. (1978). <i>New Concepts in Technical Trading Systems</i>. Trend Research. El libro que presentó el RSI y el ATR."
+  - "Connors, L. y Alvarez, C. (2009). <i>Short Term Trading Strategies That Work</i>. TradingMarkets. El RSI de dos períodos."
+---
+
+import Key from '../../../components/Key.astro';
+import Table from '../../../components/Table.astro';
+import { formats } from '../../../lib/format';
+import { r, TFS } from '../../../lib/setups';
+import d from '../../../generated/rsi.json';
+
+{/* Every number computed for this post comes from python/rsi.py and from the exam of Luft. */}
+
+export const f = formats('es');
+export const R = (x) => f.point(r(x));
+export const big = (x) => f.n(x);
+export const v = d.versions;
+export const net = ['rsi', 'rsi2', 'divergence'].reduce((sum, k) => sum + d.setups[k]['5m'].n * d.setups[k]['5m'].net, 0) / d.total;
+export const market = (name) => d.markets.find((m) => m.name === name);
+export const btc = market('Bitcoin perpetual');
+export const es = market('E-mini S&P 500');
+export const nq = market('E-mini Nasdaq 100');
+export const names = { 'Bitcoin perpetual': 'Bitcoin perpetuo', 'Ether perpetual': 'Ether perpetuo', 'Solana perpetual': 'Solana perpetuo', 'Crude oil': 'Petróleo', Gold: 'Oro', '10-year Treasury note': 'Nota del Tesoro a 10 años' };
+export const frames = { '5m': '5 min', '15m': '15 min', '1h': '1 hora', '4h': '4 horas', '1d': '1 día' };
+
+Por sí solo, no. Operamos las tres señales del RSI que conoce casi todo trader, en velas de cinco minutos de ocho mercados: {big(d.total)} operaciones en total.
+Antes de costos, las señales no valían casi nada. Después de comisiones y deslizamiento, la operación media perdió más o menos un tercio del dinero en riesgo.
+
+Los detalles sirven más que el veredicto. El RSI hace menos daño donde los costos son bajos. Una de sus versiones salió lo bastante bien parada en
+futuros de índices como para merecer otra mirada. Y los parámetros que ganan un backtest rara vez son los que ganan después.
+
+<Key items={[
+  [big(d.total), 'operaciones con señales del RSI en velas de cinco minutos'],
+  [`${R(net)} R`, 'resultado medio de una operación después de costos'],
+  [`${v.all.older_up} de ${v.all.tried}`, 'versiones del RSI ganaron dinero en los ocho mercados juntos'],
+]} />
+
+Los resultados están en R, la distancia de la entrada al stop. Con US$250 en riesgo, {R(net)} R es una pérdida de US${Math.round(-net * 250)} por operación.
+
+## Qué probamos
+
+- **RSI(14) con 30 y 70.** Comprar cuando el RSI vuelve a subir por encima de 30, vender en corto cuando vuelve a caer por debajo de 70.
+- **RSI(2) con filtro de tendencia.** Comprar cuando el RSI de dos velas cae por debajo de 10 con el precio por encima de su media de 200 velas, y al revés para los cortos. Larry Connors popularizó esta regla.
+- **Divergencia del RSI.** Comprar cuando el precio marca un mínimo más bajo y el RSI uno más alto, y al revés en los máximos.
+
+Cada operación entra en la apertura de la vela siguiente. El stop está a dos velas medias (ATR), el objetivo a la misma distancia que el stop, y
+al cabo de 16 velas la operación se cierra. Comisiones y deslizamiento se cobran en cada ejecución, y un stop se desliza el doble que las demás órdenes.
+
+## Resultados del RSI(14) por mercado
+
+<Table head={['Mercado', 'Operaciones', 'Ganadas', 'Antes de costos', 'Después de costos', 'Costos, parte del stop']} num={[1, 2, 3, 4, 5]}
+  rows={d.markets.map((m) => [names[m.name] ?? m.name, big(m.n), `${m.win}%`, R(m.gross), R(m.net), `${m.cost}%`])} />
+
+La columna de antes de costos tiene números pequeños a ambos lados del cero. La de después de costos sigue a la última. En un gráfico de cinco
+minutos el stop está cerca y la comisión sigue siendo la misma, así que una operación en Bitcoin empieza con el {btc.cost}% de su riesgo ya gastado. En
+futuros del Nasdaq es el {nq.cost}%.
+
+Por eso el RSI parece inofensivo en el NQ y el ES. Perdió {R(Math.abs(nq.net)).slice(1)} R por operación en el NQ y {R(Math.abs(es.net)).slice(1)} R en el ES. Allí las ganancias y las
+pérdidas casi se anulan, y un trader puede tardar meses en descubrir que no le queda nada.
+
+## Qué hace el precio en la hora siguiente
+
+Un RSI por debajo de 30 se lee como «sobreventa», así que debería venir un rebote. Contamos cuántas veces el precio estaba más alto una hora después de que el RSI
+volviera a cruzar por encima de 30.
+
+<Table head={['Mercado', 'Más alto una hora después de que el RSI subiera de 30', 'Después de que bajara de 70', 'Después de cualquier vela']} num={[1, 2, 3]}
+  rows={d.next.map((m) => [names[m.name] ?? m.name, `${m.after30[1]}% de ${m.after30[0]}`, `${m.after70[1]}% de ${m.after70[0]}`, `${m.any[1]}%`])} />
+
+En el ES, el precio estaba más alto {d.next[0].after30[1]} veces de cada 100, frente a {d.next[0].any[1]} después de cualquier vela. Con {d.next[0].after30[0]} señales, una moneda sin trucar lo hace igual de bien más o menos una vez de
+cada 11. En Bitcoin, con casi el quíntuple de señales, del rebote no queda nada.
+
+Se supone que un RSI que vuelve a caer por debajo de 70 anuncia un descenso. En el ES y el NQ, una hora después el precio seguía más alto en más de la mitad de
+los casos. Solo Bitcoin cayó un poco más a menudo de lo que subió.
+
+## ¿Funcionan mejor otros parámetros?
+
+La mayoría de los consejos sobre el RSI son consejos sobre parámetros: 9 en vez de 14, 20 y 80 en vez de 30 y 70, solo a favor de la tendencia. Así que probamos 168
+versiones, con períodos de 2 a 21, niveles de 10/90 a 35/65, entradas al llegar a la zona o al salir de ella, con y sin
+la media de 200 velas. De ellas, {v.all.tried} operaron lo suficiente como para juzgarlas en los ocho mercados. Partimos el historial en dos y
+miramos primero la mitad más antigua.
+
+**En los ocho mercados juntos, {v.all.older_up === 0 ? 'ninguna' : v.all.older_up} de las {v.all.tried} versiones ganó dinero**, aunque éramos libres de elegir la mejor.
+
+**Solo en el ES y el NQ, lo ganaron {v.index.older_up} de {v.index.tried}.** Las diez mejores ganaron {R(v.index.top_older)} R por operación en la mitad más antigua. Esas mismas diez ganaron {R(v.index.top_newer)} R en la
+más reciente. Alrededor de tres cuartas partes de la ventaja habían sido suerte de la búsqueda.
+
+Una versión conservó su resultado. El RSI({v.held.period}), con compras al volver por encima de {v.held.level} y ventas en corto al volver por debajo de {100 - v.held.level}, ganó {R(v.held.older)} R en la mitad más antigua y {R(v.held.newer)} R en la más reciente, en {v.held.n}
+operaciones a lo largo de 60 días. Para saber cuánto significa eso, movimos las señales de todas las versiones a otros momentos al azar y repetimos la búsqueda entera
+{v.luck.runs} veces. En {v.luck.as_good} de cada 100 búsquedas, alguna versión salió al menos igual de bien en ambas mitades con señales que no significaban nada. El límite habitual es 5 de cada 100.
+Es una versión para vigilar con precios nuevos, y es demasiado poco para poner dinero en ella.
+
+## El RSI en gráficos de 15 minutos, de una hora y diarios
+
+Las mismas tres señales en los ocho mercados, resultado medio en R después de costos.
+
+<Table head={['Señal', ...TFS.map(([tf]) => frames[tf])]} num={[1, 2, 3, 4, 5]}
+  rows={[['RSI(14)', 'rsi'], ['RSI(2)', 'rsi2'], ['Divergencia', 'divergence']].map(([name, k]) => [name, ...TFS.map(([tf]) => R(d.setups[k][tf].net))])} />
+
+Las velas más largas pierden menos, porque el stop es más amplio y los mismos costos pesan menos. Ninguno de los 15 resultados está por encima de cero.
+
+Donde el RSI está más cerca de funcionar es donde lo usaba Connors: RSI(2) en velas diarias del S&P 500. Ganó {R(d.daily.older)} R por operación en la mitad más antigua
+del historial, que arranca en {d.daily.from}, y {R(d.daily.newer)} R en la más reciente, {d.daily.n} operaciones en total. También es verdad que el S&P 500 subió durante la mayor parte de ese tiempo. Comparada con
+comprar cualquier otro día, la ventaja de la mitad más reciente es de las que la suerte produce en {f.n(d.daily.p)} de cada 100 casos.
+
+No probamos el gráfico de un minuto. Allí los costos de una operación son los mismos y el stop queda todavía más cerca, así que la tabla por mercado
+da una idea de lo que cabe esperar.
+
+## Cómo poner a prueba su propia regla del RSI
+
+1. **Escriba primero la regla**, con la entrada, el stop, la salida y el mercado, de modo que una computadora pudiera operarla.
+2. **Cobre costos reales.** Divida las comisiones y el deslizamiento de una operación de ida y vuelta entre la distancia a su stop. Por encima del 10%, la regla necesita una ventaja grande para sobrevivir.
+3. **Cuente las versiones que probó.** Probar cuarenta configuraciones y quedarse con una es una búsqueda, y la mejor de cuarenta se ve bien sin ninguna ventaja. El [ratio de Sharpe deflactado](/es/blog/deflated-sharpe-ratio/) le pone un número.
+4. **Mantenga sellados los precios más recientes** hasta que la regla sea definitiva, y mírelos una sola vez.
+
+## Lo que esta prueba deja abierto
+
+Los precios de futuros en velas de cinco minutos cubren 60 días, unas 250 operaciones por mercado con el RSI(14), así que una ventaja pequeña en el ES o el NQ podría esconderse ahí. Las
+salidas son las mismas para todas las señales, y un trader que combina el RSI con otra información opera algo que no probamos. «No está demostrado»
+es menos que «está demostrado que no sirve».
+
+Los resultados son simulados, se calcularon a posteriori y no aconsejan comprar ni vender. El RSI es uno de los [32 setups populares](/es/luft/tested-setups/) que
+[Luft](/es/luft/) ha llevado a juicio, y hasta ahora ninguno ha aprobado. Luft nunca sugiere una operación con un setup que no ha aprobado.

@@ -1,0 +1,141 @@
+---
+title: "ATR-Multiplikator für den Stop-Loss: wie oft 1,5, 2 und 3 ATR erreicht werden"
+search: "Welcher ATR-Multiplikator für den Stop-Loss?"
+summary: "Das Rauschen holt sich einen Stop von 2 ATR in 9 von 100 Trades über 3 Kerzen und in 65 von 100 über 48. Gemessen auf 32 Charts, auch nach Uhrzeit."
+topic: "Trading risk"
+date: "2026-12-25"
+sources:
+  - "Kurse: Fünf-Minuten-, 15-Minuten-, Stunden- und Tageskerzen von acht Märkten. Futures (NQ, ES, CL, GC, ZN) von Yahoo Finance, Bitcoin, Ether und Solana von Binance, alle bis zum 24. Dezember 2026. Für diesen Beitrag berechnet."
+  - "Wilder, J. W. (1978). <i>New Concepts in Technical Trading Systems</i>. Trend Research. Das Buch, in dem die ATR zum ersten Mal vorkam."
+  - "StockCharts. <i>Average True Range (ATR)</i>. Wilders Definition und seine Glättung. <a href=\"https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/average-true-range-atr-and-average-true-range-percent-atrp\">chartschool.stockcharts.com</a>"
+  - "TradingView. <i>Average True Range (ATR)</i>. Voreingestellte Länge und Glättung in den Charts. <a href=\"https://www.tradingview.com/support/solutions/43000501823-average-true-range-atr/\">tradingview.com</a>"
+  - "Anleitungen mit den üblichen Multiplikatoren: <a href=\"https://www.daytrading.com/calculators/atr-stop-loss\">DayTrading.com</a>, <a href=\"https://www.quantvps.com/blog/atr-stop-loss\">QuantVPS</a>, <a href=\"https://crosstrade.io/learn/risk-management/stop-loss-placement\">CrossTrade</a>. Gelesen am 25. Dezember 2026."
+---
+
+import Bars from '../../../components/Bars.astro';
+import Eq from '../../../components/Eq.astro';
+import Figure from '../../../components/Figure.astro';
+import Key from '../../../components/Key.astro';
+import Table from '../../../components/Table.astro';
+import { formats } from '../../../lib/format';
+import d from '../../../generated/atr-stop.json';
+
+{/* Every number computed for this post comes from python/atr_stop.py. */}
+
+export const f = formats('de');
+export const hit = (m, k, of = d.hits) => of[d.held.indexOf(k)][d.times.indexOf(m)];
+export const quarter = (k) => f.n(d.quarter[d.held.indexOf(k)][0], 1);
+export const span = (k) => d.quarter_span.map((x) => f.n(x[d.held.indexOf(k)], 1)).join(' bis ');
+export const nq = d.time.NQ;
+export const es = d.time.ES;
+export const at = (m, time) => m.rows.find((r) => r[0] === time);
+export const picked = ['0:00', '3:00', '6:30', '8:30', '9:00', '9:30', '10:00', '11:00', '12:30', '14:00', '15:00', '18:00', '20:00', '22:30'];
+export const lasts = { 3: '15 Minuten', 6: '30 Minuten', 12: '1 Stunde', 24: '2 Stunden', 48: '4 Stunden' };
+export const names = { NQ: 'Nasdaq 100 (NQ)', ES: 'S&amp;P 500 (ES)', CL: 'Rohöl (CL)', GC: 'Gold (GC)' };
+
+Einen Stop von 2 ATR erreicht das Rauschen in {hit(2, 3)} von 100 Trades, die drei Kerzen lang laufen, in {hit(2, 12)} von 100 über zwölf Kerzen und in {hit(2, 48)} von 100
+über 48. Der Multiplikator hängt also davon ab, wie lange Sie im Trade bleiben. Soll das Rauschen den Stop nur in einem von vier Fällen erreichen, nehmen Sie
+etwa {quarter(3)} ATR für drei Kerzen, {quarter(6)} für sechs, {quarter(12)} für zwölf und {quarter(24)} für 24.
+
+Auf Intraday-Charts von Futures zählt die Uhrzeit genauso viel. Im NQ wurde derselbe Stop von 2 ATR innerhalb einer Stunde bei {at(nq, '9:00')[1]} von 100 Einstiegen
+zwischen 9 und 9:30 Uhr erreicht und bei {at(nq, '11:00')[1]} von 100 zwischen 11 und 11:30 Uhr. Kein Multiplikator behebt das, denn die ATR kennt nur die Kerzen, die schon hinter ihr liegen.
+
+<Key items={[
+  [`${hit(2, 3)} von 100`, 'Stops von 2 ATR werden innerhalb von 3 Kerzen erreicht'],
+  [`${hit(2, 12)} von 100`, 'innerhalb von 12 Kerzen'],
+  [`${hit(2, 48)} von 100`, 'innerhalb von 48 Kerzen'],
+]} />
+
+## Wie oft ein Stop von 1, 1,5, 2 oder 3 ATR erreicht wird
+
+Wir haben {d.charts} Charts genommen, acht Märkte mit Kerzen von fünf Minuten, 15 Minuten, einer Stunde und einem Tag, zusammen {Math.floor(d.candles / 1000)}.000 Kerzen. Beim
+Schluss jeder Kerze haben wir einen Trade long und einen short eröffnet, den Stop im Abstand eines Vielfachen der ATR(14). Diese Trades haben keine Meinung.
+Was ihren Stop erreicht, ist also Rauschen.
+
+<Table head={['Haltedauer in Kerzen', '1 ATR', '1,5 ATR', '2 ATR', '3 ATR']} num={[1, 2, 3, 4]}
+  rows={d.held.map((k) => [String(k), ...[1, 1.5, 2, 3].map((m) => String(hit(m, k)))])} />
+
+Die Zahlen sagen, wie viele von 100 Trades ausgestoppt wurden, im Schnitt über die {d.charts} Charts. Vom Markt hängen sie kaum ab. Die Hälfte der Ergebnisse einzelner Charts liegt
+höchstens {f.point(d.typical)} Punkte neben diesem Schnitt, und der Stop von 2 ATR über zwölf Kerzen wurde je nach Chart in {hit(2, 12, d.low)} bis {hit(2, 12, d.high)} von 100 Trades erreicht. Ein
+Kurs aus lauter Münzwürfen kommt in der Spalte für 2 ATR auf {hit(2, 3, d.coin)}, {hit(2, 12, d.coin)} und {hit(2, 48, d.coin)}.
+
+Die üblichen Anleitungen empfehlen 1,5 bis 2 ATR für Daytrades und 2 bis 3 für Swingtrades. Die drei, die wir gelesen haben, sagen nicht, für wie viele Kerzen,
+und das entscheidet über das Ergebnis. Ein Daytrade auf dem Fünf-Minuten-Chart, der zwei Stunden dauert, hat 24 Kerzen vor sich. Seinen Stop von 1,5 ATR
+erreicht das Rauschen in {hit(1.5, 24)} von 100 Fällen, einen von 2 ATR in {hit(2, 24)}.
+
+## Welcher ATR-Multiplikator passt
+
+Legen Sie zuerst fest, wie lange der Trade dauern darf und wie oft Sie es hinnehmen, vom Rauschen ausgestoppt zu werden. Dann lesen Sie den Multiplikator ab.
+
+<Table head={['Haltedauer in Kerzen', 'Im 5-Minuten-Chart', 'In 1 von 4 Fällen erreicht', 'In 1 von 2 Fällen erreicht']} num={[2, 3]}
+  rows={d.held.map((k, i) => [String(k), lasts[k], `${f.n(d.quarter[i][0], 1)} ATR`, `${f.n(d.quarter[i][1], 1)} ATR`])} />
+
+Für einen von vier Fällen gibt es eine kurze Formel, die höchstens {f.point(d.rule_off)}&nbsp;% von der Tabelle abweicht:
+
+<Eq lines={['Multiplikator = 0,75 × √Kerzen', '12 Kerzen: 0,75 × 3,46 = 2,6 ATR']} />
+
+Die Wurzel bedeutet: Der doppelte Multiplikator kauft Ihnen die vierfache Zeit. Einzelne Charts weichen vom Durchschnitt ab. Für zwölf Kerzen
+verlangten sie {span(12)} ATR, für 48 Kerzen {span(48)}.
+
+Ein Stop in größerem Abstand braucht eine kleinere Position, sonst wächst mit den Chancen auch der Verlust. Wer von 1,5 auf 3 ATR geht und gleich viel Geld
+riskieren will, handelt die halbe Größe.
+
+## Der ATR-Stop und die Uhrzeit
+
+Die Tabelle oben ist ein Durchschnitt über alle Stunden. Auf einem Intraday-Chart von Futures verdeckt das den größten Fehler. Auf Fünf-Minuten-Kerzen stammt die Hälfte
+der ATR(14) aus den letzten rund 50 Minuten. Vor der Eröffnung in New York hat sie einen ruhigen Morgen gesehen, und um 11 Uhr erinnert sie sich noch an die Eröffnung.
+
+<Figure title="Derselbe Stop von 2 ATR im NQ, nach der Uhrzeit des Einstiegs" sub="Stops, die innerhalb einer Stunde erreicht wurden, pro 100 Einstiege, Fünf-Minuten-Chart, New Yorker Zeit">
+  <Bars slot="chart" rows={nq.rows.map((r) => [r[0], r[1]])} named={{ '9:00': '9 Uhr', '11:00': '11 Uhr', '20:00': '20 Uhr' }} unit="von 100" ticks={['0:00', '6:00', '12:00', '18:00']} />
+  Einstiege zum Schluss jeder Fünf-Minuten-Kerze an {nq.days} Handelstagen, {f.date(nq.from)} bis {f.date(nq.to)}, long und short. Einstiege von 16 bis 18 Uhr und nach 23 Uhr fehlen, weil die meisten von ihnen keine volle Stunde mit Kursen mehr vor sich haben.
+</Figure>
+
+<Table head={['Einstieg ab, New York', 'NQ, erreicht von 100', 'NQ, Stop in Punkten', 'ES, erreicht von 100', 'ES, Stop in Punkten']} num={[1, 2, 3, 4]}
+  rows={picked.map((t) => [t, String(at(nq, t)[1]), f.n(at(nq, t)[3]), String(at(es, t)[1]), f.n(at(es, t)[3], 1)])} />
+
+Der Stop ist eng, solange die Gefahr noch bevorsteht, und weit, wenn sie vorüber ist. Zwischen 9 und 9:30 Uhr liegt der Stop von 2 ATR im NQ {f.n(at(nq, '9:00')[3])} Punkte entfernt, und die
+Eröffnung kommt erst noch. Um 11 Uhr sind es {f.n(at(nq, '11:00')[3])} Punkte, fast doppelt so viel, und der Markt beruhigt sich.
+
+Rohöl und Gold zeigen dasselbe Muster. Je nach halber Stunde wurden im Öl {d.time.CL.atr[0]} bis {d.time.CL.atr[1]} von 100 Stops erreicht, im Gold {d.time.GC.atr[0]} bis {d.time.GC.atr[1]}.
+
+## Eine andere ATR-Periode oder Sitzung hilft nicht
+
+- **Periode.** Mit der ATR(7) wurden im NQ je nach Uhrzeit {nq.lengths[7][0]} bis {nq.lengths[7][1]} von 100 Stops erreicht, mit der ATR(14) {nq.lengths[14][0]} bis {nq.lengths[14][1]} und mit der ATR(50) {nq.lengths[50][0]} bis {nq.lengths[50][1]}. Ein längerer Durchschnitt ist glatter und kommt noch später.
+- **Kerzen der Nacht.** Ein Chart, der nur die reguläre Sitzung zeigt, hat nach der Eröffnung eine größere ATR, weil er sich an die gestrige Sitzung erinnert und nicht an die Nacht. Bei Einstiegen im NQ von 9:35 bis 9:55 Uhr waren es {f.n(nq.session[0][3])} Punkte statt {f.n(nq.session[0][1])}, und der Stop von 2 ATR wurde in {nq.session[0][4]} von 100 Fällen erreicht statt in {nq.session[0][2]}. Um 13 Uhr sind sich beide Charts einig.
+
+Der zweite Punkt erklärt, warum zwei Trader mit denselben Einstellungen verschiedene Stops haben können. Sieht Ihrer zur Eröffnung falsch aus, prüfen Sie zuerst,
+ob der Chart die Nacht enthält.
+
+## Ein Stop aus derselben Stunde früherer Tage
+
+Die kommende Stunde lässt sich auch nach derselben Stunde früherer Tage beurteilen. Wir haben für jede Einstiegszeit gemessen, welche Spanne der Kurs
+in der Stunde danach an den Tagen der letzten zwei Wochen durchlief, und einen Teil dieses Durchschnitts als Stop genommen.
+
+<Table head={['Stops erreicht von 100, je halbe Stunde', '2 ATR', 'Gleiche Stunde, frühere Tage']} num={[1, 2]}
+  rows={Object.keys(names).map((k) => [names[k], `${d.time[k].atr[0]} bis ${d.time[k].atr[1]}`, `${d.time[k].hour[0]} bis ${d.time[k].hour[1]}`])} />
+
+Über den ganzen Tag gerechnet werden beide Stops gleich oft erreicht, im NQ in {nq.share} von 100 Fällen. Der zweite bleibt zu jeder Stunde viel näher an dieser Zahl. Bei
+rund {nq.days} Tagen je halbe Stunde sind etwa {nq.off} Punkte nach oben oder unten Zufall.
+
+Als Regel für diese vier Märkte: 70&nbsp;% der durchschnittlichen Spanne dieser Stunde ergaben einen Stop, der innerhalb der Stunde in {Math.min(...Object.values(d.time).map((x) => x.seventy[0]))} bis {Math.max(...Object.values(d.time).map((x) => x.seventy[0]))} von 100 Trades erreicht wurde. Die typische
+Spanne jeder Stunde in NQ und ES steht in unserem Beitrag über [die beste Handelszeit](/de/blog/best-time-to-trade-nq-es-futures/).
+
+## Was ein enger ATR-Stop kostet
+
+- **Trades, die zurückgekommen wären.** Von den Stops bei 1 ATR, die innerhalb von zwölf Kerzen erreicht wurden, gehörten {hit(1, 12, d.back)} von 100 zu Trades, die am Ende der zwölf Kerzen im Gewinn lagen. Bei 2 ATR waren es {hit(2, 12, d.back)}, bei 3 ATR waren es {hit(3, 12, d.back)}. Die meisten ausgestoppten Trades wären ohnehin im Minus geendet.
+- **Gebühren.** Kauf und Verkauf zusammen kosten im ES mit typischen Gebühren und einem Tick Slippage pro Seite etwa {f.n(d.cost.ES.points, 1)} Punkte. Eine typische ATR auf dem Fünf-Minuten-Chart beträgt dort {f.n(d.cost.ES.atr, 1)} Punkte, die Kosten nehmen also bei einem Stop von 1 ATR {f.point(d.cost.ES.share[0])}&nbsp;% des Risikos und bei 2 ATR {f.point(d.cost.ES.share[2])}&nbsp;%. Im NQ sind es {Math.round(d.cost.NQ.share[0])}&nbsp;% und {Math.round(d.cost.NQ.share[2])}&nbsp;%.
+
+Keine dieser Zahlen sagt, dass ein weiter Stop mehr verdient. Er wird seltener erreicht und verliert jedes Mal mehr.
+
+## Wie wir gemessen haben
+
+Die ATR(14) verwendet Wilders Glättung, die Voreinstellung in TradingView. Ein Stop gilt als erreicht, wenn eine Kerze ihn berührt. Die Tagescharts der Futures reichen
+bis ins Jahr 2000 zurück, die Stundencharts zwei Jahre und die Fünf-Minuten-Charts zwei Monate, für die Uhrzeiten gerechnet ab dem {f.date(nq.from)}. Krypto reicht in derselben Reihenfolge bis 2019, fünf Jahre und sechs Monate zurück. Die {d.charts} Charts
+sind nicht unabhängig voneinander, denn NQ und ES bewegen sich gemeinsam, und dieselben Wochen kommen in mehreren Kerzengrößen vor. Weggelassen haben wir {d.left_out} Kerzen
+mit einem offensichtlich falschen Kurs.
+
+Der Anteil an der Spanne in der Tabelle der vier Märkte wurde an denselben zwei Monaten festgelegt, an denen er getestet wurde, ebenso der Multiplikator, mit dem er
+verglichen wird. Ein Trade mit einem echten Vorteil würde seltener ausgestoppt als diese hier. Wie oft es Ihre trifft, können nur Ihre eigenen Trades zeigen.
+
+Das sind Zahlen über die Vergangenheit und keine Empfehlung zum Kauf oder Verkauf. [Luft](/de/luft/) schätzt das Rauschen aus beiden Quellen, den letzten Kerzen und derselben Stunde
+früherer Tage. Auf die Frage nach einem Stop im ES, der innerhalb von 15 Minuten in einem von vier Fällen erreicht wird, nannte es Stops, die je nach Uhrzeit in 22&nbsp;% bis 28&nbsp;% der Fälle erreicht wurden. Mit der ATR waren es 9&nbsp;% bis 49&nbsp;%.

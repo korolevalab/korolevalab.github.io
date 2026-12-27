@@ -201,7 +201,7 @@ def drawing(skill):
     svg = line_chart([{"name": "Balance", "xy": money, "color": INK, "width": 1.6, "label_at": (2.6, 52400, "start")}, {"name": "Intraday limit", "xy": inner, "color": ACC, "width": 2.4, "label_at": (3.55, 50400, "start")},
                       {"name": "End-of-day limit", "xy": outer, "color": FAINT, "width": 2.2, "dash": True, "label_at": (7.6, 50180, "start")}],
                      (0, last), (47700, 53400), [(x + 0.5, str(x + 1)) for x in range(last)], [(v, f"${v // 1000}K") for v in range(48000, 53001, 1000)], "Trading day", "",
-                     marks=[(*end, "", "start", 18)], w=560, h=330, mr=20)
+                     marks=[(*end, "", "start", 18)], w=560, h=330, mr=20, name="Balance and both limits")
     (OUT.parent / "prop-limit-account.svg").write_text(svg + "\n")
     return {"closed_day": int(day_a[n]), "closed_at": round(end[1]), "passed_day": last, "account": n}
 

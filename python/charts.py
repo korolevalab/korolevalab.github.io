@@ -21,7 +21,7 @@ def _t(x, y, s, size=12, color=MUTED, anchor="start", weight=400, mono=False, ex
 
 
 def line_chart(series, x_range, y_range, x_ticks, y_ticks, x_label="", y_label="", w=760, h=360, x_log=False,
-               marks=(), bands=(), legend=(), mr=150):
+               marks=(), bands=(), legend=(), mr=150, name=None):
     """series: dicts with name, xy, color, dash, width, label_at ('end' or (x, y, anchor)).
     marks: (x, y, text, anchor, dy) annotations with a dot. bands: (x0, x1, text) shaded spans."""
     ml, mt, mb = 58, 16, 50
@@ -36,7 +36,7 @@ def line_chart(series, x_range, y_range, x_ticks, y_ticks, x_label="", y_label="
     def Y(v):
         return mt + ph - (v - y_range[0]) / (y_range[1] - y_range[0]) * ph
 
-    out = [f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="{esc(y_label)} against {esc(x_label)}">']
+    out = [f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="{esc(name or y_label)} against {esc(x_label)}">']
     for x0, x1, text in bands:
         out.append(f'<rect x="{X(x0):.1f}" y="{mt}" width="{X(x1) - X(x0):.1f}" height="{ph}" fill="#f4edfb"/>')
         out.append(_t((X(x0) + X(x1)) / 2, mt + 14, text, 11, FAINT, "middle", mono=True))

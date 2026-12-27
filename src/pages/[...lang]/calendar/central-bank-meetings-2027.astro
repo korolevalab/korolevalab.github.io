@@ -1,0 +1,28 @@
+---
+import Schedule from '../../../layouts/Schedule.astro';
+import Table from '../../../components/Table.astro';
+import { fill, langPaths, words, type Lang } from '../../../i18n';
+import { d } from '../../../lib/dates';
+import { formats } from '../../../lib/format';
+import { banks as named } from '../../../lib/schedules';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = words[lang].calendar.central, f = formats(lang), banks = named(lang);
+const months = Array.from({ length: 12 }, (_, i) => `2027-${String(i + 1).padStart(2, '0')}`);
+const cell = (b: (typeof banks)[number], m: string) =>
+  b.dates.filter((x) => x.date.startsWith(m)).map((x) => d(x.date).getUTCDate() + (x.note ? ` <small>${x.note}</small>` : '')).join(', ') || '–';
+const rows = months.map((m) => [f.month(`${m}-01`, true), ...banks.map((b) => cell(b, m))]);
+const all = [...new Set(banks.flatMap((b) => b.dates.map((x) => x.date)))].sort();
+const shared = all.map((date) => ({ date, names: banks.filter((b) => b.dates.some((x) => x.date === date)).map((b) => b.name) })).filter((x) => x.names.length > 1);
+const biggest = shared.reduce((a, b) => (b.names.length > a.names.length ? b : a));
+const values = {
+  total: banks.reduce((n, b) => n + b.dates.length, 0), shared: f.word(shared.length), days: shared.map((x) => `${f.inText(x.date)} (${x.names.join(', ')})`).join('; '),
+  busiest: f.inText(biggest.date), most: f.word(biggest.names.length),
+};
+---
+<Schedule slug="central-bank-meetings-2027" lead={t.lead} sources={banks.map((b): [string, string] => [b.full, b.src])}>
+  {t.before.map((p) => <p>{fill(p, values)}</p>)}
+  <Table head={[t.month, ...banks.map((b) => b.name)]} rows={rows} />
+  {t.after.map((p) => <p>{fill(p, values)}</p>)}
+</Schedule>

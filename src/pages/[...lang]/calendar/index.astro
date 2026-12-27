@@ -1,0 +1,30 @@
+---
+import PageHead from '../../../components/PageHead.astro';
+import { at, fill, langPaths, words, type Lang } from '../../../i18n';
+import Base from '../../../layouts/Base.astro';
+import { formats } from '../../../lib/format';
+import { breadcrumbs } from '../../../lib/schema';
+import { banks, S, SCHEDULES, word } from '../../../lib/schedules';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = words[lang].calendar, f = formats(lang);
+const rows = [
+  ...banks(lang).flatMap((b) => b.dates.map((x) => ({ date: x.date, what: b.decision, time: b.fed ? '14:00 ET' : '' }))),
+  ...S.cpi.map((x) => ({ date: x.date, what: fill(t.cpi, { month: f.ref(x.ref, false) }), time: '08:30 ET' })),
+  ...S.jobs.map((x) => ({ date: x.date, what: fill(t.jobs, { month: f.ref(x.ref, false) }), time: '08:30 ET' })),
+  ...S.nyse.map((x) => ({ date: x.date, what: fill(x.status === 'Closed' ? t.closed : t.early, { name: word(t.holidays, x.name) }), time: x.status === 'Closed' ? '' : '13:00 ET' })),
+].sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
+const months = [...new Set(rows.map((x) => x.date.slice(0, 7)))];
+---
+<Base title={t.title} description={t.lead} card="calendar" ld={[breadcrumbs([[t.crumb, '/calendar/']], lang)]}>
+  <PageHead title={t.h1} lead={t.lead}>
+    <p class="note">{fill(t.note, { n: rows.length, date: f.date(S.asOf) })}</p>
+  </PageHead>
+  <div class="wrap cols">
+    <div class="prose"><div class="tablewrap" style="margin-top:0"><table class="tbl"><thead><tr><th>{t.head[0]}</th><th>{t.head[1]}</th><th class="n">{t.head[2]}</th></tr></thead>
+      <tbody>{months.map((m) => <Fragment><tr class="group"><th colspan="3" scope="colgroup">{f.month(`${m}-01`, true)}</th></tr>{rows.filter((x) => x.date.startsWith(m)).map((x) => <tr><td style="white-space:nowrap">{f.row(x.date)}</td><td style={lang === 'en' ? undefined : 'hyphens:auto;overflow-wrap:anywhere'}>{x.what}</td><td class="n">{x.time}</td></tr>)}</Fragment>)}</tbody></table></div></div>
+    <aside><div><b>{t.files}</b>{SCHEDULES.map((s) => <a href={at(lang, `/calendar/${s.slug}/`)}>{t[s.key].short}</a>)}</div>
+      <div><b>{t.traders}</b><a href={at(lang, '/luft/')}>{t.luft}</a></div></aside>
+  </div>
+</Base>

@@ -1,0 +1,142 @@
+---
+title: "Como saber se uma empresa de Dubai ou dos Emirados é confiável"
+search: "Como saber se empresa de Dubai é confiável"
+summary: "Os Emirados têm dezenas de registros de empresas. Qual abrir para Dubai, uma zona franca ou uma financeira, o que cada um mostra e o que a lei mantém oculto."
+topic: "Due diligence"
+date: "2026-12-25"
+sources:
+  - "Governo dos Emirados. <i>Verify business licences</i>, atualizado em 27 de outubro de 2026. <a href=\"https://u.ae/en/information-and-services/business/important-digital-services/inquire-about-licences-names-and-activities\">u.ae</a>"
+  - "Cabinet Decision No. 109 of 2023, sobre os procedimentos relativos a beneficiários finais, artigos 3, 4, 5, 13 e 16, tradução para o inglês. <a href=\"https://dda.gov.ae/-/media/C7E07BE214574CDF87DA256B57575056.pdf\">dda.gov.ae</a>"
+  - "Capital Market Authority. <i>New CMA law</i>, sobre os Decretos-Leis Federais 32 e 33 de 2025. <a href=\"https://www.uaecma.gov.ae/en/new-cma-law\">uaecma.gov.ae</a>"
+  - "Alertas da DFSA sobre <a href=\"https://www.dfsa.ae/alerts/false-claim-dfsa-authorisation-and-use-cloned-public-register-lyfelete-ltd\">um registro público clonado</a> e <a href=\"https://www.dfsa.ae/alerts/fake-licence-used-scam-impersonating-dfsa-1\">uma licença falsa</a>."
+  - "Khaleej Times, sobre <a href=\"https://www.khaleejtimes.com/life-and-living/dubai-trade-licence\">a busca de licenças de Dubai</a> (15 de março de 2025) e <a href=\"https://www.khaleejtimes.com/business/price-looks-normal-it-could-still-be-a-scam-dubai-residents-warned\">os conselhos da defesa do consumidor de Dubai</a> (15 de dezembro de 2026)."
+  - "Governo dos Emirados. <i>Tips to stay safe from labour and visa fraud</i>, atualizado em 10 de novembro de 2026. <a href=\"https://u.ae/en/information-and-services/visa-and-emirates-id/Visa-information/tips-to-avoid-labour-and-visa-fraud\">u.ae</a>"
+  - "Índice LEI mundial da GLEIF, 25 de dezembro de 2026, dados abertos. <a href=\"https://search.gleif.org/\">search.gleif.org</a>. Contamos para este post os registros citados pelas empresas."
+  - "Listas de sanções <a href=\"https://sanctionssearch.ofac.treas.gov/\">dos EUA</a>, <a href=\"https://search-uk-sanctions-list.service.gov.uk/\">do Reino Unido</a> e <a href=\"https://data.europa.eu/apps/eusanctionstracker/\">da UE</a> e <a href=\"https://www.trade.gov/consolidated-screening-list\">listas de controle de exportação dos EUA</a>, 25 de dezembro de 2026. Contagem feita para este post."
+---
+
+import Key from '../../../components/Key.astro';
+import Table from '../../../components/Table.astro';
+import d from '../../../generated/uae.json';
+import { formats } from '../../../lib/format';
+
+{/* The counts come from python/uae.py. */}
+
+export const f = formats('pt-br');
+export const link = (url, text) => `<a href="${url}">${text}</a>`;
+export const register = { 'Dubai mainland (DET)': 'Dubai, mainland (DET)', 'Abu Dhabi mainland (ADDED)': 'Abu Dhabi, mainland (ADDED)' };
+
+Peça a licença comercial (trade license) e veja, no alto do documento, qual autoridade a emitiu. Depois abra você mesmo o registro
+dessa autoridade, digitando o endereço, e compare o nome, o número da licença, a atividade e a data de validade. Se a empresa
+lida com dinheiro ou investimentos, consulte também o órgão que a regula.
+
+O passo que dá errado é o segundo. Os Emirados Árabes Unidos não têm um registro único de empresas. Cada emirado licencia as suas, cada
+zona franca tem a própria lista, e uma empresa que falta em um registro pode estar em outro.
+
+<Key items={[
+  [d.registers, 'registros e autoridades dos Emirados são citados por empresas no índice LEI mundial'],
+  ['2', 'zonas financeiras, DIFC e ADGM, estão isentas da regra federal que mantém os donos em sigilo'],
+  [d.lists.us.n, 'organizações com endereço nos Emirados estão na lista de sanções dos EUA'],
+]} />
+
+## Qual registro abrir
+
+<Table head={['Licença emitida em', 'Onde consultar', 'O que dá para verificar']} rows={[
+  ['Qualquer emirado', link('https://growth.gov.ae/g2c/', 'National Economic Register'), 'Pelo nome em inglês ou em árabe. É a busca federal do Ministério da Economia e do Turismo e uma boa primeira tentativa'],
+  ['Dubai, fora das zonas francas (mainland)', link('https://eservices.dubaided.gov.ae/Pages/Anon/GstHme.aspx?dedqs=+hIT8PbbhgiVs8aemgXW4hlVuaoANJCU', 'Busca de licenças do Dubai Economy and Tourism'), 'Por nome ou número da licença: situação, data de validade, tipo jurídico, atividades e contatos'],
+  ['Dubai, mainland', link('https://app.invest.dubai.ae/wip/search', 'Invest in Dubai'), 'Nome comercial, contatos, localização do escritório e atividades licenciadas'],
+  ['Abu Dhabi, mainland', link('https://www.tamm.abudhabi/wb/ded/tahaqaq/reference-number', 'Licenças econômicas no TAMM'), 'Pelo número de referência'],
+  ['Sharjah, mainland', link('https://eservices.sedd.ae/eservicesweb/general-inquiry/trade-name-inquiry/trade-name-inquiry.xhtml', 'Busca de nomes comerciais'), 'Pelo nome comercial'],
+  ['DIFC', link('https://www.difc.com/business/public-register', 'Registro público do DIFC'), 'Por nome ou número de registro: situação, validade da licença, administradores, acionistas, capital social, auditor e antigos administradores, com datas'],
+  ['ADGM', link('https://www.adgm.com/public-registers', 'Registros públicos do ADGM'), 'As empresas e seus dados, e uma lista separada de empresas financeiras'],
+  ['DMCC', link('https://dmcc.ae/public-register', 'Registro público do DMCC'), 'As empresas da zona, mais de 26.000 segundo ela mesma'],
+]} />
+
+Os links vêm de páginas oficiais, consultadas em 25 de dezembro de 2026. Se algum deles tiver mudado, comece pela [lista de buscas de licenças
+do governo](https://u.ae/en/information-and-services/business/important-digital-services/inquire-about-licences-names-and-activities), que também cobre Ajman, Umm Al Quwain e Fujairah. Ras Al Khaimah não está nela, então tente o registro federal. Para outra zona franca, vá ao site da própria zona
+e procure uma lista de empresas ou uma consulta de licenças. Se não houver, escreva para a zona, usando um endereço que esteja no site dela,
+e pergunte se a licença é válida.
+
+## Por que um registro só nunca basta
+
+O índice LEI mundial reúne empresas que precisaram de um identificador para os mercados financeiros e informa em qual registro cada uma foi encontrada. Em
+25 de dezembro de 2026, ele tinha {f.n(d.companies)} empresas com sede legal nos Emirados. Elas citam {d.registers} registros e autoridades diferentes do país.
+
+<Table head={['Registro citado pela empresa', 'Empresas no índice LEI']} num={[1]} rows={d.top.map(([name, n]) => [register[name] ?? name, f.n(n)])} />
+
+Só {Math.round((100 * d.top[0][1]) / d.companies)}% citam o registro federal. Por isso, um “não encontrada” em uma única busca diz pouco enquanto você não sabe qual autoridade emitiu a licença. O
+próprio [índice LEI](https://search.gleif.org/) é uma segunda fonte gratuita. Das empresas que conhece, ele mostra a razão social, o
+endereço, o registro e o número que elas têm nele. Confira também a situação do cadastro, porque {Math.round((100 * d.lapsed) / d.companies)}% das entradas dos Emirados estão vencidas e seus dados já não são renovados.
+
+## Como ler uma licença comercial
+
+1. **Nome e tipo jurídico.** Eles precisam ser iguais, letra por letra, aos do contrato, da fatura e da conta bancária. Um nome que só difere na sigla LLC, FZE ou FZCO pode ser de outra empresa.
+2. **Número da licença.** Pesquise pelo número quando o registro permitir. Licenças falsificadas usam o número de uma empresa real, e aí o registro mostra outro nome ou outro endereço.
+3. **Atividade.** Uma licença cobre atividades determinadas. Uma licença de comércio geral (general trading) não autoriza ninguém a administrar as suas economias.
+4. **Data de validade.** Licenças precisam ser renovadas. Se a cópia estiver vencida, peça a atual.
+5. **Endereço e contatos.** Compare-os com os do registro e ligue para o número que está lá, não para o que veio na mensagem que você recebeu.
+
+Uma licença válida mostra que a empresa existe e pode fazer o que está escrito nela. Não mostra que a empresa tem como pagar nem que vai
+entregar.
+
+## Quem é o dono da empresa
+
+No caso da maioria das empresas dos Emirados, o público não tem como saber. A Decisão do Gabinete nº 109 de 2023 (Cabinet Decision) obriga toda empresa a informar os seus beneficiários
+finais, isto é, as pessoas com 25% ou mais ou com controle por outros meios. O artigo 16 proíbe o órgão de registro de divulgar esses dados,
+ou o registro de acionistas, sem a aprovação do dono por escrito.
+
+O que tem de ser público, segundo o artigo 13, são os dados básicos: o nome, o tipo jurídico, os atos constitutivos, o endereço e os nomes dos administradores que podem
+decidir pela empresa.
+
+As zonas francas financeiras, DIFC e ADGM, estão isentas dessa decisão e têm leis societárias próprias. O registro do DIFC mostra a qualquer pessoa os administradores e os acionistas de uma
+empresa de capital fechado. Se um dos acionistas for, por sua vez, uma empresa mainland, a trilha acaba ali.
+
+Então pergunte à empresa. Com a aprovação do dono, ela pode entregar a você um extrato dos seus acionistas e beneficiários finais, e em um
+contrato importante esse é um pedido normal. Uma recusa deve pesar na sua decisão.
+
+## Se a empresa lida com dinheiro ou investimentos
+
+Para uma corretora, um consultor, uma exchange ou uma empresa de crédito, a licença comercial não basta. Eles também precisam da licença de um destes cinco reguladores.
+
+<Table head={['Regulador', 'Registro', 'Responsável por']} rows={[
+  ['Banco Central', link('https://www.centralbank.ae/', 'Registro de instituições licenciadas'), 'Bancos, casas de câmbio, financeiras e seguradoras. O registro é publicado em PDF'],
+  ['Capital Market Authority', `${link('https://www.uaecma.gov.ae/en/open-data/licensed-companies', 'Empresas licenciadas')} e ${link('https://www.uaecma.gov.ae/en/open-data/warnings', 'alertas')}`, 'Corretoras, fundos e consultores fora das zonas francas financeiras. Até 2026 se chamava Securities and Commodities Authority'],
+  ['DFSA', link('https://www.dfsa.ae/public-register/firms', 'Registro público'), 'Empresas financeiras no DIFC'],
+  ['FSRA', link('https://www.adgm.com/public-registers/fsra', 'Registro público'), 'Empresas financeiras no ADGM'],
+  ['VARA', link('https://www.vara.ae/en/licenses-and-register/public-register/', 'Registro público'), 'Empresas de criptoativos em Dubai. Uma “in-principle approval”, a aprovação preliminar, ainda não permite operar'],
+]} />
+
+A DFSA já alertou para licenças falsificadas com o número e o endereço de uma empresa real, e para a cópia de um registro público, em outro
+domínio, que listava empresas inventadas. O registro verdadeiro dela fica em dfsa.ae e em nenhum outro lugar. É por isso que você mesmo deve digitar o endereço. Um link para
+“o registro” enviado pelo vendedor não prova nada.
+
+## Listas de sanções
+
+Endereços nos Emirados são comuns em listas de sanções. Em 25 de dezembro de 2026, contamos {d.lists.us.n} organizações com endereço no país nas listas do
+Tesouro dos EUA, {d.lists.uk.n} na lista britânica e {d.lists.eu.n} na da UE. Outros {d.lists.us_trade.n} nomes com endereço nos Emirados estavam nas listas de controle de exportação dos EUA.
+
+Procure a empresa, seus administradores e seus acionistas nas listas [dos EUA](https://sanctionssearch.ofac.treas.gov/), [do Reino Unido](https://search-uk-sanctions-list.service.gov.uk/) e [da UE](https://data.europa.eu/apps/eusanctionstracker/). Um nome igual, sozinho, não prova nada, já que muitas pessoas
+e empresas têm o mesmo. Compare o endereço, a data de nascimento ou o número da licença antes de tirar qualquer conclusão.
+
+## Se for uma oferta de emprego
+
+Segundo o governo dos Emirados, um emprego começa com uma carta de oferta do Ministério de Recursos Humanos e Emiratização (MOHRE). O número de referência dela pode ser conferido no [serviço de
+consultas do ministério](https://inquiry.mohre.gov.ae/). Por lei, é o empregador que paga os custos da contratação, então a cobrança de uma taxa de visto, de treinamento ou de processamento é
+motivo para parar. A polícia de Dubai recebe denúncias de ofertas falsas em [ecrimehub.gov.ae](https://www.ecrimehub.gov.ae/).
+
+## Sinais para parar e perguntar
+
+- A conta bancária é de uma pessoa física ou de uma empresa com outro nome. A defesa do consumidor de Dubai diz que o dinheiro destinado a uma empresa licenciada deve ir para a conta da própria empresa.
+- Junto com a licença, o vendedor manda um link para o registro.
+- O domínio do site é mais novo do que a empresa diz ser, ou difere em uma letra do que consta no registro.
+- A licença é uma foto ou uma digitalização cortada, e a cópia completa “está em renovação”.
+- A atividade que consta na licença não tem nada a ver com a oferta.
+
+## O que você não vai encontrar
+
+Nos Emirados, os balanços das empresas de capital fechado, suas dívidas e a maioria dos seus donos não são públicos. Antes de um pagamento alto, procure também o que um registro não pode
+dar a você, como a confirmação do banco sobre quem é o titular da conta, referências de clientes que você mesmo encontrou e um advogado que possa pedir
+documentos à empresa.
+
+O [Gotha](/pt-br/gotha/) reúne essas pistas. No caso das empresas dos Emirados, ele lê o índice LEI e as listas de sanções, procura as pessoas e as
+empresas que encontra nos registros de [outros países](/pt-br/gotha/sources/) e traz os links das páginas oficiais de busca para você abrir.

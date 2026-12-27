@@ -1,8 +1,11 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { longDate } from '../lib/dates';
+import { at, langOf, words } from '../i18n';
+import { slug } from '../lib/blog';
+import { formats } from '../lib/format';
 interface Props { post: CollectionEntry<'blog'>; level?: 'h2' | 'h3' }
 const { post, level: H = 'h3' } = Astro.props;
 const { title, summary, topic, date } = post.data;
+const lang = langOf(Astro.url.pathname);
 ---
-<a class="post" href={`/blog/${post.id}/`}><span><time datetime={date}>{longDate(date)}</time><br />{topic}</span><div><H>{title}</H><p>{summary}</p></div></a>
+<a class="post" href={at(lang, `/blog/${slug(post.id)}/`)}><span><time datetime={date}>{formats(lang).date(date)}</time><br />{words[lang].blog.topics[topic]}</span><div><H>{title}</H><p>{summary}</p></div></a>

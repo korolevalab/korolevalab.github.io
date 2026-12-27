@@ -1,0 +1,159 @@
+---
+title: "Trailing drawdown na Apex e na Topstep: as mesmas operações sob três limites"
+search: "Apex ou Topstep: trailing drawdown testado"
+summary: "Três avaliações de US$ 50.000 dão US$ 2.000 de folga e movem o limite de formas diferentes. Simulamos 20.000 contas em cada uma, com preços reais do NQ."
+topic: "Trading risk"
+date: "2026-12-25"
+sources:
+  - "Topstep Help Center. <a href=\"https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit\">Maximum Loss Limit</a>, <a href=\"https://help.topstep.com/en/articles/8284197-trading-combine-parameters\">Trading Combine parameters</a>, <a href=\"https://help.topstep.com/en/articles/8284208-consistency-at-topstep\">Consistency</a>."
+  - "Apex Trader Funding Help Center, contas com limite de fim de dia (EOD). <a href=\"https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-drawdown-explained/\">Drawdown explained</a>, <a href=\"https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/\">evaluations</a>, <a href=\"https://apextraderfunding.com/help-center/additional-helpful-items/daily-loss-limit-explained/\">daily loss limit</a>."
+  - "Apex Trader Funding Help Center, contas com limite intraday. <a href=\"https://apextraderfunding.com/help-center/intraday-trailing-drawdown-accounts/intraday-trailing-drawdown-explained/\">Drawdown explained</a>, <a href=\"https://apextraderfunding.com/help-center/evaluation-accounts-ea/intraday-trailing-drawdown-evaluations/\">evaluations</a>, <a href=\"https://apextraderfunding.com/help-center/intraday-trailing-drawdown-accounts/intraday-trailing-drawdown-performance-accounts-pa/\">performance accounts</a>."
+  - "Preços: contrato mais próximo do E-mini Nasdaq 100 (NQ) no Yahoo Finance, a cada cinco minutos, de 15 de outubro a 23 de dezembro de 2026. Todos os resultados foram calculados para este post."
+---
+
+import Figure from '../../../components/Figure.astro';
+import Key from '../../../components/Key.astro';
+import Table from '../../../components/Table.astro';
+import { formats, relabel } from '../../../lib/format';
+import d from '../../../generated/prop-limit.json';
+import account from '../../../generated/prop-limit-account.svg?raw';
+
+{/* Every number computed for this post comes from python/prop_limit.py. */}
+
+export const f = formats('pt-br');
+export const n0 = (x) => f.n(x);
+export const usd = (x) => `US$ ${n0(x)}`;
+export const main = d.edge[d.main];
+export const coin = d.coin[d.main];
+export const names = { topstep: 'Topstep', close: 'Apex, fim do dia', intraday: 'Apex, intraday' };
+export const fate = (r) => [n0(r.hit), n0(r.passed), String(100 - Math.round(r.hit) - Math.round(r.passed))];
+export const acc = d.by_account.edge;
+export const size = (k) => `US$ ${k.replace('K', ' mil')}`;
+export const drawing = relabel(account, {
+  'Balance and both limits against Trading day': 'Saldo da conta e os dois limites, por pregão',
+  '$48K': '48 mil', '$49K': '49 mil', '$50K': '50 mil', '$51K': '51 mil', '$52K': '52 mil', '$53K': '53 mil',
+  'Trading day': 'Pregão', Balance: 'Saldo', 'Intraday limit': 'Intraday', 'End-of-day limit': 'Fim do dia',
+});
+
+Tanto a Topstep quanto a Apex vendem uma avaliação de US$ 50.000 em que você pode perder US$ 2.000 e precisa ganhar US$ 3.000. Os US$ 2.000
+são contados a partir do seu melhor saldo, e as duas mesas proprietárias não concordam sobre o que é “melhor”. A Topstep olha o saldo no fim do dia. A Apex
+vende uma conta que faz o mesmo e outra que acompanha cada lucro em aberto, minuto a minuto.
+
+Submetemos as três contas às mesmas operações. Para um trader com uma pequena vantagem que opera {d.main} microcontratos de NQ, o limite intraday eliminou
+{n0(main.intraday.hit)} de cada 100 contas, e os dois limites de fim de dia, {n0(main.close.hit)} e {n0(main.topstep.hit)}. O número de
+contratos mudou o resultado muito mais do que a escolha da mesa.
+
+<Key items={[
+  [`${n0(main.intraday.hit)} em 100`, 'contas eliminadas pelo limite intraday da Apex'],
+  [`${n0(main.topstep.hit)} em 100`, 'eliminadas pelo limite da Topstep, com as mesmas operações'],
+  [`${n0(d.edge[1].topstep.passed)} contra ${n0(d.edge[10].topstep.passed)}`, 'contas em cada 100 são aprovadas na Topstep com um microcontrato e com dez'],
+]} />
+
+## O que move o limite
+
+<Table head={['Avaliação de US$ 50.000', 'Topstep', 'Apex, fim do dia', 'Apex, intraday']}
+  rows={[
+    ['Folga no início', 'US$ 2.000', 'US$ 2.000', 'US$ 2.000'],
+    ['Meta de lucro', 'US$ 3.000', 'US$ 3.000', 'US$ 3.000'],
+    ['O limite acompanha', 'O melhor saldo de fechamento', 'O melhor saldo de fechamento', 'O melhor saldo a qualquer momento, com o lucro em aberto'],
+    ['Para de subir em', 'US$ 50.000', 'US$ 53.000', 'US$ 53.000, na Tradovate nunca'],
+    ['Limite de perda diária', 'Opcional', 'US$ 1.000, encerra só o dia', 'Não há'],
+    ['Prazo', 'Sem prazo', '30 dias', '30 dias'],
+    ['Aprovação mais rápida', 'Dois dias', 'Um dia', 'Um dia'],
+  ]} />
+
+Os três limites são verificados a todo momento, e as perdas em aberto contam. Um limite de fim de dia fica parado durante o dia, mas a
+conta acaba no segundo em que você encosta nele, mesmo que o preço vire um minuto depois.
+
+Na Topstep, o melhor dia pode trazer no máximo 55% do lucro; se trouxer mais, a meta sobe. Os US$ 53.000 da Apex valem na Rithmic e na WealthCharts.
+De tempos em tempos, a Topstep também vende contas com um limite estático, que nunca se move.
+
+## Quanto custa o lucro em aberto
+
+Em uma conta nova, compre um contrato de NQ e veja o preço andar 75 pontos a seu favor. Você está ganhando US$ 1.500. Depois o preço volta à sua entrada, e você sai
+sem ganhar nem perder nada.
+
+Com um limite de fim de dia, você continua com US$ 2.000 de folga. Com o limite intraday, restam US$ 500, porque ele subiu US$ 1.500 junto com o
+lucro em aberto e não desce mais.
+
+Com operações perdedoras, isso acontece o tempo todo. No nosso teste, metade das operações que terminaram em um stop de 40 pontos tinha estado antes pelo menos
+{n0(d.losers.median_best)} pontos no lucro. Quando a conta está na máxima, uma perda dessas custa {40 + Math.round(d.losers.median_best)} pontos de folga, e não 40.
+
+<Figure title="Uma conta, dois limites" sub={`Conta simulada com ${d.main} microcontratos de NQ, saldo em US$ com o lucro e o prejuízo em aberto`} svg={drawing}>
+  O limite intraday encerra esta conta no {d.drawing.closed_day}º dia, em {usd(d.drawing.closed_at)}, quando ela está {usd(d.drawing.closed_at - 50000)} no lucro. Com o
+  limite de fim de dia da Apex, ela sobrevive e é aprovada no {d.drawing.passed_day}º dia. No nosso teste, {n0(main.saved.hit_intraday_not_close)} de cada 100 contas foram eliminadas pelo primeiro limite e não pelo segundo.
+</Figure>
+
+## Com que frequência uma conta bate no limite?
+
+Testamos dois traders. Um joga uma moeda para decidir cada operação. O outro tem uma pequena vantagem e ganha 0,10 R por operação depois dos custos, um décimo
+do dinheiro em risco. Os dois arriscam 40 pontos para ganhar 60, até três vezes por dia, com {d.main} microcontratos. São {usd(80 * d.main)} em risco em cada operação.
+
+<Table head={['De cada 100 contas', 'Bateram no limite', 'Aprovadas', 'Prazo esgotado']} num={[1, 2, 3]}
+  rows={[...Object.keys(names).map((k) => [`Pequena vantagem, ${names[k]}`, ...fate(main[k])]), ...Object.keys(names).map((k) => [`Moeda, ${names[k]}`, ...fate(coin[k])])]} />
+
+Entre as duas contas da Apex, o limite intraday custa ao trader com vantagem {n0(main.close.passed - main.intraday.passed)} aprovações em cada 100. À moeda,
+custa {n0(coin.close.passed - coin.intraday.passed)}.
+
+Mesmo assim, a moeda é aprovada {n0(coin.topstep.passed)} vezes em cada 100 na Topstep. Quem passou em uma avaliação mostrou pouco sobre o seu método, e
+quem foi reprovado em uma também mostrou pouco.
+
+## O tamanho da posição pesa mais do que a mesa
+
+O trader é o mesmo, com a mesma pequena vantagem, e só muda o número de contratos. A tabela mostra quantas contas são aprovadas.
+
+<Table head={['Microcontratos', 'Em risco', 'Topstep', 'Apex, fim do dia', 'Apex, intraday']} num={[1, 2, 3, 4]}
+  rows={Object.keys(d.edge).map((k) => [k, usd(80 * k), ...Object.keys(names).map((r) => `${n0(d.edge[k][r].passed)}%`)])} />
+
+Na Topstep vence o menor tamanho, porque uma vantagem precisa de muitas operações para aparecer e nada apressa você. O preço é a paciência. Com
+um microcontrato, metade das aprovações levou mais de {d.edge[1].topstep.day_passed} pregões, e a assinatura corre durante todo esse tempo. Com dois, foram {d.edge[2].topstep.day_passed} dias.
+
+Na Apex, os 30 dias invertem o quadro. Com um ou dois microcontratos raramente se chega a US$ 3.000 nesse tempo, e a conta simplesmente expira. O melhor
+tamanho da tabela é quatro, ou seis com o limite de fim de dia, e nos dois casos mais da metade das contas termina no limite. Com seis microcontratos,
+a conta de fim de dia da Apex empata com a Topstep, e com dez passa à frente, porque na Topstep um único dia muito bom só faz a meta subir.
+
+Dez microcontratos equivalem a um contrato de NQ. Um stop de 40 pontos custa então US$ 800, e três operações perdedoras consomem os US$ 2.000. Às 9h30, o ruído sozinho alcança um stop desses
+em até 15 minutos [em 70 de cada 100 casos](/pt-br/blog/best-time-to-trade-nq-es-futures/).
+
+## Uma conta maior é uma prova mais difícil
+
+O valor no rótulo cresce mais depressa do que a folga. A conta de US$ 50.000 pede que você ganhe 1,5 vez o que pode perder. A de US$ 150.000 da Apex pede 2,25 vezes.
+Mantivemos a mesma parcela da folga em risco, 16% em cada operação, e contamos as aprovações do trader com vantagem.
+
+<Table head={['Conta', 'Folga', 'Meta', 'Razão', 'Fim do dia', 'Intraday']} num={[1, 2, 3, 4, 5]}
+  rows={[...Object.entries(acc.topstep).map(([k, v]) => [`Topstep ${size(k)}`, usd(v.limit), usd(v.target), f.n(v.target / v.limit, 2), `${n0(v.topstep.passed)}%`, '–']),
+    ...Object.entries(acc.apex).map(([k, v]) => [`Apex ${size(k)}`, usd(v.limit), usd(v.target), f.n(v.target / v.limit, 2), `${n0(v['apex-close'].passed)}%`, `${n0(v['apex-intraday'].passed)}%`])]} />
+
+Para a moeda existe uma fórmula. Se o limite acompanha cada lucro em aberto e nada tem custo, a chance de aprovação é o número *e* elevado a −(meta ÷ folga).
+Isso dá {n0(d.theory.trailing)}% para a conta de US$ 50.000 e 11% para a de US$ 150.000 da Apex. Com um limite que nunca
+se move, a conta de US$ 50.000 seria aprovada em {n0(d.theory.static)}% dos casos.
+
+## Depois da aprovação
+
+- **A Topstep** abre a conta financiada com saldo de US$ 0 e o limite em menos US$ 2.000. Quando um dia termina com US$ 2.000 ou mais, o limite passa a US$ 0 e fica ali para sempre. Depois do primeiro saque, ele é de US$ 0 em qualquer caso.
+- **A Apex** deixa o limite de uma conta PA (Performance Account) de US$ 50.000 subir até US$ 50.100, onde ele fica. Na versão intraday, ele chega lá quando o saldo toca US$ 52.100, com o lucro em aberto incluído.
+- **O saque sai da sua folga.** Com US$ 4.000 em uma conta da Topstep e o limite em US$ 0, você pode perder US$ 4.000. Se sacar US$ 2.000, poderá perder US$ 2.000.
+
+## Antes de pagar por uma avaliação
+
+1. Divida a folga pela perda de uma operação no seu stop, com as taxas incluídas. Nossos {d.main} microcontratos deixavam folga para {Math.floor(2000 / (82.2 * d.main))} operações perdedoras, e {n0(main.topstep.hit)} de cada 100 contas na Topstep bateram no limite. Um contrato deixava folga para {Math.floor(2000 / 82.2)}, e {n0(d.edge[1].topstep.hit)} bateram.
+2. Verifique se o lucro em aberto move o limite. Se mover, um alvo distante e uma operação carregada durante os recuos custam folga mesmo quando você ganha.
+3. Compare a meta com a folga e ignore o tamanho escrito no rótulo.
+4. Conte os dias. Se o seu tamanho habitual não consegue chegar à meta dentro do prazo, um tamanho maior vai levar você ao limite mais cedo.
+
+## Como isso foi medido
+
+Cada conta foi montada com dias de pregão inteiros, sorteados entre {d.days} sessões do NQ, de {f.date(d.from)} a {f.date(d.to)}. As entradas caem em momentos aleatórios
+entre 9h30 e 15h em Nova York, e toda operação é encerrada até as 15h55. Cobramos US$ 1,20 em taxas por microcontrato, um tick de slippage em cada
+ordem a mercado e dois em cada stop. A vantagem foi embutida dando a uma parte das operações o lado melhor. São {n0(d.accounts)} contas em cada
+linha, e todas as regras veem as mesmas operações. Trinta dias corridos contam como 21 pregões, e uma conta na Topstep foi acompanhada por até 250.
+
+Dentro de um candle de cinco minutos, não se sabe se a máxima veio antes da mínima ou depois. Se a ordem sempre favorece o trader ou nunca o favorece, o limite intraday elimina de {n0(d.checks.peak.edge.intraday.hit)} a {n0(d.checks.dip.edge.intraday.hit)} de cada 100
+contas, e a sua distância para o limite de fim de dia da Apex fica entre {n0(d.checks.dip.edge.intraday.hit - d.checks.dip.edge.close.hit)} e {n0(d.checks.peak.edge.intraday.hit - d.checks.peak.edge.close.hit)}.
+
+O trader simulado nunca se irrita, nunca dobra a mão e nunca falta a um pregão. Outro stop, outro alvo ou outro mercado mudam todos os números desta página.
+As regras são as que encontramos nas centrais de ajuda em dezembro de 2026. As duas mesas mudam essas regras com frequência, então leia a página atual antes de pagar. Não temos
+ligação com nenhuma delas. Estes são números sobre o passado, e não recomendação de compra ou venda.
+
+O [Luft](/pt-br/luft/) calcula a folga que lhe resta, com um limite que fica parado, que acompanha o saldo de fechamento ou que acompanha o lucro em aberto, e a compara com a perda no seu stop
+antes de a ordem sair. Ele não tem como ver as regras da sua mesa, então você as informa uma vez.

@@ -1,0 +1,158 @@
+---
+title: "Trailing Drawdown bei Apex und Topstep: dieselben Trades unter drei Limits"
+search: "Trailing Drawdown: Apex und Topstep im Test"
+summary: "Drei Evaluationen über 50.000\u00a0$ geben Ihnen 2.000\u00a0$ Spielraum, doch jede zieht das Limit anders nach. Wir haben je 20.000 Konten mit echten NQ-Kursen durchgespielt."
+topic: "Trading risk"
+date: "2026-12-25"
+sources:
+  - "Topstep Help Center. <a href=\"https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit\">Maximum Loss Limit</a>, <a href=\"https://help.topstep.com/en/articles/8284197-trading-combine-parameters\">Trading Combine parameters</a>, <a href=\"https://help.topstep.com/en/articles/8284208-consistency-at-topstep\">Consistency</a>."
+  - "Apex Trader Funding Help Center, End-of-Day-Konten. <a href=\"https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-drawdown-explained/\">Drawdown explained</a>, <a href=\"https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/\">Evaluations</a>, <a href=\"https://apextraderfunding.com/help-center/additional-helpful-items/daily-loss-limit-explained/\">Daily loss limit</a>."
+  - "Apex Trader Funding Help Center, Intraday-Konten. <a href=\"https://apextraderfunding.com/help-center/intraday-trailing-drawdown-accounts/intraday-trailing-drawdown-explained/\">Drawdown explained</a>, <a href=\"https://apextraderfunding.com/help-center/evaluation-accounts-ea/intraday-trailing-drawdown-evaluations/\">Evaluations</a>, <a href=\"https://apextraderfunding.com/help-center/intraday-trailing-drawdown-accounts/intraday-trailing-drawdown-performance-accounts-pa/\">Performance accounts</a>."
+  - "Kurse: der jeweils nächstfällige Kontrakt des E-mini Nasdaq 100 (NQ) von Yahoo Finance, alle fünf Minuten, 15. Oktober bis 23. Dezember 2026. Alle Ergebnisse wurden für diesen Beitrag berechnet."
+---
+
+import Figure from '../../../components/Figure.astro';
+import Key from '../../../components/Key.astro';
+import Table from '../../../components/Table.astro';
+import { formats, relabel } from '../../../lib/format';
+import d from '../../../generated/prop-limit.json';
+import account from '../../../generated/prop-limit-account.svg?raw';
+
+{/* Every number computed for this post comes from python/prop_limit.py. */}
+
+export const f = formats('de');
+export const n0 = (x) => f.n(Math.round(x));
+export const usd = (x) => `${n0(x)}\u00a0$`;
+export const pct = (x) => `${n0(x)}\u00a0%`;
+export const main = d.edge[d.main];
+export const coin = d.coin[d.main];
+export const names = { topstep: 'Topstep', close: 'Apex, End-of-Day', intraday: 'Apex, Intraday' };
+export const fate = (r) => [n0(r.hit), n0(r.passed), String(100 - Math.round(r.hit) - Math.round(r.passed))];
+export const acc = d.by_account.edge;
+export const drawing = relabel(account, {
+  '$48K': '48.000', '$49K': '49.000', '$50K': '50.000', '$51K': '51.000', '$52K': '52.000', '$53K': '53.000',
+  'Balance and both limits against Trading day': 'Kontostand und Limits nach Handelstagen', 'Trading day': 'Handelstag', Balance: 'Kontostand', 'Intraday limit': 'Intraday', 'End-of-day limit': 'End-of-Day',
+});
+
+Topstep und Apex verkaufen beide eine Evaluation über 50.000&nbsp;$, bei der Sie 2.000&nbsp;$ verlieren dürfen und 3.000&nbsp;$ verdienen müssen. Gemessen werden
+die 2.000&nbsp;$ von Ihrem besten Kontostand aus, und was „bester“ heißt, sehen die beiden Firmen verschieden. Topstep schaut auf den Kontostand am Ende des Tages. Apex
+verkauft ein Konto, das es genauso hält, und eines, das jedem offenen Gewinn folgt, Minute für Minute.
+
+Wir haben allen dreien dieselben Trades gegeben. Bei einem Trader mit kleinem Vorteil, der {d.main} Micro-Kontrakte im NQ handelt, beendete das Intraday-Limit
+{n0(main.intraday.hit)} von 100 Konten, die beiden End-of-Day-Limits {n0(main.close.hit)} und {n0(main.topstep.hit)}. Die Zahl der
+Kontrakte änderte das Ergebnis weit stärker als die Wahl der Firma.
+
+<Key items={[
+  [`${n0(main.intraday.hit)} von 100`, 'Konten beendete das Intraday-Limit von Apex'],
+  [`${n0(main.topstep.hit)} von 100`, 'beendete das Limit von Topstep, bei denselben Trades'],
+  [`${n0(d.edge[1].topstep.passed)} gegen ${n0(d.edge[10].topstep.passed)}`, 'von 100 bestehen bei Topstep mit einem Micro-Kontrakt und mit zehn'],
+]} />
+
+## Wie das Drawdown-Limit nachzieht
+
+<Table head={['Evaluation über 50.000\u00a0$', 'Topstep', 'Apex, End-of-Day', 'Apex, Intraday']}
+  rows={[
+    ['Spielraum zu Beginn', '2.000\u00a0$', '2.000\u00a0$', '2.000\u00a0$'],
+    ['Gewinnziel', '3.000\u00a0$', '3.000\u00a0$', '3.000\u00a0$'],
+    ['Maßstab für das Limit', 'Bester Stand am Tagesende', 'Bester Stand am Tagesende', 'Bester Stand in jedem Moment, mit offenem Gewinn'],
+    ['Limit steigt bis', '50.000\u00a0$', '53.000\u00a0$', '53.000\u00a0$, auf Tradovate immer weiter'],
+    ['Tagesverlustlimit', 'Optional', '1.000\u00a0$, beendet nur den Tag', 'Keines'],
+    ['Zeit', 'Keine Frist', '30 Tage', '30 Tage'],
+    ['Frühestens bestanden', 'Nach zwei Tagen', 'Nach einem Tag', 'Nach einem Tag'],
+  ]} />
+
+Geprüft wird bei allen dreien in jedem Moment, und offene Verluste zählen mit. Ein End-of-Day-Limit steht den Tag über still, aber das
+Konto ist in der Sekunde beendet, in der Sie es berühren, auch wenn der Kurs eine Minute später dreht.
+
+Bei Topstep darf der beste Tag höchstens 55&nbsp;% des Gewinns bringen, sonst steigt das Ziel. Die 53.000&nbsp;$ von Apex gelten auf Rithmic und WealthCharts.
+Von Zeit zu Zeit verkauft Topstep auch Konten mit einem festen Limit, das sich nie bewegt.
+
+## Wie ein offener Gewinn Sie Spielraum kostet
+
+Kaufen Sie in einem frischen Konto einen NQ-Kontrakt und sehen Sie zu, wie er 75 Punkte in Ihre Richtung läuft. Sie liegen 1.500&nbsp;$ vorn. Dann kehrt der Kurs zu Ihrem Einstieg
+zurück, und Sie steigen aus: nichts gewonnen, nichts verloren.
+
+Unter einem End-of-Day-Limit haben Sie weiterhin 2.000&nbsp;$ Spielraum. Unter dem Intraday-Limit sind es 500&nbsp;$, denn das Limit ist mit dem
+offenen Gewinn um 1.500&nbsp;$ gestiegen und kommt nicht wieder herunter.
+
+Verlusttrades machen das ständig. In unserem Test lag die Hälfte der Trades, die an einem 40-Punkte-Stop endeten, vorher mindestens
+{n0(d.losers.median_best)} Punkte im Plus. Steht das Konto gerade auf seinem Höchststand, kostet ein solcher Verlust {40 + Math.round(d.losers.median_best)} Punkte Spielraum und nicht 40.
+
+<Figure title="Ein Konto, zwei Limits" sub={`Simuliertes Konto in Dollar mit ${d.main} Micro-Kontrakten im NQ, offene Gewinne und Verluste eingerechnet`} svg={drawing}>
+  Das Intraday-Limit schließt dieses Konto an Tag {d.drawing.closed_day} bei {usd(d.drawing.closed_at)}, als es {usd(d.drawing.closed_at - 50000)} im Plus liegt. Unter dem
+  End-of-Day-Limit von Apex lebt es weiter und besteht an Tag {d.drawing.passed_day}. In unserem Test scheiterten {n0(main.saved.hit_intraday_not_close)} von 100 Konten am ersten Limit und nicht am zweiten.
+</Figure>
+
+## Wie oft Konten am Drawdown-Limit scheitern
+
+Wir haben zwei Trader getestet. Der eine wirft vor jedem Trade eine Münze. Der andere hat einen kleinen Vorteil und verdient nach Kosten 0,10 R pro Trade, ein Zehntel
+des riskierten Geldes. Beide riskieren 40 Punkte, um 60 zu gewinnen, bis zu dreimal am Tag, mit {d.main} Micro-Kontrakten. Das sind {usd(80 * d.main)} Risiko in jedem Trade.
+
+<Table head={['Von 100 Konten', 'Am Limit gescheitert', 'Bestanden', 'Zeit abgelaufen']} num={[1, 2, 3]}
+  rows={[...Object.keys(names).map((k) => [`Kleiner Vorteil, ${names[k]}`, ...fate(main[k])]), ...Object.keys(names).map((k) => [`Münze, ${names[k]}`, ...fate(coin[k])])]} />
+
+Vergleicht man die beiden Konten von Apex, kostet das Intraday-Limit den besseren Trader je 100 Konten {n0(main.close.passed - main.intraday.passed)} bestandene Evaluationen. Die Münze
+kostet es {n0(coin.close.passed - coin.intraday.passed)}.
+
+Trotzdem besteht die Münze bei Topstep in {n0(coin.topstep.passed)} von 100 Fällen. Wer eine Evaluation bestanden hat, hat damit wenig über seine Methode gezeigt, und
+wer an einer gescheitert ist, ebenso wenig.
+
+## Die Positionsgröße entscheidet mehr als die Firma
+
+Derselbe Trader mit demselben kleinen Vorteil, nur die Zahl der Kontrakte ändert sich. Die Tabelle zeigt, wie viele Konten bestehen.
+
+<Table head={['Micro-Kontrakte', 'Risiko', 'Topstep', 'Apex, End-of-Day', 'Apex, Intraday']} num={[1, 2, 3, 4]}
+  rows={Object.keys(d.edge).map((k) => [k, usd(80 * k), ...Object.keys(names).map((r) => pct(d.edge[k][r].passed))])} />
+
+Bei Topstep gewinnt die kleinste Größe, denn ein Vorteil braucht viele Trades, um sich zu zeigen, und nichts drängt Sie. Der Preis dafür ist Geduld. Mit
+einem Micro-Kontrakt dauerte die Hälfte der bestandenen Evaluationen länger als {d.edge[1].topstep.day_passed} Handelstage, und das Abo läuft die ganze Zeit weiter. Mit zweien waren es {d.edge[2].topstep.day_passed} Tage.
+
+Bei Apex drehen die 30 Tage dieses Bild um. Mit ein oder zwei Micro-Kontrakten kommen in dieser Zeit selten 3.000&nbsp;$ zusammen, und das Konto läuft einfach ab. Die beste
+Größe in der Tabelle ist vier, unter dem End-of-Day-Limit sechs, und bei beiden endet mehr als die Hälfte der Konten am Limit. Mit sechs Kontrakten
+liegt das End-of-Day-Konto von Apex gleichauf mit Topstep, mit zehn davor, denn bei Topstep erhöht ein einzelner sehr guter Tag nur das Ziel.
+
+Zehn Micro-Kontrakte sind ein NQ-Kontrakt. Ein 40-Punkte-Stop kostet dann 800&nbsp;$, und drei Verlusttrades brauchen die 2.000&nbsp;$ auf. Um 9:30 Uhr erreicht allein das Rauschen einen solchen Stop
+innerhalb von 15 Minuten [in 70 von 100 Fällen](/de/blog/best-time-to-trade-nq-es-futures/).
+
+## Ein größeres Konto ist die schwerere Prüfung
+
+Das Etikett wächst schneller als der Spielraum. Beim 50.000-Dollar-Konto müssen Sie das 1,5-Fache dessen verdienen, was Sie verlieren dürfen. Beim 150.000-Dollar-Konto von Apex ist es das 2,25-Fache.
+Den riskierten Anteil am Spielraum haben wir gleich gelassen, 16&nbsp;% in jedem Trade, und gezählt, wie oft der bessere Trader besteht.
+
+<Table head={['Konto', 'Spielraum', 'Ziel', 'Verhältnis', 'End-of-Day', 'Intraday']} num={[1, 2, 3, 4, 5]}
+  rows={[...Object.entries(acc.topstep).map(([k, v]) => [`Topstep ${k}`, usd(v.limit), usd(v.target), f.n(v.target / v.limit, 2), pct(v.topstep.passed), '–']),
+    ...Object.entries(acc.apex).map(([k, v]) => [`Apex ${k}`, usd(v.limit), usd(v.target), f.n(v.target / v.limit, 2), pct(v['apex-close'].passed), pct(v['apex-intraday'].passed)])]} />
+
+Für die Münze gibt es eine Formel. Folgt das Limit jedem offenen Gewinn und fallen keine Kosten an, ist die Chance zu bestehen gleich e hoch minus Ziel geteilt durch
+Spielraum. Das ergibt {pct(d.theory.trailing)} für das 50.000-Dollar-Konto und 11&nbsp;% für das 150.000-Dollar-Konto von Apex. Mit einem Limit, das sich nie
+bewegt, würde das 50.000-Dollar-Konto in {pct(d.theory.static)} der Fälle bestehen.
+
+## Was nach bestandener Evaluation gilt
+
+- **Topstep** startet das Funded-Konto bei 0&nbsp;$, mit dem Limit bei minus 2.000&nbsp;$. Sobald ein Tag mit 2.000&nbsp;$ oder mehr endet, bleibt das Limit für immer bei 0&nbsp;$. Nach der ersten Auszahlung liegt es in jedem Fall bei 0&nbsp;$.
+- **Apex** lässt das Limit eines Performance-Kontos über 50.000&nbsp;$ bis auf 50.100&nbsp;$ steigen, und dort bleibt es. In der Intraday-Variante ist es so weit, wenn der Kontostand 52.100&nbsp;$ berührt, offener Gewinn eingeschlossen.
+- **Eine Auszahlung geht von Ihrem Spielraum ab.** Mit 4.000&nbsp;$ auf einem Topstep-Konto und dem Limit bei 0&nbsp;$ dürfen Sie 4.000&nbsp;$ verlieren. Heben Sie 2.000&nbsp;$ ab, dürfen Sie noch 2.000&nbsp;$ verlieren.
+
+## Bevor Sie für eine Evaluation bezahlen
+
+1. Teilen Sie den Spielraum durch den Verlust eines Trades an Ihrem Stop, Gebühren inbegriffen. Unsere {d.main} Micro-Kontrakte ließen Platz für {Math.floor(2000 / (82.2 * d.main))} Verlusttrades, und {n0(main.topstep.hit)} von 100 Konten bei Topstep scheiterten am Limit. Ein einzelner ließ Platz für {Math.floor(2000 / 82.2)}, und es scheiterten {n0(d.edge[1].topstep.hit)}.
+2. Prüfen Sie, ob offener Gewinn das Limit nachzieht. Wenn ja, kosten ein weites Ziel und ein Trade, den Sie durch Rücksetzer hindurch halten, Spielraum, selbst wenn Sie gewinnen.
+3. Vergleichen Sie das Ziel mit dem Spielraum und ignorieren Sie die Zahl auf dem Etikett.
+4. Zählen Sie die Tage. Wenn Ihre übliche Größe das Ziel in der erlaubten Zeit nicht verdienen kann, bringt eine größere Sie früher ans Limit.
+
+## Wie wir gemessen haben
+
+Jedes Konto besteht aus ganzen Handelstagen, zufällig gezogen aus {d.days} Sitzungen des NQ zwischen dem {f.date(d.from)} und dem {f.date(d.to)}. Die Einstiege fallen zufällig
+zwischen 9:30 und 15 Uhr New Yorker Zeit, und bis 15:55 Uhr ist jeder Trade geschlossen. Angesetzt haben wir 1,20&nbsp;$ Gebühren pro Micro-Kontrakt, einen Tick Slippage bei jeder
+Market-Order und zwei bei einem Stop. Der Vorteil entstand, indem wir einem Teil der Trades die bessere Richtung gaben. In jeder Zeile stehen {n0(d.accounts)} Konten,
+und alle Regeln sehen dieselben Trades. Dreißig Kalendertage zählen als 21 Handelstage, und ein Konto bei Topstep haben wir bis zu 250 lang verfolgt.
+
+Innerhalb einer Fünf-Minuten-Kerze ist unbekannt, ob das Hoch oder das Tief zuerst kam. Je nachdem, ob die Reihenfolge dem Trader immer nützt oder nie, beendet das Intraday-Limit {n0(d.checks.peak.edge.intraday.hit)} bis {n0(d.checks.dip.edge.intraday.hit)} von 100
+Konten, und sein Abstand zum End-of-Day-Limit von Apex bleibt bei {n0(d.checks.dip.edge.intraday.hit - d.checks.dip.edge.close.hit)} bis {n0(d.checks.peak.edge.intraday.hit - d.checks.peak.edge.close.hit)}.
+
+Der simulierte Trader wird nie wütend, verdoppelt nie und lässt keinen Tag aus. Ein anderer Stop, ein anderes Ziel oder ein anderer Markt verschiebt jede Zahl hier.
+Die Regeln sind die, die wir im Dezember 2026 in den Hilfeseiten gefunden haben. Beide Firmen ändern sie oft, lesen Sie also die aktuelle Seite, bevor Sie bezahlen. Wir
+stehen mit keiner der beiden Firmen in Verbindung. Das sind Zahlen über die Vergangenheit und keine Empfehlung zum Kauf oder Verkauf.
+
+[Luft](/de/luft/) zählt den Spielraum, der Ihnen bleibt, ob das Limit nun stillsteht, Ihrem Stand am Tagesende folgt oder dem offenen Gewinn, und vergleicht ihn mit dem Verlust an Ihrem Stop,
+bevor die Order hinausgeht. Die Regeln Ihrer Firma kann es nicht sehen, deshalb geben Sie sie einmal ein.

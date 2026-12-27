@@ -1,0 +1,150 @@
+---
+title: "Wie genau ist der Backtest von TradingView? Die Probe mit dem Münzwurf"
+search: "Wie genau ist der Backtest von TradingView?"
+summary: "Der Strategietester rät, wie der Kurs in einer Kerze lief. Wir haben seine Regeln nachgebaut und gemessen, was Trailing-Stops, Repainting und Heikin Ashi anrichten."
+topic: "Testing strategies"
+date: "2026-12-25"
+sources:
+  - "TradingView. <i>Pine Script User Manual</i>: <a href=\"https://www.tradingview.com/pine-script-docs/concepts/strategies/\">Strategies</a> (Broker-Emulator, Trailing-Stops, Kommission, Slippage), <a href=\"https://www.tradingview.com/pine-script-docs/concepts/repainting/\">Repainting</a>, <a href=\"https://www.tradingview.com/pine-script-docs/concepts/alerts/\">Alerts</a> und <a href=\"https://www.tradingview.com/pine-script-docs/concepts/other-timeframes-and-data/\">Other timeframes and data</a>"
+  - "TradingView Help Center. <a href=\"https://www.tradingview.com/support/solutions/43000786180-detalization-and-execution/\"><i>Detalization and execution</i></a> und <a href=\"https://www.tradingview.com/support/solutions/43000628599-strategy-properties/\"><i>Strategy properties</i></a>"
+  - "Kurse: Yahoo Finance (die jeweils nächstfälligen Kontrakte von NQ und ES, Fünf-Minuten-Kerzen, 15. Oktober bis 24. Dezember 2026) und Binance (Bitcoin-Perpetual, Fünf-Minuten-Kerzen aus einem Jahr und Ein-Minuten-Kerzen vom 5. bis 25. Dezember 2026). Eine falsche Kerze von Yahoo, am 30. Oktober, wurde weggelassen. Alle Ergebnisse wurden für diesen Beitrag berechnet."
+---
+
+import Key from '../../../components/Key.astro';
+import Table from '../../../components/Table.astro';
+import { formats } from '../../../lib/format';
+import d from '../../../generated/backtest.json';
+
+{/* Every number computed for this post comes from python/backtest.py. */}
+
+export const f = formats('de');
+export const big = (x) => f.n(x);
+export const pct = (x) => `${f.point(x)}\u00a0%`;
+export const at = (m, minutes) => { const x = d.coin[m].by.find((b) => b.minutes === minutes); return x ? f.signed(x.mean) : ''; };
+export const nq = d.coin.NQ;
+export const hour = nq.by[0].mean;
+export const hourly = d.bracket.filter((b) => b.minutes === 60);
+export const quarter = d.bracket.filter((b) => b.minutes === 15);
+export const side = (x) => [big(x.trades), pct(x.won), f.signed(x.mean)];
+
+Das hängt davon ab, wo der Trade stattfindet. Entscheidet das Skript bei Kerzenschluss, steigt es zur nächsten Eröffnung ein und zahlt es Gebühren und Slippage,
+liegt der Test nah an dem, was die Kurse hergaben. Was innerhalb einer Kerze geschieht, ist geraten. Ein Skript, das die Zukunft kennt oder auf
+Heikin-Ashi-Kerzen handelt, kommt auf Ergebnisse, die niemand hätte erzielen können.
+
+Wir haben die Regeln aus der Dokumentation von TradingView genommen, sie nachgebaut und mit feineren Kursen verglichen.
+
+<Key items={[
+  [`${f.signed(hour)}`, 'NQ-Punkte pro Trade für einen Münzwurf mit Trailing-Stop, auf Stundenkerzen und nach den Standardregeln'],
+  [pct(hourly[0].right), 'so oft nannte der Tester den richtigen Ausstieg, wenn Stop und Ziel in derselben Stundenkerze lagen'],
+  [pct(d.vanish.high.futures[1]), 'der Ausbrüche, die in NQ und ES während einer Stundenkerze auftauchten, waren bei Kerzenschluss verschwunden'],
+]} />
+
+## Was der Strategietester sieht
+
+Eine fertige Kerze enthält vier Kurse. In welcher Reihenfolge Hoch und Tief entstanden sind, weiß der Tester nicht, also folgt er einer Regel. Liegt die
+Eröffnung näher am Hoch, lief der Kurs erst zum Hoch und dann zum Tief. Sonst lief er erst zum Tief. Zwischen diesen vier Punkten bewegt sich
+der Kurs auf einer geraden Linie, und jeder Kurs unterwegs gilt als gehandelt.
+
+Für einen Einstieg zur Eröffnung ändert das nichts. Bei Stops, Zielen und Trailing-Stops entscheidet es über das Ergebnis.
+
+## Ein Münzwurf, der Geld verdient
+
+Zu jeder vollen Stunde haben wir einen NQ-Kontrakt gekauft und einen verkauft und beiden Trades einen Trailing-Stop von {nq.distance} Punkten gegeben. Der Durchschnitt aus beiden ist das,
+was jemand bekommt, der eine Münze wirft. Vor Kosten ist das nichts. Was der Test über null anzeigt, ist also sein eigener Fehler.
+
+<Table head={['Kurse innerhalb der Stunde', 'NQ, Punkte', 'ES, Punkte', 'Bitcoin, $']} num={[1, 2, 3]} rows={[
+  ['Standard, 4 Kurse', at('NQ', 60), at('ES', 60), at('BTC', 60)],
+  ['10-Minuten-Kerzen', at('NQ', 10), at('ES', 10), at('BTC', 10)],
+  ['5-Minuten-Kerzen', at('NQ', 5), at('ES', 5), at('BTC', 5)],
+  ['1-Minuten-Kerzen', '', '', at('BTC', 1)],
+]} />
+
+Der Trailing-Stop beträgt {nq.distance} Punkte im NQ, {d.coin.ES.distance} im ES und {d.coin.BTC.distance}&nbsp;$ in Bitcoin. In jeder Spalte stehen von oben bis unten dieselben Trades, im NQ {big(nq.trades)}. Auf Stundenkerzen
+verdiente die Münze dort {f.point(hour)} Punkte pro Trade, mit einem Kontrakt {Math.round(hour * 20)}&nbsp;$. Je feiner die Kurse, desto weniger bleibt übrig, und mit Ein-Minuten-Kerzen ist es in Bitcoin
+fast verschwunden.
+
+Schuld ist die gerade Linie. Auf dem Weg vom Tief zum Hoch fällt der Kurs nie zurück, also folgt ihm der Trailing-Stop bis ganz nach
+oben und verkauft {nq.distance} Punkte darunter. Der echte Kurs fällt viele Male zurück und wird früh ausgestoppt. Die typische Stundenkerze im NQ war {Math.round(nq.candle)} Punkte lang, sechsmal so lang
+wie der Abstand des Stops.
+
+Die Zeile mit 10-Minuten-Kerzen ist das, was TradingView für einen Stundenchart verwendet, wenn Sie die Detailstufe der Kerzen (Bar detalization) auf „High“ stellen, wofür Sie ein Premium-Abo brauchen. Das
+halbiert den Fehler, beseitigt ihn aber nicht.
+
+## Stop und Ziel in derselben Kerze
+
+Erreicht eine Kerze sowohl den Stop als auch das Ziel, muss der Tester wählen. Wir haben in den Fünf-Minuten-Kursen nachgesehen, was zuerst kam.
+
+<Table head={['Stop und Ziel, NQ-Punkte', 'Beide erreicht, Stundenkerze', 'Tester richtig', 'Beide erreicht, 15 Min.', 'Tester richtig']} num={[1, 2, 3, 4]}
+  rows={hourly.map((b, i) => [`${f.point(b.stop)} / ${f.point(b.target)}`, pct(b.both), pct(b.right), pct(quarter[i].both), pct(quarter[i].right)])} />
+
+Mit einem Stop von {hourly[0].stop} Punkten im Stundenchart hatte fast jeder zweite Trade beide Marken in seiner ersten Kerze, und der Tester entschied in {hourly[0].right} von
+100 solchen Fällen richtig. Wer jedes Mal einen Verlust notiert hätte, hätte in {hourly[0].stopped} richtig gelegen.
+
+Der Ausweg heißt Abstand. Mit einem Stop von {quarter[2].stop} Punkten auf 15-Minuten-Kerzen hatte nur {quarter[2].both} Trade von 100 beide Marken in seiner ersten Kerze.
+
+## Repainting: das harmlose und das andere
+
+TradingView spricht von Repainting, wenn sich ein Skript auf alten Kerzen anders verhält als auf laufenden, und schätzt, dass das auf mehr als 95&nbsp;% aller Indikatoren zutrifft. Das meiste davon ist ganz normal. Ein
+RSI bewegt sich mit jedem Tick, bis seine Kerze schließt, und nur der letzte Wert bleibt im Chart.
+
+Was das für ein Signal bedeutet, lässt sich zählen. Wir haben drei Signale alle fünf Minuten abgelesen, während eine Stundenkerze noch entstand, und noch einmal bei Kerzenschluss.
+
+<Table head={['Signal auf Stundenkerzen', 'Bei Kerzenschluss verschwunden, NQ und ES', 'Bei Kerzenschluss verschwunden, Bitcoin']} num={[1, 2]} rows={[
+  ['EMA 9 kreuzt EMA 21', pct(d.vanish.cross.futures[1]), pct(d.vanish.cross.BTC[1])],
+  ['RSI(14) kehrt über 30 oder unter 70 zurück', pct(d.vanish.rsi.futures[1]), pct(d.vanish.rsi.BTC[1])],
+  ['Kurs verlässt die Spanne von 20 Kerzen', pct(d.vanish.high.futures[1]), pct(d.vanish.high.BTC[1])],
+]} />
+
+Eine Strategie mit den Standardeinstellungen handelt bei Kerzenschluss, ihr Backtest enthält also nur die Signale, die geblieben sind. Wenn Sie auf den Pfeil reagieren, solange die Kerze
+noch offen ist, nehmen Sie auch das andere Drittel mit. Stellen Sie den Alarm auf „Once Per Bar Close“, dann stimmen beide überein.
+
+Meiden sollten Sie die Einstellung `calc_on_every_tick`. Sie lässt eine Strategie innerhalb laufender Kerzen handeln. Nach dem Neuladen gelten dieselben Kerzen
+als fertig, die Ticks darin sind weg, und die Trades können anders ausfallen.
+
+## Skripte, die die Zukunft kennen
+
+Zwei Fehler bringen die Kurven hervor, die zu gut aussehen. Wir haben jedem eine einfache Regel gegeben und sie zweimal gehandelt, einmal mit dem Fehler und einmal ohne.
+
+<Table head={['Regel', 'Markt', 'Trades', 'Gewonnen', 'Punkte pro Trade']} num={[2, 3, 4]} rows={[
+  ['Stunde über ihrem Durchschnitt, zu früh bekannt', 'NQ', ...side(d.leak.NQ.knows)],
+  ['Dasselbe, erst zum Stundenschluss bekannt', 'NQ', ...side(d.leak.NQ.honest)],
+  ['Stunde über ihrem Durchschnitt, zu früh bekannt', 'ES', ...side(d.leak.ES.knows)],
+  ['Dasselbe, erst zum Stundenschluss bekannt', 'ES', ...side(d.leak.ES.honest)],
+  ['Farbe der Heikin-Ashi-Kerze, deren eigene Kurse', 'NQ', ...side(d.heikin.NQ.made)],
+  ['Dasselbe, echte Kurse', 'NQ', ...side(d.heikin.NQ.real)],
+  ['Farbe der Heikin-Ashi-Kerze, deren eigene Kurse', 'ES', ...side(d.heikin.ES.made)],
+  ['Dasselbe, echte Kurse', 'ES', ...side(d.heikin.ES.real)],
+]} />
+
+**Die höhere Zeiteinheit.** Die erste Regel läuft auf Fünf-Minuten-Kerzen und ist long, solange der Stundenschluss über seinem 20-Stunden-Durchschnitt liegt. Fragt das Skript
+die Stunde mit `barmerge.lookahead_on` und ohne den Versatz `[1]` ab, bekommt es ihren Schlusskurs schon zu ihrem Beginn. Dann gewinnt es im NQ {d.leak.NQ.knows.won} von 100 Trades. Ist der
+Schlusskurs erst bekannt, wenn die Stunde vorbei ist, gewinnt es {d.leak.NQ.honest.won} und verliert Geld. Veröffentlichen darf man solche Skripte auf TradingView nicht. Gegen die,
+die privat herumgeschickt werden, hilft das nicht.
+
+**Heikin Ashi.** Diese Kerzen sind Durchschnitte. Auf einem solchen Chart führt der Tester Orders standardmäßig zu den gemittelten Kursen aus, und zu denen hat nie jemand gehandelt. Long, wenn die 15-Minuten-Kerze nach oben dreht, und short, wenn sie nach unten dreht: Das brachte im
+NQ {f.point(d.heikin.NQ.made.mean)} Punkte pro Trade. Zu den echten Eröffnungskursen derselben Kerzen verlor es {f.point(Math.abs(d.heikin.NQ.real.mean))}. Stellen Sie in den Eigenschaften den Modus für Heikin Ashi auf „Standard bars“.
+
+## Die Kosten sind null, bis Sie sie eintragen
+
+Kommission und Slippage stehen beide standardmäßig auf null. Bei einem NQ-Kontrakt ergeben 4,50&nbsp;$ für Kauf und Verkauf und ein Tick auf jeder Seite zusammen {f.n(d.cost.NQ, 2)}&nbsp;$. Eine Strategie
+mit 500 Trades schuldet {big(500 * d.cost.NQ)}&nbsp;$, die ihre Kurve nicht zeigt.
+
+Auch mit Limit-Orders meint es der Tester gut. Sie gelten als ausgeführt, sobald der Kurs sie berührt, obwohl am Markt andere vor Ihnen in der Schlange standen. In den
+Eigenschaften gibt es eine Option, die einen Tick mehr verlangt.
+
+## So prüfen Sie eine TradingView-Strategie
+
+1. **Öffnen Sie ihre Eigenschaften.** Achten Sie auf die Kommission, die Slippage, die Ausführung von Limit-Orders und den Charttyp.
+2. **Sehen Sie sich die Ausstiege an.** Bei einem Trailing-Stop oder einem Stop, der kleiner ist als eine typische Kerze, wiederholen Sie den Test in einer kürzeren Zeiteinheit oder mit der Detailstufe „High“. Ein Ergebnis, das dabei zerfällt, ist innerhalb der Kerzen entstanden.
+3. **Durchsuchen Sie den Code.** `lookahead_on` ohne `[1]`, `calc_on_every_tick`, `calc_on_order_fills` und `process_orders_on_close` brauchen jeweils einen guten Grund.
+4. **Exportieren Sie die Liste der Trades zweimal,** im Abstand von ein oder zwei Wochen. Alte Trades, die sich verschoben haben oder verschwunden sind, wurden umgeschrieben. Nur die allerersten dürfen sich von selbst ändern, weil die Historie im Chart jeden Tag etwas später beginnt. Das klappt auch bei Skripten mit verborgenem Code.
+5. **Halten Sie die Trefferquote neben die Haltedauer.** Wer in neun von zehn Fällen mit der nächsten Kerze recht hat, hat sie schon gesehen.
+6. **Zählen Sie ab heute.** Die Vergangenheit war bekannt, als die Strategie ausgewählt wurde. Die Trades nach dem ersten Export waren es nicht. Was eine gute Vergangenheit wert ist, wenn man die Versuche mitzählt, ist das Thema des Beitrags über die [Deflated Sharpe Ratio](/de/blog/deflated-sharpe-ratio/).
+
+## Was wir nicht getestet haben
+
+Wir haben die Regeln nach der Dokumentation nachgebaut und diese Trades nicht in TradingView selbst laufen lassen, dessen Kurse aus einer anderen Quelle stammen. Die
+Futures-Kurse decken zehn Wochen ab, die ehrlichen Zeilen der letzten Tabelle sagen also wenig darüber, ob die beiden Regeln etwas taugen. Bei der Größe der Fehler ist das anders, denn jedes Paar enthält dieselben Signale.
+
+[Luft](/de/luft/) liest eine exportierte Liste von Trades und sucht nach diesen Spuren, von Kursen, zu denen nie jemand gehandelt hat, bis zu Einstiegen, die die nächste Kerze schon kannten. Wir haben es an {big(d.detector.honest)} ehrlichen Listen
+ausprobiert, die wir selbst erzeugt haben, und in keiner meldete es eine solche Spur.

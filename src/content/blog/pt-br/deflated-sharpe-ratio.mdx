@@ -1,0 +1,186 @@
+---
+title: "Como o índice de Sharpe deflacionado corrige um backtest pelo número de tentativas"
+search: "Índice de Sharpe deflacionado em Python"
+summary: "A melhor de cem estratégias sem vantagem mostra um índice de Sharpe acima de 1 em cinco anos. O índice de Sharpe deflacionado desconta o efeito dessa busca."
+topic: "Testing strategies"
+date: "2026-12-25"
+sources:
+  - "Bailey, D. H. e López de Prado, M. (2012). The Sharpe ratio efficient frontier. <i>Journal of Risk</i>, 15(2), 3–44. <a href=\"https://doi.org/10.21314/JOR.2012.255\">doi:10.21314/JOR.2012.255</a>"
+  - "Bailey, D. H. e López de Prado, M. (2014). The deflated Sharpe ratio: correcting for selection bias, backtest overfitting and non-normality. <i>Journal of Portfolio Management</i>, 40(5), 94–107. <a href=\"https://doi.org/10.3905/jpm.2014.40.5.094\">doi:10.3905/jpm.2014.40.5.094</a>"
+  - "Bailey, D. H., Borwein, J. M., López de Prado, M. e Zhu, Q. J. (2017). The probability of backtest overfitting. <i>Journal of Computational Finance</i>, 20(4). <a href=\"https://doi.org/10.21314/JCF.2016.322\">doi:10.21314/JCF.2016.322</a>"
+  - "Harvey, C. R., Liu, Y. e Zhu, H. (2016). … and the cross-section of expected returns. <i>Review of Financial Studies</i>, 29(1), 5–68. <a href=\"https://doi.org/10.1093/rfs/hhv059\">doi:10.1093/rfs/hhv059</a>"
+  - "López de Prado, M. e Lewis, M. J. (2019). Detection of false investment strategies using unsupervised learning methods. <i>Quantitative Finance</i>, 19(9), 1555–1565. <a href=\"https://doi.org/10.1080/14697688.2019.1622311\">doi:10.1080/14697688.2019.1622311</a>"
+  - "McLean, R. D. e Pontiff, J. (2016). Does academic research destroy stock return predictability? <i>Journal of Finance</i>, 71(1), 5–32. <a href=\"https://doi.org/10.1111/jofi.12365\">doi:10.1111/jofi.12365</a>"
+  - "Mertens, E. (2002). Comments on variance of the IID estimator in Lo (2002). Texto para discussão, Universidade da Basileia."
+---
+
+import Eq from '../../../components/Eq.astro';
+import Figure from '../../../components/Figure.astro';
+import Key from '../../../components/Key.astro';
+import Table from '../../../components/Table.astro';
+import { formats, relabel } from '../../../lib/format';
+import d from '../../../generated/deflated-sharpe.json';
+import bestOfN from '../../../generated/deflated-sharpe-best-of-n.svg?raw';
+import curve from '../../../generated/deflated-sharpe-curve.svg?raw';
+
+{/* Every number computed for this post comes from python/build_data.py: run `npm run data` after changing it. */}
+
+export const f = formats('pt-br');
+export const whole = (x) => x.replace(',', '.');
+export const ex = d.example;
+export const noise = relabel(bestOfN, {
+  'Best annualised Sharpe ratio against Number of strategies tried (log scale)': 'Melhor índice de Sharpe anualizado conforme o número de estratégias testadas (escala logarítmica)',
+  '0.5': '0,5', '1.0': '1,0', '1.5': '1,5', '1,000': '1.000',
+  'Number of strategies tried (log scale)': 'Número de estratégias testadas (escala logarítmica)',
+  'Best annualised Sharpe ratio': 'Melhor índice de Sharpe anualizado',
+  Formula: 'Fórmula', Simulation: 'Simulação', '1.13 for 100 tries': '1,13 em 100 tentativas',
+});
+export const deflated = relabel(curve, {
+  'Deflated Sharpe ratio against Number of independent trials N (log scale)': 'Índice de Sharpe deflacionado conforme o número N de tentativas independentes (escala logarítmica)',
+  '0.6': '0,6', '0.7': '0,7', '0.8': '0,8', '0.9': '0,9', '1.0': '1,0', '1,000': '1.000',
+  'Number of independent trials N (log scale)': 'Número N de tentativas independentes (escala logarítmica)',
+  'Deflated Sharpe ratio': 'Índice de Sharpe deflacionado',
+  '95% bar': 'Barreira de 95%', 'below 95% from N = 47': 'abaixo de 95% a partir de N = 47', '0.900 at N = 100': '0,900 com N = 100',
+});
+
+Um backtest costuma ser apresentado como se fosse o único. Na prática, o pesquisador testa janelas, universos de ativos,
+limiares e prazos de permanência, fica com a versão que parece melhor e divulga o índice de Sharpe dela. O número no slide é
+o máximo de muitas estimativas, e o máximo de muitas estimativas ruidosas tem viés para cima mesmo quando nenhuma das estratégias
+tem vantagem alguma.
+
+Bailey e López de Prado (2014) transformaram isso em um teste. O índice de Sharpe deflacionado deles faz uma única pergunta: dados o número de
+estratégias testadas, a duração do histórico e o quanto os retornos se afastam da distribuição normal, qual é a probabilidade de
+o índice de Sharpe verdadeiro estar acima do que a busca sozinha produziria? Este post percorre as partes dessa pergunta com
+números que você pode reproduzir, e o código em Python está incluído.
+
+## A melhor de cem estratégias que não fazem nada
+
+Pegue estratégias cujos retornos diários são puro ruído, com média zero e, portanto, com um índice de Sharpe verdadeiro igual a zero. Meça
+cada uma em {d.years} anos de dados diários ({whole(d.days)} pregões) e fique com a melhor. Simulamos isso 400 vezes para cada número de
+estratégias. O melhor índice de Sharpe anualizado cresce depressa com o número de tentativas: cerca de {f.point(d.sim[10])} com dez estratégias,
+{f.point(d.sim[100])} com cem e {f.point(d.sim[1000])} com mil.
+
+<Figure title="A melhor de N estratégias de ruído" sub={`Média do melhor índice de Sharpe anualizado, ${d.years} anos de retornos diários, índice de Sharpe verdadeiro igual a zero`} svg={noise}>
+  A linha é a fórmula do máximo esperado, que vem abaixo; cada ponto reúne 400 buscas simuladas. Calculado para este post.
+</Figure>
+
+O crescimento decorre da estatística de valores extremos. Se N estimativas do índice de Sharpe se espalham em torno de um valor verdadeiro igual a zero com
+variância V, o máximo esperado delas é aproximadamente
+
+<Eq lines={["E[max SR] ≈ √V · ( (1 − γ) · Φ⁻¹(1 − 1/N) + γ · Φ⁻¹(1 − 1/(N·e)) )"]} />
+
+em que Φ⁻¹ é a inversa da função de distribuição normal padrão, γ ≈ 0,5772 é a
+constante de Euler–Mascheroni e a letra *e* é o número de Euler. Para um ruído medido em T períodos, a variância de uma estimativa do Sharpe fica perto de 1/T por período,
+o que, em {d.years} anos de dados diários, dá {f.point(d.variance)} em termos anualizados. A fórmula resulta então em {f.point(d.formula[100])} para cem
+tentativas, e em todos os pontos do gráfico ela fica a no máximo {f.point(d.gap)} da simulação.
+
+Portanto, um índice de Sharpe anualizado de cerca de 1 em cinco anos, número que costuma passar por um bom resultado, é o que se espera de uma busca
+entre cinquenta estratégias sem vantagem nenhuma ({f.point(d.formula[50])} pela fórmula).
+
+Os preços reais mostram o mesmo quadro. Em [um teste de 792 regras de manual em doze criptomoedas](https://modelsofmind.com/blog/2026/ai-crypto-trading/#the-backtest-that-flatters),
+as vinte melhores regras de 2021–2023 tiveram um índice de Sharpe médio de 1,56 naqueles anos e de 0,19 depois.
+
+## Quanto se pode confiar em um único índice de Sharpe
+
+O segundo ingrediente é a incerteza de uma única estimativa. Um índice de Sharpe estimado a partir de T retornos tem um erro-padrão
+que diminui com √T e cresce quando os retornos são assimétricos ou têm caudas pesadas. Bailey e López de Prado (2012) usaram a distribuição
+assintótica que Mertens (2002) deduziu para retornos não normais e definiram o índice de Sharpe probabilístico, a probabilidade de
+o índice de Sharpe verdadeiro superar uma referência SR*:
+
+<Eq lines={["PSR(SR*) = Φ( (SR − SR*) · √(T − 1) / √(1 − γ₃·SR + (γ₄ − 1)/4 · SR²) )"]} />
+
+Aqui, SR é o índice de Sharpe estimado por período (não anualizado), γ₃ é a assimetria e γ₄ é a curtose dos retornos
+(3 em uma distribuição normal). Assimetria negativa e caudas pesadas aumentam o denominador e reduzem a probabilidade.
+
+A tabela fixa o índice de Sharpe anualizado em 1,0 e pergunta qual é a probabilidade de o valor verdadeiro estar acima de zero. O que mais importa é a duração do
+histórico. As caudas pesadas contam nos dados mensais e quase nada nos diários, porque a correção cresce com
+o índice de Sharpe por período, que é pequeno em retornos diários.
+
+<Table head={['Histórico', 'Diário, normal', 'Mensal, normal', 'Mensal, assimetria −1, curtose 6', 'Mensal, assimetria −2, curtose 10']} rows={d.psrRows.map(([years, ...p]) => [years.replace(/years?/, years === '1 year' ? 'ano' : 'anos'), ...p.map(f.point)])} num={[1, 2, 3, 4]} />
+
+Cinco anos com um índice de Sharpe de 1 são uma evidência forte contra o zero. A dificuldade é que o zero é a referência errada depois que
+houve uma busca.
+
+## Como a deflação troca o zero pelo melhor resultado esperado
+
+O índice de Sharpe deflacionado junta as duas partes. Ele é o índice de Sharpe probabilístico medido contra o nível que se esperaria
+da busca sozinha, DSR = PSR(SR₀), com SR₀ = E[max SR] para as tentativas de fato realizadas.
+
+No exemplo do artigo, um pesquisador faz N = {ex.n} tentativas independentes, cujos índices de Sharpe anualizados têm uma variância
+de {f.point(ex.variance)}. A melhor tentativa mostra um índice de Sharpe anualizado de {f.point(ex.sr)} em {whole(ex.days)} observações diárias, com
+assimetria {ex.skew} e curtose {ex.kurt}. Contra o zero, o índice de Sharpe probabilístico dela fica {f.point(ex.psr.replace('above', 'acima de'))}. O melhor resultado esperado
+da busca, SR₀, é de {f.point(ex.sr0)} por dia, ou {f.point(ex.sr0Annual)} anualizado, e o índice de Sharpe deflacionado é de {f.point(ex.dsr)}.
+
+<Key items={[
+  [f.point(ex.sr), `índice de Sharpe anualizado divulgado, o melhor de ${ex.n} tentativas`],
+  [f.point(ex.sr0Annual), 'índice de Sharpe anualizado que se espera da busca sozinha'],
+  [f.point(ex.dsrPct), 'probabilidade de habilidade depois da deflação, abaixo dos 95% habituais'],
+]} />
+
+A mesma estratégia, com o mesmo histórico, passa da barreira de 95% enquanto a busca é pequena e não passa mais quando ela é grande. O gráfico
+acompanha o índice de Sharpe deflacionado à medida que o número de tentativas cresce, com todo o resto fixo.
+
+<Figure title="O mesmo backtest, deflacionado por uma busca cada vez maior" sub={`SR anualizado de ${f.point(ex.sr)}; ${whole(ex.days)} observações diárias; assimetria ${ex.skew}; curtose ${ex.kurt}; variância dos SR das tentativas de ${f.point(ex.variance)}`} svg={deflated}>
+  Calculado para este post com as fórmulas acima e os dados do exemplo do artigo. A linha tracejada é 0,95.
+</Figure>
+
+## O cálculo em Python
+
+O método inteiro cabe em três funções e na biblioteca padrão. A última linha reproduz o exemplo do artigo.
+
+```python
+from math import e, sqrt
+from statistics import NormalDist
+
+N01 = NormalDist()
+EULER_GAMMA = 0.5772156649015329
+
+
+# Probabilidade de o índice de Sharpe verdadeiro superar sr_star. Os índices de Sharpe são por período.
+def psr(sr, sr_star, t, skew=0.0, kurt=3.0):
+    return N01.cdf((sr - sr_star) * sqrt(t - 1) / sqrt(1 - skew * sr + (kurt - 1) / 4 * sr**2))
+
+
+# Melhor índice de Sharpe esperado entre n tentativas sem habilidade; var_sr é a variância entre as tentativas.
+def expected_max_sr(n, var_sr):
+    return sqrt(var_sr) * ((1 - EULER_GAMMA) * N01.inv_cdf(1 - 1 / n)
+                           + EULER_GAMMA * N01.inv_cdf(1 - 1 / (n * e)))
+
+
+def dsr(sr, t, n, var_sr, skew=0.0, kurt=3.0):
+    return psr(sr, expected_max_sr(n, var_sr), t, skew, kurt)
+
+
+print(dsr(2.5 / sqrt(250), t=1250, n=100, var_sr=0.5 / 250, skew=-3, kurt=10))  # 0.9004
+```
+
+## Como escolher N e V
+
+O teste precisa de dois dados que só o pesquisador conhece. N é o número de configurações independentes avaliadas, incluindo cada
+variante descartada, cada universo testado e cada ponto de uma varredura de parâmetros. Tentativas que diferem por uma pequena
+mudança na janela têm correlação alta, e cada uma vale por menos de uma. López de Prado e Lewis (2019) estimam o
+número efetivo de tentativas agrupando as séries de retornos em clusters e contando os clusters.
+
+V é a variância dos índices de Sharpe entre essas tentativas, medida, e não presumida. Para medi-la é preciso ter um registro de
+cada backtest, e essa é a lição prática do método: o registro das tentativas faz parte do resultado. Um processo de pesquisa
+que guarda só os vencedores não consegue calcular o próprio índice de Sharpe deflacionado.
+
+## Quando os retornos de todas as tentativas foram guardados
+
+O índice de Sharpe deflacionado só precisa de números resumidos. Quando se têm os retornos de cada tentativa, dá para fazer uma verificação
+mais direta. Bailey, Borwein, López de Prado e Zhu (2017) dividem o histórico em blocos, refazem a seleção para cada
+maneira de escolher metade dos blocos e contam quantas vezes a vencedora dentro da amostra termina abaixo da tentativa mediana na outra metade.
+Essa parcela é a probabilidade de overfitting do backtest. Em uma busca sobre puro ruído, ela é em média de metade; um processo de seleção
+que encontra algo real a empurra para perto de zero.
+
+O [Luft](/pt-br/luft/) usa outra proteção contra o mesmo problema: uma parte posterior do histórico fica lacrada, e cada estratégia só pode fazer a ela uma única pergunta. O [exame de 32 setups populares](/pt-br/luft/tested-setups/) mostra o que uma busca entre 1.234 combinações produz quando se conta o número de tentativas.
+
+## O que a deflação não detecta
+
+O índice de Sharpe deflacionado corrige os efeitos da seleção e dos retornos não normais. Ele não detecta o viés de antecipação (look-ahead bias),
+o viés de sobrevivência no universo de ativos nem custos de operação que ficaram de fora, e uma estratégia com qualquer um desses problemas fracassa antes
+de a estatística começar.
+
+Ele também não diz se uma vantagem vai durar. McLean e Pontiff (2016) acompanharam 97 preditores de retorno publicados e encontraram
+retornos 26% menores fora da amostra e 58% menores depois da publicação. Harvey, Liu e Zhu (2016) tiraram a conclusão para a área inteira:
+com centenas de fatores já testados, um novo deveria superar uma estatística t de cerca de 3,0, e não os 2,0 de costume.

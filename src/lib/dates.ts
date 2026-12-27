@@ -51,10 +51,3 @@ export function zoneAbbr(date: string, time: string, tz: string) {
   if (!a) throw new Error(`No abbreviation for ${tz}: add it to ABBR in src/lib/dates.ts`);
   return offsetMinutes(tz, zoned(date, time, tz).getTime()) === a[2] ? a[0] : a[1];
 }
-
-const WORDS = 'zero one two three four five six seven eight nine ten eleven twelve'.split(' ');
-/** Small counts as words in prose. */
-export const word = (n: number, cap = false) => {
-  const t = WORDS[n] ?? String(n);
-  return cap ? t[0].toUpperCase() + t.slice(1) : t;
-};

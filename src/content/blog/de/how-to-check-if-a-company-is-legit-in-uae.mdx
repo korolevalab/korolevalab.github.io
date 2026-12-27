@@ -1,0 +1,141 @@
+---
+title: "Firma in Dubai oder den Emiraten prüfen: Ist sie seriös?"
+search: "Firma in Dubai und den VAE überprüfen"
+summary: "Die Emirate haben Dutzende Firmenregister. Welches für Dubai, eine Freizone oder eine Finanzfirma das richtige ist, was es zeigt und was per Gesetz verborgen bleibt."
+topic: "Due diligence"
+date: "2026-12-25"
+sources:
+  - "Regierung der VAE. <i>Verify business licences</i>, aktualisiert am 27. Oktober 2026. <a href=\"https://u.ae/en/information-and-services/business/important-digital-services/inquire-about-licences-names-and-activities\">u.ae</a>"
+  - "Kabinettsbeschluss (Cabinet Decision) Nr. 109 von 2023 über die Verfahren zu wirtschaftlich Berechtigten, Artikel 3, 4, 5, 13 und 16, englische Übersetzung. <a href=\"https://dda.gov.ae/-/media/C7E07BE214574CDF87DA256B57575056.pdf\">dda.gov.ae</a>"
+  - "Capital Market Authority. <i>New CMA law</i>, zu den Gesetzesdekreten des Bundes (Federal Decree-Law) 32 und 33 von 2025. <a href=\"https://www.uaecma.gov.ae/en/new-cma-law\">uaecma.gov.ae</a>"
+  - "Warnungen der DFSA vor <a href=\"https://www.dfsa.ae/alerts/false-claim-dfsa-authorisation-and-use-cloned-public-register-lyfelete-ltd\">einem geklonten öffentlichen Register</a> und <a href=\"https://www.dfsa.ae/alerts/fake-licence-used-scam-impersonating-dfsa-1\">einer gefälschten Lizenz</a>."
+  - "Khaleej Times über <a href=\"https://www.khaleejtimes.com/life-and-living/dubai-trade-licence\">die Lizenzsuche in Dubai</a> (15. März 2025) und <a href=\"https://www.khaleejtimes.com/business/price-looks-normal-it-could-still-be-a-scam-dubai-residents-warned\">den Rat des Verbraucherschutzes von Dubai</a> (15. Dezember 2026)."
+  - "Regierung der VAE. <i>Tips to stay safe from labour and visa fraud</i>, aktualisiert am 10. November 2026. <a href=\"https://u.ae/en/information-and-services/visa-and-emirates-id/Visa-information/tips-to-avoid-labour-and-visa-fraud\">u.ae</a>"
+  - "Global LEI Index der GLEIF, 25. Dezember 2026, offene Daten. <a href=\"https://search.gleif.org/\">search.gleif.org</a>. Welches Register jede Firma nennt, haben wir für diesen Beitrag gezählt."
+  - "Sanktionslisten <a href=\"https://sanctionssearch.ofac.treas.gov/\">der USA</a>, <a href=\"https://search-uk-sanctions-list.service.gov.uk/\">Großbritanniens</a> und <a href=\"https://data.europa.eu/apps/eusanctionstracker/\">der EU</a> sowie die <a href=\"https://www.trade.gov/consolidated-screening-list\">Exportkontrolllisten der USA</a>, 25. Dezember 2026. Für diesen Beitrag gezählt."
+---
+
+import Key from '../../../components/Key.astro';
+import Table from '../../../components/Table.astro';
+import d from '../../../generated/uae.json';
+import { formats } from '../../../lib/format';
+
+{/* The counts come from python/uae.py. */}
+
+export const f = formats('de');
+export const link = (url, text) => `<a href="${url}">${text}</a>`;
+
+Lassen Sie sich die Handelslizenz (Trade Licence) geben und sehen Sie oben nach, welche Behörde sie ausgestellt hat. Öffnen Sie dann selbst das
+Register dieser Behörde, indem Sie die Adresse eintippen, und vergleichen Sie Name, Lizenznummer, Tätigkeit und Ablaufdatum. Wenn die Firma mit
+Geld oder Anlagen zu tun hat, sehen Sie auch bei der Aufsichtsbehörde nach.
+
+Schief geht es beim zweiten Schritt. Ein gemeinsames Firmenregister haben die Vereinigten Arabischen Emirate (VAE) nicht. Jedes Emirat vergibt seine eigenen
+Lizenzen, jede Freizone hat ihre eigene Liste, und eine Firma, die in einem Register fehlt, kann in einem anderen stehen.
+
+<Key items={[
+  [d.registers, 'Register und Behörden der VAE werden von den Firmen im weltweiten LEI-Index genannt'],
+  ['2', 'Finanzzonen, DIFC und ADGM, sind von der Bundesregel ausgenommen, nach der die Eigentümer geheim bleiben'],
+  [d.lists.us.n, 'Organisationen mit einer Adresse in den VAE stehen auf der Sanktionsliste der USA'],
+]} />
+
+## Welches Firmenregister in Dubai und den VAE das richtige ist
+
+<Table head={['Lizenz aus', 'Hier nachsehen', 'Was Sie prüfen können']} rows={[
+  ['Alle Emirate', link('https://growth.gov.ae/g2c/', 'National Economic Register'), 'Nach dem englischen oder dem arabischen Namen. Das ist die landesweite Suche des Ministeriums für Wirtschaft und Tourismus und ein guter erster Versuch'],
+  ['Dubai, Mainland', link('https://eservices.dubaided.gov.ae/Pages/Anon/GstHme.aspx?dedqs=+hIT8PbbhgiVs8aemgXW4hlVuaoANJCU', 'Lizenzsuche von Dubai Economy and Tourism'), 'Nach Name oder Lizenznummer: Status, Ablaufdatum, Rechtsform, Tätigkeiten und Kontaktdaten'],
+  ['Dubai, Mainland', link('https://app.invest.dubai.ae/wip/search', 'Invest in Dubai'), 'Handelsname, Kontaktdaten, Standort des Büros und lizenzierte Tätigkeiten'],
+  ['Abu Dhabi, Mainland', link('https://www.tamm.abudhabi/wb/ded/tahaqaq/reference-number', 'Wirtschaftslizenzen auf TAMM'), 'Nach Referenznummer'],
+  ['Sharjah, Mainland', link('https://eservices.sedd.ae/eservicesweb/general-inquiry/trade-name-inquiry/trade-name-inquiry.xhtml', 'Suche nach Handelsnamen'), 'Nach Handelsname'],
+  ['DIFC', link('https://www.difc.com/business/public-register', 'Öffentliches Register des DIFC'), 'Nach Name oder Registernummer: Status, Gültigkeit der Lizenz, Geschäftsführer, Anteilseigner, Gesellschaftskapital, Abschlussprüfer und frühere Geschäftsführer mit Datum'],
+  ['ADGM', link('https://www.adgm.com/public-registers', 'Öffentliche Register des ADGM'), 'Firmen und ihre Angaben, dazu eine eigene Liste der Finanzfirmen'],
+  ['DMCC', link('https://dmcc.ae/public-register', 'Öffentliches Register des DMCC'), 'Mitgliedsfirmen der Zone, nach eigener Zählung mehr als 26.000'],
+]} />
+
+Die Links stammen von amtlichen Seiten, Stand 25. Dezember 2026. Wenn einer davon umgezogen ist, beginnen Sie bei der [Liste der Lizenzsuchen auf der Seite
+der Regierung](https://u.ae/en/information-and-services/business/important-digital-services/inquire-about-licences-names-and-activities). Sie deckt auch Ajman, Umm Al Quwain und Fujairah ab. Ras Al Khaimah fehlt dort, versuchen Sie es also im landesweiten Register. Bei einer anderen Freizone gehen Sie auf die Website der Zone
+und suchen dort ein Firmenverzeichnis oder eine Lizenzprüfung. Gibt es nichts davon, schreiben Sie der Zone an eine Adresse von ihrer eigenen Website
+und fragen, ob die Lizenz gültig ist.
+
+## Warum ein einziges Register nie reicht
+
+Im weltweiten LEI-Index stehen Firmen, die für die Finanzmärkte eine Kennung brauchten, und zu jeder das Register, in dem sie gefunden wurde. Am
+25. Dezember 2026 enthielt er {f.n(d.companies)} Firmen mit eingetragenem Sitz in den VAE. Sie nennen {d.registers} verschiedene Register und Behörden des Landes.
+
+<Table head={['Register, das die Firma nennt', 'Firmen im LEI-Index']} num={[1]} rows={d.top.map(([name, n]) => [name.replace(' mainland', ', Mainland'), f.n(n)])} />
+
+Nur {Math.round((100 * d.top[0][1]) / d.companies)}&nbsp;% nennen das landesweite Register. Ein „nicht gefunden“ in einer Suche sagt also wenig, solange Sie nicht wissen, von welcher Behörde die Lizenz stammt. Der
+[LEI-Index](https://search.gleif.org/) ist selbst eine kostenlose zweite Quelle. Für die Firmen, die er kennt, zeigt er den rechtlichen Namen, die
+Adresse, das Register und die Nummer dort. Achten Sie auch auf den Status, denn {Math.round((100 * d.lapsed) / d.companies)}&nbsp;% der Einträge aus den VAE sind abgelaufen, und ihre Daten werden nicht mehr erneuert.
+
+## So lesen Sie eine Handelslizenz aus den VAE
+
+1. **Name und Rechtsform.** Sie müssen mit dem Vertrag, der Rechnung und dem Bankkonto auf den Buchstaben genau übereinstimmen. Ein Name, bei dem nur LLC, FZE oder FZCO anders ist, kann eine andere Firma sein.
+2. **Lizenznummer.** Suchen Sie nach der Nummer, wenn das Register es erlaubt. Gefälschte Lizenzen borgen sich die Nummer einer echten Firma, und dann zeigt das Register einen anderen Namen oder eine andere Adresse.
+3. **Tätigkeit.** Eine Lizenz gilt für bestimmte, benannte Tätigkeiten. Eine allgemeine Handelslizenz (General Trading) erlaubt niemandem, Ihre Ersparnisse zu verwalten.
+4. **Ablaufdatum.** Lizenzen müssen erneuert werden. Ist die Kopie abgelaufen, lassen Sie sich die aktuelle geben.
+5. **Adresse und Kontakt.** Vergleichen Sie beides mit dem Register und rufen Sie die Nummer an, die dort steht, nicht die aus der Nachricht, die Sie bekommen haben.
+
+Eine gültige Lizenz zeigt, dass es die Firma gibt und dass sie tun darf, was in der Lizenz steht. Sie zeigt nicht, dass die Firma zahlen kann oder
+liefern wird.
+
+## Wem die Firma gehört
+
+Bei den meisten Firmen in den VAE kann die Öffentlichkeit das nicht herausfinden. Der Kabinettsbeschluss 109 von 2023 verpflichtet jede Firma, ihre wirtschaftlich
+Berechtigten zu melden, also die Menschen, die 25&nbsp;% oder mehr halten oder die Firma auf andere Weise kontrollieren. Artikel 16 verbietet der Registerstelle, diese
+Angaben oder das Verzeichnis der Anteilseigner ohne schriftliche Zustimmung des Eigentümers herauszugeben.
+
+Öffentlich sein müssen nach Artikel 13 die Grunddaten: Name, Rechtsform, Satzung, Adresse und die Namen der Geschäftsführer, die für die
+Firma entscheiden dürfen.
+
+Die Finanzfreizonen DIFC und ADGM sind von diesem Beschluss ausgenommen und haben ihr eigenes Gesellschaftsrecht. Das Register des DIFC zeigt jedem die
+Geschäftsführer und Anteilseigner einer privaten Gesellschaft. Ist einer der Anteilseigner wieder eine Firma vom Festland (Mainland), endet die Spur dort.
+
+Fragen Sie also die Firma. Mit Zustimmung des Eigentümers kann sie Ihnen einen Auszug über ihre Anteilseigner und wirtschaftlich Berechtigten geben, und
+bei einem größeren Vertrag ist das eine ganz normale Bitte. Eine Weigerung sollte in Ihre Entscheidung einfließen.
+
+## Wenn die Firma mit Geld oder Anlagen zu tun hat
+
+Einem Broker, einem Berater, einer Börse oder einem Kreditgeber genügt die Handelslizenz nicht. Nötig ist auch eine Lizenz von einer dieser fünf Aufsichtsbehörden.
+
+<Table head={['Aufsicht', 'Register', 'Zuständig für']} rows={[
+  ['Zentralbank', link('https://www.centralbank.ae/', 'Register der lizenzierten Institute'), 'Banken, Wechselstuben, Finanz- und Versicherungsunternehmen. Das Register erscheint als PDF'],
+  ['Capital Market Authority', `${link('https://www.uaecma.gov.ae/en/open-data/licensed-companies', 'Lizenzierte Firmen')} und ${link('https://www.uaecma.gov.ae/en/open-data/warnings', 'Warnungen')}`, 'Broker, Fonds und Berater außerhalb der Finanzfreizonen. Hieß bis 2026 Securities and Commodities Authority'],
+  ['DFSA', link('https://www.dfsa.ae/public-register/firms', 'Öffentliches Register'), 'Finanzfirmen im DIFC'],
+  ['FSRA', link('https://www.adgm.com/public-registers/fsra', 'Öffentliches Register'), 'Finanzfirmen im ADGM'],
+  ['VARA', link('https://www.vara.ae/en/licenses-and-register/public-register/', 'Öffentliches Register'), 'Kryptofirmen in Dubai. Eine grundsätzliche Zusage („in-principle approval“) erlaubt noch keine Geschäfte'],
+]} />
+
+Die DFSA hat vor gefälschten Lizenzen gewarnt, auf denen Nummer und Adresse einer echten Firma stehen, und vor einem kopierten öffentlichen Register auf einer anderen
+Domain, in dem erfundene Firmen standen. Ihr echtes Register liegt auf dfsa.ae und nirgendwo sonst. Deshalb sollten Sie die Adresse selbst eintippen. Ein Link zu
+„dem Register“, der vom Verkäufer kommt, beweist nichts.
+
+## Sanktionslisten
+
+Adressen in den VAE sind auf Sanktionslisten häufig. Am 25. Dezember 2026 zählten wir {d.lists.us.n} Organisationen mit einer Adresse in den VAE auf den Listen
+des US-Finanzministeriums, {d.lists.uk.n} auf der britischen Liste und {d.lists.eu.n} auf der Liste der EU. Weitere {d.lists.us_trade.n} Namen mit einer Adresse in den VAE standen auf den Exportkontrolllisten der USA.
+
+Suchen Sie die Firma, ihre Geschäftsführer und ihre Anteilseigner in den Listen [der USA](https://sanctionssearch.ofac.treas.gov/), [Großbritanniens](https://search-uk-sanctions-list.service.gov.uk/) und [der EU](https://data.europa.eu/apps/eusanctionstracker/). Ein übereinstimmender Name allein beweist nichts, denn viele Menschen
+und Firmen heißen gleich. Vergleichen Sie Adresse, Geburtsdatum oder Lizenznummer, bevor Sie daraus etwas schließen.
+
+## Wenn die Firma Ihnen einen Job anbietet
+
+Nach Angaben der Regierung der VAE beginnt eine Anstellung mit einem Angebotsschreiben (offer letter) des Arbeitsministeriums MOHRE. Seine Referenznummer lässt sich im [Auskunftsdienst
+des Ministeriums](https://inquiry.mohre.gov.ae/) prüfen. Die Kosten der Anwerbung trägt von Gesetzes wegen der Arbeitgeber. Wer von Ihnen eine Gebühr für Visum, Schulung oder Bearbeitung verlangt,
+gibt Ihnen einen Grund, abzubrechen. Gefälschte Angebote können Sie der Polizei von Dubai auf [ecrimehub.gov.ae](https://www.ecrimehub.gov.ae/) melden.
+
+## Warnzeichen: Hier halten Sie an und fragen nach
+
+- Das Bankkonto gehört einer Person oder einer Firma mit einem anderen Namen. Der Verbraucherschutz von Dubai sagt, dass Geld für ein lizenziertes Unternehmen auf dessen eigenes Konto gehen sollte.
+- Der Verkäufer schickt den Link zum Register gleich mit der Lizenz mit.
+- Die Domain der Website ist jünger, als die Firma zu sein behauptet, oder weicht um einen Buchstaben von der im Register ab.
+- Die Lizenz ist ein Foto oder ein beschnittener Scan, und eine vollständige Kopie „wird gerade erneuert“.
+- Die Tätigkeit auf der Lizenz hat mit dem Angebot nichts zu tun.
+
+## Was Sie nicht finden werden
+
+Jahresabschlüsse privater Firmen, ihre Schulden und die meisten ihrer Eigentümer sind in den VAE nicht öffentlich. Ergänzen Sie vor einer großen Zahlung, was Ihnen ein Register nicht
+geben kann, etwa die Bestätigung der Bank, wem das Konto gehört, Referenzen von Kunden, die Sie selbst gefunden haben, und einen Anwalt, der bei der Firma Unterlagen
+anfordern kann.
+
+[Gotha](/de/gotha/) fügt solche Spuren zusammen. Bei Firmen in den VAE liest es den LEI-Index und die Sanktionslisten, prüft die Menschen und
+Firmen, die es findet, in den Registern [anderer Länder](/de/gotha/sources/) und verlinkt die amtlichen Suchseiten, die Sie selbst öffnen können.

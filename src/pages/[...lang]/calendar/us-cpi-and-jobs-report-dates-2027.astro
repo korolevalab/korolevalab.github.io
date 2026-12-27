@@ -1,0 +1,27 @@
+---
+import Schedule from '../../../layouts/Schedule.astro';
+import Table from '../../../components/Table.astro';
+import { fill, langPaths, words, type Lang } from '../../../i18n';
+import { daysBetween, weekday } from '../../../lib/dates';
+import { formats } from '../../../lib/format';
+import { decisions, S } from '../../../lib/schedules';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = words[lang].calendar.data, f = formats(lang);
+const releases = S.cpi.map(({ ref, date }) => {
+  const next = decisions.find((m) => m.date > date)?.date;
+  return { ref, date, jobs: S.jobs.find((j) => j.ref === ref)!.date, next, gap: next ? daysBetween(date, next) : undefined };
+});
+const month = (ref: string) => { const m = f.ref(ref); return m[0].toUpperCase() + m.slice(1); };
+const rows = releases.map((r) => [month(r.ref), f.day(r.jobs), f.day(r.date), r.next ? fill(r.gap === 1 ? t.one : t.gap, { date: f.day(r.next), days: r.gap! }) : t.none]);
+const values = {
+  fridays: f.word(S.jobs.filter((j) => weekday(j.date) === 5).length), Close: f.word(releases.filter((r) => r.gap !== undefined && r.gap <= 7).length, true),
+};
+const urls = [S.sources.cpi, S.sources.emp, S.sources.fed];
+---
+<Schedule slug="us-cpi-and-jobs-report-dates-2027" lead={t.lead} sources={t.sources.map((name, i): [string, string] => [name, urls[i]])}>
+  {t.before.map((p) => <p>{fill(p, values)}</p>)}
+  <Table head={t.head} rows={rows} />
+  {t.after.map((p) => <p>{fill(p, values)}</p>)}
+</Schedule>

@@ -32,11 +32,14 @@ A push to `main` makes Cloudflare build the site and publish it (Worker `korolev
 
 ## Languages
 
-The home page, Gotha, its sources, Luft, the tested setups, About and Contact also stand in Spanish (`/es/`), Brazilian Portuguese (`/pt-br/`) and German (`/de/`). The blog, the documents, the demo and the pictures of the programs are in English only; there the flags lead to the home page of the language.
+The whole site stands in English, Spanish (`/es/`), Brazilian Portuguese (`/pt-br/`) and German (`/de/`). The demo of Gotha and the pictures of the programs are in English only. A page keeps its English address after the language.
 
 - The words of a page are in `src/i18n/<language>.ts`, the page itself is in `src/pages/[...lang]/`. English is `en.ts`; the others have its shape.
 - A change in `en.ts` needs the same change in the other three. The build stops if a sentence, a link or a `{place for a number}` is missing.
-- It also stops if a registry in `src/data/registries.json` or a setup in `src/data/setups.json` has no words in a language: they go under `sources.words` and `setups.words`.
+- It also stops if a registry in `src/data/registries.json`, a setup in `src/data/setups.json` or a version in `src/data/releases.json` has no words in a language: they go under `sources.words`, `setups.words` and `releases.words`.
+- Posts are in `src/content/blog/<language>/` and documents in `src/content/legal/<language>/`, under the file name of the English one. A post without a translation stands in English only.
+- In a translated post links to pages of this site carry the language (`/es/gotha/`), imports go one level deeper, and numbers and dates go through `formats('es')` from `src/lib/format.ts`.
+- A change in an English post or document needs the same change in its translations. Nothing checks that.
 - It cannot see a number that is out of date. How many registries and countries there are stands in every language, on the home page, on Gotha and on its sources.
 - Pictures for links in messages are in `public/og/<language>/`, with their headings in `python/cards.py`.
 
@@ -45,10 +48,10 @@ The home page, Gotha, its sources, Luft, the tested setups, About and Contact al
 | What | Where |
 |---|---|
 | Colours and all styles | `src/styles/global.css` |
-| Texts of the main pages, in four languages | `src/i18n/*.ts` |
+| Texts of the pages, in four languages | `src/i18n/*.ts` |
 | Name and address | `src/lib/site.ts` |
 | Data for search engines | `src/lib/schema.ts` |
-| Privacy, terms and the other documents | `src/content/legal/*.md`; change `updated` with every change in what they say |
+| Privacy, terms and the other documents | `src/content/legal/`, in four languages; change `updated` with every change in what they say |
 | The form on `/contact/` | `src/components/Request.astro`; `worker/index.js` takes it and sends it as a letter. The mailbox is the secret `INBOX` of the Worker. To try it: `npm run build`, a file `.dev.vars` with `INBOX=you@example.com`, `npx wrangler dev` |
 | Versions of the programs | `src/data/releases.json`, from the changelogs of Gotha and Luft |
 | Address for security reports | `public/.well-known/security.txt` and its copy `public/security.txt`; renew `Expires` before December 2027 |

@@ -27,6 +27,9 @@ FOMC = ("2025-01-29 2025-03-19 2025-05-07 2025-06-18 2025-07-30 2025-09-17 2025-
 CITIES = [("New York", "America/New_York"), ("Chicago", "America/Chicago"), ("Denver", "America/Denver"), ("Phoenix", "America/Phoenix"),
           ("Los Angeles", "America/Los_Angeles"), ("London", "Europe/London"), ("Berlin", "Europe/Berlin"), ("Johannesburg", "Africa/Johannesburg"),
           ("Dubai", "Asia/Dubai"), ("Sydney", "Australia/Sydney")]
+# Cities of the readers of the translated posts. They stand first in the table there.
+LOCAL = {"es": [("Madrid", "Europe/Madrid"), ("Mexico City", "America/Mexico_City"), ("Bogotá", "America/Bogota"), ("Buenos Aires", "America/Argentina/Buenos_Aires")],
+         "pt-br": [("São Paulo", "America/Sao_Paulo")]}
 
 
 def date(t):
@@ -87,10 +90,10 @@ def by_half_hour(key, bars=3):
     return {"stop": STOPS[key], "from": date(b.t[0]), "to": date(b.t[-1]), "days": len(set(day[work].tolist())), "cost": round(cost, 2), "rows": rows}
 
 
-def clocks():
+def clocks(cities):
     """9:30 to 11:30 in New York on the clocks of other cities, in winter and in summer."""
     out = []
-    for name, zone in CITIES:
+    for name, zone in cities:
         cells = []
         for d in (dt.date(2027, 1, 13), dt.date(2027, 7, 14)):
             a, b = (dt.datetime.combine(d, dt.time(h, 30), ZoneInfo("America/New_York")).astimezone(ZoneInfo(zone)) for h in (9, 11))
@@ -99,7 +102,7 @@ def clocks():
     return out
 
 
-data = {k: {"hours": by_hour(k), "halves": by_half_hour(k)} for k in ("NQ", "ES")} | {"clocks": clocks()}
+data = {k: {"hours": by_hour(k), "halves": by_half_hour(k)} for k in ("NQ", "ES")} | {"clocks": clocks(CITIES), "local": {k: clocks(v) for k, v in LOCAL.items()}}
 OUT.write_text(json.dumps(data, indent=1) + "\n")
 for k in ("NQ", "ES"):
     x = data[k]["hours"]

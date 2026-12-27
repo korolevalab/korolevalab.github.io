@@ -1,0 +1,117 @@
+---
+title: "Die beste Handelszeit für NQ- und ES-Futures, Stunde für Stunde gemessen"
+search: "Beste Handelszeit für NQ- und ES-Futures"
+summary: "Rund um die Eröffnung in New York läuft der NQ fast viermal so weit wie um Mitternacht. Jede Stunde in Punkten, und der Stop, den jede halbe Stunde verlangt."
+topic: "Trading risk"
+date: "2026-12-25"
+sources:
+  - "Kurse: die jeweils nächstfälligen Kontrakte des E-mini Nasdaq 100 (NQ) und des E-mini S&amp;P 500 (ES) von Yahoo Finance, stündlich ab dem 26. Dezember 2024 und alle fünf Minuten ab dem 15. Oktober 2026, beide bis zum 24. Dezember 2026. Für diesen Beitrag berechnet."
+  - "Federal Reserve. <i>FOMC calendars, statements and minutes</i>. Tage der Zinsentscheide 2025 und 2026. <a href=\"https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm\">federalreserve.gov</a>"
+---
+
+import Bars from '../../../components/Bars.astro';
+import Figure from '../../../components/Figure.astro';
+import Key from '../../../components/Key.astro';
+import Table from '../../../components/Table.astro';
+import { formats } from '../../../lib/format';
+import d from '../../../generated/best-hours.json';
+
+{/* Every number computed for this post comes from python/best_hours.py. */}
+
+export const f = formats('de');
+export const nq = d.NQ.hours.rows;
+export const es = d.ES.hours.rows;
+export const at = (rows, time) => rows.find((r) => r[0] === time);
+export const half = (key, time) => at(d[key].halves.rows, time);
+export const n0 = (x) => f.n(Math.round(x));
+export const dollars = (points, each) => `${n0(points * each)}\u00a0$`;
+export const picked = ['0:00', '3:00', '8:30', '9:00', '9:30', '10:00', '10:30', '11:00', '11:30', '12:00', '13:00', '14:00', '15:00', '15:30', '16:00', '18:00', '20:00', '22:00', '23:30'];
+
+NQ und ES bewegen sich am stärksten von 9:30 bis 11:30 Uhr New Yorker Zeit. In den Stunden ab 9, 10 und 11 Uhr sind es typischerweise {n0(at(nq, '11:00')[2])} bis {n0(at(nq, '9:00')[2])} Punkte
+im NQ und {n0(at(es, '11:00')[2])} bis {n0(at(es, '10:00')[2])} im ES. Um Mitternacht sind es etwa {n0(at(nq, '0:00')[2])} Punkte im NQ und {n0(at(es, '0:00')[2])} im ES.
+
+Bewegung belohnt den Trader, der recht hat, und stoppt den aus, der zu früh recht hat. Ein 40-Punkte-Stop im NQ wurde innerhalb von
+15 Minuten bei {half('NQ', '9:30')[2]} von 100 Einstiegen zur Eröffnung erreicht und bei {half('NQ', '13:00')[2]} von 100 um 13 Uhr. Die beste Stunde ist also die,
+deren Rauschen Ihr Stop aushält, und die Tabellen unten zeigen beide Seiten dieser Wahl.
+
+<Key items={[
+  [`${n0(at(nq, '9:00')[2])} Punkte`, 'NQ in der Stunde ab 9 Uhr, New Yorker Zeit'],
+  [`${n0(at(nq, '13:00')[2])} Punkte`, 'NQ in der Stunde ab 13 Uhr'],
+  [`${n0(at(nq, '0:00')[2])} Punkte`, 'NQ in der Stunde ab Mitternacht'],
+]} />
+
+## Wie weit NQ und ES in jeder Stunde laufen
+
+<Figure title="Ein Tag im NQ, Stunde für Stunde" sub="Punkte zwischen Hoch und Tief einer typischen Stunde, New Yorker Zeit, letzte 12 Monate">
+  <Bars slot="chart" rows={nq.map((r) => [r[0], r[2]])} named={{ '9:00': '9 Uhr', '13:00': '13 Uhr', '20:00': '20 Uhr' }} unit="Punkte" ticks={['0:00', '6:00', '12:00', '18:00']} />
+  Median der Spanne aus jeweils rund 250 Stunden, {f.date(d.NQ.hours.from)} bis {f.date(d.NQ.hours.to)}. Von 17 bis 18 Uhr ist der Markt geschlossen.
+</Figure>
+
+Die Tabelle zeigt denselben Tag in Zahlen. „Eine von zehn“ ist die Spanne, die nur jede zehnte Stunde übertrifft. So viel bewegt sich der Kurs um diese Zeit
+an einem rauen Tag.
+
+<Table head={['Stunde, New York', 'NQ, typisch', 'NQ, eine von zehn', 'ES, typisch', 'ES, eine von zehn']} num={[1, 2, 3, 4]}
+  rows={nq.map((r, i) => [r[0], n0(r[2]), n0(r[3]), f.n(es[i][2]), f.n(es[i][3])])} />
+
+Die Stunde ab 9 Uhr enthält nur 30 Minuten der regulären Sitzung und hat im NQ trotzdem die größte Spanne des Tages. Die Punkte wachsen mit dem
+Stand des Index, die Form des Tages aber bleibt. In den 12 Monaten davor standen die Stunden in fast derselben Reihenfolge
+(Rangkorrelation {f.n(d.NQ.hours.same_order, 2)} für den NQ und {f.n(d.ES.hours.same_order, 2)} für den ES).
+
+## Derselbe Stop zu verschiedenen Uhrzeiten
+
+Ein Stop muss das Rauschen in den Minuten nach dem Einstieg überstehen. Wir sind zum Schluss jeder Fünf-Minuten-Kerze eingestiegen, einmal long
+und einmal short, und haben geprüft, ob der Stop innerhalb von 15 Minuten erreicht wurde. Die Spalten „einer von vier“ drehen die Frage um
+und nennen den Abstand, den das Rauschen in 25 von 100 Fällen erreichte.
+
+<Table head={['Einstieg ab, New York', 'NQ, 40-Punkte-Stop erreicht', 'NQ-Stop, einer von vier', 'ES, 10-Punkte-Stop erreicht', 'ES-Stop, einer von vier']} num={[1, 2, 3, 4]}
+  rows={picked.map((t) => [t, `${half('NQ', t)[2]} von 100`, f.n(half('NQ', t)[3]), `${half('ES', t)[2]} von 100`, f.n(half('ES', t)[3], 1)])} />
+
+In der ersten halben Stunde nach der Eröffnung liegt ein Stop, den das Rauschen in einem von vier Fällen erreicht, im NQ {n0(half('NQ', '9:30')[3])} Punkte entfernt. Mit einem
+Micro-Kontrakt sind das {dollars(half('NQ', '9:30')[3], 2)}. Um 13 Uhr sind es {n0(half('NQ', '13:00')[3])} Punkte oder {dollars(half('NQ', '13:00')[3], 2)}. Wer bei beiden Trades gleich viel Geld riskiert, muss seine
+Größe zur Eröffnung etwa durch zweieinhalb teilen. Wer um 9:30 Uhr mit der Größe und dem Stop eines ruhigen Nachmittags handelt, geht eine
+andere Wette ein als die, die er geplant hat.
+
+## Keine Stunde bevorzugt Käufer oder Verkäufer
+
+Gäbe es eine Stunde, in der der Kurs öfter steigt als in anderen, wäre das mehr wert als jede Tabelle mit Spannen. Wir haben in den Kursen von zwei Jahren
+danach gesucht. Je nach Uhrzeit schloss der NQ in {Math.min(...d.NQ.hours.tilt.map((x) => x[1]))}&nbsp;% bis {Math.max(...d.NQ.hours.tilt.map((x) => x[1]))}&nbsp;% der Stunden höher und der ES in {Math.min(...d.ES.hours.tilt.map((x) => x[1]))}&nbsp;% bis {Math.max(...d.ES.hours.tilt.map((x) => x[1]))}&nbsp;%.
+
+Solche Unterschiede bringt der Zufall hervor. Wir haben 46 Durchschnitte gemessen, 23 Stunden in jedem Markt, und der größte Abstand von null beträgt {f.n(Math.max(...[...d.NQ.hours.tilt, ...d.ES.hours.tilt].map((x) => Math.abs(x[2]))), 1)} Standardfehler.
+Unter 46 Stunden ohne jede Neigung lägen zwei oder drei so weit draußen. Die Uhr sagt Ihnen, wie weit der Kurs
+wahrscheinlich läuft, und schweigt über die Richtung.
+
+## Futures nachts handeln: die beste Zeit
+
+Die lebhafteste Stunde des Abends beginnt um 20 Uhr New Yorker Zeit, wenn Asien arbeitet. Der NQ kommt dann auf {n0(at(nq, '20:00')[2])} Punkte, etwa so viel wie
+um 13 Uhr. Der europäische Morgen von 3 bis 5 Uhr liegt mit {n0(at(nq, '3:00')[2])} bis {n0(at(nq, '4:00')[2])} dicht dahinter. Von 22 bis 1 Uhr passiert in beiden Märkten
+wenig.
+
+In ruhigen Stunden wiegen die Kosten schwerer. Kauf und Verkauf zusammen kosten im ES mit typischen Gebühren und einem Tick Slippage pro Seite etwa {f.n(d.ES.halves.cost, 1)} Punkte.
+In den ersten 15 Minuten nach einem Einstieg zur Eröffnung läuft der Kurs typischerweise {f.n(half('ES', '9:30')[4])} Punkte weit, die Kosten nehmen also {f.n(half('ES', '9:30')[5])}&nbsp;%
+dieser Strecke. Nach Mitternacht sind es {f.n(half('ES', '0:30')[4])} Punkte, und die Kosten nehmen {f.n(half('ES', '0:30')[5])}&nbsp;%. Im NQ ist der Anteil zu jeder Stunde kleiner, {f.n(half('NQ', '9:30')[5], 1)}&nbsp;% zur
+Eröffnung und {f.n(half('NQ', '0:30')[5], 1)}&nbsp;% nach Mitternacht.
+
+## Fed-Tage, US-Daten und die letzte halbe Stunde
+
+- **Zinsentscheide der Fed, 14 Uhr.** An den {d.NQ.hours.fed.days} Entscheidungstagen der Jahre 2025 und 2026 war die Spanne in der Stunde ab 14 Uhr im NQ {f.n(d.NQ.hours.fed.with / d.NQ.hours.fed.without, 1)}-mal so groß wie an anderen Tagen und im ES {f.n(d.ES.hours.fed.with / d.ES.hours.fed.without, 1)}-mal. Die [Termine für 2027](/de/calendar/fomc-meeting-dates-2027/) sind bekannt.
+- **US-Konjunkturdaten, 8:30 Uhr.** Inflation und Arbeitsmarkt werden eine Stunde vor der Eröffnung gemeldet. Die [Termine von CPI und Arbeitsmarktbericht](/de/calendar/us-cpi-and-jobs-report-dates-2027/) sagen Ihnen, welche Vormittage Sie anders behandeln sollten.
+- **Der Handelsschluss, 15:30 Uhr.** Nur in der letzten halben Stunde kommt der Nachmittag in die Nähe des Vormittags. Ein 40-Punkte-Stop im NQ wurde in {half('NQ', '15:30')[2]} von 100 Fällen erreicht, so oft wie zwischen 11:30 und 12 Uhr.
+
+Der Wochentag zählt weit weniger als die Stunde. Die reguläre Sitzung des NQ hatte in beiden Jahren am Donnerstag die größte Spanne, in den letzten 12 Monaten {f.point(d.NQ.hours.week[3][2])}&nbsp;% des
+Kurses vom Hoch bis zum Tief. Selbst der Dienstag, der Tag mit der kleinsten Spanne, kam auf {f.point(d.NQ.hours.week[1][2])}&nbsp;%, und ein Jahr zuvor war es der Montag, der die kleinste hatte.
+
+## Wann die Börse in New York in Ihrer Zeitzone öffnet
+
+Die beiden lebhaftesten Stunden, 9:30 bis 11:30 Uhr in New York, fallen anderswo auf diese Zeiten. Die USA, Europa und Australien stellen die Uhren an verschiedenen
+Tagen um, deshalb weicht der Unterschied im März, Oktober und November für ein paar Wochen um eine Stunde ab.
+
+<Table head={['Stadt', 'Januar', 'Juli']} rows={d.clocks.map((row) => row.map((c) => c.replace(' to ', ' bis ').replace('next day', 'am nächsten Tag')))} />
+
+## Wie wir gemessen haben
+
+Die Spannen stammen aus Stundenkursen der letzten 12 Monate, die Stops aus Fünf-Minuten-Kursen von {d.NQ.halves.days} Handelstagen zwischen dem 15. Oktober
+und dem 24. Dezember 2026. Das reicht, um die Form eines Tages zu erkennen, und ist zu wenig, um einen seltenen Tag zu kennen. Ein Stop gilt als erreicht, wenn
+eine Kerze ihn berührt, ohne Slippage, und ein wilderer oder ruhigerer Markt verschiebt jede Zahl in den Tabellen.
+
+Das sind Zahlen über die Vergangenheit und keine Empfehlung zum Kauf oder Verkauf. [Luft](/de/luft/) misst dasselbe für die Minute, in der Sie gerade
+sind. Es liest die letzten Kerzen und die Uhrzeit und zeigt, bevor die Order hinausgeht, wie wahrscheinlich allein das Rauschen Ihren Stop erreicht.

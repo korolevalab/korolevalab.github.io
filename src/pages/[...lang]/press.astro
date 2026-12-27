@@ -1,0 +1,45 @@
+---
+import { getImage } from 'astro:assets';
+import network from '../../assets/gotha-network.webp';
+import review from '../../assets/gotha-review.webp';
+import open from '../../assets/luft-open.webp';
+import twins from '../../assets/luft-twins.webp';
+import Facts from '../../components/Facts.astro';
+import PageHead from '../../components/PageHead.astro';
+import Base from '../../layouts/Base.astro';
+import { fill, langPaths, rich, words, type Lang } from '../../i18n';
+import { breadcrumbs } from '../../lib/schema';
+import { EMAIL, INK, mail, VIOLET } from '../../lib/site';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = words[lang].press;
+const logos = [
+  { name: 'koroleva-lab', title: 'Koroleva Lab', dark: false }, { name: 'koroleva-lab-white', title: t.dark, dark: true },
+  { name: 'gotha', title: 'Gotha', dark: false }, { name: 'luft', title: 'Luft', dark: false },
+];
+const screens = await Promise.all([{ src: network, file: 'gotha-network' }, { src: review, file: 'gotha-review' }, { src: open, file: 'luft-open' }, { src: twins, file: 'luft-twins' }]
+  .map(async (x) => ({ ...x, title: t.pictures[x.file][0], alt: t.pictures[x.file][1], small: await getImage({ src: x.src, width: 900, format: 'webp', quality: 75 }) })));
+const as = (name: string, format: string) => fill(t.as, { name, format });
+const address = `<a href="${mail(t.subject)}">${EMAIL}</a>`;
+---
+<Base title={t.title} description={t.description} ld={[breadcrumbs([[t.h1, '/press/']], lang)]}>
+  <PageHead title={t.h1} lead={t.lead}>
+    <div class="row"><a class="btn" href={mail(t.subject)}>{t.ask}</a><a class="btn line" href="/press/koroleva-lab-press.zip" download>{t.all}</a></div>
+  </PageHead>
+  <div class="wrap papers">
+    <section><h2>{t.short}</h2>
+      <Facts items={t.facts.map(([term, text]): [string, string] => [term, rich(lang, fill(text, { mail: address }))])} />
+    </section>
+    <section><h2>{t.logos}</h2>
+      <div class="tiles">{logos.map((x) => <figure><div class:list={['tile', x.dark && 'dark']}><img src={`/press/${x.name}.svg`} alt={fill(t.logo, { name: x.title })} width="96" height="96" loading="lazy" /></div>
+        <figcaption>{x.title}<span><a href={`/press/${x.name}.svg`} download aria-label={as(x.title, 'SVG')}>SVG</a> <a href={`/press/${x.name}.png`} download aria-label={as(x.title, 'PNG')}>PNG</a></span></figcaption></figure>)}</div>
+      <p class="last">{t.logosText}</p>
+      <div class="swatches"><div><i style={`background:${VIOLET}`}></i>{t.violet} <code>{VIOLET}</code></div><div><i style={`background:${INK}`}></i>{t.ink} <code>{INK}</code></div></div>
+    </section>
+    <section><h2>{t.screens}</h2>
+      <div class="tiles wide">{screens.map((x) => <figure><img src={x.small.src} alt={x.alt} width={x.small.attributes.width} height={x.small.attributes.height} loading="lazy" />
+        <figcaption>{x.title}<span><a href={`/press/${x.file}.png`} download aria-label={as(x.title, 'PNG')}>PNG</a></span></figcaption></figure>)}</div>
+    </section>
+  </div>
+</Base>

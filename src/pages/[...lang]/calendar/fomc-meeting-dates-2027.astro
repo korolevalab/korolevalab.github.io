@@ -1,0 +1,25 @@
+---
+import Schedule from '../../../layouts/Schedule.astro';
+import Table from '../../../components/Table.astro';
+import { fill, langPaths, words, type Lang } from '../../../i18n';
+import { addDays } from '../../../lib/dates';
+import { formats } from '../../../lib/format';
+import { decisions, isDecision, S, word } from '../../../lib/schedules';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = words[lang].calendar.fomc, f = formats(lang);
+/** Meetings the Fed marks for new projections. */
+const SEP = ['03', '06', '09', '11'];
+const rows = S.fomc.map((m) => [
+  f.span(m.date), isDecision(m) ? f.day(m.date) : t.none, isDecision(m) ? f.day(addDays(m.date, 21)) : '–',
+  [SEP.includes(m.date.slice(5, 7)) && t.sep, m.note && word(t.notes, m.note)].filter(Boolean).join('. ') || '–',
+]);
+const values = { n: decisions.length, count: f.word(decisions.length), last: f.inText(decisions.at(-1)!.date) };
+const urls = [S.sources.fed, S.sources.press, 'https://www.federalreserve.gov/newsevents/pressreleases/monetary20250905a.htm'];
+---
+<Schedule slug="fomc-meeting-dates-2027" lead={fill(t.lead, values)} sources={t.sources.map((name, i): [string, string] => [name, urls[i]])}>
+  {t.before.map((p) => <p>{fill(p, values)}</p>)}
+  <Table head={t.head} rows={rows} />
+  {t.after.map((p) => <p>{fill(p, values)}</p>)}
+</Schedule>
