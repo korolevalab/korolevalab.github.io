@@ -1,4 +1,5 @@
 ---
+import { existsSync } from 'node:fs';
 import { render } from 'astro:content';
 import MdTable from '../../../components/MdTable.astro';
 import PageHead from '../../../components/PageHead.astro';
@@ -21,9 +22,12 @@ const { lang, post, others } = Astro.props;
 const p = post.data, t = words[lang].blog, f = formats(lang);
 const { Content, headings } = await render(post);
 const path = Astro.url.pathname, address = `/blog/${slug(post.id)}/`;
+/* Drawings without words: Google shows them small beside a result. The card with the title stays for links in messages. */
+const pictures = ['16x9', '4x3', '1x1'].map((shape) => `/pictures/${slug(post.id)}-${shape}.png`);
+for (const x of pictures) if (!existsSync(`public${x}`)) throw new Error(`public${x} is missing. Draw it with python/pictures.py (see README.md).`);
 const article = {
   '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.summary, datePublished: p.date, dateModified: p.updated ?? p.date,
-  articleSection: t.topics[p.topic], author: ORG, publisher: ORG, mainEntityOfPage: URL_ + path, image: `${URL_}/og/${post.id}.png`, isPartOf: { '@id': `${URL_}${at(lang, '/blog/')}#blog` }, inLanguage: CODES[lang],
+  articleSection: t.topics[p.topic], author: ORG, publisher: ORG, mainEntityOfPage: URL_ + path, image: pictures.map((x) => URL_ + x), isPartOf: { '@id': `${URL_}${at(lang, '/blog/')}#blog` }, inLanguage: CODES[lang],
   ...(lang === 'en' ? {} : { translationOfWork: { '@type': 'BlogPosting', '@id': URL_ + address } }),
 };
 ---

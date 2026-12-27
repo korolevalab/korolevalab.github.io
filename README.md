@@ -28,8 +28,9 @@ A push to `main` makes Cloudflare build the site and publish it (Worker `korolev
    ```
 
 2. Draw its picture for links in messages: `uv run --with playwright --with pillow python python/cards.py`. The build stops if the picture is missing.
-3. The blog page, the home page, the RSS feed and the sitemap pick the post up by themselves.
-4. When the page is live, tell Bing, Yandex and the others: `python3 python/indexnow.py /blog/<address>/ /es/blog/<address>/`. Without addresses it sends the whole sitemap. The key lies as a text file in `public/` and is public by design. Google finds the page through the sitemap.
+3. Draw the picture without words that Google may show beside the result: add a function for the post to `python/pictures.py`, then run `uv run --with playwright python python/pictures.py`. A few large shapes, no text, the same drawing for every language. The build stops if it is missing.
+4. The blog page, the home page, the RSS feed and the sitemap pick the post up by themselves.
+5. When the page is live, tell Bing, Yandex and the others: `python3 python/indexnow.py /blog/<address>/ /es/blog/<address>/`. Without addresses it sends the whole sitemap. The key lies as a text file in `public/` and is public by design. Google finds the page through the sitemap.
 
 ## Languages
 
