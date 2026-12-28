@@ -66,6 +66,7 @@ const es: Words = {
       'Hacia ahí va Gotha: personas, empresas, capital y propiedades de todos los países, en una imagen que se vuelve a dibujar cuando el mundo se mueve.',
       'Usted lo interrogará como a un analista que lo ha leído todo, y él responderá con nombres y con pruebas.',
     ],
+    mapAlt: 'Un mapa del mundo por satélite con 14 personas y empresas y los lazos entre ellas: quién dirige o posee qué, adónde fue el dinero y quién es familia',
     questions: ['¿Quién gana si se vende este puerto?', '¿Quién dejó el consejo un mes antes del derrumbe?', '¿Qué tres personas unen a estas dos familias?', '¿Quién ya pasó por aquí, con otra empresa?'],
     /** The third tour: one minister and what he left out. */
     left: 'Lo que una declaración no cuenta',
@@ -169,6 +170,14 @@ const es: Words = {
       yacht: { label: 'Yate', title: 'Nadie declara el yate. La hija publica desde la cubierta', text: 'Seis puertos en nueve semanas, y la misma barandilla en nueve de sus fotos.', alt: 'Un mapa del Mediterráneo occidental con la ruta del yate Bruma Clara desde Antibes, por Portofino, Porto Cervo, Capri y Palma, hasta Ibiza' },
       scheme: { label: 'Dinero', title: 'El ministerio paga tres carreteras. La familia se queda con la villa', text: 'Un solo postor, ninguna excavadora y un cuñado en medio.', alt: 'El camino del dinero: 480 millones de euros del ministerio a Nortavia Obras, 83 millones a Corvantes Holding y, de ahí, una villa, un yate y un jet' },
       accounts: { label: 'Cuentas', title: 'Un perro en TikTok delata la vista', text: 'Tres cuentas discretas, cada una con el motivo por el que es suya.', alt: 'Baltasar Ondarreta en medio de cuatro cuentas: la oficial y tres que no menciona, cada una con la pista que la une a él' },
+    },
+  },
+  photo: {
+    name: 'Una foto, tres respuestas', label: 'Una foto, paso a paso',
+    steps: {
+      snap: { label: 'Archivo', title: 'En su escritorio de Lisboa, dice el texto. En Antibes, dice el archivo', text: 'El día, el minuto, la cámara y el lugar seguían dentro.', alt: 'Un puerto lleno de yates visto desde arriba con el texto «Monday. Buried in work at my desk in Lisbon», y al lado lo que dice el archivo: Antibes, 8 de junio de 2026, 10:42, un dron. Una línea de 1462 km une Lisboa con Antibes' },
+      match: { label: 'Lugar', title: 'Un edificio redondo, cuatro yates y un pantalán coinciden', text: 'La foto y el mapa, punto por punto.', alt: 'La foto junto a una imagen aérea de Port Vauban, en Antibes, con los mismos cuatro puntos numerados en ambas' },
+      sun: { label: 'Sol', title: 'Donde el archivo calla, habla la sombra', text: 'En ese minuto el sol estaba así de alto solo a lo largo del anillo claro.', alt: 'Un mapa del mundo por satélite con un anillo claro que pasa por Antibes: los lugares donde el sol estaba a 50 grados el 8 de junio de 2026 a las 08:42, hora universal' },
     },
   },
   accounts: {
@@ -298,6 +307,8 @@ const es: Words = {
       'Hay que abrirla pronto, cuando todavía parece innecesaria.',
       'En una sala de trading, de eso se encarga la mesa de riesgo. Pregunta lo que nadie quiere que le pregunten y reduce el tamaño cuando la respuesta es mala. En casa, esa silla ha estado vacía. Luft la ocupa.',
     ],
+    start: 'Empiece por la pérdida',
+    startText: 'Una bolsa pregunta cuánto quiere comprar. Luft pregunta cuánto puede permitirse perder, y calcula desde ahí. Con precios en vivo y dinero de práctica.',
     mind: 'Una segunda mente en la mesa',
     mindText: [
       'Hacia ahí va Luft: cada gráfico, cada pronóstico y cada operación en un solo lugar, y al lado una mente que no se cansa, conoce sus reglas y sus peores horas, y habla antes de la orden.',
@@ -313,7 +324,7 @@ const es: Words = {
     no: 'Alguien tiene que decir que no',
     noText: 'El límite de pérdida diaria, el trailing drawdown de su cuenta de fondeo, las comisiones, el deslizamiento, una decisión de tasas dentro de once minutos. Luft lo tiene todo en cuenta a la vez y le da un solo número: el mayor tamaño que todavía puede permitirse. Hay días en que ese número es cero.',
     noFacts: [['Dice que no', 'Stop dentro del ruido, límite casi agotado, demasiadas pérdidas seguidas'], ['Dice menos', 'El tamaño que cumple todas las reglas, y cuál de ellas decide']],
-    noAlt: 'Luft con un gráfico de Bitcoin de cinco minutos, el rango pronosticado a la derecha de la última vela, un stop, un objetivo y la orden con el mayor tamaño permitido',
+    noAlt: 'Luft con un gráfico de Bitcoin y la orden al lado: se pidieron 600 $, las reglas permiten 250 $, y un aviso amarillo dice que las comisiones y el deslizamiento se llevan el 44 % de la distancia al stop',
     twins: 'Conozca a otras mil versiones de usted',
     twinsText: [
       'Operan los mismos mercados, en la misma dirección, con los mismos tamaños y a las mismas horas, pero en otros días. Luft deja que todas lleguen hasta el final y le muestra qué lugar ocupa usted entre ellas. Desde ahí, un buen mes se ve distinto.',
@@ -344,6 +355,15 @@ const es: Words = {
       ['No es asesoramiento', 'Un pronóstico puede fallar, y las horas pasadas no prometen nada sobre las futuras. Nada de lo que hay aquí es una recomendación de comprar o vender.'],
     ],
     ask: '¿Dónde suele torcerse la cosa?', demo: 'Enfrentar otra hora',
+  },
+  trade: {
+    name: 'Del plan al resultado', label: 'Luft, momento a momento', file: 'Enfrentar la próxima hora',
+    steps: {
+      plan: { label: 'Antes', title: 'Usted dice la pérdida. Luft dice el tamaño', text: 'De ahí salen el stop, el objetivo y los costes, y las dos líneas del gráfico muestran el dinero.', alt: 'Luft antes de una operación en Bitcoin: 100 $ de pérdida como máximo, y de ahí el tamaño, el stop en −100 $, el objetivo en +177 $ y los costes' },
+      lever: { label: 'Apalancamiento', title: 'Con 25x, 56 días del último año la habrían cerrado a la fuerza', text: 'Cada cuadro rojo es uno de ellos.', alt: 'Un calendario del último año con 56 días rojos en los que una posición de Bitcoin con apalancamiento 25x habría sido liquidada' },
+      run: { label: 'Durante', title: 'Cuánto falta para el stop, cuánto para el objetivo', text: 'Cerrar, cerrar la mitad o llevar el stop al punto de equilibrio.', alt: 'Tres operaciones de práctica abiertas en Luft: Bitcoin en corto con +142 $, Solana en corto con +25 $ y Ether en largo con −6 $, con stop, entrada y objetivo en el gráfico' },
+      after: { label: 'Después', title: 'Lo que trajo el precio, lo que se llevaron los costes', text: 'Doce horas en tres líneas.', alt: 'Luft después de la operación: el movimiento del precio trajo 151,70 $, los costes se llevaron 8,30 $, el resultado es +143,40 $, y el camino de la entrada a la salida está dibujado en el gráfico' },
+    },
   },
   desk: {
     numbers: 'es', dates: 'es', money: 'US${}', percent: '{}%',

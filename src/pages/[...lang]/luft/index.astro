@@ -5,6 +5,7 @@ import HitByHour from '../../../components/HitByHour.astro';
 import PageHead from '../../../components/PageHead.astro';
 import Shot from '../../../components/Shot.astro';
 import Desk from '../../../components/Desk.astro';
+import Tour from '../../../components/Tour.astro';
 import trade from '../../../assets/luft-trade.webp';
 import twins from '../../../assets/luft-twins.webp';
 import { at, langPaths, rich, words, type Lang } from '../../../i18n';
@@ -23,6 +24,11 @@ const { luft: t, ui } = words[lang];
   <section class="sec"><div class="wrap pair even creed">
     <h2>{t.chess}</h2>
     <div class="copy">{t.chessText.map((p) => <p>{p}</p>)}</div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="copy"><h2>{t.start}</h2><p>{t.startText}</p></div>
+    <div class="account"><Tour lang={lang} story="trade" /></div>
   </div></section>
 
   <section class="sec tint"><div class="wrap pair even">

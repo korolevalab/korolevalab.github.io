@@ -10,6 +10,8 @@ import keys from '../../../assets/gotha-connect.webp';
 import report from '../../../assets/gotha-report-part.webp';
 import review from '../../../assets/gotha-review.webp';
 import saved from '../../../assets/gotha-saved.webp';
+import world from '../../../assets/tour/world.webp';
+import worldPhone from '../../../assets/tour/world-phone.webp';
 import { at, langPaths, rich, to, words, type Lang } from '../../../i18n';
 import Base from '../../../layouts/Base.astro';
 import { breadcrumbs, software } from '../../../lib/schema';
@@ -36,7 +38,8 @@ const { gotha: t, ui } = words[lang];
   <section class="sec tint"><div class="wrap pair even">
     <div class="copy"><h2>{t.map}</h2>{t.mapText.map((p) => <p>{p}</p>)}</div>
     <ul class="asks">{t.questions.map((q) => <li>{q}</li>)}</ul>
-  </div></section>
+  </div>
+  <div class="wrap large"><Shot src={world} phone={worldPhone} alt={t.mapAlt} sizes="(max-width: 1240px) calc(100vw - 64px), 1176px" /></div></section>
 
   <section class="sec"><div class="wrap">
     <h2>{t.reads}</h2>
@@ -79,7 +82,8 @@ const { gotha: t, ui } = words[lang];
 
   <section class="sec"><div class="wrap pair even">
     {t.finds.map(([title, ...texts]) => <div class="copy"><h2>{title}</h2>{texts.map((p) => <p>{p}</p>)}</div>)}
-  </div></section>
+  </div>
+  <div class="wrap large"><Tour lang={lang} story="photo" /></div></section>
 
   <section class="sec tint"><div class="wrap pair even">
     {t.case.map(([title, ...texts]) => <div class="copy"><h2>{title}</h2>{texts.map((p) => <p>{p}</p>)}</div>)}

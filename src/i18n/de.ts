@@ -66,6 +66,7 @@ const de: Words = {
       'Dorthin will Gotha: Menschen, Firmen, Kapital und Besitz in jedem Land, in einem Bild, das sich neu zeichnet, wenn die Welt sich bewegt.',
       'Sie werden es befragen wie einen Analysten, der alles gelesen hat, und es wird mit Namen und mit Belegen antworten.',
     ],
+    mapAlt: 'Eine Satellitenkarte der Welt mit 14 Personen und Firmen und den Verbindungen zwischen ihnen: wer was leitet oder besitzt, wohin das Geld floss und wer zur Familie gehört',
     questions: ['Wer profitiert, wenn dieser Hafen verkauft wird?', 'Wer verließ den Vorstand einen Monat vor dem Zusammenbruch?', 'Welche drei Menschen verbinden diese beiden Familien?', 'Wer war schon einmal hier, mit einer anderen Firma?'],
     /** The third tour: one minister and what he left out. */
     left: 'Was in der Erklärung fehlt',
@@ -169,6 +170,14 @@ const de: Words = {
       yacht: { label: 'Yacht', title: 'Niemand gibt die Yacht an. Die Tochter postet von ihrem Deck', text: 'Sechs Häfen in neun Wochen und dieselbe Reling auf neun ihrer Fotos.', alt: 'Eine Karte des westlichen Mittelmeers mit der Route der Yacht Bruma Clara von Antibes über Portofino, Porto Cervo, Capri und Palma nach Ibiza' },
       scheme: { label: 'Geld', title: 'Das Ministerium bezahlt drei Straßen. Die Familie bekommt die Villa', text: 'Ein Bieter, kein Bagger und ein Schwager in der Mitte.', alt: 'Der Weg des Geldes: 480 Millionen Euro vom Ministerium an Nortavia Obras, 83 Millionen weiter an Corvantes Holding und von dort eine Villa, eine Yacht und ein Jet' },
       accounts: { label: 'Konten', title: 'Ein Hund auf TikTok verrät die Aussicht', text: 'Drei stille Konten, jedes mit dem Grund, warum es seines ist.', alt: 'Baltasar Ondarreta zwischen vier Konten: dem offiziellen und drei, die er nicht erwähnt, jedes mit der Spur, die zu ihm führt' },
+    },
+  },
+  photo: {
+    name: 'Ein Foto, drei Antworten', label: 'Ein Foto, Schritt für Schritt',
+    steps: {
+      snap: { label: 'Datei', title: 'Am Schreibtisch in Lissabon, sagt die Bildunterschrift. In Antibes, sagt die Datei', text: 'Tag, Minute, Kamera und Ort steckten noch darin.', alt: 'Ein Hafen voller Jachten von oben mit der Bildunterschrift „Monday. Buried in work at my desk in Lisbon“, daneben die Angaben der Datei: Antibes, 8. Juni 2026, 10:42 Uhr, eine Drohne. Eine Linie von 1.462 km verbindet Lissabon mit Antibes' },
+      match: { label: 'Ort', title: 'Ein rundes Gebäude, vier Jachten und ein Steg stimmen überein', text: 'Foto und Karte, Punkt für Punkt.', alt: 'Das Foto neben einem Luftbild von Port Vauban in Antibes, auf beiden sind dieselben vier Punkte nummeriert' },
+      sun: { label: 'Sonne', title: 'Wo die Datei schweigt, spricht der Schatten', text: 'In dieser Minute stand die Sonne nur entlang des hellen Rings so hoch.', alt: 'Eine Satellitenkarte der Welt mit einem hellen Ring, der durch Antibes verläuft: die Orte, an denen die Sonne am 8. Juni 2026 um 08:42 Uhr Weltzeit 50 Grad hoch stand' },
     },
   },
   accounts: {
@@ -298,6 +307,8 @@ const de: Words = {
       'Man muss sie ihm früh verschaffen, solange sie noch überflüssig wirkt.',
       'Im Handelssaal ist das die Arbeit des Risk Desks. Er fragt, was niemand gefragt werden will, und verkleinert die Position, wenn die Antwort schlecht ist. Zu Hause blieb dieser Stuhl leer. Diesen Platz übernimmt Luft.',
     ],
+    start: 'Beginnen Sie mit dem Verlust',
+    startText: 'Eine Börse fragt, wie viel Sie kaufen wollen. Luft fragt, wie viel Sie verlieren können, und rechnet von dort zurück. Mit Live-Kursen und Übungsgeld.',
     mind: 'Ein zweiter Kopf am Desk',
     mindText: [
       'Dorthin will Luft: jeder Chart, jede Prognose und jeder Trade an einem Ort, und daneben ein Kopf, der nie müde wird, Ihre Regeln und Ihre schlechtesten Stunden kennt und sich vor der Order zu Wort meldet.',
@@ -313,7 +324,7 @@ const de: Words = {
     no: 'Jemand muss Nein sagen',
     noText: 'Das Tagesverlustlimit, der Trailing Drawdown Ihrer Prop-Firma, Gebühren, Slippage, ein Zinsentscheid in elf Minuten. Luft behält alles zugleich im Blick und nennt Ihnen eine Zahl: die größte Position, die Sie sich noch leisten können. An manchen Tagen ist sie null.',
     noFacts: [['Es sagt Nein', 'Stop im Rauschen, Limit fast aufgebraucht, zu viele Verluste in Folge'], ['Es sagt: kleiner', 'Die Größe, die jede Regel einhält, und die Regel, die entscheidet']],
-    noAlt: 'Luft mit einem Fünf-Minuten-Chart von Bitcoin, der prognostizierten Spanne rechts von der letzten Kerze, einem Stop, einem Ziel und dem Orderticket mit der größten erlaubten Position',
+    noAlt: 'Luft mit einem Bitcoin-Chart und der Order daneben: 600 $ waren gewünscht, die Regeln erlauben 250 $, und ein gelber Hinweis sagt, dass Gebühren und Slippage 44 % des Stop-Abstands kosten',
     twins: 'Lernen Sie tausend andere Versionen von sich kennen',
     twinsText: [
       'Alle tausend handeln dieselben Märkte, dieselbe Richtung, dieselben Größen, zu denselben Uhrzeiten, nur an anderen Tagen. Luft lässt sie alle durchspielen und zeigt, wo Sie unter ihnen stehen. Von dort sieht ein guter Monat anders aus.',
@@ -344,6 +355,15 @@ const de: Words = {
       ['Keine Beratung', 'Eine Prognose kann falsch sein, und vergangene Stunden versprechen nichts über künftige. Nichts hier ist eine Empfehlung zum Kauf oder Verkauf.'],
     ],
     ask: 'Woran scheitert es meistens?', demo: 'Noch eine Stunde',
+  },
+  trade: {
+    name: 'Vom Plan zum Ergebnis', label: 'Luft, Moment für Moment', file: 'Die nächste Stunde',
+    steps: {
+      plan: { label: 'Vorher', title: 'Sie nennen den Verlust. Luft nennt die Größe', text: 'Stop, Ziel und Kosten folgen daraus, und beide Linien im Chart zeigen das Geld.', alt: 'Luft vor einem Trade in Bitcoin: höchstens 100 $ Verlust, daraus die Größe, der Stop bei −100 $, das Ziel bei +177 $ und die Kosten' },
+      lever: { label: 'Hebel', title: 'Mit 25x hätten 56 Tage des letzten Jahres ihn zwangsweise beendet', text: 'Jedes rote Feld ist einer davon.', alt: 'Ein Kalender des letzten Jahres mit 56 roten Tagen, an denen eine Bitcoin-Position mit Hebel 25x liquidiert worden wäre' },
+      run: { label: 'Währenddessen', title: 'Wie weit bis zum Stop, wie weit bis zum Ziel', text: 'Schließen, halb schließen oder den Stop auf Break-even setzen.', alt: 'Drei offene Übungstrades in Luft: Bitcoin short mit +142 $, Solana short mit +25 $ und Ether long mit −6 $, dazu Stop, Einstieg und Ziel im Chart' },
+      after: { label: 'Danach', title: 'Was der Kurs brachte, was die Kosten nahmen', text: 'Zwölf Stunden in drei Zeilen.', alt: 'Luft nach dem Trade: Die Kursbewegung brachte 151,70 $, die Kosten nahmen 8,30 $, das Ergebnis ist +143,40 $, und der Weg vom Einstieg zum Ausstieg ist im Chart eingezeichnet' },
+    },
   },
   desk: {
     numbers: 'de', dates: 'de', money: '{}\u00a0$', percent: '{}\u00a0%',

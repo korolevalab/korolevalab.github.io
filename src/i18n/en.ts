@@ -66,6 +66,7 @@ const en = {
       'That is where Gotha is going: people, companies, capital and property in every country, in a picture that redraws itself as the world moves.',
       'You will question it the way you would question an analyst who has read everything, and it will answer with names and with proof.',
     ],
+    mapAlt: 'A satellite map of the world with 14 people and companies and the ties between them: who runs or owns what, where the money went, and who is family',
     questions: ['Who profits if this port is sold?', 'Who left the board a month before the collapse?', 'Which three people connect these two families?', 'Who has been here before, under another company?'],
     /** The third tour: one minister and what he left out. */
     left: 'What a declaration leaves out',
@@ -173,6 +174,14 @@ const en = {
       accounts: { label: 'Accounts', title: 'A dog on TikTok gives away the view', text: 'Three quiet accounts, each with the reason why it is his.', alt: 'Baltasar Ondarreta in the middle of four accounts: the official one, and three he does not mention, each with the clue that ties it to him' },
     },
   },
+  photo: {
+    name: 'One photo, three answers', label: 'One photo, step by step',
+    steps: {
+      snap: { label: 'File', title: 'At her desk in Lisbon, says the caption. In Antibes, says the file', text: 'The day, the minute, the camera and the place were still inside.', alt: 'A harbour full of yachts from above with the caption “Monday. Buried in work at my desk in Lisbon”, and beside it what the file says: Antibes, 8 June 2026, 10:42, a drone. A line of 1,462 km ties Lisbon to Antibes' },
+      match: { label: 'Place', title: 'A round building, four yachts and a pontoon agree', text: 'The photo and the map, point by point.', alt: 'The photo beside an aerial picture of Port Vauban in Antibes, with the same four points numbered on both' },
+      sun: { label: 'Sun', title: 'Where the file is silent, the shadow speaks', text: 'At that minute the sun stood that high only along the bright ring.', alt: 'A satellite map of the world with a bright ring that runs through Antibes: the places where the sun stood 50 degrees high on 8 June 2026 at 08:42 world time' },
+    },
+  },
   accounts: {
     name: 'One account, four questions', label: 'One account, step by step', file: 'The button for your browser',
     steps: {
@@ -217,6 +226,8 @@ const en = {
       'It has to be made early, while it still looks unnecessary.',
       'On a trading floor that is the work of the risk desk. It asks what nobody wants to be asked, and it takes the size down when the answer is bad. A trader at home has had an empty chair there. Luft takes the seat.',
     ],
+    start: 'Start with the loss',
+    startText: 'An exchange asks how much you want to buy. Luft asks how much you can stand to lose, and works back from there. Live prices, practice money.',
     mind: 'A second mind at the desk',
     mindText: [
       'That is where Luft is going: every chart, forecast and trade in one place, and beside them a mind that never tires, knows your rules and your worst hours, and speaks up before the order.',
@@ -232,7 +243,7 @@ const en = {
     no: 'Someone has to say no',
     noText: 'The daily loss limit, the trailing drawdown of your prop firm, fees, slippage, a rate decision in eleven minutes. Luft holds all of it at once and gives you one number: the largest size you can still afford. Some days the number is zero.',
     noFacts: [['It says no', 'Stop inside the noise, limit nearly used up, too many losses in a row'], ['It says smaller', 'The size that keeps to every rule, with the rule that decides']] as Pairs,
-    noAlt: 'Luft with a five-minute Bitcoin chart, the forecast range to the right of the last candle, a stop, a target, and the ticket with the largest size allowed',
+    noAlt: 'Luft with a Bitcoin chart and the order beside it: $600 was asked for, the rules allow $250, and a yellow note says that fees and slippage take 44% of the stop distance',
     twins: 'Meet a thousand other versions of you',
     twinsText: [
       'They trade the same markets, the same sides, the same sizes, at the same hours, on other days. Luft lets them all play out and shows where you stand among them. A good month looks different from there.',
@@ -263,6 +274,15 @@ const en = {
       ['No advice', 'A forecast can be wrong, and past hours do not promise future ones. Nothing here is advice to buy or sell.'],
     ] as Pairs,
     ask: 'Where does it usually go wrong?', demo: 'Face another hour',
+  },
+  trade: {
+    name: 'From the plan to the result', label: 'Luft, moment by moment', file: 'Face the next hour',
+    steps: {
+      plan: { label: 'Before', title: 'You name the loss. Luft names the size', text: 'Stop, target and costs follow from it, and both lines on the chart carry the money.', alt: 'Luft before a trade in Bitcoin: $100 at most to lose, and from it the size, the stop at −$100, the target at +$177 and the costs' },
+      lever: { label: 'Leverage', title: 'With 25x, 56 days of the last year would have ended it by force', text: 'Every red square is one of them.', alt: 'A calendar of the last year with 56 red days on which a Bitcoin position with 25x leverage would have been liquidated' },
+      run: { label: 'During', title: 'How far to the stop, how far to the target', text: 'Close it, close half, or move the stop to break-even.', alt: 'Three open practice trades in Luft: Bitcoin short at +$142, Solana short at +$25 and Ether long at −$6, with stop, entry and target on the chart' },
+      after: { label: 'After', title: 'What the price brought, what the costs took', text: 'Twelve hours in three lines.', alt: 'Luft after the trade: the price move brought $151.70, the costs took $8.30, the result is +$143.40, and the way from entry to exit is drawn on the chart' },
+    },
   },
   /** The practice desk on /luft/. It goes to the browser as data, so it holds plain strings only. */
   desk: {

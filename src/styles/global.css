@@ -73,6 +73,7 @@ nav.main a { white-space: nowrap; }
 /* sections */
 .sec { padding: 96px 0; }
 .sec + .sec:not(.tint) { padding-top: 0; }
+.wrap + .wrap.large { margin-top: 48px; }
 .sec.tint + .sec:not(.tint) { padding-top: 96px; }
 .tint { background: var(--tint); border: solid var(--line); border-width: 1px 0; }
 .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 72px; align-items: start; }

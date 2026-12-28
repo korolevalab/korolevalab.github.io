@@ -1,5 +1,5 @@
 ---
-/** One story in the real program, step by step: the case at the top of /gotha/, one account, or what one minister left out. The screens are made by python/gotha_tour.py and python/gotha_finds.py. */
+/** One story in the real program, step by step: the case at the top of /gotha/, one account, what one minister left out, one photo, or a trade in Luft on /luft/. The screens are made by python/gotha_tour.py, python/gotha_finds.py and python/luft_tour.py. */
 import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
 import focus from '../data/tour.json';
@@ -7,17 +7,21 @@ import { to, words, type Lang } from '../i18n';
 
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/tour/*.webp', { eager: true });
 const file = (name: string) => files[`../assets/tour/${name}.webp`].default;
-const { lang, story = 'case' } = Astro.props as { lang: Lang; story?: 'case' | 'account' | 'finds' };
-const { tour, accounts, finds } = words[lang];
+const { lang, story = 'case' } = Astro.props as { lang: Lang; story?: 'case' | 'account' | 'finds' | 'photo' | 'trade' };
+const { tour, accounts, finds, photo, trade } = words[lang];
 const first = story === 'case', account = story === 'account';
-const t = { case: tour, account: accounts, finds }[story];
+const t = { case: tour, account: accounts, finds, photo, trade }[story];
 const end = 'file' in t ? t.file : tour.demo;
-const steps = story === 'finds'
+const steps = story === 'photo'
+  ? (['snap', 'match', 'sun'] as const).map((name) => ({ name, ...photo.steps[name] }))
+  : story === 'trade'
+  ? (['plan', 'lever', 'run', 'after'] as const).map((name) => ({ name, ...trade.steps[name] }))
+  : story === 'finds'
   ? (['house', 'jet', 'yacht', 'scheme', 'accounts'] as const).map((name) => ({ name, ...finds.steps[name] }))
   : account
   ? (['who', 'owner', 'past', 'letter'] as const).map((name) => ({ name, ...accounts.steps[name] }))
   : (['ask', 'dig', 'connect', 'suspect', 'prove'] as const).map((name) => ({ name, ...tour.steps[name] }));
-const last = account ? { href: '#browser' } : to(lang, first ? '/gotha/demo/reports/8/' : '/gotha/demo/');
+const last = account ? { href: '#browser' } : story === 'trade' ? { href: '#try' } : to(lang, first ? '/gotha/demo/reports/8/' : '/gotha/demo/');
 const srcset = async (src: ImageMetadata, widths: number[], format: 'avif' | 'webp') =>
   (await Promise.all(widths.map(async (w) => `${(await getImage({ src, width: w, format, quality: 70 })).src} ${w}w`))).join(', ');
 const shots = await Promise.all(steps.map(async ({ name }) => {
@@ -28,7 +32,7 @@ const shots = await Promise.all(steps.map(async ({ name }) => {
 const sizes = '(max-width: 1240px) calc(100vw - 64px), 1176px';
 const place = (name: string) => { const f = (focus as Record<string, number[]>)[name]; return f && `left:${f[0]}%;top:${f[1]}%;width:${f[2]}%;height:${f[3]}%`; };
 ---
-<div class="screen tour" id={{ case: 'try', account: 'account', finds: 'finds' }[story]} data-tour>
+<div class="screen tour" id={first ? 'try' : story} data-tour>
   <div class="screen-bar">
     <span class="app">{t.name}</span>
     <div class="steps" role="tablist" aria-label={t.label}>
