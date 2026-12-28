@@ -28,6 +28,11 @@ const { gotha: t, ui } = words[lang];
     <div class="copy">{t.almanachText.map((p) => <p>{p}</p>)}</div>
   </div></section>
 
+  <section class="sec"><div class="wrap">
+    <div class="copy"><h2>{t.left}</h2><p>{t.leftText}</p></div>
+    <div class="account"><Tour lang={lang} story="finds" /></div>
+  </div></section>
+
   <section class="sec tint"><div class="wrap pair even">
     <div class="copy"><h2>{t.map}</h2>{t.mapText.map((p) => <p>{p}</p>)}</div>
     <ul class="asks">{t.questions.map((q) => <li>{q}</li>)}</ul>
@@ -57,13 +62,13 @@ const { gotha: t, ui } = words[lang];
 
   <section class="sec"><div class="wrap">
     <div class="copy"><h2>{t.trail}</h2><p>{t.trailText}</p></div>
-    <div class="account"><Tour lang={lang} account /></div>
+    <div class="account"><Tour lang={lang} story="account" /></div>
   </div></section>
 
   <section class="sec tint" id="browser"><div class="wrap">
     <div class="pair">
       <div class="copy"><h2>{t.browser}</h2>{t.browserText.map((p) => <p>{p}</p>)}</div>
-      <Shot src={button} alt={t.browserAlt}>{t.browserNote}</Shot>
+      <Shot src={button} alt={t.browserAlt} />
     </div>
     <div class="pair flip after">
       <div class="copy"><h2>{t.saved}</h2>{t.savedText.map((p) => <p>{p}</p>)}</div>

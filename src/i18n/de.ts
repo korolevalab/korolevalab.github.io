@@ -67,6 +67,9 @@ const de: Words = {
       'Sie werden es befragen wie einen Analysten, der alles gelesen hat, und es wird mit Namen und mit Belegen antworten.',
     ],
     questions: ['Wer profitiert, wenn dieser Hafen verkauft wird?', 'Wer verließ den Vorstand einen Monat vor dem Zusammenbruch?', 'Welche drei Menschen verbinden diese beiden Familien?', 'Wer war schon einmal hier, mit einer anderen Firma?'],
+    /** The third tour: one minister and what he left out. */
+    left: 'Was in der Erklärung fehlt',
+    leftText: 'Eine Wohnung und ein Gehalt, sagt das Papier. Eine Villa, ein Jet, eine Yacht und drei stille Konten, sagen die Register. Folgen Sie einem Vizeminister vom öffentlichen Geld bis zum Pool.',
     reads: 'Die Welt führt Akten. Gotha liest sie',
     records: [
       ['Macht', 'Wer führt, wem es gehört und wer sonst noch am Tisch sitzt. Handelsregister aus 20 Ländern und Gebieten und der weltweite LEI-Index.'],
@@ -93,8 +96,7 @@ const de: Words = {
       'X, LinkedIn, Instagram und Facebook zeigen die meisten Seiten nur Menschen, die angemeldet sind, und weisen Programme ab. Sie können sie lesen. Deshalb übergibt ein Knopf in Ihrem Browser die geöffnete Seite an Gotha.',
       'Gotha bewahrt ein Bild der Seite auf, ihren Text, ihre Adresse, die Uhrzeit und eine Prüfsumme. Die Wörter, die Sie markiert haben, kommen als Zitat mit.',
     ],
-    browserAlt: 'Der Browser-Knopf von Gotha neben einem erfundenen Beitrag: der markierte Satz, eine Notiz und der Knopf zum Speichern der Seite',
-    browserNote: 'Die Menschen, der Beitrag und die Seite sind erfunden. Das Fenster des Knopfes ist das echte.',
+    browserAlt: 'Der Browser-Knopf von Gotha neben einem Beitrag: der markierte Satz, eine Notiz und der Knopf zum Speichern der Seite',
     saved: 'Dann sagen Sie, zu wem die Seite gehört',
     savedText: [
       'Gotha kennt das Konto aus Ihrem Eintrag und schlägt die Person vor. Die Nummern und Adressen auf der Seite warten auf Ihr Häkchen, denn eine Seite zeigt auch andere Menschen.',
@@ -157,6 +159,16 @@ const de: Words = {
       connect: { label: 'Verbinden', title: 'Der externe Investor gehört zum Teil der Gründerin selbst', text: 'Sie saß auf beiden Seiten des Tisches.', alt: 'Das Netzwerk um Elena Márquez: Sie ist mit Solar Altiplano und mit Lumbre Capital verbunden, und Lumbre Capital mit Solar Altiplano' },
       suspect: { label: 'Zweifeln', title: 'Zwei Domains, nur ein Zeichen entfernt, können E-Mails empfangen', text: 'Die nächste Rechnung kommt vielleicht nicht von der Firma.', alt: 'Die Sicherheitsseite von Solar Altiplano mit drei Domains, die der eigenen ähneln; zwei davon können E-Mails empfangen' },
       prove: { label: 'Belegen', title: 'Vierzehn Fakten, sieben Quellen, für jeden eine Nummer', text: 'Ein Satz ohne Beleg bleibt nicht stehen.', alt: 'Das Ende des Berichts: Befunde mit ihren Nummern und die Liste der sieben Quellen dahinter' },
+    },
+  },
+  finds: {
+    name: 'Ein Vizeminister, fünf Funde', label: 'Ein Vizeminister, Fund für Fund',
+    steps: {
+      house: { label: 'Villa', title: 'Die Villa gehört einer Firma, die Firma einer Holding, die Holding seiner Tochter', text: 'Sie ist 21 und studiert. Das Grundbuch nennt den ersten Namen, die Offshore-Papiere den zweiten.', alt: 'Ein Luftbild einer Villa am Meer in Antibes mit markiertem Grundstück, gekauft für 18,4 Millionen Euro, daneben die Eigentümer der Reihe nach: Altabruma Invest, Corvantes Holding, Inés Ondarreta und ihr Vater Baltasar Ondarreta' },
+      jet: { label: 'Jet', title: 'Auf dem Papier gehört der Jet der Holding. An Bord ist er', text: 'Vierzehn von siebzehn Reisen. Eine begann am Morgen nach einer Vertragsunterschrift.', alt: 'Eine Karte mit den Flügen einer Gulfstream G550 zwischen Lissabon, New York, London, Genf, Nizza, Dubai und Malé' },
+      yacht: { label: 'Yacht', title: 'Niemand gibt die Yacht an. Die Tochter postet von ihrem Deck', text: 'Sechs Häfen in neun Wochen und dieselbe Reling auf neun ihrer Fotos.', alt: 'Eine Karte des westlichen Mittelmeers mit der Route der Yacht Bruma Clara von Antibes über Portofino, Porto Cervo, Capri und Palma nach Ibiza' },
+      scheme: { label: 'Geld', title: 'Das Ministerium bezahlt drei Straßen. Die Familie bekommt die Villa', text: 'Ein Bieter, kein Bagger und ein Schwager in der Mitte.', alt: 'Der Weg des Geldes: 480 Millionen Euro vom Ministerium an Nortavia Obras, 83 Millionen weiter an Corvantes Holding und von dort eine Villa, eine Yacht und ein Jet' },
+      accounts: { label: 'Konten', title: 'Ein Hund auf TikTok verrät die Aussicht', text: 'Drei stille Konten, jedes mit dem Grund, warum es seines ist.', alt: 'Baltasar Ondarreta zwischen vier Konten: dem offiziellen und drei, die er nicht erwähnt, jedes mit der Spur, die zu ihm führt' },
     },
   },
   accounts: {

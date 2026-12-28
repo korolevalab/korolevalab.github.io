@@ -67,6 +67,9 @@ const pt: Words = {
       'Você vai perguntar a ele como perguntaria a um analista que leu tudo, e ele vai responder com nomes e com provas.',
     ],
     questions: ['Quem lucra se este porto for vendido?', 'Quem deixou o conselho um mês antes do colapso?', 'Quais três pessoas ligam essas duas famílias?', 'Quem já passou por aqui, com outra empresa?'],
+    /** The third tour: one minister and what he left out. */
+    left: 'O que uma declaração deixa de fora',
+    leftText: 'Um apartamento e um salário, diz o papel. Uma mansão, um jato, um iate e três contas discretas, dizem os registros. Siga um vice-ministro do dinheiro público até a piscina.',
     reads: 'O mundo guarda registros. O Gotha os lê',
     records: [
       ['Poder', 'Quem dirige, quem é dono e quem mais se senta à mesa. Registros de empresas de 20 países e territórios, e o índice LEI mundial.'],
@@ -93,8 +96,7 @@ const pt: Words = {
       'X, LinkedIn, Instagram e Facebook reservam quase todas as páginas a quem está conectado e barram os programas. Você consegue ler. Por isso, um botão no seu navegador entrega ao Gotha a página que está aberta.',
       'O Gotha guarda uma imagem da página, as palavras, o endereço, a hora e um código hash. As palavras que você marcou vêm junto como citação.',
     ],
-    browserAlt: 'O botão do Gotha no navegador ao lado de uma postagem inventada: a frase marcada, uma nota e o botão para salvar a página',
-    browserNote: 'As pessoas, a postagem e a página são inventadas. A janela do botão é a verdadeira.',
+    browserAlt: 'O botão do Gotha no navegador ao lado de uma postagem: a frase marcada, uma nota e o botão para salvar a página',
     saved: 'Depois você diz de quem é a página',
     savedText: [
       'O Gotha conhece a conta pela sua ficha e sugere a pessoa. Os telefones e endereços da página esperam a sua marca, porque uma página também mostra outras pessoas.',
@@ -157,6 +159,16 @@ const pt: Words = {
       connect: { label: 'Conectar', title: 'O investidor externo pertence, em parte, à própria fundadora', text: 'Ela estava dos dois lados da mesa.', alt: 'A rede em torno de Elena Márquez: ela está ligada à Solar Altiplano e à Lumbre Capital, e a Lumbre Capital está ligada à Solar Altiplano' },
       suspect: { label: 'Duvidar', title: 'Dois domínios, a um caractere de distância, podem receber e-mails', text: 'A próxima fatura pode não vir da empresa.', alt: 'A página de segurança da Solar Altiplano com três domínios parecidos com o dela, dois deles capazes de receber e-mails' },
       prove: { label: 'Provar', title: 'Catorze fatos, sete fontes, um número para cada um', text: 'Uma frase sem prova não fica.', alt: 'O fim do relatório: os achados com seus números e a lista das sete fontes por trás deles' },
+    },
+  },
+  finds: {
+    name: 'Um vice-ministro, cinco achados', label: 'Um vice-ministro, achado por achado',
+    steps: {
+      house: { label: 'Mansão', title: 'A mansão é de uma empresa, a empresa é de uma holding, a holding é da filha dele', text: 'Ela tem 21 anos e é estudante. O registro de imóveis dá o primeiro nome; os papéis offshore, o segundo.', alt: 'Uma foto aérea de uma mansão à beira-mar em Antibes, com o terreno marcado, comprada por 18,4 milhões de euros e, ao lado, os donos um após o outro: Altabruma Invest, Corvantes Holding, Inés Ondarreta e o pai, Baltasar Ondarreta' },
+      jet: { label: 'Jato', title: 'No papel, o jato é da holding. A bordo está ele', text: 'Quatorze de dezessete viagens. Uma delas saiu na manhã seguinte à assinatura de um contrato.', alt: 'Um mapa com os voos de um Gulfstream G550 entre Lisboa, Nova York, Londres, Genebra, Nice, Dubai e Malé' },
+      yacht: { label: 'Iate', title: 'Ninguém declara o iate. A filha posta do convés', text: 'Seis portos em nove semanas, e o mesmo guarda-corpo em nove fotos dela.', alt: 'Um mapa do Mediterrâneo ocidental com a rota do iate Bruma Clara de Antibes, por Portofino, Porto Cervo, Capri e Palma, até Ibiza' },
+      scheme: { label: 'Dinheiro', title: 'O ministério paga três estradas. A família fica com a mansão', text: 'Um só concorrente, nenhuma escavadeira e um cunhado no meio.', alt: 'O caminho do dinheiro: 480 milhões de euros do ministério para a Nortavia Obras, 83 milhões para a Corvantes Holding e, dali, uma mansão, um iate e um jato' },
+      accounts: { label: 'Contas', title: 'Um cachorro no TikTok entrega a vista', text: 'Três contas discretas, cada uma com o motivo de ser dele.', alt: 'Baltasar Ondarreta no meio de quatro contas: a oficial e três que ele não menciona, cada uma com a pista que a liga a ele' },
     },
   },
   accounts: {

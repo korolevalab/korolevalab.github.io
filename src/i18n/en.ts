@@ -67,6 +67,9 @@ const en = {
       'You will question it the way you would question an analyst who has read everything, and it will answer with names and with proof.',
     ],
     questions: ['Who profits if this port is sold?', 'Who left the board a month before the collapse?', 'Which three people connect these two families?', 'Who has been here before, under another company?'],
+    /** The third tour: one minister and what he left out. */
+    left: 'What a declaration leaves out',
+    leftText: 'One flat and a salary, says the paper. A villa, a jet, a yacht and three quiet accounts, say the records. Follow one deputy minister from the public money to the pool.',
     reads: 'The world keeps records. Gotha reads them',
     records: [
       ['Power', 'Who runs it, who owns it and who else sits at the table. Company registries of 20 countries and territories, and the global LEI index.'],
@@ -94,8 +97,7 @@ const en = {
       'X, LinkedIn, Instagram and Facebook keep most of their pages for people who are signed in, and turn programs away. You can read them. So one button in your browser hands the page you have open to Gotha.',
       'It keeps a picture of the page, its words, its address, the time and a checksum. The words you have marked come along as a quote.',
     ],
-    browserAlt: 'The browser button of Gotha beside an invented post: the marked sentence, a note and the button Save this page',
-    browserNote: 'The people, the post and the page are invented. The window of the button is the real one.',
+    browserAlt: 'The browser button of Gotha beside a post: the marked sentence, a note and the button Save this page',
     saved: 'Then you say whose page it is',
     savedText: [
       'Gotha knows the account from your record and proposes the person. The numbers and addresses on the page wait for your tick, because a page shows other people too.',
@@ -159,6 +161,16 @@ const en = {
       connect: { label: 'Connect', title: 'Its outside investor is partly owned by its own founder', text: 'She sat on both sides of the table.', alt: 'The network around Elena Márquez: she is tied to Solar Altiplano and to Lumbre Capital, and Lumbre Capital is tied to Solar Altiplano' },
       suspect: { label: 'Suspect', title: 'Two domains, one character away, can receive mail', text: 'The next invoice may not come from the company.', alt: 'The security page of Solar Altiplano with three domains that look like its own, two of them able to receive mail' },
       prove: { label: 'Prove', title: 'Fourteen facts, seven sources, one number for each', text: 'A sentence without proof does not stay.', alt: 'The end of the report: findings with their numbers, and the list of seven sources behind them' },
+    },
+  },
+  finds: {
+    name: 'One minister, five finds', label: 'One minister, find by find',
+    steps: {
+      house: { label: 'Villa', title: 'The villa belongs to a company, the company to a holding, the holding to his daughter', text: 'She is 21 and a student. The land register gives the first name, the offshore papers the second.', alt: 'An aerial photo of a villa by the sea in Antibes with its plot marked, bought for €18.4 million, and beside it the owners one after another: Altabruma Invest, Corvantes Holding, Inés Ondarreta and her father Baltasar Ondarreta' },
+      jet: { label: 'Jet', title: 'On paper the jet is the holding’s. On board it is him', text: 'Fourteen of seventeen trips. One of them left the morning after a contract was signed.', alt: 'A map with the flights of a Gulfstream G550 between Lisbon, New York, London, Geneva, Nice, Dubai and Malé' },
+      yacht: { label: 'Yacht', title: 'Nobody declares the yacht. The daughter posts from its deck', text: 'Six ports in nine weeks, and the same rail in nine of her photos.', alt: 'A map of the western Mediterranean with the route of the yacht Bruma Clara from Antibes by Portofino, Porto Cervo, Capri and Palma to Ibiza' },
+      scheme: { label: 'Money', title: 'The ministry pays for three roads. The family gets the villa', text: 'One bidder, no diggers, and a brother-in-law in the middle.', alt: 'The way of the money: €480 million from the ministry to Nortavia Obras, €83 million on to Corvantes Holding, and from there a villa, a yacht and a jet' },
+      accounts: { label: 'Accounts', title: 'A dog on TikTok gives away the view', text: 'Three quiet accounts, each with the reason why it is his.', alt: 'Baltasar Ondarreta in the middle of four accounts: the official one, and three he does not mention, each with the clue that ties it to him' },
     },
   },
   accounts: {

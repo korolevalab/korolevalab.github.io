@@ -69,6 +69,7 @@ A person who opens an English address from outside is led to the language of the
 | The copy of Gotha in `/gotha/demo/` | `public/gotha/demo`, written by `python/gotha_demo.py` from a running Gotha that holds invented records only |
 | The bar, the messages and the search in that copy | `python/gotha_demo_files` |
 | Pictures of the case and of the account on `/gotha/` and of the network on the home page | `src/assets/tour`, `src/data/tour.json` and `src/assets/home/gotha.webp`, written by `python/gotha_tour.py` from the same Gotha |
+| Pictures of the third tour on `/gotha/`: villa, jet, yacht, money, accounts | `src/assets/tour`, written by `python/gotha_finds.py` with the menu and the maps of a running Gotha; the maps are real, and their sources stay named on the pictures |
 | Pictures of the search box, the browser button, the saved page and the keys on `/gotha/` | `src/assets/gotha-box.webp`, `gotha-button.webp`, `gotha-saved.webp` and `gotha-connect.webp`, written by `python/gotha_button.py` from the same Gotha and the folder of its extension |
 | Charts of the post on the deflated Sharpe ratio | `npm run data` |
 | Numbers of the posts on trading hours and RSI | `src/generated/best-hours.json` and `rsi.json`, written by `python/best_hours.py` and `python/rsi.py` from a checkout of Luft |
