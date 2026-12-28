@@ -46,7 +46,7 @@ timeframe. The rest stands under [Keyboard shortcuts](/luft/help/keyboard/).
 
 ## Read the cone: how far can the price get?
 
-Nobody can tell you whether Bitcoin is higher in an hour. How *far* it is likely to move, up or down, can be estimated quite well, because calm hours follow calm
+How *far* Bitcoin is likely to move in the next hour, up or down, can be estimated quite well, because calm hours follow calm
 hours and wild ones follow wild ones. The cone draws that estimate.
 
 <Marked name="luft-cone" alt="A five-minute chart of Bitcoin in Luft with the forecast cone in three shades to the right of the last candle" />
@@ -64,10 +64,9 @@ A wide cone asks for a wider stop and a smaller size. More about it: [How to rea
 
 Open **Rules** and do this while no trade is open. It takes two minutes, and it is the part of the program that saves the most money.
 
-<Marked name="luft-rules" alt="The page Rules of Luft with three numbered parts: one trade, the day and the account" items={[
+<Marked name="luft-rules" alt="The page Rules of Luft with two numbered parts: one trade and the day" items={[
   '<b>One trade.</b> The most it may lose, and how likely noise may be to take the stop.',
   '<b>The day.</b> The loss at which you stop, the number of trades, and a pause after losses in a row.',
-  '<b>The account.</b> The balance and the kind of drawdown it is judged by.',
 ]} />
 
 A common choice is to risk 0.5% of the account on a trade and to stop for the day after three full losses. With $50,000 that is $250 and $750, the numbers in the picture. Then
@@ -138,7 +137,7 @@ Press **Compare** in the box above the button. Luft shows the same position with
   '<b>The last year,</b> one square for a day. On the red ones a long position that began with the day would have been closed by force.',
 ]} />
 
-With 25x there were 56 such days in a year, more than one a week. Your stop is supposed to act before that. It does so as long as the price moves through it and does not jump over it. So use leverage to keep less money
+With 25x there were 56 such days in a year, more than one a week. Your stop is there to act first. So use leverage to keep less money
 at the exchange, and let the stop decide the size. Whoever does it the other way round, and picks 25x because it fits the deposit, has let the exchange choose the size.
 
 ## While the trade is open, three buttons are enough
@@ -221,8 +220,7 @@ tested.
 
 **2. Test it on the open part.** The older part of the history is for trying things out. The result comes after fees and slippage, and right beside it stands what luck would have made of the same rule.
 
-<Marked name="luft-test" alt="The result of a test in Luft: verdict, average trade, number of trades, costs, and the comparison with 300 copies at other times" items={[
-  '<b>The verdict</b> in one line. Here: better than luck in the open part, a reason to go on and not yet a proof.',
+<Marked name="luft-test" alt="The result of a test in Luft: average trade, number of trades, costs, and the comparison with 300 copies at other times" items={[
   '<b>The numbers.</b> 385 trades, on average +0.10 R after costs, 4 losses in a row at worst.',
   '<b>Could that be luck?</b> The same signals were moved to other times, 300 times over. None of the copies did as well.',
 ]} />
@@ -274,7 +272,7 @@ Between 0.25% and 1% of the account is common. The better test is the day: multi
 
 ### Can I use it with my own account?
 
-Yes. Luft reads an account at Binance or in NinjaTrader 8 and applies its warnings and its journal to your real trades. The orders themselves stay in your platform.
+Yes. Luft reads an account at Binance or in NinjaTrader 8 and applies its warnings and its journal to your real trades.
 
 ### Where do I find the rest?
 

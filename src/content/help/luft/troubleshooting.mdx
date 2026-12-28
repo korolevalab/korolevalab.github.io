@@ -11,7 +11,7 @@ related: [mac-app, prices, backups]
 | What you see | What it means |
 |---|---|
 | "Luft did not understand" in the lab | The words in quotation marks are left out of the strategy. Say it another way, or add the condition as a block |
-| A strategy never signals in practice | Its rules may be rare: compare with the number of trades in the test. Signals are found only while Luft is running |
+| A strategy never signals in practice | Its rules may be rare: compare with the number of trades in the test. Keep Luft running: signals are found while it runs |
 | "Delayed prices" beside the name | The market has no live source. For CME futures, connect NinjaTrader 8 under **Platform**, see [how](/luft/help/connect-ninjatrader/) |
 | "The live prices stopped at …" | Nothing has come for ten seconds. Luft shows the last price, takes no practice trade there and connects again by itself |
 | "Luft's calendar of releases has run out" | Luft knows the dates of releases only up to the day named under [Calendar](/luft/help/calendar/). Update Luft |
@@ -19,7 +19,7 @@ related: [mac-app, prices, backups]
 | A yellow text beside an indicator | It cannot be computed here, and the text says why, for example no volume or a timeframe that is too long |
 | "Stand aside" all the time | No setup has passed the exam on this market. See [Ideas and evidence](/luft/help/ideas/) |
 | "No stop is in place", but there is one | The platform has not confirmed it yet, or it stands on another account or contract. Look at the order in NinjaTrader or at Binance |
-| "This key can also trade futures" | Luft takes only a key that can do nothing but read. Make a new one at Binance with **Enable Reading** alone |
+| "This key can also trade futures" | Make a new key at Binance with **Enable Reading** alone |
 | "Binance does not accept this key" | It is wrong or deleted, tied to another internet address, or made before you had a futures account. Make a new one |
 | The account "is not used" | It does not pass a check, for example a replay. **Platform** says which |
 | No cone on the chart | This market has no forecast for the timeframe you chose, see [which chart has which cone](/luft/help/forecast/), or **Forecast** is off |

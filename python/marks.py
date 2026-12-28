@@ -81,7 +81,7 @@ def draw(browser, picture, boxes, clip, dim, scale, phone, gap=5, side=0):
 
 
 def run(site, shots, only=(), css="", ready=2500):
-    """`shots` maps a name to a dictionary: path, do(page, phone), marks, clip (a part, or None for the window), pad, gap (between a part and its outline), side (more of it left and right), dim, size, phone.
+    """`shots` maps a name to a dictionary: path, do(page, phone), marks, clip (a part, or None for the window), cut (taken off at its lower edge), pad, gap (between a part and its outline), side (more of it left and right), dim, size, phone.
 
     A mark is a selector, a list of them, four numbers, or (selector, corner) with the corner of the number: tl, tr, bl, br, ml, mr, tm, bm.
     `phone` holds what differs on a phone; A mark that is None on a phone leaves its number out there. `phone: False` leaves the phone out, and the wide picture is used there."""
@@ -127,6 +127,7 @@ def run(site, shots, only=(), css="", ready=2500):
                     pad = s.get("pad", 0 if not s.get("clip") else 16)
                     x0, y0 = max(0, clip[0] - pad), max(0, clip[1] - pad)
                     clip = [x0, y0, min(size[0], clip[0] + clip[2] + pad) - x0, min(size[1], clip[1] + clip[3] + pad) - y0]
+                    clip[3] -= s.get("cut", 0)
                     if tall and boxes:
                         first, last = min(b[1] for _, b, _ in boxes), max(b[1] + b[3] for _, b, _ in boxes)
                         clip = [0, max(0, first - s.get("over", 18)), 390, 0]

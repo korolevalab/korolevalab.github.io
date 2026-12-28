@@ -8,7 +8,7 @@ updated: "2026-12-28"
 words: "ninjatrader broker futures live data bridge luftbridge platform real account"
 related: [connect-binance, prices, prop-firm-evaluation, listening-to-luft]
 ---
-Luft can read one account, either in NinjaTrader 8 or [at Binance](/luft/help/connect-binance/). Luft reads, and your orders stay in your platform. Live futures prices come with it.
+Luft can read one account, either in NinjaTrader 8 or [at Binance](/luft/help/connect-binance/). NinjaTrader brings live futures prices with it.
 
 1. In NinjaTrader open the settings of the indicator **LuftBridge** and type the name of your account under **Account to read**, for example `Sim101`. One chart is enough.
 2. Open **Platform** in Luft. The card of the account shows four checks: the clock, the connection, the fills and the result of the day.
@@ -17,14 +17,14 @@ Luft can read one account, either in NinjaTrader 8 or [at Binance](/luft/help/co
 ## What changes then
 
 - **At the top** you see the balance, the result and what is left today of the real account, with its name.
-- **On the chart** its entry, stops and targets are drawn as lines. You move them in your platform.
+- **On the chart** its entry, stops and targets are drawn as lines. Move one in your platform, and its line follows.
 - **Under Trade** a card shows the open result, the loss at the stops and the chance that noise reaches them within 15 minutes. If contracts have no stop, it says so in red, and after ten seconds a message appears under **Alerts**.
 - **The ticket** is checked against what is left on the real account. Its button opens a practice trade, which has a balance of its own.
-- **The [Black box](/luft/help/black-box/)** gets a tab for the account. A trade runs from flat to flat. For each one Luft notes at the time what cannot be found out later: which of your rules it broke at the entry, how soon the stop was in place, how likely noise was to reach it, and how long contracts had none.
+- **The [Black box](/luft/help/black-box/)** gets a tab for the account. A trade runs from flat to flat. For each one Luft notes at the time what is forgotten later: which of your rules it broke at the entry, how soon the stop was in place, how likely noise was to reach it, and how long contracts had none.
 
-## Trades that do not add up
+## Which trades count
 
-What does not add up is not counted. If a fill is missing, that trade is left out and the page says so. A replay, or a simulator with invented prices, is refused.
+Luft adds up every trade and counts those that are complete. If a fill is missing, the page names the trade. The account has to trade at live prices.
 
 ## When the connection ends
 

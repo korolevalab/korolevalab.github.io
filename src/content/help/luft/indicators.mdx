@@ -12,75 +12,70 @@ import Marked from '../../../components/Marked.astro';
 
 **Indicators** in the toolbar, or <kbd>/</kbd>, opens the list. A chart holds up to twenty.
 
-<Marked name="luft-indicators" alt="The list of indicators in Luft, each with a line on what it shows" />
+<Marked name="luft-indicators" alt="The list of indicators in Luft with its search, and the noise band with a line on what it shows" />
 
 ## Change or remove one
 
 Point at an indicator's name on the chart to hide it, change its settings or remove it. Small charts fold the names away; click the line that counts them.
 
-## Before you trust one
+## How they are calculated
 
 No indicator uses later candles, and a test checks that for every one of them. The newest value still moves until its candle is finished.
 
-An indicator describes the past. Whether one of them has been worth trading is a separate question, and [Ideas](/luft/help/ideas/) answers it.
+Whether one of them has been worth trading stands under [Ideas](/luft/help/ideas/).
 
 ## Only in Luft
 
-| Indicator | What it shows | Where it misleads |
+| Indicator | What it shows | How to read it |
 |---|---|---|
-| **Noise band** | How far ordinary noise was expected to carry the price, forecast 5, 15 or 60 minutes earlier. A move outside the band was larger than the forecast allowed for. Settings: minutes ahead: 5, 15 or 60 (15), reached how often, % (25). | Drawn with today's model, which has seen these days. The honest test, in which it has not, is on the Scorecard. |
-| **Surprise** | How unusual the last move is for this hour of this day. 95 means that noise goes this far only 5 times in 100; the sign gives the direction. Settings: minutes: 5, 15 or 60 (15). | A surprise says that something happened, not that it will go on or turn back. How it has done in both directions is on the Evidence page. |
-
+| **Noise band** | How far ordinary noise was expected to carry the price, forecast 5, 15 or 60 minutes earlier. A move outside the band was larger than the forecast allowed for. Settings: minutes ahead: 5, 15 or 60 (15), reached how often, % (25). | Touches of the edge are the moves worth noticing. How often the forecast was right is on the Scorecard. |
+| **Surprise** | How unusual the last move is for this hour of this day. 95 means that noise goes this far only 5 times in 100; the sign gives the direction. Settings: minutes: 5, 15 or 60 (15). | Look for the reason of a high value, such as a release. What came after such moves is on the Evidence page. |
 
 ## Trend
 
-| Indicator | What it shows | Where it misleads |
+| Indicator | What it shows | How to read it |
 |---|---|---|
-| **Moving average** | The plain average of the last closes. Settings: length (50). | It lags by about half its length. A price crossing it is not a signal by itself: in a sideways market it crosses all the time. |
-| **Exponential moving average** | An average in which newer closes weigh more, so it turns sooner than the plain one. Settings: length (20). | Turning sooner also means more false turns. |
-| **Supertrend** | A trailing line a few average ranges away from the price. It changes sides when a close goes through it. Settings: atr length (10), distance in atr (3). | It follows trends and loses in ranges, where each change of side comes near the turning point. |
-| **Parabolic SAR** | Dots that trail the price and speed up with every new extreme. A touch switches the side. Settings: step (0.02), largest step (0.2). | It is always on one side, also when there is no trend to follow. |
-| **Ichimoku cloud** | Midpoints of three ranges. The cloud between two of them is drawn ahead of the price by the base length. Settings: conversion (9), base (26), span (52). | The cloud on the right is old data moved forward, not a forecast. |
-| **Trend strength, ADX** | How one-sided the highs and lows have been, from 0 to 100, with the share of upward and downward movement. Settings: length (14). | It says how strong a trend has been, not which way it goes on, and it is smoothed twice, so it is late. |
-
+| **Moving average** | The plain average of the last closes. Settings: length (50). | It follows the price by about half its length. Its slope shows the trend; in a sideways market the price crosses it often. |
+| **Exponential moving average** | An average in which newer closes weigh more, so it turns sooner than the plain one. Settings: length (20). | Take a longer one when it turns too often. |
+| **Supertrend** | A trailing line a few average ranges away from the price. It changes sides when a close goes through it. Settings: atr length (10), distance in atr (3). | At its best in a trend: the line shows where the trend would end. |
+| **Parabolic SAR** | Dots that trail the price and speed up with every new extreme. A touch switches the side. Settings: step (0.02), largest step (0.2). | The dots close in on the price as a trend grows older. At its best in a trend. |
+| **Ichimoku cloud** | Midpoints of three ranges. The cloud between two of them is drawn ahead of the price by the base length. Settings: conversion (9), base (26), span (52). | The cloud on the right is made of past prices, moved ahead by the base length. Price above it speaks for an upward trend, below it for a downward one. |
+| **Trend strength, ADX** | How one-sided the highs and lows have been, from 0 to 100, with the share of upward and downward movement. Settings: length (14). | A rising line means that the trend has grown stronger. The two shares show its side. |
 
 ## Levels
 
-| Indicator | What it shows | Where it misleads |
+| Indicator | What it shows | How to read it |
 |---|---|---|
-| **VWAP of the day** | The average price paid since the trading day began, weighted by volume, with bands around it. Settings: band width in standard deviations (1). | Computed from candles, so it can differ a little from a VWAP built on every trade. It hardly moves late in the day. |
-| **VWAP from a chosen candle** | The average price paid since one candle, for example since a release. Right-click the candle to add it. Settings: band width in standard deviations (0). | The starting point is chosen after the fact, and some starting point always fits. |
-| **Yesterday's high, low and close** | Prices that many traders watch, taken from the last finished trading day. | A futures day ends at 17:00 in New York, a crypto day at midnight UTC. The close is the last trade, not the settlement price. |
+| **VWAP of the day** | The average price paid since the trading day began, weighted by volume, with bands around it. Settings: band width in standard deviations (1). | Computed from candles. It moves most early in the day and settles as the volume of the day adds up. |
+| **VWAP from a chosen candle** | The average price paid since one candle, for example since a release. Right-click the candle to add it. Settings: band width in standard deviations (0). | Start it at an event everybody saw, such as a release or the low of a sell-off. |
+| **Yesterday's high, low and close** | Prices that many traders watch, taken from the last finished trading day. | A futures day ends at 17:00 in New York, a crypto day at midnight UTC. The close is the last trade. |
 | **Opening range** | High and low of the first minutes after the main session opens: 9:30 in New York for index futures and stocks, 9:00 for energy, 8:20 for metals and Treasuries, midnight UTC for crypto. Settings: minutes (30). | The lines start when the range is complete. How a breakout of it has done is on the Evidence page. |
-| **Highest high and lowest low** | The range of the last candles, also called the Donchian channel. Settings: length (20). | The newest candle belongs to the range, so a new high always touches the line. |
+| **Highest high and lowest low** | The range of the last candles, also called the Donchian channel. Settings: length (20). | The newest candle belongs to the range, so a new high touches the line. |
 | **Volume by price** | How much was traded at each price in the part of the chart you see, with the busiest price and the range that holds 70% of the volume. Settings: rows (40). | Built from candles: each one's volume is spread evenly over its range. It changes when you scroll. |
-
 
 ## Volatility
 
-| Indicator | What it shows | Where it misleads |
+| Indicator | What it shows | How to read it |
 |---|---|---|
-| **Bollinger bands** | A moving average with bands at a multiple of the recent standard deviation. Settings: length (20), standard deviations (2). | The textbook says 5% of closes fall outside two deviations. On ES and Bitcoin it was 11% to 14%, so a close outside is no rarity. |
-| **Keltner channel** | An exponential average with bands at a multiple of the average true range. Settings: length (20), width in atr (2). | Like every ATR measure it does not know the time of day, so it is too narrow at the open and too wide at night. |
-| **Average true range, ATR** | The average size of a candle, gaps included, in points. Settings: length (14). | It forgets what time it is. Luft's own forecast was closer to the next move in 24 of 24 tests; see the Scorecard. |
-
+| **Bollinger bands** | A moving average with bands at a multiple of the recent standard deviation. Settings: length (20), standard deviations (2). | The textbook says 5% of closes fall outside two deviations. On ES and Bitcoin it was 11% to 14%, so count with it. |
+| **Keltner channel** | An exponential average with bands at a multiple of the average true range. Settings: length (20), width in atr (2). | Its width follows the last candles: give it more room at the open and less at night. |
+| **Average true range, ATR** | The average size of a candle, gaps included, in points. Settings: length (14). | For the time of day, take Luft's own forecast: it was closer to the next move in 24 of 24 tests; see the Scorecard. |
 
 ## Momentum
 
-| Indicator | What it shows | Where it misleads |
+| Indicator | What it shows | How to read it |
 |---|---|---|
-| **Relative strength index, RSI** | The share of upward movement in the recent closes, from 0 to 100. Settings: length (14). | “Overbought” does not mean that the price will fall: in a strong trend RSI stays above 70 for a long time. |
-| **MACD** | The distance between two exponential averages, its own average, and the gap between the two. Settings: fast (12), slow (26), signal (9). | Everything in it is an average of an average, so its crossings come late. |
-| **Stochastic** | Where the close sits in the recent range, from 0 at the low to 100 at the high. Settings: length (14), smoothing (3), signal (3). | It reaches its extremes in every trend. Alone it is no reason to trade against one. |
-| **Rate of change** | The change of the close over the last candles, in percent. Settings: length (12). | It jumps when an old extreme leaves the window, although nothing new has happened. |
-
+| **Relative strength index, RSI** | The share of upward movement in the recent closes, from 0 to 100. Settings: length (14). | Above 70 the last closes were mostly up, below 30 mostly down. In a strong trend it stays there for a long time. |
+| **MACD** | The distance between two exponential averages, its own average, and the gap between the two. Settings: fast (12), slow (26), signal (9). | The gap between the two lines shows whether a move gains or loses speed. |
+| **Stochastic** | Where the close sits in the recent range, from 0 at the low to 100 at the high. Settings: length (14), smoothing (3), signal (3). | Near 100 the close is at the top of the range, near 0 at the bottom. In a trend it stays at one end. |
+| **Rate of change** | The change of the close over the last candles, in percent. Settings: length (12). | Above 0 the price is higher than that many candles ago. It also jumps when an old extreme leaves the window. |
 
 ## Volume
 
-| Indicator | What it shows | Where it misleads |
+| Indicator | What it shows | How to read it |
 |---|---|---|
 | **Volume** | Contracts, coins or shares traded per candle, with an average. Settings: average over (20). | Compare it with the same time of day: noon is always quieter than the open. |
-| **Volume delta** | Volume of buyers who took the offer minus volume of sellers who hit the bid. The real split from the exchange, not a guess from the candle. | Every trade has a buyer and a seller. Delta only shows which of them was in a hurry. |
+| **Volume delta** | Volume of buyers who took the offer minus volume of sellers who hit the bid. The split comes from the exchange. | It shows which side was in a hurry. |
 | **Cumulative volume delta** | The volume delta added up since the trading day began. | Large resting orders can absorb a lot of hurried buying, so price and CVD may part for hours. |
-| **On-balance volume** | Volume added when the close is up and taken away when it is down. | Its height means nothing, only its shape. A close one tick higher counts the whole candle as buying. |
-| **Money flow index** | RSI with every move weighted by its volume, from 0 to 100. Settings: length (14). | The same caution as for RSI: an extreme can last. |
+| **On-balance volume** | Volume added when the close is up and taken away when it is down. | Look at its shape and compare it with the price: both rising together speaks for the move. |
+| **Money flow index** | RSI with every move weighted by its volume, from 0 to 100. Settings: length (14). | Read it like RSI. |

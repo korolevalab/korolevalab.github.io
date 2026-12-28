@@ -1,23 +1,23 @@
 ---
 title: "Connect an account at Binance"
 search: "Connect Binance"
-description: "A key that can only read is enough. Luft refuses a key that could trade or withdraw, and keeps it on your computer."
+description: "Make a key for reading at Binance, paste it into Luft, and your trades of the last three months come in by themselves."
 group: "Trade and keep your limits"
 order: 6
 updated: "2026-12-28"
 words: "binance api key read only perpetual futures usdt usdc secret real account"
 related: [connect-ninjatrader, privacy, twins]
 ---
-For perpetuals settled in dollar coins Luft asks Binance itself. No other program is needed.
+For perpetuals settled in dollar coins Luft asks Binance itself.
 
-1. On Binance open **Account > API Management** and make a **System generated** key. Leave **Enable Reading** as the only right that is switched on.
-2. On the **Platform** page paste the key and the secret. Do this yourself, and never send the secret to anybody.
+1. On Binance open **Account > API Management** and make a **System generated** key. Leave **Enable Reading** as the one right that is switched on: Luft works with such keys.
+2. On the **Platform** page paste the key and the secret. They stay on this computer.
 
 ## What comes in
 
-Luft asks Binance what the key may do and does not take one that could trade or withdraw. The trades of the last three months come in within a minute or so; Binance gives out no more. Funding counts as part of a trade and is shown apart. If the price of liquidation comes before your stop, Luft says so in red, because that stop does not protect you.
+The trades of the last three months come in within a minute or so. Funding counts as part of a trade and is shown apart. If the price of liquidation comes before your stop, Luft says so in red.
 
-Positions in every coin are read. The forecast, the noise and Luft's word before a trade exist for BTC, ETH and SOL. Other coins in the futures wallet, such as BNB, are named but not counted in the balance.
+Luft reads positions in every coin. For BTC, ETH and SOL you also get the forecast, the noise and Luft's word before a trade. The balance counts your dollar coins, and other coins in the futures wallet, such as BNB, are named beside it.
 
 ## Pause or remove it
 

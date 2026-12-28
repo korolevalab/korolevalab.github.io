@@ -10,7 +10,7 @@ related: [strategy-lab, twins]
 ---
 import Marked from '../../../components/Marked.astro';
 
-Somebody shows you a strategy with a beautiful curve, or a channel that is right nine times out of ten. The page **Detector** checks what is left of it. A good past is only the reason why you look at it. It looks for what speaks against it, and for a real answer it waits for trades that nobody could choose.
+Somebody shows you a strategy with a beautiful curve, or a channel that is right nine times out of ten. The page **Detector** checks what is left of it. It looks for what speaks against it, and for a real answer it waits for trades that nobody could choose.
 
 <Marked name="luft-detector" alt="The Detector: a verdict, what is left of the profit, what else was found, and the comparison with luck" items={[
   '<b>The verdict</b>, in one sentence.',
@@ -27,7 +27,7 @@ The page has two examples: a strategy that turns $50,000 of profit into a loss a
 
 | What | How |
 |---|---|
-| A strategy from TradingView | Open the **Strategy report**, press the arrow next to its name and choose **Download data as XLSX**. The list of trades as CSV works too, but it does not name timeframe, slippage and fees, so Luft can say less about it. Export it yourself: a list somebody sends you can be made up |
+| A strategy from TradingView | Open the **Strategy report**, press the arrow next to its name and choose **Download data as XLSX**. The list of trades as CSV works too, and the XLSX also names the timeframe, slippage and fees, so Luft can say more about it |
 | A public Telegram channel | Its name, for example `t.me/name`. Luft reads what Telegram shows everybody, back to half a year or 1,000 posts, and looks again every ten minutes while it runs |
 | A private channel or a group you are in | In Telegram Desktop **Export chat history**, without pictures, as **Machine-readable JSON**. Give Luft the file `result.json` |
 
@@ -53,12 +53,11 @@ Press a signal in the list to read the post and how Luft understood it.
 | Sign | It means |
 |---|---|
 | ✕ | Speaks against it. The numbers stand next to it |
-| ! | Good to know, but no accusation |
-| ? | Cannot be told yet, or not with the prices Luft has |
+| ! | Good to know |
+| ? | Still open: it needs more trades or other prices |
 | ✓ | In order |
 
 ## The answer
 
-The answer about what happens from now on comes after 50 new trades on at least ten days, then after 100, 200 and 400. The more strategies and channels you have ever added, the better one has to be: of twenty worthless ones, one always looks good. Removing them does not help. "Good, but nobody can vouch for them" means that the new trades did well, but something is wrong with how they came about, so it is no answer.
+The answer about what happens from now on comes after 50 new trades on at least ten days, then after 100, 200 and 400. The more strategies and channels you have ever added, the better one has to be: of twenty worthless ones, one always looks good. Those you removed count, too. "Good, but nobody can vouch for them" means that the new trades did well, and that a finding about how they came about is still open.
 
-A finding says what is in the list, not why. Somebody can cheat, not know better, or have forgotten a setting.

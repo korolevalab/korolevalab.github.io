@@ -46,7 +46,7 @@ Zeiteinheit. Alle weiteren Eingaben stehen unter [Tastenkürzel](/luft/help/keyb
 
 ## Den Kegel lesen: Wie weit kann der Kurs laufen?
 
-Ob Bitcoin in einer Stunde höher steht, kann Ihnen niemand sagen. Wie *weit* der Kurs voraussichtlich läuft, nach oben oder unten, lässt sich dagegen recht gut schätzen, denn auf ruhige Stunden
+Wie *weit* Bitcoin in der nächsten Stunde voraussichtlich läuft, nach oben oder unten, lässt sich recht gut schätzen, denn auf ruhige Stunden
 folgen ruhige und auf wilde Stunden wilde. Diese Schätzung zeichnet der Kegel.
 
 <Marked name="luft-cone" alt="Ein Fünf-Minuten-Chart von Bitcoin in Luft mit dem Prognosekegel in drei Farbtönen rechts von der letzten Kerze" />
@@ -64,10 +64,9 @@ Ein breiter Kegel verlangt einen weiteren Stop und eine kleinere Position. Mehr 
 
 Öffnen Sie **Rules** (Regeln), solange kein Trade offen ist. Das dauert zwei Minuten, und kein anderer Teil des Programms spart Ihnen so viel Geld.
 
-<Marked name="luft-rules" alt="Die Seite Rules von Luft mit drei nummerierten Teilen: ein Trade, der Tag und das Konto" items={[
+<Marked name="luft-rules" alt="Die Seite Rules von Luft mit zwei nummerierten Teilen: ein Trade und der Tag" items={[
   '<b>Ein Trade.</b> Wie viel er höchstens verlieren darf und wie wahrscheinlich es sein darf, dass das Rauschen den Stop holt.',
   '<b>Der Tag.</b> Der Verlust, bei dem Sie aufhören, die Zahl der Trades und eine Pause nach mehreren Verlusten in Folge.',
-  '<b>Das Konto.</b> Der Kontostand und die Art von Drawdown, an der es gemessen wird.',
 ]} />
 
 Üblich ist es, pro Trade 0,5&nbsp;% des Kontos zu riskieren und nach drei vollen Verlusten für den Tag aufzuhören. Bei 50.000&nbsp;$ sind das 250&nbsp;$ und 750&nbsp;$, die Zahlen im Bild. Drei
@@ -139,7 +138,7 @@ Drücken Sie **Compare** (vergleichen) im Feld über dem Knopf. Luft zeigt diese
   '<b>Das letzte Jahr,</b> ein Kästchen pro Tag. An den roten wäre eine Long-Position, die mit dem Tag begann, zwangsweise geschlossen worden.',
 ]} />
 
-Mit 25x gab es 56 solche Tage in einem Jahr, mehr als einen pro Woche. Ihr Stop soll vorher greifen. Das tut er, solange der Kurs durch ihn hindurchläuft und nicht über ihn hinwegspringt. Nutzen Sie den Hebel also, um weniger Geld an der
+Mit 25x gab es 56 solche Tage in einem Jahr, mehr als einen pro Woche. Ihr Stop ist dafür da, vorher zu greifen. Nutzen Sie den Hebel also, um weniger Geld an der
 Börse liegen zu haben, und lassen Sie den Stop über die Größe entscheiden. Wer es umgekehrt macht und 25x wählt, weil es zum Guthaben passt, hat die Größe der Börse überlassen.
 
 ## Solange der Trade offen ist, genügen drei Knöpfe
@@ -223,8 +222,7 @@ Blöcke, die Sie anklicken und ändern können. Ein Wort, das Luft nicht verstan
 
 **2. Testen Sie die Regel am offenen Teil.** Der ältere Teil der Historie ist zum Ausprobieren da. Gebühren und Slippage sind im Ergebnis schon abgezogen, und direkt daneben steht, was der Zufall aus derselben Regel gemacht hätte.
 
-<Marked name="luft-test" alt="Das Ergebnis eines Tests in Luft: Urteil, durchschnittlicher Trade, Zahl der Trades, Kosten und der Vergleich mit 300 Kopien zu anderen Zeiten" items={[
-  '<b>Das Urteil</b> in einer Zeile. Hier: im offenen Teil besser als der Zufall, ein Grund weiterzumachen und noch kein Beweis.',
+<Marked name="luft-test" alt="Das Ergebnis eines Tests in Luft: durchschnittlicher Trade, Zahl der Trades, Kosten und der Vergleich mit 300 Kopien zu anderen Zeiten" items={[
   '<b>Die Zahlen.</b> 385 Trades, nach Kosten im Schnitt +0,10 R, im schlimmsten Fall 4 Verluste in Folge.',
   '<b>Could that be luck? (Könnte das Glück sein?)</b> Dieselben Signale wurden 300-mal auf andere Zeitpunkte verschoben. Keine der Kopien war so gut.',
 ]} />
@@ -277,7 +275,7 @@ Für eine erste Antwort nach mindestens 50, meist erst nach mehreren hundert. Ei
 
 ### Kann ich Luft mit meinem eigenen Konto nutzen?
 
-Ja. Luft liest ein Konto bei Binance oder in NinjaTrader 8 und wendet seine Warnungen und sein Tagebuch auf Ihre echten Trades an. Die Orders selbst bleiben auf Ihrer Plattform.
+Ja. Luft liest ein Konto bei Binance oder in NinjaTrader 8 und wendet seine Warnungen und sein Tagebuch auf Ihre echten Trades an.
 
 ### Wo finde ich den Rest?
 

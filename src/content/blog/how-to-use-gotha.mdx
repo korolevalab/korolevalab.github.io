@@ -16,8 +16,8 @@ sources:
 import Key from '../../components/Key.astro';
 import Marked from '../../components/Marked.astro';
 
-Finding things about a person or a company is easy. Knowing which of them are true, and which belong to somebody else with the same name, is the work. Gotha does the searching and keeps the proof of each fact. You decide what
-a program cannot know.
+Finding things about a person or a company is easy. Knowing which of them are true, and which belong to somebody else with the same name, is the work. Gotha does the searching and keeps the proof of each fact. The decisions
+are yours.
 
 This guide follows one worked example from beginning to end. A solar company, Solar Altiplano, is for sale, and the buyer wants to know who controls it. On the way you will meet everything that an investigation with open sources (OSINT) usually needs: people
 who share a name, a username, a suspicious letter, a photo without a place, and at the end a due diligence report.
@@ -181,13 +181,13 @@ An email carries a signature of the domain that sent it, called DKIM. The key to
 
 A forwarded letter is a new letter with a new signature. Ask for the old one as an attached file. Then drop it on the box in Gotha.
 
-<Marked name="gotha-letter" alt="An email checked in Gotha: signed by a domain with a doubled letter, a link that leads elsewhere, an answer that goes elsewhere" items={[
-  '<b>The signature is good.</b> The servers of this domain sent the letter, and it was not changed.',
-  '<b>What does not fit.</b> The domain resembles one from the records, a link leads elsewhere than it shows, and the reply goes to a third address.',
-  '<b>The sender,</b> as it stands in the letter. Read it slowly.',
+<Marked name="gotha-letter" alt="An email checked in Gotha: a domain with a doubled letter, a link that leads elsewhere, an answer that goes elsewhere" items={[
+  '<b>The domain</b> of the sender resembles one from the records. Read both slowly.',
+  '<b>A link</b> leads elsewhere than it shows.',
+  '<b>The reply</b> goes to a third address.',
 ]} />
 
-Look at the third mark. The letter comes from solar**r**altiplano, with one r too many. The signature is perfect, because the forger owns that domain. A valid signature tells you *which* domain sent the letter. Whether it is the right domain is the part you have to compare letter by
+Look at the first mark. The letter comes from solar**r**altiplano, with one r too many. The signature is perfect, because the forger owns that domain. A valid signature tells you *which* domain sent the letter. Whether it is the right domain is the part you have to compare letter by
 letter, and Gotha compares it with the domains in your records.
 
 When money is at stake, call the number you already had before the letter came.
@@ -206,7 +206,7 @@ In Gotha this takes three clicks on the picture: the top of the thing, its foot,
 The example shows Valparaíso in Chile, and the ring goes right through it. One shadow leaves a whole ring of places. The rest comes from the picture: the side of the road people drive on, the script on a sign, the plants, the shape of the coast. Click a place on the ring, and a second map
 shows it from near, with links to Google Maps and Street View.
 
-It works best when the ground is flat and the shadow falls to the side. A shadow that runs towards the camera looks shorter than it is.
+It works best when the ground is flat and the shadow falls to the side.
 
 ## How to save a web page as evidence
 
@@ -244,8 +244,7 @@ The tab **Chronology** puts everything with a date in one order. It is often the
 
 A report is read by people who were not there. They want three things: the verdict, the reasons, and a way to check them.
 
-<Marked name="gotha-report" alt="A due diligence report on Solar Altiplano in Gotha: verdict, points worth attention, analysis with numbered facts" items={[
-  '<b>The verdict,</b> with the number of checks, facts and sources behind it. It follows from fixed rules.',
+<Marked name="gotha-report" alt="A due diligence report on Solar Altiplano in Gotha: points worth attention, analysis with numbered facts" items={[
   '<b>Worth attention.</b> Each point with who says so, and its number in the list of facts.',
   '<b>The analysis</b> in words. Each sentence names the facts it rests on, such as F7.',
 ]} />

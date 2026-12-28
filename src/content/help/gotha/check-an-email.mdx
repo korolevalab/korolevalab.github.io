@@ -12,10 +12,10 @@ import Marked from '../../../components/Marked.astro';
 
 On **Home** press **Suspicious letter** and choose the file of the email, or drop the file on the box. The answer stands on top of the page: who signed the letter, and whether anything was changed since.
 
-<Marked name="gotha-letter" alt="A letter checked in Gotha: signed by a look-alike domain, with three things that do not fit" items={[
-  '<b>The signature</b>. It names the domain whose servers sent the letter, the lines it covers and the time.',
-  '<b>What does not fit</b>. Here the domain differs by one letter from a known company, a link leads to another site, and an answer would go to a third address.',
-  '<b>The address of the sender</b>, as it is written in the letter. Read it letter by letter.',
+<Marked name="gotha-letter" alt="Three things that do not fit in a letter, found by Gotha: a look-alike domain, a link that leads elsewhere, an answer that goes elsewhere" items={[
+  '<b>The domain</b> differs by one letter from a company in your records.',
+  '<b>A link</b> shows one address and leads to another.',
+  '<b>An answer</b> would go to a third address.',
 ]} />
 
 ## Get the file of the email
@@ -38,7 +38,7 @@ If somebody forwards you a letter, ask for it as an attached file. A forwarded l
 | **Signed by** a domain | The servers of this domain sent the letter, and what the signature covers is unchanged. Now compare the domain with the real one |
 | **Signed by** one domain, **not by** another | A mail service sent it. Ask the sender whether they use this service |
 | **The signature of … does not fit** | The letter is not as it was signed. A mailing list can do this, and so can a forger |
-| **No signature** | Anybody can write such a letter. Confirm it another way |
+| **No signature** | The letter names a sender without proof. Ask them another way, such as by phone |
 | **The signature cannot be checked any more** | The key of the domain is gone, which is common with old letters |
 | **Not checked: DNS gave no answer** | Try again in a few minutes |
 
@@ -50,7 +50,7 @@ Lines in amber are worth a doubt by themselves. The others count when several co
 
 ## If the letter asks for money
 
-Before you pay or change bank details, call the sender on a number you already had before this letter. The signature tells you which servers sent it, and the call tells you whether the company did.
+Call the sender on a number you already had before this letter, and ask whether the new details are theirs.
 
 ## Keep it as evidence
 

@@ -46,7 +46,7 @@ tempo gráfico. Os outros [atalhos de teclado](/luft/help/keyboard/) estão na a
 
 ## Como ler o cone: até onde o preço pode ir?
 
-Ninguém sabe dizer se o Bitcoin vai estar mais alto daqui a uma hora. Já *quanto* ele deve andar, para cima ou para baixo, dá para estimar bastante bem, porque horas calmas costumam vir depois de horas
+*Quanto* o Bitcoin deve andar na próxima hora, para cima ou para baixo, dá para estimar bastante bem, porque horas calmas costumam vir depois de horas
 calmas, e horas agitadas depois de horas agitadas. O cone desenha essa estimativa.
 
 <Marked name="luft-cone" alt="Um gráfico de Bitcoin de cinco minutos no Luft, com o cone da previsão em três tons à direita do último candle" />
@@ -64,10 +64,9 @@ Um cone largo pede um stop mais longo e um tamanho menor. Há mais sobre isso em
 
 Abra **Rules** (regras) e faça isso sem nenhuma operação aberta. Leva dois minutos, e é a parte do programa que mais poupa dinheiro.
 
-<Marked name="luft-rules" alt="A página Rules do Luft com três partes numeradas: uma operação, o dia e a conta" items={[
+<Marked name="luft-rules" alt="A página Rules do Luft com duas partes numeradas: uma operação e o dia" items={[
   '<b>One trade</b> (uma operação). O máximo que ela pode perder e a chance que você aceita de o ruído pegar o stop.',
   '<b>The day</b> (o dia). A perda em que você para, o número de operações e uma pausa depois de perdas seguidas.',
-  '<b>The account</b> (a conta). O saldo e o tipo de drawdown pelo qual ela é avaliada.',
 ]} />
 
 Uma escolha comum é arriscar 0,5% da conta por operação e encerrar o dia depois de três perdas cheias. Com US$&nbsp;50.000, são US$&nbsp;250 e US$&nbsp;750, os números da imagem. Assim,
@@ -138,7 +137,7 @@ Clique em **Compare** (comparar), na caixa acima do botão. O Luft mostra a mesm
   '<b>O último ano,</b> um quadrado por dia. Nos vermelhos, uma posição comprada no começo do dia teria sido encerrada à força.',
 ]} />
 
-Com 25x, foram 56 dias assim em um ano, mais de um por semana. O seu stop deve agir antes disso. E age, desde que o preço passe por ele e não salte por cima. Use então a alavancagem para deixar menos dinheiro
+Com 25x, foram 56 dias assim em um ano, mais de um por semana. O seu stop está ali para agir antes. Use então a alavancagem para deixar menos dinheiro
 na corretora, e deixe o stop decidir o tamanho. Quem faz o contrário e escolhe 25x porque cabe na margem deixou a corretora escolher o tamanho.
 
 ## Com a operação aberta, três botões bastam
@@ -221,8 +220,7 @@ testado.
 
 **2. Teste na parte aberta.** A parte mais antiga do histórico serve para experimentar. O resultado já desconta taxas e slippage, e logo ao lado aparece o que a sorte teria feito com a mesma regra.
 
-<Marked name="luft-test" alt="O resultado de um teste no Luft: veredicto, operação média, número de operações, custos e a comparação com 300 cópias em outros momentos" items={[
-  '<b>O veredicto</b> em uma linha. Aqui: melhor do que a sorte na parte aberta, o que é um motivo para seguir em frente e ainda não uma prova.',
+<Marked name="luft-test" alt="O resultado de um teste no Luft: operação média, número de operações, custos e a comparação com 300 cópias em outros momentos" items={[
   '<b>Os números.</b> 385 operações, em média +0,10 R depois dos custos, 4 perdas seguidas na pior fase.',
   '<b>Could that be luck?</b> (pode ter sido sorte?) Os mesmos sinais foram deslocados para outros momentos, 300 vezes. Nenhuma das cópias foi tão bem.',
 ]} />
@@ -274,7 +272,7 @@ O comum é entre 0,25% e 1% da conta. O dia é um teste melhor: multiplique pelo
 
 ### Posso usar com a minha própria conta?
 
-Sim. O Luft lê uma conta na Binance ou no NinjaTrader 8 e aplica os avisos e o diário às suas operações reais. As ordens continuam na sua plataforma.
+Sim. O Luft lê uma conta na Binance ou no NinjaTrader 8 e aplica os avisos e o diário às suas operações reais.
 
 ### Onde encontro o resto?
 

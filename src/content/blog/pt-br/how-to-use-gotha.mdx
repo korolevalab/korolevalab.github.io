@@ -16,8 +16,8 @@ sources:
 import Key from '../../../components/Key.astro';
 import Marked from '../../../components/Marked.astro';
 
-Encontrar coisas sobre uma pessoa ou uma empresa é fácil. O trabalho está em saber quais são verdadeiras e quais são de outra pessoa com o mesmo nome. O Gotha faz a busca e guarda a prova de cada fato. Você decide o que
-um programa não tem como saber.
+Encontrar coisas sobre uma pessoa ou uma empresa é fácil. O trabalho está em saber quais são verdadeiras e quais são de outra pessoa com o mesmo nome. O Gotha faz a busca e guarda a prova de cada fato. As decisões
+são suas.
 
 Este guia acompanha um exemplo do começo ao fim. Uma empresa de energia solar, a Solar Altiplano, está à venda, e o comprador quer saber quem a controla. No caminho aparece tudo o que uma investigação em fontes abertas (OSINT) costuma exigir: pessoas
 com o mesmo nome, um nome de usuário, um e-mail suspeito, uma foto sem lugar e, no fim, um relatório de due diligence.
@@ -181,13 +181,13 @@ Um e-mail leva uma assinatura do domínio que o enviou, chamada DKIM. A chave pa
 
 Um e-mail encaminhado é um e-mail novo, com uma assinatura nova. Peça o antigo como arquivo anexo. Depois solte o arquivo no campo do Gotha.
 
-<Marked name="gotha-letter" alt="Um e-mail verificado no Gotha: assinado por um domínio com uma letra dobrada, um link que leva a outro lugar, uma resposta que vai para outro endereço" items={[
-  '<b>A assinatura é válida.</b> Os servidores deste domínio enviaram a mensagem, e ela não foi alterada.',
-  '<b>What does not fit</b> (o que não encaixa). O domínio é parecido com um das fichas, um link leva a um lugar diferente do que mostra, e a resposta vai para um terceiro endereço.',
-  '<b>O remetente,</b> como está na mensagem. Leia devagar.',
+<Marked name="gotha-letter" alt="Um e-mail verificado no Gotha: um domínio com uma letra dobrada, um link que leva a outro lugar, uma resposta que vai para outro endereço" items={[
+  '<b>O domínio</b> do remetente é parecido com um das fichas. Leia os dois devagar.',
+  '<b>Um link</b> leva a um lugar diferente do que mostra.',
+  '<b>A resposta</b> vai para um terceiro endereço.',
 ]} />
 
-Olhe para o número 3. O e-mail vem de solar**r**altiplano, com um r a mais. A assinatura é perfeita, porque o domínio é do golpista. Uma assinatura válida diz *qual* domínio enviou a mensagem. Para saber se é o domínio certo, você precisa compará-lo letra por
+Olhe para o número 1. O e-mail vem de solar**r**altiplano, com um r a mais. A assinatura é perfeita, porque o domínio é do golpista. Uma assinatura válida diz *qual* domínio enviou a mensagem. Para saber se é o domínio certo, você precisa compará-lo letra por
 letra, e o Gotha o compara com os domínios das suas fichas.
 
 Quando há dinheiro em jogo, ligue para o número que você já tinha antes de o e-mail chegar.
@@ -206,7 +206,7 @@ No Gotha são três cliques na imagem: o topo do objeto, o pé e o fim da sombra
 O exemplo mostra Valparaíso, no Chile, e o anel passa bem em cima dela. Uma única sombra deixa um anel inteiro de lugares possíveis. O resto vem da imagem: o lado da rua em que os carros andam, a escrita em uma placa, as plantas, o contorno da costa. Clique em um lugar do anel, e um segundo mapa
 o mostra de perto, com links para o Google Maps e o Street View.
 
-Funciona melhor quando o chão é plano e a sombra cai para o lado. Uma sombra que vem na direção da câmera parece mais curta do que é.
+Funciona melhor quando o chão é plano e a sombra cai para o lado.
 
 ## Como salvar uma página da web como prova
 
@@ -244,8 +244,7 @@ A aba **Chronology** (cronologia) põe em ordem tudo o que tem data. Muitas veze
 
 Um relatório é lido por quem não estava lá. Essas pessoas querem três coisas: o veredicto, os motivos e um jeito de conferi-los.
 
-<Marked name="gotha-report" alt="Um relatório de due diligence sobre a Solar Altiplano no Gotha: veredicto, pontos que merecem atenção, análise com fatos numerados" items={[
-  '<b>O veredicto,</b> com o número de verificações, fatos e fontes por trás dele. Ele resulta de regras fixas.',
+<Marked name="gotha-report" alt="Um relatório de due diligence sobre a Solar Altiplano no Gotha: pontos que merecem atenção, análise com fatos numerados" items={[
   '<b>Worth attention</b> (merece atenção). Cada ponto com quem o afirma e o seu número na lista de fatos.',
   '<b>A análise</b> em palavras. Cada frase indica os fatos em que se apoia, como F7.',
 ]} />

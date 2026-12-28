@@ -16,8 +16,8 @@ sources:
 import Key from '../../../components/Key.astro';
 import Marked from '../../../components/Marked.astro';
 
-Etwas über eine Person oder eine Firma zu finden, ist leicht. Die Arbeit beginnt bei der Frage, was davon stimmt und was zu jemand anderem mit demselben Namen gehört. Gotha übernimmt die Suche und bewahrt zu jedem Fakt den Beleg auf. Sie entscheiden, was
-ein Programm nicht wissen kann.
+Etwas über eine Person oder eine Firma zu finden, ist leicht. Die Arbeit beginnt bei der Frage, was davon stimmt und was zu jemand anderem mit demselben Namen gehört. Gotha übernimmt die Suche und bewahrt zu jedem Fakt den Beleg auf. Die Entscheidungen
+treffen Sie.
 
 Diese Anleitung folgt einem Beispiel von Anfang bis Ende. Eine Solarfirma, Solar Altiplano, steht zum Verkauf, und der Käufer will wissen, wer sie kontrolliert. Unterwegs begegnet Ihnen alles, was zu einer Recherche in offenen Quellen (OSINT) gewöhnlich gehört: Menschen
 mit demselben Namen, ein Benutzername, eine verdächtige E-Mail, ein Foto ohne Ortsangabe und am Ende ein Due-Diligence-Bericht.
@@ -181,13 +181,13 @@ Eine E-Mail trägt eine Signatur der Domain, die sie verschickt hat, genannt DKI
 
 Eine weitergeleitete E-Mail ist eine neue E-Mail mit einer neuen Signatur. Lassen Sie sich die alte als Datei im Anhang schicken. Ziehen Sie sie dann in Gotha auf das Suchfeld.
 
-<Marked name="gotha-letter" alt="Eine geprüfte E-Mail in Gotha: signiert von einer Domain mit einem doppelten Buchstaben, mit einem Link, der woandershin führt, und einer Antwort, die woandershin geht" items={[
-  '<b>Die Signatur ist gültig.</b> Die Server dieser Domain haben die E-Mail verschickt, und sie wurde nicht verändert.',
-  '<b>Was nicht passt.</b> Die Domain ähnelt einer aus den Einträgen, hinter einem Link steckt eine andere Adresse als die angezeigte, und die Antwort geht an eine dritte Adresse.',
-  '<b>Der Absender,</b> wie er in der E-Mail steht. Lesen Sie ihn langsam.',
+<Marked name="gotha-letter" alt="Eine geprüfte E-Mail in Gotha: eine Domain mit einem doppelten Buchstaben, ein Link, der woandershin führt, und eine Antwort, die woandershin geht" items={[
+  '<b>Die Domain</b> des Absenders ähnelt einer aus den Einträgen. Lesen Sie beide langsam.',
+  '<b>Ein Link</b> führt zu einer anderen Adresse als der angezeigten.',
+  '<b>Die Antwort</b> geht an eine dritte Adresse.',
 ]} />
 
-Sehen Sie sich die dritte Markierung an. Die E-Mail kommt von solar**r**altiplano, mit einem r zu viel. Die Signatur ist einwandfrei, denn diese Domain gehört dem Fälscher. Eine gültige Signatur sagt Ihnen, *welche* Domain die E-Mail verschickt hat. Ob es die richtige ist, müssen Sie Buchstabe für
+Sehen Sie sich die erste Markierung an. Die E-Mail kommt von solar**r**altiplano, mit einem r zu viel. Die Signatur ist einwandfrei, denn diese Domain gehört dem Fälscher. Eine gültige Signatur sagt Ihnen, *welche* Domain die E-Mail verschickt hat. Ob es die richtige ist, müssen Sie Buchstabe für
 Buchstabe vergleichen, und Gotha vergleicht sie mit den Domains in Ihren Einträgen.
 
 Wenn es um Geld geht, rufen Sie die Nummer an, die Sie schon hatten, bevor die E-Mail kam.
@@ -206,7 +206,7 @@ In Gotha sind das drei Klicks im Bild: die Spitze des Gegenstands, sein Fuß, da
 Das Beispiel zeigt Valparaíso in Chile, und der Ring geht mitten hindurch. Ein einzelner Schatten lässt einen ganzen Ring von Orten übrig. Den Rest verrät das Bild: auf welcher Straßenseite gefahren wird, die Schrift auf einem Schild, die Pflanzen, die Form der Küste. Klicken Sie auf einen Ort auf dem Ring, und eine zweite Karte
 zeigt ihn aus der Nähe, mit Links zu Google Maps und Street View.
 
-Am besten klappt es, wenn der Boden eben ist und der Schatten zur Seite fällt. Ein Schatten, der auf die Kamera zuläuft, sieht kürzer aus, als er ist.
+Am besten klappt es, wenn der Boden eben ist und der Schatten zur Seite fällt.
 
 ## Webseite als Beweis sichern
 
@@ -244,8 +244,7 @@ Der Tab **Chronology** (Chronologie) bringt alles, was ein Datum hat, in eine Re
 
 Einen Bericht lesen Menschen, die nicht dabei waren. Sie wollen drei Dinge: das Urteil, die Gründe und einen Weg, beides nachzuprüfen.
 
-<Marked name="gotha-report" alt="Ein Due-Diligence-Bericht über Solar Altiplano in Gotha: Urteil, wichtige Punkte, Analyse mit nummerierten Fakten" items={[
-  '<b>Das Urteil,</b> mit der Zahl der Prüfungen, Fakten und Quellen dahinter. Es folgt aus festen Regeln.',
+<Marked name="gotha-report" alt="Ein Due-Diligence-Bericht über Solar Altiplano in Gotha: wichtige Punkte, Analyse mit nummerierten Fakten" items={[
   '<b>Worth attention (beachtenswert).</b> Bei jedem Punkt steht, wer es sagt, und seine Nummer in der Liste der Fakten.',
   '<b>Die Analyse</b> in Worten. Jeder Satz nennt die Fakten, auf denen er beruht, etwa F7.',
 ]} />
