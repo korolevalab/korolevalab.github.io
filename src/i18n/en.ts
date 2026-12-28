@@ -76,7 +76,7 @@ const en = {
       ['Traces', 'The age of a domain, its doubles, published breaches, mail that can be forged.'],
       ['People', 'Positions, publications, professional licences and public profiles.'],
       ['Possessions', 'Aircraft, ships and yachts, hotels, wineries, race horses and works of art.'],
-      ['Land', 'Tax rolls, deeds and sales in the United States, the land of companies in France. Never an address.'],
+      ['Land', 'Tax rolls, deeds and sales in the United States, the land of companies in France.'],
       ['Influence', 'Donations, gifts to members of the House of Commons, stakes of more than 5%, and who is tied to whom.'],
     ] as Pairs,
     allSources: 'Every source, country by country',
@@ -129,7 +129,7 @@ const en = {
     /** Pairs of a heading and its paragraphs, side by side */
     finds: [
       ['A jet has papers too', 'Aircraft, ships and land stand in registers of their own. Gotha holds a name, and the companies behind it, against eight registers of aircraft, the ships of Canada, the land rolls of American states and the land of companies in France.', 'Each find says what speaks for it and what against. It counts only after you have said that it is theirs.'],
-      ['The photo says more than the caption', 'A tail number behind a shoulder. A name on a hull. The same picture in somebody else\'s story. Gotha reads the public posts of an account and its pictures, and marks the place.', 'It reads letters, never faces. Where a platform lets no program in, you open the page yourself and save it with one button.'],
+      ['The photo says more than the caption', 'A tail number behind a shoulder. A name on a hull. The same picture in somebody else\'s story. Gotha reads the public posts of an account and its pictures, and marks the place.', 'Where a platform lets no program in, you open the page yourself and save it with one button.'],
     ],
     case: [
       ['Hand over the whole case', 'One file for a lawyer, a client or an editor: every fact in the words of its source, the saved pages, their screenshots and a checksum for each. It opens without Gotha.', 'Contacts, personal ties and what you wrote yourself stay out unless you put them in.'],
@@ -319,8 +319,7 @@ const en = {
       ['Gotha and Luft', '<a href="/gotha/">Gotha</a> looks at people and power. It follows names through the public record and brings back the network behind them. <a href="/luft/">Luft</a> looks at markets and at the trader. It measures the noise, keeps the limits and tells skill from luck.'],
       ['Who is behind it', 'Koroleva Lab was founded by <a href="https://evakoroleva.com/">Eva Koroleva</a>, a machine learning engineer and cognitive scientist. She also writes <a href="https://modelsofmind.com/">Models of Mind</a>, a blog on machine learning and the mind.'],
       ['What we hold ourselves to',
-        'Our programs face cases with a known answer first. Luft\'s exam of trading setups ran 1,000 times on invented prices where nothing could be earned, before we trusted what it said about real ones. We publish results that speak against us as well: <a href="/luft/tested-setups/">none of the 32 setups</a> in that exam passed. The rest is in our <a href="/research-standards/">research standards</a>.',
-        'Gotha has rules about what it never collects, among them home addresses, leaked data and anything about minors. They are part of the program\'s code, and its tests check them. Nobody may use it <a href="/responsible-use/">against people</a>.'],
+        'Our programs face cases with a known answer first. Luft\'s exam of trading setups ran 1,000 times on invented prices where nothing could be earned, before we trusted what it said about real ones. We publish results that speak against us as well: <a href="/luft/tested-setups/">none of the 32 setups</a> in that exam passed. The rest is in our <a href="/research-standards/">research standards</a>.'],
       ['Contact', 'Write to <a href="mailto:launch@korolevalab.com">launch@korolevalab.com</a>.'],
     ],
   },

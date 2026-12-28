@@ -76,7 +76,7 @@ const es: Words = {
       ['Huellas', 'La antigüedad de un dominio, sus dobles, las filtraciones publicadas, el correo que se puede falsificar.'],
       ['Personas', 'Cargos, publicaciones, licencias profesionales y perfiles públicos.'],
       ['Bienes', 'Aeronaves, barcos y yates, hoteles, bodegas de vino, caballos de carreras y obras de arte.'],
-      ['Inmuebles', 'Padrones fiscales, escrituras y ventas en Estados Unidos, los terrenos de las empresas en Francia. Nunca una dirección.'],
+      ['Inmuebles', 'Padrones fiscales, escrituras y ventas en Estados Unidos, los terrenos de las empresas en Francia.'],
       ['Influencia', 'Donaciones, regalos a miembros de la Cámara de los Comunes, participaciones de más del 5% y quién está ligado a quién.'],
     ],
     allSources: 'Todas las fuentes, país por país',
@@ -127,7 +127,7 @@ const es: Words = {
     fileAlt: 'Parte de un informe de due diligence: dos proveedores demandaron por pagos atrasados, una multa y un análisis cuyas frases citan hechos numerados',
     finds: [
       ['Un jet también tiene papeles', 'Las aeronaves, los barcos y los terrenos tienen registros propios. Gotha coteja un nombre, y las empresas que hay detrás, con ocho registros de aeronaves, los barcos de Canadá, los padrones de varios estados de Estados Unidos y los terrenos de las empresas en Francia.', 'Cada hallazgo dice qué habla a su favor y qué en contra. Solo cuenta cuando usted ha confirmado que es de quien parece.'],
-      ['La foto dice más que el pie de foto', 'La matrícula de un avión detrás de un hombro. El nombre de un barco en su casco. La misma imagen en la historia de otra persona. Gotha lee las publicaciones públicas de una cuenta y sus imágenes, y marca el lugar.', 'Lee letras, nunca rostros. Donde una plataforma no deja entrar a ningún programa, usted abre la página y la guarda con un botón.'],
+      ['La foto dice más que el pie de foto', 'La matrícula de un avión detrás de un hombro. El nombre de un barco en su casco. La misma imagen en la historia de otra persona. Gotha lee las publicaciones públicas de una cuenta y sus imágenes, y marca el lugar.', 'Donde una plataforma no deja entrar a ningún programa, usted abre la página y la guarda con un botón.'],
     ],
     case: [
       ['Entregue el caso entero', 'Un solo archivo para un abogado, un cliente o un editor: cada hecho con las palabras de su fuente, las páginas guardadas, sus capturas de pantalla y una suma de verificación para cada una. Se abre sin Gotha.', 'Los contactos, los lazos personales y lo que usted haya escrito quedan fuera, salvo que decida incluirlos.'],
@@ -430,8 +430,7 @@ const es: Words = {
       ['Gotha y Luft', '<a href="/gotha/">Gotha</a> mira a las personas y al poder. Sigue los nombres por los registros públicos y vuelve con la red que hay detrás. <a href="/luft/">Luft</a> mira a los mercados y al trader. Mide el ruido, cuida los límites y distingue la habilidad de la suerte.'],
       ['Quién está detrás', 'Koroleva Lab fue fundado por <a href="https://evakoroleva.com/">Eva Koroleva</a>, ingeniera de machine learning y científica cognitiva. También escribe <a href="https://modelsofmind.com/">Models of Mind</a>, un blog en inglés sobre el aprendizaje automático y la mente.'],
       ['Lo que nos exigimos',
-        'Nuestros programas se enfrentan primero a casos cuya respuesta ya se conoce. El examen de setups de Luft se repitió 1000 veces con precios inventados en los que no se podía ganar nada, antes de que confiáramos en lo que decía sobre los reales. También publicamos los resultados que hablan en nuestra contra: <a href="/luft/tested-setups/">ninguno de los 32 setups</a> aprobó ese examen. Lo demás está en nuestras <a href="/research-standards/">normas de investigación</a>.',
-        'Gotha tiene reglas sobre lo que nunca recopila, como domicilios, datos filtrados y cualquier cosa sobre menores. Forman parte del código del programa, y sus pruebas las verifican. Nadie puede usarlo <a href="/responsible-use/">contra las personas</a>.'],
+        'Nuestros programas se enfrentan primero a casos cuya respuesta ya se conoce. El examen de setups de Luft se repitió 1000 veces con precios inventados en los que no se podía ganar nada, antes de que confiáramos en lo que decía sobre los reales. También publicamos los resultados que hablan en nuestra contra: <a href="/luft/tested-setups/">ninguno de los 32 setups</a> aprobó ese examen. Lo demás está en nuestras <a href="/research-standards/">normas de investigación</a>.'],
       ['Contacto', 'Escriba a <a href="mailto:launch@korolevalab.com">launch@korolevalab.com</a>.'],
     ],
   },

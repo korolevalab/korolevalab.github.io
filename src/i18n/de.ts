@@ -76,7 +76,7 @@ const de: Words = {
       ['Spuren', 'Das Alter einer Domain, ihre Doppelgänger, bekannt gewordene Datenlecks, E-Mail-Adressen, die sich fälschen lassen.'],
       ['Menschen', 'Ämter, Veröffentlichungen, Berufszulassungen und öffentliche Profile.'],
       ['Besitz', 'Flugzeuge, Schiffe und Jachten, Hotels, Weingüter, Rennpferde und Kunstwerke.'],
-      ['Grund und Boden', 'Grundsteuerlisten, Urkunden und Verkäufe in den USA, der Grundbesitz von Unternehmen in Frankreich. Nie eine Adresse.'],
+      ['Grund und Boden', 'Grundsteuerlisten, Urkunden und Verkäufe in den USA, der Grundbesitz von Unternehmen in Frankreich.'],
       ['Einfluss', 'Spenden, Geschenke an Mitglieder des britischen Unterhauses, Beteiligungen über 5\u00a0% und wer mit wem verbunden ist.'],
     ],
     allSources: 'Alle Quellen, Land für Land',
@@ -127,7 +127,7 @@ const de: Words = {
     fileAlt: 'Teil eines Due-Diligence-Berichts: Zwei Lieferanten klagten wegen verspäteter Zahlungen, dazu ein Bußgeld und eine Analyse, deren Sätze auf nummerierte Fakten verweisen',
     finds: [
       ['Auch ein Jet hat Papiere', 'Flugzeuge, Schiffe und Grundbesitz stehen in eigenen Registern. Gotha sucht einen Namen und die Firmen dahinter in acht Luftfahrzeugregistern, im Schiffsregister Kanadas, in den Grundsteuerlisten amerikanischer Bundesstaaten und im Grundbesitz von Unternehmen in Frankreich.', 'Bei jedem Fund steht, was für ihn spricht und was dagegen. Er zählt erst, wenn Sie die Zuordnung bestätigt haben.'],
-      ['Das Foto sagt mehr als die Bildunterschrift', 'Ein Flugzeugkennzeichen hinter einer Schulter. Ein Name am Rumpf. Dasselbe Bild in der Geschichte eines anderen. Gotha liest die öffentlichen Beiträge eines Kontos und seine Bilder und markiert die Stelle.', 'Es liest Buchstaben, nie Gesichter. Wo eine Plattform kein Programm hineinlässt, öffnen Sie die Seite selbst und speichern sie mit einem Knopf.'],
+      ['Das Foto sagt mehr als die Bildunterschrift', 'Ein Flugzeugkennzeichen hinter einer Schulter. Ein Name am Rumpf. Dasselbe Bild in der Geschichte eines anderen. Gotha liest die öffentlichen Beiträge eines Kontos und seine Bilder und markiert die Stelle.', 'Wo eine Plattform kein Programm hineinlässt, öffnen Sie die Seite selbst und speichern sie mit einem Knopf.'],
     ],
     case: [
       ['Geben Sie den ganzen Fall weiter', 'Eine Datei für die Anwältin, den Kunden oder die Redaktion: jeder Fakt im Wortlaut seiner Quelle, die gespeicherten Seiten, ihre Screenshots und zu jeder eine Prüfsumme. Die Datei öffnet sich auch ohne Gotha.', 'Kontakte, persönliche Verbindungen und Ihre eigenen Notizen bleiben draußen, solange Sie sie nicht hineinnehmen.'],
@@ -430,8 +430,7 @@ const de: Words = {
       ['Gotha und Luft', '<a href="/gotha/">Gotha</a> blickt auf Menschen und Macht. Es geht Namen in öffentlichen Quellen nach und bringt das Netzwerk dahinter mit zurück. <a href="/luft/">Luft</a> blickt auf die Märkte und auf den Trader. Es misst das Rauschen, achtet auf die Limits und unterscheidet Können von Glück.'],
       ['Wer dahintersteht', 'Koroleva Lab wurde von <a href="https://evakoroleva.com/">Eva Koroleva</a> gegründet, Machine-Learning-Ingenieurin und Kognitionswissenschaftlerin. Sie schreibt auch <a href="https://modelsofmind.com/">Models of Mind</a>, einen englischsprachigen Blog über maschinelles Lernen und den Geist.'],
       ['Woran wir uns messen',
-        'Unsere Programme bekommen zuerst Fälle, deren Antwort feststeht. Die Setup-Prüfung von Luft lief 1.000-mal auf erfundenen Kursen, an denen nichts zu verdienen war, bevor wir glaubten, was sie über echte sagt. Wir veröffentlichen auch Ergebnisse, die gegen uns sprechen: <a href="/luft/tested-setups/">Keines der 32 Setups</a> hat diese Prüfung bestanden. Alles Weitere steht in unseren <a href="/research-standards/">Forschungsstandards</a>.',
-        'Gotha hat Regeln dafür, was es nie sammelt, darunter Privatadressen, geleakte Daten und alles über Minderjährige. Sie sind Teil des Programmcodes, und seine Tests prüfen sie. Niemand darf es <a href="/responsible-use/">gegen Menschen</a> einsetzen.'],
+        'Unsere Programme bekommen zuerst Fälle, deren Antwort feststeht. Die Setup-Prüfung von Luft lief 1.000-mal auf erfundenen Kursen, an denen nichts zu verdienen war, bevor wir glaubten, was sie über echte sagt. Wir veröffentlichen auch Ergebnisse, die gegen uns sprechen: <a href="/luft/tested-setups/">Keines der 32 Setups</a> hat diese Prüfung bestanden. Alles Weitere steht in unseren <a href="/research-standards/">Forschungsstandards</a>.'],
       ['Kontakt', 'Schreiben Sie an <a href="mailto:launch@korolevalab.com">launch@korolevalab.com</a>.'],
     ],
   },
