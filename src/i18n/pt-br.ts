@@ -143,8 +143,6 @@ const pt: Words = {
       ['O modelo', 'Para ler a imprensa é preciso um modelo de linguagem de um provedor que você escolhe e que cobra de você. Os registros, as listas de sanções e as verificações periódicas são gratuitos.'],
       ['Quem vê um nome', 'Os registros e os serviços de busca que você consulta, e o seu modelo de linguagem. O Koroleva Lab não vê.'],
       ['Beneficiários finais', 'Aparecem onde um registro os publica, como no Reino Unido, na Tchéquia, na Eslováquia e na Letônia. Muitos países mantêm os seus fechados.'],
-      ['Nunca coleta', 'Endereços residenciais, dados vazados ou qualquer coisa sobre menores de 18 anos. Rostos nunca são comparados.'],
-      ['Não serve para', 'Decisões sobre emprego, crédito, seguro ou moradia. Um relatório não é um “consumer report” nos termos da lei dos EUA nem assessoria jurídica.'],
       ['No seu celular', 'Se você quiser, um bot do Telegram só seu avisa que uma verificação achou algo: quantos achados e de que tipo, nunca sobre quem.'],
       ['Contas e e-mails', 'Um nome de usuário chega aos sites em que se pergunta por ele. Um e-mail fica no seu computador e não é guardado; só o serviço de DNS do Google é consultado, sobre os domínios do remetente e das assinaturas.'],
       ['Última versão', '0.4.0, de 28 de dezembro de 2026. <a href="/releases/#gotha-0.4.0">O que há de novo</a>.'],

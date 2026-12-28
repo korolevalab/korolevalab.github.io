@@ -143,8 +143,6 @@ const de: Words = {
       ['Das Modell', 'Um die Presse zu lesen, braucht Gotha ein Sprachmodell von einem Anbieter Ihrer Wahl, der direkt mit Ihnen abrechnet. Register, Sanktionslisten und die regelmäßigen Prüfungen sind kostenlos.'],
       ['Wer einen Namen sieht', 'Die Register und Suchdienste, die Sie befragen, und Ihr Sprachmodell. Koroleva Lab sieht ihn nicht.'],
       ['Wirtschaftlich Berechtigte', 'Sichtbar, wo ein Register sie veröffentlicht, etwa in Großbritannien, Tschechien, der Slowakei und Lettland. Viele Länder halten ihre Register geschlossen.'],
-      ['Nie gesammelt', 'Privatadressen, geleakte Daten und alles über Menschen unter 18. Gesichter werden nie verglichen.'],
-      ['Nicht gedacht für', 'Entscheidungen über Beschäftigung, Kredit, Versicherung oder Wohnung. Ein Bericht ist keine Verbraucherauskunft im Sinne des US-Rechts (consumer report) und keine Rechtsberatung.'],
       ['Auf Ihrem Telefon', 'Wenn Sie möchten, meldet Ihnen ein eigener Telegram-Bot, dass eine Prüfung etwas gefunden hat: wie viele Funde und welcher Art, nie über wen.'],
       ['Konten und E-Mails', 'Ein Benutzername geht an die Websites, die danach gefragt werden. Eine E-Mail bleibt auf Ihrem Computer und wird nicht gespeichert; gefragt wird nur der DNS-Dienst von Google, nach den Domains des Absenders und der Signaturen.'],
       ['Neueste Version', '0.4.0 vom 28. Dezember 2026. <a href="/releases/#gotha-0.4.0">Was neu ist</a>.'],

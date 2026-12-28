@@ -145,8 +145,6 @@ const en = {
       ['The model', 'Reading the press takes a language model from a provider you choose, who bills you for it. Registries, sanctions lists and the regular checks are free.'],
       ['Who sees a name', 'The registries and search services you ask, and your language model. Koroleva Lab does not.'],
       ['Beneficial owners', 'Shown where a register publishes them, as in the United Kingdom, Czechia, Slovakia and Latvia. Many countries keep theirs closed.'],
-      ['Never collected', 'Home addresses, leaked data, anything about people under 18. Faces are never compared.'],
-      ['Not for', 'Decisions on employment, credit, insurance or housing. A report is not a consumer report and no legal advice.'],
       ['On your phone', 'If you like, a Telegram bot of your own tells you that a check has found something: how many findings and of what kind, never about whom.'],
       ['Accounts and emails', 'A username goes to the sites that are asked about it. An email stays on your computer and is not stored; only Google\'s DNS service is asked, about the domains of its sender and its signatures.'],
       ['Latest version', '0.4.0 of 28 December 2026. <a href="/releases/#gotha-0.4.0">What is new</a>.'],
