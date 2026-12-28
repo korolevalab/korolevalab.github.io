@@ -1,7 +1,7 @@
 ---
 title: "Privacidade"
 description: "O que o korolevalab.com e o Koroleva Lab ficam sabendo sobre você, por quê, por quanto tempo, quem mais vê esses dados e como corrigi-los ou apagá-los."
-lead: "Este site não usa cookies nem mostra publicidade. O Gotha e o Luft guardam seus dados no seu próprio computador e não nos informam nada."
+lead: "Este site não mostra publicidade e não carrega o Google Analytics para quem o visita a partir da União Europeia, do Reino Unido e da Suíça. O Gotha e o Luft guardam seus dados no seu próprio computador e não nos informam nada."
 short: "O que ficamos sabendo sobre você, por quê, e como pedir a exclusão."
 group: "Legal"
 order: 1
@@ -17,6 +17,8 @@ O Koroleva Lab é o responsável pelos dados pessoais descritos aqui. Se você t
 As páginas ficam armazenadas na Cloudflare, que também as entrega. Para enviar uma página a você, a Cloudflare trata o seu endereço IP, o endereço que você abriu e o que o seu navegador diz sobre si mesmo. Se uma página não carregar, o seu navegador poderá comunicar a falha à Cloudflare. A Cloudflare também informa ao site a que país pertence esse endereço IP, e o site abre no idioma desse país, se houver uma versão nele. Essa escolha não fica guardada em lugar nenhum.
 
 A Cloudflare também conta as visitas, com o Web Analytics dela. Vemos quais páginas foram abertas, a partir de qual site e de qual país, em que tipo de dispositivo, navegador e sistema operacional, e com que rapidez elas carregaram. A Cloudflare declara que [não usa cookies nem armazenamento local para isso e não identifica os visitantes por fingerprinting](https://www.cloudflare.com/web-analytics/). Esses dados não nos permitem saber quem você é.
+
+Para quem nos visita a partir do Espaço Econômico Europeu, do Reino Unido e da Suíça, o site não carrega o Google Analytics nem instala cookies. Nos demais países, o Google Analytics também conta as visitas. Ele instala cookies que duram até dois anos e permitem distinguir quem volta de quem entra pela primeira vez. O Google recebe o endereço da página, o site de onde você veio, a sua localização aproximada, o seu dispositivo e navegador, quais links para outros sites você abriu e até onde rolou a página. Ele fica sabendo que um formulário foi enviado, mas não o que foi escrito nele. Os recursos de publicidade estão desativados, e os dados ligados aos cookies são apagados 14 meses depois da sua última visita. O Google explica [como usa esses dados](https://policies.google.com/technologies/partner-sites). Se não quiser que suas visitas sejam contadas, bloqueie os cookies deste site no seu navegador ou instale [o complemento do Google](https://tools.google.com/dlpage/gaoptout).
 
 As fontes tipográficas, as imagens e as duas demonstrações vêm deste site. O que você digita em uma demonstração permanece no seu navegador.
 
@@ -52,6 +54,8 @@ Outra coisa é o que o próprio Koroleva Lab guarda sobre você. Pergunte, e nó
 ## Quem mais recebe dados
 
 A Cloudflare armazena este site, entrega as páginas, conta as visitas e encaminha as nossas mensagens. É uma empresa dos Estados Unidos. Ela declara que participa do EU-US Data Privacy Framework e que usa as cláusulas contratuais padrão da Comissão Europeia ([política de privacidade](https://www.cloudflare.com/privacypolicy/)).
+
+O Google conta as visitas como explicado acima. É uma empresa dos Estados Unidos ([política de privacidade](https://policies.google.com/privacy?hl=pt-BR)).
 
 Só repassamos dados a uma autoridade ou a um tribunal quando uma lei nos obriga a isso.
 

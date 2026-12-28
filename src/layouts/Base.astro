@@ -71,5 +71,9 @@ const all = langsOf(bare(path)), others = all.length > 1 ? all : [];
       {ui.foot.map((x) => <nav aria-label={x.label}><b>{x.title}</b>{x.links.map(([href, label]) => <a {...to(lang, href)}>{label}</a>)}</nav>)}
       <p class="small">© {new Date().getFullYear()} {NAME}, <Fragment set:html={ui.small} /></p>
     </div></footer>
+    <script>
+      import { count } from '../lib/count';
+      count();
+    </script>
   </body>
 </html>

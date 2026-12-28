@@ -1,7 +1,7 @@
 ---
 title: "Privacy"
 description: "What korolevalab.com and Koroleva Lab learn about you, why, for how long, who else sees it, and how to have it corrected or deleted."
-lead: "This site sets no cookies and shows no advertising. Gotha and Luft keep your data on your own computer and report nothing to us."
+lead: "This site shows no advertising and loads no Google Analytics for visitors from the European Union, the United Kingdom and Switzerland. Gotha and Luft keep your data on your own computer and report nothing to us."
 short: "What we learn about you, why, and how to have it deleted."
 group: "Legal"
 order: 1
@@ -17,6 +17,8 @@ Koroleva Lab is responsible for the personal data described here. Write to [laun
 The pages are stored at Cloudflare and delivered by it. To send you a page, Cloudflare processes your IP address, the address you opened and what your browser says about itself. If a page fails to load, your browser may report the failure to Cloudflare. Cloudflare also tells the site which country the IP address belongs to, and the site opens in the language of that country if there is a version in it. The choice is stored nowhere.
 
 Cloudflare also counts visits with its Web Analytics. We see which pages were opened, from which site and country, on what kind of device, browser and operating system, and how fast they loaded. Cloudflare states that it uses [no cookies or local storage for this and does not fingerprint visitors](https://www.cloudflare.com/web-analytics/). We cannot tell from it who you are.
+
+For visitors from the European Economic Area, the United Kingdom and Switzerland the site does not load Google Analytics and sets no cookies. Everywhere else Google Analytics counts visits too. It sets cookies that last up to two years and tell a returning visitor from a new one. Google receives the address of the page, the site you came from, your approximate location, your device and browser, which links to other sites you followed and how far you scrolled. It learns that a form was sent, but not what was written in it. Its advertising features are switched off, and the data tied to the cookies is deleted 14 months after your last visit. Google explains [how it uses such data](https://policies.google.com/technologies/partner-sites). To refuse, block the cookies of this site in your browser or install [the add-on from Google](https://tools.google.com/dlpage/gaoptout).
 
 Fonts, pictures and both demonstrations come from this site. What you enter in a demonstration stays in your browser.
 
@@ -52,6 +54,8 @@ What Koroleva Lab itself holds about you is another matter. Ask us, and we will 
 ## Who else receives data
 
 Cloudflare stores this site, delivers it, counts its visits and forwards our mail. It is a company in the United States. It states that it takes part in the EU-US Data Privacy Framework and uses the standard contractual clauses of the European Commission ([privacy policy](https://www.cloudflare.com/privacypolicy/)).
+
+Google counts visits as described above. It is a company in the United States ([privacy policy](https://policies.google.com/privacy)).
 
 We pass on data to an authority or a court only where a law obliges us to.
 

@@ -26,6 +26,7 @@ const t = words[lang].contact.form;
   </form>
 </div>
 <script>
+  import { lead } from '../lib/count';
   const box = document.querySelector<HTMLElement>('.request')!, form = box.querySelector('form')!, button = form.querySelector('button')!;
   const rules = form.querySelector<HTMLInputElement>('[name=rules]')!, notes = [...box.querySelectorAll<HTMLElement>('.note')];
   const program = () => (form.elements.namedItem('program') as RadioNodeList).value;
@@ -43,6 +44,7 @@ const t = words[lang].contact.form;
     const ok = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } }).then((r) => r.ok, () => false);
     button.disabled = false; button.textContent = words;
     form.hidden = ok;
+    if (ok) lead();
     show(ok ? 'sent' : 'failed');
   });
 </script>
