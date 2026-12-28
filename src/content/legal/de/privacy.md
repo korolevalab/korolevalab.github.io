@@ -5,7 +5,7 @@ lead: "Diese Website setzt keine Cookies und zeigt keine Werbung. Gotha und Luft
 short: "Was wir über Sie erfahren, wozu, und wie Sie es löschen lassen."
 group: "Legal"
 order: 1
-updated: "2026-12-27"
+updated: "2026-12-28"
 ---
 
 ## Wer verantwortlich ist
@@ -36,7 +36,8 @@ Einträge, Berichte, Trades und Einstellungen sind Dateien auf Ihrem Computer. K
 
 Beide Programme fragen Daten bei anderen Diensten ab, wenn Sie sie nutzen. Diese Dienste erfahren Ihre IP-Adresse und wonach gefragt wurde:
 
-- **Gotha** befragt die Register, Suchdienste und öffentlichen Quellen, die für eine Suche nötig sind. Wenn Sie ein Sprachmodell verbinden, erhält dessen Anbieter die Texte, die es lesen soll. Sanktionslisten werden vollständig heruntergeladen und auf Ihrem Computer abgeglichen. Eine Telefonnummer oder E-Mail-Adresse, die Sie prüfen, geht nur dann an Verzeichnisse, wenn Sie den Knopf dafür drücken.
+- **Gotha** befragt die Register, Suchdienste und öffentlichen Quellen, die für eine Suche nötig sind. Wenn Sie ein Sprachmodell verbinden, erhält dessen Anbieter die Texte, die es lesen soll. Sanktionslisten werden vollständig heruntergeladen und auf Ihrem Computer abgeglichen. Eine Telefonnummer oder E-Mail-Adresse, die Sie prüfen, geht nur dann an Verzeichnisse, wenn Sie den Knopf dafür drücken. Ein Benutzername geht an die Websites, die danach gefragt werden, und das Web Archive erfährt die Adresse eines Kontos, dessen frühere Fassungen Sie abfragen. Eine E-Mail, die Sie prüfen, bleibt auf Ihrem Computer und wird nicht gespeichert; der DNS-Dienst von Google erfährt die Domains des Absenders und der Signaturen.
+- **Der Browser-Knopf von Gotha** liest die geöffnete Seite, nur wenn Sie ihn drücken, und gibt sie an das Gotha auf demselben Computer. Er liest weder Ihren Verlauf noch Ihre anderen Tabs. Die Seite kann Ihren eigenen Namen oder Ihre Nachrichten zeigen: Sehen Sie sie an, bevor Sie sie weitergeben.
 - **Luft** fragt Binance und Yahoo nach Kursen. Wenn Sie einen öffentlichen Signalkanal prüfen lassen, öffnet es die Seite dieses Kanals. Wenn Sie die Assistenten einschalten, erhält Anthropic, was Sie zum Senden freigegeben haben, und Luft zeigt Ihnen den Text Wort für Wort. Wenn Sie ein Konto bei Binance verbinden, geht Ihr Schlüssel an Binance und an niemanden sonst.
 - **Meldungen auf Ihr Telefon** sind aus, bis Sie eines verbinden. Sie laufen über Telegram und einen eigenen Bot, und Telegram kann sie lesen. Die Meldungen von Gotha sagen, wie viele Funde es gibt und welcher Art, nie über wen. Die von Luft lassen Beträge, Kontonamen und Notizen weg, solange Sie es nicht anders wollen.
 

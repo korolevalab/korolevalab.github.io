@@ -1,5 +1,5 @@
 ---
-/** One case in the real program, step by step. The screens are taken by python/gotha_tour.py; everything named in them is invented. */
+/** One story in the real program, step by step: the case at the top of /gotha/, or one account. The screens are taken by python/gotha_tour.py; everything named in them is invented. */
 import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
 import focus from '../data/tour.json';
@@ -8,9 +8,13 @@ import { to, words, type Lang } from '../i18n';
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/tour/*.webp', { eager: true });
 const file = (name: string) => files[`../assets/tour/${name}.webp`].default;
 type Name = keyof typeof focus;
-const { lang } = Astro.props as { lang: Lang };
-const t = words[lang].tour;
-const steps = (['ask', 'dig', 'connect', 'suspect', 'prove'] as const).map((name) => ({ name, ...t.steps[name] }));
+const { lang, account = false } = Astro.props as { lang: Lang; account?: boolean };
+const { tour, accounts } = words[lang];
+const t = account ? accounts : tour;
+const steps = account
+  ? (['who', 'owner', 'past', 'letter'] as const).map((name) => ({ name, ...accounts.steps[name] }))
+  : (['ask', 'dig', 'connect', 'suspect', 'prove'] as const).map((name) => ({ name, ...tour.steps[name] }));
+const last = account ? { href: '#browser' } : to(lang, '/gotha/demo/reports/8/');
 const srcset = async (src: ImageMetadata, widths: number[], format: 'avif' | 'webp') =>
   (await Promise.all(widths.map(async (w) => `${(await getImage({ src, width: w, format, quality: 70 })).src} ${w}w`))).join(', ');
 const shots = await Promise.all(steps.map(async ({ name }) => {
@@ -21,26 +25,26 @@ const shots = await Promise.all(steps.map(async ({ name }) => {
 const sizes = '(max-width: 1240px) calc(100vw - 64px), 1176px';
 const place = (name: Name) => { const f = focus[name]; return `left:${f[0]}%;top:${f[1]}%;width:${f[2]}%;height:${f[3]}%`; };
 ---
-<div class="screen tour" id="try" data-tour>
+<div class="screen tour" id={account ? 'account' : 'try'} data-tour>
   <div class="screen-bar">
     <span class="app">{t.name}</span>
     <div class="steps" role="tablist" aria-label={t.label}>
       {steps.map((s, i) => <button type="button" role="tab" id={`step-${s.name}`} aria-controls={`part-${s.name}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{s.label}</button>)}
     </div>
-    <a class="enter" {...to(lang, '/gotha/demo/entities/2/')}>{t.demo}</a>
+    {!account && <a class="enter" {...to(lang, '/gotha/demo/entities/2/')}>{tour.demo}</a>}
   </div>
   <div class="parts">
     {steps.map((s, i) => (
       <div class:list={['part', i === 0 && 'on']} role="tabpanel" id={`part-${s.name}`} aria-labelledby={`step-${s.name}`}>
-        <div class="say"><div><h2>{s.title}</h2><p>{s.text}</p></div>
-          {i < steps.length - 1 ? <button type="button" class="next" data-next>{steps[i + 1].label}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></button> : <a class="next" {...to(lang, '/gotha/demo/reports/8/')}>{t.file}</a>}
+        <div class="say"><div>{account ? <h3>{s.title}</h3> : <h2>{s.title}</h2>}<p>{s.text}</p></div>
+          {i < steps.length - 1 ? <button type="button" class="next" data-next>{steps[i + 1].label}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></button> : <a class="next" {...last}>{t.file}</a>}
         </div>
         <div class="view">
           <picture>
             <source media="(max-width: 760px)" type="image/avif" srcset={shots[i].phoneAvif} sizes="calc(100vw - 40px)" width="780" height="1000" />
             <source media="(max-width: 760px)" type="image/webp" srcset={shots[i].phoneWebp} sizes="calc(100vw - 40px)" width="780" height="1000" />
             <source type="image/avif" srcset={shots[i].avif} sizes={sizes} />
-            <img src={shots[i].src} srcset={shots[i].webp} sizes={sizes} alt={s.alt} width={shots[i].wide.width} height={shots[i].wide.height} loading={i ? 'lazy' : 'eager'} fetchpriority={i ? 'low' : 'high'} decoding="async" />
+            <img src={shots[i].src} srcset={shots[i].webp} sizes={sizes} alt={s.alt} width={shots[i].wide.width} height={shots[i].wide.height} loading={i || account ? 'lazy' : 'eager'} fetchpriority={i || account ? 'low' : 'high'} decoding="async" />
           </picture>
           <i class="spot" style={place(s.name)}></i>
         </div>
@@ -49,21 +53,22 @@ const place = (name: Name) => { const f = focus[name]; return `left:${f[0]}%;top
 </div>
 
 <script>
-  const box = document.querySelector<HTMLElement>('[data-tour]')!;
-  const tabs = [...box.querySelectorAll<HTMLButtonElement>('[role="tab"]')], parts = [...box.querySelectorAll<HTMLElement>('.part')];
-  function show(n: number, focus = false) {
-    tabs.forEach((t, i) => { t.setAttribute('aria-selected', String(i === n)); t.tabIndex = i === n ? 0 : -1; });
-    parts.forEach((p, i) => p.classList.toggle('on', i === n));
-    if (focus) tabs[n].focus({ preventScroll: true });
-  }
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => show(i));
-    t.addEventListener('keydown', (event) => {
-      const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[event.key];
-      if (to === undefined) return;
-      event.preventDefault();
-      show((to + tabs.length) % tabs.length, true);
+  document.querySelectorAll<HTMLElement>('[data-tour]').forEach((box) => {
+    const tabs = [...box.querySelectorAll<HTMLButtonElement>('[role="tab"]')], parts = [...box.querySelectorAll<HTMLElement>('.part')];
+    function show(n: number, focus = false) {
+      tabs.forEach((t, i) => { t.setAttribute('aria-selected', String(i === n)); t.tabIndex = i === n ? 0 : -1; });
+      parts.forEach((p, i) => p.classList.toggle('on', i === n));
+      if (focus) tabs[n].focus({ preventScroll: true });
+    }
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => show(i));
+      t.addEventListener('keydown', (event) => {
+        const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[event.key];
+        if (to === undefined) return;
+        event.preventDefault();
+        show((to + tabs.length) % tabs.length, true);
+      });
     });
+    box.querySelectorAll('[data-next]').forEach((b, i) => b.addEventListener('click', () => show(i + 1, true)));
   });
-  box.querySelectorAll('[data-next]').forEach((b, i) => b.addEventListener('click', () => show(i + 1, true)));
 </script>

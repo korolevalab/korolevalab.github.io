@@ -1,8 +1,10 @@
-"""Takes the five screens of the tour on /gotha/ from a running Gotha with made-up records, wide and for a phone.
+"""Takes the screens of the two tours on /gotha/ from a running Gotha with made-up records, wide and for a phone.
 
-    CHROMIUM=<path> uv run --with playwright --with pillow python python/gotha_tour.py http://localhost:8791
+    CHROMIUM=<path> LETTER=<file> uv run --with playwright --with pillow python python/gotha_tour.py http://localhost:8791
 
-Writes src/assets/tour/*.webp and src/data/tour.json, the part of each screen that the step is about, in percent.
+The second tour asks about a username, two accounts and a letter: that Gotha has to run on a made-up web too, or it asks real sites about a made-up name.
+LETTER is the file of the letter. Names behind the address take only these steps. Writes src/assets/tour/*.webp and src/data/tour.json, the part of each
+screen that the step is about, in percent.
 """
 import asyncio
 import io
@@ -18,6 +20,7 @@ SITE = sys.argv[1].rstrip("/")
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "src" / "assets" / "tour"
 WIDE, PHONE = (1280, 740), (390, 500)
+NAME = "emarquezexample"
 # Where the records of the network stand: the founder above, the company and its investor below her, the others around them.
 PLACES = {"Elena Márquez": (330, 110), "Lumbre Capital": (170, 330), "Solar Altiplano": (470, 330), "Nora Feldmann": (75, 215), "Pampa Storage": (160, 475),
           "Iván Robledo": (315, 500), "Costa Grid": (430, 495), "Harlan Ridge": (560, 470), "Andrés Quiroga": (600, 365), "Universidad del Cerro": (590, 235),
@@ -30,10 +33,16 @@ NODE = """n => { const r = [...document.querySelectorAll('#graph .graph-node')].
 BLOCK = """title => { const h = [...document.querySelectorAll('main h2')].find(x => x.textContent.trim().startsWith(title)); return h.closest('section') || h.parentElement; }"""
 
 
-async def ask(page):
+async def typed(page, words):
+    """The one box, after it has said what it takes the words for."""
     await page.goto(SITE + "/")
-    await page.locator(".ask label", has_text="One company").click()
-    await page.locator(".ask textarea").fill("Solar Altiplano")
+    await page.locator(".ask textarea").fill(words)
+    await page.locator(".ask-says strong").first.wait_for()
+    await page.wait_for_timeout(400)
+
+
+async def ask(page):
+    await typed(page, "Solar Altiplano SpA")
     return await page.evaluate_handle("document.querySelector('.ask')")
 
 
@@ -73,6 +82,48 @@ async def suspect(page):
 async def prove(page):
     await page.goto(SITE + "/reports/8")
     return await page.evaluate_handle(BLOCK, "Sources")
+
+
+async def checked(page, words, until):
+    await typed(page, words)
+    await page.locator(".ask button[type=submit]", has_text="Search").first.click()
+    await page.wait_for_url("**/lookups/*")
+    await page.locator("main h2", has_text=until).first.wait_for()
+
+
+async def around(page, first, last, top):
+    """The part from one element to another, after the page was moved so that it begins at `top`."""
+    await page.evaluate("([a, y]) => scrollBy(0, document.querySelector(a).getBoundingClientRect().top - y)", [first, top])
+    await page.wait_for_timeout(300)
+    x, y, w, b = await page.evaluate("""([a, b]) => { const r = document.querySelector(a).getBoundingClientRect(), l = [...document.querySelectorAll(b)].pop().getBoundingClientRect();
+      return [Math.min(r.x, l.x), r.y, Math.max(r.width, l.width), l.bottom]; }""", [first, last])
+    height = page.viewport_size["height"]
+    return [x - 16, y - 12, w + 32, min(b, height + 20) - y + 18]
+
+
+async def who(page):
+    await checked(page, NAME, "Nobody has it on")
+    return await around(page, ".circle", ".circle", 24 if page.viewport_size["width"] == PHONE[0] else 160)
+
+
+async def owner(page):
+    await checked(page, f"https://github.com/{NAME} https://x.com/{NAME}", "Cannot be copied")
+    await page.evaluate("[...document.querySelectorAll('main h2')].find(h => h.textContent.trim() === 'Cannot be copied').parentElement.id = 'proof'")
+    return await around(page, "#proof", "#proof", 24 if page.viewport_size["width"] == PHONE[0] else 250)
+
+
+async def past(page):
+    await page.goto(SITE + "/entities/1/posts")
+    await page.evaluate("""() => { const rows = [...document.querySelectorAll('main .row')].filter(r => /Analyst at Harlan Ridge/.test(r.textContent)); rows[0].id = 'then'; }""")
+    return await around(page, "#then", "#then", 24 if page.viewport_size["width"] == PHONE[0] else 440)
+
+
+async def letter(page):
+    await page.goto(SITE + "/check-mail")
+    await page.locator("input[name=letter]").set_input_files(os.environ["LETTER"])
+    await page.locator(".picture-form button").click()
+    await page.locator(".mail-verdict").wait_for()
+    return await around(page, ".mail-verdict", ".mail-verdict + .home-block", 24 if page.viewport_size["width"] == PHONE[0] else 190)
 
 
 def keep(shot, name):
@@ -120,13 +171,15 @@ async def home(browser):
 
 async def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    steps = {"ask": ask, "dig": dig, "connect": connect, "suspect": suspect, "prove": prove}
-    focus = {}
+    steps = {"ask": ask, "dig": dig, "connect": connect, "suspect": suspect, "prove": prove, "who": who, "owner": owner, "past": past, "letter": letter}
+    data, wanted = ROOT / "src" / "data" / "tour.json", sys.argv[2:] or list(steps)
+    focus = json.loads(data.read_text())
     async with async_playwright() as pw:
         browser = await pw.chromium.launch(executable_path=os.environ.get("CHROMIUM"))
-        await asyncio.gather(*(take(browser, n, s, size, focus) for n, s in steps.items() for size in (WIDE, PHONE) if (n, size) != ("connect", PHONE)), narrow(browser), home(browser))
+        network = [narrow(browser), home(browser)] if "connect" in wanted else []
+        await asyncio.gather(*(take(browser, n, s, size, focus) for n, s in steps.items() if n in wanted for size in (WIDE, PHONE) if (n, size) != ("connect", PHONE)), *network)
         await browser.close()
-    (ROOT / "src" / "data" / "tour.json").write_text(json.dumps({n: focus.get(n) for n in steps}, indent=1) + "\n")
+    data.write_text(json.dumps({n: focus[n] for n in steps if n in focus}, indent=1) + "\n")
     print(focus, [(f.name, f.stat().st_size // 1000) for f in sorted(OUT.iterdir())])
 
 

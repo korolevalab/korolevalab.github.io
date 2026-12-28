@@ -1,6 +1,57 @@
 [
   {
     "name": "Gotha",
+    "version": "0.4.0",
+    "date": "2026-12-28",
+    "page": "/gotha/",
+    "lead": "Six tools for accounts, emails and numbers, and a simpler way to everything.",
+    "added": [
+      ["One search box", "A name, a link, a number, a picture, an email, a document: Gotha sees what it is and says what will happen before it asks anybody."],
+      ["Sources", "Keys, the model and the free checks are connected on a page and work at once. A stored key is never shown."],
+      ["Fewer tabs", "A record shows the tabs that hold something. The empty ones wait under More, each with a line that says what it is for."],
+      ["The button for your browser", "An extension for Chrome, Edge and Brave gives the page you have open to Gotha when you press it: its picture, its words, the address, the time and checksums. So far tried in Chrome only."],
+      ["Earlier profiles", "What an account on X, Instagram, Facebook, YouTube or GitHub said of itself in other years, from the copies of the Web Archive, and whether the username belonged to somebody else before."],
+      ["An email from its file", "The signature of the sender's servers, the way from server to server, and what does not fit: a domain that looks like the one on your record, an answer that goes elsewhere, a link that leads to another address."],
+      ["A username on more than 80 sites", "Accounts are put together only with a reason. Names that are merely taken stand apart."],
+      ["One owner or two", "Two accounts side by side: what only the owner can do, what anybody can copy, and what speaks against one owner."],
+      ["Whose number, whose address", "Registers in which companies gave their contacts themselves, in the EU, Colombia, New York City and France, and what the owner of an address published. They are asked only when you press the button."],
+      ["Coming from 0.3.0", "A backup is made before the upgrade. After it, the records open in 0.4.0 only."]
+    ]
+  },
+  {
+    "name": "Gotha",
+    "version": "0.3.0",
+    "date": "2026-12-27",
+    "page": "/gotha/",
+    "lead": "What a long test of the whole program found, put right.",
+    "added": [
+      ["Names on sanctions lists", "Of 7,715 people on the US list, 436 were not found by their own name, because the list writes it in another order. Now it is 1. Companies with the legal form in front are found as well."],
+      ["A list that does not answer", "It is asked again, and an investigation names it instead of saying that there is nothing new."],
+      ["Deleted records", "What was found about a deleted record could land on another one. No number is given out twice now."],
+      ["Contacts in quotes", "A phone number or an email address inside a quote no longer slips into reports and evidence packages."],
+      ["Two terms in one post", "They are two connections with their own years, no longer one long one."],
+      ["Quotes that are not on the page", "A fact with such a quote counts as reported only, however official the source is."],
+      ["Coming from 0.2.0", "Run the free checks of important records again: they may show names that were missed. Make reports anew before you hand one over."]
+    ]
+  },
+  {
+    "name": "Luft",
+    "version": "0.3.0",
+    "date": "2026-12-27",
+    "page": "/luft/",
+    "lead": "What a long test of the whole program found, put right. Still practice trading only: no order leaves the computer.",
+    "added": [
+      ["The stops of open trades", "The size of one more trade now assumes that every stop you already have is hit. Before, two trades could each use up the whole day."],
+      ["Luck", "Luft speaks about luck from 50 trades on, no longer from five. Invented records without an edge, looked at after every trade, were told in 30% to 45% of the cases that luck is unlikely; now in 2% to 6.5%."],
+      ["Prices that have stopped", "After ten seconds Luft says so, takes no practice trade on them and tells you that price alerts there cannot fire."],
+      ["Complete results", "The Black box counts every trade, not only the newest 500, and keeps one that was open when Luft was ended by force."],
+      ["Numbers as you write them", "A price such as 50,151.3 was read as 50.151. Commas, points and spaces are understood now."],
+      ["CME futures on coins", "Bitcoin, Ether and Solana are imported with the size of their contracts. If you have imported such a file before, remove it and add it again."],
+      ["The calendar", "It goes to 31 December 2027 and says so when it runs out."]
+    ]
+  },
+  {
+    "name": "Gotha",
     "version": "0.2.0",
     "date": "2026-12-27",
     "page": "/gotha/",

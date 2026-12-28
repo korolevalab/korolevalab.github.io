@@ -4,8 +4,12 @@ import Tour from '../../../components/Tour.astro';
 import Facts from '../../../components/Facts.astro';
 import PageHead from '../../../components/PageHead.astro';
 import Shot from '../../../components/Shot.astro';
+import box from '../../../assets/gotha-box.webp';
+import button from '../../../assets/gotha-button.webp';
+import keys from '../../../assets/gotha-connect.webp';
 import report from '../../../assets/gotha-report-part.webp';
 import review from '../../../assets/gotha-review.webp';
+import saved from '../../../assets/gotha-saved.webp';
 import { at, langPaths, rich, to, words, type Lang } from '../../../i18n';
 import Base from '../../../layouts/Base.astro';
 import { breadcrumbs, software } from '../../../lib/schema';
@@ -35,6 +39,10 @@ const { gotha: t, ui } = words[lang];
     <p style="margin-top:36px"><a class="more" href={at(lang, '/gotha/sources/')}>{t.allSources}</a></p>
   </div></section>
 
+  <section class="sec"><div class="wrap pair flip">
+    <div class="copy"><h2>{t.box}</h2>{t.boxText.map((p) => <p>{p}</p>)}</div>
+    <Shot part src={box} alt={t.boxAlt} />
+  </div></section>
   <section class="sec"><div class="wrap pair">
     <div class="copy"><h2>{t.names}</h2>{t.namesText.map((p) => <p>{p}</p>)}</div>
     <Shot part src={review} alt={t.namesAlt} />
@@ -45,6 +53,23 @@ const { gotha: t, ui } = words[lang];
       <div class="row"><a class="btn" {...to(lang, '/gotha/demo/reports/8/')}>{t.fileGo}</a></div>
     </div>
     <Shot part src={report} alt={t.fileAlt} />
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="copy"><h2>{t.trail}</h2><p>{t.trailText}</p></div>
+    <div class="account"><Tour lang={lang} account /></div>
+  </div></section>
+
+  <section class="sec tint" id="browser"><div class="wrap">
+    <div class="pair">
+      <div class="copy"><h2>{t.browser}</h2>{t.browserText.map((p) => <p>{p}</p>)}</div>
+      <Shot src={button} alt={t.browserAlt}>{t.browserNote}</Shot>
+    </div>
+    <div class="pair flip after">
+      <div class="copy"><h2>{t.saved}</h2>{t.savedText.map((p) => <p>{p}</p>)}</div>
+      <Shot part src={saved} alt={t.savedAlt} />
+    </div>
+    <div class="grid3 after">{t.button.map(([head, text]) => <div><h3>{head}</h3><p>{text}</p></div>)}</div>
   </div></section>
 
   <section class="sec"><div class="wrap pair even">
@@ -58,6 +83,10 @@ const { gotha: t, ui } = words[lang];
   <section class="sec"><div class="wrap pair even">
     <div class="copy"><h2>{t.open}</h2><p>{t.openText}</p></div>
     <div class="copy"><h2>{t.yours}</h2><p>{t.yoursText}</p></div>
+  </div></section>
+  <section class="sec"><div class="wrap pair">
+    <div class="copy"><h2>{t.keys}</h2>{t.keysText.map((p) => <p>{p}</p>)}</div>
+    <Shot part src={keys} alt={t.keysAlt} />
   </div></section>
 
   <section class="sec"><div class="wrap">

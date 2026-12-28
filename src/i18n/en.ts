@@ -53,7 +53,7 @@ const en = {
   gotha: {
     title: 'OSINT and due diligence software · Gotha',
     description: 'Gotha maps the people, companies and money behind a name: OSINT and due diligence in registries, sanctions lists, courts and the press, with proof.',
-    features: ['Company and person background research', 'Due diligence reports with numbered sources', 'Sanctions list screening', 'Link analysis', 'Monitoring of public sources', 'Case files and evidence packages', 'Search for aircraft, ships and land'],
+    features: ['Company and person background research', 'Due diligence reports with numbered sources', 'Sanctions list screening', 'Link analysis', 'Monitoring of public sources', 'Case files and evidence packages', 'Search for aircraft, ships and land', 'Username search and comparison of accounts', 'Check of email signatures', 'Browser extension that saves pages as evidence'],
     h1: 'Every name leads somewhere',
     lead: 'Gotha follows a person or a company through registries, courts, sanctions lists and the press, and brings back the network behind the name.',
     almanach: 'For almost two centuries, power had a directory',
@@ -80,6 +80,39 @@ const en = {
       ['Influence', 'Donations, gifts to members of the House of Commons, stakes of more than 5%, and who is tied to whom.'],
     ] as Pairs,
     allSources: 'Every source, country by country',
+    /** One box for every search, the second tour, the browser button and the keys. */
+    box: 'Put in what you have. Gotha sees what it is',
+    boxText: [
+      'A name, a link, a phone number, a domain, a photo, an email. There is one box, and it says what it takes your words for and what will happen next, before anybody is asked.',
+      'What costs money starts only after the box has said so.',
+    ],
+    boxAlt: 'The search box of Gotha with the link of an account: Gotha takes it for a profile, says that the check is free, and finds the account on the record of Elena Márquez',
+    trail: 'An account leaves a trail',
+    trailText: 'One username on more than 80 sites. Two profiles side by side. What an account said of itself ten years ago. An email, checked down to the key that signed it. Here is the founder from the case above once more.',
+    browser: 'Some pages open only for you',
+    browserText: [
+      'X, LinkedIn, Instagram and Facebook keep most of their pages for people who are signed in, and turn programs away. You can read them. So one button in your browser hands the page you have open to Gotha.',
+      'It keeps a picture of the page, its words, its address, the time and a checksum. The words you have marked come along as a quote.',
+    ],
+    browserAlt: 'The browser button of Gotha beside an invented post: the marked sentence, a note and the button Save this page',
+    browserNote: 'The people, the post and the page are invented. The window of the button is the real one.',
+    saved: 'Then you say whose page it is',
+    savedText: [
+      'Gotha knows the account from your record and proposes the person. The numbers and addresses on the page wait for your tick, because a page shows other people too.',
+      'From then on it is a source like any other: in the search, in the chronology, in the file you hand over.',
+    ],
+    savedAlt: 'The saved page in Gotha: its address, the time, the SHA-256 of the picture, the proposed record of Elena Márquez and the marked sentence as a post',
+    button: [
+      ['It waits for you', 'It reads the page you have open, when you press it. Not your other tabs, not your history.'],
+      ['It knows one address', 'The page goes to the Gotha on the same computer and nowhere else. Gotha itself signs in nowhere.'],
+      ['It is set up once', 'Add the folder that comes with Gotha to Chrome, Edge or Brave and paste a code. So far it has been tried in Chrome only, and it is in no store.'],
+    ] as Pairs,
+    keys: 'Connect a source, keep the key',
+    keysText: [
+      'Most sources need no key. For the others, the page Sources shows where to get one, most of them free, and takes it.',
+      'A key stays in a file on your computer, goes to its own service only and is not shown again.',
+    ],
+    keysAlt: 'The page Sources: Wikidata and the SEC are connected, and for Companies House there is a field for the key',
     names: 'Same name, different life',
     namesText: [
       'A name is a crowd. Gotha weighs every page against the employer, the place, the age and the field it already knows, sets the strangers aside and keeps the one you came for. When it cannot be sure, it asks you.',
@@ -96,7 +129,7 @@ const en = {
     /** Pairs of a heading and its paragraphs, side by side */
     finds: [
       ['A jet has papers too', 'Aircraft, ships and land stand in registers of their own. Gotha holds a name, and the companies behind it, against eight registers of aircraft, the ships of Canada, the land rolls of American states and the land of companies in France.', 'Each find says what speaks for it and what against. It counts only after you have said that it is theirs.'],
-      ['The photo says more than the caption', 'A tail number behind a shoulder. A name on a hull. The same picture in somebody else\'s story. Gotha reads the public posts of an account and its pictures, and marks the place.', 'It reads letters, never faces. Where a platform lets no program in, you get the link and write down what you saw.'],
+      ['The photo says more than the caption', 'A tail number behind a shoulder. A name on a hull. The same picture in somebody else\'s story. Gotha reads the public posts of an account and its pictures, and marks the place.', 'It reads letters, never faces. Where a platform lets no program in, you open the page yourself and save it with one button.'],
     ],
     case: [
       ['Hand over the whole case', 'One file for a lawyer, a client or an editor: every fact in the words of its source, the saved pages, their screenshots and a checksum for each. It opens without Gotha.', 'Contacts, personal ties and what you wrote yourself stay out unless you put them in.'],
@@ -115,18 +148,28 @@ const en = {
       ['Never collected', 'Home addresses, leaked data, anything about people under 18. Faces are never compared.'],
       ['Not for', 'Decisions on employment, credit, insurance or housing. A report is not a consumer report and no legal advice.'],
       ['On your phone', 'If you like, a Telegram bot of your own tells you that a check has found something: how many findings and of what kind, never about whom.'],
-      ['Latest version', '0.2.0 of 27 December 2026. <a href="/releases/#gotha-0.2.0">What is new</a>.'],
+      ['Accounts and emails', 'A username goes to the sites that are asked about it. An email stays on your computer and is not stored; only Google\'s DNS service is asked, about the domains of its sender and its signatures.'],
+      ['Latest version', '0.4.0 of 28 December 2026. <a href="/releases/#gotha-0.4.0">What is new</a>.'],
     ] as Pairs,
     ask: 'Whose name would you enter first?', demo: 'Enter the demo',
   },
   tour: {
     name: 'One case, five steps', label: 'One case, step by step', demo: 'Open the demo', file: 'Read the whole file',
     steps: {
-      ask: { label: 'Ask', title: 'A solar company in Chile wants a deposit', text: 'Its website is beautiful. You have one name.', alt: 'The search of Gotha with the name Solar Altiplano entered as a company' },
+      ask: { label: 'Ask', title: 'A solar company in Chile wants a deposit', text: 'Its website is beautiful. You have one name.', alt: 'The search box of Gotha with the name Solar Altiplano SpA, which Gotha takes for a company' },
       dig: { label: 'Dig', title: 'Two suppliers took it to court. An authority fined it', text: 'The website mentions neither.', alt: 'The report on Solar Altiplano: a lawsuit over late payments and a fine for work without an environmental permit, both of medium weight' },
       connect: { label: 'Connect', title: 'Its outside investor is partly owned by its own founder', text: 'She sat on both sides of the table.', alt: 'The network around Elena Márquez: she is tied to Solar Altiplano and to Lumbre Capital, and Lumbre Capital is tied to Solar Altiplano' },
       suspect: { label: 'Suspect', title: 'Two domains, one character away, can receive mail', text: 'The next invoice may not come from the company.', alt: 'The security page of Solar Altiplano with three domains that look like its own, two of them able to receive mail' },
       prove: { label: 'Prove', title: 'Fourteen facts, seven sources, one number for each', text: 'A sentence without proof does not stay.', alt: 'The end of the report: findings with their numbers, and the list of seven sources behind them' },
+    },
+  },
+  accounts: {
+    name: 'One account, four questions', label: 'One account, step by step', file: 'The button for your browser',
+    steps: {
+      who: { label: 'Who', title: 'One username, two people', text: 'Three of the accounts are hers. Two belong to somebody who plays chess.', alt: 'The answer on a username: three accounts tied to Elena Márquez, with the reason for each tie, and two of an Esteban Marquez' },
+      owner: { label: 'Whose', title: 'Anybody can copy a name. Nobody else can make her site link back', text: 'Her site names both accounts, and both name her site.', alt: 'Two accounts side by side: one owner. The company site links to both and both link to it, which cannot be copied; the same username and name can' },
+      past: { label: 'Before', title: 'In 2014 she worked for an investor that owns 22% of her company today', text: 'Her profile no longer says so. A copy from back then does.', alt: 'Earlier versions of a profile: from 2014 to 2016 it had the name Elena Marquez-Ruiz, analyst at Harlan Ridge' },
+      letter: { label: 'Email', title: 'The signature is real. The sender is not', text: 'One letter too many in the domain, and new bank details for the invoice.', alt: 'The check of an email: signed by solarraltiplano.example, a domain that looks like the one on the record, with a link that leads elsewhere' },
     },
   },
   sources: {
@@ -206,7 +249,7 @@ const en = {
       ['Direction', 'Luft does not say where the price will go. We looked for a way to tell and found none that pays its costs.'],
       ['Markets', 'Bitcoin, Ether and Solana live from Binance. E-mini S&amp;P 500, Nasdaq 100, crude oil, gold and 10-year notes about ten minutes late from Yahoo.'],
       ['Your data', 'Trades and rules stay on your computer. An optional assistant sends your question to Anthropic and is off until you switch it on.'],
-      ['Latest version', '0.2.0 of 27 December 2026. <a href="/releases/#luft-0.2.0">What is new</a>.'],
+      ['Latest version', '0.3.0 of 27 December 2026. <a href="/releases/#luft-0.3.0">What is new</a>.'],
       ['No advice', 'A forecast can be wrong, and past hours do not promise future ones. Nothing here is advice to buy or sell.'],
     ] as Pairs,
     ask: 'Where does it usually go wrong?', demo: 'Face another hour',
@@ -332,7 +375,7 @@ const en = {
       ['One sentence', 'Koroleva Lab builds intelligence software: Gotha for research on people and companies, Luft for risk in futures trading.'],
       ['One paragraph', 'Koroleva Lab builds software for people who have to decide on incomplete evidence. Gotha follows a person or a company through registries, courts, sanctions lists and the press, and shows the network behind the name with a source for every line. Luft measures how far a market moves without meaning anything and holds a trade against that before the order goes out. Both run on the user\'s own computer.'],
       ['Founder', '<a href="https://evakoroleva.com/">Eva Koroleva</a>, a machine learning engineer and cognitive scientist. She also writes <a href="https://modelsofmind.com/">Models of Mind</a>, a blog on machine learning and the mind.'],
-      ['Products', '<a href="/gotha/">Gotha</a> and <a href="/luft/">Luft</a>, both in private development. Version 0.1.0 of each appeared on 25 December 2026, version 0.2.0 on 27 December 2026.'],
+      ['Products', '<a href="/gotha/">Gotha</a> and <a href="/luft/">Luft</a>, both in private development. Version 0.1.0 of each appeared on 25 December 2026, versions 0.2.0 and 0.3.0 on 27 December 2026, version 0.4.0 of Gotha on 28 December 2026.'],
       ['Published results', '<a href="/luft/tested-setups/">32 well-known trading setups</a> tested after costs, of which none passed, and the <a href="/blog/">articles in the blog</a>.'],
       ['Contact', '{mail}'],
     ] as Pairs,

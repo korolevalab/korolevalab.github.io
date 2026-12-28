@@ -5,7 +5,7 @@ lead: "Der sicherste Server für Ihre Recherchen ist der, den es nicht gibt. Got
 short: "Wie Ihre Daten geschützt sind und wie Sie eine Schwachstelle melden."
 group: "Trust"
 order: 2
-updated: "2026-12-27"
+updated: "2026-12-28"
 ---
 
 ## Wie die Programme gebaut sind
@@ -18,10 +18,10 @@ updated: "2026-12-27"
 
 ## Worum Sie sich selbst kümmern
 
-- Die Daten liegen in gewöhnlichen Dateien, und die Versionen 0.1.0 und 0.2.0 der Programme verschlüsseln sie nicht. Das Passwort eines Profils sperrt das Fenster und verschlüsselt die Dateien ebenfalls nicht. Schalten Sie die Verschlüsselung Ihrer Festplatte ein, etwa FileVault auf dem Mac.
-- Die Schlüssel für Dienste, die Sie mit Gotha verbinden, liegen in einer Einstellungsdatei. Geben Sie jedem Schlüssel ein Ausgabenlimit und geben Sie den Ordner nicht weiter.
+- Die Daten liegen in gewöhnlichen Dateien, und die Programme verschlüsseln sie bis zu den aktuellen Versionen nicht. Das Passwort eines Profils sperrt das Fenster und verschlüsselt die Dateien ebenfalls nicht. Schalten Sie die Verschlüsselung Ihrer Festplatte ein, etwa FileVault auf dem Mac.
+- Die Schlüssel für Dienste, die Sie mit Gotha verbinden, liegen in einer Einstellungsdatei. Einen gespeicherten Schlüssel zeigt Gotha nicht wieder an. Geben Sie jedem Schlüssel ein Ausgabenlimit und geben Sie den Ordner nicht weiter.
 - Machen Sie Backups und bewahren Sie sie so sicher auf wie das Original. Seit Version 0.2.0 legen beide Programme täglich selbst eines an, aber auf derselben Festplatte. Bewahren Sie ein weiteres an einem anderen Ort auf.
-- Die Mac-App der Versionen 0.1.0 und 0.2.0 ist nicht mit einem Zertifikat von Apple signiert. Nehmen Sie eine Kopie nur von uns an.
+- Die Mac-Apps sind bis zu den aktuellen Versionen nicht mit einem Zertifikat von Apple signiert. Nehmen Sie eine Kopie nur von uns an.
 
 ## Ein Problem melden
 

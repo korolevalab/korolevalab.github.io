@@ -5,7 +5,7 @@ lead: "El servidor más seguro para su investigación es el que no existe. Gotha
 short: "Cómo están protegidos sus datos y cómo avisar de una vulnerabilidad."
 group: "Trust"
 order: 2
-updated: "2026-12-27"
+updated: "2026-12-28"
 ---
 
 ## Cómo están hechos los programas
@@ -18,10 +18,10 @@ updated: "2026-12-27"
 
 ## Lo que depende de usted
 
-- Los datos están en archivos corrientes, y las versiones 0.1.0 y 0.2.0 de los programas no los cifran. La contraseña de un perfil bloquea la ventana, y tampoco cifra los archivos. Active el cifrado de su disco, por ejemplo FileVault en un Mac.
-- Las claves de los servicios que conecte a Gotha están en un archivo de configuración. Ponga a cada clave un límite de gasto y no comparta la carpeta.
+- Los datos están en archivos corrientes, y los programas, hasta las versiones actuales, no los cifran. La contraseña de un perfil bloquea la ventana, y tampoco cifra los archivos. Active el cifrado de su disco, por ejemplo FileVault en un Mac.
+- Las claves de los servicios que conecte a Gotha están en un archivo de configuración. Gotha no vuelve a mostrar una clave guardada. Ponga a cada clave un límite de gasto y no comparta la carpeta.
 - Haga copias de seguridad y guárdelas con el mismo cuidado que el original. Desde la versión 0.2.0, ambos programas hacen una al día por sí solos, pero en el mismo disco. Tenga otra en un lugar distinto.
-- La aplicación para Mac de las versiones 0.1.0 y 0.2.0 no está firmada con un certificado de Apple. Acepte solo una copia que venga de nosotros.
+- Las aplicaciones para Mac, hasta las versiones actuales, no están firmadas con un certificado de Apple. Acepte solo una copia que venga de nosotros.
 
 ## Avisar de un problema
 

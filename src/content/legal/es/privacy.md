@@ -5,7 +5,7 @@ lead: "Este sitio no instala cookies ni muestra publicidad. Gotha y Luft guardan
 short: "Qué sabemos de usted, por qué, y cómo pedir que se borre."
 group: "Legal"
 order: 1
-updated: "2026-12-27"
+updated: "2026-12-28"
 ---
 
 ## Responsable del tratamiento
@@ -36,7 +36,8 @@ Las fichas, los informes, las operaciones y los ajustes son archivos en su compu
 
 Ambos programas piden datos a otros servicios mientras usted los usa. Esos servicios conocen su dirección IP y lo que se les preguntó:
 
-- **Gotha** consulta los registros, los buscadores y las fuentes públicas que hacen falta para una búsqueda. Si usted conecta un modelo de lenguaje, su proveedor recibe los textos que el modelo debe leer. Las listas de sanciones se descargan enteras y se comparan en su computadora. Un número de teléfono o una dirección de correo que quiera comprobar solo se envía a los directorios cuando usted pulsa el botón correspondiente.
+- **Gotha** consulta los registros, los buscadores y las fuentes públicas que hacen falta para una búsqueda. Si usted conecta un modelo de lenguaje, su proveedor recibe los textos que el modelo debe leer. Las listas de sanciones se descargan enteras y se comparan en su computadora. Un número de teléfono o una dirección de correo que quiera comprobar solo se envía a los directorios cuando usted pulsa el botón correspondiente. Un nombre de usuario llega a los sitios donde se pregunta por él, y el Web Archive recibe la dirección de la cuenta cuyas versiones anteriores usted pide. Un correo que compruebe se queda en su computadora y no se guarda; el servicio de DNS de Google recibe los dominios del remitente y de las firmas.
+- **El botón de Gotha para el navegador** lee la página que tiene abierta, solo cuando usted lo pulsa, y se la entrega al Gotha de la misma computadora. No lee su historial ni sus otras pestañas. La página puede mostrar su propio nombre o sus mensajes: mírela antes de entregarla a alguien.
 - **Luft** pide precios a Binance y a Yahoo. Si usted pone a prueba un canal público de señales, Luft abre la página de ese canal. Si activa los asistentes de Luft, Anthropic recibe lo que usted aceptó enviar, y el programa le muestra el texto palabra por palabra. Si conecta una cuenta de Binance, su clave va a Binance y a nadie más.
 - **Los mensajes en su teléfono** están desactivados hasta que usted conecte uno. Pasan por Telegram y por un bot que es solo suyo, y Telegram puede leerlos. Los de Gotha dicen cuántos hallazgos hay y de qué tipo, nunca sobre quién. Los de Luft omiten los importes, los nombres de cuenta y las notas, salvo que usted decida otra cosa.
 

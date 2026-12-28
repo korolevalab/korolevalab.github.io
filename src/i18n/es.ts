@@ -53,7 +53,7 @@ const es: Words = {
   gotha: {
     title: 'Software de OSINT y due diligence · Gotha',
     description: 'Gotha traza las personas, las empresas y el dinero detrás de un nombre: OSINT y due diligence en registros, listas de sanciones, tribunales y prensa, con pruebas.',
-    features: ['Investigación de empresas y personas', 'Informes de due diligence con fuentes numeradas', 'Cotejo con listas de sanciones', 'Análisis de vínculos', 'Seguimiento de fuentes públicas', 'Expedientes y paquetes de pruebas', 'Búsqueda de aeronaves, barcos y terrenos'],
+    features: ['Investigación de empresas y personas', 'Informes de due diligence con fuentes numeradas', 'Cotejo con listas de sanciones', 'Análisis de vínculos', 'Seguimiento de fuentes públicas', 'Expedientes y paquetes de pruebas', 'Búsqueda de aeronaves, barcos y terrenos', 'Búsqueda de nombres de usuario y comparación de cuentas', 'Comprobación de la firma de un correo', 'Extensión del navegador que guarda páginas como prueba'],
     h1: 'Cada nombre lleva a alguna parte',
     lead: 'Gotha sigue a una persona o a una empresa por registros, tribunales, listas de sanciones y prensa, y vuelve con la red que hay detrás del nombre.',
     almanach: 'Durante casi dos siglos, el poder tuvo su anuario',
@@ -80,6 +80,38 @@ const es: Words = {
       ['Influencia', 'Donaciones, regalos a miembros de la Cámara de los Comunes, participaciones de más del 5% y quién está ligado a quién.'],
     ],
     allSources: 'Todas las fuentes, país por país',
+    box: 'Escriba lo que tenga. Gotha reconoce qué es',
+    boxText: [
+      'Un nombre, un enlace, un teléfono, un dominio, una foto, un correo. Hay una sola casilla, y le dice por qué toma lo que usted escribió y qué va a pasar, antes de preguntar a nadie.',
+      'Lo que cuesta dinero empieza solo después de que la casilla lo haya dicho.',
+    ],
+    boxAlt: 'La casilla de búsqueda de Gotha con el enlace de una cuenta: Gotha la toma por un perfil, dice que la comprobación es gratuita y encuentra la cuenta en la ficha de Elena Márquez',
+    trail: 'Una cuenta deja rastro',
+    trailText: 'Un nombre de usuario en más de 80 sitios. Dos perfiles, uno al lado del otro. Lo que una cuenta decía de sí misma hace diez años. Un correo, comprobado hasta la clave con la que se firmó. Aquí está otra vez la fundadora del caso de arriba.',
+    browser: 'Hay páginas que solo se abren para usted',
+    browserText: [
+      'X, LinkedIn, Instagram y Facebook reservan casi todas sus páginas a quien ha iniciado sesión y rechazan a los programas. Usted sí puede leerlas. Por eso un botón en su navegador le entrega a Gotha la página que tiene abierta.',
+      'Gotha guarda una imagen de la página, sus palabras, su dirección, la hora y una suma de verificación. Las palabras que usted haya marcado llegan como cita.',
+    ],
+    browserAlt: 'El botón de Gotha en el navegador junto a una publicación inventada: la frase marcada, una nota y el botón para guardar la página',
+    browserNote: 'Las personas, la publicación y la página son inventadas. La ventana del botón es la real.',
+    saved: 'Después, usted dice de quién es la página',
+    savedText: [
+      'Gotha conoce la cuenta por su ficha y propone a la persona. Los teléfonos y las direcciones de la página esperan su marca, porque una página también muestra a otras personas.',
+      'Desde ese momento es una fuente como cualquier otra: en la búsqueda, en la cronología, en el archivo que usted entrega.',
+    ],
+    savedAlt: 'La página guardada en Gotha: su dirección, la hora, el SHA-256 de la imagen, la ficha propuesta de Elena Márquez y la frase marcada como publicación',
+    button: [
+      ['Espera a que usted lo pulse', 'Lee la página que tiene abierta cuando usted lo pulsa. No sus otras pestañas ni su historial.'],
+      ['Conoce una sola dirección', 'La página va al Gotha de la misma computadora y a ningún otro sitio. Gotha no inicia sesión en ninguna parte.'],
+      ['Se instala una vez', 'Agregue a Chrome, Edge o Brave la carpeta que viene con Gotha y pegue un código. Hasta ahora solo se ha probado en Chrome, y no está en ninguna tienda.'],
+    ],
+    keys: 'Conecte una fuente, la clave se queda con usted',
+    keysText: [
+      'La mayoría de las fuentes no necesita clave. Para las demás, la página Sources muestra dónde obtenerla, casi siempre gratis, y la recibe.',
+      'La clave se queda en un archivo de su computadora, va solo a su propio servicio y no se vuelve a mostrar.',
+    ],
+    keysAlt: 'La página Sources: Wikidata y la SEC están conectadas, y para Companies House hay un campo para la clave',
     names: 'El mismo nombre, otra vida',
     namesText: [
       'Un nombre es una multitud. Gotha contrasta cada página con el empleador, el lugar, la edad y la profesión que ya conoce, aparta a los desconocidos y se queda con la persona que usted busca. Cuando no puede estar seguro, le pregunta.',
@@ -95,7 +127,7 @@ const es: Words = {
     fileAlt: 'Parte de un informe de due diligence: dos proveedores demandaron por pagos atrasados, una multa y un análisis cuyas frases citan hechos numerados',
     finds: [
       ['Un jet también tiene papeles', 'Las aeronaves, los barcos y los terrenos tienen registros propios. Gotha coteja un nombre, y las empresas que hay detrás, con ocho registros de aeronaves, los barcos de Canadá, los padrones de varios estados de Estados Unidos y los terrenos de las empresas en Francia.', 'Cada hallazgo dice qué habla a su favor y qué en contra. Solo cuenta cuando usted ha confirmado que es de quien parece.'],
-      ['La foto dice más que el pie de foto', 'La matrícula de un avión detrás de un hombro. El nombre de un barco en su casco. La misma imagen en la historia de otra persona. Gotha lee las publicaciones públicas de una cuenta y sus imágenes, y marca el lugar.', 'Lee letras, nunca rostros. Donde una plataforma no deja entrar a ningún programa, usted recibe el enlace y anota lo que vio.'],
+      ['La foto dice más que el pie de foto', 'La matrícula de un avión detrás de un hombro. El nombre de un barco en su casco. La misma imagen en la historia de otra persona. Gotha lee las publicaciones públicas de una cuenta y sus imágenes, y marca el lugar.', 'Lee letras, nunca rostros. Donde una plataforma no deja entrar a ningún programa, usted abre la página y la guarda con un botón.'],
     ],
     case: [
       ['Entregue el caso entero', 'Un solo archivo para un abogado, un cliente o un editor: cada hecho con las palabras de su fuente, las páginas guardadas, sus capturas de pantalla y una suma de verificación para cada una. Se abre sin Gotha.', 'Los contactos, los lazos personales y lo que usted haya escrito quedan fuera, salvo que decida incluirlos.'],
@@ -114,18 +146,28 @@ const es: Words = {
       ['Nunca se recopilan', 'Domicilios, datos filtrados ni nada sobre menores de 18 años. Los rostros nunca se comparan.'],
       ['No debe usarse para', 'Decidir sobre empleo, crédito, seguros o vivienda. Un informe de Gotha no es un «consumer report» en el sentido de la ley de Estados Unidos ni asesoramiento legal.'],
       ['En su teléfono', 'Si lo desea, un bot de Telegram propio le avisa de que una comprobación encontró algo: cuántos hallazgos y de qué tipo, nunca sobre quién.'],
-      ['Última versión', '0.2.0, del 27 de diciembre de 2026. <a href="/releases/#gotha-0.2.0">Qué hay de nuevo</a>.'],
+      ['Cuentas y correos', 'Un nombre de usuario llega a los sitios donde se pregunta por él. Un correo se queda en su computadora y no se guarda; solo se pregunta al servicio de DNS de Google por los dominios del remitente y de las firmas.'],
+      ['Última versión', '0.4.0, del 28 de diciembre de 2026. <a href="/releases/#gotha-0.4.0">Qué hay de nuevo</a>.'],
     ],
     ask: '¿Qué nombre escribiría primero?', demo: 'Entrar en la demo',
   },
   tour: {
     name: 'Un caso, cinco pasos', label: 'Un caso, paso a paso', demo: 'Abrir la demo', file: 'Leer el expediente completo',
     steps: {
-      ask: { label: 'Buscar', title: 'Una empresa solar de Chile pide un anticipo', text: 'Su sitio web es precioso. Usted solo tiene un nombre.', alt: 'La búsqueda de Gotha con el nombre Solar Altiplano escrito como empresa' },
+      ask: { label: 'Buscar', title: 'Una empresa solar de Chile pide un anticipo', text: 'Su sitio web es precioso. Usted solo tiene un nombre.', alt: 'La casilla de búsqueda de Gotha con el nombre Solar Altiplano SpA, que Gotha toma por una empresa' },
       dig: { label: 'Indagar', title: 'Dos proveedores la llevaron a juicio. Una autoridad la multó', text: 'El sitio web no menciona ni lo uno ni lo otro.', alt: 'El informe sobre Solar Altiplano: una demanda por pagos atrasados y una multa por obras sin permiso ambiental, ambas de peso medio' },
       connect: { label: 'Conectar', title: 'Su inversionista externo es, en parte, de su propia fundadora', text: 'Ella estaba a ambos lados de la mesa.', alt: 'La red en torno a Elena Márquez: está unida a Solar Altiplano y a Lumbre Capital, y Lumbre Capital está unida a Solar Altiplano' },
       suspect: { label: 'Dudar', title: 'Dos dominios, a un carácter de distancia, pueden recibir correo', text: 'La próxima factura quizá no venga de la empresa.', alt: 'La página de seguridad de Solar Altiplano con tres dominios que se parecen al suyo, dos de ellos capaces de recibir correo' },
       prove: { label: 'Demostrar', title: 'Catorce hechos, siete fuentes, un número para cada uno', text: 'Una frase sin prueba no se queda.', alt: 'El final del informe: los hallazgos con sus números y la lista de las siete fuentes que los respaldan' },
+    },
+  },
+  accounts: {
+    name: 'Una cuenta, cuatro preguntas', label: 'Una cuenta, paso a paso', file: 'El botón para su navegador',
+    steps: {
+      who: { label: 'Quién', title: 'Un nombre de usuario, dos personas', text: 'Tres de las cuentas son de ella. Dos son de alguien que juega al ajedrez.', alt: 'La respuesta sobre un nombre de usuario: tres cuentas unidas a Elena Márquez, con el motivo de cada unión, y dos de un tal Esteban Marquez' },
+      owner: { label: 'De quién', title: 'Cualquiera copia un nombre. Nadie más puede hacer que su sitio la enlace', text: 'El sitio de ella nombra las dos cuentas, y las dos nombran su sitio.', alt: 'Dos cuentas, una al lado de la otra: un solo dueño. El sitio de la empresa enlaza a ambas y ambas lo enlazan, y eso no se puede copiar; el mismo usuario y el mismo nombre, sí' },
+      past: { label: 'Antes', title: 'En 2014 trabajaba para un inversionista que hoy tiene el 22% de su empresa', text: 'Su perfil ya no lo dice. Una copia de entonces, sí.', alt: 'Versiones anteriores de un perfil: de 2014 a 2016 llevaba el nombre Elena Marquez-Ruiz, analista en Harlan Ridge' },
+      letter: { label: 'Correo', title: 'La firma es auténtica. El remitente, no', text: 'Una letra de más en el dominio, y otra cuenta bancaria para la factura.', alt: 'La comprobación de un correo: firmado por solarraltiplano.example, un dominio que se parece al de la ficha, con un enlace que lleva a otro sitio' },
     },
   },
   sources: {
@@ -288,7 +330,7 @@ const es: Words = {
       ['Dirección', 'Luft no dice hacia dónde irá el precio. Buscamos una manera de saberlo y no encontramos ninguna que cubra sus costos.'],
       ['Mercados', 'Bitcoin, Ether y Solana en vivo desde Binance. E-mini S&amp;P\u00a0500, Nasdaq 100, petróleo, oro y notas del Tesoro a 10 años con unos diez minutos de retraso desde Yahoo.'],
       ['Sus datos', 'Las operaciones y las reglas se quedan en su computadora. Un asistente opcional envía su pregunta a Anthropic y está apagado hasta que usted lo encienda.'],
-      ['Última versión', '0.2.0, del 27 de diciembre de 2026. <a href="/releases/#luft-0.2.0">Qué hay de nuevo</a>.'],
+      ['Última versión', '0.3.0, del 27 de diciembre de 2026. <a href="/releases/#luft-0.3.0">Qué hay de nuevo</a>.'],
       ['No es asesoramiento', 'Un pronóstico puede fallar, y las horas pasadas no prometen nada sobre las futuras. Nada de lo que hay aquí es una recomendación de comprar o vender.'],
     ],
     ask: '¿Dónde suele torcerse la cosa?', demo: 'Enfrentar otra hora',
@@ -426,6 +468,45 @@ const es: Words = {
     title: 'Versiones de Gotha y Luft · Koroleva Lab', description: 'Qué hay de nuevo en cada versión de Gotha y de Luft, con la fecha y todo lo que trajo.',
     h1: 'Versiones', lead: 'Lo que trajo cada versión.', about: 'Más sobre {name}',
     words: {
+      'gotha-0.4.0': {
+        lead: 'Seis herramientas para cuentas, correos y números, y un camino más sencillo a todo.',
+        added: [
+          ['Una sola casilla', 'Un nombre, un enlace, un número, una imagen, un correo, un documento: Gotha ve qué es y dice qué va a pasar antes de preguntar a nadie.'],
+          ['Fuentes', 'Las claves, el modelo y las comprobaciones gratuitas se conectan en una página y funcionan de inmediato. Una clave guardada nunca se muestra.'],
+          ['Menos pestañas', 'Una ficha muestra las pestañas que contienen algo. Las vacías esperan en el menú More, cada una con una línea que dice para qué sirve.'],
+          ['El botón para su navegador', 'Una extensión para Chrome, Edge y Brave le entrega a Gotha la página abierta cuando usted la pulsa: su imagen, sus palabras, la dirección, la hora y las sumas de verificación. Hasta ahora solo se ha probado en Chrome.'],
+          ['Perfiles anteriores', 'Lo que una cuenta de X, Instagram, Facebook, YouTube o GitHub decía de sí misma en otros años, según las copias del Web Archive, y si el nombre de usuario fue antes de otra persona.'],
+          ['Un correo desde su archivo', 'La firma de los servidores del remitente, el camino de servidor en servidor y lo que no encaja: un dominio parecido al de una de sus fichas, una respuesta que va a otro lado, un enlace que lleva a otra dirección.'],
+          ['Un nombre de usuario en más de 80 sitios', 'Las cuentas se juntan solo con un motivo. Los nombres simplemente ocupados quedan aparte.'],
+          ['Un dueño o dos', 'Dos cuentas, una al lado de la otra: lo que solo puede hacer el dueño, lo que cualquiera puede copiar y lo que habla en contra de un solo dueño.'],
+          ['De quién es el número o la dirección', 'Registros donde las propias empresas dieron sus contactos, en la UE, Colombia, la ciudad de Nueva York y Francia, y lo que publicó el dueño de una dirección. Se les pregunta solo cuando usted pulsa el botón.'],
+          ['Si viene de la 0.3.0', 'Antes de actualizar se hace una copia de seguridad. Después, las fichas solo se abren en la 0.4.0.'],
+        ],
+      },
+      'gotha-0.3.0': {
+        lead: 'Lo que encontró una larga prueba de todo el programa, corregido.',
+        added: [
+          ['Nombres en listas de sanciones', 'De 7,715 personas de la lista de Estados Unidos, 436 no aparecían con su propio nombre, porque la lista lo escribe en otro orden. Ahora es 1. También se encuentran las empresas con la forma jurídica delante.'],
+          ['Una lista que no responde', 'Se le vuelve a preguntar, y una investigación la nombra en vez de decir que no hay nada nuevo.'],
+          ['Fichas borradas', 'Lo hallado sobre una ficha borrada podía acabar en otra. Ahora ningún número se asigna dos veces.'],
+          ['Contactos dentro de citas', 'Un teléfono o un correo dentro de una cita ya no se cuela en informes ni en paquetes de pruebas.'],
+          ['Dos mandatos en un mismo cargo', 'Son dos vínculos con sus propios años, ya no uno largo.'],
+          ['Citas que no están en la página', 'Un hecho con una cita así cuenta solo como referido, por oficial que sea la fuente.'],
+          ['Si viene de la 0.2.0', 'Repita las comprobaciones gratuitas de las fichas importantes: pueden mostrar nombres que antes se escaparon. Haga de nuevo los informes antes de entregarlos.'],
+        ],
+      },
+      'luft-0.3.0': {
+        lead: 'Lo que encontró una larga prueba de todo el programa, corregido. Sigue siendo solo trading de práctica: ninguna orden sale de la computadora.',
+        added: [
+          ['Los stops de las operaciones abiertas', 'El tamaño de una operación más supone ahora que saltan todos los stops que ya tiene. Antes, dos operaciones podían gastar cada una el día entero.'],
+          ['La suerte', 'Luft habla de suerte a partir de 50 operaciones, ya no desde cinco. En historiales inventados sin ventaja, revisados tras cada operación, la daba por improbable en el 30% a 45% de los casos; ahora, en el 2% a 6.5%.'],
+          ['Precios que se detuvieron', 'A los diez segundos Luft lo dice, no acepta operaciones de práctica con ellos y avisa de que ahí las alertas de precio no pueden saltar.'],
+          ['Resultados completos', 'La Black box cuenta todas las operaciones, no solo las 500 más recientes, y conserva la que estaba abierta cuando Luft se cerró a la fuerza.'],
+          ['Números como usted los escribe', 'Un precio como 50,151.3 se leía como 50.151. Ahora se entienden comas, puntos y espacios.'],
+          ['Futuros de CME sobre criptomonedas', 'Bitcoin, Ether y Solana se importan con el tamaño de su contrato. Si ya importó un archivo así, quítelo y agréguelo de nuevo.'],
+          ['El calendario', 'Llega hasta el 31 de diciembre de 2027 y avisa cuando se termina.'],
+        ],
+      },
       'gotha-0.2.0': {
         lead: 'De las fichas a investigaciones enteras, y un archivo que se le puede entregar a otra persona.',
         added: [
@@ -495,7 +576,7 @@ const es: Words = {
       ['Una frase', 'Koroleva Lab crea software de inteligencia: Gotha para investigar a personas y empresas, Luft para el riesgo en el trading de futuros.'],
       ['Un párrafo', 'Koroleva Lab crea software para quienes tienen que decidir con pruebas incompletas. Gotha sigue a una persona o a una empresa por registros, tribunales, listas de sanciones y prensa, y muestra la red que hay detrás del nombre, con una fuente para cada línea. Luft mide cuánto se mueve un mercado sin que signifique nada y contrasta la operación con eso antes de que salga la orden. Los dos funcionan en la computadora de quien los usa.'],
       ['Fundadora', '<a href="https://evakoroleva.com/">Eva Koroleva</a>, ingeniera de machine learning y científica cognitiva. También escribe <a href="https://modelsofmind.com/">Models of Mind</a>, un blog en inglés sobre el aprendizaje automático y la mente.'],
-      ['Productos', '<a href="/gotha/">Gotha</a> y <a href="/luft/">Luft</a>, ambos en desarrollo privado. La versión 0.1.0 de cada uno salió el 25 de diciembre de 2026 y la 0.2.0, el 27 de diciembre de 2026.'],
+      ['Productos', '<a href="/gotha/">Gotha</a> y <a href="/luft/">Luft</a>, ambos en desarrollo privado. La versión 0.1.0 de cada uno salió el 25 de diciembre de 2026, la 0.2.0 y la 0.3.0, el 27 de diciembre de 2026, y la 0.4.0 de Gotha, el 28 de diciembre de 2026.'],
       ['Resultados publicados', '<a href="/luft/tested-setups/">32 setups de trading conocidos</a>, probados con costos, de los que ninguno aprobó, y los <a href="/blog/">artículos del blog</a>.'],
       ['Contacto', '{mail}'],
     ],

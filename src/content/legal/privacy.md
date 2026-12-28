@@ -5,7 +5,7 @@ lead: "This site sets no cookies and shows no advertising. Gotha and Luft keep y
 short: "What we learn about you, why, and how to have it deleted."
 group: "Legal"
 order: 1
-updated: "2026-12-27"
+updated: "2026-12-28"
 ---
 
 ## Who is responsible
@@ -36,7 +36,8 @@ Records, reports, trades and settings are files on your computer. Neither progra
 
 Both programs ask other services for data when you use them. Those services learn your IP address and what was asked:
 
-- **Gotha** asks the registries, search services and public sources needed for a search. If you connect a language model, its provider receives the texts it is to read. Sanctions lists are downloaded whole and compared on your computer. A phone number or an email address that you check goes to directories only when you press the button for it.
+- **Gotha** asks the registries, search services and public sources needed for a search. If you connect a language model, its provider receives the texts it is to read. Sanctions lists are downloaded whole and compared on your computer. A phone number or an email address that you check goes to directories only when you press the button for it. A username goes to the sites that are asked about it, and the Web Archive learns the address of an account whose earlier versions you ask for. An email that you check stays on your computer and is not stored; Google's DNS service learns the domains of its sender and of its signatures.
+- **The browser button of Gotha** reads the page you have open, only when you press it, and gives it to the Gotha on the same computer. It does not read your history or your other tabs. The page can show your own name or messages, so look at it before you pass it on.
 - **Luft** asks Binance and Yahoo for prices. If you put a public signal channel to the test, it opens the page of that channel. If you switch on its assistants, Anthropic receives what you agreed to send, and Luft shows you the text word for word. If you connect an account at Binance, your key goes to Binance and to nobody else.
 - **Messages on your phone** are off until you connect one. They go through Telegram and a bot of your own, and Telegram can read them. Those of Gotha say how many findings there are and of what kind, never about whom. Those of Luft leave out sums, account names and notes, unless you choose otherwise.
 
