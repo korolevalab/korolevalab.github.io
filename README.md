@@ -36,9 +36,12 @@ A push to `main` makes Cloudflare build the site and publish it (Worker `korolev
 
 The whole site stands in English, Spanish (`/es/`), Brazilian Portuguese (`/pt-br/`) and German (`/de/`). The demo of Gotha and the pictures of the programs are in English only. A page keeps its English address after the language.
 
+A person who opens an English address from outside is led to the language of their country, if the page exists in it (`worker/language.js`, the same file as in evakoroleva.com and modelsofmind.com). In the header or the footer they can choose another. A new English page with translations needs its address in `run_worker_first` of `wrangler.jsonc`.
+
 - The words of a page are in `src/i18n/<language>.ts`, the page itself is in `src/pages/[...lang]/`. English is `en.ts`; the others have its shape.
 - A change in `en.ts` needs the same change in the other three. The build stops if a sentence, a link or a `{place for a number}` is missing.
 - It also stops if a registry in `src/data/registries.json`, a setup in `src/data/setups.json` or a version in `src/data/releases.json` has no words in a language: they go under `sources.words`, `setups.words` and `releases.words`.
+- Links to evakoroleva.com and modelsofmind.com are written with the English address. `src/middleware.ts` puts in the language of the page where that site speaks it.
 - Posts are in `src/content/blog/<language>/` and documents in `src/content/legal/<language>/`, under the file name of the English one. A post without a translation stands in English only.
 - In a translated post links to pages of this site carry the language (`/es/gotha/`), imports go one level deeper, and numbers and dates go through `formats('es')` from `src/lib/format.ts`.
 - A change in an English post or document needs the same change in its translations. Nothing checks that.

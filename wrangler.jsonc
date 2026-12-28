@@ -4,7 +4,9 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": false,
   "preview_urls": false,
-  "assets": { "directory": "./dist", "binding": "ASSETS", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page", "run_worker_first": ["/api/*"] },
+  // The Worker answers for the form and for the English pages that exist in other languages (worker/language.js); everything else comes straight from the files
+  "assets": { "directory": "./dist", "binding": "ASSETS", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page", "run_worker_first": ["/api/*", "/", "/gotha/", "/gotha/sources/", "/luft/*", "/blog/*", "/calendar/*", "/about/", "/contact/", "/releases/", "/press/",
+    "/legal/", "/privacy/", "/terms/", "/risk-disclosure/", "/responsible-use/", "/security/", "/accessibility/", "/research-standards/"] },
   // The form of /contact/. The address that receives it is the secret INBOX of the Worker.
   "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["launch@korolevalab.com"] }],
   "ratelimits": [{ "name": "LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }]

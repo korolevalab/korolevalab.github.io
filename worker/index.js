@@ -1,7 +1,9 @@
 /**
  * Takes the form of /contact/ at /api/access and sends it to the mailbox of the lab as a letter. Nothing is stored.
- * Every other address is a file of the site. The mailbox is the secret INBOX of the Worker and is not in this repository.
+ * The other pages open in the language of the visitor's country (language.js). Every other address is a file of the site. The mailbox is the secret INBOX of the Worker and is not in this repository.
  */
+import { byCountry } from './language.js';
+
 const PROGRAMS = { gotha: 'Gotha', luft: 'Luft' };
 const LANGS = { en: ['', 'English'], es: ['/es', 'Spanish'], 'pt-br': ['/pt-br', 'Portuguese'], de: ['/de', 'German'] };
 const MAX = { name: 120, email: 200, work: 200, use: 4000 };
@@ -56,5 +58,8 @@ async function access(request, env) {
 }
 
 export default {
-  fetch: (request, env) => (new URL(request.url).pathname === '/api/access' ? access(request, env) : env.ASSETS.fetch(request)),
+  async fetch(request, env) {
+    if (new URL(request.url).pathname === '/api/access') return access(request, env);
+    return (await byCountry(request, env.ASSETS)) ?? env.ASSETS.fetch(request);
+  },
 };

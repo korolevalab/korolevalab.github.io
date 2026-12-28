@@ -14,7 +14,7 @@ Koroleva Lab is responsible for the personal data described here. Write to [laun
 
 ## When you visit this site
 
-The pages are stored at Cloudflare and delivered by it. To send you a page, Cloudflare processes your IP address, the address you opened and what your browser says about itself. If a page fails to load, your browser may report the failure to Cloudflare.
+The pages are stored at Cloudflare and delivered by it. To send you a page, Cloudflare processes your IP address, the address you opened and what your browser says about itself. If a page fails to load, your browser may report the failure to Cloudflare. Cloudflare also tells the site which country the IP address belongs to, and the site opens in the language of that country if there is a version in it. The choice is stored nowhere.
 
 Cloudflare also counts visits with its Web Analytics. We see which pages were opened, from which site and country, on what kind of device, browser and operating system, and how fast they loaded. Cloudflare states that it uses [no cookies or local storage for this and does not fingerprint visitors](https://www.cloudflare.com/web-analytics/). We cannot tell from it who you are.
 

@@ -14,7 +14,7 @@ Koroleva Lab es responsable del tratamiento de los datos personales que se descr
 
 ## Cuando visita este sitio
 
-Las páginas se almacenan en Cloudflare, que se encarga también de entregarlas. Para enviarle una página, Cloudflare trata su dirección IP, la dirección que usted abrió y lo que su navegador dice de sí mismo. Si una página no se carga, su navegador puede comunicar el fallo a Cloudflare.
+Las páginas se almacenan en Cloudflare, que se encarga también de entregarlas. Para enviarle una página, Cloudflare trata su dirección IP, la dirección que usted abrió y lo que su navegador dice de sí mismo. Si una página no se carga, su navegador puede comunicar el fallo a Cloudflare. Cloudflare también le indica al sitio a qué país corresponde esa dirección IP, y el sitio se abre en el idioma de ese país si existe una versión en él. Esa elección no se guarda en ninguna parte.
 
 Cloudflare también cuenta las visitas con su servicio Web Analytics. Vemos qué páginas se abrieron, desde qué sitio y qué país, en qué tipo de dispositivo, navegador y sistema operativo, y con qué rapidez se cargaron. Cloudflare declara que para ello [no usa cookies ni almacenamiento local y que no toma la huella digital del navegador de los visitantes](https://www.cloudflare.com/web-analytics/). Con esos datos no podemos saber quién es usted.
 

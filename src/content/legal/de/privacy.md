@@ -14,7 +14,7 @@ Verantwortlich für die hier beschriebenen personenbezogenen Daten ist Koroleva 
 
 ## Wenn Sie diese Website besuchen
 
-Die Seiten sind bei Cloudflare gespeichert und werden von dort ausgeliefert. Um Ihnen eine Seite zu senden, verarbeitet Cloudflare Ihre IP-Adresse, die aufgerufene Adresse und das, was Ihr Browser über sich selbst mitteilt. Lässt sich eine Seite nicht laden, kann Ihr Browser den Fehler an Cloudflare melden.
+Die Seiten sind bei Cloudflare gespeichert und werden von dort ausgeliefert. Um Ihnen eine Seite zu senden, verarbeitet Cloudflare Ihre IP-Adresse, die aufgerufene Adresse und das, was Ihr Browser über sich selbst mitteilt. Lässt sich eine Seite nicht laden, kann Ihr Browser den Fehler an Cloudflare melden. Cloudflare teilt der Website außerdem mit, zu welchem Land die IP-Adresse gehört, und die Website öffnet sich in der Sprache dieses Landes, sofern es sie darin gibt. Gespeichert wird diese Auswahl nirgends.
 
 Cloudflare zählt außerdem mit Web Analytics die Besuche. Wir sehen, welche Seiten geöffnet wurden, von welcher Website und aus welchem Land, auf welcher Art von Gerät, mit welchem Browser und Betriebssystem und wie schnell sie geladen waren. Cloudflare erklärt, dafür [weder Cookies noch lokalen Speicher zu verwenden und keinen digitalen Fingerabdruck der Besucher zu erstellen](https://www.cloudflare.com/web-analytics/). Wer Sie sind, können wir daraus nicht erkennen.
 
