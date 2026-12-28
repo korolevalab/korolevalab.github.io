@@ -1,0 +1,25 @@
+---
+title: "Where the prices come from"
+search: "Where the prices come from"
+description: "Which source every market has, how late it is, how far back it goes, and how to get live futures prices."
+group: "Set it up"
+order: 7
+updated: "2026-12-28"
+words: "data source binance yahoo delay live history settlement"
+related: [connect-ninjatrader, markets]
+---
+| Market | Source | Delay | How far back |
+|---|---|---|---|
+| Bitcoin, Ether, Solana and other perpetuals | Binance, public streams | Live | As far as the exchange has them |
+| Index, energy, metal and Treasury futures | Yahoo, or your NinjaTrader 8 | About ten minutes; live with NinjaTrader | 1 minute: about a month. 5 to 30 minutes: 60 days. 1 and 4 hours: two years. Days and weeks: from the start |
+| Shares, currencies and other futures | Yahoo | Depends on the exchange | The same |
+
+What the sources give is kept on your computer, so your history grows past what they hand out.
+
+## Good to know
+
+- **Live futures prices** need a licence, and yours is in your trading platform. See [Connect NinjaTrader 8](/luft/help/connect-ninjatrader/).
+- **Daily and weekly candles** carry the date of the trading day. For futures it begins at 18:00 in New York on the evening before.
+- **The daily close of a future** is its settlement price, so it can differ from the last trade on an hourly chart.
+- **Shares** show the main session only, without trading before and after hours.
+- **Volume delta** exists only where the source says who bought and who sold, which is Binance.

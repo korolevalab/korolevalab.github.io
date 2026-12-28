@@ -1,0 +1,41 @@
+---
+title: "Take a finished trade apart"
+search: "Black box: your trading journal"
+description: "The Black box is a journal that writes itself: the path of the price, what the idea earned, what costs took, and other exits."
+group: "Learn from your trades"
+order: 1
+updated: "2026-12-28"
+words: "journal log history trades review statistics fees slippage performance"
+related: [notes-and-tags, patterns-or-luck, twins]
+---
+import Marked from '../../../components/Marked.astro';
+
+Every finished trade goes into the **Black box**, with everything around it. Press a trade in the list to open it.
+
+<Marked name="luft-journal" alt="The Black box of Luft: the list of finished trades with results, tags and search" />
+
+## One trade
+
+<Marked name="luft-trade" alt="A finished trade in the Black box: the path of the price, what the result is made of, and the same entry with other exits" items={[
+  '<b>The path of the price</b> between your entry, the stop and the target.',
+  '<b>What the result is made of</b>: the idea, then the delay, the spread, the depth of the book and the fees.',
+  '<b>The same entry, traded differently</b>: what another stop or no target would have brought.',
+]} />
+
+## Where the money went
+
+<Marked name="luft-money" alt="Where the money went: ideas before cost, fees, and the card Skill or luck" items={[
+  '<b>Your ideas before any cost.</b> Green means that the entries were right on balance.',
+  '<b>What fees took of it.</b> Short trades pay the same fee for a smaller move.',
+  '<b>Skill or luck</b>: the average trade, and the range in which the true average lies.',
+]} />
+
+The bars add up all trades of the account you chose. If the ideas earn and the fees eat it, trade less often or hold longer. If the ideas themselves lose, look at the setups below.
+
+## Habits
+
+**Trades against your own rules** counts them and what they brought. Under it stand the pauses you skipped and the days you went on after the limit.
+
+## Practice, real and imported trades
+
+The tabs at the top keep the accounts apart: practice, the account of your [platform](/luft/help/connect-ninjatrader/) and trades [from a file](/luft/help/twins/).

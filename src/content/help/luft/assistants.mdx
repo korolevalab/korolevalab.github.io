@@ -1,0 +1,49 @@
+---
+title: "Ask an assistant about the chart"
+search: "Assistants: ask in your own words"
+description: "An analyst, a critic, a coach and a morning brief, running on Claude. Every number in an answer leads to its source."
+group: "Set it up"
+order: 1
+updated: "2026-12-28"
+words: "claude ai anthropic ask analyst critic coach morning brief cost"
+related: [privacy, plan-a-practice-trade]
+---
+import Marked from '../../../components/Marked.astro';
+
+Four assistants read Luft for you and answer in words. They run on Claude, a language model by Anthropic, through **your own Anthropic account**, so every answer costs you money. You switch them on under **Assistants**.
+
+| Assistant | Where | What it does |
+|---|---|---|
+| **Analyst** | **Ask**, beside the chart | Answers a question about the chart in front of you, the forecasts, the evidence, the calendar |
+| **Critic** | **Argue against it**, under **Trade** | Looks for the weak points of the plan in your ticket, strongest first, before you send it |
+| **Coach** | **Ask the coach**, in the [Black box](/luft/help/black-box/) | Reads your finished trades: what holds up, what it cost, what could be chance |
+| **Morning brief** | **Assistants** | One page for the day: events, unusual markets, your limits. On weekdays by itself, if you set a time |
+
+<Marked name="luft-assistants" alt="The page Assistants of Luft with its four assistants" />
+
+## Switching them on
+
+1. Open **Assistants**, read what it costs and what leaves the computer, and press **Switch them on**.
+2. Sign in to Anthropic once. You need an account at the Claude Console, which is separate from claude.ai, with some credit on it. The page shows the steps. You sign in at Anthropic, and Luft works without your password and without a key.
+3. Press **Look again**. Finding the sign-in costs nothing.
+
+The sign-in belongs to this computer, not to a [profile](/luft/help/profiles/): every profile that switches the assistants on uses it, and the costs land on the same bill. The limits are counted for each profile.
+
+## Reading an answer
+
+- **A number on a coloured ground** comes from Luft. Press it to see what it is, when it was read and where it stands; **Show me** takes you there. It keeps the value it had then.
+- **no source** stands where Claude wrote a number that Luft does not know. Luft has taken it out.
+- **○** marks a paragraph without a source. It is Claude's opinion.
+- **A thin line** is under a number from your own question.
+- **A dotted line** is under numbers in words, such as "twice", and under spans, such as "15 minutes". Luft has not checked them.
+- **What was sent** holds the text that went to Anthropic for this answer, word for word.
+
+Luft proves the numbers, not the sentences around them. "Above" can stand where "below" would be right, so look at the source before you rely on a sentence. The assistants work with what Luft knows: prices, forecasts, evidence, the calendar and your plan.
+
+## What it costs
+
+The most an answer can cost stands beside the button before you press it. There are three limits: for an answer, a day and a month, at the start $0.50, $2 and $20. Before each request Luft works out the most it can cost and does not send it if that goes over a limit.
+
+- **Stop** ends an answer at once. Claude does not say what a broken-off reply has cost, so Luft counts the most it can have been and writes "at most".
+- **Sonnet** costs less than **Opus**. **Quick** makes answers cheaper, **Thorough** dearer.
+- Luft counts with Anthropic's list prices. What you pay stands on your bill in the Claude Console.

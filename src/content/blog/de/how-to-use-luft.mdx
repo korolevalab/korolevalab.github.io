@@ -1,0 +1,284 @@
+---
+title: "So nutzen Sie Luft: einen Futures-Trade planen und danach prüfen, ob es Können war"
+search: "Luft-Anleitung: ein Trade Schritt für Schritt"
+summary: "Luft Schritt für Schritt, mit Bildern: Positionsgröße aus dem Stop, ein Stop außerhalb des Rauschens, Tageslimits, ein Tagebuch mit Gebühren und ein Test auf Glück."
+topic: "Guides"
+date: "2026-12-28"
+sources:
+  - "Bilder und Zahlen: Luft am 28. Dezember 2026, mit Live-Kursen des Bitcoin-Perpetuals von Binance und einem Übungskonto über 50.000\u00a0$."
+  - "Trailing Drawdown und Konsistenzregel, mit den Zahlen von zwei Firmen: <a href=\"/de/blog/apex-topstep-trailing-drawdown/\">Trailing Drawdown bei Apex und Topstep</a>."
+  - "Wie oft ein Stop bei einem Vielfachen der ATR erreicht wird: <a href=\"/de/blog/atr-stop-loss-multiplier/\">ATR-Multiplikator für den Stop-Loss</a>."
+  - "Jeder Bildschirm des Programms, eine Seite pro Frage: <a href=\"/luft/help/\">Hilfe zu Luft</a> (englisch)."
+---
+
+import Key from '../../../components/Key.astro';
+import Marked from '../../../components/Marked.astro';
+
+{/* The table of holding times was read from the ticket of a running Luft on 28 December 2026: BTC near 48,377, $250 at risk, stop on "Wide". */}
+
+Die meisten Trading-Programme beginnen mit der Frage, was Sie kaufen wollen. Luft beginnt mit zwei anderen: Wie viel darf mich das kosten, und wie lange will ich im Trade bleiben?
+Aus Ihren Antworten berechnet es den Stop, das Ziel und die Größe. Ist der Trade vorbei, zerlegt es das Ergebnis und sagt, wie viel davon an Ihnen lag.
+
+Diese Anleitung begleitet einen Trade in Bitcoin vom ersten Blick auf den Chart bis zum Urteil. Mit Übungsgeld und Live-Kursen können Sie ihn in etwa einer halben Stunde nachvollziehen. Bei
+Futures auf den S&P&nbsp;500, den Nasdaq, Öl, Gold und US-Staatsanleihen funktioniert jeder Schritt genauso.
+
+<Key items={[
+  ['0,444 BTC', 'ist die Größe, bei der ein Stop außerhalb des Rauschens einer Stunde 250\u00a0$ kostet'],
+  ['22,93\u00a0$', 'kostet dieser Trade, ein Zehntel des riskierten Geldes'],
+  ['210 von 1.000', 'Tradern, die eine Münze werfen, schneiden so gut ab wie einer mit 923\u00a0$ Gewinn'],
+]} />
+
+## Was Sie nach dem Start von Luft sehen
+
+Alles, was ein Trade braucht, steht auf einem Bildschirm: in der Mitte der Chart, rechts die Order, darunter Ihre Positionen.
+
+<Marked first name="luft-screen" alt="Der Hauptbildschirm von Luft mit sechs nummerierten Teilen: Markt, Chart, Order, Positionen, Konto und Suche" phone={[1, 2, 3, 5, 6]} items={[
+  '<b>Der Markt.</b> Der Kurs, die Spanne der letzten 24 Stunden, die erwartete Spanne und der nächste große Termin. Ein Klick auf den Namen öffnet die Auswahl der Märkte.',
+  '<b>Der Chart.</b> Der schattierte Kegel rechts von der letzten Kerze ist die Prognose.',
+  '<b>Die Order.</b> Daneben liegen Markets (Märkte), Ideas (Ideen), Outlook (Ausblick), Alerts (Alarme) und Ask (Fragen).',
+  '<b>Ihre Positionen,</b> der Verlauf und das Orderbuch.',
+  '<b>Ihr Übungsguthaben</b> und das Ergebnis von heute.',
+  '<b>Die Suche.</b> Sie findet Märkte, Indikatoren, Seiten und Befehle.',
+]} />
+
+Zwei Eingaben ersparen Ihnen die meisten Klicks. Tippen Sie irgendwo im Chart `ES` oder `gold` und drücken Sie Enter, und Sie sind in diesem Markt. Mit `15` oder `1h` wechseln Sie die
+Zeiteinheit. Alle weiteren Eingaben stehen unter [Tastenkürzel](/luft/help/keyboard/) in der Hilfe, die es auf Englisch gibt.
+
+## Den Kegel lesen: Wie weit kann der Kurs laufen?
+
+Ob Bitcoin in einer Stunde höher steht, kann Ihnen niemand sagen. Wie *weit* der Kurs voraussichtlich läuft, nach oben oder unten, lässt sich dagegen recht gut schätzen, denn auf ruhige Stunden
+folgen ruhige und auf wilde Stunden wilde. Diese Schätzung zeichnet der Kegel.
+
+<Marked name="luft-cone" alt="Ein Fünf-Minuten-Chart von Bitcoin in Luft mit dem Prognosekegel in drei Farbtönen rechts von der letzten Kerze" />
+
+Er hat drei Farbtöne. Gewöhnliches Rauschen verlässt den dunkelsten in jedem zweiten Fall, den mittleren in 1 von 4 Fällen und den hellsten in 1 von 10. Berührt der Kurs den Rand des hellen
+Teils, lohnt es sich also hinzusehen. Treibt er im dunklen Teil umher, ist noch nichts passiert, so aufregend die Kerzen auch aussehen.
+
+Fahren Sie mit der Maus über den Chart, und die Zeile unter den Kursen sagt, wie oft das Rauschen so weit kommt. Diese eine Zahl beantwortet eine Frage, die viele Trader Geld
+kostet: Liegt mein Stop an einer Stelle, an der der Markt zufällig vorbeikommt?
+
+Ein breiter Kegel verlangt einen weiteren Stop und eine kleinere Position. Mehr dazu: [So lesen Sie den Kegel](/luft/help/forecast/). Wie oft die Prognose richtig lag, zeigt die
+[Scorecard](/luft/help/scorecard/) (Bilanz). Dort wird jede Prognose aufgeschrieben, bevor ihr Ausgang feststeht.
+
+## Limits vor dem ersten Trade festlegen
+
+Öffnen Sie **Rules** (Regeln), solange kein Trade offen ist. Das dauert zwei Minuten, und kein anderer Teil des Programms spart Ihnen so viel Geld.
+
+<Marked name="luft-rules" alt="Die Seite Rules von Luft mit drei nummerierten Teilen: ein Trade, der Tag und das Konto" items={[
+  '<b>Ein Trade.</b> Wie viel er höchstens verlieren darf und wie wahrscheinlich es sein darf, dass das Rauschen den Stop holt.',
+  '<b>Der Tag.</b> Der Verlust, bei dem Sie aufhören, die Zahl der Trades und eine Pause nach mehreren Verlusten in Folge.',
+  '<b>Das Konto.</b> Der Kontostand und die Art von Drawdown, an der es gemessen wird.',
+]} />
+
+Üblich ist es, pro Trade 0,5&nbsp;% des Kontos zu riskieren und nach drei vollen Verlusten für den Tag aufzuhören. Bei 50.000&nbsp;$ sind das 250&nbsp;$ und 750&nbsp;$, die Zahlen im Bild. Drei
+schlechte Trades kosten dann 1,5&nbsp;% des Kontos. Nach zehn solchen Tagen in Folge wären noch 86&nbsp;% davon da.
+
+**Wenn Sie für eine Prop-Firma handeln,** gelten für das Konto zusätzliche Limits, und an einem davon, dem Drawdown, scheitern die meisten Evaluationen. Es gibt ihn in drei Arten, die sich sehr verschieden verhalten:
+
+| Drawdown | Was das Limit bewegt |
+|---|---|
+| Vom Startguthaben aus | Nichts. Es bleibt, wo es am ersten Tag war |
+| Trailing, Stand am Tagesende | Der beste Kontostand an einem Tagesende |
+| Trailing, mit offenem Gewinn | Jedes neue Hoch, auch solange der Trade noch offen ist |
+
+Die letzte Art bestraft einen Trade, der 800&nbsp;$ vorn lag und mit 100&nbsp;$ schließt, denn das Limit ist schon nach oben gerückt. Wählen Sie Ihre Art in Luft aus, nehmen Sie die Vorlage Ihrer Firma oder
+tippen Sie die Zahlen aus Ihrem Vertrag ein. Von da an wird jeder Plan daran gemessen. Die Einzelheiten stehen unter [Die Evaluation einer Prop-Firma bestehen](/luft/help/prop-firm-evaluation/), die Rechnung dazu in
+unserem Beitrag über den [Trailing Drawdown](/de/blog/apex-topstep-trailing-drawdown/).
+
+## Positionsgröße aus dem Stop-Loss berechnen
+
+Die Positionsgröße folgt aus zwei Entscheidungen: wie viel Sie verlieren können und ab welchem Kurs Sie falschliegen. Nehmen Sie das Geld, ziehen Sie die Kosten ab und teilen Sie durch den Abstand zum Stop:
+
+> **Größe** = (Höchstverlust − Kosten) ÷ Abstand vom Einstieg zum Stop
+
+Im Bild darf der Trader 250&nbsp;$ verlieren. Der Einstieg liegt bei etwa 48.389 und der Stop bei 47.878,8, der Abstand beträgt also rund 510&nbsp;$. Dazu kommen 23&nbsp;$ Kosten. Das sind (250 − 23) ÷ 510, also rund 0,44 BTC. Luft nimmt die genauen Kurse, rundet ab und schreibt 0,444.
+
+<Marked name="luft-ticket" alt="Die Order in Luft mit sieben nummerierten Teilen: Richtung, Höchstverlust, Haltedauer, Stop und Ziel, Prüfungen, Größe und Kosten, Knopf" items={[
+  '<b>Buy (kaufen) oder Sell short (leerverkaufen).</b> Darunter: Mit <b>Market</b> sind Sie sofort im Trade, <b>Limit</b> wartet auf Ihren Kurs.',
+  '<b>Most you can lose (Höchstverlust),</b> alle Kosten inbegriffen. Das ist der einzige Betrag, den Sie kennen müssen.',
+  '<b>Time in the trade (Haltedauer).</b> Wie lange braucht die Idee? Daraus ergeben sich Stop und Ziel.',
+  '<b>Stop und Ziel.</b> Beide stehen auch im Chart, als Linien, die Sie verschieben können.',
+  '<b>Die Prüfungen.</b> Der Plan wird mit Ihren Regeln verglichen. Gelb ist eine Warnung, Rot heißt, dass eine Regel verletzt ist.',
+  '<b>Das Ergebnis der Rechnung:</b> Größe, Verlust am Stop, Gewinn am Ziel, Kosten und die Wahrscheinlichkeit, mit der das Rauschen die eine oder die andere Linie erreicht.',
+  '<b>Der Knopf</b> sagt genau, was er tut.',
+]} />
+
+Luft nimmt Ihnen das ab und rechnet mit, was ein Positionsgrößenrechner weglässt: Gebühren bei Kauf und Verkauf, Slippage, Funding und die Tatsache, dass ein Stop meist etwas schlechter ausgeführt wird, als sein
+Kurs verspricht. Haben Sie schon einen Trade offen, zählt auch dessen Stop mit, damit mehrere Positionen zusammen im Tageslimit bleiben.
+
+Es geht auch andersherum. Geben Sie eine eigene Größe ein, und der Verlust am Stop ändert sich mit. Die Zahl, auf die Sie achten sollten, bleibt dieselbe.
+
+## Stop-Loss richtig setzen: außerhalb des Rauschens
+
+Ein Stop gehört dorthin, wo die Idee widerlegt ist. Kommt der Kurs an dieser Stelle auch zufällig vorbei, haben Sie am Ende recht und verlieren trotzdem Geld.
+
+Unter dem Stop gibt es zwei Knöpfe. **Wide** (weit) setzt ihn dorthin, wohin das Rauschen während Ihrer Haltedauer in 1 von 10 Fällen kommt, **Tight** (eng) dorthin, wohin es in 1 von 4 Fällen kommt. Beide gehen mit dem Markt mit: Nach
+einer ruhigen Nacht liegen sie nah, an einem hektischen Nachmittag weit entfernt. Ein fester Abstand oder ein festes Vielfaches der ATR kann das nicht. In unserem Test erreichte das Rauschen einen Stop von 2 ATR in [9 von 100 Trades über drei Kerzen
+und in 65 von 100 über 48](/de/blog/atr-stop-loss-multiplier/).
+
+Die Haltedauer zählt mehr, als die meisten erwarten. Hier sind dieselben 250&nbsp;$ in Bitcoin, im Abstand weniger Minuten abgelesen, mit dem Stop auf **Wide**:
+
+| Haltedauer | Abstand des Stops | Größe | Kosten | Anteil an Ihren 250&nbsp;$ |
+|---|---|---|---|---|
+| 5 Minuten | 152&nbsp;$ | 1,228 BTC | 63,41&nbsp;$ | 25&nbsp;% |
+| 15 Minuten | 261&nbsp;$ | 0,800 BTC | 41,30&nbsp;$ | 17&nbsp;% |
+| 1 Stunde | 537&nbsp;$ | 0,424 BTC | 22,02&nbsp;$ | 9&nbsp;% |
+| 4 Stunden | 989&nbsp;$ | 0,240 BTC | 12,46&nbsp;$ | 5&nbsp;% |
+| 1 Tag | 2.499&nbsp;$ | 0,097 BTC | 5,69&nbsp;$ | 2&nbsp;% |
+
+Lesen Sie die letzte Spalte zweimal. Wer fünf Minuten im Trade bleibt, zahlt ein Viertel des riskierten Geldes, bevor irgendetwas geschehen ist, und muss viel öfter recht haben, um das auszugleichen. Mit dem engen Stop ist es noch
+schlimmer: Dort warnt Luft, dass Gebühren und Slippage 53&nbsp;% des Abstands zum Stop kosten. Die Idee ist genau dieselbe. Sie hat nur weniger Platz, um ihre Kosten zu verdienen.
+
+## Was der Hebel ändert und was nicht
+
+Drücken Sie **Compare** (vergleichen) im Feld über dem Knopf. Luft zeigt dieselbe Position, wenn Sie nur ein Zehntel, ein Fünfundzwanzigstel, ein Fünfzigstel oder ein Hundertstel davon als Margin hinterlegen.
+
+<Marked name="luft-leverage" alt="Dieselbe Position in Luft mit Hebel 25x: Margin, Liquidationskurs und ein Kalender des letzten Jahres mit 56 roten Tagen" items={[
+  '<b>Der Hebel.</b> Die Position bleibt gleich. Nur Ihre Margin schrumpft.',
+  '<b>Margin (Deposit), Liquidationskurs</b> und die Bewegung, die die Margin aufzehrt: 3,5\u00a0% bei 25x.',
+  '<b>Das letzte Jahr,</b> ein Kästchen pro Tag. An den roten wäre eine Long-Position, die mit dem Tag begann, zwangsweise geschlossen worden.',
+]} />
+
+Mit 25x gab es 56 solche Tage in einem Jahr, mehr als einen pro Woche. Ihr Stop soll vorher greifen. Das tut er, solange der Kurs durch ihn hindurchläuft und nicht über ihn hinwegspringt. Nutzen Sie den Hebel also, um weniger Geld an der
+Börse liegen zu haben, und lassen Sie den Stop über die Größe entscheiden. Wer es umgekehrt macht und 25x wählt, weil es zum Guthaben passt, hat die Größe der Börse überlassen.
+
+## Solange der Trade offen ist, genügen drei Knöpfe
+
+Sobald Sie den Knopf drücken, tritt an die Stelle der Order eine Karte.
+
+<Marked name="luft-running" alt="Ein offener Übungstrade in Luft: Einstieg, Stop und Ziel im Chart, die Karte des Trades und die Liste der Positionen" phone={[2]} items={[
+  '<b>Einstieg, Stop und Ziel</b> als Linien im Chart. Den Stop können Sie verschieben.',
+  '<b>Der Trade.</b> Das Ergebnis in Geld und in R, die Wahrscheinlichkeit, dass der Stop erreicht wird, jetzt und beim Einstieg, und die Knöpfe.',
+  '<b>Die Positionen</b> mit der verbleibenden Zeit.',
+]} />
+
+**R** ist das Geld, dessen Verlust Sie in Kauf genommen haben. Ein Trade, der bei −0,25 R steht, hat ein Viertel davon verbraucht. In R gerechnet lassen sich ein Trade in Gold und einer in Bitcoin vergleichen, und Sie starren nicht auf die Dollar.
+
+- **Close** (schließen) beendet den Trade sofort.
+- **Close half** (zur Hälfte schließen) löst die eine Hälfte auf und lässt die andere laufen.
+- **Stop to break-even** (Stop auf Break-even) verschiebt den Stop dorthin, wo alle Kosten gedeckt sind. Die Karte sagt, ab welchem Gewinn das möglich ist, im Bild ab etwa 35&nbsp;$.
+
+Interessant ist die Wahrscheinlichkeit, dass das Rauschen den Stop erreicht. Im Bild lag sie beim Einstieg bei 10&nbsp;%, jetzt liegt sie bei 16&nbsp;%. Das ist ein normaler Verlauf und kein Grund einzugreifen. Luft meldet sich, wenn sich
+wirklich etwas ändert: wenn die Wahrscheinlichkeit springt, wenn Wirtschaftsdaten anstehen oder wenn keine Kurse mehr kommen.
+
+Sie müssen nicht vor dem Bildschirm sitzen bleiben. [Ihr Telefon](/luft/help/phone/) kann Ihnen melden, wenn der Trade schließt.
+
+## Was ein Trading-Tagebuch zeigen sollte
+
+Die meisten Trading-Tagebücher sind Listen von Gewinnen und Verlusten. Nützlicher ist die Frage, *warum* das Geld kam oder ging, und Luft beantwortet sie ungefragt. Jeder abgeschlossene Trade landet in der **Black box**.
+
+<Marked name="luft-trade" alt="Ein abgeschlossener Trade in der Black box von Luft: der Weg des Kurses, die Teile des Ergebnisses und derselbe Einstieg mit anderen Ausstiegen" items={[
+  '<b>Der Weg des Kurses</b> zwischen Einstieg, Stop und Ziel. Der Abschnitt, in dem Sie im Trade waren, ist farbig, und die Aufzeichnung läuft nach Ihrem Ausstieg weiter.',
+  '<b>Woraus das Ergebnis besteht.</b> Die Idee brachte 26,88\u00a0$, die Gebühren nahmen 11,58\u00a0$, und 15,27\u00a0$ blieben übrig.',
+  '<b>Derselbe Einstieg, anders gehandelt.</b> Was ein weiterer Stop gebracht hätte oder ein Trade ohne Ziel.',
+]} />
+
+Ein einzelner Trade beweist wenig. Alle zusammen sagen mehr:
+
+<Marked name="luft-money" alt="Wohin das Geld in Luft ging: Ideen vor Kosten, Gebühren und die Karte Skill or luck" items={[
+  '<b>Ideen, vor allen Kosten:</b> +855,43\u00a0$. Unter dem Strich waren die Einstiege richtig.',
+  '<b>Gebühren:</b> −738,79\u00a0$. Das sind 86 Cent von jedem Dollar, den die Ideen verdient haben.',
+  '<b>Skill or luck (Können oder Glück).</b> Der durchschnittliche Trade in R und der Bereich, in dem der wahre Durchschnitt wahrscheinlich liegt.',
+]} />
+
+So geht kurzfristiges Trading am häufigsten aus, und eine einfache Liste von Gewinnen und Verlusten verdeckt es. Das Gegenmittel steht oben in der Tabelle mit den Haltedauern: länger halten oder seltener handeln.
+
+Zwei Gewohnheiten machen das Tagebuch besser:
+
+1. **Geben Sie dem Trade in den ersten Minuten ein Schlagwort.** „By plan“ (nach Plan), „revenge“ (Rache), „news“ (Nachrichten). Ein Schlagwort, das Sie erst vergeben, wenn Sie das Ergebnis kennen, erklärt nur noch das Ergebnis. Luft hält fest, wann Sie es vergeben haben, und vergleicht nur die frühen.
+2. **Schreiben Sie einen Satz.** Die Karte dafür steht unter dem offenen Trade. Was haben Sie gesehen, und was würde Sie widerlegen?
+
+Nach 20 Trades vergleicht die Tabelle **Patterns, or luck?** (Muster oder Zufall?) sie nach Markt, Richtung, Wochentag, Uhrzeit und Schlagwort. Die letzte Spalte sagt, wie oft allein der Zufall eine so auffällige Gruppe hervorbringt. Auf dem Konto in
+unseren Bildern sah der Dienstag schlecht aus, mit durchschnittlich −0,25 R gegenüber +0,04 R an den anderen Tagen. Das schafft der Zufall in 88 von 100 Fällen, es gibt also keinen Grund, dienstags nicht mehr zu handeln.
+
+Dann kommt die unbequeme Karte. Vor jedem Trade schreibt Luft auf, was es dazu sagt: ja, nein oder eine kleinere Größe. **If you had listened to Luft** (wenn Sie auf Luft gehört hätten) rechnet aus, [was das gebracht hätte](/luft/help/listening-to-luft/).
+
+## Können oder Glück? Tausend Kopien von Ihnen
+
+Sie liegen im Plus. Läge dort auch jeder andere, der genauso oft, genauso groß und in dieselbe Richtung gehandelt hätte? Die Seite **Twins** (Zwillinge) erzeugt tausend Kopien von Ihnen. Diese Kopien machen dieselben Trades, in denselben Märkten, mit denselben
+Größen und Haltedauern, aber an zufällig gezogenen Tagen.
+
+Drücken Sie zuerst **An invented trader** (ein erfundener Trader). Bei jedem seiner 138 Trades hat eine Münze entschieden, ob er für 10.000&nbsp;$ Bitcoin kauft oder verkauft, zu den echten Kursen der letzten drei Monate.
+
+<Marked name="luft-twins" alt="Tausend Zwillinge in Luft als Punkte, nach ihrem Ergebnis geordnet; die Münze mit +923 $ steht mitten unter ihnen, 210 waren genauso gut oder besser" />
+
+Die Münze endete nach Gebühren mit 923&nbsp;$ Gewinn. So ein Ergebnis zeigt man seinen Freunden, und 210 von 1.000 Zwillingen waren mindestens genauso gut. Um von Können zu sprechen, verlangt Luft weniger als 20.
+
+Für Ihre eigene Antwort brauchen Sie 50 abgeschlossene Trades an mindestens zehn Tagen. Sie können vom Übungskonto stammen, von [Ihrem Konto bei Binance](/luft/help/connect-binance/), [aus NinjaTrader 8](/luft/help/connect-ninjatrader/) oder
+[aus einer Datei](/luft/help/twins/). Nehmen Sie alle, auch die schlechten Monate.
+
+## Trading-Strategie backtesten, ohne sich selbst zu täuschen
+
+Wer genug Varianten einer Regel ausprobiert, findet immer eine mit einer wunderschönen Vergangenheit. Genau für dieses Problem ist das **Lab** (Labor) gebaut.
+
+**1. Sagen Sie es in Worten,** auf Englisch, zum Beispiel: „Buy when RSI(2) falls below 10 and the close is above the average of 200 candles.“ (Kaufen, wenn der RSI(2) unter 10 fällt und der Schlusskurs über dem Durchschnitt von 200 Kerzen liegt.) Drücken Sie **Read it** (lesen), und aus dem Satz werden
+Blöcke, die Sie anklicken und ändern können. Ein Wort, das Luft nicht verstanden hat, nennt es Ihnen. So wissen Sie immer, was getestet wird.
+
+<Marked name="luft-blocks" alt="Eine Strategie im Lab von Luft als Blöcke: Kerzen und Richtung, Bedingungen für den Kauf, Ausstiege, drei Stufen" items={[
+  '<b>Kerzen, Richtung, Märkte.</b>',
+  '<b>Buy when (kaufen, wenn).</b> Jeder Block ist eine Bedingung. <b>+ and…</b> (und) fügt eine hinzu.',
+  '<b>Get out (aussteigen).</b> Der Stop, das Ziel und wie viele Kerzen ein Trade höchstens dauern darf.',
+  '<b>Drei Stufen.</b> Der offene Teil, der versiegelte Teil, die Übung.',
+]} />
+
+**2. Testen Sie die Regel am offenen Teil.** Der ältere Teil der Historie ist zum Ausprobieren da. Gebühren und Slippage sind im Ergebnis schon abgezogen, und direkt daneben steht, was der Zufall aus derselben Regel gemacht hätte.
+
+<Marked name="luft-test" alt="Das Ergebnis eines Tests in Luft: Urteil, durchschnittlicher Trade, Zahl der Trades, Kosten und der Vergleich mit 300 Kopien zu anderen Zeiten" items={[
+  '<b>Das Urteil</b> in einer Zeile. Hier: im offenen Teil besser als der Zufall, ein Grund weiterzumachen und noch kein Beweis.',
+  '<b>Die Zahlen.</b> 385 Trades, nach Kosten im Schnitt +0,10 R, im schlimmsten Fall 4 Verluste in Folge.',
+  '<b>Could that be luck? (Könnte das Glück sein?)</b> Dieselben Signale wurden 300-mal auf andere Zeitpunkte verschoben. Keine der Kopien war so gut.',
+]} />
+
+**3. Stellen Sie dem versiegelten Teil eine einzige Frage.** Ein späterer Teil der Historie ist verschlossen. Wenn Sie so weit sind, antwortet er mit Ja oder Nein und zeigt sonst nichts, damit sich die nächste Version nicht an ihn anpassen lässt. Mit jeder Frage liegt die Latte für die nächste höher.
+
+**4. Lassen Sie die Strategie üben.** Die Regeln sind eingefroren, und jedes Signal wird aufgeschrieben, bevor jemand wissen kann, wie es ausgeht. Das erste Urteil kommt nach 30 abgeschlossenen Signalen.
+
+Wie schwer ist diese Prüfung? Wir haben 32 berühmte Setups durch eine ähnliche geschickt, vom Golden Cross bis zum Monatswechsel, an acht Märkten. Das ergab 1.234 Tests. In der älteren Hälfte der Historie sahen 17 gut aus. In der jüngeren hielt keiner davon stand. Die ganze
+Tabelle steht unter [32 Trading-Setups im Test](/de/luft/tested-setups/) und im Programm unter **Evidence** (Belege).
+
+## Eine Trading-Strategie prüfen, bevor Sie dafür bezahlen
+
+Die Seite **Detector** (Detektor) macht dasselbe mit den Strategien anderer Leute. Exportieren Sie die Liste der Trades aus TradingView und ziehen Sie sie hinein, oder tippen Sie den Namen eines öffentlichen Telegram-Kanals ein.
+
+<Marked name="luft-detector" alt="Der Detector von Luft zu einer Strategie aus TradingView: Urteil, was vom Gewinn übrig bleibt, was noch gefunden wurde, Vergleich mit dem Zufall" items={[
+  '<b>Das Urteil</b> in einem Satz. Diese Strategie führte ihre Orders zu Heikin-Ashi-Kursen aus, und zu solchen Durchschnitten konnte niemand handeln.',
+  '<b>Was übrig bleibt.</b> Die Liste behauptet 51.057\u00a0$. Mit echten Kursen, Gebühren und Slippage ist es ein Verlust von 7.307\u00a0$.',
+  '<b>Was noch gefunden wurde.</b> Hier hatte das Skript seine Vergangenheit umgeschrieben: 45 alte Trades fehlten im neueren Export.',
+  '<b>Ist es Glück?</b> Dieselben Trades, tausendmal an zufälligen anderen Tagen.',
+]} />
+
+Er sucht nach Kursen, zu denen nie jemand gehandelt hat, nach fehlenden Kosten, nach Skripten, die die Zukunft kennen, nach Trades, die aus der Vergangenheit verschwinden, und nach Signalen, die erst gepostet wurden, als der Kurs schon weg war. Warum solche Listen überhaupt
+so gut aussehen, erklärt unser Beitrag über [Backtests in TradingView](/de/blog/is-tradingview-backtest-accurate/).
+
+## Trading-Routine: zehn Minuten am Tag
+
+| Wann | Was | Wo |
+|---|---|---|
+| Vor dem ersten Trade | Die Termine des Tages und die Größe der erwarteten Bewegung ansehen | Calendar, Outlook |
+| Vor jedem Trade | Erst das Geld, dann die Zeit, dann der Stop. Die farbigen Hinweise lesen | Trade |
+| In den ersten Minuten | Ein Schlagwort, ein Satz | Karte unter dem Trade |
+| Nach dem letzten Trade | Den schlechtesten Trade öffnen, nicht den besten | Black box |
+| Einmal pro Woche | Was haben die Gebühren genommen? Was erklärt der Zufall? | Black box |
+| Nach 50 Trades | Fragen, wie viel davon an Ihnen lag | Twins |
+
+## Häufige Fragen
+
+### Wie viel Geld brauche ich für den Anfang?
+
+Keines. Luft gibt Ihnen ein Übungskonto mit Live-Kursen. Stellen Sie das Guthaben unter **Rules** auf den Betrag ein, mit dem Sie wirklich handeln würden, denn eine Regel für 50.000&nbsp;$ lehrt wenig über ein Konto mit 2.000&nbsp;$.
+
+### Nach wie vielen Trades weiß ich, ob ich gut bin?
+
+Für eine erste Antwort nach mindestens 50, meist erst nach mehreren hundert. Ein kleiner Vorteil versteckt sich lange hinter dem Glück. **Twins** zeigt, wie viele Trades Ihrer brauchen würde.
+
+### Wie viel Risiko pro Trade ist sinnvoll?
+
+Üblich sind 0,25&nbsp;% bis 1&nbsp;% des Kontos. Der bessere Maßstab ist der Tag: Multiplizieren Sie den Betrag mit der Zahl der Verluste, die Sie an einem schlechten Tag erwarten, und fragen Sie sich, ob Sie diese Summe gelassen hinnehmen könnten.
+
+### Kann ich Luft mit meinem eigenen Konto nutzen?
+
+Ja. Luft liest ein Konto bei Binance oder in NinjaTrader 8 und wendet seine Warnungen und sein Tagebuch auf Ihre echten Trades an. Die Orders selbst bleiben auf Ihrer Plattform.
+
+### Wo finde ich den Rest?
+
+In der [Hilfe zu Luft](/luft/help/), auf Englisch, mit einer Seite für jede Frage und einer Suche. Auf der Seite über [Luft](/de/luft/) finden Sie einen Rundgang durch das Programm und erfahren, wie Sie Zugang bekommen.

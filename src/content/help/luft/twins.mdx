@@ -1,0 +1,57 @@
+---
+title: "Skill or luck: meet your thousand twins"
+search: "Twins: skill or luck?"
+description: "A thousand copies of you take your trades on random other days. Where you stand among them says how much was luck."
+group: "Learn from your trades"
+order: 5
+updated: "2026-12-28"
+words: "monte carlo random luck skill edge csv import binance history file"
+related: [patterns-or-luck, black-box, detector]
+---
+import Marked from '../../../components/Marked.astro';
+
+You are in profit. Is that you, or would anybody be who traded as often, as large and in the same direction? The page **Twins** answers that. Luft makes a thousand copies of you. They take your trades: the same markets, side, size and length, at the same hours. Only the days are drawn at random. Then you see where you stand among them.
+
+<Marked name="luft-twins" alt="The page Twins: a thousand dots, each a twin, and the trader among them" />
+
+## Try it first
+
+Press **An invented trader**. A coin buys and sells Bitcoin on real prices, and ends in profit. That is what luck looks like.
+
+## Whose trades?
+
+Practice trades and those of a [connected account](/luft/help/connect-ninjatrader/) are there by themselves. For all others press **Add trades from a file**:
+
+| Platform | Where the file is |
+|---|---|
+| Binance, USDⓈ-M futures | On the futures screen **Orders**, then **Futures Order**, **Trade History**, **Export**. Not Order History, which has orders instead of fills, and not Transaction History |
+| NinjaTrader 8 | **Trade Performance**, then **Executions**, right click, **Export** |
+| Others | Any CSV with one line for each fill and columns for time, symbol, side, quantity and price; a fee if there is one |
+
+Futures count in contracts, also the small ones. CME futures on Bitcoin, Ether and Solana (BTC, ETH, SOL with a contract month, and MBT, MET, MSL) are markets of their own, not the coin: one BTC contract is five bitcoin.
+
+- **Several files at once** are fine, also if they overlap: the same fill counts once. Take everything you have, the bad months too. A list of the good months is a good list.
+- **The time zone.** Binance names it in the file. For others you choose it. If your prices were not traded at the times they stand at, Luft says so and does not compare anything.
+- **What cannot be used** is left out and counted in the message under the box: fills of a position that the file shows only in part, because it was opened earlier or a fill is missing, and markets Luft does not know. Several accounts in one file are kept apart.
+- **One direction at a time.** Export an account in one-way mode; Luft notices files in hedge mode.
+- **Fees in another coin**, such as BNB, count at that coin's price on the day.
+- **Remove** in the list of files deletes its trades from Luft after you press it a second time, and the answers given since you added them. Whoever removes and adds until the answer suits them has asked many times and may believe none of the answers.
+
+## Read the picture
+
+- **The dots.** Every dot is a twin, placed by its result after fees. Purple ones did at least as well as you.
+- **What the result is made of.** The first line, your side at your hours, is what the average twin got. Who only buys while everything rises finds the profit here. Your moments are what you got by choosing when to get in and out. Then the fees.
+- **The way there.** Your running result, and the range that holds nine of ten twins.
+- **How much it would take** to be told from luck, per trade and in number of trades.
+
+## The answer
+
+The answer comes at fixed points and is written down: with 50 trades on at least ten days, and then with twice, four times and eight times as many. If you opened the page before practice or your account had 50, the first one comes with 100. The picture is always up to date. A number that you look at every day will look good some day, so Luft does not judge by it.
+
+| Answer | It means |
+|---|---|
+| **Better than chance** | Of traders without any skill, at most 5 in 100 are ever told this |
+| **Worse than chance** | The same trades on other days would have done better, even with worse fills |
+| **Cannot be told from luck** | Not that you have no skill. With 50 trades even a good trader gets this answer nearly every time |
+
+The answer is about trades that are over. How often it is wrong was measured with 50,000 made-up traders.

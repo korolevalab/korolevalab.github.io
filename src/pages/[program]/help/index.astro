@@ -1,0 +1,31 @@
+---
+import HelpSearch from '../../../components/HelpSearch.astro';
+import PageHead from '../../../components/PageHead.astro';
+import Base from '../../../layouts/Base.astro';
+import { slug } from '../../../lib/blog';
+import { address, HELP, PROGRAMS, topics, type Program } from '../../../lib/help';
+import { breadcrumbs, ORG } from '../../../lib/schema';
+import { EMAIL, mail, URL_ } from '../../../lib/site';
+
+export const getStaticPaths = () => PROGRAMS.map((program) => ({ params: { program } }));
+const program = Astro.params.program as Program, h = HELP[program], all = await topics(program), other = HELP[program === 'luft' ? 'gotha' : 'luft'];
+const top = h.top.map((x) => all.find((t) => slug(t.id) === x)!), url = `${URL_}/${program}/help/`;
+const page = {
+  '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${url}#help`, name: h.title, url, description: h.description, inLanguage: 'en', publisher: ORG, about: { '@id': `${URL_}/${program}/#software` },
+  hasPart: all.map((t) => ({ '@type': 'TechArticle', headline: t.data.title, url: URL_ + address(program, t) })),
+};
+---
+<Base title={`${h.title} · Koroleva Lab`} description={h.description} card={`help-${program}`} ld={[page, breadcrumbs([[h.name, `/${program}/`], ['Help', `/${program}/help/`]])]}>
+  <PageHead title={h.title} lead={h.lead} crumbs={[[`/${program}/`, h.name]]}><HelpSearch program={program} /></PageHead>
+  <div class="wrap helphub">
+    <section class="most" aria-label="Asked most"><h2>Asked most</h2>
+      <div class="cards">{top.map((t) => <a href={address(program, t)}><b>{t.data.title}</b><span>{t.data.description}</span></a>)}</div>
+    </section>
+    <section aria-label="All topics"><h2>All topics</h2>
+      <div class="groups">{h.groups.map(([name, about]) => <div><h3>{name}</h3><p>{about}</p><ul>{all.filter((t) => t.data.group === name).map((t) => <li><a href={address(program, t)}>{t.data.title}</a></li>)}</ul></div>)}</div>
+    </section>
+    <section class="further"><div><h2>Read it in one go</h2><p><a href={h.guide[0]}>{h.guide[1]}</a></p></div>
+      <div><h2>Not in here?</h2><p>Write to <a href={mail(`${h.name}: a question`)}>{EMAIL}</a>. The answer becomes a page.</p></div>
+      <div><h2>The other program</h2><p><a href={`/${other.name.toLowerCase()}/help/`}>{other.title}</a></p></div></section>
+  </div>
+</Base>

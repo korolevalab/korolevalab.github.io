@@ -8,7 +8,7 @@ import Desk from '../../../components/Desk.astro';
 import Tour from '../../../components/Tour.astro';
 import trade from '../../../assets/luft-trade.webp';
 import twins from '../../../assets/luft-twins.webp';
-import { at, langPaths, rich, words, type Lang } from '../../../i18n';
+import { at, langPaths, rich, words, type Lang, to } from '../../../i18n';
 import Base from '../../../layouts/Base.astro';
 import { breadcrumbs, software } from '../../../lib/schema';
 
@@ -74,6 +74,10 @@ const { luft: t, ui } = words[lang];
   <section class="sec"><div class="wrap">
     <h2>{t.fine}</h2>
     <div class="wide"><Facts items={t.facts.map(([k, x]) => [k, rich(lang, x)])} /></div>
+  </div></section>
+  <section class="sec tint"><div class="wrap pair even">
+    <div class="copy"><h2>{t.guide.title}</h2><p>{t.guide.text}</p><div class="row"><a class="btn" href={at(lang, '/blog/how-to-use-luft/')}>{t.guide.go}</a></div></div>
+    <div class="copy"><h2>{t.guide.help}</h2><p>{t.guide.helpText}</p><div class="row"><a class="btn line" {...to(lang, '/luft/help/')}>{t.guide.helpGo}</a></div></div>
   </div></section>
   <Ask title={t.ask} program="luft" label={ui.access} demo={['#try', t.demo]} />
 </Base>

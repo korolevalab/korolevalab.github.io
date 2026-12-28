@@ -1,0 +1,60 @@
+---
+import { render } from 'astro:content';
+import HelpSearch from '../../../components/HelpSearch.astro';
+import MdTable from '../../../components/MdTable.astro';
+import PageHead from '../../../components/PageHead.astro';
+import Pre from '../../../components/Pre.astro';
+import Base from '../../../layouts/Base.astro';
+import { slug } from '../../../lib/blog';
+import { formats } from '../../../lib/format';
+import { address, HELP, PROGRAMS, topics, type Program } from '../../../lib/help';
+import { breadcrumbs, ORG } from '../../../lib/schema';
+import { mail, URL_ } from '../../../lib/site';
+
+export async function getStaticPaths() {
+  const lists = await Promise.all(PROGRAMS.map(async (program) => ({ program, all: await topics(program) })));
+  return lists.flatMap(({ program, all }) => all.map((topic, i) => ({ params: { program, topic: slug(topic.id) }, props: { program, topic, all, before: all[i - 1], after: all[i + 1] } })));
+}
+const { program, topic, all, before, after } = Astro.props as { program: Program; topic: Awaited<ReturnType<typeof topics>>[number]; all: Awaited<ReturnType<typeof topics>>; before?: Awaited<ReturnType<typeof topics>>[number]; after?: Awaited<ReturnType<typeof topics>>[number] };
+const d = topic.data, h = HELP[program], path = Astro.url.pathname, hub = `/${program}/help/`, f = formats('en');
+const { Content, headings } = await render(topic), heads = headings.filter((x) => x.depth === 2);
+const related = d.related.map((x) => all.find((t) => slug(t.id) === x)!);
+const article = {
+  '@context': 'https://schema.org', '@type': 'TechArticle', headline: d.title, description: d.description, dateModified: d.updated, author: ORG, publisher: ORG, inLanguage: 'en', articleSection: d.group,
+  mainEntityOfPage: URL_ + path, image: `${URL_}/og/help-${program}.png`, isPartOf: { '@id': `${URL_}${hub}#help` }, about: { '@id': `${URL_}/${program}/#software` },
+};
+---
+<Base title={`${d.search} · ${h.title}`} description={d.description} card={`help-${program}`} type="article" modified={d.updated} ld={[article, breadcrumbs([[h.name, `/${program}/`], ['Help', hub], [d.search, path]])]}>
+  <div class="helphead"><PageHead title={d.title} lead={d.description} crumbs={[[`/${program}/`, h.name], [hub, 'Help']]}><HelpSearch program={program} /></PageHead></div>
+  <div class="wrap help">
+    <nav class="topics" aria-label="Topics of the help">
+      <details open><summary>All topics</summary>
+        {h.groups.map(([name]) => <div><b>{name}</b>{all.filter((t) => t.data.group === name).map((t) => <a href={address(program, t)} aria-current={t.id === topic.id ? 'page' : undefined}>{t.data.title}</a>)}</div>)}
+      </details>
+      <script is:inline>/* On a narrow screen the list starts closed, before anything is drawn. */ if (matchMedia('(max-width: 1000px)').matches) document.currentScript.previousElementSibling.open = false;</script>
+    </nav>
+    <article class="prose">
+      <Content components={{ table: MdTable, pre: Pre }} />
+      <footer>
+        {related.length > 0 && <section><h2 class="small">Next to it</h2><ul>{related.map((t) => <li><a href={address(program, t)}>{t.data.title}</a></li>)}</ul></section>}
+        <p class="stamp">Updated <time datetime={d.updated}>{f.date(d.updated)}</time>. Something is missing or wrong? <a href={mail(`${h.title}: ${d.title}`)}>Tell us</a>.</p>
+        <nav class="turn" aria-label="Topics before and after">{before ? <a href={address(program, before)}><span>Before</span>{before.data.title}</a> : <i />}{after ? <a href={address(program, after)}><span>Next</span>{after.data.title}</a> : <i />}</nav>
+      </footer>
+    </article>
+    {heads.length > 1 && <aside><b>On this page</b>{heads.map((x) => <a href={`#${x.slug}`}>{x.text}</a>)}</aside>}
+  </div>
+</Base>
+
+<script>
+  /* On a narrow screen the list of topics can be opened, on a wide one it stands open and shows where you are. */
+  const list = document.querySelector<HTMLDetailsElement>('.topics details')!, narrow = matchMedia('(max-width: 1000px)');
+  const set = () => { list.open = !narrow.matches; };
+  narrow.addEventListener('change', set);
+  const here = list.querySelector<HTMLElement>('[aria-current]'), box = list.parentElement!;
+  if (here && !narrow.matches) box.scrollTop = here.getBoundingClientRect().top - box.getBoundingClientRect().top - 150;
+  list.querySelector('summary')!.addEventListener('click', (event) => { if (!narrow.matches) event.preventDefault(); });
+  /* The heading that is being read stands out in the list on the right. */
+  const links = new Map([...document.querySelectorAll<HTMLAnchorElement>('.help aside a')].map((a) => [a.hash.slice(1), a]));
+  const seen = new IntersectionObserver((all) => all.forEach((x) => { if (x.isIntersecting) links.forEach((a, id) => a.toggleAttribute('data-on', id === x.target.id)); }), { rootMargin: '0px 0px -70% 0px' });
+  links.forEach((_, id) => { const e = document.getElementById(id); if (e) seen.observe(e); });
+</script>

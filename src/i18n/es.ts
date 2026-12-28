@@ -3,10 +3,10 @@ import type { Words } from './en';
 /** Spanish without a country, read in Latin America and in Spain. The reader is "usted". */
 const es: Words = {
   ui: {
-    skip: 'Ir al contenido', main: 'Menú principal', menu: 'Menú', crumbs: 'Ruta de navegación', language: 'Idioma', access: 'Solicitar acceso', motto: 'Inteligencia para personas y mercados.',
+    skip: 'Ir al contenido', enlarge: 'Ampliar la imagen', main: 'Menú principal', menu: 'Menú', crumbs: 'Ruta de navegación', language: 'Idioma', access: 'Solicitar acceso', motto: 'Inteligencia para personas y mercados.',
     nav: [['/gotha/', 'Gotha'], ['/luft/', 'Luft'], ['/blog/', 'Blog'], ['/about/', 'Nosotros']],
     foot: [
-      { label: 'Productos', title: 'Productos', links: [['/gotha/', 'Gotha'], ['/gotha/demo/', 'Demo de Gotha'], ['/gotha/sources/', 'Registros por país'], ['/luft/', 'Luft'], ['/luft/tested-setups/', '32 setups a prueba'], ['/releases/', 'Versiones']] },
+      { label: 'Productos', title: 'Productos', links: [['/gotha/', 'Gotha'], ['/gotha/demo/', 'Demo de Gotha'], ['/gotha/sources/', 'Registros por país'], ['/luft/', 'Luft'], ['/luft/tested-setups/', '32 setups a prueba'], ['/luft/help/', 'Ayuda de Luft (en inglés)'], ['/gotha/help/', 'Ayuda de Gotha (en inglés)'], ['/releases/', 'Versiones']] },
       { label: 'Investigación', title: 'Investigación', links: [['/blog/', 'Blog'], ['/calendar/', 'Calendario económico 2027'], ['/research-standards/', 'Normas de investigación'], ['/feed.xml', 'Canal RSS']] },
       { label: 'Empresa', title: 'Empresa', links: [['/about/', 'Nosotros'], ['/contact/', 'Contacto'], ['/press/', 'Prensa'], ['https://github.com/korolevalab', 'GitHub']] },
       { label: 'Confianza y aviso legal', title: 'Confianza', links: [['/security/', 'Seguridad'], ['/responsible-use/', 'Uso responsable'], ['/privacy/', 'Privacidad'], ['/terms/', 'Condiciones de uso'], ['/risk-disclosure/', 'Aviso de riesgos'], ['/accessibility/', 'Accesibilidad']] },
@@ -151,6 +151,7 @@ const es: Words = {
       ['Cuentas y correos', 'Un nombre de usuario llega a los sitios donde se pregunta por él. Un correo no sale de su computadora y no se guarda; solo se pregunta al servicio de DNS de Google por los dominios del remitente y de las firmas.'],
       ['Última versión', '0.4.0, del 28 de diciembre de 2026. <a href="/releases/#gotha-0.4.0">Qué hay de nuevo</a>.'],
     ],
+    guide: { title: 'Cómo usar Gotha', text: 'Una investigación, desde el primer nombre hasta el informe: homónimos, nombres de usuario, un correo sospechoso, una foto sin lugar.', go: 'Leer la guía', help: 'Ayuda de Gotha', helpText: 'Una página para cada pregunta y un buscador: comprobaciones, pruebas, vínculos, páginas guardadas, casos, informes. En inglés.', helpGo: 'Abrir la ayuda' },
     ask: '¿Qué nombre escribiría primero?', demo: 'Entrar en la demo',
   },
   tour: {
@@ -355,6 +356,7 @@ const es: Words = {
       ['Última versión', '0.3.0, del 27 de diciembre de 2026. <a href="/releases/#luft-0.3.0">Qué hay de nuevo</a>.'],
       ['No es asesoramiento', 'Un pronóstico puede fallar, y las horas pasadas no prometen nada sobre las futuras. Nada de lo que hay aquí es una recomendación de comprar o vender.'],
     ],
+    guide: { title: 'Cómo usar Luft', text: 'Una operación, desde el primer vistazo al gráfico hasta el veredicto, con cada parte de la pantalla explicada.', go: 'Leer la guía', help: 'Ayuda de Luft', helpText: 'Una página para cada pregunta y un buscador: la previsión, la orden, las reglas de las prop firms, el diario, el laboratorio. En inglés.', helpGo: 'Abrir la ayuda' },
     ask: '¿Dónde suele torcerse la cosa?', demo: 'Enfrentar otra hora',
   },
   trade: {
@@ -489,7 +491,7 @@ const es: Words = {
   blog: {
     title: 'Blog de due diligence y riesgo de trading · Koroleva Lab', h1: 'Notas del laboratorio',
     lead: 'Lo que encontramos en los registros públicos, en el riesgo de mercado y en estrategias de trading demasiado bonitas, con las fuentes y los cálculos.',
-    topics: { 'Due diligence': 'Due diligence', 'Trading risk': 'Riesgo de trading', 'Testing strategies': 'Estrategias a prueba' },
+    topics: { 'Due diligence': 'Due diligence', 'Trading risk': 'Riesgo de trading', 'Testing strategies': 'Estrategias a prueba', Guides: 'Guías' },
     rss: 'Los artículos nuevos también salen en el <a class="more" href="/feed.xml">canal RSS</a>.',
     feed: 'Blog de Koroleva Lab', feedText: 'Artículos sobre due diligence, riesgo de mercado y pruebas de estrategias de trading.',
     updated: 'Actualizado el {date}', minutes: '{n} minutos de lectura', onPage: 'En esta página', more: 'Más artículos', sources: 'Fuentes',

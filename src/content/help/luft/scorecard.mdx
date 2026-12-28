@@ -1,0 +1,33 @@
+---
+title: "Check how good the forecasts are"
+search: "Scorecard: is the forecast good?"
+description: "Every forecast is written down before its outcome. The Scorecard compares them with what happened and with ATR."
+group: "Read the chart"
+order: 4
+updated: "2026-12-28"
+words: "accuracy track record proof calibration atr"
+related: [forecast, outlook]
+---
+import Marked from '../../../components/Marked.astro';
+
+Open **Scorecard** under **More**. It judges the program itself.
+
+A stop placed “where noise reaches it 1 time in 4” should be reached 25% of the time, at every hour and in every market. The page shows how often it really was, for Luft and for ATR, the usual measure.
+
+<Marked name="luft-scorecard" alt="The Scorecard of Luft: share of stops reached, for Luft and for ATR" />
+
+## Live, on your computer
+
+The first table counts the forecasts made since you use Luft, for 5, 15 and 60 minutes. **Typical miss in size** says how far the expected range was from the real one. The shares settle from about 300 forecasts on.
+
+## Receipts
+
+Each forecast gets a fingerprint of itself and of the one before it. A quiet change to an old forecast breaks the chain, and the page shows that. **The chain is intact** means that the list is as it was written.
+
+## On past data
+
+The bars run from the calmest to the busiest hour of the day. The shorter the bar and the closer to the 25% line, the better the forecast fits every hour. Each day was forecast by a model that had only seen earlier days, and ATR got the same training. On Bitcoin the stops at ATR were reached between 19% and 39% of the time depending on the hour, those of Luft between 24% and 26%, over 63,209 forecasts.
+
+## Longer windows
+
+Four hours, a day and a week have a table of their own. The average of the five models has to come closer than ATR *and* closer than the usual size, on days it had not seen. **✓ Passed** stands where it did. **○ Not proven** stands where it did not; there the card shows the simple way.

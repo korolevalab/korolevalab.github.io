@@ -1,13 +1,15 @@
 """Draws the pictures for links in messages (public/og), the logo and the favicon in the brand violet.
 
-    uv run --with playwright --with pillow python python/cards.py
+    uv run --with playwright --with pillow python python/cards.py [name ...]
 
+With names, such as `help-luft de/how-to-use-luft`, only those cards are drawn and everything else stays as it is.
 Needs a Chromium for Playwright (`playwright install chromium`), or the path of one in CHROMIUM.
 A new post gets its card here too, in every language it stands in: the title and the topic are read from its head.
 """
 import asyncio
 import os
 import re
+import sys
 from html import escape
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
@@ -25,6 +27,8 @@ CARDS = {
     "setups": ("32 famous trading setups went on trial. None survived", "Luft"),
     "blog": ("Notes from the lab", "Blog"),
     "calendar": ("Economic calendar 2027 with Fed and CPI dates", "Dates for 2027"),
+    "help-luft": ("Every screen, every number", "Luft Help"),
+    "help-gotha": ("From a name to a report", "Gotha Help"),
 }
 
 # The same pages in the other languages (src/i18n), drawn into a folder of their own: public/og/es and so on.
@@ -57,9 +61,9 @@ TRANSLATED = {
 
 # The topics of the posts, as src/i18n names them.
 TOPICS = {
-    "es": {"Due diligence": "Due diligence", "Trading risk": "Riesgo de trading", "Testing strategies": "Estrategias a prueba"},
-    "pt-br": {"Due diligence": "Due diligence", "Trading risk": "Risco no trading", "Testing strategies": "Teste de estratégias"},
-    "de": {"Due diligence": "Due Diligence", "Trading risk": "Risiko im Trading", "Testing strategies": "Strategien im Test"},
+    "es": {"Due diligence": "Due diligence", "Trading risk": "Riesgo de trading", "Testing strategies": "Estrategias a prueba", "Guides": "Guías"},
+    "pt-br": {"Due diligence": "Due diligence", "Trading risk": "Risco no trading", "Testing strategies": "Teste de estratégias", "Guides": "Guias"},
+    "de": {"Due diligence": "Due Diligence", "Trading risk": "Risiko im Trading", "Testing strategies": "Strategien im Test", "Guides": "Anleitungen"},
 }
 
 
@@ -87,7 +91,7 @@ def card(title, label):
       <h1>{escape(title)}</h1><div class="f">{mark(48, VIOLET)}<span>Koroleva Lab</span><span>{escape(label)}</span></div>"""
 
 
-async def main():
+async def main(only=()):
     cards = dict(CARDS)
     for post in (ROOT / "src/content/blog").rglob("*.mdx"):
         head, lang = post.read_text().split("---")[1], post.parent.name
@@ -103,10 +107,15 @@ async def main():
         work = ROOT / "public" / "og" / "_.html"
         page = await browser.new_page(viewport={"width": 1200, "height": 630})
         for name, (title, label) in cards.items():
+            if only and name not in only:
+                continue
             work.write_text(card(title, label))
             await page.goto(work.as_uri())
             await page.evaluate("document.fonts.ready")
             await page.screenshot(path=PUBLIC / "og" / f"{name}.png")
+        if only:
+            work.unlink()
+            return await browser.close()
         await page.set_viewport_size({"width": 512, "height": 512})
         await page.set_content(f'<body style="margin:0;background:{VIOLET};display:grid;place-items:center;height:512px">{mark(320, "#fff")}</body>')
         await page.screenshot(path=PUBLIC / "logo.png")
@@ -137,4 +146,4 @@ async def press(browser):
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    asyncio.run(main(sys.argv[1:]))

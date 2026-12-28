@@ -1,0 +1,51 @@
+---
+title: "Set your limits: a trade, a day, the account"
+search: "Set your limits"
+description: "The most a trade may lose, the day on which you stop, the drawdown of the account. Luft checks every plan against them."
+group: "Trade and keep your limits"
+order: 3
+updated: "2026-12-28"
+words: "daily loss limit max drawdown trailing drawdown risk management settings limits"
+related: [plan-a-practice-trade, prop-firm-evaluation, listening-to-luft]
+---
+import Marked from '../../../components/Marked.astro';
+
+Open **Rules** under **More** and set the limits while you are calm. During a trade the program only compares; it does not argue.
+
+<Marked name="luft-rules" alt="The page Rules in Luft with three parts marked: one trade, the day, the account" items={[
+  '<b>One trade</b>: the most it may lose, and the highest chance that noise alone takes the stop.',
+  '<b>The day</b>: the loss at which you stop, how many trades, and a pause after losses in a row.',
+  '<b>The account</b>: the balance and the kind of drawdown your firm uses.',
+]} />
+
+## One trade
+
+- **Most one trade may lose** includes fees and slippage. **Max** in the ticket is this number.
+- **Highest chance of a noise stop** blocks plans whose stop stands too close. At 35% a stop that noise reaches more often than that is refused.
+- **Warn when costs take over** compares the costs with the distance of the stop. Short trades fail this most often.
+- **Warn when the book is below** looks at how many orders are waiting at the exchange, compared with the usual.
+
+## The day
+
+- **Stop for the day after losing** closes open practice trades at this point.
+- **Trades per day** and **Pause after losses in a row** stop the series that hurts most.
+
+A line at the end counts what your numbers mean: “A bad day ends at −$750, 1.5% of the balance: 3 full losses.”
+
+## The drawdown of the account
+
+| Rule | How the limit moves |
+|---|---|
+| From the starting balance | It stays where it was on the first day |
+| Trailing, follows closing balance | It rises with the best balance at the end of a day |
+| Trailing, follows open profit | It rises with every new high, also while the trade is open. Profit you give back counts as drawdown |
+
+Many firms let a trailing limit rise only up to the starting balance. Choose that under **A trailing limit stops rising**.
+
+## Events and prices
+
+- **No new trades before a major event**, and after it, in minutes. The dates stand in the [Calendar](/luft/help/calendar/).
+- **Block after silence of** some seconds: without fresh prices the ticket opens nothing.
+- **Delay from click to exchange** makes practice fills as late as real ones.
+
+Press **Save rules** at the end.

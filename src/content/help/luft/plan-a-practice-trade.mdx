@@ -1,0 +1,61 @@
+---
+title: "Plan a practice trade"
+search: "How to plan a trade"
+description: "Say what you can afford to lose and for how long. Luft proposes the stop, the target and the size, all costs included."
+group: "Trade and keep your limits"
+order: 1
+updated: "2026-12-28"
+words: "order position size calculator risk per trade stop loss take profit ticket limit market short long break-even"
+related: [rules, leverage, black-box, forecast]
+---
+import Marked from '../../../components/Marked.astro';
+
+The order stands on the right under **Trade**. The dashed lines on the chart are the same plan, and you can drag them. Each says what it means in money.
+
+<Marked name="luft-ticket" alt="The order in Luft with seven parts marked, from the side to the button" items={[
+  '<b>Buy</b> earns when the price rises, <b>Sell short</b> when it falls. <b>Market</b> gets you in at once, <b>Limit</b> waits for your price.',
+  "<b>Most you can lose</b> if the stop is hit, all costs included. Type a sum or press one below it. <b>Max</b> is what your <a href='/luft/help/rules/'>rules</a> allow for one trade.",
+  '<b>Time in the trade</b>: how long the idea needs. The forecast, the stop and the target follow it. Crypto goes up to a day. The longer the time, the smaller the costs weigh.',
+  '<b>Stop and target</b> are prices. <b>Wide</b> puts the stop where noise gets 1 time in 10 within your time, <b>Tight</b> 1 time in 4. <b>1×</b>, <b>2×</b> and <b>3×</b> set the target as a multiple of the stop. A price you type or drag stays where it is.',
+  '<b>Checks</b> against your own rules. Yellow is a warning, red breaks a rule. You can take the trade anyway, and that goes on record.',
+  '<b>The size</b> that belongs to it, the money at the stop and at the target before fees, the costs, and how often noise alone reaches either line.',
+  '<b>The button</b> says exactly what it does.',
+]} />
+
+## Size, name and more
+
+Under **Size, name and more** you find the rest. The size is the largest one that keeps within your amount and your rules, after fees, slippage, funding and the usual overrun of a stop. The stops of trades and orders you already have count as if all of them were hit, so that several trades together stay within the limits of the day and of the drawdown. Type a size of your own and it stays as you typed it; **Most allowed** hands it back to Luft. Numbers can be written as 50,151.3, 50.151,3 or 50 151.3; when you leave the field, it shows how Luft has read them. **Close it when the time is up** ends the trade by itself.
+
+## While the trade is open
+
+<Marked name="luft-running" alt="An open practice trade in Luft: the chart with its lines, the card of the trade and the list of positions" phone={[2]} items={[
+  '<b>Entry, stop and target</b> on the chart. Drag the stop.',
+  '<b>The trade</b>: result, odds of the stop now and at the entry, and the buttons.',
+  '<b>Positions</b>, and beside them the history and the order book.',
+]} />
+
+A card takes the place of the order. The bar runs from the stop to the target, the dot is the price.
+
+| Button | What it does |
+|---|---|
+| **Close** | Ends the trade at the current price |
+| **Close half** | Half of it is over with what it has made so far, the other half goes on |
+| **Stop to break-even** | Moves the stop to where all costs are covered. It works as soon as you are far enough ahead, and the card says how far that is |
+
+You can also drag the stop on the chart. Luft warns when noise becomes more likely to reach it, when a release is due and when the data goes silent. After ten seconds without data the price no longer counts as live. On a Mac, Luft keeps the computer awake while a trade is open, as long as the lid is open. On another computer, switch off sleep for that time: while a computer sleeps, nobody watches the stop.
+
+## Under the chart
+
+There stand your open **Positions**, the **History** of finished trades and the **Order book** with its best levels. A line of the history opens the trade in the Black box.
+
+## The same trade with leverage
+
+**Compare** in the box above the button shows what a deposit and leverage would change. See [What leverage does to a trade](/luft/help/leverage/).
+
+## If the computer loses power
+
+If Luft is ended by force while a practice trade is open, for example when the computer loses power, the trade is closed at the last price Luft knew and stands in the Black box with that reason. What the price did afterwards is unknown.
+
+## When the trade is over
+
+A card says what the price move brought, what the costs took and why it ended. The [Black box](/luft/help/black-box/) takes it apart in full: what the idea earned and what the delay, the spread, the depth of the book and the fees cost. [Rules](/luft/help/rules/) holds your limits. Set them while you are calm.

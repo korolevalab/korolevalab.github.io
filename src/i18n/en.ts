@@ -3,10 +3,10 @@ type Pairs = [string, string][];
 
 const en = {
   ui: {
-    skip: 'Skip to the text', main: 'Main', menu: 'Menu', crumbs: 'Breadcrumb', language: 'Language', access: 'Request access', motto: 'Intelligence for people and markets.',
+    skip: 'Skip to the text', enlarge: 'Enlarge the picture', main: 'Main', menu: 'Menu', crumbs: 'Breadcrumb', language: 'Language', access: 'Request access', motto: 'Intelligence for people and markets.',
     nav: [['/gotha/', 'Gotha'], ['/luft/', 'Luft'], ['/blog/', 'Blog'], ['/about/', 'About']] as Pairs,
     foot: [
-      { label: 'Products', title: 'Products', links: [['/gotha/', 'Gotha'], ['/gotha/demo/', 'Demo of Gotha'], ['/gotha/sources/', 'Registries by country'], ['/luft/', 'Luft'], ['/luft/tested-setups/', '32 tested trading setups'], ['/releases/', 'Releases']] as Pairs },
+      { label: 'Products', title: 'Products', links: [['/gotha/', 'Gotha'], ['/gotha/demo/', 'Demo of Gotha'], ['/gotha/sources/', 'Registries by country'], ['/luft/', 'Luft'], ['/luft/tested-setups/', '32 tested trading setups'], ['/luft/help/', 'Help for Luft'], ['/gotha/help/', 'Help for Gotha'], ['/releases/', 'Releases']] as Pairs },
       { label: 'Research', title: 'Research', links: [['/blog/', 'Blog'], ['/calendar/', 'Economic calendar 2027'], ['/research-standards/', 'Research standards'], ['/feed.xml', 'RSS feed']] as Pairs },
       { label: 'Company', title: 'Company', links: [['/about/', 'About'], ['/contact/', 'Contact'], ['/press/', 'Press'], ['https://github.com/korolevalab', 'GitHub']] as Pairs },
       { label: 'Trust and legal', title: 'Trust', links: [['/security/', 'Security'], ['/responsible-use/', 'Responsible use'], ['/privacy/', 'Privacy'], ['/terms/', 'Terms of use'], ['/risk-disclosure/', 'Risk disclosure'], ['/accessibility/', 'Accessibility']] as Pairs },
@@ -153,6 +153,7 @@ const en = {
       ['Accounts and emails', 'A username goes to the sites that are asked about it. An email does not leave your computer and is not stored; only Google\'s DNS service is asked, about the domains of its sender and its signatures.'],
       ['Latest version', '0.4.0 of 28 December 2026. <a href="/releases/#gotha-0.4.0">What is new</a>.'],
     ] as Pairs,
+    guide: { title: 'How to use Gotha', text: 'One investigation from the first name to the report: namesakes, usernames, a suspicious letter, a photo without a place.', go: 'Read the guide', help: 'Gotha Help', helpText: 'A page for each question and a search: checks, proof, connections, saved pages, cases, reports.', helpGo: 'Open the Help' },
     ask: 'Whose name would you enter first?', demo: 'Enter the demo',
   },
   tour: {
@@ -274,6 +275,7 @@ const en = {
       ['Latest version', '0.3.0 of 27 December 2026. <a href="/releases/#luft-0.3.0">What is new</a>.'],
       ['No advice', 'A forecast can be wrong, and past hours do not promise future ones. Nothing here is advice to buy or sell.'],
     ] as Pairs,
+    guide: { title: 'How to use Luft', text: 'One trade from the first look at the chart to the verdict, with every part of the screen explained.', go: 'Read the guide', help: 'Luft Help', helpText: 'A page for each question and a search: the forecast, the ticket, prop firm rules, the journal, the lab.', helpGo: 'Open the Help' },
     ask: 'Where does it usually go wrong?', demo: 'Face another hour',
   },
   trade: {
@@ -378,7 +380,7 @@ const en = {
   blog: {
     title: 'Blog on due diligence and trading risk · Koroleva Lab', h1: 'Notes from the lab',
     lead: 'What we find in public records, in market risk and in trading strategies that look too good, with the sources and the calculations.',
-    topics: { 'Due diligence': 'Due diligence', 'Trading risk': 'Trading risk', 'Testing strategies': 'Testing strategies' },
+    topics: { 'Due diligence': 'Due diligence', 'Trading risk': 'Trading risk', 'Testing strategies': 'Testing strategies', Guides: 'Guides' },
     rss: 'New posts also appear in the <a class="more" href="/feed.xml">RSS feed</a>.',
     feed: 'Koroleva Lab blog', feedText: 'Articles on due diligence, market risk and testing trading strategies.',
     updated: 'Updated {date}', minutes: '{n} minutes to read', onPage: 'On this page', more: 'More posts', sources: 'Sources',

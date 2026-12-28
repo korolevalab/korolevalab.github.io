@@ -1,0 +1,26 @@
+---
+title: "Four hours, a day, a week ahead"
+search: "Outlook: 4 hours, a day, a week"
+description: "Five kinds of model look at the next four hours, the next day and the next week. Read their cards and see where they agree."
+group: "Read the chart"
+order: 3
+updated: "2026-12-28"
+words: "atr volatility day range week range models neural network"
+related: [forecast, scorecard]
+---
+import Marked from '../../../components/Marked.astro';
+
+<Marked name="luft-outlook" alt="The Outlook tab of Luft with a card for every window" />
+
+The forecasts for four hours, a day and a week come from five kinds of model that see the market in different ways: recent days, waves of unrest, look-alikes from the past, decision trees and a small neural network. Luft shows their average. In the **Outlook** tab every window has a card.
+
+## What a card shows
+
+- **The number** is the way from the lowest to the highest price of the window, and **So far** is what the price has already covered. If it is already more than expected, leave room for more: on 5,472 days of BTC, ETH and SOL when the day's forecast was reached by noon, the second half was wilder than usual.
+- **The dots** are the five models, the bar is all of them together, the ring is ATR. The scale always runs from half to twice the forecast, so dots close together mean that the models agree. When they disagree, the forecast has been further off: leave more room. On the chart the small marks at the end of the cone show the same, each at its model's "1 time in 4".
+- **✓ or ○** says whether the models have earned their place. They had to beat ATR *and* the usual size on days they had not seen. For the week they did not, so you see ATR there, with a ○.
+- **Stops, direction, track record** opens the distances for stops, how often they were really reached on this market, and what the models could say about direction. The card says what that is worth.
+
+## When a forecast is made
+
+A forecast is made when a candle closes and stays until its window is over. Dates like a rate decision are not in these numbers; on Luft's own markets the card warns when one falls into the window. For stocks and currencies there is no four-hour window, and near the daily break of a futures market it is left out as well.

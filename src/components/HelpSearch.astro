@@ -1,0 +1,106 @@
+---
+/** The search of a help. It reads one small file at the first letter and finds words in titles, headings and texts, part by part. */
+import { HELP, type Program } from '../lib/help';
+interface Props { program: Program }
+const { program } = Astro.props, h = HELP[program];
+---
+<form class="helpsearch" role="search" action={`/${program}/help/`} data-help={program}>
+  <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.6" /><path d="M13.2 13.2 17.5 17.5" /></svg>
+  <input type="search" name="q" placeholder={h.ask} aria-label={`Search ${h.title}`} autocomplete="off" role="combobox" aria-expanded="false" aria-controls="found" aria-autocomplete="list" />
+  <kbd aria-hidden="true">/</kbd>
+  <div class="found" id="found" role="listbox" aria-label="Found" hidden></div>
+  <p class="sr" role="status"></p>
+</form>
+
+<script>
+  type Part = [id: string, head: string, text: string];
+  type Row = [slug: string, title: string, about: string, more: string, parts: Part[]];
+  type Hit = { url: string; title: string; head: string; text: string; score: number };
+  const plain = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const SKIP = new Set('a an and are as at be by can do does for from how i in into is it me my of on or the to what when where which who why with'.split(' '));
+
+  document.querySelectorAll<HTMLFormElement>('form[data-help]').forEach((form) => {
+    const input = form.querySelector('input')!, list = form.querySelector<HTMLElement>('.found')!, status = form.querySelector('[role="status"]')!, base = `/${form.dataset.help}/help/`;
+    let rows: Promise<Row[]> | undefined, on = -1, hits: Hit[] = [];
+    const load = () => (rows ??= fetch(`${base}search.json`).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).catch(() => { rows = undefined; return []; }));
+
+    /** How well a text answers: every word counts once, the start of a word more than its middle. */
+    const rate = (text: string, words: string[], weight: number) => words.map((w) => { const i = text.indexOf(w); return i < 0 ? 0 : weight * (i === 0 || /[^a-z0-9]/.test(text[i - 1]) ? 1 : w.length > 3 ? .35 : 0); });
+    /** Parts that have all the words; where none has, those that have most of them. */
+    function find(all: Row[], q: string): Hit[] {
+      const typed = plain(q).split(/[^a-z0-9%]+/).filter(Boolean), words = typed.some((w) => !SKIP.has(w)) ? typed.filter((w) => !SKIP.has(w)) : typed;
+      if (!words.length) return [];
+      for (let need = words.length; need > 0; need--) { const out = having(all, words, need); if (out.length) return out; }
+      return [];
+    }
+    function having(all: Row[], words: string[], need: number): Hit[] {
+      const out: Hit[] = [];
+      for (const [slug, title, about, more, parts] of all) {
+        const top = rate(plain(title), words, 9).map((v, i) => Math.max(v, rate(plain(`${about} ${more}`), [words[i]], 5)[0]));
+        const inside = parts.map(([id, head, text]) => {
+          const a = rate(plain(head), words, 7), b = rate(plain(text), words, 2), best = words.map((_, i) => Math.max(a[i], b[i]));
+          return { id, head, text, best, sum: best.reduce((x, y) => x + y, 0), own: words.filter((_, i) => best[i] > 0 || top[i] > 0).length >= need };
+        });
+        const good = inside.filter((x) => x.own).sort((x, y) => y.sum - x.sum), score = top.reduce((x, y) => x + y, 0);
+        const whole = top.filter((v) => v > 0).length >= need;
+        if (whole) out.push({ url: `${base}${slug}/`, title, head: '', text: about, score: score + 6 });
+        for (const x of good.filter((y) => y.head).slice(0, 2)) out.push({ url: `${base}${slug}/#${x.id}`, title, head: x.head, text: x.text, score: score * .6 + x.sum });
+        if (!good.some((y) => y.head) && good.length && !whole) out.push({ url: `${base}${slug}/`, title, head: '', text: good[0].text, score: score * .6 + good[0].sum });
+      }
+      return out.sort((x, y) => y.score - x.score).slice(0, 8);
+    }
+    /** A few words around the first find, with the finds marked. */
+    function piece(text: string, words: string[]) {
+      const low = plain(text), at = Math.min(...words.map((w) => low.indexOf(w)).filter((i) => i >= 0), 1e9), start = at === 1e9 || at < 50 ? 0 : text.indexOf(' ', at - 40) + 1;
+      const end = start + 130 >= text.length ? text.length : text.lastIndexOf(' ', start + 130), cut = text.slice(start, end), box = document.createElement('small');
+      if (start) box.append('… ');
+      const marks = new RegExp(`(${words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'i');
+      cut.split(marks).forEach((x) => { if (words.includes(plain(x))) { const m = document.createElement('mark'); m.textContent = x; box.append(m); } else box.append(x); });
+      if (end < text.length) box.append(' …');
+      return box;
+    }
+    function show(q: string) {
+      const words = plain(q).split(/[^a-z0-9%]+/).filter((w) => w && !SKIP.has(w));
+      list.replaceChildren(...hits.map((h, i) => {
+        const a = document.createElement('a'), b = document.createElement('b');
+        a.href = h.url; a.id = `found-${i}`; a.role = 'option'; a.tabIndex = -1;
+        b.textContent = h.head ? `${h.title}: ${h.head}` : h.title;
+        a.append(b, piece(h.text, words.length ? words : [plain(q)]));
+        return a;
+      }));
+      if (!hits.length) { const p = document.createElement('p'); p.textContent = `Nothing found for “${q.trim()}”. Try another word.`; list.append(p); }
+      list.hidden = false; input.setAttribute('aria-expanded', 'true'); pick(-1);
+      status.textContent = hits.length ? `${hits.length} found` : 'Nothing found';
+    }
+    function pick(n: number) {
+      on = n;
+      [...list.querySelectorAll('a')].forEach((a, i) => { a.setAttribute('aria-selected', String(i === n)); if (i === n) a.scrollIntoView({ block: 'nearest' }); });
+      n < 0 ? input.removeAttribute('aria-activedescendant') : input.setAttribute('aria-activedescendant', `found-${n}`);
+    }
+    const close = () => { list.hidden = true; input.setAttribute('aria-expanded', 'false'); pick(-1); };
+    async function look() {
+      const q = input.value;
+      if (q.trim().length < 2) return close();
+      const all = await load();
+      if (q !== input.value) return;
+      hits = find(all, q); show(q);
+    }
+    input.addEventListener('focus', load, { once: true });
+    input.addEventListener('input', look);
+    input.addEventListener('focus', () => { if (input.value.trim()) look(); });
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') { if (!list.hidden) { event.preventDefault(); close(); } return; }
+      if (list.hidden || !hits.length || !['ArrowDown', 'ArrowUp'].includes(event.key)) return;
+      event.preventDefault();
+      pick(event.key === 'ArrowDown' ? (on + 1) % hits.length : on <= 0 ? hits.length - 1 : on - 1);
+    });
+    form.addEventListener('submit', async (event) => { event.preventDefault(); await look(); const hit = hits[Math.max(0, on)]; if (hit && !list.hidden) { close(); location.href = hit.url; } });
+    document.addEventListener('click', (event) => { if (!form.contains(event.target as Node)) close(); });
+    document.addEventListener('keydown', (event) => {
+      const t = event.target as HTMLElement;
+      if (event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) && !t.isContentEditable) { event.preventDefault(); input.focus(); input.select(); }
+    });
+    const asked = new URLSearchParams(location.search).get('q');
+    if (asked) { input.value = asked; input.focus(); look(); }
+  });
+</script>

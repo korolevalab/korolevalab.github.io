@@ -1,0 +1,27 @@
+---
+title: "What leverage does to a trade"
+search: "What leverage does"
+description: "See the deposit, the price of liquidation and the days of the last year on which the exchange would have ended the trade."
+group: "Trade and keep your limits"
+order: 2
+updated: "2026-12-28"
+words: "margin liquidation 10x 25x 100x isolated cross"
+related: [plan-a-practice-trade, rules]
+---
+import Marked from '../../../components/Marked.astro';
+
+**Compare** in the box above the button of the order opens the same position with 10x, 25x, 50x and 100x.
+
+<Marked name="luft-leverage" alt="The same trade with leverage: deposit, liquidation, and a calendar of the last year with red days" items={[
+  '<b>The leverage.</b> The position stays the same, only your deposit shrinks.',
+  '<b>The deposit</b>, the price at which the exchange ends the trade, and how far away that is.',
+  '<b>The last year</b>, a square for a day. On the red ones a trade that began with the day would have been liquidated.',
+]} />
+
+## Why a small move is enough
+
+Exchanges lend you most of the position. With 25x your deposit is one twenty-fifth of it, so a move of 3.5% against you leaves almost nothing of the deposit, and the exchange ends the trade by force.
+
+## Stop first, leverage second
+
+The size in Luft follows from the money you can lose and the distance of the stop. Leverage changes neither. It only decides how much of your money lies at the exchange, and whether the liquidation comes before your stop. If it does, the stop does not protect you.

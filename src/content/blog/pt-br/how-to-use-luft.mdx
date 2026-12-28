@@ -1,0 +1,281 @@
+---
+title: "Como usar o Luft: planeje uma operação em futuros e descubra se foi habilidade"
+search: "Como usar o Luft: futuros passo a passo"
+summary: "O Luft passo a passo, com imagens: tamanho da posição a partir do stop, stop fora do ruído, limites do dia, diário que conta as taxas e um teste contra a sorte."
+topic: "Guides"
+date: "2026-12-28"
+sources:
+  - "Imagens e números: Luft em 28 de dezembro de 2026, com preços ao vivo do Bitcoin perpétuo na Binance e uma conta simulada de US$\u00a050.000."
+  - "Trailing drawdown e regra de consistência, com os números de duas mesas proprietárias: <a href=\"/pt-br/blog/apex-topstep-trailing-drawdown/\">trailing drawdown na Apex e na Topstep</a>."
+  - "Com que frequência um stop em um múltiplo do ATR é atingido: <a href=\"/pt-br/blog/atr-stop-loss-multiplier/\">multiplicador de ATR no stop loss</a>."
+  - "Todas as telas do programa, uma pergunta por página: <a href=\"/luft/help/\">ajuda do Luft</a>, em inglês."
+---
+
+import Key from '../../../components/Key.astro';
+import Marked from '../../../components/Marked.astro';
+
+{/* The table of holding times was read from the ticket of a running Luft on 28 December 2026: BTC near 48,377, $250 at risk, stop on "Wide". */}
+
+A maioria dos programas de trading começa perguntando o que comprar. O Luft começa com outras duas perguntas: quanto isso pode me custar e quanto tempo quero ficar na operação?
+Com as suas respostas, ele calcula o stop, o alvo e o tamanho. Quando a operação termina, ele desmonta o resultado e diz quanto dele foi mérito seu.
+
+Este guia acompanha uma operação em Bitcoin da primeira olhada no gráfico até o veredicto. Com dinheiro de treino e preços ao vivo, você faz o mesmo caminho em cerca de meia hora. Todos os
+passos funcionam do mesmo jeito nos futuros do S&P 500, do Nasdaq, de petróleo, de ouro e dos títulos do Tesouro dos EUA.
+
+<Key items={[
+  ['0,444 BTC', 'é o tamanho que perde US$\u00a0250 em um stop fora do ruído de uma hora'],
+  ['US$\u00a022,93', 'são os custos dessa operação, um décimo do dinheiro em risco'],
+  ['210 em 1.000', 'traders que decidem no cara ou coroa vão tão bem quanto um que lucrou US$\u00a0923'],
+]} />
+
+## O que você vê ao abrir o Luft
+
+Tudo o que uma operação exige está em uma só tela. O gráfico fica no meio, a ordem à direita e as suas posições embaixo.
+
+<Marked first name="luft-screen" alt="A tela principal do Luft com seis partes numeradas: mercado, gráfico, ordem, posições, conta e busca" phone={[1, 2, 3, 5, 6]} items={[
+  '<b>O mercado.</b> O preço, a faixa das últimas 24 horas, a faixa esperada e o próximo evento importante. Clique no nome para escolher outro mercado.',
+  '<b>O gráfico.</b> O cone sombreado à direita do último candle é a previsão.',
+  '<b>A ordem.</b> Ao lado dela ficam as abas Markets (mercados), Ideas (ideias), Outlook (previsões), Alerts (alertas) e Ask (perguntar).',
+  '<b>As suas posições,</b> o histórico e o livro de ofertas.',
+  '<b>O seu saldo simulado</b> e o resultado de hoje.',
+  '<b>A busca.</b> Ela encontra mercados, indicadores, páginas e comandos.',
+]} />
+
+Dois atalhos poupam a maior parte dos cliques. Digite `ES` ou `gold` (ouro) em qualquer ponto do gráfico e aperte Enter: o mercado muda. Digite `15` ou `1h`, e muda o
+tempo gráfico. Os outros [atalhos de teclado](/luft/help/keyboard/) estão na ajuda do Luft, que é em inglês.
+
+## Como ler o cone: até onde o preço pode ir?
+
+Ninguém sabe dizer se o Bitcoin vai estar mais alto daqui a uma hora. Já *quanto* ele deve andar, para cima ou para baixo, dá para estimar bastante bem, porque horas calmas costumam vir depois de horas
+calmas, e horas agitadas depois de horas agitadas. O cone desenha essa estimativa.
+
+<Marked name="luft-cone" alt="Um gráfico de Bitcoin de cinco minutos no Luft, com o cone da previsão em três tons à direita do último candle" />
+
+Ele tem três tons. O ruído comum sai do mais escuro uma vez em cada duas, do intermediário 1 vez em 4 e do mais claro 1 vez em 10. Quando o preço encosta na borda da
+parte clara, portanto, vale prestar atenção. Enquanto ele vagueia dentro da parte escura, ainda não aconteceu nada, por mais emocionantes que os candles pareçam.
+
+Passe o mouse sobre o gráfico, e a linha embaixo dos preços diz com que frequência o ruído chega até ali. Esse único número responde a uma pergunta que custa caro a
+muitos traders: o meu stop está em um lugar por onde o mercado passa por acaso?
+
+Um cone largo pede um stop mais longo e um tamanho menor. Há mais sobre isso em [como ler o cone](/luft/help/forecast/). Quantas vezes a previsão acertou está no
+[Scorecard](/luft/help/scorecard/) (placar), onde cada previsão é registrada antes que se saiba o resultado.
+
+## Defina os seus limites antes da primeira operação
+
+Abra **Rules** (regras) e faça isso sem nenhuma operação aberta. Leva dois minutos, e é a parte do programa que mais poupa dinheiro.
+
+<Marked name="luft-rules" alt="A página Rules do Luft com três partes numeradas: uma operação, o dia e a conta" items={[
+  '<b>One trade</b> (uma operação). O máximo que ela pode perder e a chance que você aceita de o ruído pegar o stop.',
+  '<b>The day</b> (o dia). A perda em que você para, o número de operações e uma pausa depois de perdas seguidas.',
+  '<b>The account</b> (a conta). O saldo e o tipo de drawdown pelo qual ela é avaliada.',
+]} />
+
+Uma escolha comum é arriscar 0,5% da conta por operação e encerrar o dia depois de três perdas cheias. Com US$&nbsp;50.000, são US$&nbsp;250 e US$&nbsp;750, os números da imagem. Assim,
+três operações ruins custam 1,5% da conta. Depois de dez dias desses seguidos, ainda restariam 86% dela.
+
+**Se você opera para uma mesa proprietária,** a conta tem um segundo conjunto de limites, e o drawdown é o que encerra a maioria das avaliações. Os três tipos se comportam de formas muito diferentes:
+
+| Drawdown | O que move o limite |
+|---|---|
+| A partir do saldo inicial | Nada. Ele fica onde estava no primeiro dia |
+| Trailing, fim do dia | O melhor saldo no fim de um dia |
+| Trailing, lucro em aberto | Cada nova máxima, mesmo com a operação ainda aberta |
+
+O último tipo castiga uma operação que chegou a US$&nbsp;800 de lucro e fecha com US$&nbsp;100, porque o limite já subiu. Escolha o seu no Luft, selecione o modelo da sua mesa ou digite os números do
+contrato, e todo plano passa a ser confrontado com eles. Os detalhes estão em [como passar na avaliação de uma mesa proprietária](/luft/help/prop-firm-evaluation/), e as contas, no nosso post sobre [trailing drawdown](/pt-br/blog/apex-topstep-trailing-drawdown/).
+
+## Como calcular o tamanho da posição a partir do stop
+
+O tamanho de uma posição sai de duas decisões: quanto você pode perder e em que ponto você está errado. Pegue o dinheiro, desconte os custos e divida pela distância até o stop:
+
+> **Tamanho** = (perda máxima − custos) ÷ distância da entrada ao stop
+
+Na imagem, o trader pode perder US$&nbsp;250. A entrada está perto de 48.389 e o stop em 47.878,8, uma distância de cerca de US$&nbsp;510. Os custos são de US$&nbsp;23. A conta é (250 − 23) ÷ 510, cerca de 0,44 BTC. O Luft usa os preços exatos, arredonda para baixo e escreve 0,444.
+
+<Marked name="luft-ticket" alt="A ordem no Luft com sete partes numeradas: direção, perda máxima, tempo na operação, stop e alvo, verificações, tamanho e custos, botão" items={[
+  '<b>Buy</b> (comprar) ou <b>Sell short</b> (vender). Logo abaixo, <b>Market</b> (a mercado) entra na hora, e <b>Limit</b> (limitada) espera o seu preço.',
+  '<b>Most you can lose</b> (perda máxima), com todos os custos incluídos. É o único valor que você precisa saber.',
+  '<b>Time in the trade</b> (tempo na operação). De quanto tempo a ideia precisa? O stop e o alvo saem daí.',
+  '<b>Stop</b> e <b>Target</b> (alvo). Os dois também aparecem no gráfico como linhas que você pode arrastar.',
+  '<b>Checks</b> (verificações). O plano é confrontado com as suas regras. Amarelo é um aviso; vermelho, uma regra quebrada.',
+  '<b>O resultado da conta:</b> tamanho, perda no stop, ganho no alvo, custos e a chance de o ruído chegar a cada uma das duas linhas.',
+  '<b>O botão</b> diz exatamente o que faz.',
+]} />
+
+O Luft faz essa conta por você e inclui o que uma calculadora deixa de fora: as taxas na entrada e na saída, o slippage, o funding e o fato de que um stop costuma ser executado um pouco pior do que o preço marcado. Se você já
+tem uma operação aberta, o stop dela também conta, para que várias posições juntas fiquem dentro do limite do dia.
+
+Também dá para fazer o caminho inverso. Digite o tamanho que quiser, e a perda no stop muda com ele. O número a observar continua sendo o mesmo.
+
+## Onde colocar o stop loss para não ser stopado pelo ruído
+
+O lugar do stop é onde a ideia está errada. Se o preço também passa por esse lugar por acaso, você vai acertar e perder dinheiro mesmo assim.
+
+Embaixo do stop há dois botões. **Wide** (longo) põe o stop onde o ruído chega 1 vez em 10 dentro do seu tempo na operação; **Tight** (curto), onde ele chega 1 vez em 4. Os dois acompanham o mercado: depois de uma noite calma ficam
+perto; em uma tarde agitada, longe. Uma distância fixa, ou um múltiplo fixo do ATR, não consegue fazer isso. No nosso teste, o ruído atingiu um stop de 2 ATR em [9 de cada 100 operações mantidas por três candles e em 65 de cada 100 mantidas por
+48](/pt-br/blog/atr-stop-loss-multiplier/).
+
+O tempo na operação pesa mais do que quase todo mundo imagina. Aqui estão os mesmos US$&nbsp;250 em Bitcoin, com poucos minutos de diferença e o stop em **Wide**:
+
+| Tempo na operação | Distância do stop | Tamanho | Custos | Parte dos seus US$&nbsp;250 |
+|---|---|---|---|---|
+| 5 minutos | US$&nbsp;152 | 1,228 BTC | US$&nbsp;63,41 | 25% |
+| 15 minutos | US$&nbsp;261 | 0,800 BTC | US$&nbsp;41,30 | 17% |
+| 1 hora | US$&nbsp;537 | 0,424 BTC | US$&nbsp;22,02 | 9% |
+| 4 horas | US$&nbsp;989 | 0,240 BTC | US$&nbsp;12,46 | 5% |
+| 1 dia | US$&nbsp;2.499 | 0,097 BTC | US$&nbsp;5,69 | 2% |
+
+Leia a última coluna duas vezes. Quem fica cinco minutos paga um quarto do dinheiro em risco antes de qualquer coisa acontecer, e precisa acertar muito mais vezes para compensar. Com o stop curto é pior: ali o Luft avisa que
+taxas e slippage levam 53% da distância até o stop. A ideia é a mesma. Ela só tem menos espaço para se pagar.
+
+## O que a alavancagem muda e o que não muda
+
+Clique em **Compare** (comparar), na caixa acima do botão. O Luft mostra a mesma posição com uma margem de 1/10, 1/25, 1/50 ou 1/100 do valor dela.
+
+<Marked name="luft-leverage" alt="A mesma posição no Luft com alavancagem de 25x: margem, preço de liquidação e um calendário do último ano com 56 dias vermelhos" items={[
+  '<b>A alavancagem.</b> A posição continua a mesma. Só a sua margem diminui.',
+  '<b>Deposit</b> (margem), <b>Liquidation price</b> (preço de liquidação) e o movimento que consome a margem: 3,5% com 25x.',
+  '<b>O último ano,</b> um quadrado por dia. Nos vermelhos, uma posição comprada no começo do dia teria sido encerrada à força.',
+]} />
+
+Com 25x, foram 56 dias assim em um ano, mais de um por semana. O seu stop deve agir antes disso. E age, desde que o preço passe por ele e não salte por cima. Use então a alavancagem para deixar menos dinheiro
+na corretora, e deixe o stop decidir o tamanho. Quem faz o contrário e escolhe 25x porque cabe na margem deixou a corretora escolher o tamanho.
+
+## Com a operação aberta, três botões bastam
+
+Aperte o botão, e um cartão toma o lugar da ordem.
+
+<Marked name="luft-running" alt="Uma operação simulada aberta no Luft: entrada, stop e alvo no gráfico, o cartão da operação e a lista de posições" phone={[2]} items={[
+  '<b>Entrada, stop e alvo</b> como linhas no gráfico. Você pode arrastar o stop.',
+  '<b>A operação.</b> O resultado em dinheiro e em R, a chance de o ruído bater no stop, agora e na entrada, e os botões.',
+  '<b>Positions</b> (posições), com o tempo que resta.',
+]} />
+
+**R** é o dinheiro que você aceitou perder. Uma operação em −0,25 R já usou um quarto dele. Contar em R permite comparar uma operação em ouro com uma em Bitcoin, e tira os dólares da sua frente.
+
+- **Close** (fechar) encerra a operação agora.
+- **Close half** (fechar metade) encerra metade e deixa o resto correr.
+- **Stop to break-even** (stop no zero a zero) leva o stop até o ponto em que todos os custos estão cobertos. O cartão diz a partir de que lucro isso é possível; na imagem, cerca de US$&nbsp;35.
+
+O mais interessante é a chance de bater no stop. A operação da imagem foi aberta com 10% de chance de o ruído chegar ao stop e agora está em 16%. Isso é normal e não é motivo para agir. O Luft avisa quando algo muda
+de verdade: quando a chance dá um salto, quando um dado econômico está para sair ou quando os preços param de chegar.
+
+Se quiser, saia da frente da tela. [O seu celular](/luft/help/phone/) pode avisar quando a operação fechar.
+
+## O que um diário de trading deve mostrar
+
+A maioria dos diários é uma lista de ganhos e perdas. A pergunta útil é *por que* o dinheiro veio ou foi embora, e o Luft a responde sem que ninguém peça. Toda operação encerrada vai para a **Black box** (caixa-preta).
+
+<Marked name="luft-trade" alt="Uma operação encerrada na Black box do Luft: o caminho do preço, as partes do resultado e a mesma entrada com outras saídas" items={[
+  '<b>O caminho do preço</b> entre a entrada, o stop e o alvo. O trecho em que você estava dentro aparece colorido, e a gravação continua depois da sua saída.',
+  '<b>What the result is made of</b> (de que é feito o resultado). A ideia rendeu US$&nbsp;26,88, as taxas levaram US$&nbsp;11,58, e sobraram US$&nbsp;15,27.',
+  '<b>The same entry, traded differently</b> (a mesma entrada, operada de outro jeito). O que teria rendido um stop mais longo, ou a operação sem alvo.',
+]} />
+
+Uma operação prova pouco. A soma de todas diz mais:
+
+<Marked name="luft-money" alt="Para onde foi o dinheiro no Luft: as ideias antes dos custos, as taxas e o cartão Skill or luck" items={[
+  '<b>Ideas, before any cost</b> (ideias, antes dos custos): +US$&nbsp;855,43. No conjunto, as entradas estavam certas.',
+  '<b>Fees</b> (taxas): −US$&nbsp;738,79. São 86 centavos de cada dólar que as ideias renderam.',
+  '<b>Skill or luck</b> (habilidade ou sorte). A operação média em R e a faixa em que a média verdadeira provavelmente está.',
+]} />
+
+Esse é o resultado mais comum do trading de curto prazo, e uma simples lista de ganhos e perdas o esconde. O remédio está na tabela de tempos, mais acima: ficar mais tempo na operação ou operar menos.
+
+Dois hábitos melhoram o diário:
+
+1. **Ponha uma etiqueta nos primeiros minutos da operação.** “By plan” (conforme o plano), “revenge” (vingança), “news” (notícia). Uma etiqueta posta quando você já sabe o resultado só serve para explicá-lo. O Luft anota a hora em que você a pôs e só compara as que vieram cedo.
+2. **Escreva uma frase.** O cartão fica embaixo da operação aberta. O que você viu, e o que provaria que você está errado?
+
+Depois de 20 operações, a tabela **Patterns, or luck?** (padrões ou sorte?) as compara por mercado, direção, dia da semana, horário e etiqueta. A última coluna diz com que frequência o acaso sozinho produz um grupo tão chamativo. Na conta das nossas imagens, a terça-feira parecia ruim, com
+média de −0,25 R contra +0,04 R nos outros dias. O acaso faz isso em 88 de cada 100 casos, então não há motivo para desistir das terças.
+
+Depois vem o cartão incômodo. Antes de cada operação, o Luft anota o que diz sobre ela: sim, não ou um tamanho menor. **If you had listened to Luft** (se você tivesse ouvido o Luft) calcula [quanto isso teria valido](/luft/help/listening-to-luft/).
+
+## Habilidade ou sorte? Conheça mil cópias suas
+
+Você está no lucro. Qualquer pessoa estaria, se tivesse operado com a mesma frequência, o mesmo tamanho e na mesma direção? A página **Twins** (gêmeos) cria mil cópias suas. Elas fazem as suas operações nos mesmos mercados, com os mesmos tamanhos e a mesma duração, em dias sorteados.
+
+Clique primeiro em **An invented trader** (um trader inventado). Em cada uma das 138 operações dele, uma moeda decidiu se era para comprar ou vender US$&nbsp;10.000 em Bitcoin, aos preços reais dos últimos três meses.
+
+<Marked name="luft-twins" alt="Mil gêmeos no Luft desenhados como pontos conforme o resultado; a moeda, com +US$ 923, está no meio deles, e 210 foram tão bem quanto ela ou melhor" />
+
+A moeda terminou com um lucro de US$&nbsp;923, já descontadas as taxas. É o tipo de resultado que as pessoas mostram aos amigos, e 210 dos 1.000 gêmeos foram pelo menos tão bem. Para falar em habilidade, o Luft quer menos de 20.
+
+Para ter a sua própria resposta, você precisa de 50 operações encerradas em pelo menos dez dias. Elas podem vir da conta simulada, da [sua conta na Binance](/luft/help/connect-binance/), da [sua conta no NinjaTrader 8](/luft/help/connect-ninjatrader/) ou
+[de um arquivo](/luft/help/twins/). Use todas, inclusive as dos meses ruins.
+
+## Como fazer o backtest de uma estratégia sem se enganar
+
+Se você testar variações suficientes de uma regra, uma delas terá um passado lindo. O **Lab** (laboratório) foi construído em torno desse problema.
+
+**1. Descreva a estratégia em palavras.** Em inglês, por exemplo: “Buy when RSI(2) falls below 10 and the close is above the average of 200 candles” (comprar quando o IFR(2) cai abaixo de 10 e o fechamento está acima da média de 200 candles). Clique em **Read it** (ler), e a frase vira blocos que você pode clicar e mudar. Se o Luft não entendeu uma palavra, ele diz qual, então você sempre sabe o que está sendo
+testado.
+
+<Marked name="luft-blocks" alt="Uma estratégia no Lab do Luft em blocos: candles e direção, condições de compra, formas de sair, três etapas" items={[
+  '<b>Candles, direção, mercados.</b>',
+  '<b>Buy when</b> (comprar quando). Cada bloco é uma condição. <b>+ and…</b> (e…) acrescenta outra.',
+  '<b>Get out</b> (sair). O stop, o alvo e o máximo de candles que uma operação pode durar.',
+  '<b>Três etapas.</b> A parte aberta, a parte lacrada, a prática.',
+]} />
+
+**2. Teste na parte aberta.** A parte mais antiga do histórico serve para experimentar. O resultado já desconta taxas e slippage, e logo ao lado aparece o que a sorte teria feito com a mesma regra.
+
+<Marked name="luft-test" alt="O resultado de um teste no Luft: veredicto, operação média, número de operações, custos e a comparação com 300 cópias em outros momentos" items={[
+  '<b>O veredicto</b> em uma linha. Aqui: melhor do que a sorte na parte aberta, o que é um motivo para seguir em frente e ainda não uma prova.',
+  '<b>Os números.</b> 385 operações, em média +0,10 R depois dos custos, 4 perdas seguidas na pior fase.',
+  '<b>Could that be luck?</b> (pode ter sido sorte?) Os mesmos sinais foram deslocados para outros momentos, 300 vezes. Nenhuma das cópias foi tão bem.',
+]} />
+
+**3. Faça uma única pergunta à parte lacrada.** Uma parte mais recente do histórico fica trancada. Quando você estiver pronto, ela responde sim ou não e não mostra mais nada, para que a próxima versão não possa ser ajustada a ela. Cada pergunta aumenta a exigência para a seguinte.
+
+**4. Deixe a estratégia praticar.** As regras são congeladas, e cada sinal é registrado antes que alguém possa saber como ele termina. O primeiro veredicto vem depois de 30 sinais encerrados.
+
+É difícil passar? Submetemos 32 setups famosos a um exame parecido, do cruzamento dourado à virada do mês, em oito mercados. Foram 1.234 testes. Na metade mais antiga do histórico, 17 pareciam bons. Na metade mais recente, nenhum deles se sustentou. A tabela completa está em
+[32 setups famosos em julgamento](/pt-br/luft/tested-setups/) e, no programa, em **Evidence** (evidências).
+
+## Teste uma estratégia antes de pagar por ela
+
+A página **Detector** faz o mesmo com as estratégias dos outros. Exporte a lista de operações do TradingView e solte o arquivo ali, ou digite o nome de um canal público do Telegram.
+
+<Marked name="luft-detector" alt="O Detector do Luft com uma estratégia do TradingView: veredicto, o que sobra do lucro, o que mais foi encontrado, comparação com a sorte" items={[
+  '<b>O veredicto</b> em uma frase. Esta estratégia executou as ordens a preços de Heikin Ashi, médias a que ninguém conseguiria negociar.',
+  '<b>What is left of it</b> (o que sobra). A lista anuncia US$&nbsp;51.057. Com preços reais, taxas e slippage, é um prejuízo de US$&nbsp;7.307.',
+  '<b>What else was found</b> (o que mais foi encontrado). Aqui o script tinha reescrito o próprio passado: 45 operações antigas sumiram da exportação mais nova.',
+  '<b>Is it luck?</b> (é sorte?) As mesmas operações em outros dias, sorteados mil vezes.',
+]} />
+
+Ele procura preços que ninguém negociou, custos que faltam, scripts que conhecem o futuro, operações que somem do passado e sinais publicados quando o preço já tinha ido embora. Por que essas listas parecem tão boas é o assunto do nosso post sobre [o backtest do TradingView](/pt-br/blog/is-tradingview-backtest-accurate/).
+
+## Uma rotina de dez minutos por dia
+
+| Quando | O que fazer | Onde |
+|---|---|---|
+| Antes da primeira operação | Ver os eventos do dia e o tamanho do movimento esperado | Calendar (calendário), Outlook |
+| Antes de cada operação | Primeiro o dinheiro, depois o tempo, depois o stop. Ler os avisos coloridos | Trade (operar) |
+| Nos primeiros minutos | Uma etiqueta, uma frase | O cartão embaixo da operação |
+| Depois da última operação | Abrir a pior operação, não a melhor | Black box |
+| Uma vez por semana | O que as taxas levaram? O que o acaso explicou? | Black box |
+| Depois de 50 operações | Perguntar quanto foi mérito seu | Twins |
+
+## Perguntas frequentes
+
+### De quanto dinheiro eu preciso para começar?
+
+Nenhum. O Luft dá a você uma conta simulada com preços ao vivo. Em **Rules**, ajuste o saldo para o valor com que você operaria de verdade, porque uma regra para US$&nbsp;50.000 ensina pouco sobre uma conta de US$&nbsp;2.000.
+
+### Depois de quantas operações eu sei se sou bom?
+
+Pelo menos 50 para uma primeira resposta e, em geral, várias centenas. Uma vantagem pequena passa muito tempo escondida atrás da sorte. A página **Twins** mostra de quantas operações a sua precisaria.
+
+### Quanto arriscar por operação?
+
+O comum é entre 0,25% e 1% da conta. O dia é um teste melhor: multiplique pelo número de perdas que você espera em um dia ruim e veja se aguentaria essa soma com calma.
+
+### Posso usar com a minha própria conta?
+
+Sim. O Luft lê uma conta na Binance ou no NinjaTrader 8 e aplica os avisos e o diário às suas operações reais. As ordens continuam na sua plataforma.
+
+### Onde encontro o resto?
+
+Na [ajuda do Luft](/luft/help/), em inglês, com uma página para cada pergunta e uma busca. A [página do Luft](/pt-br/luft/) tem um tour pelo programa e mostra como conseguir o acesso.

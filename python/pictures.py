@@ -1,6 +1,6 @@
-"""Pictures without words for the ten posts: Google shows them beside a result, small, so each is one idea in a few large shapes.
+"""Pictures without words for the posts: Google shows them beside a result, small, so each is one idea in a few large shapes.
 
-    uv run --with playwright python python/pictures.py
+    uv run --with playwright python python/pictures.py [post ...]
 
 They go to public/pictures/, and the page of a post names them in its structured data. A new post needs a function here and a line in POSTS.
 CHROMIUM may point to a browser that is already there.
@@ -10,6 +10,7 @@ Every drawing has its origin in the middle. What matters lies in the inner squar
 import asyncio
 import math
 import os
+import sys
 from pathlib import Path
 
 from playwright.async_api import async_playwright
@@ -124,19 +125,39 @@ def tools():
     return f'<g transform="translate(0 24)">{out}{disc(0, 0, 128, VIOLET)}</g>'
 
 
+def cone():
+    """Candles, the forecast that opens to the right of them, and a stop below its noise."""
+    fan = "".join(f'<path d="M120 0 Q330 {-h * .82:.0f} 620 {-h} L1100 {-h * 1.25:.0f} V{h * 1.25:.0f} L620 {h} Q330 {h * .82:.0f} 120 0 Z" fill="{c}"/>' for h, c in ((330, LILAC), (205, MID), (105, VIOLET)))
+    bars = [(-902, 150, 120, 50), (-788, 200, 150, 40), (-674, 90, 170, 60), (-560, 120, 190, 40), (-446, 60, 150, 60), (-332, 110, 170, 30), (-218, 10, 160, 70), (-104, -60, 150, 50), (10, -20, 120, 60)]
+    candles = "".join(rect(x - 9, y - w, 18, h + 2 * w, INK, 9) + rect(x - 34, y, 68, h, VIOLET if i in (2, 4, 6, 7) else INK, 8) for i, (x, y, h, w) in enumerate(bars))
+    return f'<g transform="translate(-20 -20) scale(.8)">{fan}{candles}</g>' + path("M-900 300 H900", stroke=INK, width=16, more='stroke-dasharray="44 30"')
+
+
+def proof():
+    """A person, the page about them, and the line on it that proves it."""
+    back = f'<g transform="rotate(7 160 0)">{rect(-30, -330, 480, 640, LILAC, 26)}</g>'
+    page = rect(-60, -330, 480, 640, WHITE, 26) + "".join(rect(0, y, w, 30, LILAC, 15) for y, w in ((-262, 300), (-196, 360), (-130, 240), (90, 360), (156, 300), (222, 200)))
+    line = rect(-24, -66, 408, 116, VIOLET, 20) + path("M34 -10 L70 26 L136 -40", stroke=WHITE, width=20, more='stroke-linecap="round" stroke-linejoin="round"') + rect(172, -24, 170, 30, WHITE, 15)
+    person = disc(-330, -110, 112, INK) + path("M-560 300 V230 C-560 90 -460 30 -330 30 C-200 30 -100 90 -100 230 V300 Z", INK)
+    drawn = back + page + line + person + path("M-232 -80 Q-130 -70 -30 -10", stroke=VIOLET, width=16)
+    return f'<g transform="translate(46 8) scale(.8)">{drawn}</g>'
+
+
 POSTS = {"apex-topstep-trailing-drawdown": drawdown, "atr-stop-loss-multiplier": atr, "beneficial-ownership-register-by-country": doors,
          "best-time-to-trade-nq-es-futures": hours, "deflated-sharpe-ratio": sharpe, "does-rsi-work-5-minute-chart": rsi,
          "how-to-check-if-a-company-is-legit-in-uae": uae, "how-to-find-out-who-owns-a-company": owner,
-         "is-tradingview-backtest-accurate": coin, "maltego-alternatives": tools}
+         "how-to-use-gotha": proof, "how-to-use-luft": cone, "is-tradingview-backtest-accurate": coin, "maltego-alternatives": tools}
 
 
-async def main():
+async def main(only=()):
     FOLDER.mkdir(parents=True, exist_ok=True)
     async with async_playwright() as pw:
         browser = await pw.chromium.launch(executable_path=os.environ.get("CHROMIUM"))
         for shape, (w, h) in SIZES.items():
             page = await browser.new_page(viewport={"width": w, "height": h})
             for name, draw in POSTS.items():
+                if only and name not in only:
+                    continue
                 svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="{-w / 2} {-h / 2} {w} {h}"><rect x="{-w / 2}" y="{-h / 2}" width="{w}" height="{h}" fill="{GROUND}"/>{draw()}</svg>'
                 await page.set_content(f'<body style="margin:0">{svg}</body>')
                 await page.screenshot(path=FOLDER / f"{name}-{shape}.png")
@@ -144,4 +165,4 @@ async def main():
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    asyncio.run(main(sys.argv[1:]))

@@ -1,0 +1,57 @@
+---
+title: "Check a suspicious email"
+search: "Check a suspicious email"
+description: "Drop the file of an email on Gotha and see who really sent it, whether it was changed, and what in it does not fit."
+group: "Verify one thing"
+order: 1
+updated: "2026-12-28"
+words: "phishing fake invoice scam spoofed sender letter dkim signature eml header bank details fraud mail forged"
+related: [check-a-website, phone-or-email, save-a-page-as-evidence]
+---
+import Marked from '../../../components/Marked.astro';
+
+On **Home** press **Suspicious letter** and choose the file of the email, or drop the file on the box. The answer stands on top of the page: who signed the letter, and whether anything was changed since.
+
+<Marked name="gotha-letter" alt="A letter checked in Gotha: signed by a look-alike domain, with three things that do not fit" items={[
+  '<b>The signature</b>. It names the domain whose servers sent the letter, the lines it covers and the time.',
+  '<b>What does not fit</b>. Here the domain differs by one letter from a known company, a link leads to another site, and an answer would go to a third address.',
+  '<b>The address of the sender</b>, as it is written in the letter. Read it letter by letter.',
+]} />
+
+## Get the file of the email
+
+Take it from the mailbox that received the letter.
+
+| Mail program | Where to press |
+|---|---|
+| Gmail | Open the letter, **⋮**, **Show original**, **Download original** |
+| Apple Mail | **File**, **Save As…**, format **Raw Message Source** |
+| Outlook | **⋯**, **Download** or **Save as**, as .eml |
+| Thunderbird | **File**, **Save As**, **File** |
+
+If somebody forwards you a letter, ask for it as an attached file. A forwarded letter carries the signature of the person who forwarded it.
+
+## Read the first line
+
+| It says | What it means |
+|---|---|
+| **Signed by** a domain | The servers of this domain sent the letter, and what the signature covers is unchanged. Now compare the domain with the real one |
+| **Signed by** one domain, **not by** another | A mail service sent it. Ask the sender whether they use this service |
+| **The signature of … does not fit** | The letter is not as it was signed. A mailing list can do this, and so can a forger |
+| **No signature** | Anybody can write such a letter. Confirm it another way |
+| **The signature cannot be checked any more** | The key of the domain is gone, which is common with old letters |
+| **Not checked: DNS gave no answer** | Try again in a few minutes |
+
+## What does not fit
+
+Lines in amber are worth a doubt by themselves. The others count when several come together: an answer that goes elsewhere, a date that is days off, hours of waiting on the way.
+
+**The way it came** lists every server with its time, the last one first. **Check the domain** looks up the domain of the sender: how old it is, and what it runs on. See [Check a website](/gotha/help/check-a-website/).
+
+## If the letter asks for money
+
+Before you pay or change bank details, call the sender on a number you already had before this letter. The signature tells you which servers sent it, and the call tells you whether the company did.
+
+## Keep it as evidence
+
+Keep the file of the letter and copy the **SHA-256** from the page into your notes. The number proves later that the file is still the same.

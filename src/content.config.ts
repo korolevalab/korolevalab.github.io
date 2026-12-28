@@ -14,7 +14,7 @@ const blog = defineCollection({
     search: z.string().max(45),
     /** The summary under the heading, in lists and in search results. */
     summary: z.string().min(70).max(165),
-    topic: z.enum(['Due diligence', 'Trading risk', 'Testing strategies']),
+    topic: z.enum(['Due diligence', 'Trading risk', 'Testing strategies', 'Guides']),
     date: isoDate,
     updated: isoDate.optional(),
     /** Short HTML strings: author, year, title in italics, link. */
@@ -40,4 +40,24 @@ const legal = defineCollection({
   }),
 });
 
-export const collections = { blog, legal };
+/** The help of Gotha and Luft at /gotha/help/ and /luft/help/: one page for one question, in English like the programs themselves. */
+const help = defineCollection({
+  loader: glob({ base: './src/content/help', pattern: '{gotha,luft}/*.mdx' }),
+  schema: z.object({
+    title: z.string().max(70),
+    /** The title in search results, up to 42 characters: the name of the help and of the site follow it. */
+    search: z.string().max(42),
+    /** The line under the heading, in lists and in search results. */
+    description: z.string().min(60).max(165),
+    /** One of the groups in src/lib/help.ts. */
+    group: z.string(),
+    order: z.number(),
+    updated: isoDate,
+    /** Other words for the same thing, for the search of the help. */
+    words: z.string().default(''),
+    /** The addresses of topics that help further. */
+    related: z.array(z.string()).max(4).default([]),
+  }),
+});
+
+export const collections = { blog, legal, help };

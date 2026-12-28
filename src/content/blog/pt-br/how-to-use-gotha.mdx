@@ -1,0 +1,288 @@
+---
+title: "Como usar o Gotha: de um nome a um relatório que se sustenta"
+search: "Como usar o Gotha: OSINT passo a passo"
+summary: "OSINT na prática, com imagens: achar a pessoa certa, provar cada fato, conferir a assinatura de um e-mail, localizar uma foto pela sombra e escrever o relatório."
+topic: "Guides"
+date: "2026-12-28"
+sources:
+  - "Imagens: Gotha em 28 de dezembro de 2026, com um só exemplo, do primeiro nome ao relatório."
+  - "OHCHR e Human Rights Center, UC Berkeley. <i>Berkeley Protocol on Digital Open Source Investigations</i>. Por que uma investigação registra o que procurou e guarda o que viu. <a href=\"https://www.ohchr.org/en/publications/policy-and-methodological-publications/berkeley-protocol-digital-open-source\">ohchr.org</a>"
+  - "IETF. <i>RFC 6376, DomainKeys Identified Mail (DKIM) Signatures</i>. O que a assinatura de um e-mail abrange. <a href=\"https://www.rfc-editor.org/rfc/rfc6376\">rfc-editor.org</a>"
+  - "FBI. <i>Internet Crime Report 2025</i>. Perdas com o golpe do e-mail corporativo (business email compromise): US$\u00a03.046.598.558. <a href=\"https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf\">ic3.gov</a>"
+  - "NOAA. <i>Solar Calculator</i>. A altura do sol para um lugar e uma hora, para conferir um resultado à mão. <a href=\"https://gml.noaa.gov/grad/solcalc/\">gml.noaa.gov</a>"
+  - "Todas as telas do programa, uma pergunta por página: <a href=\"/gotha/help/\">ajuda do Gotha</a>, em inglês."
+---
+
+import Key from '../../../components/Key.astro';
+import Marked from '../../../components/Marked.astro';
+
+Encontrar coisas sobre uma pessoa ou uma empresa é fácil. O trabalho está em saber quais são verdadeiras e quais são de outra pessoa com o mesmo nome. O Gotha faz a busca e guarda a prova de cada fato. Você decide o que
+um programa não tem como saber.
+
+Este guia acompanha um exemplo do começo ao fim. Uma empresa de energia solar, a Solar Altiplano, está à venda, e o comprador quer saber quem a controla. No caminho aparece tudo o que uma investigação em fontes abertas (OSINT) costuma exigir: pessoas
+com o mesmo nome, um nome de usuário, um e-mail suspeito, uma foto sem lugar e, no fim, um relatório de due diligence.
+
+<Key items={[
+  ['10 verificações', 'para cada ficha, das listas de sanções aos registros de empresas'],
+  ['81 plataformas', 'vasculhadas atrás de um nome de usuário, com as contas separadas por quem está mesmo por trás delas'],
+  ['1 citação', 'com a página de origem ao lado de cada fato'],
+]} />
+
+## Comece por uma pergunta, não por um nome
+
+Escreva uma frase antes de pesquisar. “Quem controla a Solar Altiplano, e existe algum vínculo com o comprador?” é uma pergunta. “Tudo sobre Elena Márquez” não é, porque não tem fim.
+
+É a frase que decide o que importa. O cargo de Elena na empresa importa, assim como os acionistas e os processos. As fotos das férias, não. A frase também protege você mais tarde: quem lê o seu relatório vê o que você procurava e o que deixou de lado.
+
+No Gotha, essa frase é o começo de um **case** (caso). Voltamos a ele mais adiante.
+
+## O que você vê ao abrir o Gotha
+
+Há um só campo para tudo. Digite nele um nome, uma empresa, um telefone ou um link, ou solte um arquivo em cima.
+
+<Marked first name="gotha-home" alt="A página inicial do Gotha com cinco partes numeradas: campo de busca, tipos de verificação, perguntas, fichas recentes, respostas pendentes" phone={[1, 2, 4]} items={[
+  '<b>O campo.</b> Um nome, uma empresa, um telefone, um endereço de e-mail, um link, uma imagem, uma mensagem ou um documento.',
+  '<b>Pontos de partida,</b> se você preferir escolher o que tem em mãos.',
+  '<b>Questions</b> (perguntas). O que só você pode responder. O número diz quantas estão esperando.',
+  '<b>Recent records</b> (fichas recentes), com a situação, os achados e o dia da última verificação.',
+  '<b>Needs your answer</b> (à espera da sua resposta). As mesmas perguntas, separadas por pessoa.',
+]} />
+
+Enquanto você digita, o Gotha diz o que entendeu e o que vai fazer. Se ele errou, um clique corrige.
+
+<Marked name="gotha-ask" alt="O campo de busca do Gotha com o nome Daniel Reyes: o que o programa entendeu e o botão Check" items={[
+  '<b>O que o Gotha entendeu:</b> o nome de uma pessoa. Embaixo, outras leituras das mesmas palavras e uma ficha que você já tem.',
+  '<b>Check</b> (verificar) inicia a busca.',
+]} />
+
+## Background check: quando várias pessoas têm o mesmo nome
+
+É aqui que a maioria dos background checks dá errado. Um buscador mistura um jogador de futebol, um senador e o fundador de uma empresa de navegação em uma só pessoa, e o relatório sobre o fundador termina com o processo do senador.
+
+Por isso, o primeiro passo é uma escolha.
+
+<Marked name="gotha-choose" alt="Quatro pessoas chamadas Daniel Reyes no Gotha, cada uma com o que faz e o ano de nascimento, e um formulário para outra pessoa" items={[
+  '<b>A pessoa certa.</b> Cada uma aparece com o que faz e quando nasceu. Clique em <b>Check</b> ao lado de quem você procura.',
+  '<b>Somebody else</b> (outra pessoa). Não está na lista? Diga o que ela faz ou cole o endereço de uma página sobre ela, e o Gotha parte daí.',
+]} />
+
+Se você faz isso à mão, reúna duas informações além do nome antes de seguir: um ano de nascimento, uma cidade, um empregador ou uma foto de uma página que com certeza é dela. Uma página que só tem o nome em comum com a sua pessoa não prova nada. É também por essa regra que o
+Gotha separa o que encontra.
+
+## Como o Gotha prova um fato
+
+A verificação corre sozinha. Ela começa pelas páginas que são da própria pessoa, segue delas para empresas e contas e depois consulta os registros e a imprensa.
+
+<Marked name="gotha-check" alt="Uma verificação concluída no Gotha: nove fatos provados, três à espera de uma resposta, cada fato com a citação e a página" phone={[1, 2]} items={[
+  '<b>O resultado:</b> nove fatos estão provados e prontos para salvar, três precisam da sua resposta.',
+  '<b>Um fato</b> com as palavras da página e o endereço dela.',
+  '<b>How it was found</b> (como foi encontrado). Cada passo e o que levou ao seguinte.',
+  '<b>Save</b> (salvar). Desmarque o que você não quer, e isso não volta mais.',
+]} />
+
+Um fato conta como provado quando está em uma página que com certeza trata dessa pessoa e as palavras citadas foram encontradas ali, exatamente iguais. Todo o resto vira pergunta.
+
+Você pode fazer os mesmos testes sem programa nenhum. Para cada fato importante, pergunte o que um cético perguntaria:
+
+| Pergunte | Por que importa |
+|---|---|
+| Uma segunda fonte, independente, diz o mesmo? | Uma fonte só pode estar errada ou ter interesse no assunto |
+| Duas fontes usam a mesma frase? | Então uma copiou da outra, e as duas contam como uma |
+| Só está na página da própria pessoa? | As pessoas são generosas quando falam de si |
+| De quando é a fonte mais recente? | Um cargo de 2021 pode ter terminado |
+| É uma alegação ou uma conclusão? | Um processo diz que alguém reclamou, não quem tinha razão |
+
+O Gotha faz essas perguntas sobre cada fato e escreve as respostas na aba **Sources** (fontes) da ficha. Há mais sobre isso na ajuda, que é em inglês: [como o Gotha decide o que está provado](/gotha/help/how-proof-works/).
+
+## As perguntas que só você pode responder
+
+O Iván Robledo que treina uma equipe juvenil de remo é o cofundador da Pampa Storage? A página não diz. Um programa que chuta aqui estraga a ficha.
+
+<Marked name="gotha-question" alt="Uma pergunta no Gotha: esta página é sobre Iván Robledo? Com a citação, o que pesa contra e três respostas" items={[
+  '<b>O que a página diz,</b> palavra por palavra.',
+  '<b>O que pesa contra.</b> Aqui, só o nome coincide.',
+  '<b>A sua resposta.</b> Um não fica guardado, e a mesma página não aparece de novo. <b>I don’t know</b> (não sei) deixa a pergunta para depois.',
+]} />
+
+Abra a página com calma. Procure a cidade, a idade, um colega que você conhece de outra fonte. Quando nada resolve a dúvida, “não sei” é a resposta honesta.
+
+## Como ler a ficha: o que uma due diligence verifica
+
+A ficha de uma pessoa ou de uma empresa começa com a situação dela, em uma linha. Abaixo vêm os achados, os mais graves primeiro.
+
+<Marked name="gotha-record" alt="A ficha de Elena Márquez no Gotha: quem ela é, abas, situação, achados, as dez verificações e perguntas para fazer" phone={[1, 2, 3, 4, 6]} items={[
+  '<b>Quem é,</b> com as contas que com certeza são dela.',
+  '<b>As abas:</b> perfil, vínculos, bens, segurança, riscos, fontes.',
+  '<b>A situação.</b> Nada grave encontrado, com dez de dez verificações feitas.',
+  '<b>Findings</b> (achados). Um processo e uma multa, os dois na empresa dela. Cada um traz a sua fonte.',
+  '<b>Checks</b> (verificações). O que foi consultado e o que voltou.',
+  '<b>Questions to ask them</b> (perguntas para fazer à pessoa). O que os achados deixam em aberto, pronto para copiar em uma mensagem.',
+]} />
+
+As dez verificações passam por listas de sanções, política e listas de alerta, registros de empresas, vazamentos offshore, tribunais dos EUA, tribunais e imprensa, notícias do mundo todo, bases de dados públicas, o próprio site e a web.
+
+Leia a lista de verificações com a mesma atenção que os achados. “Nada encontrado” é um resultado, e “não respondeu” é outro. Se um registro estava fora do ar naquela tarde, o relatório precisa dizer isso. O Gotha não mistura os dois e repete a verificação
+[quando você pede](/gotha/help/check-a-person-or-company/).
+
+## Quem controla a empresa e quem conhece quem
+
+Um registro de empresas dá nomes. O comprador quer saber o que há entre eles. A rede desenha isso: pessoas como círculos, empresas como quadrados e uma linha para cada cargo, participação ou laço de família que uma fonte comprova.
+
+<Marked name="gotha-network" alt="A rede em torno de Elena Márquez no Gotha, a dois passos de distância: empresas como quadrados, pessoas como círculos" items={[
+  '<b>Steps away</b> (passos de distância). Um passo mostra quem ela conhece; dois, quem essas pessoas conhecem. Com três, a imagem fica cheia demais.',
+  '<b>A rede.</b> A cor de uma linha diz se o vínculo é de trabalho, de dinheiro ou de família. As tracejadas são vínculos do passado.',
+]} />
+
+Para saber quem controla, siga as linhas de dinheiro. No exemplo, elas vão da Lumbre Capital e do comprador, a Harlan Ridge, até a mesma empresa, a Solar Altiplano. É esse o vínculo que o advogado do comprador quer conhecer.
+
+Alguns vínculos não estão escritos em lugar nenhum. Duas pessoas passaram pelo mesmo conselho nos mesmos anos, e nenhuma página diz que elas se conhecem. O Gotha reúne esses casos em **Hidden links** (vínculos ocultos), cada um como um palpite acompanhado da sua prova.
+
+<Marked name="gotha-hidden" alt="Um vínculo oculto no Gotha entre Elena Márquez e Andrés Quiroga: os dois têm um cargo na Solar Altiplano" items={[
+  '<b>O que eles têm em comum,</b> com o cargo e os anos de cada um.',
+  '<b>Not a link</b> (não é um vínculo) descarta o palpite de vez. <b>Connect…</b> (conectar) faz dele um vínculo, com uma fonte sua.',
+]} />
+
+Para chegar aos próprios acionistas, você precisa dos registros. Quais estão abertos em cada país, e quanto custam, está nos nossos posts sobre [como descobrir o dono de uma empresa](/pt-br/blog/how-to-find-out-who-owns-a-company/) e sobre os [registros de beneficiários finais por país](/pt-br/blog/beneficial-ownership-register-by-country/).
+
+## Busca reversa por nome de usuário: quem está por trás da conta
+
+As pessoas costumam manter o nome de usuário. O `emarquezexample` do GitHub muitas vezes é a mesma pessoa em outros cinco sites, e às vezes é um desconhecido.
+
+<Marked name="gotha-username" alt="Uma busca por nome de usuário no Gotha: seis contas em 81 plataformas, três de Elena Márquez e duas de outra pessoa" items={[
+  '<b>O resultado:</b> seis contas em 81 plataformas, três delas ligadas entre si. A sexta, no Last.fm, não diz nada sobre o dono.',
+  '<b>Um só dono.</b> As contas têm links entre si e para o mesmo site.',
+  '<b>Outra pessoa.</b> O mesmo nome de usuário, outro nome.',
+  '<b>One owner or two?</b> (um dono ou dois?) Compara duas contas quaisquer.',
+]} />
+
+Uma lista de resultados ainda não é uma resposta. A questão é o que liga as contas, e nem toda ligação tem o mesmo peso:
+
+| O que coincide | Quanto vale |
+|---|---|
+| A conta A tem um link para a B, e a B tem um para a A | Uma prova. Um impostor só controla um dos lados |
+| O próprio site da pessoa cita as duas contas | Uma prova, pelo mesmo motivo |
+| A mesma foto, o mesmo nome ou a mesma descrição | Um indício. Qualquer um copia em um minuto |
+| O mesmo nome de usuário | Um indício. Quanto mais curto o nome, mais fraco |
+
+<Marked name="gotha-owner" alt="Duas contas comparadas no Gotha: o que não dá para copiar e o que muita gente tem em comum" items={[
+  '<b>Cannot be copied</b> (não dá para copiar). O site tem links para as duas contas, e as duas têm links para o site.',
+  '<b>Shared by many</b> (comum a muita gente). O mesmo nome de usuário e o mesmo nome completo.',
+]} />
+
+## Como saber se um e-mail é verdadeiro: a assinatura DKIM
+
+“Informamos os nossos novos dados bancários.” E-mails assim custaram três bilhões de dólares em 2025, contando só o que foi denunciado ao FBI. O nome do remetente na sua caixa de entrada não diz nada sobre quem enviou a mensagem.
+
+Um e-mail leva uma assinatura do domínio que o enviou, chamada DKIM. A chave para conferi-la é pública. A assinatura prova duas coisas: a mensagem saiu desses servidores, e as linhas assinadas não foram alteradas no caminho. Para conferir, você precisa do arquivo original:
+
+- **Gmail:** abra a mensagem, ⋮ → **Mostrar original** → **Fazer o download do original**.
+- **Apple Mail:** **Arquivo** → **Salvar Como…** → **Código Fonte da Mensagem**.
+- **Outlook:** **Baixar** ou **Salvar como** no menu da mensagem.
+
+Um e-mail encaminhado é um e-mail novo, com uma assinatura nova. Peça o antigo como arquivo anexo. Depois solte o arquivo no campo do Gotha.
+
+<Marked name="gotha-letter" alt="Um e-mail verificado no Gotha: assinado por um domínio com uma letra dobrada, um link que leva a outro lugar, uma resposta que vai para outro endereço" items={[
+  '<b>A assinatura é válida.</b> Os servidores deste domínio enviaram a mensagem, e ela não foi alterada.',
+  '<b>What does not fit</b> (o que não encaixa). O domínio é parecido com um das fichas, um link leva a um lugar diferente do que mostra, e a resposta vai para um terceiro endereço.',
+  '<b>O remetente,</b> como está na mensagem. Leia devagar.',
+]} />
+
+Olhe para o número 3. O e-mail vem de solar**r**altiplano, com um r a mais. A assinatura é perfeita, porque o domínio é do golpista. Uma assinatura válida diz *qual* domínio enviou a mensagem. Para saber se é o domínio certo, você precisa compará-lo letra por
+letra, e o Gotha o compara com os domínios das suas fichas.
+
+Quando há dinheiro em jogo, ligue para o número que você já tinha antes de o e-mail chegar.
+
+## Como descobrir onde uma foto foi tirada
+
+Pergunte primeiro ao arquivo. Um original de celular costuma trazer as coordenadas, a hora e a câmera. Aplicativos de mensagem e redes sociais apagam esses dados, então um arquivo recebido de quem tirou a foto vale mais do que a mesma imagem vinda do X.
+
+Se o arquivo não diz nada, talvez o sol diga. Meça algo que esteja na vertical e a sombra que ele faz. Os dois comprimentos dão a altura do sol: um poste de 1,80 m com uma sombra de 2,40 m significa que o sol estava a 37 graus. Em um dado momento, ele só está nessa altura ao longo de um anel no
+globo.
+
+No Gotha são três cliques na imagem: o topo do objeto, o pé e o fim da sombra. Informe a hora, e o anel aparece.
+
+<Marked name="gotha-place" alt="Um anel em um mapa de satélite no Gotha: todos os lugares onde o sol estava nessa altura, e o anel passa por Valparaíso" />
+
+O exemplo mostra Valparaíso, no Chile, e o anel passa bem em cima dela. Uma única sombra deixa um anel inteiro de lugares possíveis. O resto vem da imagem: o lado da rua em que os carros andam, a escrita em uma placa, as plantas, o contorno da costa. Clique em um lugar do anel, e um segundo mapa
+o mostra de perto, com links para o Google Maps e o Street View.
+
+Funciona melhor quando o chão é plano e a sombra cai para o lado. Uma sombra que vem na direção da câmera parece mais curta do que é.
+
+## Como salvar uma página da web como prova
+
+Páginas mudam, e as importantes somem primeiro. Uma captura de tela em uma pasta ajuda você a lembrar, mas não convence mais ninguém: não dá para ver quando ela foi feita nem se foi editada.
+
+Uma página salva precisa de quatro coisas: o endereço, a hora, uma imagem completa e uma impressão digital do arquivo. A impressão digital é um código hash SHA-256. Se um único pixel da imagem mudar depois, o hash será outro.
+
+<Marked name="gotha-saved" alt="Uma página salva no Gotha: o SHA-256 da imagem, as palavras marcadas e de quem é a página" phone={[1, 3]} items={[
+  '<b>SHA-256</b> da imagem, com o tamanho dela.',
+  '<b>What you marked</b> (o que você marcou). As palavras que importam ficam ao lado da página.',
+  '<b>De quem é a página.</b> Daqui em diante, ela é uma fonte dessa ficha.',
+]} />
+
+O botão para isso fica no seu próprio navegador. Você vê a página com o seu login, marca as palavras e aperta. Para as páginas de um caso inteiro, o próprio Gotha faz as cópias e pergunta ao Web Archive desde quando cada uma está no ar. Se uma
+página diz ser de 2019 e a primeira cópia é mais antiga, a data aparece em âmbar.
+
+Um hábito reforça a prova: mande o hash por e-mail a alguém no mesmo dia. Assim fica demonstrado que o arquivo existia naquele dia, e o hash não revela nada do conteúdo. Veja [como salvar uma página como prova](/gotha/help/save-a-page-as-evidence/).
+
+## Mantenha o caso em um só lugar
+
+De volta à pergunta do começo. **Cases → New case** (casos → novo caso) recebe a frase e reúne tudo debaixo dela.
+
+<Marked name="gotha-case" alt="O caso “Sale of Solar Altiplano” (venda da Solar Altiplano) no Gotha: fichas com um motivo, perguntas em aberto, dúvidas e notas" items={[
+  '<b>Records</b> (fichas), cada uma com o motivo de estar aqui: a empresa, o comprador, o fundo que tem uma participação.',
+  '<b>To find out</b> (a descobrir). De quem é o resto das ações? A multa foi paga?',
+  '<b>What speaks against it</b> (o que pesa contra). A participação de 38% vem do site da própria empresa. O registro confirma?',
+  '<b>Notes</b> (notas), com o dia em que algo aconteceu.',
+]} />
+
+A terceira lista é a que separa uma investigação de uma coleção. Anote o que provaria que você está errado enquanto ainda gosta da sua teoria. Quando você encerra o caso, o Gotha mostra o que nessa lista ainda está sem resposta.
+
+A aba **Chronology** (cronologia) põe em ordem tudo o que tem data. Muitas vezes é nessa página que uma história desmorona ou se encaixa: a participação foi vendida uma semana antes do processo, ou um ano depois.
+
+## Como fazer um relatório de due diligence que se sustenta
+
+Um relatório é lido por quem não estava lá. Essas pessoas querem três coisas: o veredicto, os motivos e um jeito de conferi-los.
+
+<Marked name="gotha-report" alt="Um relatório de due diligence sobre a Solar Altiplano no Gotha: veredicto, pontos que merecem atenção, análise com fatos numerados" items={[
+  '<b>O veredicto,</b> com o número de verificações, fatos e fontes por trás dele. Ele resulta de regras fixas.',
+  '<b>Worth attention</b> (merece atenção). Cada ponto com quem o afirma e o seu número na lista de fatos.',
+  '<b>A análise</b> em palavras. Cada frase indica os fatos em que se apoia, como F7.',
+]} />
+
+Leia o relatório como um estranho leria. Siga três dos números até as páginas de origem. Veja se “alleged” (suposto) aparece onde ninguém foi condenado e o que se diz a favor da empresa. Depois clique em **Print or save as PDF** (imprimir ou salvar em PDF).
+
+Se o leitor quiser mais do que a sua palavra, monte um [pacote de provas](/gotha/help/hand-over-the-evidence/): um único arquivo compactado com os fatos, as páginas salvas, os códigos hash e o registro do que foi pesquisado. Ele abre em qualquer navegador.
+
+## O caminho inteiro em uma tabela
+
+| Etapa | Você decide | O Gotha faz |
+|---|---|---|
+| Pergunta | O que você quer saber, e por quê | Guarda a pergunta com o caso |
+| Pessoa | Qual dos homônimos é | Lista todos com o trabalho e o ano de nascimento |
+| Fatos | Se uma página duvidosa trata da pessoa | Pesquisa, cita, conta as fontes independentes |
+| Vínculos | Se um palpite é um vínculo | Desenha a rede, encontra o que duas pessoas têm em comum |
+| Dúvidas | O que provaria que você está errado | Mostra fontes fracas e antigas |
+| Relatório | O que recomendar | Redige a partir dos fatos numerados e imprime |
+
+## Perguntas frequentes
+
+### O que é OSINT?
+
+Inteligência de fontes abertas (open source intelligence): respostas que vêm de fontes abertas a todos, como registros, processos judiciais, notícias, sites e perfis públicos. A habilidade está em escolher, comparar e provar. A nossa lista de [alternativas ao Maltego](/pt-br/blog/maltego-alternatives/) mostra que ferramenta serve para cada parte.
+
+### Quanto tempo leva um background check?
+
+As buscas correm sozinhas enquanto você faz outra coisa. Reserve o seu próprio tempo para as perguntas e para a leitura: meia hora para uma pessoa com uma profissão comum e poucos homônimos, um dia ou mais para um grupo de empresas em vários países.
+
+### Do que eu preciso para começar?
+
+De um nome e de uma informação que diferencie essa pessoa dos homônimos. Muitas fontes respondem sem chave. As que exigem uma são conectadas na página [Sources](/gotha/help/connect-sources/), que diz onde consegui-la.
+
+### Posso verificar uma empresa do mesmo jeito?
+
+Sim. Digite o nome dela e clique em **Company** (empresa) se o campo entendeu que era uma pessoa. A ficha traz então os dados do registro, as pessoas da empresa, o site e os processos. Para os Emirados, onde não há um registro único, veja [como saber se uma empresa de Dubai ou dos Emirados é confiável](/pt-br/blog/how-to-check-if-a-company-is-legit-in-uae/).
+
+### Onde encontro o resto?
+
+Na [ajuda do Gotha](/gotha/help/), em inglês, com uma página para cada pergunta e uma busca. A [página do Gotha](/pt-br/gotha/) tem um tour pelo programa e mostra como conseguir o acesso.

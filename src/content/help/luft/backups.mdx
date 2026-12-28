@@ -1,0 +1,30 @@
+---
+title: "Backups, and moving to another computer"
+search: "Backups and moving house"
+description: "Luft makes a backup every day. Go back to any of them, or take one ZIP file to another computer."
+group: "Set it up"
+order: 5
+updated: "2026-12-28"
+words: "restore export zip copy data move transfer time machine"
+related: [profiles, troubleshooting]
+---
+Luft makes one a day by itself and reads it back before it counts. **Profile → Backups** lists them: every one of the last seven days, then one a week for a month and one a month for half a year. **Restore…** takes this profile back to that day. It shows first what is there now and what was there then, and it makes a backup of the present state, so you can go forward again. Questions to the sealed part of the Lab and exams of your own markets stay counted: otherwise a strategy could be asked until it passes by luck.
+
+## A second disk
+
+Backups lie on the same disk as your data and help against damage and mistakes. Against the loss of the computer use Time Machine or a copy on another disk. What you delete stays in older backups until they go or you remove them with the ×.
+
+## If the data cannot be read
+
+Luft shows its backups instead of the desk. Choose a day and press **Restore…**; the damaged file is kept beside the backups.
+
+## Move Luft to another computer
+
+**Profile → Download a copy** makes one ZIP file with your trades, charts, rules, strategies and recordings. It is not encrypted. To put it back, here or on another computer:
+
+1. Add a profile and open it once. Its page says in which folder it is.
+2. Stop Luft, the Mac app with <kbd>⌘Q</kbd>.
+3. Delete `luft.db`, `luft.db-wal` and `luft.db-shm` in that folder, and unpack the ZIP file into it.
+4. Start Luft again.
+
+If the original is still there, both profiles know the same trading account, and whichever is open reads it. Press **Forget** in the one that should not.

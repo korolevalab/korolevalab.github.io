@@ -1,0 +1,47 @@
+---
+title: "Keep an eye on the security of a website"
+search: "Security of a website"
+description: "What the tab Security of a company tells you, which gap to close first, and what helps against forged mail and look-alike domains."
+group: "Look into a record"
+order: 10
+updated: "2026-12-28"
+words: "dmarc spf dkim hsts dnssec caa security.txt attack surface subdomains breach ransomware cyber hygiene supplier risk"
+related: [check-a-website, check-an-email, history-and-changes]
+---
+Open the record of a company, or of a person with a website, and choose the tab **Security**. The number on the tab counts what should be improved. **Check again** makes the check anew, and it is free.
+
+For a website without a record, use the [quick check](/gotha/help/check-a-website/).
+
+## Which gap to close first
+
+| Mark | What it means |
+|---|---|
+| **Serious** | Somebody can use it today |
+| **Weak** | One more thing has to go wrong |
+| **Good to have** | Raises the bar a little more |
+
+Each point says what can happen and **What helps**, and **See for yourself** leads to a page where anybody can confirm it. Send that link along when you write to the company.
+
+## The points you will meet most
+
+| What it says | What helps |
+|---|---|
+| **Forged letters are only counted** | The rule for mail in the company's name (DMARC) is set to watch. Set it to quarantine, then to reject |
+| **A browser may still open it without encryption** | Let the site send the header Strict-Transport-Security for a year |
+| **Its DNS answers are not signed** | Turn DNSSEC on where the domain is registered |
+| **Any authority may issue certificates for it** | Name the certificate authority in a CAA record |
+| **Nobody is named for reports of a weakness** | Publish a security.txt with a contact |
+
+## Look-alike domains
+
+**Domains that look like it** lists registered names that differ by a letter or two. The ones marked **mail** receive mail, so they can be used for a false invoice. Give the list to whoever pays the bills, and [check any letter](/gotha/help/check-an-email/) that comes from one of them.
+
+## What else the tab shows
+
+- **Published breaches** and **Ransomware claims** that name the company.
+- **Runs on**: the services behind the site and its mail.
+- **Its sites and services**: portals, status pages and other addresses that belong to it. An old one that nobody remembers is often the weakest.
+
+## Watch it
+
+The check is repeated with the other free checks, and anything new comes to **What's new**. See [What was searched and what changed](/gotha/help/history-and-changes/).

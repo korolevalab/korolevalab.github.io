@@ -1,0 +1,56 @@
+---
+/** A picture of a running program with its parts outlined and numbered, and a line of text for every number. The pictures and the numbers in them are made by python/luft_guide.py and python/gotha_guide.py.
+    A press opens the picture in full size; without a script the link leads to it. A narrow picture stands beside its lines, a wide one above them. */
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+import { langOf, rich, words } from '../i18n';
+interface Props { /** The name of the file in src/assets/guide. */ name: string; alt: string; /** What stands at each number, short HTML strings. */ items?: string[]; /** The numbers that stand in the picture for phones, if some are missing there. */ phone?: number[]; first?: boolean }
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/guide/*.webp', { eager: true });
+const { name, alt, items = [], phone: there, first = false } = Astro.props, lang = langOf(Astro.url.pathname), { ui } = words[lang];
+const file = (x: string) => files[`../assets/guide/${x}.webp`]?.default;
+const wide = file(name), phone = file(`${name}-phone`) ?? wide;
+if (!wide) throw new Error(`src/assets/guide/${name}.webp is missing. Take it with python/luft_guide.py or python/gotha_guide.py.`);
+const most = Math.round(wide.width / 2), side = most < 460;
+const set = async (src: ImageMetadata, widths: number[], format: 'avif' | 'webp') =>
+  (await Promise.all([...new Set(widths.map((w) => Math.min(w, src.width)))].map(async (w) => `${(await getImage({ src, width: w, format, quality: 74 })).src} ${w}w`))).join(', ');
+const W = side ? [400, wide.width] : [720, 1080, 1440, wide.width], P = [420, 780];
+const x = { avif: await set(wide, W, 'avif'), webp: await set(wide, W, 'webp'), phoneAvif: await set(phone, P, 'avif'), phoneWebp: await set(phone, P, 'webp'), src: (await getImage({ src: wide, width: Math.min(1080, wide.width), format: 'webp', quality: 74 })).src };
+const full = (await getImage({ src: wide, width: wide.width, format: 'webp', quality: 86 })).src, fullPhone = (await getImage({ src: phone, width: phone.width, format: 'webp', quality: 86 })).src;
+const sizes = side ? `${Math.min(most, 360)}px` : `(max-width: 1000px) calc(100vw - 64px), ${Math.min(most, 760)}px`;
+---
+<figure class:list={['marked', side && 'side']}>
+  <a class="see" href={full} data-phone={fullPhone} data-see aria-label={`${ui.enlarge}: ${alt}`} style={`max-width:${side ? Math.min(most, 360) : most}px`}>
+    <picture>
+      <source media="(max-width: 760px)" type="image/avif" srcset={x.phoneAvif} sizes="calc(100vw - 40px)" width={phone.width} height={phone.height} />
+      <source media="(max-width: 760px)" type="image/webp" srcset={x.phoneWebp} sizes="calc(100vw - 40px)" width={phone.width} height={phone.height} />
+      <source type="image/avif" srcset={x.avif} sizes={sizes} />
+      <img src={x.src} srcset={x.webp} sizes={sizes} alt={alt} width={wide.width} height={wide.height} loading={first ? 'eager' : 'lazy'} fetchpriority={first ? 'high' : 'auto'} decoding={first ? 'sync' : 'async'} />
+    </picture>
+  </a>
+  {(items.length > 0 || Astro.slots.has('default')) && <figcaption>
+    {Astro.slots.has('default') && <p><slot /></p>}
+    {items.length > 0 && <ol>{items.map((t, i) => <li data-n={i + 1} class:list={[there && !there.includes(i + 1) && 'wide']}><span set:html={rich(lang, t)} /></li>)}</ol>}
+  </figcaption>}
+</figure>
+
+<script>
+  /** One window for every picture on the page. It is made at the first press. */
+  let box: HTMLDialogElement | undefined;
+  document.addEventListener('click', (event) => {
+    const link = (event.target as Element).closest<HTMLAnchorElement>('a[data-see]');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || !('HTMLDialogElement' in window)) return;
+    event.preventDefault();
+    if (!box) {
+      box = document.createElement('dialog');
+      box.className = 'seen';
+      box.append(document.createElement('img'));
+      box.addEventListener('click', () => box!.close());
+      document.body.append(box);
+    }
+    const img = box.querySelector('img')!, narrow = matchMedia('(max-width: 760px)').matches;
+    img.src = narrow ? link.dataset.phone! : link.href;
+    img.alt = link.querySelector('img')!.alt;
+    box.setAttribute('aria-label', img.alt);
+    box.showModal();
+  });
+</script>

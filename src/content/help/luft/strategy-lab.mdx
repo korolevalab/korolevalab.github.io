@@ -1,0 +1,70 @@
+---
+title: "Test a strategy of your own"
+search: "How to test a trading strategy"
+description: "Describe it in plain words. Luft turns it into rules, charges the costs, compares it with luck and keeps a sealed part of history."
+group: "Test an idea"
+order: 3
+updated: "2026-12-28"
+words: "backtest backtesting overfitting curve fitting sealed part strategy tester rules"
+related: [replay, how-setups-are-tested, detector, ideas]
+---
+import Marked from '../../../components/Marked.astro';
+
+You say what you would trade. Luft turns it into rules, tests them after costs, shows what luck alone would have made of them, and lets them trade in practice. Open **Lab**.
+
+<Marked name="luft-words" alt="The Lab of Luft: a field for a strategy in plain words" />
+
+## Describe it
+
+Write it in your own words, in English or Russian, and press **Read it**:
+
+“Buy when RSI falls below 30 and the close is above the 200 average. Stop 2 ATR, target twice as far, at most 24 candles. BTC, 1 hour.”
+
+Entry, exit, stop, market, timeframe and hours can stand in any order. The text is read on this computer, without Claude. Read what comes back: a yellow line names every word that Luft left out because it did not know it, and the notes below it say what it filled in by itself.
+
+<Marked name="luft-blocks" alt="A strategy in the lab as blocks: candles and direction, when to buy, when to get out, and the three stages" items={[
+  '<b>Candles, direction and markets.</b>',
+  '<b>Buy when</b>: every block is a condition. Press it to change it.',
+  '<b>Get out</b>: stop, target and the most candles a trade may last.',
+  '<b>The three stages</b>: open part, sealed part, practice.',
+]} />
+
+Every rule is a block you can press and change. **+ and…** adds a condition that must hold as well; inside a condition you can add an alternative with "or". A strategy can use every indicator Luft has, the highs and lows of the last candles, of yesterday or of the opening range, and the 32 known setups. Choose both sides, and selling short is the mirror image of buying until you change it.
+
+A signal counts at the close of a candle, and the trade enters at the next open. In each market there is one trade at a time.
+
+## The three stages
+
+<Marked name="luft-test" alt="A tested strategy: the verdict, its numbers, and the comparison with luck" items={[
+  '<b>The verdict</b> in one line, and what to do next.',
+  '<b>The average trade after costs</b>, the number of trades, the costs and the deepest fall.',
+  '<b>Could that be luck?</b> The same signals moved to other times, 300 times over.',
+]} />
+
+1. **Open part.** The older history is for trying things out. **Test it** shows the average trade after costs, every year, every market, every trade, and beside it what luck looks like: the same signals moved to other times, 300 times over. **Turn the numbers** changes each number a little; a real advantage survives that. Every version you try is counted, because the best of many useless ones always looks good.
+2. **Sealed part.** A later part of the history is locked, and Luft shows no result from it. A strategy that did well in the open part can ask it one question: do you hold up here too? The answer is yes or no. After a no you learn nothing more, so the next version cannot be fitted to it. Every question raises the bar for the next one. Before you ask, Luft says how often a strategy like yours would get a yes. If that is rare, keep the question.
+3. **Practice.** Switched on, the rules are frozen, and every signal is written down before anybody can know how it ends. On Bitcoin, Ether and Solana, and on futures with a live platform, the strategy also trades there with practice money of its own. The first verdict comes after 30 finished signals. If it clearly loses, Luft switches it off.
+
+You can let a strategy practise without a yes. Its signals then say **Not proven**.
+
+| What it says | What it means |
+|---|---|
+| Better than luck in the open part | A reason to ask the sealed part. Not a proof, because this is where strategies are fitted |
+| Luck does this too | More than 1 in 20 copies at other times did as well |
+| No better than entering at random | The exits or a rising market earned the money, not your signal |
+| Good, but you have tried a lot | The best of as many useless versions would look as good |
+| The costs eat it up | The idea earned a little, and less than fees and slippage take |
+| It loses money | The average trade lost before costs already |
+| Too few trades to say anything | Fewer than 30 |
+
+With this the chance that your **first yes** goes to a strategy without any advantage stays below 5%, however many versions you try. A yes still is no promise: markets change, and what held up until last spring can stop working. The newest candles are on the chart for everybody. If you write a rule because you have seen it work there, you have looked behind the seal, and only practice can judge it.
+
+**A no does not mean that a strategy is worthless.** It means that this much history does not prove it. In our measurements a real advantage of 0.24 R a trade got its yes 57% of the time on four markets, and 17% on one. A strategy that resembles one of the known setups practically never gets a yes, because what that setup earned in the sealed part is taken off. Let such a strategy practise: there nothing is taken off.
+
+## Signals of your strategies
+
+They appear on top of [Ideas](/luft/help/ideas/) with the stop and the target. **Put it in the ticket** fills in the form for a practice trade of your own. The strategy keeps its own practice account; your balance, your limits and your Scorecard are not touched by it.
+
+## How long the history is
+
+The dates are fixed on the day you first use the lab, and the histories then stay as they are, so that a result does not change under your hands. For coins there are years of hours, seven months of 5 minutes and fourteen of 15 minutes, both from the time around the seal and not the newest ones. For futures and shares the free source has two years of hours, decades of days, and 5 and 15 minutes for 60 days only: Luft fetches those of its own markets right at the start, and for others they run out a month later. On 1 hour half of the history is sealed, so few strategies on futures have enough trades to ask on that timeframe. All dates stand under **What is open and what is sealed**.

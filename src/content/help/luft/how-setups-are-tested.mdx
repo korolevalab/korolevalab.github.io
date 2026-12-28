@@ -1,0 +1,42 @@
+---
+title: "How Luft tests a setup"
+search: "How setups are tested"
+description: "1,234 tests on eight markets: what counts as an entry, which costs are charged, and why the newer half decides."
+group: "Test an idea"
+order: 2
+updated: "2026-12-28"
+words: "backtest evidence out of sample walk forward multiple testing p-value"
+related: [ideas, strategy-lab]
+---
+import Marked from '../../../components/Marked.astro';
+
+**Evidence** shows the whole exam: every setup, every market, every timeframe.
+
+<Marked name="luft-evidence" alt="The page Evidence: 1,234 tests, 17 looked good in the older half, none held up in the newer half" items={[
+  '<b>1,234 tests</b> with 420,000 trades on eight markets.',
+  '<b>17 looked good</b> in the older half of the history.',
+  '<b>0 held up</b> in the newer half as well.',
+  '<b>The table</b>: the average result of a trade for each setup and timeframe, in R.',
+]} />
+
+## The rules of the exam
+
+1. Every signal becomes a trade. It enters at the open of the next candle and leaves at the stop, at the target or when the time is up. Setups that follow a move get a stop two average candles (ATR) away, a target three times as far and 48 candles. Setups that bet on a turn get the same stop, a target just as far and 16 candles.
+2. Fees, slippage and funding are charged, and a stop slips twice as far. If one candle touches stop and target, the stop counts. The steps between two futures contracts are taken out.
+3. The history is cut in half. The older half only chooses: what earned money and did better than entering at random becomes a candidate.
+4. The newer half decides. The more candidates there are, the clearer a result has to be. This keeps the chance that even one useless setup gets through at 5% for the whole exam.
+5. Trades that happen at the same time are not counted as independent proof, neither are markets that move together.
+
+## The exam was examined, too
+
+Luft ran the whole exam on invented prices without any edge. 5% of the runs were allowed to let something through; it was 4.1% of 1,000.
+
+## Test your own market
+
+Open a share, a currency or another future, choose 5 or 15 minutes, 1 or 4 hours or 1 day, and press **Test them now** under **Ideas**. The result stays for three months. Each further market has to clear a higher bar than the one before, because whoever tests enough markets always finds something. So test the markets you really want to trade, first the most important one.
+
+## Read a result with care
+
+- It tests one fixed version of each setup. Other settings, a filter or your own judgement may do better or worse: try them in the [Lab](/luft/help/strategy-lab/).
+- For futures the free sources have 60 days of 5 and 15 minute candles and two years of hours. That is little, and only a large edge would show in it.
+- What held up in the past can stop working tomorrow.

@@ -19,7 +19,7 @@ A push to `main` makes Cloudflare build the site and publish it (Worker `korolev
    title: "The heading on the page"
    search: "The title in search results, up to 45 characters"
    summary: "One or two sentences, 70 to 165 characters. They appear under the heading and in search results."
-   topic: "Due diligence"   # or "Trading risk", "Testing strategies"
+   topic: "Due diligence"   # or "Trading risk", "Testing strategies", "Guides"
    date: "2027-01-15"
    sources:
      - "Author (year). <i>Title</i>. <a href=\"https://…\">host</a>"
@@ -28,13 +28,13 @@ A push to `main` makes Cloudflare build the site and publish it (Worker `korolev
    ```
 
 2. Draw its picture for links in messages: `uv run --with playwright --with pillow python python/cards.py`. The build stops if the picture is missing.
-3. Draw the picture without words that Google may show beside the result: add a function for the post to `python/pictures.py`, then run `uv run --with playwright python python/pictures.py`. A few large shapes, no text, the same drawing for every language. The build stops if it is missing.
+3. Draw the picture without words that Google may show beside the result: add a function for the post to `python/pictures.py`, then run `uv run --with playwright python python/pictures.py <address>`. A few large shapes, no text, the same drawing for every language. The build stops if it is missing.
 4. The blog page, the home page, the RSS feed and the sitemap pick the post up by themselves.
 5. When the page is live, tell Bing, Yandex and the others: `python3 python/indexnow.py /blog/<address>/ /es/blog/<address>/`. Without addresses it sends the whole sitemap. The key lies as a text file in `public/` and is public by design. Google finds the page through the sitemap.
 
 ## Languages
 
-The whole site stands in English, Spanish (`/es/`), Brazilian Portuguese (`/pt-br/`) and German (`/de/`). The demo of Gotha and the pictures of the programs are in English only. A page keeps its English address after the language.
+The whole site stands in English, Spanish (`/es/`), Brazilian Portuguese (`/pt-br/`) and German (`/de/`). The demo of Gotha, the help of both programs and their pictures are in English only. A page keeps its English address after the language.
 
 A person who opens an English address from outside is led to the language of their country, if the page exists in it (`worker/language.js`, the same file as in evakoroleva.com and modelsofmind.com). In the header or the footer they can choose another. A new English page with translations needs its address in `run_worker_first` of `wrangler.jsonc`.
 
@@ -47,6 +47,15 @@ A person who opens an English address from outside is led to the language of the
 - A change in an English post or document needs the same change in its translations. Nothing checks that.
 - It cannot see a number that is out of date. How many registries and countries there are stands in every language, on the home page, on Gotha and on its sources.
 - Pictures for links in messages are in `public/og/<language>/`, with their headings in `python/cards.py`.
+
+## The help of Gotha and Luft
+
+`/gotha/help/` and `/luft/help/` hold one page for one question, in English like the programs. `src/lib/help.ts` has the names of both, the groups in their order and the topics that stand on top; the pages are in `src/pages/[program]/help/`.
+
+1. A topic is a file in `src/content/help/<program>/`. Its name is the address. The head has the title, a short title for search results (`search`), the line under the title (`description`), the group, its place in it (`order`), other words that people type (`words`) and the topics next to it (`related`). The build stops if a group or a topic is unknown.
+2. The search reads titles, `words`, headings and texts from `/<program>/help/search.json`, which the build writes.
+3. A picture with numbers is `<Marked name="luft-ticket" alt="…" items={['…', '…']} />`: a file from `src/assets/guide` and a line for each number. `phone={[1, 3]}` names the numbers that the picture for phones has, if some are missing there.
+4. The pictures are taken from running programs: `python/luft_guide.py` needs a Luft with live prices and practice money, `python/gotha_guide.py` a Gotha with the example records. `python/marks.py` draws the outlines and the numbers. Change the text when a number moves.
 
 ## Where things are
 
@@ -72,6 +81,7 @@ A person who opens an English address from outside is led to the language of the
 | Pictures of the villa, the jet, the yacht, the money, the accounts, the photo and the world map on `/gotha/` | `src/assets/tour`, written by `python/gotha_finds.py` with the menu and the maps of a running Gotha; the maps are real, and their sources stay named on the pictures |
 | Pictures of the trade on `/luft/`, from the plan to the result | `src/assets/tour` and `src/assets/luft-trade.webp`, written by `python/luft_tour.py` from a running Luft with live prices and practice money |
 | Pictures of the search box, the browser button, the saved page and the keys on `/gotha/` | `src/assets/gotha-box.webp`, `gotha-button.webp`, `gotha-saved.webp` and `gotha-connect.webp`, written by `python/gotha_button.py` from the same Gotha and the folder of its extension |
+| Pictures with numbers in the two guides and in the help | `src/assets/guide`, written by `python/luft_guide.py` and `python/gotha_guide.py` with `python/marks.py` |
 | Charts of the post on the deflated Sharpe ratio | `npm run data` |
 | Numbers of the posts on trading hours and RSI | `src/generated/best-hours.json` and `rsi.json`, written by `python/best_hours.py` and `python/rsi.py` from a checkout of Luft |
 | Numbers and the drawing of the post on trailing drawdown | `src/generated/prop-limit.json` and `prop-limit-account.svg`, written by `python/prop_limit.py` from a checkout of Luft |

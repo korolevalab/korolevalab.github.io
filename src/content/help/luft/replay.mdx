@@ -1,0 +1,32 @@
+---
+title: "Replay the market candle by candle"
+search: "Replay: trade the past"
+description: "Play a stretch of history candle by candle, see which conditions hold, and trade against your own rule."
+group: "Test an idea"
+order: 4
+updated: "2026-12-28"
+words: "bar replay practice blind training"
+related: [strategy-lab, keyboard]
+---
+import Marked from '../../../components/Marked.astro';
+
+Test a strategy in the [Lab](/luft/help/strategy-lab/) first, then press **Replay**.
+
+<Marked name="luft-replay" alt="The replay in the Lab: candles up to a moment, and the conditions that hold" />
+
+## What you see
+
+**Replay** plays a stretch of the open part candle by candle. On the right you see which conditions hold. Move over the chart to see it for any other candle. Buy or sell short yourself, with the stop, target and time limit of the strategy, and compare: your entries against those of the rule.
+
+## Hide what gives it away
+
+**Blind** hides the market, the prices and the year, so that you cannot trade from memory. **Hide the rule until the end** keeps you from copying it.
+
+## The keys
+
+| Key | In the replay |
+|---|---|
+| <kbd>→</kbd> | Next candle |
+| <kbd>Space</kbd> | Play and pause |
+| <kbd>B</kbd> <kbd>S</kbd> | Buy, sell short at the next open |
+| <kbd>X</kbd> | Close at the next open |

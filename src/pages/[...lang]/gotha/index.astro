@@ -102,5 +102,9 @@ const { gotha: t, ui } = words[lang];
     <h2>{t.fine}</h2>
     <div class="wide"><Facts items={t.facts.map(([k, x]) => [k, rich(lang, x)])} /></div>
   </div></section>
+  <section class="sec tint"><div class="wrap pair even">
+    <div class="copy"><h2>{t.guide.title}</h2><p>{t.guide.text}</p><div class="row"><a class="btn" href={at(lang, '/blog/how-to-use-gotha/')}>{t.guide.go}</a></div></div>
+    <div class="copy"><h2>{t.guide.help}</h2><p>{t.guide.helpText}</p><div class="row"><a class="btn line" {...to(lang, '/gotha/help/')}>{t.guide.helpGo}</a></div></div>
+  </div></section>
   <Ask title={t.ask} program="gotha" label={ui.access} demo={['/gotha/demo/', t.demo]} />
 </Base>

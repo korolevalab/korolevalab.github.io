@@ -1,0 +1,281 @@
+---
+title: "How to use Luft: plan a futures trade, then find out if it was skill"
+search: "How to use Luft: a futures trade step by step"
+summary: "Luft step by step, with pictures: position size from the stop, a stop outside the noise, daily limits, a journal that counts fees, and a test for luck."
+topic: "Guides"
+date: "2026-12-28"
+sources:
+  - "Pictures and numbers: Luft on 28 December 2026, with live prices of the Bitcoin perpetual from Binance and a practice account of $50,000."
+  - "Trailing drawdown and the consistency rule, with the numbers of two firms: <a href=\"/blog/apex-topstep-trailing-drawdown/\">Apex and Topstep trailing drawdown</a>."
+  - "How often a stop at a multiple of ATR gets hit: <a href=\"/blog/atr-stop-loss-multiplier/\">ATR stop loss multiplier</a>."
+  - "Every screen of the program, one question to a page: <a href=\"/luft/help/\">Luft Help</a>."
+---
+
+import Key from '../../components/Key.astro';
+import Marked from '../../components/Marked.astro';
+
+{/* The table of holding times was read from the ticket of a running Luft on 28 December 2026: BTC near 48,377, $250 at risk, stop on "Wide". */}
+
+Most trading software starts with the question of what to buy. Luft starts with two others: how much may this cost me, and how long do I want to be in it?
+From your answers it works out the stop, the target and the size. When the trade is over, it takes the result apart and says how much of it was you.
+
+This guide goes through one trade on Bitcoin from the first look at the chart to the verdict. You can follow it with practice money and live prices in about half an hour. Every
+step works the same for futures on the S&P 500, the Nasdaq, oil, gold and Treasuries.
+
+<Key items={[
+  ['0.444 BTC', 'the size that loses $250 at a stop placed outside the noise of an hour'],
+  ['$22.93', 'the costs of that trade, a tenth of the money at risk'],
+  ['210 of 1,000', 'traders who toss a coin end as well as one with a profit of $923'],
+]} />
+
+## What you see when Luft opens
+
+Everything a trade needs is on one screen. The chart is in the middle, the order on the right, your positions below.
+
+<Marked first name="luft-screen" alt="The main screen of Luft with six numbered parts: market, chart, order, positions, account and search" phone={[1, 2, 3, 5, 6]} items={[
+  '<b>The market.</b> Price, the range of the last 24 hours, the range to expect, and the next big event. Press the name to choose another market.',
+  '<b>The chart.</b> The shaded cone to the right of the last candle is the forecast.',
+  '<b>The order.</b> Beside it stand Markets, Ideas, Outlook, Alerts and Ask.',
+  '<b>Your positions,</b> the history and the order book.',
+  '<b>Your practice balance</b> and the result of today.',
+  '<b>Search.</b> It finds markets, indicators, pages and commands.',
+]} />
+
+Two shortcuts save most of the clicking. Type `ES` or `gold` anywhere on the chart and press Enter, and you have that market. Type `15` or `1h`, and you have that
+timeframe. The rest stands under [Keyboard shortcuts](/luft/help/keyboard/).
+
+## Read the cone: how far can the price get?
+
+Nobody can tell you whether Bitcoin is higher in an hour. How *far* it is likely to move, up or down, can be estimated quite well, because calm hours follow calm
+hours and wild ones follow wild ones. The cone draws that estimate.
+
+<Marked name="luft-cone" alt="A five-minute chart of Bitcoin in Luft with the forecast cone in three shades to the right of the last candle" />
+
+It has three shades. Ordinary noise leaves the darkest one every second time, the middle one 1 time in 4, and the lightest 1 time in 10. So when the price touches the edge of the
+light part, that is worth noticing. When it wanders around inside the dark part, nothing has happened yet, however exciting the candles look.
+
+Move the pointer over the chart, and the line under the prices says how often noise gets that far. This one number answers a question that costs
+many traders money: is my stop at a place that the market visits by accident?
+
+A wide cone asks for a wider stop and a smaller size. More about it: [How to read the cone](/luft/help/forecast/). How often the forecast was right is on the
+[Scorecard](/luft/help/scorecard/), where every one of them is written down before its outcome.
+
+## Set your limits before the first trade
+
+Open **Rules** and do this while no trade is open. It takes two minutes, and it is the part of the program that saves the most money.
+
+<Marked name="luft-rules" alt="The page Rules of Luft with three numbered parts: one trade, the day and the account" items={[
+  '<b>One trade.</b> The most it may lose, and how likely noise may be to take the stop.',
+  '<b>The day.</b> The loss at which you stop, the number of trades, and a pause after losses in a row.',
+  '<b>The account.</b> The balance and the kind of drawdown it is judged by.',
+]} />
+
+A common choice is to risk 0.5% of the account on a trade and to stop for the day after three full losses. With $50,000 that is $250 and $750, the numbers in the picture. Then
+three bad trades cost 1.5% of the account. After ten such days in a row 86% of it would still be there.
+
+**If you trade for a prop firm,** the account has a second set of limits, and the drawdown is the one that ends most evaluations. Its three kinds behave very differently:
+
+| Drawdown | What moves the limit |
+|---|---|
+| From the starting balance | Nothing. It stays where it was on the first day |
+| Trailing, end of day | The best balance at the end of a day |
+| Trailing, open profit | Every new high, even while the trade is still open |
+
+The last kind punishes a trade that was $800 ahead and closes with $100, because the limit has already moved up. Choose yours in Luft, pick the template of your firm or type the numbers from your
+contract, and every plan is checked against them. The details are in [Pass an evaluation at a prop firm](/luft/help/prop-firm-evaluation/), and the arithmetic is in our post on [trailing drawdown](/blog/apex-topstep-trailing-drawdown/).
+
+## How to calculate position size from the stop loss
+
+The size of a position follows from two decisions: how much you can lose, and where you are wrong. Take the money, subtract the costs, and divide by the distance to the stop:
+
+> **Size** = (most you can lose − costs) ÷ distance from entry to stop
+
+In the picture the trader may lose $250. The entry is near 48,389 and the stop at 47,878.8, so the distance is about $510. The costs are $23. That is (250 − 23) ÷ 510, about 0.44 BTC. Luft takes the exact prices, rounds down and writes 0.444.
+
+<Marked name="luft-ticket" alt="The order in Luft with seven numbered parts: side, most you can lose, time in the trade, stop and target, checks, size and costs, button" items={[
+  '<b>Buy or sell short.</b> Below it, <b>Market</b> gets you in at once and <b>Limit</b> waits for your price.',
+  '<b>Most you can lose,</b> all costs included. This is the only sum you have to know.',
+  '<b>Time in the trade.</b> How long does the idea need? The stop and the target follow from it.',
+  '<b>Stop and target.</b> Both also stand on the chart as lines you can drag.',
+  '<b>Checks.</b> The plan is compared with your rules. Yellow warns, red breaks one of them.',
+  '<b>The result of the arithmetic:</b> size, loss at the stop, gain at the target, costs, and the odds that noise reaches either line.',
+  '<b>The button</b> says exactly what it does.',
+]} />
+
+Luft does this for you and adds what a calculator leaves out: fees on both sides, slippage, funding, and the fact that a stop is usually filled a little worse than its price. If you already
+have a trade open, its stop counts too, so that several positions together stay within the limit of the day.
+
+You can also go the other way. Type a size of your own, and the loss at the stop changes with it. The number to look at stays the same.
+
+## Where to put the stop loss so that noise does not take it
+
+A stop belongs where the idea is wrong. If that place is also one the price visits by accident, you will be right and lose money anyway.
+
+Under the stop there are two buttons. **Wide** puts it where noise gets 1 time in 10 within your holding time, **Tight** where it gets 1 time in 4. Both move with the market: after a quiet night they stand
+close, on a busy afternoon far away. A fixed distance, or a fixed multiple of ATR, cannot do that. In our test a stop of 2 ATR was hit by noise in [9 of 100 trades held for three candles and in 65 of 100 held for
+48](/blog/atr-stop-loss-multiplier/).
+
+The holding time matters more than most people expect. Here is the same $250 on Bitcoin, minutes apart, with the stop on **Wide**:
+
+| Time in the trade | Distance of the stop | Size | Costs | Costs of your $250 |
+|---|---|---|---|---|
+| 5 minutes | $152 | 1.228 BTC | $63.41 | 25% |
+| 15 minutes | $261 | 0.800 BTC | $41.30 | 17% |
+| 1 hour | $537 | 0.424 BTC | $22.02 | 9% |
+| 4 hours | $989 | 0.240 BTC | $12.46 | 5% |
+| 1 day | $2,499 | 0.097 BTC | $5.69 | 2% |
+
+Read the last column twice. The five-minute trader pays a quarter of the money at risk before anything has happened, and has to be right far more often to make up for it. With the tight stop it is worse: there Luft warns that
+fees and slippage take 53% of the distance to the stop. Nothing about the idea is different. It only has less room to pay for itself.
+
+## What leverage changes, and what it does not
+
+Press **Compare** in the box above the button. Luft shows the same position with a deposit of a tenth, a twenty-fifth, a fiftieth or a hundredth of it.
+
+<Marked name="luft-leverage" alt="The same position in Luft with 25x leverage: deposit, liquidation price, and a calendar of the last year with 56 red days" items={[
+  '<b>The leverage.</b> The position stays the same. Only your deposit shrinks.',
+  '<b>Deposit, liquidation price,</b> and the move that takes the deposit: 3.5% with 25x.',
+  '<b>The last year,</b> one square for a day. On the red ones a long position that began with the day would have been closed by force.',
+]} />
+
+With 25x there were 56 such days in a year, more than one a week. Your stop is supposed to act before that. It does so as long as the price moves through it and does not jump over it. So use leverage to keep less money
+at the exchange, and let the stop decide the size. Whoever does it the other way round, and picks 25x because it fits the deposit, has let the exchange choose the size.
+
+## While the trade is open, three buttons are enough
+
+Press the button, and a card takes the place of the order.
+
+<Marked name="luft-running" alt="An open practice trade in Luft: entry, stop and target on the chart, the card of the trade, and the list of positions" phone={[2]} items={[
+  '<b>Entry, stop and target</b> as lines on the chart. You can drag the stop.',
+  '<b>The trade.</b> The result in money and in R, the odds of the stop now and at the entry, and the buttons.',
+  '<b>Positions,</b> with the time that is left.',
+]} />
+
+**R** is the money you agreed to lose. A trade that stands at −0.25 R has used a quarter of it. Counting in R makes a trade on gold and one on Bitcoin comparable, and it keeps your eyes off the dollars.
+
+- **Close** ends the trade now.
+- **Close half** takes half of it off and leaves the rest running.
+- **Stop to break-even** moves the stop to where all costs are covered. The card says from which profit on that is possible, in the picture from about $35.
+
+The odds are the interesting part. The trade in the picture was opened with a 10% chance that noise reaches the stop, and stands at 16%. That is a normal course of events and no reason to act. Luft speaks up when something
+really changes: when the odds jump, when a release is due, or when the prices stop coming in.
+
+Leave the screen if you like. [Your phone](/luft/help/phone/) can tell you when the trade closes.
+
+## What a trading journal should tell you
+
+Most journals are lists of wins and losses. The useful question is *why* the money came or went, and Luft answers it without being asked. Every finished trade goes into the **Black box**.
+
+<Marked name="luft-trade" alt="A finished trade in the Black box of Luft: the path of the price, the parts of the result, and the same entry with other exits" items={[
+  '<b>The path of the price</b> between entry, stop and target. The part you were in is coloured, and the recording goes on after your exit.',
+  '<b>What the result is made of.</b> The idea earned $26.88, fees took $11.58, and $15.27 were left.',
+  '<b>The same entry, traded differently.</b> What a wider stop would have brought, or no target.',
+]} />
+
+One trade proves little. The sum of all of them says more:
+
+<Marked name="luft-money" alt="Where the money went in Luft: ideas before cost, fees, and the card Skill or luck" items={[
+  '<b>Ideas, before any cost:</b> +$855.43. The entries were right on balance.',
+  '<b>Fees:</b> −$738.79. That is 86 cents of every dollar the ideas made.',
+  '<b>Skill or luck.</b> The average trade in R, and the range in which the true average probably lies.',
+]} />
+
+This is the most common result of short-term trading, and a plain list of wins and losses hides it. The remedy is written in the table of holding times above: hold longer, or trade less often.
+
+Two habits make the journal better:
+
+1. **Tag the trade in its first minutes.** "By plan", "revenge", "news". A tag that you add when you know the result only explains the result. Luft notes when you put it and compares only the early ones.
+2. **Write one sentence.** The card is under the open trade. What did you see, and what would prove you wrong?
+
+After 20 trades the table **Patterns, or luck?** compares them by market, side, weekday, time of day and tag. Its last column says how often chance alone produces a group that striking. On the account in our pictures Tuesday looked bad, with an
+average of −0.25 R against +0.04 R on the other days. Chance does that in 88 of 100 cases, so there is no reason to give up Tuesdays.
+
+Then comes the uncomfortable card. Before every trade Luft writes down what it says to it: go, no, or a smaller size. **If you had listened to Luft** counts [what listening would have been worth](/luft/help/listening-to-luft/).
+
+## Is it skill or luck? Meet a thousand copies of yourself
+
+You are in profit. Would anybody be who had traded as often, as large and in the same direction? The page **Twins** makes a thousand copies of you. They take your trades with the same markets, sizes and holding times, on days drawn at random.
+
+Press **An invented trader** first. For each of its 138 trades a coin decided whether to buy or to sell $10,000 of Bitcoin, at the real prices of the last three months.
+
+<Marked name="luft-twins" alt="A thousand twins in Luft drawn as dots by their result; the coin with +$923 stands in the middle of them, 210 did as well or better" />
+
+The coin ended with a profit of $923 after fees. That is a result people show to their friends, and 210 of 1,000 twins did at least as well. To speak of skill, Luft wants fewer than 20.
+
+For your own answer you need 50 finished trades on at least ten days. They can come from the practice account, from [your account at Binance](/luft/help/connect-binance/) or [in NinjaTrader 8](/luft/help/connect-ninjatrader/), or
+[from a file](/luft/help/twins/). Take all of them, the bad months too.
+
+## How to backtest a strategy without fooling yourself
+
+If you try enough variations of a rule, one of them will have a beautiful past. The **Lab** is built around that problem.
+
+**1. Say it in words.** "Buy when RSI(2) falls below 10 and the close is above the average of 200 candles." Press **Read it**, and the sentence becomes blocks you can press and change. A word that Luft did not understand is named, so you always know what is being
+tested.
+
+<Marked name="luft-blocks" alt="A strategy in the Lab of Luft as blocks: candles and direction, conditions to buy, ways to get out, three stages" items={[
+  '<b>Candles, direction, markets.</b>',
+  '<b>Buy when.</b> Every block is a condition. <b>+ and…</b> adds one.',
+  '<b>Get out.</b> The stop, the target, and the most candles a trade may last.',
+  '<b>Three stages.</b> The open part, the sealed part, practice.',
+]} />
+
+**2. Test it on the open part.** The older part of the history is for trying things out. The result comes after fees and slippage, and right beside it stands what luck would have made of the same rule.
+
+<Marked name="luft-test" alt="The result of a test in Luft: verdict, average trade, number of trades, costs, and the comparison with 300 copies at other times" items={[
+  '<b>The verdict</b> in one line. Here: better than luck in the open part, a reason to go on and not yet a proof.',
+  '<b>The numbers.</b> 385 trades, on average +0.10 R after costs, 4 losses in a row at worst.',
+  '<b>Could that be luck?</b> The same signals were moved to other times, 300 times over. None of the copies did as well.',
+]} />
+
+**3. Ask the sealed part one question.** A later part of the history is locked. When you are ready, it answers yes or no and shows nothing else, so the next version cannot be fitted to it. Every question raises the bar for the next one.
+
+**4. Let it practise.** The rules are frozen and every signal is written down before anyone can know how it ends. The first verdict comes after 30 finished signals.
+
+How hard is it to pass? We sent 32 famous setups through a similar exam, from the golden cross to the turn of the month, on eight markets. That made 1,234 tests. In the older half of the history 17 looked good. In the newer half none of them held up. The whole table is in
+[32 famous trading setups on trial](/luft/tested-setups/), and in the program under **Evidence**.
+
+## Check a strategy before you pay for it
+
+The page **Detector** does the same for strategies of other people. Export the list of trades from TradingView and drop it in, or type the name of a public Telegram channel.
+
+<Marked name="luft-detector" alt="The Detector of Luft on a strategy from TradingView: verdict, what is left of the profit, what else was found, comparison with luck" items={[
+  '<b>The verdict</b> in one sentence. This strategy filled its orders at Heikin Ashi prices, averages nobody could trade at.',
+  '<b>What is left.</b> The list claims $51,057. With real prices, fees and slippage it is a loss of $7,307.',
+  '<b>What else was found.</b> Here the script had rewritten its past: 45 old trades were gone from the newer export.',
+  '<b>Is it luck?</b> The same trades on random other days, a thousand times.',
+]} />
+
+It looks for prices nobody traded, missing costs, scripts that know the future, trades that vanish from the past and signals posted when the price had already left. Why such lists look so good in the first place is the subject of our post on [TradingView backtests](/blog/is-tradingview-backtest-accurate/).
+
+## A routine that takes ten minutes a day
+
+| When | What to do | Where |
+|---|---|---|
+| Before the first trade | Look at the events of the day and the size of the expected move | Calendar, Outlook |
+| Before each trade | Money first, then time, then the stop. Read the coloured notes | Trade |
+| In the first minutes | One tag, one sentence | The card under the trade |
+| After the last trade | Open the worst trade, not the best one | Black box |
+| Once a week | What did the fees take? What did chance explain? | Black box |
+| After 50 trades | Ask how much of it was you | Twins |
+
+## Questions that come up
+
+### How much money do I need to start?
+
+None. Luft gives you a practice account with live prices. Set its balance under **Rules** to the sum you would really trade with, because a rule for $50,000 teaches little about an account of $2,000.
+
+### How many trades until I know whether I am any good?
+
+At least 50 for a first answer, and usually several hundred. A small advantage hides behind luck for a long time. **Twins** shows how many trades yours would need.
+
+### What risk per trade is sensible?
+
+Between 0.25% and 1% of the account is common. The better test is the day: multiply by the number of losses you expect on a bad one, and see whether you could take that sum calmly.
+
+### Can I use it with my own account?
+
+Yes. Luft reads an account at Binance or in NinjaTrader 8 and applies its warnings and its journal to your real trades. The orders themselves stay in your platform.
+
+### Where do I find the rest?
+
+In [Luft Help](/luft/help/). It has a page for each question and a search. [Luft](/luft/) has a tour of the program and the way to get it.

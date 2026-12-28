@@ -3,10 +3,10 @@ import type { Words } from './en';
 /** German. The reader is "Sie". Quotation marks are „…“, and a space stands before % and $. */
 const de: Words = {
   ui: {
-    skip: 'Zum Inhalt', main: 'Hauptmenü', menu: 'Menü', crumbs: 'Navigationspfad', language: 'Sprache', access: 'Zugang anfragen', motto: 'Klarheit über Menschen und Märkte.',
+    skip: 'Zum Inhalt', enlarge: 'Bild vergrößern', main: 'Hauptmenü', menu: 'Menü', crumbs: 'Navigationspfad', language: 'Sprache', access: 'Zugang anfragen', motto: 'Klarheit über Menschen und Märkte.',
     nav: [['/gotha/', 'Gotha'], ['/luft/', 'Luft'], ['/blog/', 'Blog'], ['/about/', 'Über uns']],
     foot: [
-      { label: 'Produkte', title: 'Produkte', links: [['/gotha/', 'Gotha'], ['/gotha/demo/', 'Demo von Gotha'], ['/gotha/sources/', 'Register nach Ländern'], ['/luft/', 'Luft'], ['/luft/tested-setups/', '32 Setups im Test'], ['/releases/', 'Versionen']] },
+      { label: 'Produkte', title: 'Produkte', links: [['/gotha/', 'Gotha'], ['/gotha/demo/', 'Demo von Gotha'], ['/gotha/sources/', 'Register nach Ländern'], ['/luft/', 'Luft'], ['/luft/tested-setups/', '32 Setups im Test'], ['/luft/help/', 'Hilfe zu Luft (englisch)'], ['/gotha/help/', 'Hilfe zu Gotha (englisch)'], ['/releases/', 'Versionen']] },
       { label: 'Forschung', title: 'Forschung', links: [['/blog/', 'Blog'], ['/calendar/', 'Wirtschaftskalender 2027'], ['/research-standards/', 'Forschungs\u00adstandards'], ['/feed.xml', 'RSS-Feed']] },
       { label: 'Unternehmen', title: 'Unternehmen', links: [['/about/', 'Über uns'], ['/contact/', 'Kontakt'], ['/press/', 'Presse'], ['https://github.com/korolevalab', 'GitHub']] },
       { label: 'Vertrauen und Rechtliches', title: 'Vertrauen', links: [['/security/', 'Sicherheit'], ['/responsible-use/', 'Verantwortungs\u00advoller Einsatz'], ['/privacy/', 'Datenschutz'], ['/terms/', 'Nutzungs\u00adbedingungen'], ['/risk-disclosure/', 'Risikohinweis'], ['/accessibility/', 'Barrierefreiheit']] },
@@ -151,6 +151,7 @@ const de: Words = {
       ['Konten und E-Mails', 'Ein Benutzername geht an die Websites, die danach gefragt werden. Eine E-Mail verlässt Ihren Computer nicht und wird nicht gespeichert; gefragt wird nur der DNS-Dienst von Google, nach den Domains des Absenders und der Signaturen.'],
       ['Neueste Version', '0.4.0 vom 28. Dezember 2026. <a href="/releases/#gotha-0.4.0">Was neu ist</a>.'],
     ],
+    guide: { title: 'So nutzen Sie Gotha', text: 'Eine Recherche vom ersten Namen bis zum Bericht: Namensvettern, Benutzernamen, ein verdächtiger Brief, ein Foto ohne Ort.', go: 'Anleitung lesen', help: 'Hilfe zu Gotha', helpText: 'Eine Seite für jede Frage und eine Suche: Prüfungen, Belege, Verbindungen, gespeicherte Seiten, Fälle, Berichte. Auf Englisch.', helpGo: 'Hilfe öffnen' },
     ask: 'Welchen Namen würden Sie zuerst eingeben?', demo: 'Zur Demo',
   },
   tour: {
@@ -355,6 +356,7 @@ const de: Words = {
       ['Neueste Version', '0.3.0 vom 27. Dezember 2026. <a href="/releases/#luft-0.3.0">Was neu ist</a>.'],
       ['Keine Beratung', 'Eine Prognose kann falsch sein, und vergangene Stunden versprechen nichts über künftige. Nichts hier ist eine Empfehlung zum Kauf oder Verkauf.'],
     ],
+    guide: { title: 'So nutzen Sie Luft', text: 'Ein Trade vom ersten Blick auf den Chart bis zum Urteil, mit jedem Teil des Bildschirms erklärt.', go: 'Anleitung lesen', help: 'Hilfe zu Luft', helpText: 'Eine Seite für jede Frage und eine Suche: die Prognose, die Order, die Regeln der Prop-Firmen, das Journal, das Labor. Auf Englisch.', helpGo: 'Hilfe öffnen' },
     ask: 'Woran scheitert es meistens?', demo: 'Noch eine Stunde',
   },
   trade: {
@@ -489,7 +491,7 @@ const de: Words = {
   blog: {
     title: 'Blog zu Due Diligence und Trading-Risiko · Koroleva Lab', h1: 'Notizen aus dem Labor',
     lead: 'Was wir in öffentlichen Registern, im Marktrisiko und in allzu schönen Trading-Strategien finden, mit den Quellen und den Rechnungen.',
-    topics: { 'Due diligence': 'Due Diligence', 'Trading risk': 'Risiko im Trading', 'Testing strategies': 'Strategien im Test' },
+    topics: { 'Due diligence': 'Due Diligence', 'Trading risk': 'Risiko im Trading', 'Testing strategies': 'Strategien im Test', Guides: 'Anleitungen' },
     rss: 'Neue Beiträge erscheinen auch im <a class="more" href="/feed.xml">RSS-Feed</a>.',
     feed: 'Blog von Koroleva Lab', feedText: 'Beiträge über Due Diligence, Marktrisiko und das Testen von Trading-Strategien.',
     updated: 'Aktualisiert am {date}', minutes: '{n} Minuten Lesezeit', onPage: 'Auf dieser Seite', more: 'Weitere Beiträge', sources: 'Quellen',

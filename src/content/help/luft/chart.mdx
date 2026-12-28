@@ -1,0 +1,51 @@
+---
+title: "Move, zoom and arrange the chart"
+search: "Move, zoom, arrange the chart"
+description: "Move through time, change the timeframe and the type of candles, show two or four charts, read the marks on them."
+group: "Read the chart"
+order: 1
+updated: "2026-12-28"
+words: "timeframe candles heikin ashi layout multi chart zoom scroll log scale"
+related: [drawing, indicators, keyboard]
+---
+import Marked from '../../../components/Marked.astro';
+
+## Move and zoom
+
+| To do this | Do that |
+|---|---|
+| Move through time | Drag the chart, or <kbd>←</kbd> and <kbd>→</kbd> (with <kbd>Shift</kbd> faster) |
+| Zoom | Mouse wheel, pinch, or <kbd>+</kbd> and <kbd>-</kbd> |
+| Stretch the prices | Drag the price axis up or down; double-click it to fit again |
+| Stretch the time | Drag the time axis; double-click it to return to the newest candle |
+| Make a pane taller | Drag the line above it |
+| Go back to now | <kbd>Home</kbd>, or the round button in the corner |
+| Set an alert, a line or a stop | Right-click the chart at that price |
+
+Older candles load by themselves when you scroll to the left, up to 40,000 on one chart.
+
+## Change the timeframe
+
+Click one in the toolbar, or type <kbd>5</kbd>, <kbd>15</kbd>, <kbd>60</kbd>, <kbd>4h</kbd>, <kbd>d</kbd> or <kbd>w</kbd>.
+
+## Candles, bars, line
+
+The menu **Candles** in the toolbar has candles, bars, line, area and Heikin-Ashi. Heikin-Ashi candles are averages, so their closes are not prices at which anyone traded. The logarithmic price axis is in the same menu.
+
+## The newest price
+
+The dotted line shows where the price is now. On live markets the tag also counts down to the end of the candle, up to four hours a candle.
+
+## Several charts
+
+**Layout** shows two or four at once. The frame marks the active one, and the toolbar, the right side and the keyboard act on it. New charts open on the same market with other timeframes. You can save a layout under a name; drawings belong to the market and are not part of it.
+
+<Marked name="luft-layouts" alt="Two charts of Bitcoin side by side in Luft, one hour and four hours" />
+
+## Marks on the chart
+
+Triangles alone are past cases of a setup, see [Ideas and evidence](/luft/help/ideas/). A diamond at the bottom is a release or decision, such as inflation figures or the Fed. A triangle and a dot joined by a dotted line are one of your finished trades. Point at them to read the details.
+
+## The strip over the chart
+
+It has the numbers for the next trade: the price, the change, the high and the low of the last 24 hours, the range to expect, what longs and shorts pay each other (funding), and the next event. The five small steps go from a calm day to a very busy one. Click the name to change the market.
