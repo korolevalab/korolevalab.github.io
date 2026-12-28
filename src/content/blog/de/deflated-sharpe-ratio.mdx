@@ -116,7 +116,7 @@ der Suche, SR₀, beträgt {f.point(d.example.sr0)} pro Tag oder annualisiert {f
 Dieselbe Strategie mit demselben Track Record nimmt die Hürde von 95&nbsp;%, solange die Suche klein ist, und scheitert, sobald sie groß wird. Die Grafik
 zeigt, wie sich die Deflated Sharpe Ratio verändert, wenn die Zahl der Versuche wächst und alles andere gleich bleibt.
 
-<Figure title="Derselbe Backtest, je länger gesucht wurde" sub={`Annualisierte SR ${f.point(d.example.sr)}, ${days(d.example.days)} Tageswerte, Schiefe ${d.example.skew}, Kurtosis ${d.example.kurt}, Varianz der SR aller Versuche ${f.point(d.example.variance)}`} svg={drawnCurve}>
+<Figure title="Derselbe Backtest bei immer größerer Suche" sub={`Annualisierte SR ${f.point(d.example.sr)}, ${days(d.example.days)} Tageswerte, Schiefe ${d.example.skew}, Kurtosis ${d.example.kurt}, Varianz der SR aller Versuche ${f.point(d.example.variance)}`} svg={drawnCurve}>
   Für diesen Beitrag aus den Formeln oben berechnet, mit den Werten aus dem Beispiel des Aufsatzes. Die gestrichelte Linie liegt bei 0,95.
 </Figure>
 
@@ -173,7 +173,7 @@ im Schnitt die Hälfte. Ein Auswahlverfahren, das etwas Echtes findet, drückt i
 
 ## Was die Deflated Sharpe Ratio nicht erkennt
 
-Die Deflated Sharpe Ratio korrigiert die Auswahl und die Abweichung der Renditen von der Normalverteilung. Sie erkennt keinen Look-ahead-Bias, keinen
+Die Deflated Sharpe Ratio korrigiert um den Effekt der Auswahl und der nicht normalverteilten Renditen. Sie erkennt keinen Look-ahead-Bias, keinen
 Survivorship-Bias im Anlageuniversum und keine vergessenen Handelskosten, und eine Strategie mit einem dieser Probleme ist gescheitert, bevor
 die Statistik beginnt.
 

@@ -130,7 +130,7 @@ Nenhum desses números diz que um stop longo ganha mais. Ele é atingido menos v
 ## Como isso foi medido
 
 O ATR(14) usa a suavização de Wilder, o padrão no TradingView. Um stop conta como atingido quando um candle encosta nele. Nos futuros, os gráficos diários
-começam em 2000, os de uma hora cobrem dois anos, e os de cinco minutos, dois meses, contados a partir de {f.date(nq.from)} no caso das horas do dia. Nas criptomoedas, na mesma ordem, são os preços desde 2019, cinco anos e seis meses. Os {d.charts} gráficos não são
+começam em 2000, os de uma hora cobrem dois anos, e os de cinco minutos, dois meses, contados a partir de {f.date(nq.from)} no caso das horas do dia. Nas criptomoedas, os gráficos diários começam em 2019, os de uma hora cobrem cinco anos, e os de cinco minutos, seis meses. Os {d.charts} gráficos não são
 independentes entre si, já que o NQ e o ES andam juntos e as mesmas semanas aparecem em vários tempos gráficos. Deixamos de fora {d.left_out} candles com um
 preço claramente errado.
 

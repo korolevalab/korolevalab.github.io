@@ -97,9 +97,9 @@ abertura e {f.n(half('NQ', '0:30')[5], 1)}% depois da meia-noite.
 
 - **Decisões do Fed, 14h.** Nos {d.NQ.hours.fed.days} dias de decisão de 2025 e 2026, a hora que começa às 14h teve {f.n(d.NQ.hours.fed.with / d.NQ.hours.fed.without, 1)} vezes a amplitude dos outros dias no NQ e {f.n(d.ES.hours.fed.with / d.ES.hours.fed.without, 1)} vezes no ES. As [datas de 2027](/pt-br/calendar/fomc-meeting-dates-2027/) já são conhecidas.
 - **Indicadores dos EUA, 8h30.** Os dados de inflação e de emprego saem uma hora antes da abertura. As [datas do CPI e do payroll](/pt-br/calendar/us-cpi-and-jobs-report-dates-2027/) dizem quais manhãs tratar de outro jeito.
-- **O fechamento, 15h30.** A última meia hora é a única parte da tarde que chega perto da manhã. Um stop de 40 pontos no NQ foi atingido em {half('NQ', '15:30')[2]} de cada 100 casos, com a mesma frequência que entre 11h30 e meio-dia.
+- **A última meia hora, a partir das 15h30.** É a única parte da tarde que chega perto da manhã. Um stop de 40 pontos no NQ foi atingido em {half('NQ', '15:30')[2]} de cada 100 casos, com a mesma frequência que entre 11h30 e meio-dia.
 
-O dia da semana importa muito menos do que a hora. O pregão regular do NQ foi mais amplo às quintas-feiras nos dois anos, com {f.point(d.NQ.hours.week[3][2])}% do
+O dia da semana importa muito menos do que a hora. O pregão regular do NQ foi mais amplo às quintas-feiras nos dois anos, com {f.n(d.NQ.hours.week[3][2], 2)}% do
 preço entre a máxima e a mínima nos últimos 12 meses. O dia mais estreito, a terça-feira, ainda teve {f.point(d.NQ.hours.week[1][2])}%, e um ano antes o mais estreito foi a segunda-feira.
 
 ## A abertura de Nova York no seu relógio

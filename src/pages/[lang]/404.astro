@@ -1,0 +1,8 @@
+---
+/** /es/404.html and its like: Cloudflare answers a wrong address with the nearest one. astro.config.mjs gives the file its name. */
+import Missing from '../../components/Missing.astro';
+import { LANGS } from '../../i18n';
+
+export const getStaticPaths = () => LANGS.filter((l) => l !== 'en').map((lang) => ({ params: { lang } }));
+---
+<Missing />

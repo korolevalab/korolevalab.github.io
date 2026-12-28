@@ -1,7 +1,7 @@
 ---
 title: "Datenschutz"
 description: "Was korolevalab.com und Koroleva Lab über Sie erfahren, wozu und wie lange, wer es noch sieht und wie Sie es berichtigen oder löschen lassen."
-lead: "Diese Website zeigt keine Werbung und lädt für Besucher aus der Europäischen Union, dem Vereinigten Königreich und der Schweiz kein Google Analytics. Gotha und Luft behalten Ihre Daten auf Ihrem eigenen Computer und melden uns nichts."
+lead: "Diese Website zeigt keine Werbung und lädt für Besucher aus dem Europäischen Wirtschaftsraum, dem Vereinigten Königreich und der Schweiz kein Google Analytics. Gotha und Luft behalten Ihre Daten auf Ihrem eigenen Computer und melden uns nichts."
 short: "Was wir über Sie erfahren, wozu, und wie Sie es löschen lassen."
 group: "Legal"
 order: 1
@@ -14,7 +14,7 @@ Verantwortlich für die hier beschriebenen personenbezogenen Daten ist Koroleva 
 
 ## Wenn Sie diese Website besuchen
 
-Die Seiten sind bei Cloudflare gespeichert und werden von dort ausgeliefert. Um Ihnen eine Seite zu senden, verarbeitet Cloudflare Ihre IP-Adresse, die aufgerufene Adresse und das, was Ihr Browser über sich selbst mitteilt. Lässt sich eine Seite nicht laden, kann Ihr Browser den Fehler an Cloudflare melden. Cloudflare teilt der Website außerdem mit, zu welchem Land die IP-Adresse gehört, und die Website öffnet sich in der Sprache dieses Landes, sofern es sie darin gibt. Gespeichert wird diese Auswahl nirgends.
+Die Seiten sind bei Cloudflare gespeichert und werden von dort ausgeliefert. Um Ihnen eine Seite zu senden, verarbeitet Cloudflare Ihre IP-Adresse, die aufgerufene Adresse und das, was Ihr Browser über sich selbst mitteilt. Lässt sich eine Seite nicht laden, kann Ihr Browser den Fehler an Cloudflare melden. Cloudflare teilt der Website außerdem mit, zu welchem Land die IP-Adresse gehört, und die Website öffnet sich in der Sprache dieses Landes, sofern es eine Fassung in dieser Sprache gibt. Gespeichert wird diese Auswahl nirgends.
 
 Cloudflare zählt außerdem mit Web Analytics die Besuche. Wir sehen, welche Seiten geöffnet wurden, von welcher Website und aus welchem Land, auf welcher Art von Gerät, mit welchem Browser und Betriebssystem und wie schnell sie geladen waren. Cloudflare erklärt, dafür [weder Cookies noch lokalen Speicher zu verwenden und keinen digitalen Fingerabdruck der Besucher zu erstellen](https://www.cloudflare.com/web-analytics/). Wer Sie sind, können wir daraus nicht erkennen.
 
@@ -38,7 +38,7 @@ Einträge, Berichte, Trades und Einstellungen sind Dateien auf Ihrem Computer. K
 
 Beide Programme fragen Daten bei anderen Diensten ab, wenn Sie sie nutzen. Diese Dienste erfahren Ihre IP-Adresse und wonach gefragt wurde:
 
-- **Gotha** befragt die Register, Suchdienste und öffentlichen Quellen, die für eine Suche nötig sind. Wenn Sie ein Sprachmodell verbinden, erhält dessen Anbieter die Texte, die es lesen soll. Sanktionslisten werden vollständig heruntergeladen und auf Ihrem Computer abgeglichen. Eine Telefonnummer oder E-Mail-Adresse, die Sie prüfen, geht nur dann an Verzeichnisse, wenn Sie den Knopf dafür drücken. Ein Benutzername geht an die Websites, die danach gefragt werden, und das Web Archive erfährt die Adresse eines Kontos, dessen frühere Fassungen Sie abfragen. Eine E-Mail, die Sie prüfen, bleibt auf Ihrem Computer und wird nicht gespeichert; der DNS-Dienst von Google erfährt die Domains des Absenders und der Signaturen.
+- **Gotha** befragt die Register, Suchdienste und öffentlichen Quellen, die für eine Suche nötig sind. Wenn Sie ein Sprachmodell verbinden, erhält dessen Anbieter die Texte, die es lesen soll. Sanktionslisten werden vollständig heruntergeladen und auf Ihrem Computer abgeglichen. Eine Telefonnummer oder E-Mail-Adresse, die Sie prüfen, geht nur dann an Verzeichnisse, wenn Sie den Knopf dafür drücken. Ein Benutzername geht an die Websites, die danach gefragt werden, und das Web Archive erfährt die Adresse eines Kontos, dessen frühere Fassungen Sie abfragen. Eine E-Mail, die Sie prüfen, verlässt Ihren Computer nicht und wird nicht gespeichert; der DNS-Dienst von Google erfährt die Domains des Absenders und der Signaturen.
 - **Der Browser-Knopf von Gotha** liest die geöffnete Seite, nur wenn Sie ihn drücken, und gibt sie an das Gotha auf demselben Computer. Er liest weder Ihren Verlauf noch Ihre anderen Tabs. Die Seite kann Ihren eigenen Namen oder Ihre Nachrichten zeigen: Sehen Sie sie an, bevor Sie sie weitergeben.
 - **Luft** fragt Binance und Yahoo nach Kursen. Wenn Sie einen öffentlichen Signalkanal prüfen lassen, öffnet es die Seite dieses Kanals. Wenn Sie die Assistenten einschalten, erhält Anthropic, was Sie zum Senden freigegeben haben, und Luft zeigt Ihnen den Text Wort für Wort. Wenn Sie ein Konto bei Binance verbinden, geht Ihr Schlüssel an Binance und an niemanden sonst.
 - **Meldungen auf Ihr Telefon** sind aus, bis Sie eines verbinden. Sie laufen über Telegram und einen eigenen Bot, und Telegram kann sie lesen. Die Meldungen von Gotha sagen, wie viele Funde es gibt und welcher Art, nie über wen. Die von Luft lassen Beträge, Kontonamen und Notizen weg, solange Sie es nicht anders wollen.

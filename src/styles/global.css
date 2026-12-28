@@ -14,6 +14,7 @@ body { margin: 0; background: #fff; color: var(--text); font: 17px/1.6 Manrope, 
 .wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
 a { color: inherit; text-decoration: none; }
 h1, h2, h3 { color: var(--ink); text-wrap: balance; }
+p, dd, li, figcaption { text-wrap: pretty; }
 h1 { margin: 0; font: 600 clamp(34px, 4.3vw, 58px)/1.08 Manrope, sans-serif; letter-spacing: -.035em; }
 h2 { margin: 0; font: 600 clamp(26px, 2.7vw, 36px)/1.18 Manrope, sans-serif; letter-spacing: -.028em; }
 h3 { margin: 0; font: 600 19px/1.35 Manrope, sans-serif; letter-spacing: -.015em; }
@@ -142,6 +143,7 @@ table.tbl.fit td:first-child, table.tbl.md td:first-child { white-space: nowrap;
 table.tbl.md th { white-space: normal; }
 table.tbl tbody th small { display: block; margin-top: 2px; font-weight: 400; font-size: 14.5px; color: var(--muted); }
 table.tbl .near { font-weight: 700; color: var(--violet); }
+table.five .short { display: none; }
 table.tbl .up { color: var(--ink); }
 table.tbl .down { color: var(--muted); }
 
@@ -206,8 +208,7 @@ table.tbl .down { color: var(--muted); }
 .tile { display: grid; place-items: center; height: 200px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
 .tile.dark { border-color: var(--plum); background: var(--plum); }
 .tiles.wide img { display: block; width: 100%; height: auto; aspect-ratio: 1.6; object-fit: cover; object-position: top left; border-radius: 10px; }
-.tiles figcaption { display: flex; justify-content: space-between; gap: 16px; margin-top: 12px; font-size: 15.5px; color: var(--ink); }
-.tiles figcaption { flex-wrap: wrap; row-gap: 0; }
+.tiles figcaption { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; font-size: 15.5px; color: var(--ink); }
 .tiles figcaption span { white-space: nowrap; }
 .tiles figcaption a + a { margin-left: 8px; }
 .swatches { display: flex; flex-wrap: wrap; gap: 14px 36px; margin-top: 24px; }
@@ -291,8 +292,21 @@ table.tbl .down { color: var(--muted); }
   .ask .wrap { grid-template-columns: 1fr; gap: 26px; padding-top: 48px; padding-bottom: 48px; }
   .ask .btn { justify-self: start; }
   .prose { font-size: 17px; padding-top: 40px; }
+  .cols { padding-bottom: 72px; }
   .prose .key { grid-template-columns: 1fr; gap: 18px; }
   .prose figure .frame { padding: 16px 12px 10px; }
+  /* A drawing shrinks to half its size on a phone, its words do not. */
+  .prose figure svg { overflow: visible; }
+  .prose figure svg[viewBox^="0 0 560"] { width: calc(100% - 8px); margin-left: 8px; }
+  .prose figure svg[viewBox^="0 0 560"] text { font-size: 17px; }
+  .prose figure svg[viewBox^="0 0 760"] { margin-bottom: 12px; }
+  .prose figure svg[viewBox^="0 0 760"] text { font-size: 23px; }
+  .prose figure svg[viewBox^="0 0 760"] :is(text[x="620.0"], text[x="357.7"]) { font-size: 19.5px; }
+  .prose figure svg[viewBox^="0 0 560"] text[x="213.6"][y="154.9"] { transform: translateX(-26px); }
+  .prose figure svg text[transform] { display: none; }
+  .prose figure svg text[y="329.0"] { transform: translateY(9px); }
+  .prose figure svg text[y="354.0"] { transform: translateY(18px); }
+  .prose figure svg :is(circle[cy="30"], text[x="188.4"]) { transform: translateX(34px); }
   .plain { padding: 44px 0 72px; }
   .request { padding-top: 36px; }
   .foot .wrap { grid-template-columns: 1fr 1fr; gap: 36px 24px; padding-top: 56px; }
@@ -308,6 +322,7 @@ table.tbl .down { color: var(--muted); }
   table.tbl th, table.tbl td, table.tbl tbody th { padding-right: 12px; }
   table.tbl .n { padding-left: 8px; padding-right: 0; }
   table.tbl th.n { white-space: normal; }
+  table.tbl.md thead th { font-size: 13.5px; line-height: 1.35; }
   /* A name with five figures: the name gets a line of its own. */
   table.five, table.five thead, table.five tbody { display: block; }
   table.five tr { display: grid; grid-template-columns: repeat(5, 1fr); border-bottom: 1px solid var(--line); }
@@ -315,6 +330,8 @@ table.tbl .down { color: var(--muted); }
   table.five tr > * { border: 0 !important; }
   table.five tr > :first-child { grid-column: 1 / -1; padding-bottom: 0; }
   table.five .n { padding-left: 0; text-align: left; }
+  table.five .long { display: none; }
+  table.five .short { display: inline; }
   /* Texts only: every row becomes a short paragraph. */
   table.stack, table.stack tbody, table.stack tr, table.stack tbody th, table.stack td { display: block; }
   table.stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -531,10 +548,24 @@ button.btn { cursor: pointer; font-family: inherit; }
   .grid3 { grid-template-columns: minmax(0, 1fr); gap: 26px; }
 }
 /* Words of the other languages are longer than Ask, Dig, Connect, Suspect and Prove. */
-html:not([lang="en"]) .cols aside { overflow-wrap: anywhere; hyphens: auto; }
+html:not([lang="en"]) .cols aside { overflow-wrap: anywhere; hyphens: auto; hyphenate-limit-chars: 14 6 6; -webkit-hyphenate-limit-before: 6; -webkit-hyphenate-limit-after: 6; }
 @media (min-width: 1001px) and (max-width: 1240px) { html:not([lang="en"]) .cols { grid-template-columns: minmax(0, 1fr) 220px; gap: 56px; } }
-@media (max-width: 760px) { html:not([lang="en"]) .tbl :is(td, th) { hyphens: auto; overflow-wrap: break-word; } }
-@media (max-width: 400px) { html:not([lang="en"]) .tbl :is(td, th):not(.n) { padding-right: 9px; } }
+@media (max-width: 760px) { html:not([lang="en"]) .tbl :is(td, th) { hyphens: auto; hyphenate-limit-chars: 10 4 4; -webkit-hyphenate-limit-before: 4; -webkit-hyphenate-limit-after: 4; overflow-wrap: break-word; } }
+@media (max-width: 430px) {
+  table.tbl { font-size: 14.5px; }
+  table.tbl thead th { font-size: 13px; line-height: 1.35; }
+  table.tbl :is(td, th):not(.n), table.tbl tbody th { padding-right: 8px; }
+  table.tbl .n { padding-left: 6px; }
+}
+/* Six columns side by side on a phone. */
+@media (max-width: 430px) {
+  table.tbl:has(thead th:nth-child(6)) { font-size: 13px; }
+  table.tbl:has(thead th:nth-child(6)) thead th { font-size: 11.5px; }
+  table.tbl:has(thead th:nth-child(6)) .n { padding-left: 4px; }
+  table.tbl:has(thead th:nth-child(6)) .n:nth-child(3) { padding-left: 9px; }
+  table.tbl:has(thead th:nth-child(6)) :is(td, th):not(.n) { padding-right: 4px; }
+}
+@media (max-width: 375px) { table.tbl { font-size: 13.5px; } table.tbl thead th { font-size: 12.5px; } }
 @media (max-width: 400px) { html:not([lang="en"]) h1 { overflow-wrap: anywhere; hyphens: auto; hyphenate-limit-chars: 12 5 5; } }
 @media (min-width: 761px) and (max-width: 840px) { html:not([lang="en"]) .tour .steps button { padding-inline: 7px; } }
 @media (max-width: 400px) { html:not([lang="en"]) .tour .steps button { padding-inline: 4px; font-size: 13.5px; } html:not([lang="en"]) .tour .steps button::after { left: 4px; right: 4px; } }

@@ -17,7 +17,7 @@ import d from '../../generated/backtest.json';
 {/* Every number computed for this post comes from python/backtest.py. */}
 
 export const big = (x) => x.toLocaleString('en');
-export const signed = (x) => `${x < 0 ? '−' : '+'}${Math.abs(x)}`;
+export const signed = (x) => `${x < 0 ? '−' : '+'}${Math.abs(x).toFixed(1)}`;
 export const at = (m, minutes) => { const x = d.coin[m].by.find((b) => b.minutes === minutes); return x ? signed(x.mean) : ''; };
 export const nq = d.coin.NQ;
 export const hour = nq.by[0].mean;

@@ -10,6 +10,10 @@ export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const t = words[lang].sources;
 const w = (text: string) => term(lang, text), name = (text: string) => t.words[text] ?? text;
+// The file has the countries in English order. The world comes first, the parts of a country stay together.
+const country = (x: { place: string }) => w(x.place).split(',')[0];
+const [world, ...countries] = data.registries;
+const registries = lang === 'en' ? data.registries : [world, ...countries.toSorted((a, b) => country(a).localeCompare(country(b), lang))];
 ---
 <Base title={t.title} card="gotha" description={t.description}
   ld={[breadcrumbs([['Gotha', '/gotha/'], [t.crumb, '/gotha/sources/']], lang)]}>
@@ -18,7 +22,7 @@ const w = (text: string) => term(lang, text), name = (text: string) => t.words[t
     <h2>{t.registries}</h2>
     <p style="max-width:800px" set:html={rich(lang, t.registriesText)} />
     <div class="tablewrap"><table class="tbl stack"><thead><tr>{t.registriesHead.map((x) => <th>{x}</th>)}</tr></thead>
-      <tbody>{data.registries.map((x) => <tr><th scope="row">{w(x.place)}</th><td><a href={x.url}>{name(x.name)}</a></td><td>{w(x.gives)}</td><td data-label={t.registriesHead[3]}>{w(x.by)}</td></tr>)}</tbody></table></div>
+      <tbody>{registries.map((x) => <tr><th scope="row">{w(x.place)}</th><td><a href={x.url}>{name(x.name)}</a></td><td>{w(x.gives)}</td><td data-label={t.registriesHead[3]}>{w(x.by)}</td></tr>)}</tbody></table></div>
     <h2>{t.closed}</h2>
     <p style="max-width:800px" set:html={rich(lang, t.closedText)} />
     <h2>{t.sanctions}</h2>

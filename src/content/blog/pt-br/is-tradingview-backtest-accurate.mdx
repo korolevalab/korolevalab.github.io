@@ -19,7 +19,7 @@ import d from '../../../generated/backtest.json';
 
 export const f = formats('pt-br');
 export const big = (x) => f.n(x);
-export const signed = f.signed;
+export const signed = (x) => `${x < 0 ? '−' : '+'}${f.n(Math.abs(x), 1)}`;
 export const at = (m, minutes) => { const x = d.coin[m].by.find((b) => b.minutes === minutes); return x ? signed(x.mean) : ''; };
 export const nq = d.coin.NQ;
 export const hour = nq.by[0].mean;
@@ -34,7 +34,7 @@ candles Heikin Ashi obtém resultados que ninguém poderia ter tido.
 Refizemos as regras descritas na documentação do TradingView e as confrontamos com preços mais detalhados.
 
 <Key items={[
-  [`${signed(hour)}`, `pontos de NQ por operação para um cara ou coroa com trailing stop, em candles de uma hora e com as regras padrão`],
+  [`${signed(hour)}`, `pontos de NQ por operação para quem decide no cara ou coroa, com trailing stop, em candles de uma hora e com as regras padrão`],
   [`${hourly[0].right}%`, `das vezes em que stop e alvo estavam no mesmo candle de uma hora, o testador apontou a saída certa`],
   [`${d.vanish.high.futures[1]}%`, 'dos rompimentos vistos durante um candle de uma hora no NQ e no ES tinham sumido no fechamento'],
 ]} />
@@ -47,7 +47,7 @@ o preço anda em linha reta, e todo preço no caminho conta como negociado.
 
 Para uma entrada na abertura, isso não muda nada. Para stops, alvos e trailing stops, decide o resultado.
 
-## Um cara ou coroa que dá lucro
+## Cara ou coroa que dá lucro
 
 A cada hora cheia, compramos e vendemos um contrato de NQ e demos às duas operações um trailing stop de {nq.distance} pontos. A média das duas é o que
 consegue quem joga uma moeda. Antes dos custos isso é zero, então tudo o que o teste mostra acima de zero é erro do próprio teste.

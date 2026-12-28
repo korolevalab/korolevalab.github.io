@@ -24,7 +24,7 @@ Estos límites forman parte de su código, y unas pruebas automáticas los verif
 - **Rostros.** Gotha nunca los compara.
 - **Puertas cerradas.** No entra en cuentas ajenas ni esquiva una negativa.
 
-En Gotha, una acusación sigue siendo una acusación y lleva el nombre de quien la hace. Un número de teléfono o un buzón privado necesitan la confirmación de usted antes de guardarse.
+En Gotha, una acusación sigue siendo una acusación y lleva el nombre de quien la hace. Un número de teléfono o un buzón privado necesitan que usted los confirme antes de guardarse.
 
 ## Para qué no puede usarlo nadie
 
@@ -45,7 +45,7 @@ Quien guarda fichas sobre personas responde de ellas. Si a usted se le aplica el
 3. **Compruebe antes de actuar.** Dos personas pueden compartir un nombre, y una fuente puede equivocarse. Abra la fuente y dé a la persona la oportunidad de responder antes de tomar una decisión en su contra.
 4. **Atienda las solicitudes.** Las personas pueden preguntar qué guarda usted sobre ellas y pedir que se rectifique o se suprima.
 5. **Borre.** Elimine las fichas cuando termine su finalidad. Acuérdese de las copias de seguridad y de los informes que haya exportado.
-6. **Protéjalas.** Cifre el disco, bloquee la computadora y no pase una ficha a quien no la necesita.
+6. **Protéjalas.** Cifre el disco, bloquee la computadora y no pase un archivo a quien no lo necesita.
 
 ## Avisar de un uso indebido
 

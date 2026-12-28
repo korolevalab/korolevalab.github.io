@@ -9,10 +9,11 @@ const de: Words = {
       { label: 'Produkte', title: 'Produkte', links: [['/gotha/', 'Gotha'], ['/gotha/demo/', 'Demo von Gotha'], ['/gotha/sources/', 'Register nach Ländern'], ['/luft/', 'Luft'], ['/luft/tested-setups/', '32 Setups im Test'], ['/releases/', 'Versionen']] },
       { label: 'Forschung', title: 'Forschung', links: [['/blog/', 'Blog'], ['/calendar/', 'Wirtschaftskalender 2027'], ['/research-standards/', 'Forschungs\u00adstandards'], ['/feed.xml', 'RSS-Feed']] },
       { label: 'Unternehmen', title: 'Unternehmen', links: [['/about/', 'Über uns'], ['/contact/', 'Kontakt'], ['/press/', 'Presse'], ['https://github.com/korolevalab', 'GitHub']] },
-      { label: 'Vertrauen und Rechtliches', title: 'Vertrauen', links: [['/security/', 'Sicherheit'], ['/responsible-use/', 'Verantwortung'], ['/privacy/', 'Datenschutz'], ['/terms/', 'Nutzungs\u00adbedingungen'], ['/risk-disclosure/', 'Risikohinweis'], ['/accessibility/', 'Barrierefreiheit']] },
+      { label: 'Vertrauen und Rechtliches', title: 'Vertrauen', links: [['/security/', 'Sicherheit'], ['/responsible-use/', 'Verantwortungs\u00advoller Einsatz'], ['/privacy/', 'Datenschutz'], ['/terms/', 'Nutzungs\u00adbedingungen'], ['/risk-disclosure/', 'Risikohinweis'], ['/accessibility/', 'Barrierefreiheit']] },
     ],
     small: 'gegründet von <a href="https://evakoroleva.com/">Eva Koroleva</a>. Das Programm Luft und alles, was diese Website über Trading sagt, dienen der Information und der Übung und sind keine Anlageberatung.',
   },
+  missing: { title: 'Seite nicht gefunden · Koroleva Lab', description: 'Diese Seite gibt es nicht.', h1: 'Dieses Feld ist leer', lead: 'Vielleicht enthält die Adresse einen Tippfehler, oder die Seite ist umgezogen.', home: 'Startseite' },
   home: {
     title: 'Software für OSINT und Marktrisiken · Koroleva Lab',
     description: 'Koroleva Lab baut Analysesoftware. Gotha zeigt die Menschen, Firmen und Gelder hinter einem Namen. Luft ist ein Risk Desk für Futures-Trader, die allein arbeiten.',
@@ -79,7 +80,7 @@ const de: Words = {
       ['Geld', 'Öffentliche Aufträge und Fördermittel, Lobbyregister, Pflichtmitteilungen.'],
       ['Spuren', 'Das Alter einer Domain, ihre Doppelgänger, bekannt gewordene Datenlecks, E-Mail-Adressen, die sich fälschen lassen.'],
       ['Menschen', 'Ämter, Veröffentlichungen, Berufszulassungen und öffentliche Profile.'],
-      ['Besitz', 'Flugzeuge, Schiffe und Jachten, Hotels, Weingüter, Rennpferde und Kunstwerke.'],
+      ['Besitz', 'Flugzeuge, Schiffe und Yachten, Hotels, Weingüter, Rennpferde und Kunstwerke.'],
       ['Grund und Boden', 'Grundsteuerlisten, Urkunden und Verkäufe in den USA, der Grundbesitz von Unternehmen in Frankreich.'],
       ['Einfluss', 'Spenden, Geschenke an Mitglieder des britischen Unterhauses, Beteiligungen über 5\u00a0% und wer mit wem verbunden ist.'],
     ],
@@ -107,7 +108,7 @@ const de: Words = {
     button: [
       ['Er wartet auf Sie', 'Er liest die geöffnete Seite in dem Moment, in dem Sie ihn drücken. Nicht Ihre anderen Tabs, nicht Ihren Verlauf.'],
       ['Er kennt eine einzige Adresse', 'Die Seite geht an das Gotha auf demselben Computer und sonst nirgendwohin. Gotha selbst meldet sich nirgends an.'],
-      ['Einmal eingerichtet', 'Fügen Sie den Ordner, der mit Gotha kommt, in Chrome, Edge oder Brave hinzu und setzen Sie einen Code ein. Ausprobiert ist er bisher nur in Chrome, und er steht in keinem Store.'],
+      ['Einmal eingerichtet', 'Laden Sie den Ordner, der Gotha beiliegt, in Chrome, Edge oder Brave und fügen Sie einen Code ein. Ausprobiert ist er bisher nur in Chrome, und er steht in keinem Store.'],
     ],
     keys: 'Quelle verbinden, Schlüssel behalten',
     keysText: [
@@ -145,9 +146,9 @@ const de: Words = {
       ['Zugang', 'Auf Anfrage, solange Gotha noch in Entwicklung und nicht öffentlich ist. Es läuft auf dem Mac und öffnet sich im Browser.'],
       ['Das Modell', 'Um die Presse zu lesen, braucht Gotha ein Sprachmodell von einem Anbieter Ihrer Wahl, der direkt mit Ihnen abrechnet. Register, Sanktionslisten und die regelmäßigen Prüfungen sind kostenlos.'],
       ['Wer einen Namen sieht', 'Die Register und Suchdienste, die Sie befragen, und Ihr Sprachmodell. Koroleva Lab sieht ihn nicht.'],
-      ['Wirtschaftlich Berechtigte', 'Sichtbar, wo ein Register sie veröffentlicht, etwa in Großbritannien, Tschechien, der Slowakei und Lettland. Viele Länder halten ihre Register geschlossen.'],
+      ['Wirtschaftlich Berechtigte', 'Sichtbar, wo ein Register sie veröffentlicht, etwa in Großbritannien und Estland. Viele Länder halten ihre Register geschlossen.'],
       ['Auf Ihrem Telefon', 'Wenn Sie möchten, meldet Ihnen ein eigener Telegram-Bot, dass eine Prüfung etwas gefunden hat: wie viele Funde und welcher Art, nie über wen.'],
-      ['Konten und E-Mails', 'Ein Benutzername geht an die Websites, die danach gefragt werden. Eine E-Mail bleibt auf Ihrem Computer und wird nicht gespeichert; gefragt wird nur der DNS-Dienst von Google, nach den Domains des Absenders und der Signaturen.'],
+      ['Konten und E-Mails', 'Ein Benutzername geht an die Websites, die danach gefragt werden. Eine E-Mail verlässt Ihren Computer nicht und wird nicht gespeichert; gefragt wird nur der DNS-Dienst von Google, nach den Domains des Absenders und der Signaturen.'],
       ['Neueste Version', '0.4.0 vom 28. Dezember 2026. <a href="/releases/#gotha-0.4.0">Was neu ist</a>.'],
     ],
     ask: 'Welchen Namen würden Sie zuerst eingeben?', demo: 'Zur Demo',
@@ -166,8 +167,8 @@ const de: Words = {
     name: 'Ein Vizeminister, fünf Funde', label: 'Ein Vizeminister, Fund für Fund',
     steps: {
       house: { label: 'Villa', title: 'Die Villa gehört einer Firma, die Firma einer Holding, die Holding seiner Tochter', text: 'Sie ist 21 und studiert. Das Grundbuch nennt den ersten Namen, die Offshore-Papiere den zweiten.', alt: 'Ein Luftbild einer Villa am Meer in Antibes mit markiertem Grundstück, gekauft für 18,4 Millionen Euro, daneben die Eigentümer der Reihe nach: Altabruma Invest, Corvantes Holding, Inés Ondarreta und ihr Vater Baltasar Ondarreta' },
-      jet: { label: 'Jet', title: 'Auf dem Papier gehört der Jet der Holding. An Bord ist er', text: 'Vierzehn von siebzehn Reisen. Eine begann am Morgen nach einer Vertragsunterschrift.', alt: 'Eine Karte mit den Flügen einer Gulfstream G550 zwischen Lissabon, New York, London, Genf, Nizza, Dubai und Malé' },
-      yacht: { label: 'Yacht', title: 'Niemand gibt die Yacht an. Die Tochter postet von ihrem Deck', text: 'Sechs Häfen in neun Wochen und dieselbe Reling auf neun ihrer Fotos.', alt: 'Eine Karte des westlichen Mittelmeers mit der Route der Yacht Bruma Clara von Antibes über Portofino, Porto Cervo, Capri und Palma nach Ibiza' },
+      jet: { label: 'Jet', title: 'Auf dem Papier gehört der Jet der Holding. An Bord sitzt er selbst', text: 'Vierzehn von siebzehn Reisen. Eine begann am Morgen nach einer Vertragsunterschrift.', alt: 'Eine Karte mit den Flügen einer Gulfstream G550 zwischen Lissabon, New York, London, Genf, Nizza, Dubai und Malé' },
+      yacht: { label: 'Yacht', title: 'Niemand gibt die Yacht an. Die Tochter postet von ihrem Deck', text: 'Sechs Häfen in acht Wochen und dieselbe Reling auf neun ihrer Fotos.', alt: 'Eine Karte des westlichen Mittelmeers mit der Route der Yacht Bruma Clara von Antibes über Portofino, Porto Cervo, Capri und Palma nach Ibiza' },
       scheme: { label: 'Geld', title: 'Das Ministerium bezahlt drei Straßen. Die Familie bekommt die Villa', text: 'Ein Bieter, kein Bagger und ein Schwager in der Mitte.', alt: 'Der Weg des Geldes: 480 Millionen Euro vom Ministerium an Nortavia Obras, 83 Millionen weiter an Corvantes Holding und von dort eine Villa, eine Yacht und ein Jet' },
       accounts: { label: 'Konten', title: 'Ein Hund auf TikTok verrät die Aussicht', text: 'Drei stille Konten, jedes mit dem Grund, warum es seines ist.', alt: 'Baltasar Ondarreta zwischen vier Konten: dem offiziellen und drei, die er nicht erwähnt, jedes mit der Spur, die zu ihm führt' },
     },
@@ -175,8 +176,8 @@ const de: Words = {
   photo: {
     name: 'Ein Foto, drei Antworten', label: 'Ein Foto, Schritt für Schritt',
     steps: {
-      snap: { label: 'Datei', title: 'Am Schreibtisch in Lissabon, sagt die Bildunterschrift. In Antibes, sagt die Datei', text: 'Tag, Minute, Kamera und Ort steckten noch darin.', alt: 'Ein Hafen voller Jachten von oben mit der Bildunterschrift „Monday. Buried in work at my desk in Lisbon“, daneben die Angaben der Datei: Antibes, 8. Juni 2026, 10:42 Uhr, eine Drohne. Eine Linie von 1.462 km verbindet Lissabon mit Antibes' },
-      match: { label: 'Ort', title: 'Ein rundes Gebäude, vier Jachten und ein Steg stimmen überein', text: 'Foto und Karte, Punkt für Punkt.', alt: 'Das Foto neben einem Luftbild von Port Vauban in Antibes, auf beiden sind dieselben vier Punkte nummeriert' },
+      snap: { label: 'Datei', title: 'Am Schreibtisch in Lissabon, sagt die Bildunterschrift. In Antibes, sagt die Datei', text: 'Tag, Minute, Kamera und Ort steckten noch darin.', alt: 'Ein Hafen voller Yachten von oben mit der Bildunterschrift „Monday. Buried in work at my desk in Lisbon“, daneben die Angaben der Datei: Antibes, 8. Juni 2026, 10:42 Uhr, eine Drohne. Eine Linie von 1.462 km verbindet Lissabon mit Antibes' },
+      match: { label: 'Ort', title: 'Ein rundes Gebäude, vier Yachten und ein Steg stimmen überein', text: 'Foto und Karte, Punkt für Punkt.', alt: 'Das Foto neben einem Luftbild von Port Vauban in Antibes, auf beiden sind dieselben vier Punkte nummeriert' },
       sun: { label: 'Sonne', title: 'Wo die Datei schweigt, spricht der Schatten', text: 'In dieser Minute stand die Sonne nur entlang des hellen Rings so hoch.', alt: 'Eine Satellitenkarte der Welt mit einem hellen Ring, der durch Antibes verläuft: die Orte, an denen die Sonne am 8. Juni 2026 um 08:42 Uhr Weltzeit 50 Grad hoch stand' },
     },
   },
@@ -273,8 +274,8 @@ const de: Words = {
       'Aircraft with their owners': 'Flugzeuge mit ihren Eigentümern',
       'Aircraft with their owners, about one in ten without a name': 'Flugzeuge mit ihren Eigentümern, bei etwa jedem zehnten fehlt der Name',
       'Aircraft with their owners, former ones as well': 'Flugzeuge mit ihren Eigentümern, auch den früheren',
-      'Ships and yachts with their owners': 'Schiffe und Jachten mit ihren Eigentümern',
-      'Yachts, islands, hotels, wineries, clubs, horses and works of art by owner': 'Jachten, Inseln, Hotels, Weingüter, Klubs, Pferde und Kunstwerke nach Eigentümer',
+      'Ships and yachts with their owners': 'Schiffe und Yachten mit ihren Eigentümern',
+      'Yachts, islands, hotels, wineries, clubs, horses and works of art by owner': 'Yachten, Inseln, Hotels, Weingüter, Klubs, Pferde und Kunstwerke nach Eigentümer',
       'Deeds: who bought, who sold, when and for how much': 'Urkunden: wer gekauft hat, wer verkauft hat, wann und für wie viel',
       'Land and buildings of companies. Private owners are not in it': 'Grundstücke und Gebäude von Unternehmen. Private Eigentümer stehen nicht darin',
       'Posts, holdings, donations and ties, kept by volunteers who name their sources': 'Ämter, Beteiligungen, Spenden und Verbindungen, gepflegt von Freiwilligen, die ihre Quellen nennen',
@@ -308,7 +309,7 @@ const de: Words = {
       'Im Handelssaal ist das die Arbeit des Risk Desks. Er fragt, was niemand gefragt werden will, und verkleinert die Position, wenn die Antwort schlecht ist. Zu Hause blieb dieser Stuhl leer. Diesen Platz übernimmt Luft.',
     ],
     start: 'Beginnen Sie mit dem Verlust',
-    startText: 'Eine Börse fragt, wie viel Sie kaufen wollen. Luft fragt, wie viel Sie verlieren können, und rechnet von dort zurück. Mit Live-Kursen und Übungsgeld.',
+    startText: 'Eine Börse fragt, wie viel Sie kaufen wollen. Luft fragt, wie viel Verlust Sie verkraften, und rechnet von dort zurück. Mit Live-Kursen und Übungsgeld.',
     mind: 'Ein zweiter Kopf am Desk',
     mindText: [
       'Dorthin will Luft: jeder Chart, jede Prognose und jeder Trade an einem Ort, und daneben ein Kopf, der nie müde wird, Ihre Regeln und Ihre schlechtesten Stunden kennt und sich vor der Order zu Wort meldet.',
@@ -359,9 +360,9 @@ const de: Words = {
   trade: {
     name: 'Vom Plan zum Ergebnis', label: 'Luft, Moment für Moment', file: 'Die nächste Stunde',
     steps: {
-      plan: { label: 'Vorher', title: 'Sie nennen den Verlust. Luft nennt die Größe', text: 'Stop, Ziel und Kosten folgen daraus, und beide Linien im Chart zeigen das Geld.', alt: 'Luft vor einem Trade in Bitcoin: höchstens 100 $ Verlust, daraus die Größe, der Stop bei −100 $, das Ziel bei +177 $ und die Kosten' },
-      lever: { label: 'Hebel', title: 'Mit 25x hätten 56 Tage des letzten Jahres ihn zwangsweise beendet', text: 'Jedes rote Feld ist einer davon.', alt: 'Ein Kalender des letzten Jahres mit 56 roten Tagen, an denen eine Bitcoin-Position mit Hebel 25x liquidiert worden wäre' },
-      run: { label: 'Währenddessen', title: 'Wie weit bis zum Stop, wie weit bis zum Ziel', text: 'Schließen, halb schließen oder den Stop auf Break-even setzen.', alt: 'Drei offene Übungstrades in Luft: Bitcoin short mit +142 $, Solana short mit +25 $ und Ether long mit −6 $, dazu Stop, Einstieg und Ziel im Chart' },
+      plan: { label: 'Vorher', title: 'Sie nennen den Verlust. Luft nennt die Größe', text: 'Stop, Ziel und Kosten folgen daraus, und an beiden Linien im Chart steht der Betrag.', alt: 'Luft vor einem Trade in Bitcoin: höchstens 100 $ Verlust, daraus die Größe, der Stop bei −100 $, das Ziel bei +177 $ und die Kosten' },
+      lever: { label: 'Hebel', title: 'Mit 25x wäre der Trade an 56 Tagen des letzten Jahres zwangsweise beendet worden', text: 'Jedes rote Feld ist einer davon.', alt: 'Ein Kalender des letzten Jahres mit 56 roten Tagen, an denen eine Bitcoin-Position mit Hebel 25x liquidiert worden wäre' },
+      run: { label: 'Währenddessen', title: 'Wie weit bis zum Stop, wie weit bis zum Ziel', text: 'Schließen, zur Hälfte schließen oder den Stop auf Break-even setzen.', alt: 'Drei offene Übungstrades in Luft: Bitcoin short mit +142 $, Solana short mit +25 $ und Ether long mit −6 $, dazu Stop, Einstieg und Ziel im Chart' },
       after: { label: 'Danach', title: 'Was der Kurs brachte, was die Kosten nahmen', text: 'Zwölf Stunden in drei Zeilen.', alt: 'Luft nach dem Trade: Die Kursbewegung brachte 151,70 $, die Kosten nahmen 8,30 $, das Ergebnis ist +143,40 $, und der Weg vom Einstieg zum Ausstieg ist im Chart eingezeichnet' },
     },
   },
@@ -388,11 +389,12 @@ const de: Words = {
     meta: ['1.234 Tests', 'Kurse aus bis zu 26 Jahren', 'Getestet am 24. Dezember 2026'],
     byTime: 'Ergebnisse nach Zeiteinheit',
     byTimeText: [
-      'Vor Kosten war der durchschnittliche Trade in jeder Zeiteinheit so gut wie nichts wert. Den Rest entschieden die Kosten. Auf Fünf-Minuten-Kerzen kosteten Gebühren, Slippage und Funding einen Trade in Bitcoin 47\u00a0% des riskierten Geldes, einen Trade in Nasdaq-100-Futures 1\u00a0%.',
+      'Vor Kosten war der durchschnittliche Trade in der jüngeren Hälfte der Historie in jeder Zeiteinheit so gut wie nichts wert. Den Rest entschieden die Kosten. Auf Fünf-Minuten-Kerzen kosteten Gebühren, Slippage und Funding einen Trade in Bitcoin 47\u00a0% des riskierten Geldes, einen Trade in Nasdaq-100-Futures 1\u00a0%.',
       'Die Ergebnisse stehen in R, dem Abstand vom Einstieg zum Stop. Wenn Sie 250\u00a0$ pro Trade riskieren, sind −0,20 R im Schnitt 50\u00a0$ Verlust pro Trade.',
     ],
     byTimeHead: ['Kerzen', 'Trades', 'Vor Kosten', 'Nach Kosten'],
     frames: { '5m': '5 Minuten', '15m': '15 Minuten', '1h': '1 Stunde', '4h': '4 Stunden', '1d': '1 Tag' },
+    framesShort: { '5m': '5 Min.', '15m': '15 Min.', '1h': '1 Std.', '4h': '4 Std.', '1d': '1 Tag' },
     bySetup: 'Ergebnisse jedes Setups nach Kosten',
     bySetupText: 'Durchschnittliches Ergebnis eines Trades in R in der jüngeren Hälfte der Historie, über alle acht Märkte zusammen. Violette Zahlen gehören zu Setups, die in beiden Hälften gut aussahen, aber nicht besser, als es der Zufall erklären kann. Ein Strich bedeutet, dass es das Setup in dieser Zeiteinheit nicht gibt oder dass es weniger als 30 Trades hatte.',
     bySetupHead: 'Setup und sein Kaufsignal',
@@ -480,7 +482,7 @@ const de: Words = {
       ['Ein Fehler auf dieser Website', 'Die Adresse der Seite, was falsch ist und, falls vorhanden, eine Quelle.'],
       ['Eine Sicherheitslücke', 'Was Sie gefunden haben und wie es sich nachstellen lässt. Die <a href="/security/">Regeln für die Sicherheitsforschung</a> sind kurz.'],
       ['Presse', 'Texte, Logos und Bilder liegen auf der <a href="/press/">Presseseite</a>. Fragen Sie, wenn Sie mehr brauchen.'],
-      ['Ihre personenbezogenen Daten', 'Was wir über Sie gespeichert haben, oder dass Sie es berichtigen oder löschen lassen möchten. Unter <a href="/privacy/">Datenschutz</a> steht, wie wir antworten und was wir nicht sehen können.'],
+      ['Ihre personenbezogenen Daten', 'Fragen Sie, was wir über Sie gespeichert haben, oder lassen Sie es berichtigen oder löschen. Unter <a href="/privacy/">Datenschutz</a> steht, wie wir antworten und was wir nicht sehen können.'],
     ],
   },
   numbers: 'null eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf'.split(' '),
@@ -515,7 +517,7 @@ const de: Words = {
       'gotha-0.3.0': {
         lead: 'Was ein langer Test des ganzen Programms gefunden hat, in Ordnung gebracht.',
         added: [
-          ['Namen auf Sanktionslisten', 'Von 7.715 Personen auf der US-Liste wurden 436 unter ihrem eigenen Namen nicht gefunden, weil die Liste ihn in anderer Reihenfolge schreibt. Jetzt ist es 1. Auch Firmen mit vorangestellter Rechtsform werden gefunden.'],
+          ['Namen auf Sanktionslisten', 'Von 7.715 Personen auf der US-Liste wurden 436 unter ihrem eigenen Namen nicht gefunden, weil die Liste ihn in anderer Reihenfolge schreibt. Jetzt ist es nur noch eine. Auch Firmen mit vorangestellter Rechtsform werden gefunden.'],
           ['Eine Liste, die nicht antwortet', 'Sie wird noch einmal gefragt, und eine Ermittlung nennt sie, statt zu sagen, es gebe nichts Neues.'],
           ['Gelöschte Einträge', 'Was über einen gelöschten Eintrag gefunden wurde, konnte bei einem anderen landen. Jetzt wird keine Nummer zweimal vergeben.'],
           ['Kontakte in Zitaten', 'Eine Telefonnummer oder eine E-Mail-Adresse in einem Zitat gerät nicht mehr in Berichte und Beweispakete.'],
@@ -527,7 +529,7 @@ const de: Words = {
       'luft-0.3.0': {
         lead: 'Was ein langer Test des ganzen Programms gefunden hat, in Ordnung gebracht. Weiterhin nur zum Üben: Keine Order verlässt den Computer.',
         added: [
-          ['Die Stops offener Trades', 'Die Größe eines weiteren Trades geht jetzt davon aus, dass jeder vorhandene Stop ausgelöst wird. Vorher konnten zwei Trades jeweils den ganzen Tag aufbrauchen.'],
+          ['Die Stops offener Trades', 'Die Größe eines weiteren Trades geht jetzt davon aus, dass jeder vorhandene Stop ausgelöst wird. Vorher konnten zwei Trades jeweils das ganze Tageslimit aufbrauchen.'],
           ['Glück', 'Luft spricht erst ab 50 Trades von Glück, nicht mehr ab fünf. Bei erfundenen Historien ohne Vorteil, nach jedem Trade geprüft, nannte es Glück in 30\u00a0% bis 45\u00a0% der Fälle unwahrscheinlich, jetzt in 2\u00a0% bis 6,5\u00a0%.'],
           ['Kurse, die stehen geblieben sind', 'Nach zehn Sekunden sagt Luft es, nimmt darauf keinen Übungstrade an und weist darauf hin, dass Kursalarme dort nicht auslösen können.'],
           ['Vollständige Ergebnisse', 'Die Black box zählt jeden Trade, nicht nur die neuesten 500, und behält den, der offen war, als Luft gewaltsam beendet wurde.'],
@@ -541,7 +543,7 @@ const de: Words = {
         added: [
           ['Fälle', 'Eine Frage und alles dazu an einem Ort: die Einträge und warum jeder dabei ist, Notizen, offene Punkte, eine Chronologie und ein Journal.'],
           ['Beweispakete', 'Eine ZIP-Datei mit jedem Fakt, dem Wortlaut seiner Quelle, den gespeicherten Seiten, ihren Screenshots und einer Prüfsumme für jede Datei. Sie lässt sich ohne Gotha lesen und prüfen.'],
-          ['Wertvoller Besitz', 'Flugzeuge, Schiffe und Jachten, Hotels, Weingüter, Rennpferde und Kunstwerke. Bei jedem Fund steht, was für ihn spricht und was dagegen, und er zählt erst, wenn Sie die Zuordnung bestätigt haben.'],
+          ['Wertvoller Besitz', 'Flugzeuge, Schiffe und Yachten, Hotels, Weingüter, Rennpferde und Kunstwerke. Bei jedem Fund steht, was für ihn spricht und was dagegen, und er zählt erst, wenn Sie die Zuordnung bestätigt haben.'],
           ['Grund und Boden', 'Grundsteuerlisten, Urkunden und Verkäufe in den USA und der Grundbesitz von Unternehmen in Frankreich: Ort, Art, Wert, Preis und Datum, nie eine Adresse.'],
           ['Einfluss', 'LittleSis, die offengelegten Interessen der Mitglieder des britischen Unterhauses, Spenden in den USA und Eigentümer von mehr als 5\u00a0% aus den Unterlagen der SEC.'],
           ['Beiträge und Bilder', 'Was in den öffentlichen Beiträgen erfasster Konten und auf ihren Bildern auffällt: Namen, Flugzeugkennzeichen, Codes, dasselbe Bild an anderer Stelle. Niemand wird auf einem Bild erkannt.'],
@@ -616,7 +618,7 @@ const de: Words = {
       'gotha-network': ['Gotha, das Netzwerk um einen Eintrag', 'Ein Netzwerk aus Menschen und Unternehmen in Gotha'],
       'gotha-review': ['Gotha, ein Fund mit seinem Zitat', 'Ein Fund in Gotha, der auf eine Entscheidung wartet'],
       'luft-open': ['Luft, ein Übungstrade vor dem Einstieg', 'Ein Chart in Luft mit einem geplanten Trade, den die Regeln ablehnen'],
-      'luft-twins': ['Luft, die zufälligen Kopien eines Traders', 'Die Seite der Zwillinge in Luft'],
+      'luft-twins': ['Luft, die zufälligen Kopien eines Traders', 'Die Seite Twins in Luft'],
     },
   },
   calendar: {
@@ -637,7 +639,7 @@ const de: Words = {
       'Juneteenth (observed)': 'Juneteenth (vorgezogen)', 'Independence Day (observed)': 'Unabhängigkeitstag (nachgeholt)', 'Labor Day': 'Labor Day (Tag der Arbeit)', 'Thanksgiving Day': 'Thanksgiving',
       'Day after Thanksgiving': 'Tag nach Thanksgiving', 'Christmas Day (observed)': 'Weihnachten (vorgezogen)',
     },
-    status: { Closed: 'Geschlossen', 'Early close at 13:00 ET': 'Schließt schon um 13 Uhr ET' },
+    status: { Closed: 'Geschlossen', 'Early close at 13:00 ET': 'Ab 13 Uhr ET geschlossen' },
     ics: {
       names: ['FOMC 2027', 'Zentralbanken 2027', 'US-CPI und Arbeitsmarkt 2027', 'US-Börsenfeiertage 2027'], source: 'Quelle: {url}',
       fomc: 'Zinsentscheid des FOMC', fomcText: 'Sitzung am {span}. Erklärung um 14 Uhr ET, Pressekonferenz um 14:30 Uhr ET.', bankText: '{bank}: geldpolitische Entscheidung.',
@@ -660,7 +662,7 @@ const de: Words = {
       ],
     },
     central: {
-      short: 'Zentralbanktermine 2027', title: 'Zentralbanktermine 2027: Fed, EZB, Bank of England, Bank of Japan',
+      short: 'Zentralbanktermine 2027', title: 'Zentralbanktermine 2027: Fed, EZB, BoE und BoJ',
       lead: 'Alle geplanten Zinsentscheide 2027 von Fed, EZB, Bank of England und Bank of Japan nach Monaten, mit den Tagen, an denen mehrere zusammenfallen.',
       before: ['Die vier Zentralbanken hinter den meistgehandelten Währungen und Anleihemärkten haben für 2027 zusammen {total} geldpolitische Entscheidungen angesetzt. Die Tabelle führt sie nach Monaten auf. Der vierteljährliche Geldpolitische Bericht der Bank of England (Monetary Policy Report) und der vierteljährliche Ausblick der Bank of Japan (Outlook Report) sind vermerkt, denn die Prognosen machen diese Sitzungen meist zu den wichtigeren.'],
       month: 'Monat',
@@ -670,11 +672,11 @@ const de: Words = {
       ],
     },
     data: {
-      short: 'US-CPI und Arbeitsmarktbericht 2027', title: 'Termine 2027 für US-Verbraucherpreise (CPI) und Arbeitsmarktbericht',
+      short: 'US-CPI und Arbeitsmarktbericht 2027', title: 'US-Inflation (CPI) und Arbeitsmarktbericht: Termine 2027',
       lead: 'Wann das Bureau of Labor Statistics 2027 die Verbraucherpreise und den Arbeitsmarktbericht veröffentlicht und welcher Zinsentscheid der Fed jeweils folgt.',
       sources: ['Bureau of Labor Statistics, Veröffentlichungstermine des CPI', 'Bureau of Labor Statistics, Veröffentlichungstermine der Employment Situation', 'Federal Reserve, Sitzungskalender'],
       before: ['Das Bureau of Labor Statistics (BLS) der USA veröffentlicht jeden Monat zwei Zahlenwerke, die Zins- und Währungshändler genau verfolgen: den Verbraucherpreisindex (CPI) und die Employment Situation, bekannt als Arbeitsmarktbericht. Beide erscheinen um 8:30 Uhr New Yorker Zeit. Die Tabelle nennt die Termine 2027 nach Berichtsmonat und dazu den nächsten Zinsentscheid der Fed nach jedem CPI.'],
-      head: ['Berichtsmonat', 'Arbeitsmarktbericht', 'CPI', 'Nächster Entscheid des FOMC'], gap: '{date} ({days} Tage nach dem CPI)', one: '{date} (1 Tag nach dem CPI)', none: 'nach der Sitzung am 17. November',
+      head: ['Berichtsmonat', 'Arbeitsmarktbericht', 'CPI', 'Nächster Entscheid des FOMC'], gap: '{date} ({days} Tage nach dem CPI)', one: '{date} (1 Tag nach dem CPI)', none: 'Mi 26. Januar 2028 (47 Tage nach dem CPI)',
       after: ['Alle {fridays} Arbeitsmarktberichte fallen auf einen Freitag. {Close} der CPI-Berichte erscheinen in der Woche vor einem Entscheid des FOMC, der Ausschuss stimmt dann also mit frischen Inflationszahlen ab. Der Termin für Dezember 2027 steht noch nicht im Kalender des BLS.'],
     },
     markets: {

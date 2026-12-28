@@ -48,7 +48,7 @@ zwischen 9 und 9:30 Uhr erreicht und bei {at(nq, '11:00')[1]} von 100 zwischen 1
 
 ## Wie oft ein Stop von 1, 1,5, 2 oder 3 ATR erreicht wird
 
-Wir haben {d.charts} Charts genommen, acht Märkte mit Kerzen von fünf Minuten, 15 Minuten, einer Stunde und einem Tag, zusammen {Math.floor(d.candles / 1000)}.000 Kerzen. Beim
+Wir haben {d.charts} Charts genommen, acht Märkte mit Kerzen von fünf Minuten, 15 Minuten, einer Stunde und einem Tag, zusammen {Math.floor(d.candles / 1000)}.000 Kerzen. Zum
 Schluss jeder Kerze haben wir einen Trade long und einen short eröffnet, den Stop im Abstand eines Vielfachen der ATR(14). Diese Trades haben keine Meinung.
 Was ihren Stop erreicht, ist also Rauschen.
 
@@ -130,7 +130,7 @@ Keine dieser Zahlen sagt, dass ein weiter Stop mehr verdient. Er wird seltener e
 ## Wie wir gemessen haben
 
 Die ATR(14) verwendet Wilders Glättung, die Voreinstellung in TradingView. Ein Stop gilt als erreicht, wenn eine Kerze ihn berührt. Die Tagescharts der Futures reichen
-bis ins Jahr 2000 zurück, die Stundencharts zwei Jahre und die Fünf-Minuten-Charts zwei Monate, für die Uhrzeiten gerechnet ab dem {f.date(nq.from)}. Krypto reicht in derselben Reihenfolge bis 2019, fünf Jahre und sechs Monate zurück. Die {d.charts} Charts
+bis ins Jahr 2000 zurück, die Stundencharts zwei Jahre und die Fünf-Minuten-Charts zwei Monate, für die Uhrzeiten gerechnet ab dem {f.date(nq.from)}. Bei Krypto reichen die Tagescharts bis 2019 zurück, die Stundencharts fünf Jahre und die Fünf-Minuten-Charts sechs Monate. Die {d.charts} Charts
 sind nicht unabhängig voneinander, denn NQ und ES bewegen sich gemeinsam, und dieselben Wochen kommen in mehreren Kerzengrößen vor. Weggelassen haben wir {d.left_out} Kerzen
 mit einem offensichtlich falschen Kurs.
 

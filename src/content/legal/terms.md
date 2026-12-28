@@ -30,7 +30,7 @@ We check facts and name sources, but we do not promise that everything is correc
 
 ## What belongs to whom
 
-Texts, charts, pictures and the names Koroleva Lab, Gotha and Luft belong to Koroleva Lab unless stated otherwise. You may quote short passages with a link to the page. Ask us before you copy more. The files on the [press page](/press/) may be used to report about us.
+Texts, charts, pictures and the names Koroleva Lab, Gotha and Luft belong to Koroleva Lab unless stated otherwise. You may quote short passages with a link to the page. Ask us before you copy more. The files on the [press page](/press/) may be used to report on us.
 
 NinjaTrader, Maltego, TradingView, Binance, Yahoo and other names belong to their owners, who have no connection with Koroleva Lab and have not approved what we write.
 

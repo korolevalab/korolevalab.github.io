@@ -43,11 +43,11 @@ Index-Futures gut genug, um einen zweiten Blick zu verdienen. Und die Einstellun
   [`${v.all.older_up} von ${v.all.tried}`, 'RSI-Einstellungen verdienten an acht Märkten zusammen Geld'],
 ]} />
 
-Die Ergebnisse stehen in R, dem Abstand vom Einstieg zum Stop. Bei 250&nbsp;$ Risiko sind {R(net)} R ein Verlust von {Math.round(-net * 250)}&nbsp;$ pro Trade.
+Die Ergebnisse stehen in R, dem Abstand vom Einstieg zum Stop. Bei 250&nbsp;$ Risiko sind {R(net)} R ein Verlust von etwa {Math.round(-net * 250)}&nbsp;$ pro Trade.
 
 ## Was wir getestet haben
 
-- **RSI(14) bei 30 und 70.** Kaufen, wenn der RSI wieder über 30 steigt, leerverkaufen, wenn er wieder unter 70 fällt.
+- **RSI(14) bei 30 und 70.** Kaufen, wenn der RSI wieder über 30 steigt, short gehen, wenn er wieder unter 70 fällt.
 - **RSI(2) mit Trendfilter.** Kaufen, wenn der RSI über zwei Kerzen unter 10 fällt, während der Kurs über seinem 200-Kerzen-Durchschnitt liegt, bei Shorts umgekehrt. Larry Connors hat diese Regel bekannt gemacht.
 - **RSI-Divergenz.** Kaufen, wenn der Kurs ein tieferes Tief bildet und der RSI ein höheres, an Hochs umgekehrt.
 
@@ -92,7 +92,7 @@ uns zuerst die ältere angesehen.
 **An ES und NQ allein waren es {v.index.older_up} von {v.index.tried}.** Die zehn besten davon verdienten in der älteren Hälfte {R(v.index.top_older)} R pro Trade. Dieselben zehn verdienten in der
 jüngeren {R(v.index.top_newer)} R. Rund drei Viertel des Vorteils waren Glück bei der Suche gewesen.
 
-Eine Version hielt ihr Ergebnis. Der RSI({v.held.period}), gekauft auf dem Weg zurück über {v.held.level} und leerverkauft auf dem Weg zurück unter {100 - v.held.level}, verdiente {R(v.held.older)} R in der älteren Hälfte und {R(v.held.newer)} R in der jüngeren, mit {v.held.n}
+Eine Version hielt ihr Ergebnis. Der RSI({v.held.period}), long auf dem Weg zurück über {v.held.level} und short auf dem Weg zurück unter {100 - v.held.level}, verdiente {R(v.held.older)} R in der älteren Hälfte und {R(v.held.newer)} R in der jüngeren, mit {v.held.n}
 Trades in 60 Tagen. Um zu sehen, wie viel das bedeutet, haben wir die Signale aller Versionen auf zufällige andere Zeitpunkte verschoben und die ganze Suche
 {v.luck.runs}-mal wiederholt. In {v.luck.as_good} von 100 Suchen war irgendeine Version in beiden Hälften mindestens so gut, mit Signalen, die nichts bedeuteten. Die übliche Grenze liegt bei 5 von 100.
 Diese Version kann man an neuen Kursen weiter beobachten. Um Geld darauf zu setzen, ist das zu wenig.
@@ -126,5 +126,5 @@ Die Futures-Kurse für Fünf-Minuten-Kerzen decken 60 Tage ab, etwa 250 Trades p
 Ausstiege sind bei allen Signalen gleich, und wer den RSI mit anderen Informationen verbindet, handelt etwas, das wir nicht getestet haben. „Nicht
 bewiesen“ ist weniger als „nachweislich nutzlos“.
 
-Die Ergebnisse sind simuliert, wurden im Nachhinein berechnet und sind keine Empfehlung zum Kauf oder Verkauf. Der RSI ist eines von [32 bekannten Setups](/de/luft/tested-setups/), die
+Die Ergebnisse sind simuliert, wurden im Nachhinein berechnet und sind keine Empfehlung zum Kauf oder Verkauf. Die drei RSI-Signale gehören zu den [32 bekannten Setups](/de/luft/tested-setups/), die
 [Luft](/de/luft/) vor Gericht gestellt hat, und bisher hat keines bestanden. Ein Setup, das nicht bestanden hat, wird nie für einen Trade vorgeschlagen.

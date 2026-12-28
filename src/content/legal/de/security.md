@@ -18,10 +18,10 @@ updated: "2026-12-28"
 
 ## Worum Sie sich selbst kümmern
 
-- Die Daten liegen in gewöhnlichen Dateien, und die Programme verschlüsseln sie bis zu den aktuellen Versionen nicht. Das Passwort eines Profils sperrt das Fenster und verschlüsselt die Dateien ebenfalls nicht. Schalten Sie die Verschlüsselung Ihrer Festplatte ein, etwa FileVault auf dem Mac.
+- Die Daten liegen in gewöhnlichen Dateien, und die Programme verschlüsseln sie bis einschließlich der aktuellen Versionen nicht. Das Passwort eines Profils sperrt das Fenster und verschlüsselt die Dateien ebenfalls nicht. Schalten Sie die Verschlüsselung Ihrer Festplatte ein, etwa FileVault auf dem Mac.
 - Die Schlüssel für Dienste, die Sie mit Gotha verbinden, liegen in einer Einstellungsdatei. Einen gespeicherten Schlüssel zeigt Gotha nicht wieder an. Geben Sie jedem Schlüssel ein Ausgabenlimit und geben Sie den Ordner nicht weiter.
 - Machen Sie Backups und bewahren Sie sie so sicher auf wie das Original. Seit Version 0.2.0 legen beide Programme täglich selbst eines an, aber auf derselben Festplatte. Bewahren Sie ein weiteres an einem anderen Ort auf.
-- Die Mac-Apps sind bis zu den aktuellen Versionen nicht mit einem Zertifikat von Apple signiert. Nehmen Sie eine Kopie nur von uns an.
+- Die Mac-Apps sind bis einschließlich der aktuellen Versionen nicht mit einem Zertifikat von Apple signiert. Nehmen Sie eine Kopie nur von uns an.
 
 ## Ein Problem melden
 

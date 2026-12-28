@@ -22,7 +22,7 @@ La demo de Luft reproduce horas reales del mercado con operaciones inventadas. N
 
 ## Nada de esto es asesoramiento
 
-Nada de lo que hay en este sitio constituye asesoramiento de inversión, legal, fiscal o contable, una recomendación de comprar o vender algo, ni una oferta. El sitio no conoce sus objetivos ni sus medios. Consulte a un asesor cualificado antes de actuar. El [aviso de riesgos](/es/risk-disclosure/) se aplica a todo lo que aquí se dice sobre trading.
+Nada de lo que hay en este sitio constituye asesoramiento de inversión, legal, fiscal o contable, una recomendación de comprar o vender algo, ni una oferta. El sitio no conoce sus objetivos ni sus medios económicos. Consulte a un asesor cualificado antes de actuar. El [aviso de riesgos](/es/risk-disclosure/) se aplica a todo lo que aquí se dice sobre trading.
 
 ## Exactitud
 

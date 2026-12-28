@@ -13,6 +13,7 @@ const es: Words = {
     ],
     small: 'fundado por <a href="https://evakoroleva.com/">Eva Koroleva</a>. Luft y todo lo que este sitio dice sobre trading sirven para informarse y practicar, y no son asesoramiento de inversión.',
   },
+  missing: { title: 'Página no encontrada · Koroleva Lab', description: 'Esta página no existe.', h1: 'Esta casilla está vacía', lead: 'Puede que la dirección esté mal escrita o que la página haya cambiado de lugar.', home: 'Inicio' },
   home: {
     title: 'Inteligencia OSINT y riesgo de mercado · Koroleva Lab',
     description: 'Koroleva Lab crea software de inteligencia. Gotha traza la red detrás de un nombre. Luft es una mesa de riesgo para quienes operan futuros por su cuenta.',
@@ -32,7 +33,7 @@ const es: Words = {
       'Gotha va camino de ser un mapa vivo del poder. Luft, una segunda mente en la mesa de trading. Los dos están hechos para la hora previa a una decisión, cuando todavía se puede cambiar.',
     ],
     asks: [
-      { title: 'Pregúntele a Gotha', go: ['/gotha/#try', 'Ver a Gotha en un caso'], items: [
+      { title: 'Pregúntele a Gotha', go: ['/gotha/#try', 'Ver a Gotha trabajar en un caso'], items: [
         ['¿Quién está detrás del comprador?', 'Dueños, consejos de administración y capital, a través de las fronteras y hasta el último nombre que conste.'],
         ['¿Qué tienen en común estas dos personas?', 'El consejo, el fondo, el año en que ambas se fueron: vínculos que nadie ha puesto por escrito.'],
         ['¿Qué ha cambiado desde que firmamos?', 'Una sanción nueva, un contrato, una página reescrita en silencio.'],
@@ -52,7 +53,7 @@ const es: Words = {
   },
   gotha: {
     title: 'Software de OSINT y due diligence · Gotha',
-    description: 'Gotha traza las personas, las empresas y el dinero detrás de un nombre: OSINT y due diligence en registros, listas de sanciones, tribunales y prensa, con pruebas.',
+    description: 'Gotha traza la red de personas, empresas y dinero detrás de un nombre: OSINT y due diligence en registros, listas de sanciones, tribunales y prensa, con pruebas.',
     features: ['Investigación de empresas y personas', 'Informes de due diligence con fuentes numeradas', 'Cotejo con listas de sanciones', 'Análisis de vínculos', 'Seguimiento de fuentes públicas', 'Expedientes y paquetes de pruebas', 'Búsqueda de aeronaves, barcos y terrenos', 'Búsqueda de nombres de usuario y comparación de cuentas', 'Comprobación de la firma de un correo', 'Extensión del navegador que guarda páginas como prueba'],
     h1: 'Cada nombre lleva a alguna parte',
     lead: 'Gotha sigue a una persona o a una empresa por registros, tribunales, listas de sanciones y prensa, y vuelve con la red que hay detrás del nombre.',
@@ -66,11 +67,11 @@ const es: Words = {
       'Hacia ahí va Gotha: personas, empresas, capital y propiedades de todos los países, en una imagen que se vuelve a dibujar cuando el mundo se mueve.',
       'Usted lo interrogará como a un analista que lo ha leído todo, y él responderá con nombres y con pruebas.',
     ],
-    mapAlt: 'Un mapa del mundo por satélite con 14 personas y empresas y los lazos entre ellas: quién dirige o posee qué, adónde fue el dinero y quién es familia',
+    mapAlt: 'Un mapa satelital del mundo con 14 personas y empresas y los lazos entre ellas: quién dirige o posee qué, adónde fue el dinero y quién es familia',
     questions: ['¿Quién gana si se vende este puerto?', '¿Quién dejó el consejo un mes antes del derrumbe?', '¿Qué tres personas unen a estas dos familias?', '¿Quién ya pasó por aquí, con otra empresa?'],
     /** The third tour: one minister and what he left out. */
     left: 'Lo que una declaración no cuenta',
-    leftText: 'Un piso y un sueldo, dice el papel. Una villa, un jet, un yate y tres cuentas discretas, dicen los registros. Siga a un viceministro desde el dinero público hasta la piscina.',
+    leftText: 'Un apartamento y un sueldo, dice el papel. Una villa, un jet, un yate y tres cuentas discretas, dicen los registros. Siga a un viceministro desde el dinero público hasta la piscina.',
     reads: 'El mundo lleva registros. Gotha los lee',
     records: [
       ['Poder', 'Quién dirige, quién es dueño y quién más se sienta a la mesa. Registros mercantiles de 20 países y territorios, y el índice LEI mundial.'],
@@ -86,10 +87,10 @@ const es: Words = {
     allSources: 'Todas las fuentes, país por país',
     box: 'Escriba lo que tenga. Gotha reconoce qué es',
     boxText: [
-      'Un nombre, un enlace, un teléfono, un dominio, una foto, un correo. Hay una sola casilla, y le dice por qué toma lo que usted escribió y qué va a pasar, antes de preguntar a nadie.',
+      'Un nombre, un enlace, un teléfono, un dominio, una foto, un correo. Hay una sola casilla, y le dice qué ha entendido y qué va a pasar, antes de preguntar a nadie.',
       'Lo que cuesta dinero empieza solo después de que la casilla lo haya dicho.',
     ],
-    boxAlt: 'La casilla de búsqueda de Gotha con el enlace de una cuenta: Gotha la toma por un perfil, dice que la comprobación es gratuita y encuentra la cuenta en la ficha de Elena Márquez',
+    boxAlt: 'La casilla de búsqueda de Gotha con el enlace de una cuenta: Gotha lo reconoce como un perfil, dice que la comprobación es gratuita y encuentra la cuenta en la ficha de Elena Márquez',
     trail: 'Una cuenta deja rastro',
     trailText: 'Un nombre de usuario en más de 80 sitios. Dos perfiles, uno al lado del otro. Lo que una cuenta decía de sí misma hace diez años. Un correo, comprobado hasta la clave con la que se firmó. Aquí está otra vez la fundadora del caso de arriba.',
     browser: 'Hay páginas que solo se abren para usted',
@@ -101,7 +102,7 @@ const es: Words = {
     saved: 'Después, usted dice de quién es la página',
     savedText: [
       'Gotha conoce la cuenta por su ficha y propone a la persona. Los teléfonos y las direcciones de la página esperan su marca, porque una página también muestra a otras personas.',
-      'Desde ese momento es una fuente como cualquier otra: en la búsqueda, en la cronología, en el archivo que usted entrega.',
+      'Desde ese momento es una fuente como cualquier otra: en la búsqueda, en la cronología, en el expediente que usted entrega.',
     ],
     savedAlt: 'La página guardada en Gotha: su dirección, la hora, el SHA-256 de la imagen, la ficha propuesta de Elena Márquez y la frase marcada como publicación',
     button: [
@@ -111,7 +112,7 @@ const es: Words = {
     ],
     keys: 'Conecte una fuente, la clave se queda con usted',
     keysText: [
-      'La mayoría de las fuentes no necesita clave. Para las demás, la página Sources muestra dónde obtenerla, casi siempre gratis, y la recibe.',
+      'La mayoría de las fuentes no necesita clave. Para las demás, la página Sources muestra dónde obtenerla, casi siempre gratis, y ahí mismo se introduce.',
       'La clave se queda en un archivo de su computadora, va solo a su propio servicio y no se vuelve a mostrar.',
     ],
     keysAlt: 'La página Sources: Wikidata y la SEC están conectadas, y para Companies House hay un campo para la clave',
@@ -127,9 +128,9 @@ const es: Words = {
       'Lo que no se revisó también se nombra, para que el silencio nunca pase por inocencia.',
     ],
     fileGo: 'Abrir un expediente',
-    fileAlt: 'Parte de un informe de due diligence: dos proveedores demandaron por pagos atrasados, una multa y un análisis cuyas frases citan hechos numerados',
+    fileAlt: 'Parte de un informe de due diligence: la demanda de dos proveedores por pagos atrasados, una multa y un análisis cuyas frases citan hechos numerados',
     finds: [
-      ['Un jet también tiene papeles', 'Las aeronaves, los barcos y los terrenos tienen registros propios. Gotha coteja un nombre, y las empresas que hay detrás, con ocho registros de aeronaves, los barcos de Canadá, los padrones de varios estados de Estados Unidos y los terrenos de las empresas en Francia.', 'Cada hallazgo dice qué habla a su favor y qué en contra. Solo cuenta cuando usted ha confirmado que es de quien parece.'],
+      ['Un jet también tiene papeles', 'Las aeronaves, los barcos y los terrenos tienen registros propios. Gotha coteja un nombre, y las empresas que hay detrás, con ocho registros de aeronaves, los barcos de Canadá, los padrones inmobiliarios de varios estados de Estados Unidos y los terrenos de las empresas en Francia.', 'Cada hallazgo dice qué habla a su favor y qué en contra. Solo cuenta cuando usted ha confirmado que es de quien parece.'],
       ['La foto dice más que el pie de foto', 'La matrícula de un avión detrás de un hombro. El nombre de un barco en su casco. La misma imagen en la historia de otra persona. Gotha lee las publicaciones públicas de una cuenta y sus imágenes, y marca el lugar.', 'Donde una plataforma no deja entrar a ningún programa, usted abre la página y la guarda con un botón.'],
     ],
     case: [
@@ -139,15 +140,15 @@ const es: Words = {
     open: 'El caso sigue abierto',
     openText: 'Sus fichas se cotejan cada día con las listas de sanciones, y las demás comprobaciones gratuitas se repiten cada 30 días. Una sanción nueva, un contrato, una página cambiada o retirada en silencio: ahí estará cuando usted vuelva.',
     yours: 'Lo que usted sabe sigue siendo suyo',
-    yoursText: 'Las fichas y los informes son archivos en su propia computadora. Las listas de sanciones se descargan enteras y se consultan ahí mismo, así que ningún operador de listas se entera de a quién busca usted.',
+    yoursText: 'Las fichas y los informes son archivos en su propia computadora. Las listas de sanciones se descargan enteras y se consultan ahí mismo, así que ningún operador de listas se entera de a quién investiga usted.',
     fine: 'La letra pequeña',
     facts: [
       ['Acceso', 'Previa solicitud, mientras Gotha esté en desarrollo privado. Funciona en Mac y se abre en el navegador.'],
       ['El modelo', 'Para leer la prensa hace falta un modelo de lenguaje de un proveedor que usted elige y que se lo cobra a usted. Los registros, las listas de sanciones y las comprobaciones periódicas son gratuitos.'],
       ['Quién ve un nombre', 'Los registros y buscadores que usted consulta, y su modelo de lenguaje. Koroleva Lab no lo ve.'],
-      ['Beneficiarios finales', 'Se muestran donde un registro los publica, como en el Reino Unido, Chequia, Eslovaquia y Letonia. Muchos países mantienen cerrado el suyo.'],
+      ['Beneficiarios finales', 'Se muestran donde un registro los publica, como en el Reino Unido y Estonia. Muchos países mantienen cerrado el suyo.'],
       ['En su teléfono', 'Si lo desea, un bot de Telegram propio le avisa de que una comprobación encontró algo: cuántos hallazgos y de qué tipo, nunca sobre quién.'],
-      ['Cuentas y correos', 'Un nombre de usuario llega a los sitios donde se pregunta por él. Un correo se queda en su computadora y no se guarda; solo se pregunta al servicio de DNS de Google por los dominios del remitente y de las firmas.'],
+      ['Cuentas y correos', 'Un nombre de usuario llega a los sitios donde se pregunta por él. Un correo no sale de su computadora y no se guarda; solo se pregunta al servicio de DNS de Google por los dominios del remitente y de las firmas.'],
       ['Última versión', '0.4.0, del 28 de diciembre de 2026. <a href="/releases/#gotha-0.4.0">Qué hay de nuevo</a>.'],
     ],
     ask: '¿Qué nombre escribiría primero?', demo: 'Entrar en la demo',
@@ -155,9 +156,9 @@ const es: Words = {
   tour: {
     name: 'Un caso, cinco pasos', label: 'Un caso, paso a paso', demo: 'Abrir la demo', file: 'Leer el expediente completo',
     steps: {
-      ask: { label: 'Buscar', title: 'Una empresa solar de Chile pide un anticipo', text: 'Su sitio web es precioso. Usted solo tiene un nombre.', alt: 'La casilla de búsqueda de Gotha con el nombre Solar Altiplano SpA, que Gotha toma por una empresa' },
+      ask: { label: 'Buscar', title: 'Una empresa solar de Chile pide un anticipo', text: 'Su sitio web es precioso. Usted solo tiene un nombre.', alt: 'La casilla de búsqueda de Gotha con el nombre Solar Altiplano SpA, que Gotha reconoce como una empresa' },
       dig: { label: 'Indagar', title: 'Dos proveedores la llevaron a juicio. Una autoridad la multó', text: 'El sitio web no menciona ni lo uno ni lo otro.', alt: 'El informe sobre Solar Altiplano: una demanda por pagos atrasados y una multa por obras sin permiso ambiental, ambas de peso medio' },
-      connect: { label: 'Conectar', title: 'Su inversionista externo es, en parte, de su propia fundadora', text: 'Ella estaba a ambos lados de la mesa.', alt: 'La red en torno a Elena Márquez: está unida a Solar Altiplano y a Lumbre Capital, y Lumbre Capital está unida a Solar Altiplano' },
+      connect: { label: 'Conectar', title: 'El inversionista externo es, en parte, de la propia fundadora', text: 'Ella estaba a ambos lados de la mesa.', alt: 'La red en torno a Elena Márquez: está unida a Solar Altiplano y a Lumbre Capital, y Lumbre Capital está unida a Solar Altiplano' },
       suspect: { label: 'Dudar', title: 'Dos dominios, a un carácter de distancia, pueden recibir correo', text: 'La próxima factura quizá no venga de la empresa.', alt: 'La página de seguridad de Solar Altiplano con tres dominios que se parecen al suyo, dos de ellos capaces de recibir correo' },
       prove: { label: 'Demostrar', title: 'Catorce hechos, siete fuentes, un número para cada uno', text: 'Una frase sin prueba no se queda.', alt: 'El final del informe: los hallazgos con sus números y la lista de las siete fuentes que los respaldan' },
     },
@@ -167,7 +168,7 @@ const es: Words = {
     steps: {
       house: { label: 'Villa', title: 'La villa es de una empresa, la empresa de un holding y el holding de su hija', text: 'Tiene 21 años y estudia. El registro de la propiedad da el primer nombre; los papeles offshore, el segundo.', alt: 'Una foto aérea de una villa junto al mar en Antibes, con la parcela marcada, comprada por 18,4 millones de euros y, al lado, sus dueños uno tras otro: Altabruma Invest, Corvantes Holding, Inés Ondarreta y su padre, Baltasar Ondarreta' },
       jet: { label: 'Jet', title: 'En los papeles, el jet es del holding. A bordo va él', text: 'Catorce de diecisiete viajes. Uno salió la mañana siguiente a la firma de un contrato.', alt: 'Un mapa con los vuelos de un Gulfstream G550 entre Lisboa, Nueva York, Londres, Ginebra, Niza, Dubái y Malé' },
-      yacht: { label: 'Yate', title: 'Nadie declara el yate. La hija publica desde la cubierta', text: 'Seis puertos en nueve semanas, y la misma barandilla en nueve de sus fotos.', alt: 'Un mapa del Mediterráneo occidental con la ruta del yate Bruma Clara desde Antibes, por Portofino, Porto Cervo, Capri y Palma, hasta Ibiza' },
+      yacht: { label: 'Yate', title: 'Nadie declara el yate. La hija publica desde la cubierta', text: 'Seis puertos en ocho semanas, y la misma barandilla en nueve de sus fotos.', alt: 'Un mapa del Mediterráneo occidental con la ruta del yate Bruma Clara desde Antibes, por Portofino, Porto Cervo, Capri y Palma, hasta Ibiza' },
       scheme: { label: 'Dinero', title: 'El ministerio paga tres carreteras. La familia se queda con la villa', text: 'Un solo postor, ninguna excavadora y un cuñado en medio.', alt: 'El camino del dinero: 480 millones de euros del ministerio a Nortavia Obras, 83 millones a Corvantes Holding y, de ahí, una villa, un yate y un jet' },
       accounts: { label: 'Cuentas', title: 'Un perro en TikTok delata la vista', text: 'Tres cuentas discretas, cada una con el motivo por el que es suya.', alt: 'Baltasar Ondarreta en medio de cuatro cuentas: la oficial y tres que no menciona, cada una con la pista que la une a él' },
     },
@@ -177,14 +178,14 @@ const es: Words = {
     steps: {
       snap: { label: 'Archivo', title: 'En su escritorio de Lisboa, dice el texto. En Antibes, dice el archivo', text: 'El día, el minuto, la cámara y el lugar seguían dentro.', alt: 'Un puerto lleno de yates visto desde arriba con el texto «Monday. Buried in work at my desk in Lisbon», y al lado lo que dice el archivo: Antibes, 8 de junio de 2026, 10:42, un dron. Una línea de 1462 km une Lisboa con Antibes' },
       match: { label: 'Lugar', title: 'Un edificio redondo, cuatro yates y un pantalán coinciden', text: 'La foto y el mapa, punto por punto.', alt: 'La foto junto a una imagen aérea de Port Vauban, en Antibes, con los mismos cuatro puntos numerados en ambas' },
-      sun: { label: 'Sol', title: 'Donde el archivo calla, habla la sombra', text: 'En ese minuto el sol estaba así de alto solo a lo largo del anillo claro.', alt: 'Un mapa del mundo por satélite con un anillo claro que pasa por Antibes: los lugares donde el sol estaba a 50 grados el 8 de junio de 2026 a las 08:42, hora universal' },
+      sun: { label: 'Sol', title: 'Donde el archivo calla, habla la sombra', text: 'En ese minuto el sol estaba así de alto solo a lo largo del anillo claro.', alt: 'Un mapa satelital del mundo con un anillo claro que pasa por Antibes: los lugares donde el sol estaba a 50 grados de altura el 8 de junio de 2026 a las 08:42, hora universal' },
     },
   },
   accounts: {
     name: 'Una cuenta, cuatro preguntas', label: 'Una cuenta, paso a paso', file: 'El botón para su navegador',
     steps: {
       who: { label: 'Quién', title: 'Un nombre de usuario, dos personas', text: 'Tres de las cuentas son de ella. Dos son de alguien que juega al ajedrez.', alt: 'La respuesta sobre un nombre de usuario: tres cuentas unidas a Elena Márquez, con el motivo de cada unión, y dos de un tal Esteban Marquez' },
-      owner: { label: 'De quién', title: 'Cualquiera copia un nombre. Nadie más puede hacer que su sitio la enlace', text: 'El sitio de ella nombra las dos cuentas, y las dos nombran su sitio.', alt: 'Dos cuentas, una al lado de la otra: un solo dueño. El sitio de la empresa enlaza a ambas y ambas lo enlazan, y eso no se puede copiar; el mismo usuario y el mismo nombre, sí' },
+      owner: { label: 'De quién', title: 'Cualquiera puede copiar un nombre. Solo ella puede hacer que su sitio devuelva el enlace', text: 'El sitio de ella nombra las dos cuentas, y las dos nombran su sitio.', alt: 'Dos cuentas, una al lado de la otra: un solo dueño. El sitio de la empresa enlaza a ambas y ambas lo enlazan, y eso no se puede copiar; el mismo usuario y el mismo nombre, sí' },
       past: { label: 'Antes', title: 'En 2014 trabajaba para un inversionista que hoy tiene el 22% de su empresa', text: 'Su perfil ya no lo dice. Una copia de entonces, sí.', alt: 'Versiones anteriores de un perfil: de 2014 a 2016 llevaba el nombre Elena Marquez-Ruiz, analista en Harlan Ridge' },
       letter: { label: 'Correo', title: 'La firma es auténtica. El remitente, no', text: 'Una letra de más en el dominio, y otra cuenta bancaria para la factura.', alt: 'La comprobación de un correo: firmado por solarraltiplano.example, un dominio que se parece al de la ficha, con un enlace que lleva a otro sitio' },
     },
@@ -323,8 +324,8 @@ const es: Words = {
     hours: { label: 'Porcentaje de operaciones cerradas por el stop en menos de 15 minutos', of: '{time}: {hit} de cada 100', open: '9:30', noon: '13:00' },
     no: 'Alguien tiene que decir que no',
     noText: 'El límite de pérdida diaria, el trailing drawdown de su cuenta de fondeo, las comisiones, el deslizamiento, una decisión de tasas dentro de once minutos. Luft lo tiene todo en cuenta a la vez y le da un solo número: el mayor tamaño que todavía puede permitirse. Hay días en que ese número es cero.',
-    noFacts: [['Dice que no', 'Stop dentro del ruido, límite casi agotado, demasiadas pérdidas seguidas'], ['Dice menos', 'El tamaño que cumple todas las reglas, y cuál de ellas decide']],
-    noAlt: 'Luft con un gráfico de Bitcoin y la orden al lado: se pidieron 600 $, las reglas permiten 250 $, y un aviso amarillo dice que las comisiones y el deslizamiento se llevan el 44 % de la distancia al stop',
+    noFacts: [['Dice que no', 'Stop dentro del ruido, límite casi agotado, demasiadas pérdidas seguidas'], ['Dice que menos', 'El tamaño que cumple todas las reglas, y cuál de ellas decide']],
+    noAlt: 'Luft con un gráfico de Bitcoin y la orden al lado: se pidieron US$600, las reglas permiten US$250, y un aviso amarillo dice que las comisiones y el deslizamiento se llevan el 44% de la distancia al stop',
     twins: 'Conozca a otras mil versiones de usted',
     twinsText: [
       'Operan los mismos mercados, en la misma dirección, con los mismos tamaños y a las mismas horas, pero en otros días. Luft deja que todas lleguen hasta el final y le muestra qué lugar ocupa usted entre ellas. Desde ahí, un buen mes se ve distinto.',
@@ -359,17 +360,17 @@ const es: Words = {
   trade: {
     name: 'Del plan al resultado', label: 'Luft, momento a momento', file: 'Enfrentar la próxima hora',
     steps: {
-      plan: { label: 'Antes', title: 'Usted dice la pérdida. Luft dice el tamaño', text: 'De ahí salen el stop, el objetivo y los costes, y las dos líneas del gráfico muestran el dinero.', alt: 'Luft antes de una operación en Bitcoin: 100 $ de pérdida como máximo, y de ahí el tamaño, el stop en −100 $, el objetivo en +177 $ y los costes' },
-      lever: { label: 'Apalancamiento', title: 'Con 25x, 56 días del último año la habrían cerrado a la fuerza', text: 'Cada cuadro rojo es uno de ellos.', alt: 'Un calendario del último año con 56 días rojos en los que una posición de Bitcoin con apalancamiento 25x habría sido liquidada' },
-      run: { label: 'Durante', title: 'Cuánto falta para el stop, cuánto para el objetivo', text: 'Cerrar, cerrar la mitad o llevar el stop al punto de equilibrio.', alt: 'Tres operaciones de práctica abiertas en Luft: Bitcoin en corto con +142 $, Solana en corto con +25 $ y Ether en largo con −6 $, con stop, entrada y objetivo en el gráfico' },
-      after: { label: 'Después', title: 'Lo que trajo el precio, lo que se llevaron los costes', text: 'Doce horas en tres líneas.', alt: 'Luft después de la operación: el movimiento del precio trajo 151,70 $, los costes se llevaron 8,30 $, el resultado es +143,40 $, y el camino de la entrada a la salida está dibujado en el gráfico' },
+      plan: { label: 'Antes', title: 'Usted fija la pérdida. Luft fija el tamaño', text: 'De ahí salen el stop, el objetivo y los costos, y las dos líneas del gráfico muestran el dinero.', alt: 'Luft antes de una operación en Bitcoin: US$100 de pérdida como máximo, y de ahí el tamaño, el stop en −US$100, el objetivo en +US$177 y los costos' },
+      lever: { label: 'Apalancamiento', title: 'Con 25x, 56 días del último año habrían cerrado la operación a la fuerza', text: 'Cada cuadro rojo es uno de ellos.', alt: 'Un calendario del último año con 56 días rojos en los que una posición de Bitcoin con apalancamiento 25x habría sido liquidada' },
+      run: { label: 'Durante', title: 'Cuánto falta para el stop, cuánto para el objetivo', text: 'Cerrar, cerrar la mitad o llevar el stop al punto de equilibrio.', alt: 'Tres operaciones de práctica abiertas en Luft: Bitcoin en corto con +US$142, Solana en corto con +US$25 y Ether en largo con −US$6, con stop, entrada y objetivo en el gráfico' },
+      after: { label: 'Después', title: 'Lo que trajo el precio, lo que se llevaron los costos', text: 'Doce horas en tres líneas.', alt: 'Luft después de la operación: el movimiento del precio trajo US$151,70, los costos se llevaron US$8,30, el resultado es +US$143,40, y el camino de la entrada a la salida está dibujado en el gráfico' },
     },
   },
   desk: {
     numbers: 'es', dates: 'es', money: 'US${}', percent: '{}%',
     before: 'La hora anterior', after: 'La hora siguiente', hour: 'Nueva York, hora ', of: 'de', play: 'Reproducir la hora', next: 'Otra hora',
     market: 'Bitcoin perpetuo', candles: 'Bitcoin perpetuo, 5 minutos', side: 'Dirección', buy: 'Comprar', sell: 'Vender',
-    stopAway: 'Stop, distancia en US$', targetAway: 'Objetivo, dist. en US$', noiseLabel: 'Poner el stop donde lo alcanza el ruido', noise: 'El ruido lo alcanza', odds: '1 de {}', pill: '1/{}',
+    stopAway: 'Stop, distancia en US$', targetAway: 'Objetivo, dist. en US$', noiseLabel: 'Poner el stop donde lo alcanza el ruido', noise: 'El ruido lo alcanza', odds: '1 de cada {}', pill: '1/{}',
     timesLabel: 'Poner el objetivo a un múltiplo del stop', times: 'Veces el stop',
     stopped: 'Si toca el stop', reached: 'En el objetivo', share: 'Stop por ruido', size: 'Tamaño con riesgo de {}', fees: 'Comisiones', cost: '{} del stop',
     stop: 'Stop', target: 'Objetivo',
@@ -388,11 +389,12 @@ const es: Words = {
     meta: ['1234 pruebas', 'Hasta 26 años de precios', 'Realizadas el 24 de diciembre de 2026'],
     byTime: 'Resultados por temporalidad',
     byTimeText: [
-      'Antes de costos, la operación media no valía casi nada en ninguna temporalidad. Los costos decidieron el resto. En velas de cinco minutos, una operación en Bitcoin pagó el 47% del dinero en riesgo en comisiones, deslizamiento y funding; una en futuros del Nasdaq 100, el 1%.',
+      'Antes de costos, en la mitad más reciente del historial, la operación media no valía casi nada en ninguna temporalidad. Los costos decidieron el resto. En velas de cinco minutos, una operación en Bitcoin pagó el 47% del dinero en riesgo en comisiones, deslizamiento y funding; una en futuros del Nasdaq 100, el 1%.',
       'Los resultados están en R, la distancia de la entrada al stop. Si usted arriesga US$250 por operación, −0,20 R es una pérdida media de US$50 en cada una.',
     ],
     byTimeHead: ['Velas', 'Operaciones', 'Antes de costos', 'Después de costos'],
     frames: { '5m': '5 minutos', '15m': '15 minutos', '1h': '1 hora', '4h': '4 horas', '1d': '1 día' },
+    framesShort: { '5m': '5 min', '15m': '15 min', '1h': '1 h', '4h': '4 h', '1d': '1 día' },
     bySetup: 'Resultados de cada setup después de costos',
     bySetupText: 'Resultado medio de una operación en R en la mitad más reciente del historial, con los ocho mercados juntos. Las cifras en violeta son de setups que se veían bien en ambas mitades, pero no más de lo que la suerte puede explicar. Un guion significa que el setup no existe en esa temporalidad o tuvo menos de 30 operaciones.',
     bySetupHead: 'Setup y su señal de compra',
@@ -468,7 +470,7 @@ const es: Words = {
   },
   contact: {
     title: 'Solicitar acceso o escribirnos · Koroleva Lab',
-    description: 'Escriba a Koroleva Lab para probar Gotha o Luft, para avisar de un error en este sitio o de un problema de seguridad en un programa, o si es de la prensa.',
+    description: 'Escriba a Koroleva Lab para probar Gotha o Luft, para avisar de un error en este sitio o de un problema de seguridad en un programa, o con una consulta de prensa.',
     crumb: 'Contacto', h1: 'Solicitar acceso', lead: 'Cuéntenos quién es y para qué usaría el programa. Respondemos por correo.',
     form: {
       program: 'Programa', name: 'Nombre', email: 'Correo', work: 'Empresa o profesión', optional: 'opcional', use: '¿Para qué lo usaría?', rules: 'Cumpliré las <a href="/responsible-use/">reglas de uso de Gotha</a>',
@@ -480,7 +482,7 @@ const es: Words = {
       ['Un error en este sitio', 'La dirección de la página, qué está mal y, si la tiene, una fuente.'],
       ['Un problema de seguridad', 'Qué encontró y cómo repetirlo. Las <a href="/security/">reglas para investigar fallos</a> son breves.'],
       ['Prensa', 'Los textos, logotipos e imágenes están en la <a href="/press/">página de prensa</a>. Si necesita algo más, pídalo.'],
-      ['Sus datos personales', 'Qué guardamos sobre usted, o que quiere que lo corrijamos o lo borremos. En <a href="/privacy/">Privacidad</a> se explica cómo respondemos y qué no podemos ver.'],
+      ['Sus datos personales', 'Pregunte qué guardamos sobre usted, o pida que lo corrijamos o lo borremos. En <a href="/privacy/">Privacidad</a> se explica cómo respondemos y qué no podemos ver.'],
     ],
   },
   numbers: 'cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce'.split(' '),
@@ -503,7 +505,7 @@ const es: Words = {
           ['Una sola casilla', 'Un nombre, un enlace, un número, una imagen, un correo, un documento: Gotha ve qué es y dice qué va a pasar antes de preguntar a nadie.'],
           ['Fuentes', 'Las claves, el modelo y las comprobaciones gratuitas se conectan en una página y funcionan de inmediato. Una clave guardada nunca se muestra.'],
           ['Menos pestañas', 'Una ficha muestra las pestañas que contienen algo. Las vacías esperan en el menú More, cada una con una línea que dice para qué sirve.'],
-          ['El botón para su navegador', 'Una extensión para Chrome, Edge y Brave le entrega a Gotha la página abierta cuando usted la pulsa: su imagen, sus palabras, la dirección, la hora y las sumas de verificación. Hasta ahora solo se ha probado en Chrome.'],
+          ['El botón para su navegador', 'Una extensión para Chrome, Edge y Brave le entrega a Gotha la página abierta cuando usted pulsa el botón: su imagen, sus palabras, la dirección, la hora y las sumas de verificación. Hasta ahora solo se ha probado en Chrome.'],
           ['Perfiles anteriores', 'Lo que una cuenta de X, Instagram, Facebook, YouTube o GitHub decía de sí misma en otros años, según las copias del Web Archive, y si el nombre de usuario fue antes de otra persona.'],
           ['Un correo desde su archivo', 'La firma de los servidores del remitente, el camino de servidor en servidor y lo que no encaja: un dominio parecido al de una de sus fichas, una respuesta que va a otro lado, un enlace que lleva a otra dirección.'],
           ['Un nombre de usuario en más de 80 sitios', 'Las cuentas se juntan solo con un motivo. Los nombres simplemente ocupados quedan aparte.'],
@@ -515,7 +517,7 @@ const es: Words = {
       'gotha-0.3.0': {
         lead: 'Lo que encontró una larga prueba de todo el programa, corregido.',
         added: [
-          ['Nombres en listas de sanciones', 'De 7,715 personas de la lista de Estados Unidos, 436 no aparecían con su propio nombre, porque la lista lo escribe en otro orden. Ahora es 1. También se encuentran las empresas con la forma jurídica delante.'],
+          ['Nombres en listas de sanciones', 'De 7715 personas de la lista de Estados Unidos, 436 no aparecían con su propio nombre, porque la lista lo escribe en otro orden. Ahora es solo una. También se encuentran las empresas con la forma jurídica delante.'],
           ['Una lista que no responde', 'Se le vuelve a preguntar, y una investigación la nombra en vez de decir que no hay nada nuevo.'],
           ['Fichas borradas', 'Lo hallado sobre una ficha borrada podía acabar en otra. Ahora ningún número se asigna dos veces.'],
           ['Contactos dentro de citas', 'Un teléfono o un correo dentro de una cita ya no se cuela en informes ni en paquetes de pruebas.'],
@@ -528,7 +530,7 @@ const es: Words = {
         lead: 'Lo que encontró una larga prueba de todo el programa, corregido. Sigue siendo solo trading de práctica: ninguna orden sale de la computadora.',
         added: [
           ['Los stops de las operaciones abiertas', 'El tamaño de una operación más supone ahora que saltan todos los stops que ya tiene. Antes, dos operaciones podían gastar cada una el día entero.'],
-          ['La suerte', 'Luft habla de suerte a partir de 50 operaciones, ya no desde cinco. En historiales inventados sin ventaja, revisados tras cada operación, la daba por improbable en el 30% a 45% de los casos; ahora, en el 2% a 6.5%.'],
+          ['La suerte', 'Luft habla de suerte a partir de 50 operaciones, ya no desde cinco. En historiales inventados sin ventaja, revisados tras cada operación, la daba por improbable entre el 30% y el 45% de las veces; ahora, entre el 2% y el 6,5%.'],
           ['Precios que se detuvieron', 'A los diez segundos Luft lo dice, no acepta operaciones de práctica con ellos y avisa de que ahí las alertas de precio no pueden saltar.'],
           ['Resultados completos', 'La Black box cuenta todas las operaciones, no solo las 500 más recientes, y conserva la que estaba abierta cuando Luft se cerró a la fuerza.'],
           ['Números como usted los escribe', 'Un precio como 50,151.3 se leía como 50.151. Ahora se entienden comas, puntos y espacios.'],
@@ -595,7 +597,7 @@ const es: Words = {
     description: 'Privacidad, condiciones, riesgos, seguridad, uso responsable de Gotha, accesibilidad y normas de investigación de Koroleva Lab en un solo lugar.',
     trust: 'Cómo trabajamos', terms: 'Condiciones y avisos', missing: 'Si falta algo', missingText: 'Escriba a {mail} si necesita una respuesta que no está aquí.',
     changed: 'Última modificación: {date}', others: 'Otros documentos',
-    translation: 'Esto es una traducción. Si difiere del <a href="{original}">texto en inglés</a>, vale el texto en inglés.',
+    translation: 'Esto es una traducción. Si difiere del <a href="{original}">texto en inglés</a>, prevalece el texto en inglés.',
   },
   press: {
     title: 'Prensa y logotipos · Koroleva Lab', description: 'Koroleva Lab, Gotha y Luft en pocas palabras: datos, logotipos en SVG y PNG, capturas de pantalla y la dirección para consultas de prensa.',
@@ -649,7 +651,7 @@ const es: Words = {
       lead: 'El calendario de la Reserva Federal para 2027: {n} decisiones de tasas, una reunión de estrategia en octubre sin decisión y ninguna reunión en diciembre.',
       sources: ['Reserva Federal, calendario de reuniones', 'Reserva Federal, rueda de prensa del 28 de octubre de 2026', 'Reserva Federal, horario del comunicado y de la rueda de prensa'],
       before: [
-        'El Comité Federal de Mercado Abierto se reúne ocho veces en 2027, como siempre, pero solo en {count} de ellas fija la tasa de los fondos federales. La reunión del 26 y 27 de octubre está dedicada a la estrategia de política monetaria. Al anunciar el cambio el 28 de octubre de 2026, el presidente de la Fed, Kevin Warsh, dijo que no espera allí ni una votación sobre la tasa ni un comunicado de política monetaria, y que en 2028 habrá dos reuniones de ese tipo.',
+        'El Comité Federal de Mercado Abierto celebra ocho reuniones en 2027, como siempre, pero solo en {count} de ellas fija la tasa de los fondos federales. La reunión del 26 y 27 de octubre está dedicada a la estrategia de política monetaria. Al anunciar el cambio el 28 de octubre de 2026, el presidente de la Fed, Kevin Warsh, dijo que no espera allí ni una votación sobre la tasa ni un comunicado de política monetaria, y que en 2028 habrá dos reuniones de ese tipo.',
         'En 2027 no hay reunión en diciembre. La última decisión de tasas del año llega el {last}, y la reunión siguiente está prevista para el 25 y 26 de enero de 2028.',
       ],
       head: ['Reunión', 'Decisión', 'Actas', 'Notas'], none: 'Sin decisión', sep: 'Con proyecciones (SEP)',
@@ -674,7 +676,7 @@ const es: Words = {
       lead: 'Cuándo publica la Oficina de Estadísticas Laborales los precios al consumidor y el informe de empleo en 2027, y qué decisión de la Reserva Federal sigue a cada uno.',
       sources: ['Bureau of Labor Statistics, calendario de publicación del IPC', 'Bureau of Labor Statistics, calendario de publicación del informe de empleo', 'Reserva Federal, calendario de reuniones'],
       before: ['La Oficina de Estadísticas Laborales de Estados Unidos (BLS) publica cada mes dos datos que siguen de cerca quienes operan tasas de interés y divisas: el índice de precios al consumidor (IPC, en inglés CPI) y el informe de empleo, llamado Employment Situation y conocido por las nóminas no agrícolas. Los dos salen a las 8:30, hora del Este. La tabla ordena las fechas de 2027 por mes de referencia, con la primera decisión de la Reserva Federal después de cada dato del IPC.'],
-      head: ['Mes de referencia', 'Informe de empleo', 'IPC', 'Siguiente decisión del FOMC'], gap: '{date} ({days} días después del IPC)', one: '{date} (1 día después del IPC)', none: 'después de la reunión del 17 de noviembre',
+      head: ['Mes de referencia', 'Informe de empleo', 'IPC', 'Siguiente decisión del FOMC'], gap: '{date} ({days} días después del IPC)', one: '{date} (1 día después del IPC)', none: 'mié 26 de enero de 2028 (47 días después del IPC)',
       after: ['Los {fridays} informes de empleo caen en viernes. {Close} de los datos del IPC salen en la semana previa a una decisión del FOMC, así que el comité vota con una lectura reciente de la inflación en la mano. La publicación de diciembre de 2027 aún no figura en el calendario del BLS.'],
     },
     markets: {

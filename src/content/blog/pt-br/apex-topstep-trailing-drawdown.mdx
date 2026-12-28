@@ -92,8 +92,8 @@ do dinheiro em risco. Os dois arriscam 40 pontos para ganhar 60, até três veze
 <Table head={['De cada 100 contas', 'Bateram no limite', 'Aprovadas', 'Prazo esgotado']} num={[1, 2, 3]}
   rows={[...Object.keys(names).map((k) => [`Pequena vantagem, ${names[k]}`, ...fate(main[k])]), ...Object.keys(names).map((k) => [`Moeda, ${names[k]}`, ...fate(coin[k])])]} />
 
-Entre as duas contas da Apex, o limite intraday custa ao trader com vantagem {n0(main.close.passed - main.intraday.passed)} aprovações em cada 100. À moeda,
-custa {n0(coin.close.passed - coin.intraday.passed)}.
+Entre as duas contas da Apex, o limite intraday custa ao trader com vantagem {f.n(main.close.passed - main.intraday.passed, 1)} aprovações em cada 100. À moeda,
+custa {f.n(coin.close.passed - coin.intraday.passed, 1)}.
 
 Mesmo assim, a moeda é aprovada {n0(coin.topstep.passed)} vezes em cada 100 na Topstep. Quem passou em uma avaliação mostrou pouco sobre o seu método, e
 quem foi reprovado em uma também mostrou pouco.
@@ -118,7 +118,7 @@ em até 15 minutos [em 70 de cada 100 casos](/pt-br/blog/best-time-to-trade-nq-e
 ## Uma conta maior é uma prova mais difícil
 
 O valor no rótulo cresce mais depressa do que a folga. A conta de US$ 50.000 pede que você ganhe 1,5 vez o que pode perder. A de US$ 150.000 da Apex pede 2,25 vezes.
-Mantivemos a mesma parcela da folga em risco, 16% em cada operação, e contamos as aprovações do trader com vantagem.
+Mantivemos a mesma parcela da folga em risco, 16% em cada operação, e contamos as aprovações do trader com vantagem em um novo sorteio de contas.
 
 <Table head={['Conta', 'Folga', 'Meta', 'Razão', 'Fim do dia', 'Intraday']} num={[1, 2, 3, 4, 5]}
   rows={[...Object.entries(acc.topstep).map(([k, v]) => [`Topstep ${size(k)}`, usd(v.limit), usd(v.target), f.n(v.target / v.limit, 2), `${n0(v.topstep.passed)}%`, '–']),

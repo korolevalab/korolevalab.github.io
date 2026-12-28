@@ -91,8 +91,8 @@ parte del dinero en riesgo. Los dos arriesgan 40 puntos para ganar 60, hasta tre
 <Table head={['De cada 100 cuentas', 'Tocaron el límite', 'Aprobaron', 'Se quedaron sin tiempo']} num={[1, 2, 3]}
   rows={[...Object.keys(names).map((k) => [`Pequeña ventaja, ${names[k]}`, ...fate(main[k])]), ...Object.keys(names).map((k) => [`Moneda, ${names[k]}`, ...fate(coin[k])])]} />
 
-Entre las dos cuentas de Apex, el límite intradía le cuesta al trader con ventaja {n0(main.close.passed - main.intraday.passed)} aprobados de cada 100. A la
-moneda le cuesta {n0(coin.close.passed - coin.intraday.passed)}.
+Entre las dos cuentas de Apex, el límite intradía le cuesta al trader con ventaja {f.n(main.close.passed - main.intraday.passed, 1)} aprobados de cada 100. A la
+moneda le cuesta {f.n(coin.close.passed - coin.intraday.passed, 1)}.
 
 Aun así, la moneda aprueba en Topstep {n0(coin.topstep.passed)} veces de cada 100. Haber aprobado una evaluación dice poco del método, y haber fallado
 en una también dice poco.
@@ -117,7 +117,7 @@ en menos de 15 minutos [en 70 de cada 100 casos](/es/blog/best-time-to-trade-nq-
 ## Una cuenta más grande es un examen más difícil
 
 La etiqueta crece más rápido que el colchón. La cuenta de US$50.000 le pide ganar 1,5 veces lo que puede perder. La de US$150.000 de Apex pide 2,25 veces.
-Mantuvimos igual la parte del colchón en riesgo, un 16% en cada operación, y contamos los aprobados del trader con ventaja.
+Mantuvimos igual la parte del colchón en riesgo, un 16% en cada operación, y contamos los aprobados del trader con ventaja en un nuevo sorteo de cuentas.
 
 <Table head={['Cuenta', 'Colchón', 'Meta', 'Meta / colchón', 'Cierre del día', 'Intradía']} num={[1, 2, 3, 4, 5]}
   rows={[...Object.entries(acc.topstep).map(([k, v]) => [`Topstep ${k}`, usd(v.limit), usd(v.target), f.n(v.target / v.limit, 2), `${n0(v.topstep.passed)}%`, '–']),

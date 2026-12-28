@@ -91,8 +91,8 @@ des riskierten Geldes. Beide riskieren 40 Punkte, um 60 zu gewinnen, bis zu drei
 <Table head={['Von 100 Konten', 'Am Limit gescheitert', 'Bestanden', 'Zeit abgelaufen']} num={[1, 2, 3]}
   rows={[...Object.keys(names).map((k) => [`Kleiner Vorteil, ${names[k]}`, ...fate(main[k])]), ...Object.keys(names).map((k) => [`Münze, ${names[k]}`, ...fate(coin[k])])]} />
 
-Vergleicht man die beiden Konten von Apex, kostet das Intraday-Limit den besseren Trader je 100 Konten {n0(main.close.passed - main.intraday.passed)} bestandene Evaluationen. Die Münze
-kostet es {n0(coin.close.passed - coin.intraday.passed)}.
+Vergleicht man die beiden Konten von Apex, kostet das Intraday-Limit den besseren Trader je 100 Konten {f.n(main.close.passed - main.intraday.passed, 1)} bestandene Evaluationen. Die Münze
+kostet es {f.n(coin.close.passed - coin.intraday.passed, 1)}.
 
 Trotzdem besteht die Münze bei Topstep in {n0(coin.topstep.passed)} von 100 Fällen. Wer eine Evaluation bestanden hat, hat damit wenig über seine Methode gezeigt, und
 wer an einer gescheitert ist, ebenso wenig.
@@ -117,7 +117,7 @@ innerhalb von 15 Minuten [in 70 von 100 Fällen](/de/blog/best-time-to-trade-nq-
 ## Ein größeres Konto ist die schwerere Prüfung
 
 Das Etikett wächst schneller als der Spielraum. Beim 50.000-Dollar-Konto müssen Sie das 1,5-Fache dessen verdienen, was Sie verlieren dürfen. Beim 150.000-Dollar-Konto von Apex ist es das 2,25-Fache.
-Den riskierten Anteil am Spielraum haben wir gleich gelassen, 16&nbsp;% in jedem Trade, und gezählt, wie oft der bessere Trader besteht.
+Den riskierten Anteil am Spielraum haben wir gleich gelassen, 16&nbsp;% in jedem Trade, und an neu gezogenen Konten gezählt, wie oft der bessere Trader besteht.
 
 <Table head={['Konto', 'Spielraum', 'Ziel', 'Verhältnis', 'End-of-Day', 'Intraday']} num={[1, 2, 3, 4, 5]}
   rows={[...Object.entries(acc.topstep).map(([k, v]) => [`Topstep ${k}`, usd(v.limit), usd(v.target), f.n(v.target / v.limit, 2), pct(v.topstep.passed), '–']),
@@ -145,7 +145,7 @@ bewegt, würde das 50.000-Dollar-Konto in {pct(d.theory.static)} der Fälle best
 Jedes Konto besteht aus ganzen Handelstagen, zufällig gezogen aus {d.days} Sitzungen des NQ zwischen dem {f.date(d.from)} und dem {f.date(d.to)}. Die Einstiege fallen zufällig
 zwischen 9:30 und 15 Uhr New Yorker Zeit, und bis 15:55 Uhr ist jeder Trade geschlossen. Angesetzt haben wir 1,20&nbsp;$ Gebühren pro Micro-Kontrakt, einen Tick Slippage bei jeder
 Market-Order und zwei bei einem Stop. Der Vorteil entstand, indem wir einem Teil der Trades die bessere Richtung gaben. In jeder Zeile stehen {n0(d.accounts)} Konten,
-und alle Regeln sehen dieselben Trades. Dreißig Kalendertage zählen als 21 Handelstage, und ein Konto bei Topstep haben wir bis zu 250 lang verfolgt.
+und alle Regeln sehen dieselben Trades. Dreißig Kalendertage zählen als 21 Handelstage, und ein Konto bei Topstep haben wir bis zu 250 Handelstage lang verfolgt.
 
 Innerhalb einer Fünf-Minuten-Kerze ist unbekannt, ob das Hoch oder das Tief zuerst kam. Je nachdem, ob die Reihenfolge dem Trader immer nützt oder nie, beendet das Intraday-Limit {n0(d.checks.peak.edge.intraday.hit)} bis {n0(d.checks.dip.edge.intraday.hit)} von 100
 Konten, und sein Abstand zum End-of-Day-Limit von Apex bleibt bei {n0(d.checks.dip.edge.intraday.hit - d.checks.dip.edge.close.hit)} bis {n0(d.checks.peak.edge.intraday.hit - d.checks.peak.edge.close.hit)}.

@@ -46,7 +46,7 @@ export function icsItems(slug: ScheduleSlug, lang: Lang): { name: string; items:
   const lists: Record<ScheduleSlug, () => IcsItem[]> = {
     'fomc-meeting-dates-2027': () => decisions.map((m) => ({ date: m.date, time: '14:00', tz: ET, summary: t.fomc, url: data.sources.fed, description: fill(t.fomcText, { span: f.span(m.date) }) })),
     'central-bank-meetings-2027': () => banks(lang).flatMap((b) => b.dates.map((x) => ({
-      date: x.date, ...(b.fed ? { time: '14:00', tz: ET } : {}), summary: b.event, url: b.src, description: x.note || fill(t.bankText, { bank: b.name }),
+      date: x.date, ...(b.fed ? { time: '14:00', tz: ET } : {}), summary: b.event, url: b.src, description: x.note ? `${x.note[0].toUpperCase()}${x.note.slice(1)}.` : fill(t.bankText, { bank: b.name }),
     }))),
     'us-cpi-and-jobs-report-dates-2027': () => data.cpi.flatMap(({ ref, date }) => [
       { date, time: '08:30', tz: ET, summary: fill(t.cpi, { month: f.ref(ref) }), description: t.cpiText, url: data.sources.cpi },

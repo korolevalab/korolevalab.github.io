@@ -37,7 +37,7 @@ const setup = (s: (typeof data.setups)[number]) => {
       <h2>{t.bySetup}</h2>
       <p>{t.bySetupText}</p>
     </div>
-    <div class="tablewrap"><table class="tbl five"><thead><tr><th>{t.bySetupHead}</th>{TFS.map(([k]) => <th class="n">{t.frames[k]}</th>)}</tr></thead>
+    <div class="tablewrap"><table class="tbl five"><thead><tr><th>{t.bySetupHead}</th>{TFS.map(([k]) => <th class="n"><span class="long">{t.frames[k]}</span><span class="short">{t.framesShort[k]}</span></th>)}</tr></thead>
       <tbody>{KINDS.map((kind) => <Fragment><tr class="group"><th colspan="6" scope="colgroup">{t.kinds[kind]}</th></tr>{data.setups.filter((s) => s.kind === kind).map((s) => { const [name, buys] = setup(s); return (
         <tr><th scope="row">{name}<small>{buys}</small></th>
           {TFS.map(([tf]) => { const c = cell(s, tf); return <td class:list={['n', c && (c.faded ? 'near' : c.r > 0 ? 'up' : 'down')]}>{c ? r(c.r) : '–'}</td>; })}</tr>); })}</Fragment>)}</tbody></table></div>

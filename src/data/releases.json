@@ -42,7 +42,7 @@
     "lead": "What a long test of the whole program found, put right. Still practice trading only: no order leaves the computer.",
     "added": [
       ["The stops of open trades", "The size of one more trade now assumes that every stop you already have is hit. Before, two trades could each use up the whole day."],
-      ["Luck", "Luft speaks about luck from 50 trades on, no longer from five. Invented records without an edge, looked at after every trade, were told in 30% to 45% of the cases that luck is unlikely; now in 2% to 6.5%."],
+      ["Luck", "Luft speaks about luck from 50 trades on, no longer from five. With invented records that have no edge, looked at after every trade, it called luck unlikely in 30% to 45% of the cases; now in 2% to 6.5%."],
       ["Prices that have stopped", "After ten seconds Luft says so, takes no practice trade on them and tells you that price alerts there cannot fire."],
       ["Complete results", "The Black box counts every trade, not only the newest 500, and keeps one that was open when Luft was ended by force."],
       ["Numbers as you write them", "A price such as 50,151.3 was read as 50.151. Commas, points and spaces are understood now."],
@@ -59,10 +59,10 @@
     "added": [
       ["Cases", "One question with everything about it in one place: the records and why each is there, notes, open points, a chronology and a journal."],
       ["Evidence packages", "One ZIP file with every fact, the words of its source, the saved pages, their screenshots and a checksum of every file. It can be read and checked without Gotha."],
-      ["Things of value", "Aircraft, ships and yachts, hotels, wineries, race horses and works of art. A find says what speaks for it and what against, and counts only after you have said that it is theirs."],
+      ["Things of value", "Aircraft, ships and yachts, hotels, wineries, racehorses and works of art. A find says what speaks for it and what against, and counts only after you have said that it is theirs."],
       ["Land", "Tax rolls, deeds and sales in the United States and the land of companies in France: city, kind, value, price and date, never an address."],
       ["Influence", "LittleSis, the interests of members of the House of Commons, donations in the United States, and owners of more than 5% from the papers at the SEC."],
-      ["Posts and pictures", "What stands out in the public posts of recorded accounts and on their pictures: names, tail numbers, codes, the same picture elsewhere. Nobody on a picture is recognized."],
+      ["Posts and pictures", "What stands out in the public posts of recorded accounts and in their pictures: names, tail numbers, codes, the same picture elsewhere. Nobody in a picture is recognised."],
       ["Numbers and addresses", "What a phone number or an email address says by itself, and where it stands in your files. It leaves your computer only when you press the button for it."],
       ["What was searched", "Every question with the place, the reason and the outcome, also where nothing was found. Beside a fact stands what speaks against it."],
       ["Find and export", "Any word in your notes, the saved pages and the reports. Records and connections as a spreadsheet, a graph or plain tables."],
@@ -110,7 +110,7 @@
     "lead": "The first release. Practice trading only: no order leaves the computer.",
     "added": [
       ["Charts", "Perpetuals from Binance, futures, shares and currencies from Yahoo, from one minute to one week, with 26 indicators and replay."],
-      ["The reach of noise", "How far the price is likely to travel, drawn into the chart. It never says where to."],
+      ["The reach of noise", "How far the price is likely to travel, drawn on the chart. It never says where to."],
       ["The desk", "A trade is checked before you take it: the chance that noise reaches the stop, the largest size your rules allow, the limits of the day."],
       ["Evidence", "32 well-known setups tested after costs. None held up, and Luft shows why."],
       ["The Lab", "Your own strategies, with a sealed part of the history that answers one question."],

@@ -18,7 +18,7 @@ Um stop se transforma em ordem quando o preço o atinge. Em um mercado rápido, 
 
 ## Uma previsão pode errar
 
-O Luft estima até onde o preço provavelmente vai andar. A estimativa vem do passado e é expressa como uma probabilidade. Um stop que o ruído atinge uma vez em cada dez casos é atingido em um de cada dez, e esses casos podem vir em sequência. O Luft não afirma nada sobre para onde o preço vai.
+O Luft estima até onde o preço provavelmente vai andar. A estimativa vem do passado e é expressa como uma probabilidade. Um stop que o ruído atinge uma vez em cada dez casos é de fato atingido em um de cada dez, e esses casos podem vir em sequência. O Luft não afirma nada sobre para onde o preço vai.
 
 ## Resultados simulados
 

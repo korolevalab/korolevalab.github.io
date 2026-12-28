@@ -24,7 +24,7 @@ Diese Grenzen sind Teil des Programmcodes, und automatische Tests prüfen sie.
 - **Gesichter.** Gotha vergleicht sie nie.
 - **Verschlossene Türen.** Es meldet sich nicht in fremden Konten an und umgeht keine Ablehnung.
 
-Ein Vorwurf bleibt in Gotha ein Vorwurf, mit dem Namen dessen, der ihn erhebt. Eine Telefonnummer oder ein privates Postfach wird erst gespeichert, wenn Sie es bestätigt haben.
+Ein Vorwurf bleibt in Gotha ein Vorwurf, mit dem Namen dessen, der ihn erhebt. Eine Telefonnummer oder ein privates Postfach wird erst gespeichert, wenn Sie das bestätigt haben.
 
 ## Wofür niemand es einsetzen darf
 
@@ -40,7 +40,7 @@ Ein Vorwurf bleibt in Gotha ein Vorwurf, mit dem Namen dessen, der ihn erhebt. E
 
 Wer Daten über Menschen speichert, ist dafür verantwortlich. Gilt für Sie die DSGVO oder ein ähnliches Gesetz, heißt das vor allem:
 
-1. **Haben Sie einen Grund.** Kennen Sie Ihre Rechtsgrundlage und schreiben Sie sie auf, bevor Sie anfangen. Sammeln Sie, was die Frage verlangt, und nicht mehr.
+1. **Klären Sie den Grund.** Stellen Sie fest, auf welche Rechtsgrundlage Sie sich stützen, und schreiben Sie sie auf, bevor Sie anfangen. Sammeln Sie, was die Frage verlangt, und nicht mehr.
 2. **Informieren Sie die Person.** Die DSGVO verlangt, dass Sie Menschen informieren, deren Daten Sie nicht von ihnen selbst haben, spätestens innerhalb eines Monats. Es gibt Ausnahmen, etwa wenn die Information einen rechtmäßigen Zweck vereiteln würde. Prüfen Sie, ob eine davon für Sie gilt.
 3. **Prüfen Sie, bevor Sie handeln.** Zwei Menschen können denselben Namen tragen, und eine Quelle kann sich irren. Öffnen Sie die Quelle und geben Sie der Person Gelegenheit zu antworten, bevor Sie gegen sie entscheiden.
 4. **Beantworten Sie Anfragen.** Menschen dürfen fragen, was Sie über sie gespeichert haben, und es berichtigen oder löschen lassen.

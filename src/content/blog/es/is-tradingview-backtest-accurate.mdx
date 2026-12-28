@@ -19,7 +19,7 @@ import d from '../../../generated/backtest.json';
 
 export const f = formats('es');
 export const big = (x) => f.n(x);
-export const signed = (x) => f.signed(x);
+export const signed = (x) => `${x < 0 ? '−' : '+'}${f.n(Math.abs(x), 1)}`;
 export const at = (m, minutes) => { const x = d.coin[m].by.find((b) => b.minutes === minutes); return x ? signed(x.mean) : ''; };
 export const nq = d.coin.NQ;
 export const hour = nq.by[0].mean;

@@ -65,7 +65,7 @@ stop in {hit(1.5, 24)} of 100 cases and its 2 ATR stop in {hit(2, 24)}.
 
 ## Which ATR multiplier to use
 
-Decide first how long the trade may take and how often you accept to be stopped out by noise. Then read off the multiplier.
+Decide first how long the trade may take and how often you accept being stopped out by noise. Then read off the multiplier.
 
 <Table head={['Candles held', 'On a 5-minute chart', 'Hit 1 time in 4', 'Hit 1 time in 2']} num={[2, 3]}
   rows={d.held.map((k, i) => [String(k), lasts[k], `${d.quarter[i][0].toFixed(1)} ATR`, `${d.quarter[i][1].toFixed(1)} ATR`])} />
@@ -82,7 +82,7 @@ money trades half the size.
 
 ## ATR stops and the time of day
 
-The table above averages over all hours. On an intraday chart of futures that hides the largest error. ATR(14) on five-minute candles takes half of its
+The table above averages over all hours. On an intraday chart of futures, that hides the largest error. ATR(14) on five-minute candles takes half of its
 value from the last 50 minutes or so. Before the New York open it has seen a quiet morning, and at 11 a.m. it still remembers the open.
 
 <Figure title="The same 2 ATR stop in NQ, by hour of entry" sub="Stops hit within one hour per 100 entries, five-minute chart, New York time">
@@ -130,7 +130,7 @@ Neither figure says that a wide stop earns more. It is hit less often and loses 
 ## How this was measured
 
 ATR(14) uses Wilder's smoothing, the default on TradingView. A stop counts as hit when a candle touches it. The daily futures charts go
-back to 2000, the hourly ones two years and the five-minute ones two months, counted from {longDate(nq.from)} for the hours of the day. Crypto goes back to 2019, five years and six months. The {d.charts} charts are not
+back to 2000, the hourly ones two years and the five-minute ones two months. The figures by the hour of the day start on {longDate(nq.from)}. For crypto the daily charts go back to 2019, the hourly ones five years and the five-minute ones six months. The {d.charts} charts are not
 independent of each other, since NQ and ES move together and the same weeks appear in several candle sizes. We left out {d.left_out} candles with an
 obviously wrong price.
 

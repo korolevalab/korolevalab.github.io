@@ -20,7 +20,7 @@ We aim for level AA of the Web Content Accessibility Guidelines, version 2.2. No
 - Text can be enlarged to 200 percent, and pages fit a narrow phone.
 - If your system asks for less motion, the pages stand still.
 
-We check the pages with the automated rules of axe-core on a phone width and a desktop width. A program finds only a part of the barriers, so we depend on people who tell us about the rest.
+We check the pages with the automated rules of axe-core at a phone width and a desktop width. A program finds only some of the barriers, so we depend on people who tell us about the rest.
 
 ## What does not work well yet
 

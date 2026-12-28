@@ -18,7 +18,7 @@ Un stop se convierte en una orden cuando el precio lo alcanza. En un mercado rá
 
 ## Un pronóstico puede fallar
 
-Luft estima hasta dónde es probable que se mueva el precio. La estimación procede del pasado y se expresa como una probabilidad. Un stop que el ruido alcanza una vez de cada diez se alcanza en uno de cada diez casos, y esos casos pueden venir seguidos. Luft no afirma nada sobre hacia dónde irá el precio.
+Luft estima hasta dónde es probable que se mueva el precio. La estimación procede del pasado y se expresa como una probabilidad. Un stop que el ruido alcanza una vez de cada diez se alcanza realmente en uno de cada diez casos, y esos casos pueden venir seguidos. Luft no afirma nada sobre hacia dónde irá el precio.
 
 ## Resultados simulados
 

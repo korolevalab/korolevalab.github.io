@@ -140,7 +140,7 @@ export function words(s: State, t: Speech): Report {
   const base = {
     stopped: money(-(s.stop + fees(s)) * size(s), t), reached: money((s.target - fees(s)) * size(s), t), share: percent(share, t), split: (100 * s.stop) / (s.stop + s.target),
     size: `${size(s).toLocaleString(t.numbers, { minimumFractionDigits: 3 })} BTC`, cost: t.cost.replace('{}', percent(Math.round((fees(s) / s.stop) * 100), t)),
-    when: new Date(HOURS[s.hour].at * 1000).toLocaleString(t.dates, { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'America/New_York' }),
+    when: new Date(HOURS[s.hour].at * 1000).toLocaleString(t.dates, { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'America/New_York' }).replace(/^1 de /, t.dates === 'pt-BR' ? '1º de ' : '1 de '),
   };
   const say = (text: string) => fill(text, { minutes: o.minutes, money: money(o.money, t), share, limit: LIMIT * 100, far: dollars(Math.ceil(far / 10) * 10, t), risk: risk(t) });
   if (s.shown) return { ...base, verdict: !done ? 'ok' : o.money < 0 ? 'lose' : 'win', button: done ? t.next : t.running.button,

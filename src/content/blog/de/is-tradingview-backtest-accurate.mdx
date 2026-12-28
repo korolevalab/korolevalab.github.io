@@ -20,12 +20,13 @@ import d from '../../../generated/backtest.json';
 export const f = formats('de');
 export const big = (x) => f.n(x);
 export const pct = (x) => `${f.point(x)}\u00a0%`;
-export const at = (m, minutes) => { const x = d.coin[m].by.find((b) => b.minutes === minutes); return x ? f.signed(x.mean) : ''; };
+export const signed = (x) => `${x < 0 ? '−' : '+'}${f.n(Math.abs(x), 1)}`;
+export const at = (m, minutes) => { const x = d.coin[m].by.find((b) => b.minutes === minutes); return x ? signed(x.mean) : ''; };
 export const nq = d.coin.NQ;
 export const hour = nq.by[0].mean;
 export const hourly = d.bracket.filter((b) => b.minutes === 60);
 export const quarter = d.bracket.filter((b) => b.minutes === 15);
-export const side = (x) => [big(x.trades), pct(x.won), f.signed(x.mean)];
+export const side = (x) => [big(x.trades), pct(x.won), signed(x.mean)];
 
 Das hängt davon ab, wo der Trade stattfindet. Entscheidet das Skript bei Kerzenschluss, steigt es zur nächsten Eröffnung ein und zahlt es Gebühren und Slippage,
 liegt der Test nah an dem, was die Kurse hergaben. Was innerhalb einer Kerze geschieht, ist geraten. Ein Skript, das die Zukunft kennt oder auf
@@ -34,7 +35,7 @@ Heikin-Ashi-Kerzen handelt, kommt auf Ergebnisse, die niemand hätte erzielen k�
 Wir haben die Regeln aus der Dokumentation von TradingView genommen, sie nachgebaut und mit feineren Kursen verglichen.
 
 <Key items={[
-  [`${f.signed(hour)}`, 'NQ-Punkte pro Trade für einen Münzwurf mit Trailing-Stop, auf Stundenkerzen und nach den Standardregeln'],
+  [`${signed(hour)}`, 'NQ-Punkte pro Trade für einen Münzwurf mit Trailing-Stop, auf Stundenkerzen und nach den Standardregeln'],
   [pct(hourly[0].right), 'so oft nannte der Tester den richtigen Ausstieg, wenn Stop und Ziel in derselben Stundenkerze lagen'],
   [pct(d.vanish.high.futures[1]), 'der Ausbrüche, die in NQ und ES während einer Stundenkerze auftauchten, waren bei Kerzenschluss verschwunden'],
 ]} />

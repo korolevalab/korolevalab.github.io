@@ -18,7 +18,7 @@ updated: "2026-12-28"
 
 ## What is up to you
 
-- The data lies in ordinary files, and the programs, up to the current versions, do not encrypt them. The password of a profile closes the window and does not encrypt the files either. Turn on the encryption of your disk, such as FileVault on a Mac.
+- The data lies in ordinary files, and the programs, up to the current versions, do not encrypt them. The password of a profile locks the window and does not encrypt the files either. Turn on the encryption of your disk, such as FileVault on a Mac.
 - Keys for services you connect to Gotha lie in a settings file. Gotha does not show a stored key again. Give each key a spending limit, and do not share the folder.
 - Make backups, and keep them as safe as the original. Since version 0.2.0 both programs make one a day by themselves, but on the same disk. Keep another one elsewhere.
 - The Mac apps, up to the current versions, are not signed with an Apple certificate. Accept a copy only from us.

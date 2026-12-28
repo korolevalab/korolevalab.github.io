@@ -68,7 +68,7 @@ and give the distance that noise reached in 25 of 100 cases.
 
 In the first half hour after the open, a stop that noise reaches one time in four is {n0(half('NQ', '9:30')[3])} points wide in NQ, or {dollars(half('NQ', '9:30')[3], 2)} on
 one micro contract. At 1 p.m. it is {n0(half('NQ', '13:00')[3])} points, or {dollars(half('NQ', '13:00')[3], 2)}. Whoever risks the same money on both trades has to be about
-two and a half times smaller at the open. Traders who keep the size and the stop of a quiet afternoon at 9:30 are taking a
+two and a half times smaller at the open. Traders who at 9:30 keep the size and the stop of a quiet afternoon are taking a
 different bet from the one they planned.
 
 ## No hour favours buyers or sellers
@@ -95,14 +95,14 @@ open and {half('NQ', '0:30')[5].toFixed(1)}% after midnight.
 
 - **Fed decisions, 2 p.m.** On the {d.NQ.hours.fed.days} decision days of 2025 and 2026, the hour from 2 p.m. was {(d.NQ.hours.fed.with / d.NQ.hours.fed.without).toFixed(1)} times as wide as on other days in NQ and {(d.ES.hours.fed.with / d.ES.hours.fed.without).toFixed(1)} times in ES. The [dates for 2027](/calendar/fomc-meeting-dates-2027/) are known.
 - **US reports, 8:30 a.m.** Inflation and jobs data come out an hour before the open. The [CPI and jobs report dates](/calendar/us-cpi-and-jobs-report-dates-2027/) tell you which mornings to treat differently.
-- **The close, 3:30 p.m.** The last half hour is the only part of the afternoon that comes near the morning. A 40-point stop in NQ was hit in {half('NQ', '15:30')[2]} of 100 cases, as often as between 11:30 and noon.
+- **The last half hour, from 3:30 p.m.** It is the only part of the afternoon that comes near the morning. A 40-point stop in NQ was hit in {half('NQ', '15:30')[2]} of 100 cases, as often as between 11:30 and noon.
 
-The weekday matters far less than the hour. The regular session of NQ was widest on Thursdays in both years, with {d.NQ.hours.week[3][2]}% of the
+The weekday matters far less than the hour. The regular session of NQ was widest on Thursdays in both years, with {d.NQ.hours.week[3][2].toFixed(2)}% of the
 price from high to low in the last 12 months. The narrowest day, Tuesday, still had {d.NQ.hours.week[1][2]}%, and a year earlier the narrowest was Monday.
 
 ## The New York open on your clock
 
-The two busiest hours, 9:30 to 11:30 a.m. in New York, fall on these times elsewhere. Clocks change on different dates in the USA,
+The two busiest hours, 9:30 to 11:30 a.m. in New York, fall at these times elsewhere. Clocks change on different dates in the USA,
 Europe and Australia, so for a few weeks in March, October and November the difference is an hour off.
 
 <Table head={['City', 'January', 'July']} rows={d.clocks} />

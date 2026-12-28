@@ -13,6 +13,7 @@ const en = {
     ],
     small: 'founded by <a href="https://evakoroleva.com/">Eva Koroleva</a>. Luft and everything on this site about trading are for information and practice, and are no investment advice.',
   },
+  missing: { title: 'Page not found · Koroleva Lab', description: 'This page does not exist.', h1: 'This square is empty', lead: 'The address may be misspelled, or the page has moved.', home: 'Home' },
   home: {
     title: 'OSINT and market risk intelligence · Koroleva Lab',
     description: 'Koroleva Lab builds intelligence software. Gotha maps the people, companies and money behind a name. Luft is a risk desk for futures traders who work alone.',
@@ -20,7 +21,7 @@ const en = {
     enter: ['Enter Gotha', 'Enter Luft'],
     gotha: {
       title: 'Every name leads somewhere', text: 'A founder, and the outside investor she never said she partly owns.', go: 'Pull the thread',
-      alt: 'The network around Elena Márquez in Gotha: lines tie her to Solar Altiplano, the company she founded, to Lumbre Capital, which invested in it, and to the people and organizations behind both',
+      alt: 'The network around Elena Márquez in Gotha: lines tie her to Solar Altiplano, the company she founded, to Lumbre Capital, which invested in it, and to the people and organisations behind both',
     },
     luft: {
       title: 'Most of it is noise', text: 'At the open, noise takes a <span class="keep">10-point</span> stop on the E-mini S&amp;P 500 in 52 cases of 100. At 1\u00a0p.m., in 22.', go: 'Put your own stop in its way',
@@ -79,7 +80,7 @@ const en = {
       ['Money', 'Public contracts and grants, lobbying registers, filings.'],
       ['Traces', 'The age of a domain, its doubles, published breaches, mail that can be forged.'],
       ['People', 'Positions, publications, professional licences and public profiles.'],
-      ['Possessions', 'Aircraft, ships and yachts, hotels, wineries, race horses and works of art.'],
+      ['Possessions', 'Aircraft, ships and yachts, hotels, wineries, racehorses and works of art.'],
       ['Land', 'Tax rolls, deeds and sales in the United States, the land of companies in France.'],
       ['Influence', 'Donations, gifts to members of the House of Commons, stakes of more than 5%, and who is tied to whom.'],
     ] as Pairs,
@@ -147,9 +148,9 @@ const en = {
       ['Access', 'By request, while Gotha is in private development. It runs on a Mac and opens in the browser.'],
       ['The model', 'Reading the press takes a language model from a provider you choose, who bills you for it. Registries, sanctions lists and the regular checks are free.'],
       ['Who sees a name', 'The registries and search services you ask, and your language model. Koroleva Lab does not.'],
-      ['Beneficial owners', 'Shown where a register publishes them, as in the United Kingdom, Czechia, Slovakia and Latvia. Many countries keep theirs closed.'],
+      ['Beneficial owners', 'Shown where a register publishes them, as in the United Kingdom and Estonia. Many countries keep theirs closed.'],
       ['On your phone', 'If you like, a Telegram bot of your own tells you that a check has found something: how many findings and of what kind, never about whom.'],
-      ['Accounts and emails', 'A username goes to the sites that are asked about it. An email stays on your computer and is not stored; only Google\'s DNS service is asked, about the domains of its sender and its signatures.'],
+      ['Accounts and emails', 'A username goes to the sites that are asked about it. An email does not leave your computer and is not stored; only Google\'s DNS service is asked, about the domains of its sender and its signatures.'],
       ['Latest version', '0.4.0 of 28 December 2026. <a href="/releases/#gotha-0.4.0">What is new</a>.'],
     ] as Pairs,
     ask: 'Whose name would you enter first?', demo: 'Enter the demo',
@@ -159,17 +160,17 @@ const en = {
     steps: {
       ask: { label: 'Ask', title: 'A solar company in Chile wants a deposit', text: 'Its website is beautiful. You have one name.', alt: 'The search box of Gotha with the name Solar Altiplano SpA, which Gotha takes for a company' },
       dig: { label: 'Dig', title: 'Two suppliers took it to court. An authority fined it', text: 'The website mentions neither.', alt: 'The report on Solar Altiplano: a lawsuit over late payments and a fine for work without an environmental permit, both of medium weight' },
-      connect: { label: 'Connect', title: 'Its outside investor is partly owned by its own founder', text: 'She sat on both sides of the table.', alt: 'The network around Elena Márquez: she is tied to Solar Altiplano and to Lumbre Capital, and Lumbre Capital is tied to Solar Altiplano' },
+      connect: { label: 'Connect', title: 'The outside investor is partly owned by the founder herself', text: 'She sat on both sides of the table.', alt: 'The network around Elena Márquez: she is tied to Solar Altiplano and to Lumbre Capital, and Lumbre Capital is tied to Solar Altiplano' },
       suspect: { label: 'Suspect', title: 'Two domains, one character away, can receive mail', text: 'The next invoice may not come from the company.', alt: 'The security page of Solar Altiplano with three domains that look like its own, two of them able to receive mail' },
       prove: { label: 'Prove', title: 'Fourteen facts, seven sources, one number for each', text: 'A sentence without proof does not stay.', alt: 'The end of the report: findings with their numbers, and the list of seven sources behind them' },
     },
   },
   finds: {
-    name: 'One minister, five finds', label: 'One minister, find by find',
+    name: 'One deputy minister, five finds', label: 'One deputy minister, find by find',
     steps: {
       house: { label: 'Villa', title: 'The villa belongs to a company, the company to a holding, the holding to his daughter', text: 'She is 21 and a student. The land register gives the first name, the offshore papers the second.', alt: 'An aerial photo of a villa by the sea in Antibes with its plot marked, bought for €18.4 million, and beside it the owners one after another: Altabruma Invest, Corvantes Holding, Inés Ondarreta and her father Baltasar Ondarreta' },
-      jet: { label: 'Jet', title: 'On paper the jet is the holding’s. On board it is him', text: 'Fourteen of seventeen trips. One of them left the morning after a contract was signed.', alt: 'A map with the flights of a Gulfstream G550 between Lisbon, New York, London, Geneva, Nice, Dubai and Malé' },
-      yacht: { label: 'Yacht', title: 'Nobody declares the yacht. The daughter posts from its deck', text: 'Six ports in nine weeks, and the same rail in nine of her photos.', alt: 'A map of the western Mediterranean with the route of the yacht Bruma Clara from Antibes by Portofino, Porto Cervo, Capri and Palma to Ibiza' },
+      jet: { label: 'Jet', title: 'On paper the jet is the holding\'s. On board it is him', text: 'Fourteen of seventeen trips. One of them left the morning after a contract was signed.', alt: 'A map with the flights of a Gulfstream G550 between Lisbon, New York, London, Geneva, Nice, Dubai and Malé' },
+      yacht: { label: 'Yacht', title: 'Nobody declares the yacht. The daughter posts from its deck', text: 'Six ports in eight weeks, and the same rail in nine of her photos.', alt: 'A map of the western Mediterranean with the route of the yacht Bruma Clara from Antibes via Portofino, Porto Cervo, Capri and Palma to Ibiza' },
       scheme: { label: 'Money', title: 'The ministry pays for three roads. The family gets the villa', text: 'One bidder, no diggers, and a brother-in-law in the middle.', alt: 'The way of the money: €480 million from the ministry to Nortavia Obras, €83 million on to Corvantes Holding, and from there a villa, a yacht and a jet' },
       accounts: { label: 'Accounts', title: 'A dog on TikTok gives away the view', text: 'Three quiet accounts, each with the reason why it is his.', alt: 'Baltasar Ondarreta in the middle of four accounts: the official one, and three he does not mention, each with the clue that ties it to him' },
     },
@@ -177,7 +178,7 @@ const en = {
   photo: {
     name: 'One photo, three answers', label: 'One photo, step by step',
     steps: {
-      snap: { label: 'File', title: 'At her desk in Lisbon, says the caption. In Antibes, says the file', text: 'The day, the minute, the camera and the place were still inside.', alt: 'A harbour full of yachts from above with the caption “Monday. Buried in work at my desk in Lisbon”, and beside it what the file says: Antibes, 8 June 2026, 10:42, a drone. A line of 1,462 km ties Lisbon to Antibes' },
+      snap: { label: 'File', title: 'At her desk in Lisbon, says the caption. In Antibes, says the file', text: 'The day, the minute, the camera and the place were still inside.', alt: 'A harbour full of yachts from above with the caption "Monday. Buried in work at my desk in Lisbon", and beside it what the file says: Antibes, 8 June 2026, 10:42, a drone. A line of 1,462 km ties Lisbon to Antibes' },
       match: { label: 'Place', title: 'A round building, four yachts and a pontoon agree', text: 'The photo and the map, point by point.', alt: 'The photo beside an aerial picture of Port Vauban in Antibes, with the same four points numbered on both' },
       sun: { label: 'Sun', title: 'Where the file is silent, the shadow speaks', text: 'At that minute the sun stood that high only along the bright ring.', alt: 'A satellite map of the world with a bright ring that runs through Antibes: the places where the sun stood 50 degrees high on 8 June 2026 at 08:42 world time' },
     },
@@ -279,7 +280,7 @@ const en = {
     name: 'From the plan to the result', label: 'Luft, moment by moment', file: 'Face the next hour',
     steps: {
       plan: { label: 'Before', title: 'You name the loss. Luft names the size', text: 'Stop, target and costs follow from it, and both lines on the chart carry the money.', alt: 'Luft before a trade in Bitcoin: $100 at most to lose, and from it the size, the stop at −$100, the target at +$177 and the costs' },
-      lever: { label: 'Leverage', title: 'With 25x, 56 days of the last year would have ended it by force', text: 'Every red square is one of them.', alt: 'A calendar of the last year with 56 red days on which a Bitcoin position with 25x leverage would have been liquidated' },
+      lever: { label: 'Leverage', title: 'With 25x, 56 days of the last year would have closed the trade by force', text: 'Every red square is one of them.', alt: 'A calendar of the last year with 56 red days on which a Bitcoin position with 25x leverage would have been liquidated' },
       run: { label: 'During', title: 'How far to the stop, how far to the target', text: 'Close it, close half, or move the stop to break-even.', alt: 'Three open practice trades in Luft: Bitcoin short at +$142, Solana short at +$25 and Ether long at −$6, with stop, entry and target on the chart' },
       after: { label: 'After', title: 'What the price brought, what the costs took', text: 'Twelve hours in three lines.', alt: 'Luft after the trade: the price move brought $151.70, the costs took $8.30, the result is +$143.40, and the way from entry to exit is drawn on the chart' },
     },
@@ -308,11 +309,12 @@ const en = {
     meta: ['1,234 tests', 'Up to 26 years of prices', 'Tested on 24 December 2026'],
     byTime: 'Results by timeframe',
     byTimeText: [
-      'Before costs, the average trade was worth close to nothing on every timeframe. Costs decided the rest. On five-minute candles a trade in Bitcoin paid 47% of the money at risk in fees, slippage and funding, and a trade in Nasdaq 100 futures 1%.',
+      'Before costs, the average trade in the newer half of the history was worth close to nothing on every timeframe. Costs decided the rest. On five-minute candles a trade in Bitcoin paid 47% of the money at risk in fees, slippage and funding, and a trade in Nasdaq 100 futures 1%.',
       'Results are in R, the distance from the entry to the stop. If you risk $250 a trade, −0.20 R is a loss of $50 per trade on average.',
     ],
     byTimeHead: ['Candles', 'Trades', 'Before costs', 'After costs'],
     frames: { '5m': '5 minutes', '15m': '15 minutes', '1h': '1 hour', '4h': '4 hours', '1d': '1 day' },
+    framesShort: { '5m': '5 min', '15m': '15 min', '1h': '1 h', '4h': '4 h', '1d': '1 day' },
     bySetup: 'Results of each setup after costs',
     bySetupText: 'Average result of a trade in R in the newer half of the history, over all eight markets together. Figures in violet belong to setups that looked good in both halves, but by less than luck can explain. A dash means that the setup does not exist on that timeframe or had fewer than 30 trades.',
     bySetupHead: 'Setup and its buy signal',
@@ -369,7 +371,7 @@ const en = {
       ['An error on this site', 'The address of the page, what is wrong and, if you have one, a source.'],
       ['A security problem', 'What you found and how to repeat it. The <a href="/security/">rules for research</a> are short.'],
       ['Press', 'Texts, logos and pictures are on the <a href="/press/">press page</a>. Ask for anything else.'],
-      ['Your personal data', 'What we hold about you, or that you want it corrected or deleted. <a href="/privacy/">Privacy</a> says how we answer, and what we cannot see.'],
+      ['Your personal data', 'Ask what we hold about you, or have it corrected or deleted. <a href="/privacy/">Privacy</a> says how we answer, and what we cannot see.'],
     ] as Pairs,
   },
   numbers: 'zero one two three four five six seven eight nine ten eleven twelve'.split(' '),
@@ -451,7 +453,7 @@ const en = {
       lead: 'The Federal Reserve\'s 2027 schedule: {n} rate decisions, a strategy meeting in October without one, and no December meeting.',
       sources: ['Federal Reserve, meeting calendars', 'Federal Reserve, press conference of 28 October 2026', 'Federal Reserve, statement and press conference times'],
       before: [
-        'The Federal Open Market Committee meets eight times in 2027, as usual, but only {count} of them set the federal funds rate. The meeting of 26–27 October is a monetary policy strategy meeting. Announcing the change on 28 October 2026, Chair Kevin Warsh said that he expects neither a vote on the rate nor a policy statement there, and that 2028 will have two such meetings.',
+        'The Federal Open Market Committee holds eight meetings in 2027, as usual, but only {count} of them set the federal funds rate. The meeting of 26–27 October is a monetary policy strategy meeting. Announcing the change on 28 October 2026, Chair Kevin Warsh said that he expects neither a vote on the rate nor a policy statement there, and that 2028 will have two such meetings.',
         'There is no December meeting in 2027. The last rate decision of the year comes on {last}, and the next meeting after it is scheduled for 25–26 January 2028.',
       ],
       head: ['Meeting', 'Decision', 'Minutes', 'Notes'], none: 'No decision', sep: 'With projections (SEP)',
@@ -476,7 +478,7 @@ const en = {
       lead: 'When the Bureau of Labor Statistics publishes consumer prices and the employment report in 2027, with the Federal Reserve decision that follows each.',
       sources: ['Bureau of Labor Statistics, CPI release schedule', 'Bureau of Labor Statistics, Employment Situation release schedule', 'Federal Reserve, meeting calendars'],
       before: ['The Bureau of Labor Statistics publishes two monthly releases that interest rate and currency traders follow closely, the Consumer Price Index and the Employment Situation, better known as the jobs report. Both come out at 8:30 a.m. Eastern Time. The table lists the 2027 dates by reference month, with the next Federal Reserve decision after each CPI release.'],
-      head: ['Reference month', 'Jobs report', 'CPI', 'Next FOMC decision'], gap: '{date} ({days} days after CPI)', one: '{date} (1 day after CPI)', none: 'after the 17 November meeting',
+      head: ['Reference month', 'Jobs report', 'CPI', 'Next FOMC decision'], gap: '{date} ({days} days after CPI)', one: '{date} (1 day after CPI)', none: 'Wed 26 January 2028 (47 days after CPI)',
       after: ['All {fridays} jobs reports fall on a Friday. {Close} of the CPI releases come in the week before an FOMC decision, so the committee votes with a fresh inflation reading in hand. The release for December 2027 is not yet on the BLS schedule.'],
     },
     markets: {

@@ -18,7 +18,7 @@ A stop turns into an order when the price reaches it. In a fast market, over a w
 
 ## A forecast can be wrong
 
-Luft estimates how far the price is likely to travel. The estimate comes from the past and is stated as a chance. A stop that noise reaches once in ten cases is reached in one case of ten, and those cases may come in a row. Luft makes no statement on where the price will go.
+Luft estimates how far the price is likely to travel. The estimate comes from the past and is stated as a chance. A stop that noise reaches once in ten cases is still reached in one case of ten, and those cases may come in a row. Luft makes no statement on where the price will go.
 
 ## Simulated results
 
@@ -40,4 +40,4 @@ Koroleva Lab is not a broker, an investment adviser, a fund manager or an exchan
 
 ## Your own rules come first
 
-Your broker, your prop firm and the law where you live set limits of their own. Luft counts by the limits that you enter. If they differ from the real ones, the real ones apply.
+Your broker, your prop firm and the law where you live set limits of their own. Luft goes by the limits that you enter. If they differ from the real ones, the real ones apply.
