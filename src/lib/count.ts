@@ -26,3 +26,5 @@ export async function count() {
 
 /** A letter from the form has gone. Google learns that it was sent, not what it says. */
 export const lead = () => window.gtag?.('event', 'generate_lead');
+/** The same for an application from the page of a job. */
+export const applied = () => window.gtag?.('event', 'job_application');

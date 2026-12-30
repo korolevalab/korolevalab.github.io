@@ -8,7 +8,7 @@ const en = {
     foot: [
       { label: 'Products', title: 'Products', links: [['/gotha/', 'Gotha'], ['/gotha/demo/', 'Demo of Gotha'], ['/gotha/sources/', 'Registries by country'], ['/luft/', 'Luft'], ['/luft/tested-setups/', '32 tested trading setups'], ['/luft/help/', 'Help for Luft'], ['/gotha/help/', 'Help for Gotha'], ['/releases/', 'Releases']] as Pairs },
       { label: 'Research', title: 'Research', links: [['/blog/', 'Blog'], ['/calendar/', 'Economic calendar 2027'], ['/research-standards/', 'Research standards'], ['/feed.xml', 'RSS feed']] as Pairs },
-      { label: 'Company', title: 'Company', links: [['/about/', 'About'], ['/contact/', 'Contact'], ['/press/', 'Press'], ['https://github.com/korolevalab', 'GitHub']] as Pairs },
+      { label: 'Company', title: 'Company', links: [['/about/', 'About'], ['/contact/', 'Contact'], ['/jobs/', 'Jobs'], ['/press/', 'Press'], ['https://github.com/korolevalab', 'GitHub']] as Pairs },
       { label: 'Trust and legal', title: 'Trust', links: [['/security/', 'Security'], ['/responsible-use/', 'Responsible use'], ['/privacy/', 'Privacy'], ['/terms/', 'Terms of use'], ['/risk-disclosure/', 'Risk disclosure'], ['/accessibility/', 'Accessibility']] as Pairs },
     ],
     small: 'founded by <a href="https://evakoroleva.com/">Eva Koroleva</a>. Luft and everything on this site about trading are for information and practice, and are no investment advice.',
@@ -356,7 +356,7 @@ const en = {
       ['Who is behind it', 'Koroleva Lab was founded by <a href="https://evakoroleva.com/">Eva Koroleva</a>, a machine learning engineer and cognitive scientist. She also writes <a href="https://modelsofmind.com/">Models of Mind</a>, a blog on machine learning and the mind.'],
       ['What we hold ourselves to',
         'Our programs face cases with a known answer first. Luft\'s exam of trading setups ran 1,000 times on invented prices where nothing could be earned, before we trusted what it said about real ones. We publish results that speak against us as well: <a href="/luft/tested-setups/">none of the 32 setups</a> in that exam passed. The rest is in our <a href="/research-standards/">research standards</a>.'],
-      ['Contact', 'Write to <a href="mailto:launch@korolevalab.com">launch@korolevalab.com</a>.'],
+      ['Contact', 'Write to <a href="mailto:launch@korolevalab.com">launch@korolevalab.com</a>. If you would like to work with us, see the <a href="/jobs/">open jobs</a>.'],
     ],
   },
   contact: {

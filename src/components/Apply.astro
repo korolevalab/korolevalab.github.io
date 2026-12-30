@@ -1,0 +1,56 @@
+---
+/** The form under a job. worker/jobs.js takes it and sends it as a letter with the CV. Turnstile, the captcha of Cloudflare, needs JavaScript. */
+import { CAPTCHA, EMAIL, mail } from '../lib/site';
+interface Props { job: string; title: string; ask: string }
+const { job, title, ask } = Astro.props;
+---
+<div class="request apply" id="apply">
+  <div class="note" id="sent" tabindex="-1" role="status"><h2>Your application is with us</h2><p>Thank you. We will answer by email.</p></div>
+  <div class="note" id="failed" tabindex="-1" role="alert"><h2>The application did not go through</h2><p><span>Please try once more.</span> You can also send it to <a href={mail(title)}>{EMAIL}</a>.</p></div>
+  <form method="post" action="/api/apply" enctype="multipart/form-data" data-captcha={CAPTCHA}>
+    <h2 class="full">Apply</h2>
+    <input type="hidden" name="job" value={job} />
+    <label>Name<input name="name" autocomplete="name" maxlength="120" required /></label>
+    <label>Email<input name="email" type="email" autocomplete="email" maxlength="200" required /></label>
+    <label>Country<input name="country" autocomplete="country-name" maxlength="80" required /></label>
+    <label><span>Salary you expect <small>optional</small></span><input name="salary" maxlength="80" /></label>
+    <label class="full"><span>LinkedIn, GitHub or portfolio <small>optional</small></span><input name="link" autocomplete="url" maxlength="300" /></label>
+    <label class="full"><span>CV <small>PDF or Word, up to 5 MB</small></span><input name="cv" type="file" accept=".pdf,.doc,.docx" required /></label>
+    <label class="full">{ask}<textarea name="answer" rows="5" maxlength="4000" required></textarea></label>
+    <label class="full trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+    <div class="full captcha"></div>
+    <div class="full send"><button class="btn" data-busy="Sending">Send application</button><p>How we handle your data is in the <a href="/privacy/">privacy statement</a>.</p></div>
+  </form>
+  <noscript><p>The form needs JavaScript. You can also send your CV to <a href={mail(title)}>{EMAIL}</a>.</p></noscript>
+</div>
+<script>
+  import { applied } from '../lib/count';
+  interface Turnstile { render(box: HTMLElement, options: Record<string, unknown>): string; reset(id: string): void }
+  const box = document.querySelector<HTMLElement>('.apply')!, form = box.querySelector('form')!, button = form.querySelector('button')!;
+  const cv = form.querySelector<HTMLInputElement>('[name=cv]')!, notes = [...box.querySelectorAll<HTMLElement>('.note')], reason = box.querySelector('#failed span')!;
+  const show = (id: string, why = 'Please try once more.') => { reason.textContent = why; for (const n of notes) n.classList.toggle('on', n.id === id); const n = notes.find((x) => x.id === id); n?.focus({ preventScroll: true }); n?.scrollIntoView({ block: 'center', behavior: 'instant' }); };
+  // On this computer Cloudflare's key for tests, which lets everybody through
+  const key = ['localhost', '127.0.0.1'].includes(location.hostname) ? '1x00000000000000000000AA' : form.dataset.captcha!;
+  let captcha: string | undefined;
+  const turnstile = () => (window as unknown as { turnstile?: Turnstile }).turnstile;
+  // The captcha is loaded when the reader comes near the form
+  new IntersectionObserver((seen, watch) => {
+    if (!seen.some((x) => x.isIntersecting)) return;
+    watch.disconnect();
+    const script = Object.assign(document.createElement('script'), { src: 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit', async: true });
+    script.onload = () => { captcha = turnstile()?.render(form.querySelector<HTMLElement>('.captcha')!, { sitekey: key, action: 'apply', theme: 'light', size: 'flexible' }); };
+    document.head.append(script);
+  }, { rootMargin: '800px' }).observe(form);
+  cv.addEventListener('change', () => cv.setCustomValidity((cv.files?.[0]?.size ?? 0) > 5 * 1024 * 1024 ? 'Please choose a file of up to 5 MB.' : ''));
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = new FormData(form), words = button.textContent!;
+    if (!data.get('cf-turnstile-response')) return show('failed', 'The check that you are a person has not finished.');
+    button.disabled = true; button.textContent = button.dataset.busy!;
+    const status = await fetch(form.action, { method: 'POST', body: data }).then((r) => r.status, () => 0);
+    button.disabled = false; button.textContent = words;
+    form.hidden = status === 200;
+    if (status === 200) applied(); else if (captcha) turnstile()?.reset(captcha);
+    show(status === 200 ? 'sent' : 'failed', status === 415 ? 'The CV has to be a PDF or a Word file.' : status === 429 ? 'Please wait a minute and try once more.' : undefined);
+  });
+</script>

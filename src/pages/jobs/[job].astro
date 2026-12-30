@@ -1,0 +1,24 @@
+---
+import { render } from 'astro:content';
+import Apply from '../../components/Apply.astro';
+import PageHead from '../../components/PageHead.astro';
+import Base from '../../layouts/Base.astro';
+import { jobPosting, jobs, TERMS, type Job } from '../../lib/jobs';
+import { breadcrumbs } from '../../lib/schema';
+
+export const getStaticPaths = async () => (await jobs()).map((job) => ({ params: { job: job.id }, props: { job } }));
+const { job } = Astro.props as { job: Job };
+const { title, summary, lead, pay, ask } = job.data;
+const { Content } = await render(job);
+if (!job.rendered?.html) throw new Error(`src/content/jobs/${job.id}.md has no text for search engines`);
+---
+<Base title={`${title}, remote · Koroleva Lab`} description={summary} card="jobs" ld={[jobPosting(job, job.rendered.html), breadcrumbs([['Jobs', '/jobs/'], [title, `/jobs/${job.id}/`]])]}>
+  <PageHead title={title} lead={lead} crumbs={[['/jobs/', 'Jobs']]}>
+    <p class="meta">{[...TERMS, ...(pay ? [pay] : [])].map((x) => <span>{x}</span>)}</p>
+    <div class="row"><a class="btn" href="#apply">Apply</a></div>
+  </PageHead>
+  <div class="wrap">
+    <article class="prose job"><Content /></article>
+    <Apply job={job.id} title={title} ask={ask} />
+  </div>
+</Base>

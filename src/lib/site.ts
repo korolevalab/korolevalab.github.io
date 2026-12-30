@@ -2,6 +2,8 @@
 export const URL_ = 'https://korolevalab.com';
 export const EMAIL = 'launch@korolevalab.com';
 export const NAME = 'Koroleva Lab';
+/** The public key of Turnstile, the captcha under a job. Its other half is the secret TURNSTILE_SECRET of the Worker. */
+export const CAPTCHA = '0x4AAAAAAHKLOh5hfjxsVvoe';
 
 /** The brand violet, and the ink that is read on it. The same pair is the main button in Gotha. */
 export const VIOLET = '#5b2da3';

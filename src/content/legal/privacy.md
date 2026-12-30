@@ -5,7 +5,7 @@ lead: "This site shows no advertising and loads no Google Analytics for visitors
 short: "What we learn about you, why, and how to have it deleted."
 group: "Legal"
 order: 1
-updated: "2026-12-28"
+updated: "2026-12-30"
 ---
 
 ## Who is responsible
@@ -27,6 +27,8 @@ We rely on our legitimate interest in a site that works, is protected from abuse
 ## When you write to us
 
 We receive your address, your message and whatever you put in it. We use them to answer you and, if you ask for access to a program, to arrange it. The form on the [contact page](/contact/) sends us the program you chose, your name, your address, your company or profession if you gave it, what you wrote and the language of the page. It reaches our mailbox as a letter, and the site keeps no copy. The legal basis is the step towards a contract that you asked for (Article 6(1)(b)), or our legitimate interest in answering letters (Article 6(1)(f)).
+
+The form on the page of a [job](/jobs/) sends us your name, your address, your country, your answer and your CV, and also a link and the salary you expect if you gave them. We use them to decide about the job. The application reaches our mailbox as a letter, and the site keeps no copy. On that page [Turnstile](https://www.cloudflare.com/turnstile-privacy-policy/) of Cloudflare checks that a person is sending the form. For this it processes your IP address and data about your browser.
 
 Mail to our address and the letters from the form pass through Cloudflare, which forwards them to our mailbox. To keep out floods of requests, Cloudflare counts for a minute how many came from one IP address.
 

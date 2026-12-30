@@ -60,4 +60,29 @@ const help = defineCollection({
   }),
 });
 
-export const collections = { blog, legal, help };
+/** Open jobs at /jobs/, in English. Remove the file, or make it a draft, when the job is taken. */
+const jobs = defineCollection({
+  loader: glob({ base: './src/content/jobs', pattern: '*.md' }),
+  schema: z.object({
+    /** The name of the job as people search for it, up to 36 characters. */
+    title: z.string().max(36),
+    /** The text in search results. */
+    summary: z.string().min(70).max(165),
+    /** The first paragraph, which also stands in the list. */
+    lead: z.string(),
+    team: z.enum(['Gotha', 'Luft', 'Gotha and Luft']),
+    /** The part of the list on /jobs/. */
+    group: z.enum(['Research', 'Engineering', 'Product and business']),
+    order: z.number(),
+    posted: isoDate,
+    /** The last day for applications, if there is one. */
+    until: isoDate.optional(),
+    /** The salary or its range, in words. It stands next to the other terms. */
+    pay: z.string().optional(),
+    /** The question in the form. */
+    ask: z.string(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { blog, legal, help, jobs };

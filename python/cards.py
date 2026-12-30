@@ -27,6 +27,7 @@ CARDS = {
     "setups": ("32 famous trading setups went on trial. None survived", "Luft"),
     "blog": ("Notes from the lab", "Blog"),
     "calendar": ("Economic calendar 2027 with Fed and CPI dates", "Dates for 2027"),
+    "jobs": ("There is a seat at the board", "Jobs"),
     "help-luft": ("Every screen, every number", "Luft Help"),
     "help-gotha": ("From a name to a report", "Gotha Help"),
 }

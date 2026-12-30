@@ -194,6 +194,15 @@ table.tbl .down { color: var(--muted); }
 .request .note h2 { font-size: 24px; }
 .request .note p { margin-top: 6px; }
 .request #failed { background: #fbeee9; }
+.joblist { padding-top: 64px; padding-bottom: 104px; }
+.joblist section + section { margin-top: 64px; }
+.joblist .list { margin-top: 24px; }
+.prose.job { max-width: 760px; }
+.apply { max-width: 760px; margin: 64px 0 104px; padding-top: 0; scroll-margin-top: 96px; }
+.apply h2.full { padding-top: 48px; border-top: 1px solid var(--line); }
+.apply .captcha { min-height: 65px; }
+.request input[type=file] { padding: 9px 10px; }
+.request input[type=file]::file-selector-button { margin-right: 14px; padding: 7px 14px; border: 0; border-radius: 4px; background: var(--pale); color: var(--violet); font: 600 15px Manrope, sans-serif; cursor: pointer; }
 .papers { padding-top: 72px; padding-bottom: 104px; }
 .papers > section + section { margin-top: 80px; }
 .papers .list, .papers .facts { margin-top: 28px; }

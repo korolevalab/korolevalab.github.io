@@ -8,7 +8,7 @@ const de: Words = {
     foot: [
       { label: 'Produkte', title: 'Produkte', links: [['/gotha/', 'Gotha'], ['/gotha/demo/', 'Demo von Gotha'], ['/gotha/sources/', 'Register nach Ländern'], ['/luft/', 'Luft'], ['/luft/tested-setups/', '32 Setups im Test'], ['/luft/help/', 'Hilfe zu Luft (englisch)'], ['/gotha/help/', 'Hilfe zu Gotha (englisch)'], ['/releases/', 'Versionen']] },
       { label: 'Forschung', title: 'Forschung', links: [['/blog/', 'Blog'], ['/calendar/', 'Wirtschaftskalender 2027'], ['/research-standards/', 'Forschungs\u00adstandards'], ['/feed.xml', 'RSS-Feed']] },
-      { label: 'Unternehmen', title: 'Unternehmen', links: [['/about/', 'Über uns'], ['/contact/', 'Kontakt'], ['/press/', 'Presse'], ['https://github.com/korolevalab', 'GitHub']] },
+      { label: 'Unternehmen', title: 'Unternehmen', links: [['/about/', 'Über uns'], ['/contact/', 'Kontakt'], ['/jobs/', 'Jobs'], ['/press/', 'Presse'], ['https://github.com/korolevalab', 'GitHub']] },
       { label: 'Vertrauen und Rechtliches', title: 'Vertrauen', links: [['/security/', 'Sicherheit'], ['/responsible-use/', 'Verantwortungs\u00advoller Einsatz'], ['/privacy/', 'Datenschutz'], ['/terms/', 'Nutzungs\u00adbedingungen'], ['/risk-disclosure/', 'Risikohinweis'], ['/accessibility/', 'Barrierefreiheit']] },
     ],
     small: 'gegründet von <a href="https://evakoroleva.com/">Eva Koroleva</a>. Das Programm Luft und alles, was diese Website über Trading sagt, dienen der Information und der Übung und sind keine Anlageberatung.',
@@ -467,7 +467,7 @@ const de: Words = {
       ['Wer dahintersteht', 'Koroleva Lab wurde von <a href="https://evakoroleva.com/">Eva Koroleva</a> gegründet, Machine-Learning-Ingenieurin und Kognitionswissenschaftlerin. Sie schreibt auch <a href="https://modelsofmind.com/">Models of Mind</a>, einen englischsprachigen Blog über maschinelles Lernen und den Geist.'],
       ['Woran wir uns messen',
         'Unsere Programme bekommen zuerst Fälle, deren Antwort feststeht. Die Setup-Prüfung von Luft lief 1.000-mal auf erfundenen Kursen, an denen nichts zu verdienen war, bevor wir glaubten, was sie über echte sagt. Wir veröffentlichen auch Ergebnisse, die gegen uns sprechen: <a href="/luft/tested-setups/">Keines der 32 Setups</a> hat diese Prüfung bestanden. Alles Weitere steht in unseren <a href="/research-standards/">Forschungsstandards</a>.'],
-      ['Kontakt', 'Schreiben Sie an <a href="mailto:launch@korolevalab.com">launch@korolevalab.com</a>.'],
+      ['Kontakt', 'Schreiben Sie an <a href="mailto:launch@korolevalab.com">launch@korolevalab.com</a>. Wenn Sie mit uns arbeiten möchten, sehen Sie sich die <a href="/jobs/">offenen Stellen</a> an.'],
     ],
   },
   contact: {

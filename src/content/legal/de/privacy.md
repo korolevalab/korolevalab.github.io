@@ -5,7 +5,7 @@ lead: "Diese Website zeigt keine Werbung und lädt für Besucher aus dem Europä
 short: "Was wir über Sie erfahren, wozu, und wie Sie es löschen lassen."
 group: "Legal"
 order: 1
-updated: "2026-12-28"
+updated: "2026-12-30"
 ---
 
 ## Wer verantwortlich ist
@@ -27,6 +27,8 @@ Rechtsgrundlage ist unser berechtigtes Interesse an einer Website, die funktioni
 ## Wenn Sie uns schreiben
 
 Wir erhalten Ihre E-Mail-Adresse, Ihre Nachricht und alles, was Sie hineinschreiben. Wir verwenden diese Angaben, um Ihnen zu antworten und, wenn Sie Zugang zu einem Programm anfragen, ihn einzurichten. Das Formular auf der [Kontaktseite](/de/contact/) sendet uns das Programm, das Sie gewählt haben, Ihren Namen, Ihre E-Mail-Adresse, Ihr Unternehmen oder Ihren Beruf, falls Sie ihn angegeben haben, Ihren Text und die Sprache der Seite. Es erreicht unser Postfach als E-Mail, und die Website behält keine Kopie. Rechtsgrundlage ist die Durchführung vorvertraglicher Maßnahmen auf Ihre Anfrage (Art. 6 Abs. 1 Buchst. b DSGVO) oder unser berechtigtes Interesse, Zuschriften zu beantworten (Art. 6 Abs. 1 Buchst. f DSGVO).
+
+Das Formular auf der Seite einer [Stelle](/jobs/) sendet uns Ihren Namen, Ihre E-Mail-Adresse, Ihr Land, Ihre Antwort und Ihren Lebenslauf, außerdem einen Link und Ihre Gehaltsvorstellung, falls Sie sie angegeben haben. Wir verwenden diese Angaben, um über die Stelle zu entscheiden. Die Bewerbung erreicht unser Postfach als E-Mail, und die Website behält keine Kopie. Auf dieser Seite prüft [Turnstile](https://www.cloudflare.com/turnstile-privacy-policy/) von Cloudflare, ob ein Mensch das Formular absendet. Dazu verarbeitet es Ihre IP-Adresse und Daten über Ihren Browser.
 
 E-Mails an unsere Adresse und die Nachrichten aus dem Formular laufen über Cloudflare, das sie an unser Postfach weiterleitet. Um massenhafte Anfragen abzuwehren, zählt Cloudflare eine Minute lang, wie viele von einer IP-Adresse gekommen sind.
 

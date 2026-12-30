@@ -1,6 +1,7 @@
 import { at, langsOf } from '../i18n';
 import { posts } from '../lib/blog';
 import { address, PROGRAMS, topics } from '../lib/help';
+import { jobs } from '../lib/jobs';
 import { documents } from '../lib/legal';
 import { S, SCHEDULES } from '../lib/schedules';
 import { URL_ } from '../lib/site';
@@ -13,7 +14,7 @@ export async function GET() {
     ['/'], ['/gotha/'], ['/gotha/sources/'], ['/luft/'], ['/luft/tested-setups/', '2026-12-25'], ...help,
     ['/blog/', all[0]?.data.updated ?? all[0]?.data.date], ...all.map((p): [string, string] => [`/blog/${p.id}/`, p.data.updated ?? p.data.date]),
     ['/calendar/', S.asOf], ...SCHEDULES.map((s): [string, string] => [`/calendar/${s.slug}/`, S.asOf]),
-    ['/releases/'], ['/about/'], ['/contact/'], ['/press/'], ['/legal/'], ...(await documents()).map((x): [string, string] => [`/${x.id}/`, x.data.updated]),
+    ['/releases/'], ['/about/'], ['/contact/'], ['/jobs/'], ...(await jobs()).map((j): [string, string] => [`/jobs/${j.id}/`, j.data.posted]), ['/press/'], ['/legal/'], ...(await documents()).map((x): [string, string] => [`/${x.id}/`, x.data.updated]),
   ];
   const inAll = pages.flatMap(([p, date]) => langsOf(p).map((l): [string, string?] => [at(l, p), date]));
   const urls = inAll.map(([p, date]) => `<url><loc>${URL_}${p}</loc>${date ? `<lastmod>${date}</lastmod>` : ''}</url>`).join('');

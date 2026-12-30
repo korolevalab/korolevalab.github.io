@@ -8,7 +8,7 @@ const es: Words = {
     foot: [
       { label: 'Productos', title: 'Productos', links: [['/gotha/', 'Gotha'], ['/gotha/demo/', 'Demo de Gotha'], ['/gotha/sources/', 'Registros por país'], ['/luft/', 'Luft'], ['/luft/tested-setups/', '32 setups a prueba'], ['/luft/help/', 'Ayuda de Luft (en inglés)'], ['/gotha/help/', 'Ayuda de Gotha (en inglés)'], ['/releases/', 'Versiones']] },
       { label: 'Investigación', title: 'Investigación', links: [['/blog/', 'Blog'], ['/calendar/', 'Calendario económico 2027'], ['/research-standards/', 'Normas de investigación'], ['/feed.xml', 'Canal RSS']] },
-      { label: 'Empresa', title: 'Empresa', links: [['/about/', 'Nosotros'], ['/contact/', 'Contacto'], ['/press/', 'Prensa'], ['https://github.com/korolevalab', 'GitHub']] },
+      { label: 'Empresa', title: 'Empresa', links: [['/about/', 'Nosotros'], ['/contact/', 'Contacto'], ['/jobs/', 'Empleo'], ['/press/', 'Prensa'], ['https://github.com/korolevalab', 'GitHub']] },
       { label: 'Confianza y aviso legal', title: 'Confianza', links: [['/security/', 'Seguridad'], ['/responsible-use/', 'Uso responsable'], ['/privacy/', 'Privacidad'], ['/terms/', 'Condiciones de uso'], ['/risk-disclosure/', 'Aviso de riesgos'], ['/accessibility/', 'Accesibilidad']] },
     ],
     small: 'fundado por <a href="https://evakoroleva.com/">Eva Koroleva</a>. Luft y todo lo que este sitio dice sobre trading sirven para informarse y practicar, y no son asesoramiento de inversión.',
@@ -467,7 +467,7 @@ const es: Words = {
       ['Quién está detrás', 'Koroleva Lab fue fundado por <a href="https://evakoroleva.com/">Eva Koroleva</a>, ingeniera de machine learning y científica cognitiva. También escribe <a href="https://modelsofmind.com/">Models of Mind</a>, un blog en inglés sobre el aprendizaje automático y la mente.'],
       ['Lo que nos exigimos',
         'Nuestros programas se enfrentan primero a casos cuya respuesta ya se conoce. El examen de setups de Luft se repitió 1000 veces con precios inventados en los que no se podía ganar nada, antes de que confiáramos en lo que decía sobre los reales. También publicamos los resultados que hablan en nuestra contra: <a href="/luft/tested-setups/">ninguno de los 32 setups</a> aprobó ese examen. Lo demás está en nuestras <a href="/research-standards/">normas de investigación</a>.'],
-      ['Contacto', 'Escriba a <a href="mailto:launch@korolevalab.com">launch@korolevalab.com</a>.'],
+      ['Contacto', 'Escriba a <a href="mailto:launch@korolevalab.com">launch@korolevalab.com</a>. Si quiere trabajar con nosotros, vea los <a href="/jobs/">puestos abiertos</a>.'],
     ],
   },
   contact: {

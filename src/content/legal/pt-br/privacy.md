@@ -5,7 +5,7 @@ lead: "Este site não mostra publicidade e não carrega o Google Analytics para 
 short: "O que ficamos sabendo sobre você, por quê, e como pedir a exclusão."
 group: "Legal"
 order: 1
-updated: "2026-12-28"
+updated: "2026-12-30"
 ---
 
 ## Quem é o responsável
@@ -27,6 +27,8 @@ A base legal é o nosso legítimo interesse em um site que funcione, esteja prot
 ## Quando você nos escreve
 
 Recebemos o seu endereço, a sua mensagem e tudo o que você incluir nela. Usamos esses dados para responder a você e, se você solicitar acesso a um programa, para providenciá-lo. O formulário da [página de contato](/pt-br/contact/) nos envia o programa que você escolheu, o seu nome, o seu endereço de e-mail, a sua empresa ou profissão, se você a informou, o que você escreveu e o idioma da página. Ele chega à nossa caixa de e-mail como uma mensagem, e o site não guarda nenhuma cópia. A base legal são os procedimentos preliminares a um contrato, realizados a seu pedido (art. 6(1)(b)), ou o nosso legítimo interesse em responder às mensagens (art. 6(1)(f)).
+
+O formulário da página de uma [vaga](/jobs/) nos envia o seu nome, o seu endereço de e-mail, o seu país, a sua resposta e o seu currículo, além de um link e do salário que você espera, se você os informou. Usamos esses dados para decidir sobre a vaga. A candidatura chega à nossa caixa de e-mail como uma mensagem, e o site não guarda nenhuma cópia. Nessa página, o [Turnstile](https://www.cloudflare.com/turnstile-privacy-policy/) da Cloudflare verifica se é uma pessoa que está enviando o formulário. Para isso, ele trata o seu endereço IP e dados do seu navegador.
 
 As mensagens enviadas ao nosso endereço e as do formulário passam pela Cloudflare, que as encaminha à nossa caixa de e-mail. Para barrar avalanches de solicitações, a Cloudflare conta, durante um minuto, quantas vieram de um mesmo endereço IP.
 

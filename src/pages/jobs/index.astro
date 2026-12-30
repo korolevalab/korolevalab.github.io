@@ -1,0 +1,21 @@
+---
+import PageHead from '../../components/PageHead.astro';
+import Base from '../../layouts/Base.astro';
+import { GROUPS, jobs, TERMS } from '../../lib/jobs';
+import { breadcrumbs } from '../../lib/schema';
+
+const all = await jobs();
+---
+<Base title="Jobs in OSINT, engineering and quant research · Koroleva Lab" card="jobs"
+  description="Full-time remote jobs at Koroleva Lab in OSINT, quantitative research, engineering, design, marketing and sales. United States, EU and Latin America."
+  ld={[breadcrumbs([['Jobs', '/jobs/']])]}>
+  <PageHead title="There is a seat at the board" lead="States and banks have always paid to see further than the people across the table. We build that sight for one person at one desk, and we are hiring.">
+    <p class="meta">{TERMS.map((x) => <span>{x}</span>)}</p>
+  </PageHead>
+  <div class="wrap joblist">
+    {GROUPS.map((group) => [group, all.filter((x) => x.data.group === group)] as const).filter(([, list]) => list.length).map(([group, list]) => <section><h2>{group}</h2><div class="list">
+      {list.map(({ id, data }) => <a class="post" href={`/jobs/${id}/`}><span>{data.team}</span><div><h3>{data.title}</h3><p>{data.lead}</p></div></a>)}
+    </div></section>)}
+    {all.length === 0 && <p>Every seat is taken at the moment. The next open one will appear here.</p>}
+  </div>
+</Base>

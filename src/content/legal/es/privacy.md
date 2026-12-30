@@ -5,7 +5,7 @@ lead: "Este sitio no muestra publicidad y no carga Google Analytics para quienes
 short: "Qué sabemos de usted, por qué, y cómo pedir que se borre."
 group: "Legal"
 order: 1
-updated: "2026-12-28"
+updated: "2026-12-30"
 ---
 
 ## Responsable del tratamiento
@@ -27,6 +27,8 @@ La base jurídica es nuestro interés legítimo en que el sitio funcione, esté 
 ## Cuando nos escribe
 
 Recibimos su dirección de correo, su mensaje y todo lo que usted incluya en él. Los usamos para responderle y, si pide acceso a un programa, para tramitarlo. El formulario de la [página de contacto](/es/contact/) nos envía el programa que eligió, su nombre, su dirección de correo, su empresa o profesión si la indicó, lo que escribió y el idioma de la página. Llega a nuestro buzón como un correo más, y el sitio no guarda ninguna copia. La base jurídica es la aplicación de medidas precontractuales a petición suya (artículo 6, apartado 1, letra b) o nuestro interés legítimo en responder a los mensajes (artículo 6, apartado 1, letra f).
+
+El formulario de la página de un [puesto](/jobs/) nos envía su nombre, su dirección de correo, su país, su respuesta y su currículum, además de un enlace y el salario que espera, si los indicó. Los usamos para decidir sobre el puesto. La solicitud llega a nuestro buzón como un correo, y el sitio no guarda ninguna copia. En esa página, [Turnstile](https://www.cloudflare.com/turnstile-privacy-policy/) de Cloudflare comprueba que es una persona quien envía el formulario. Para ello trata su dirección IP y datos de su navegador.
 
 El correo dirigido a nosotros y los mensajes del formulario pasan por Cloudflare, que los reenvía a nuestro buzón. Para frenar avalanchas de solicitudes, Cloudflare cuenta durante un minuto cuántas llegaron desde una misma dirección IP.
 

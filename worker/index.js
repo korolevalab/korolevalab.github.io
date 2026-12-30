@@ -1,7 +1,9 @@
 /**
  * Takes the form of /contact/ at /api/access and sends it to the mailbox of the lab as a letter. Nothing is stored.
+ * The form under a job goes to /api/apply (jobs.js).
  * The other pages open in the language of the visitor's country (language.js). Every other address is a file of the site. The mailbox is the secret INBOX of the Worker and is not in this repository.
  */
+import { apply } from './jobs.js';
 import { byCountry } from './language.js';
 
 const PROGRAMS = { gotha: 'Gotha', luft: 'Luft' };
@@ -59,7 +61,9 @@ async function access(request, env) {
 
 export default {
   async fetch(request, env) {
-    if (new URL(request.url).pathname === '/api/access') return access(request, env);
+    const { pathname } = new URL(request.url);
+    if (pathname === '/api/access') return access(request, env);
+    if (pathname === '/api/apply') return apply(request, env);
     return (await byCountry(request, env.ASSETS)) ?? env.ASSETS.fetch(request);
   },
 };

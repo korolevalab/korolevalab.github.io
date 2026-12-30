@@ -32,9 +32,20 @@ A push to `main` makes Cloudflare build the site and publish it (Worker `korolev
 4. The blog page, the home page, the RSS feed and the sitemap pick the post up by themselves.
 5. When the page is live, tell Bing, Yandex and the others: `python3 python/indexnow.py /blog/<address>/ /es/blog/<address>/`. Without addresses it sends the whole sitemap. The key lies as a text file in `public/` and is public by design. Google finds the page through the sitemap.
 
+## Add a job
+
+`/jobs/` lists the open jobs, in English only. A job is a file in `src/content/jobs/`, and its name is the address: `/jobs/<name>/`. The fields of its head are explained in `src/content.config.ts`. The list, the sitemap and the data for Google's job search (`src/lib/jobs.ts`) pick it up by themselves.
+
+- The text opens with what the work is really like: a scene, a problem, something to try. No lists of what the company has. What the person will do and what they bring follow.
+- `pay` is the salary or its range in words. It stands next to the other terms, and Google reads it in the text.
+- `ask` is the question in the form. The form (`src/components/Apply.astro`) goes to `worker/jobs.js`, which sends it to the mailbox of the lab with the CV and stores nothing.
+- The captcha is Turnstile of Cloudflare. Its public key is `CAPTCHA` in `src/lib/site.ts`, the other one the secret `TURNSTILE_SECRET` of the Worker. On localhost the page takes Cloudflare's key for tests.
+- `draft: true` keeps a job out of the build. Do that, or remove the file, on the day the job is taken: Google does not allow jobs that are no longer open.
+- The terms that all jobs share and the countries where a person may live are in `src/lib/jobs.ts`.
+
 ## Languages
 
-The whole site stands in English, Spanish (`/es/`), Brazilian Portuguese (`/pt-br/`) and German (`/de/`). The demo of Gotha, the help of both programs and their pictures are in English only. A page keeps its English address after the language.
+The whole site stands in English, Spanish (`/es/`), Brazilian Portuguese (`/pt-br/`) and German (`/de/`). The demo of Gotha, the help of both programs, their pictures and the jobs are in English only. A page keeps its English address after the language.
 
 A person who opens an English address from outside is led to the language of their country, if the page exists in it (`worker/language.js`, the same file as in evakoroleva.com and modelsofmind.com). In the header or the footer they can choose another. A new English page with translations needs its address in `run_worker_first` of `wrangler.jsonc`.
 
