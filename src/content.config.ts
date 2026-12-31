@@ -4,7 +4,7 @@ import { z } from 'astro/zod';
 
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
-/** English stands in the folder itself, the other languages in es, pt-br and de under the same file names. */
+/** English stands in the folder itself, the other languages in es, pt-br, de and fr under the same file names. */
 const blog = defineCollection({
   loader: glob({ base: './src/content/blog', pattern: '**/*.mdx' }),
   schema: z.object({

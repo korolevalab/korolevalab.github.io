@@ -7,7 +7,7 @@ import { apply } from './jobs.js';
 import { byCountry } from './language.js';
 
 const PROGRAMS = { gotha: 'Gotha', luft: 'Luft' };
-const LANGS = { en: ['', 'English'], es: ['/es', 'Spanish'], 'pt-br': ['/pt-br', 'Portuguese'], de: ['/de', 'German'] };
+const LANGS = { en: ['', 'English'], es: ['/es', 'Spanish'], 'pt-br': ['/pt-br', 'Portuguese'], de: ['/de', 'German'], fr: ['/fr', 'French'] };
 const MAX = { name: 120, email: 200, work: 200, use: 4000 };
 
 /** What a person has written, checked. Null if something is missing or too long. */

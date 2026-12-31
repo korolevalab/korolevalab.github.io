@@ -2,8 +2,9 @@
 import Ask from '../../../components/Ask.astro';
 import PageHead from '../../../components/PageHead.astro';
 import data from '../../../data/setups.json';
-import { at, CODES, fill, langPaths, rich, words, type Lang } from '../../../i18n';
+import { at, fill, langPaths, rich, words, type Lang } from '../../../i18n';
 import Base from '../../../layouts/Base.astro';
+import { formats } from '../../../lib/format';
 import { breadcrumbs } from '../../../lib/schema';
 import { KINDS, r as signed, TFS } from '../../../lib/setups';
 
@@ -32,7 +33,7 @@ const setup = (s: (typeof data.setups)[number]) => {
       {t.byTimeText.map((p) => <p>{p}</p>)}
     </div>
     <div class="tablewrap" style="max-width:800px"><table class="tbl fit"><thead><tr>{t.byTimeHead.map((x, i) => <th class:list={[i > 0 && 'n']}>{x}</th>)}</tr></thead>
-      <tbody>{TFS.map(([k]) => { const s = data.sums[k]; return <tr><td>{t.frames[k]}</td><td class="n">{s.n.toLocaleString(CODES[lang])}</td><td class="n">{r(s.gross)}</td><td class="n">{r(s.net)}</td></tr>; })}</tbody></table></div>
+      <tbody>{TFS.map(([k]) => { const s = data.sums[k]; return <tr><td>{t.frames[k]}</td><td class="n">{formats(lang).n(s.n)}</td><td class="n">{r(s.gross)}</td><td class="n">{r(s.net)}</td></tr>; })}</tbody></table></div>
     <div style="max-width:800px">
       <h2>{t.bySetup}</h2>
       <p>{t.bySetupText}</p>

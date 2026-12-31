@@ -1,0 +1,158 @@
+---
+title: "Trailing drawdown chez Apex et Topstep : les mêmes trades sous trois limites"
+search: "Trailing drawdown Apex et Topstep, testé"
+summary: "Trois évaluations à 50 000 $ vous laissent 2 000 $ de marge et déplacent la limite différemment. Nous y avons fait passer 20 000 comptes sur de vrais prix du NQ."
+topic: "Trading risk"
+date: "2026-12-25"
+sources:
+  - "Centre d’aide de Topstep (en anglais). <a href=\"https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit\">Limite de perte maximale</a>, <a href=\"https://help.topstep.com/en/articles/8284197-trading-combine-parameters\">paramètres du Trading Combine</a>, <a href=\"https://help.topstep.com/en/articles/8284208-consistency-at-topstep\">régularité</a>."
+  - "Centre d’aide d’Apex Trader Funding (en anglais), comptes en fin de journée. <a href=\"https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-drawdown-explained/\">Le drawdown expliqué</a>, <a href=\"https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/\">évaluations</a>, <a href=\"https://apextraderfunding.com/help-center/additional-helpful-items/daily-loss-limit-explained/\">limite de perte journalière</a>."
+  - "Centre d’aide d’Apex Trader Funding (en anglais), comptes intraday. <a href=\"https://apextraderfunding.com/help-center/intraday-trailing-drawdown-accounts/intraday-trailing-drawdown-explained/\">Le drawdown expliqué</a>, <a href=\"https://apextraderfunding.com/help-center/evaluation-accounts-ea/intraday-trailing-drawdown-evaluations/\">évaluations</a>, <a href=\"https://apextraderfunding.com/help-center/intraday-trailing-drawdown-accounts/intraday-trailing-drawdown-performance-accounts-pa/\">comptes de performance</a>."
+  - "Prix : contrat le plus proche de l’E-mini Nasdaq 100 (NQ) sur Yahoo Finance, toutes les cinq minutes, du 15 octobre au 23 décembre 2026. Tous les résultats ont été calculés pour cet article."
+---
+
+import Figure from '../../../components/Figure.astro';
+import Key from '../../../components/Key.astro';
+import Table from '../../../components/Table.astro';
+import { formats, relabel } from '../../../lib/format';
+import d from '../../../generated/prop-limit.json';
+import account from '../../../generated/prop-limit-account.svg?raw';
+
+{/* Every number computed for this post comes from python/prop_limit.py. */}
+
+export const f = formats('fr');
+export const n0 = (x) => f.n(Math.round(x));
+export const usd = (x) => `${n0(x)} $`;
+export const main = d.edge[d.main];
+export const coin = d.coin[d.main];
+export const names = { topstep: 'Topstep', close: 'Apex, fin de journée', intraday: 'Apex, intraday' };
+export const fate = (r) => [n0(r.hit), n0(r.passed), String(100 - Math.round(r.hit) - Math.round(r.passed))];
+export const acc = d.by_account.edge;
+export const drawing = relabel(account, {
+  'Balance and both limits against Trading day': 'Solde du compte, limite intraday et limite de fin de journée pour chaque jour de trading',
+  '$48K': '48 k$', '$49K': '49 k$', '$50K': '50 k$', '$51K': '51 k$', '$52K': '52 k$', '$53K': '53 k$',
+  'Trading day': 'Jour de trading', Balance: 'Solde', 'Intraday limit': 'Intraday', 'End-of-day limit': 'Fin de journée',
+});
+
+Topstep et Apex vendent tous deux une évaluation à 50 000 $ où vous pouvez perdre 2 000 $ et devez en gagner 3 000. Ces 2 000 $ se comptent
+à partir de votre meilleur solde, et les deux firmes n’entendent pas la même chose par « meilleur ». Topstep regarde le solde en fin de journée. Apex
+vend un compte qui fait de même, et un autre qui suit chaque gain latent, minute par minute.
+
+Nous avons donné les mêmes trades aux trois. Pour un trader doté d’un petit avantage qui trade {d.main} micro-contrats du NQ, la limite intraday a mis fin
+à {n0(main.intraday.hit)} comptes sur 100, les deux limites de fin de journée à {n0(main.close.hit)} et {n0(main.topstep.hit)}. Le nombre de
+contrats a bien plus changé le résultat que le choix de la firme.
+
+<Key items={[
+  [`${n0(main.intraday.hit)} sur 100`, 'comptes éliminés par la limite intraday d’Apex'],
+  [`${n0(main.topstep.hit)} sur 100`, 'éliminés par la limite de Topstep, avec les mêmes trades'],
+  [`${n0(d.edge[1].topstep.passed)} contre ${n0(d.edge[10].topstep.passed)}`, 'sur 100 réussissent chez Topstep avec un micro-contrat et avec dix'],
+]} />
+
+## Ce qui déplace la limite
+
+<Table head={['Évaluation à 50 000 $', 'Topstep', 'Apex, fin de journée', 'Apex, intraday']}
+  rows={[
+    ['Marge au départ', '2 000 $', '2 000 $', '2 000 $'],
+    ['Objectif de gain', '3 000 $', '3 000 $', '3 000 $'],
+    ['La limite suit', 'Le meilleur solde de clôture', 'Le meilleur solde de clôture', 'Le meilleur solde à tout moment, gain latent compris'],
+    ['Cesse de monter à', '50 000 $', '53 000 $', '53 000 $, sur Tradovate jamais'],
+    ['Limite de perte journalière', 'Facultative', '1 000 $, ne clôt que la journée', 'Aucune'],
+    ['Durée', 'Sans échéance', '30 jours', '30 jours'],
+    ['Réussite la plus rapide', 'Deux jours', 'Un jour', 'Un jour'],
+  ]} />
+
+Les trois sont contrôlées à chaque instant, et les pertes latentes comptent. Une limite de fin de journée ne bouge pas pendant la séance, mais le
+compte s’arrête à la seconde où vous la touchez, même si le prix se retourne une minute plus tard.
+
+Chez Topstep, la meilleure journée peut apporter au plus 55 % du gain, sinon l’objectif monte. Les 53 000 $ d’Apex valent sur Rithmic et WealthCharts.
+De temps en temps, Topstep vend aussi des comptes à limite statique, qui ne bouge jamais.
+
+## Le gain latent que vous payez
+
+Sur un compte tout neuf, achetez un contrat NQ et regardez-le partir de 75 points dans votre sens. Vous avez 1 500 $ d’avance. Puis le prix revient à votre entrée et vous sortez
+sans avoir rien gagné ni rien perdu.
+
+Avec une limite de fin de journée, il vous reste 2 000 $ de marge. Avec la limite intraday, il vous en reste 500, parce qu’elle est montée
+de 1 500 $ avec le gain latent et qu’elle ne redescend pas.
+
+Les trades perdants font cela sans arrêt. Dans notre test, la moitié des trades terminés par un stop de 40 points avaient d’abord eu au moins
+{n0(d.losers.median_best)} points d’avance. Quand le compte est à son plus haut, une telle perte coûte {40 + Math.round(d.losers.median_best)} points de marge, et non 40.
+
+<Figure title="Un compte, deux limites" sub={`Compte simulé avec ${d.main} micro-contrats du NQ, gains et pertes latents compris`} svg={drawing}>
+  La limite intraday ferme ce compte au jour {d.drawing.closed_day}, à {usd(d.drawing.closed_at)}, alors qu’il a {usd(d.drawing.closed_at - 50000)} d’avance. Sous la
+  limite de fin de journée d’Apex, il survit et réussit au jour {d.drawing.passed_day}. Dans notre test, {n0(main.saved.hit_intraday_not_close)} comptes sur 100 ont été éliminés par la première limite et non par la seconde.
+</Figure>
+
+## À quelle fréquence un compte touche-t-il la limite ?
+
+Nous avons testé deux traders. L’un joue chaque trade à pile ou face. L’autre a un petit avantage et gagne 0,10 R par trade après frais, un dixième
+de l’argent risqué. Tous deux risquent 40 points pour en gagner 60, jusqu’à trois fois par jour, avec {d.main} micro-contrats. Cela fait {usd(80 * d.main)} de risque par trade.
+
+<Table head={['Sur 100 comptes', 'Limite touchée', 'Réussis', 'Hors délai']} num={[1, 2, 3]}
+  rows={[...Object.keys(names).map((k) => [`Petit avantage, ${names[k]}`, ...fate(main[k])]), ...Object.keys(names).map((k) => [`Pile ou face, ${names[k]}`, ...fate(coin[k])])]} />
+
+Entre les deux comptes d’Apex, la limite intraday coûte au meilleur trader {f.n(main.close.passed - main.intraday.passed, 1)} réussites sur 100. À celui qui joue à pile ou face, elle en coûte
+{f.n(coin.close.passed - coin.intraday.passed, 1)}.
+
+Pile ou face réussit tout de même {n0(coin.topstep.passed)} fois sur 100 chez Topstep. Avoir réussi une évaluation en dit peu sur la méthode, et
+en avoir raté une en dit peu aussi.
+
+## La taille compte plus que la firme
+
+Le même trader, avec le même petit avantage : seul le nombre de contrats change. Le tableau montre combien de comptes réussissent.
+
+<Table head={['Micro-contrats', 'Risque', 'Topstep', 'Apex, fin de journée', 'Apex, intraday']} num={[1, 2, 3, 4]}
+  rows={Object.keys(d.edge).map((k) => [k, usd(80 * k), ...Object.keys(names).map((r) => `${n0(d.edge[k][r].passed)} %`)])} />
+
+Chez Topstep, c’est la plus petite taille qui gagne, parce qu’un avantage a besoin de beaucoup de trades pour se montrer et que rien ne vous presse. Le prix à payer, c’est la patience. Avec
+un micro-contrat, la moitié des réussites ont demandé plus de {d.edge[1].topstep.day_passed} jours de trading, et l’abonnement court pendant tout ce temps. Avec deux, il en fallait {d.edge[2].topstep.day_passed}.
+
+Chez Apex, les 30 jours renversent la situation. Un ou deux micro-contrats atteignent rarement 3 000 $ dans ce délai, et le compte expire tout simplement. La meilleure
+taille du tableau est de quatre, ou de six avec la limite de fin de journée, et dans les deux cas plus de la moitié des comptes finissent sur la limite. Le compte
+de fin de journée d’Apex rejoint Topstep à six contrats et le dépasse à dix, car chez Topstep une journée exceptionnelle ne fait que relever l’objectif.
+
+Dix micro-contrats équivalent à un contrat NQ. Un stop de 40 points coûte alors 800 $, et trois trades perdants épuisent les 2 000 $. À 9 h 30, le bruit à lui seul atteint un tel stop
+en moins de 15 minutes [dans 70 cas sur 100](/fr/blog/best-time-to-trade-nq-es-futures/).
+
+## Un compte plus gros est un examen plus dur
+
+L’étiquette grandit plus vite que la marge. Le compte à 50 000 $ vous demande de gagner 1,5 fois ce que vous pouvez perdre. Le compte à 150 000 $ d’Apex en demande 2,25 fois.
+Nous avons gardé la même part de la marge en risque, 16 % à chaque trade, et compté les réussites du meilleur trader sur un nouveau tirage de comptes.
+
+<Table head={['Compte', 'Marge', 'Objectif', 'Rapport', 'Fin de journée', 'Intraday']} num={[1, 2, 3, 4, 5]}
+  rows={[...Object.entries(acc.topstep).map(([k, v]) => [`Topstep ${n0(1000 * parseInt(k))} $`, usd(v.limit), usd(v.target), f.n(v.target / v.limit, 2), `${n0(v.topstep.passed)} %`, '–']),
+    ...Object.entries(acc.apex).map(([k, v]) => [`Apex ${n0(1000 * parseInt(k))} $`, usd(v.limit), usd(v.target), f.n(v.target / v.limit, 2), `${n0(v['apex-close'].passed)} %`, `${n0(v['apex-intraday'].passed)} %`])]} />
+
+Pour pile ou face, il existe une formule. Si la limite suit chaque gain latent et que rien ne coûte rien, la probabilité de réussir est e à la puissance moins l’objectif divisé par
+la marge. Cela donne {f.n(d.theory.trailing)} % pour le compte à 50 000 $ et 11 % pour le compte à 150 000 $ d’Apex. Avec une limite qui ne bouge
+jamais, le compte à 50 000 $ réussirait dans {n0(d.theory.static)} % des cas.
+
+## Après la réussite
+
+- **Topstep** démarre le compte financé à 0 $, avec la limite à moins 2 000 $. Dès qu’une journée se termine à 2 000 $ ou plus, la limite reste à 0 $ pour de bon. Après le premier retrait, elle est à 0 $ dans tous les cas.
+- **Apex** laisse la limite d’un compte de performance à 50 000 $ monter jusqu’à 50 100 $, où elle s’arrête. Dans la version intraday, elle y arrive quand le solde touche 52 100 $, gain latent compris.
+- **Un retrait est pris sur votre marge.** Avec 4 000 $ sur un compte Topstep et la limite à 0 $, vous pouvez perdre 4 000 $. Retirez-en 2 000, et vous ne pouvez plus perdre que 2 000 $.
+
+## Avant de payer une évaluation
+
+1. Divisez la marge par la perte d’un trade au stop, frais compris. Nos {d.main} micro-contrats laissaient la place à {Math.floor(2000 / (82.2 * d.main))} trades perdants, et {n0(main.topstep.hit)} comptes sur 100 ont touché la limite chez Topstep. Un seul contrat laissait la place à {Math.floor(2000 / 82.2)}, et {n0(d.edge[1].topstep.hit)} l’ont touchée.
+2. Vérifiez si le gain latent déplace la limite. Si oui, un objectif lointain et un trade gardé à travers les replis vous coûtent de la marge même quand vous gagnez.
+3. Comparez l’objectif à la marge, et ignorez la taille affichée sur l’étiquette.
+4. Comptez les jours. Si votre taille habituelle ne peut pas atteindre l’objectif dans le temps imparti, une taille plus grande vous mènera plus vite à la limite.
+
+## Comment cela a été mesuré
+
+Chaque compte a été composé de journées entières de trading tirées au hasard parmi {d.days} séances du NQ entre le {f.date(d.from)} et le {f.date(d.to)}. Les entrées tombent au hasard
+entre 9 h 30 et 15 h à New York, et chaque trade est clôturé au plus tard à 15 h 55. Nous avons compté 1,20 $ de frais par micro-contrat, un tick de slippage par
+ordre au marché et deux sur un stop. L’avantage a été obtenu en donnant à une partie des trades le bon côté. Il y a {n0(d.accounts)} comptes par
+ligne, et toutes les règles voient les mêmes trades. Trente jours calendaires comptent pour 21 jours de trading, et un compte chez Topstep a été suivi pendant 250 au plus.
+
+À l’intérieur d’une bougie de cinq minutes, on ne sait pas lequel du plus haut ou du plus bas est venu en premier. Selon que l’ordre favorise toujours le trader ou jamais, la limite intraday élimine de {n0(d.checks.peak.edge.intraday.hit)} à {n0(d.checks.dip.edge.intraday.hit)} comptes sur 100,
+et son écart avec la limite de fin de journée d’Apex reste de {n0(d.checks.dip.edge.intraday.hit - d.checks.dip.edge.close.hit)} à {n0(d.checks.peak.edge.intraday.hit - d.checks.peak.edge.close.hit)}.
+
+Le trader simulé ne se met jamais en colère, ne double jamais la mise et ne saute jamais une journée. Un autre stop, un autre objectif ou un autre marché déplacera tous les chiffres de cette page.
+Les règles sont celles que nous avons trouvées dans les centres d’aide en décembre 2026. Les deux firmes les changent souvent : lisez la page à jour avant de payer. Nous n’avons
+aucun lien avec l’une ni avec l’autre. Ce sont des chiffres sur le passé, et non un conseil d’achat ou de vente.
+
+[Luft](/fr/luft/) compte la marge qui vous reste, avec une limite fixe, une limite qui suit votre solde de clôture ou une limite qui suit le gain latent, et la compare à la perte à votre stop
+avant que l’ordre ne parte. Il ne peut pas voir les règles de votre firme : vous les saisissez une fois.

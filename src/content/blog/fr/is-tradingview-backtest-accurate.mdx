@@ -1,0 +1,150 @@
+---
+title: "Fiabilité d’un backtest TradingView : ses règles soumises à un pile ou face"
+search: "Le backtest de TradingView est-il fiable ?"
+summary: "Le testeur de stratégie devine comment le prix a bougé dans une bougie. Nous avons mesuré l’effet des trailing stops, du repainting et du Heikin Ashi."
+topic: "Testing strategies"
+date: "2026-12-25"
+sources:
+  - "TradingView. <i>Pine Script User Manual</i> : <a href=\"https://www.tradingview.com/pine-script-docs/concepts/strategies/\">Strategies</a> (émulateur de courtier, trailing stops, commission, slippage), <a href=\"https://www.tradingview.com/pine-script-docs/concepts/repainting/\">Repainting</a>, <a href=\"https://www.tradingview.com/pine-script-docs/concepts/alerts/\">Alerts</a> et <a href=\"https://www.tradingview.com/pine-script-docs/concepts/other-timeframes-and-data/\">Other timeframes and data</a>"
+  - "Centre d’aide de TradingView. <a href=\"https://www.tradingview.com/support/solutions/43000786180-detalization-and-execution/\"><i>Detalization and execution</i></a> et <a href=\"https://www.tradingview.com/support/solutions/43000628599-strategy-properties/\"><i>Strategy properties</i></a>"
+  - "Prix : Yahoo Finance (contrats les plus proches du NQ et de l’ES, bougies de cinq minutes, du 15 octobre au 24 décembre 2026) et Binance (Bitcoin perpétuel, bougies de cinq minutes sur un an et bougies d’une minute du 5 au 25 décembre 2026). Une bougie erronée de Yahoo, le 30 octobre, a été écartée. Tous les résultats ont été calculés pour cet article."
+---
+
+import Key from '../../../components/Key.astro';
+import Table from '../../../components/Table.astro';
+import { formats } from '../../../lib/format';
+import d from '../../../generated/backtest.json';
+
+{/* Every number computed for this post comes from python/backtest.py. */}
+
+export const f = formats('fr');
+export const big = (x) => f.n(x);
+export const signed = (x) => `${x < 0 ? '−' : '+'}${f.n(Math.abs(x), 1)}`;
+export const at = (m, minutes) => { const x = d.coin[m].by.find((b) => b.minutes === minutes); return x ? signed(x.mean) : ''; };
+export const nq = d.coin.NQ;
+export const hour = nq.by[0].mean;
+export const hourly = d.bracket.filter((b) => b.minutes === 60);
+export const quarter = d.bracket.filter((b) => b.minutes === 15);
+export const side = (x) => [big(x.trades), `${x.won} %`, signed(x.mean)];
+
+Cela dépend de l’endroit où le trade a lieu. Si le script décide à la clôture d’une bougie, entre à l’ouverture suivante et paie des frais et du slippage,
+le test est proche de ce que les prix permettaient. Tout ce qui se passe à l’intérieur d’une bougie est une supposition. Un script qui connaît l’avenir ou qui trade sur
+des bougies Heikin Ashi obtient des résultats que personne n’aurait pu avoir.
+
+Nous avons pris les règles dans la documentation de TradingView, les avons reconstruites et les avons confrontées à des prix plus fins.
+
+<Key items={[
+  [`${signed(hour)}`, `points du NQ par trade pour un pile ou face avec trailing stop, en bougies d’une heure et avec les règles par défaut`],
+  [`${hourly[0].right} %`, `des cas où le testeur a désigné la bonne sortie quand le stop et l’objectif étaient dans la même bougie d’une heure`],
+  [`${d.vanish.high.futures[1]} %`, 'des cassures vues pendant une bougie d’une heure sur le NQ et l’ES avaient disparu à la clôture'],
+]} />
+
+## Ce que voit le testeur
+
+Une bougie terminée contient quatre prix. Le testeur ne sait pas dans quel ordre le plus haut et le plus bas ont été atteints : il suit donc une règle. Si
+l’ouverture est plus proche du plus haut, le prix est allé d’abord au plus haut, puis au plus bas. Sinon, il est allé d’abord au plus bas. Entre ces quatre points,
+le prix se déplace en ligne droite, et chaque prix en chemin compte comme traité.
+
+Pour une entrée à l’ouverture, cela ne change rien. Pour les stops, les objectifs et les trailing stops, cela décide du résultat.
+
+## Un pile ou face qui gagne de l’argent
+
+À chaque heure pleine, nous avons acheté et vendu un contrat NQ et donné aux deux trades un trailing stop de {f.point(nq.distance)} points. La moyenne des deux est ce qu’obtient
+celui qui joue à pile ou face. Avant frais, c’est zéro : tout ce que le test montre au-dessus de zéro est donc sa propre erreur.
+
+<Table head={['Prix à l’intérieur de l’heure', 'NQ, points', 'ES, points', 'Bitcoin, $']} num={[1, 2, 3]} rows={[
+  ['Par défaut, 4 prix', at('NQ', 60), at('ES', 60), at('BTC', 60)],
+  ['Bougies de 10 minutes', at('NQ', 10), at('ES', 10), at('BTC', 10)],
+  ['Bougies de 5 minutes', at('NQ', 5), at('ES', 5), at('BTC', 5)],
+  ['Bougies d’une minute', '', '', at('BTC', 1)],
+]} />
+
+Les trailing stops sont de {f.point(nq.distance)} points sur le NQ, de {f.point(d.coin.ES.distance)} sur l’ES et de {big(d.coin.BTC.distance)} $ sur le Bitcoin. Chaque colonne contient les mêmes trades à chaque ligne, {big(nq.trades)} pour le NQ. En bougies d’une heure,
+le pile ou face y a gagné {f.point(hour)} points par trade, soit {big(Math.round(hour * 20))} $ avec un contrat. Plus les prix sont fins, moins il en reste, et avec des bougies d’une minute sur le Bitcoin, il n’en reste
+presque rien.
+
+C’est la faute de la ligne droite. Sur son chemin du plus bas au plus haut, le prix ne recule jamais : le trailing stop le suit donc jusqu’au
+sommet et vend {f.point(nq.distance)} points plus bas. Le vrai prix recule de nombreuses fois et se fait stopper tôt. La bougie d’une heure typique du NQ mesurait {big(Math.round(nq.candle))} points, six fois la
+distance du stop.
+
+La ligne des bougies de 10 minutes est ce que TradingView utilise pour un graphique horaire si vous passez le niveau de détail des bougies à High, ce qui exige un abonnement Premium. Cela
+réduit l’erreur de moitié sans la supprimer.
+
+## Stop et objectif dans la même bougie
+
+Si une bougie atteint à la fois le stop et l’objectif, le testeur doit choisir. Nous avons cherché dans les prix en cinq minutes lequel était venu en premier.
+
+<Table head={['Stop et objectif, points du NQ', 'Les deux touchés, 1 heure', 'Testeur juste', 'Les deux touchés, 15 min', 'Testeur juste']} num={[1, 2, 3, 4]}
+  rows={hourly.map((b, i) => [`${f.point(b.stop)} / ${f.point(b.target)}`, `${f.point(b.both)} %`, `${f.point(b.right)} %`, `${f.point(quarter[i].both)} %`, `${f.point(quarter[i].right)} %`])} />
+
+Avec un stop de {f.point(hourly[0].stop)} points sur un graphique horaire, près d’un trade sur deux avait les deux niveaux dans sa première bougie, et le testeur a bien choisi dans {hourly[0].right} de
+ces cas sur 100. Noter une perte à chaque fois aurait été juste dans {hourly[0].stopped}.
+
+La solution, c’est la distance. Avec un stop de {f.point(quarter[2].stop)} points en bougies de 15 minutes, seulement {f.point(quarter[2].both)} trade sur 100 avait les deux niveaux dans sa première bougie.
+
+## Le repainting, l’inoffensif et l’autre
+
+TradingView parle de repainting quand un script se comporte différemment sur les anciennes bougies et sur les bougies en direct, et estime que c’est le cas de plus de 95 % des indicateurs. L’essentiel est banal. Un
+RSI bouge à chaque tick jusqu’à la clôture de sa bougie, et seule la dernière valeur reste sur le graphique.
+
+Ce que cela signifie pour un signal peut se compter. Nous avons lu trois signaux toutes les cinq minutes pendant qu’une bougie d’une heure se formait encore, puis une fois de plus à sa clôture.
+
+<Table head={['Signal en bougies d’une heure', 'Disparu à la clôture, NQ et ES', 'Disparu à la clôture, Bitcoin']} num={[1, 2]} rows={[
+  ['L’EMA 9 croise l’EMA 21', `${d.vanish.cross.futures[1]} %`, `${d.vanish.cross.BTC[1]} %`],
+  ['Le RSI(14) repasse au-dessus de 30 ou sous 70', `${d.vanish.rsi.futures[1]} %`, `${d.vanish.rsi.BTC[1]} %`],
+  ['Le prix sort du range de 20 bougies', `${d.vanish.high.futures[1]} %`, `${d.vanish.high.BTC[1]} %`],
+]} />
+
+Avec les réglages par défaut, une stratégie agit à la clôture : son backtest ne contient donc que les signaux qui sont restés. Si vous agissez sur la flèche alors que la bougie est
+encore ouverte, vous prenez aussi l’autre tiers. Réglez l’alerte sur « Once Per Bar Close », et les deux concordent.
+
+Le réglage à éviter est `calc_on_every_tick`. Il permet à une stratégie de trader à l’intérieur des bougies en direct. Après un rechargement, les mêmes bougies comptent comme
+terminées, les ticks qu’elles contenaient ont disparu, et les trades peuvent sortir différemment.
+
+## Les scripts qui connaissent l’avenir
+
+Deux erreurs produisent les courbes trop belles. Nous avons donné à chacune une règle simple et l’avons tradée deux fois, une fois avec l’erreur et une fois sans.
+
+<Table head={['Règle', 'Marché', 'Trades', 'Gagnés', 'Points par trade']} num={[2, 3, 4]} rows={[
+  ['Heure au-dessus de sa moyenne, connue d’avance', 'NQ', ...side(d.leak.NQ.knows)],
+  ['La même, connue à la clôture', 'NQ', ...side(d.leak.NQ.honest)],
+  ['Heure au-dessus de sa moyenne, connue d’avance', 'ES', ...side(d.leak.ES.knows)],
+  ['La même, connue à la clôture', 'ES', ...side(d.leak.ES.honest)],
+  ['Couleur Heikin Ashi, à ses propres prix', 'NQ', ...side(d.heikin.NQ.made)],
+  ['La même, aux prix réels', 'NQ', ...side(d.heikin.NQ.real)],
+  ['Couleur Heikin Ashi, à ses propres prix', 'ES', ...side(d.heikin.ES.made)],
+  ['La même, aux prix réels', 'ES', ...side(d.heikin.ES.real)],
+]} />
+
+**L’unité de temps supérieure.** La première règle tourne en bougies de cinq minutes et reste à l’achat tant que la clôture horaire est au-dessus de sa moyenne sur 20 heures. Si le script demande
+l’heure avec `barmerge.lookahead_on` et sans le décalage `[1]`, il reçoit la clôture de l’heure au début de cette heure. Il gagne alors {d.leak.NQ.knows.won} trades sur 100 sur le NQ. Quand la
+clôture n’est connue qu’une fois l’heure finie, il en gagne {d.leak.NQ.honest.won} et perd de l’argent. TradingView n’autorise pas la publication de tels scripts. Cela ne protège pas
+de ceux qui circulent en privé.
+
+**Heikin Ashi.** Ces bougies sont des moyennes. Sur un tel graphique, le testeur exécute par défaut les ordres aux prix moyennés, et personne n’a jamais traité à ces prix-là. Acheter quand la bougie de 15 minutes se retourne à la hausse et vendre quand elle se retourne à la baisse a rapporté {f.point(d.heikin.NQ.made.mean)} points par trade sur
+le NQ. Aux vrais prix d’ouverture des mêmes bougies, cela en a perdu {f.point(Math.abs(d.heikin.NQ.real.mean))}. Dans les propriétés, réglez le mode Heikin Ashi sur « Standard bars ».
+
+## Les frais sont nuls tant que vous ne les saisissez pas
+
+La commission et le slippage sont tous deux à zéro par défaut. Pour un contrat NQ, 4,50 $ l’aller-retour et un tick de chaque côté font {f.n(d.cost.NQ, 2)} $. Une stratégie
+de 500 trades doit {big(500 * d.cost.NQ)} $ que sa courbe ne montre pas.
+
+Les ordres à cours limité sont traités avec bienveillance eux aussi. Ils comptent comme exécutés dès que le prix les touche, alors que sur le marché d’autres attendaient avant vous dans la file. Les
+propriétés comportent une option qui exige un tick de plus.
+
+## Comment vérifier une stratégie
+
+1. **Ouvrez ses propriétés.** Regardez la commission, le slippage, l’exécution des ordres à cours limité et le type de graphique.
+2. **Regardez les sorties.** Avec un trailing stop, ou un stop plus petit qu’une bougie typique, refaites le test sur une unité de temps plus courte ou avec le détail High. Un résultat qui s’effondre était né à l’intérieur des bougies.
+3. **Fouillez le code.** `lookahead_on` sans `[1]`, `calc_on_every_tick`, `calc_on_order_fills` et `process_orders_on_close` ont chacun besoin d’une raison.
+4. **Exportez deux fois la liste des trades,** à une semaine ou deux d’intervalle. D’anciens trades qui ont bougé ou disparu ont été réécrits. Seuls les tout premiers peuvent changer d’eux-mêmes, parce que l’historique du graphique commence chaque jour un peu plus tard. Cela marche aussi pour les scripts dont le code est caché.
+5. **Comparez le taux de réussite à la durée des trades.** Celui qui a raison sur la bougie suivante neuf fois sur dix l’a déjà vue.
+6. **Comptez à partir d’aujourd’hui.** Le passé était connu quand la stratégie a été choisie. Les trades postérieurs au premier export ne l’étaient pas. Combien de tentatives valent un beau passé est le sujet de l’article sur le [ratio de Sharpe déflaté](/fr/blog/deflated-sharpe-ratio/).
+
+## Ce que nous n’avons pas testé
+
+Nous avons reconstruit les règles d’après la documentation et n’avons pas passé ces trades dans TradingView, dont les prix viennent d’une autre source. Les
+futures couvrent dix semaines : les lignes honnêtes du dernier tableau en disent donc peu sur la valeur de ces deux règles. La taille des erreurs est une autre affaire, car chaque paire contient les mêmes signaux.
+
+[Luft](/fr/luft/) lit une liste de trades exportée et y cherche ces traces, des prix auxquels personne n’a traité aux entrées qui connaissaient la bougie suivante. Nous l’avons essayé sur {big(d.detector.honest)} listes honnêtes de notre
+fabrication, et aucune n’a été accusée d’une telle trace.

@@ -14,6 +14,7 @@ const COUNTRIES = {
   es: 'ES MX AR CO PE VE CL GT EC BO CU DO HN PY SV NI CR PA UY PR GQ',
   'pt-br': 'BR PT AO MZ CV GW ST',
   de: 'DE AT CH LI',
+  fr: 'FR MC LU GP MQ GF RE YT PM BL MF WF PF NC CI SN CM BJ TG BF ML NE GN TD CF GA CG CD DJ KM MG BI HT',
 };
 const SITES = ['https://evakoroleva.com/', 'https://korolevalab.com/', 'https://modelsofmind.com/'];
 

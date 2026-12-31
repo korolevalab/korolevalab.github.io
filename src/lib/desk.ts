@@ -75,7 +75,8 @@ export const pull = (s: State, l: Look, y: number) => scale(s, l).price(y);
 export const under = (s: State, l: Look, x: number) => Math.min(BEFORE + s.shown - 1, Math.max(0, Math.floor(x / scale(s, l).step)));
 
 const n = (x: number) => x.toFixed(1);
-export const num = (x: number, t: Speech, digits = 0) => x.toLocaleString(t.numbers, { minimumFractionDigits: digits, maximumFractionDigits: digits });
+/** The narrow space between French thousands is missing in the typeface. */
+export const num = (x: number, t: Speech, digits = 0) => x.toLocaleString(t.numbers, { minimumFractionDigits: digits, maximumFractionDigits: digits }).replace(/\u202f/g, '\u00a0');
 /** A number as somebody typed it: in most languages the comma is the decimal sign. */
 export const typed = (text: string, t: Speech) => Number((t.numbers === 'en' ? text : text.replace(/\./g, '').replace(',', '.')).replace(/[^\d.]/g, ''));
 const dollars = (x: number, t: Speech) => t.money.replace('{}', num(x, t));
@@ -140,7 +141,7 @@ export function words(s: State, t: Speech): Report {
   const base = {
     stopped: money(-(s.stop + fees(s)) * size(s), t), reached: money((s.target - fees(s)) * size(s), t), share: percent(share, t), split: (100 * s.stop) / (s.stop + s.target),
     size: `${size(s).toLocaleString(t.numbers, { minimumFractionDigits: 3 })} BTC`, cost: t.cost.replace('{}', percent(Math.round((fees(s) / s.stop) * 100), t)),
-    when: new Date(HOURS[s.hour].at * 1000).toLocaleString(t.dates, { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'America/New_York' }).replace(/^1 de /, t.dates === 'pt-BR' ? '1º de ' : '1 de '),
+    when: new Date(HOURS[s.hour].at * 1000).toLocaleString(t.dates, { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'America/New_York' }).replace(/^1 (de )?/, t.dates === 'pt-BR' ? '1º de ' : t.dates === 'fr' ? '1er ' : '1 $1'),
   };
   const say = (text: string) => fill(text, { minutes: o.minutes, money: money(o.money, t), share, limit: LIMIT * 100, far: dollars(Math.ceil(far / 10) * 10, t), risk: risk(t) });
   if (s.shown) return { ...base, verdict: !done ? 'ok' : o.money < 0 ? 'lose' : 'win', button: done ? t.next : t.running.button,

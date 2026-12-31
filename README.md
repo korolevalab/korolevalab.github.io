@@ -45,16 +45,17 @@ A push to `main` makes Cloudflare build the site and publish it (Worker `korolev
 
 ## Languages
 
-The whole site stands in English, Spanish (`/es/`), Brazilian Portuguese (`/pt-br/`) and German (`/de/`). The demo of Gotha, the help of both programs, their pictures and the jobs are in English only. A page keeps its English address after the language.
+The whole site stands in English, Spanish (`/es/`), Brazilian Portuguese (`/pt-br/`), German (`/de/`) and French (`/fr/`). The demo of Gotha, the help of both programs, their pictures and the jobs are in English only. A page keeps its English address after the language.
 
 A person who opens an English address from outside is led to the language of their country, if the page exists in it (`worker/language.js`, the same file as in evakoroleva.com and modelsofmind.com). In the header or the footer they can choose another. A new English page with translations needs its address in `run_worker_first` of `wrangler.jsonc`.
 
 - The words of a page are in `src/i18n/<language>.ts`, the page itself is in `src/pages/[...lang]/`. English is `en.ts`; the others have its shape.
-- A change in `en.ts` needs the same change in the other three. The build stops if a sentence, a link or a `{place for a number}` is missing.
+- A change in `en.ts` needs the same change in the other four. The build stops if a sentence, a link or a `{place for a number}` is missing.
 - It also stops if a registry in `src/data/registries.json`, a setup in `src/data/setups.json` or a version in `src/data/releases.json` has no words in a language: they go under `sources.words`, `setups.words` and `releases.words`.
 - Links to evakoroleva.com and modelsofmind.com are written with the English address. `src/middleware.ts` puts in the language of the page where that site speaks it.
 - Posts are in `src/content/blog/<language>/` and documents in `src/content/legal/<language>/`, under the file name of the English one. A post without a translation stands in English only.
 - In a translated post links to pages of this site carry the language (`/es/gotha/`), imports go one level deeper, and numbers and dates go through `formats('es')` from `src/lib/format.ts`.
+- French puts a no-break space (U+00A0) before `:` `;` `?` `!` `%` `$` `€`, inside « » and between thousands. The narrow one (U+202F) is missing in the typeface.
 - A change in an English post or document needs the same change in its translations. Nothing checks that.
 - It cannot see a number that is out of date. How many registries and countries there are stands in every language, on the home page, on Gotha and on its sources.
 - Pictures for links in messages are in `public/og/<language>/`, with their headings in `python/cards.py`.
@@ -73,12 +74,12 @@ A person who opens an English address from outside is led to the language of the
 | What | Where |
 |---|---|
 | Colours and all styles | `src/styles/global.css` |
-| Texts of the pages, in four languages | `src/i18n/*.ts` |
+| Texts of the pages, in five languages | `src/i18n/*.ts` |
 | Name and address | `src/lib/site.ts` |
 | Data for search engines | `src/lib/schema.ts` |
-| Privacy, terms and the other documents | `src/content/legal/`, in four languages; change `updated` with every change in what they say |
+| Privacy, terms and the other documents | `src/content/legal/`, in five languages; change `updated` with every change in what they say |
 | The form on `/contact/` | `src/components/Request.astro`; `worker/index.js` takes it and sends it as a letter. The mailbox is the secret `INBOX` of the Worker. To try it: `npm run build`, a file `.dev.vars` with `INBOX=you@example.com`, `npx wrangler dev` |
-| Google Analytics | `src/lib/count.ts`: not loaded where cookies need consent first (European Economic Area, United Kingdom, Switzerland). `/privacy/` describes it in four languages: change them together |
+| Google Analytics | `src/lib/count.ts`: not loaded where cookies need consent first (European Economic Area, United Kingdom, Switzerland). `/privacy/` describes it in five languages: change them together |
 | Versions of the programs | `src/data/releases.json`, from the changelogs of Gotha and Luft |
 | Address for security reports | `public/.well-known/security.txt` and its copy `public/security.txt`; renew `Expires` before December 2027 |
 | Logos, screenshots and the archive on `/press/` | `public/press`, written by `python/cards.py` |

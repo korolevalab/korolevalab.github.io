@@ -1,0 +1,142 @@
+---
+title: "Vérifier si une société de Dubaï ou des Émirats est sérieuse"
+search: "Vérifier une société à Dubaï et aux Émirats"
+summary: "Les Émirats ont des dizaines de registres de sociétés. Lequel ouvrir pour Dubaï, une zone franche ou une société financière, et ce que la loi garde caché."
+topic: "Due diligence"
+date: "2026-12-25"
+sources:
+  - "Gouvernement des Émirats arabes unis. <i>Verify business licences</i>, mis à jour le 27 octobre 2026. <a href=\"https://u.ae/en/information-and-services/business/important-digital-services/inquire-about-licences-names-and-activities\">u.ae</a>"
+  - "<i>Cabinet Decision No. 109 of 2023 on regulating the beneficial owner procedures</i>, articles 3, 4, 5, 13 et 16, traduction en anglais. <a href=\"https://dda.gov.ae/-/media/C7E07BE214574CDF87DA256B57575056.pdf\">dda.gov.ae</a>"
+  - "Capital Market Authority. <i>New CMA law</i>, sur les décrets-lois fédéraux 32 et 33 de 2025. <a href=\"https://www.uaecma.gov.ae/en/new-cma-law\">uaecma.gov.ae</a>"
+  - "Alertes de la DFSA sur <a href=\"https://www.dfsa.ae/alerts/false-claim-dfsa-authorisation-and-use-cloned-public-register-lyfelete-ltd\">un registre public cloné</a> et <a href=\"https://www.dfsa.ae/alerts/fake-licence-used-scam-impersonating-dfsa-1\">une fausse licence</a>."
+  - "Khaleej Times sur <a href=\"https://www.khaleejtimes.com/life-and-living/dubai-trade-licence\">la recherche de licences de Dubaï</a> (15 mars 2025) et <a href=\"https://www.khaleejtimes.com/business/price-looks-normal-it-could-still-be-a-scam-dubai-residents-warned\">les conseils de la protection des consommateurs de Dubaï</a> (15 décembre 2026)."
+  - "Gouvernement des Émirats arabes unis. <i>Tips to stay safe from labour and visa fraud</i>, mis à jour le 10 novembre 2026. <a href=\"https://u.ae/en/information-and-services/visa-and-emirates-id/Visa-information/tips-to-avoid-labour-and-visa-fraud\">u.ae</a>"
+  - "Index LEI mondial de la GLEIF, 25 décembre 2026, données ouvertes. <a href=\"https://search.gleif.org/\">search.gleif.org</a>. Le registre nommé par chaque société a été compté pour cet article."
+  - "Listes de sanctions des <a href=\"https://sanctionssearch.ofac.treas.gov/\">États-Unis</a>, du <a href=\"https://search-uk-sanctions-list.service.gov.uk/\">Royaume-Uni</a> et de l’<a href=\"https://data.europa.eu/apps/eusanctionstracker/\">UE</a>, et les <a href=\"https://www.trade.gov/consolidated-screening-list\">listes américaines de contrôle des exportations</a>, 25 décembre 2026. Comptées pour cet article."
+---
+
+import Key from '../../../components/Key.astro';
+import Table from '../../../components/Table.astro';
+import d from '../../../generated/uae.json';
+import { formats } from '../../../lib/format';
+
+{/* The counts come from python/uae.py. */}
+
+export const f = formats('fr');
+export const link = (url, text) => `<a href="${url}">${text}</a>`;
+export const names = { 'National Economic Register': 'Registre économique national', 'Dubai mainland (DET)': 'Dubaï, mainland (DET)', 'Abu Dhabi mainland (ADDED)': 'Abou Dhabi, mainland (ADDED)' };
+
+Demandez la licence commerciale et cherchez en haut du document l’autorité qui l’a délivrée. Ouvrez ensuite vous-même le registre de cette autorité, en
+tapant son adresse, et comparez le nom, le numéro de licence, l’activité et la date d’expiration. Si la société
+manie de l’argent ou des placements, vérifiez aussi auprès de son autorité de contrôle.
+
+C’est à la deuxième étape que l’on se trompe. Les Émirats n’ont pas de registre unique des sociétés. Chaque émirat délivre les licences de son territoire ordinaire, appelé mainland, chaque
+zone franche tient sa propre liste, et une société absente d’un registre peut figurer dans un autre.
+
+<Key items={[
+  [f.n(d.registers), 'registres et autorités des Émirats sont nommés par les sociétés dans l’index LEI mondial'],
+  ['2', 'zones financières, le DIFC et l’ADGM, échappent à la règle fédérale qui garde les propriétaires secrets'],
+  [f.n(d.lists.us.n), 'organisations ayant une adresse aux Émirats figurent sur la liste de sanctions des États-Unis'],
+]} />
+
+## Quel registre ouvrir
+
+<Table head={['Licence délivrée à', 'Où chercher', 'Ce que l’on peut vérifier']} rows={[
+  ['N’importe quel émirat', link('https://growth.gov.ae/g2c/', 'Registre économique national (National Economic Register)'), 'Par le nom en anglais ou en arabe. C’est la recherche fédérale du ministère de l’Économie et du Tourisme, et un bon premier essai'],
+  ['Dubaï, mainland', link('https://eservices.dubaided.gov.ae/Pages/Anon/GstHme.aspx?dedqs=+hIT8PbbhgiVs8aemgXW4hlVuaoANJCU', 'Recherche de licences de Dubai Economy and Tourism'), 'Par nom ou numéro de licence : statut, date d’expiration, forme juridique, activités et coordonnées'],
+  ['Dubaï, mainland', link('https://app.invest.dubai.ae/wip/search', 'Invest in Dubai'), 'Nom commercial, coordonnées, emplacement du bureau et activités autorisées'],
+  ['Abou Dhabi, mainland', link('https://www.tamm.abudhabi/wb/ded/tahaqaq/reference-number', 'Licences économiques sur TAMM'), 'Par numéro de référence'],
+  ['Charjah, mainland', link('https://eservices.sedd.ae/eservicesweb/general-inquiry/trade-name-inquiry/trade-name-inquiry.xhtml', 'Recherche de noms commerciaux'), 'Par nom commercial'],
+  ['DIFC', link('https://www.difc.com/business/public-register', 'Registre public du DIFC'), 'Par nom ou numéro d’immatriculation : statut, validité de la licence, administrateurs, actionnaires, capital social, auditeur, et anciens administrateurs avec les dates'],
+  ['ADGM', link('https://www.adgm.com/public-registers', 'Registres publics de l’ADGM'), 'Les sociétés et leurs données, et une liste à part des sociétés financières'],
+  ['DMCC', link('https://dmcc.ae/public-register', 'Registre public du DMCC'), 'Les sociétés membres de la zone, plus de 26 000 selon ses propres chiffres'],
+]} />
+
+Les liens viennent de pages officielles, à la date du 25 décembre 2026. Si l’un d’eux a changé, partez de la [liste gouvernementale des recherches de
+licences](https://u.ae/en/information-and-services/business/important-digital-services/inquire-about-licences-names-and-activities), qui couvre aussi Ajman, Oumm al Qaïwaïn et Fujaïrah. Ras el Khaïmah n’y figure pas : essayez alors le registre fédéral. Pour une autre zone franche, allez sur le site de la zone
+et cherchez un annuaire des sociétés ou une vérification de licence. S’il n’y en a pas, écrivez à la zone, à une adresse prise sur son propre site,
+et demandez si la licence est valable.
+
+## Pourquoi un seul registre ne suffit jamais
+
+L’index LEI mondial contient les sociétés qui ont eu besoin d’un identifiant pour les marchés financiers, et il nomme le registre où chacune a été trouvée. Au
+25 décembre 2026, il contenait {f.n(d.companies)} sociétés ayant leur siège aux Émirats. Elles nomment {f.n(d.registers)} registres et autorités différents du pays.
+
+<Table head={['Registre nommé par la société', 'Sociétés dans l’index LEI']} num={[1]} rows={d.top.map(([name, n]) => [names[name] ?? name, f.n(n)])} />
+
+Seules {Math.round((100 * d.top[0][1]) / d.companies)} % nomment le registre fédéral. Un « introuvable » dans une recherche dit donc peu de chose tant que vous ne savez pas de quelle autorité vient la licence.
+L’[index LEI](https://search.gleif.org/) est lui-même une deuxième source, gratuite. Pour les sociétés qu’il connaît, il montre le nom légal,
+l’adresse, le registre et le numéro qui y figure. Regardez aussi le statut, car {Math.round((100 * d.lapsed) / d.companies)} % des inscriptions des Émirats ont expiré et leurs données ne sont plus renouvelées.
+
+## Comment lire une licence commerciale
+
+1. **Nom et forme juridique.** Ils doivent correspondre à la lettre près au contrat, à la facture et au compte bancaire. Un nom qui ne diffère que par LLC, FZE ou FZCO peut être celui d’une autre société.
+2. **Numéro de licence.** Cherchez par le numéro quand le registre le permet. Les fausses licences empruntent le numéro d’une vraie société, et le registre montre alors un autre nom ou une autre adresse.
+3. **Activité.** Une licence couvre des activités précises. Une licence de négoce général (« general trading ») ne permet pas de gérer votre épargne.
+4. **Date d’expiration.** Les licences doivent être renouvelées. Si la copie a expiré, demandez celle qui est en cours.
+5. **Adresse et contacts.** Comparez-les avec le registre et appelez le numéro que donne le registre, pas celui du message que vous avez reçu.
+
+Une licence valable montre que la société existe et qu’elle peut faire ce que dit la licence. Elle ne montre pas que la société peut payer ni qu’elle
+livrera.
+
+## À qui appartient la société
+
+Pour la plupart des sociétés des Émirats, le public ne peut pas le savoir. La décision 109 de 2023 du Conseil des ministres oblige chaque société à déclarer ses bénéficiaires
+effectifs, c’est-à-dire les personnes qui ont 25 % ou plus, ou le contrôle par d’autres moyens. L’article 16 interdit au registre de divulguer ces données,
+ou le registre des actionnaires, sans l’accord écrit du propriétaire.
+
+Ce qui doit être public selon l’article 13, ce sont des données de base : le nom, la forme juridique, les statuts, l’adresse et les noms des dirigeants qui peuvent
+décider pour la société.
+
+Les zones franches financières, le DIFC et l’ADGM, échappent à cette décision et ont leur propre droit des sociétés. Le registre du DIFC montre à tous les administrateurs et les actionnaires d’une
+société fermée. Si l’un des actionnaires est à son tour une société du mainland, la piste s’arrête là.
+
+Demandez donc à la société. Avec l’accord du propriétaire, elle peut vous remettre un extrait de ses actionnaires et de ses bénéficiaires effectifs, et pour un
+contrat sérieux c’est une demande ordinaire. Un refus doit peser dans votre décision.
+
+## Si la société manie de l’argent ou des placements
+
+Une licence commerciale ne suffit pas à un courtier, à un conseiller, à une bourse ou à un prêteur. Il leur faut aussi une licence de l’une de ces cinq autorités.
+
+<Table head={['Autorité', 'Registre', 'Compétente pour']} rows={[
+  ['Banque centrale', link('https://www.centralbank.ae/', 'Registre des établissements agréés'), 'Banques, bureaux de change, sociétés de financement et d’assurance. Le registre est publié en PDF'],
+  ['Capital Market Authority', `${link('https://www.uaecma.gov.ae/en/open-data/licensed-companies', 'Sociétés agréées')} et ${link('https://www.uaecma.gov.ae/en/open-data/warnings', 'mises en garde')}`, 'Courtiers, fonds et conseillers hors des zones franches financières. Jusqu’en 2026, elle s’appelait Securities and Commodities Authority'],
+  ['DFSA', link('https://www.dfsa.ae/public-register/firms', 'Registre public'), 'Sociétés financières du DIFC'],
+  ['FSRA', link('https://www.adgm.com/public-registers/fsra', 'Registre public'), 'Sociétés financières de l’ADGM'],
+  ['VARA', link('https://www.vara.ae/en/licenses-and-register/public-register/', 'Registre public'), 'Sociétés de cryptomonnaies à Dubaï. Un accord de principe (« in-principle approval ») ne permet pas encore d’exercer'],
+]} />
+
+La DFSA a mis en garde contre de fausses licences qui portent le numéro et l’adresse d’une vraie société, et contre une copie du registre public, sur un autre
+domaine, qui répertoriait des sociétés inventées. Son vrai registre se trouve sur dfsa.ae et nulle part ailleurs. Voilà pourquoi il faut taper l’adresse soi-même. Un lien vers
+« le registre » envoyé par le vendeur ne prouve rien.
+
+## Listes de sanctions
+
+Une adresse aux Émirats est fréquente sur les listes de sanctions. Le 25 décembre 2026, nous avons compté {f.n(d.lists.us.n)} organisations ayant une adresse aux Émirats sur les listes du
+Trésor américain, {f.n(d.lists.uk.n)} sur la liste britannique et {f.n(d.lists.eu.n)} sur celle de l’UE. {f.n(d.lists.us_trade.n)} autres noms avec une adresse aux Émirats figuraient sur les listes américaines de contrôle des exportations.
+
+Cherchez la société, ses dirigeants et ses actionnaires dans la liste [américaine](https://sanctionssearch.ofac.treas.gov/), dans la [britannique](https://search-uk-sanctions-list.service.gov.uk/) et dans [celle de l’UE](https://data.europa.eu/apps/eusanctionstracker/). Un nom identique ne prouve rien à lui seul, car beaucoup de personnes
+et de sociétés portent le même. Comparez l’adresse, la date de naissance ou le numéro de licence avant de conclure quoi que ce soit.
+
+## Si la société vous propose un emploi
+
+D’après le gouvernement des Émirats, un emploi commence par une lettre d’offre du ministère des Ressources humaines et de l’Émiratisation. Son numéro de référence se vérifie dans le [service de
+consultation du ministère](https://inquiry.mohre.gov.ae/). Selon la loi, c’est l’employeur qui paie le recrutement : une demande de frais de visa, de formation ou de dossier est donc une
+raison de s’arrêter. La police de Dubaï reçoit les signalements de fausses offres sur [ecrimehub.gov.ae](https://www.ecrimehub.gov.ae/).
+
+## Les signes qui doivent vous arrêter
+
+- Le compte bancaire est au nom d’un particulier ou d’une société qui porte un autre nom. La protection des consommateurs de Dubaï rappelle que l’argent destiné à une entreprise agréée doit aller sur le compte de l’entreprise elle-même.
+- Le vendeur envoie un lien vers le registre en même temps que la licence.
+- Le domaine du site est plus récent que l’âge affiché par la société, ou diffère d’une lettre de celui du registre.
+- La licence est une photo ou un scan rogné, et la copie complète est « en cours de renouvellement ».
+- L’activité inscrite sur la licence n’a rien à voir avec l’offre.
+
+## Ce que vous ne trouverez pas
+
+Les comptes des sociétés fermées, leurs dettes et la plupart de leurs propriétaires ne sont pas publics aux Émirats. Pour un paiement important, ajoutez ce qu’un registre ne peut pas
+vous donner : une confirmation de la banque sur le titulaire du compte, des références de clients que vous avez trouvés vous-même et un avocat qui peut demander
+des documents à la société.
+
+[Gotha](/fr/gotha/) rassemble ce genre de traces. Pour les sociétés des Émirats, il lit l’index LEI et les listes de sanctions, vérifie les personnes et les
+sociétés qu’il trouve dans les registres d’[autres pays](/fr/gotha/sources/), et donne les liens vers les pages de recherche officielles, que vous ouvrez vous-même.

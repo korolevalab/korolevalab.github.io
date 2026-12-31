@@ -2,15 +2,16 @@ import { existsSync, readdirSync } from 'node:fs';
 import de from './de';
 import en, { type Words } from './en';
 import es from './es';
+import fr from './fr';
 import pt from './pt-br';
 
-/** The languages of the site. English lives at the root, the others under /es/, /pt-br/ and /de/, with the same addresses after that. */
-export const LANGS = ['en', 'es', 'pt-br', 'de'] as const;
+/** The languages of the site. English lives at the root, the others under /es/, /pt-br/, /de/ and /fr/, with the same addresses after that. */
+export const LANGS = ['en', 'es', 'pt-br', 'de', 'fr'] as const;
 export type Lang = (typeof LANGS)[number];
-export const LANG_NAMES: Record<Lang, string> = { en: 'English', es: 'Español', 'pt-br': 'Português (Brasil)', de: 'Deutsch' };
+export const LANG_NAMES: Record<Lang, string> = { en: 'English', es: 'Español', 'pt-br': 'Português (Brasil)', de: 'Deutsch', fr: 'Français' };
 /** The codes for `lang`, `hreflang` and links in messages. */
-export const CODES: Record<Lang, string> = { en: 'en', es: 'es', 'pt-br': 'pt-BR', de: 'de' };
-export const OG_LOCALES: Record<Lang, string> = { en: 'en_US', es: 'es_ES', 'pt-br': 'pt_BR', de: 'de_DE' };
+export const CODES: Record<Lang, string> = { en: 'en', es: 'es', 'pt-br': 'pt-BR', de: 'de', fr: 'fr' };
+export const OG_LOCALES: Record<Lang, string> = { en: 'en_US', es: 'es_ES', 'pt-br': 'pt_BR', de: 'de_DE', fr: 'fr_FR' };
 /** The pages that exist in every language. Posts and documents are found by their files. */
 const PAGES = ['/', '/gotha/', '/gotha/sources/', '/luft/', '/luft/tested-setups/', '/about/', '/contact/', '/releases/', '/press/', '/legal/', '/blog/', '/feed.xml',
   '/calendar/', '/calendar/fomc-meeting-dates-2027/', '/calendar/central-bank-meetings-2027/', '/calendar/us-cpi-and-jobs-report-dates-2027/', '/calendar/stock-market-holidays-2027/'];
@@ -19,7 +20,7 @@ const translated = Object.fromEntries(LANGS.map((l) => [l, new Set([...PAGES, ..
 /** The languages in which the page at an English address can be read, English first. */
 export const langsOf = (path: string) => LANGS.filter((l) => l === 'en' || translated[l].has(path));
 
-export const words: Record<Lang, Words> = { en, es, 'pt-br': pt, de };
+export const words: Record<Lang, Words> = { en, es, 'pt-br': pt, de, fr };
 
 /** Types see a missing key. This sees a list that is too short, and a link or a gap that a translation lost. */
 const marks = (s: string) => [...(s.match(/href="[^"]*"|\{\w*\}/g) ?? [])].sort().join(' ');

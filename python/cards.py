@@ -58,6 +58,14 @@ TRANSLATED = {
         "blog": ("Notizen aus dem Labor", "Blog"),
         "calendar": ("Wirtschaftskalender 2027 mit den Terminen von Fed und CPI", "Termine 2027"),
     },
+    "fr": {
+        "home": ("Voir tout l’échiquier", "L’intelligence des personnes et des marchés"),
+        "gotha": ("Chaque nom mène quelque part", "Gotha, OSINT et due diligence"),
+        "luft": ("Presque tout n’est que bruit", "Luft, un desk de risque pour traders"),
+        "setups": ("32 setups célèbres sont passés en jugement. Aucun n’a survécu", "Luft"),
+        "blog": ("Notes du labo", "Blog"),
+        "calendar": ("Calendrier économique 2027 avec les dates de la Fed et du CPI", "Dates de 2027"),
+    },
 }
 
 # The topics of the posts, as src/i18n names them.
@@ -65,6 +73,7 @@ TOPICS = {
     "es": {"Due diligence": "Due diligence", "Trading risk": "Riesgo de trading", "Testing strategies": "Estrategias a prueba", "Guides": "Guías"},
     "pt-br": {"Due diligence": "Due diligence", "Trading risk": "Risco no trading", "Testing strategies": "Teste de estratégias", "Guides": "Guias"},
     "de": {"Due diligence": "Due Diligence", "Trading risk": "Risiko im Trading", "Testing strategies": "Strategien im Test", "Guides": "Anleitungen"},
+    "fr": {"Due diligence": "Due diligence", "Trading risk": "Risque de trading", "Testing strategies": "Stratégies à l’épreuve", "Guides": "Guides"},
 }
 
 

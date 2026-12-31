@@ -1,0 +1,142 @@
+---
+title: "Stop loss en ATR : à quelle fréquence 1,5, 2 et 3 ATR sont touchés"
+search: "Stop loss ATR : quel multiplicateur ?"
+summary: "Le bruit touche un stop de 2 ATR dans 9 trades sur 100 gardés 3 bougies et dans 65 sur 100 gardés 48. Mesures sur 32 graphiques, et l’effet de l’heure."
+topic: "Trading risk"
+date: "2026-12-25"
+sources:
+  - "Prix : bougies de cinq minutes, 15 minutes, une heure et un jour sur huit marchés. Futures (NQ, ES, CL, GC, ZN) de Yahoo Finance, Bitcoin, Ether et Solana de Binance, tous jusqu’au 24 décembre 2026. Calculs faits pour cet article."
+  - "Wilder, J. W. (1978). <i>New Concepts in Technical Trading Systems</i>. Trend Research. Le livre qui a présenté l’ATR."
+  - "StockCharts. <i>Average True Range (ATR)</i>. La définition de Wilder et son lissage. <a href=\"https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/average-true-range-atr-and-average-true-range-percent-atrp\">chartschool.stockcharts.com</a>"
+  - "TradingView. <i>Average True Range (ATR)</i>. La longueur et le lissage par défaut sur ses graphiques. <a href=\"https://www.tradingview.com/support/solutions/43000501823-average-true-range-atr/\">tradingview.com</a>"
+  - "Guides avec les multiplicateurs habituels : <a href=\"https://www.daytrading.com/calculators/atr-stop-loss\">DayTrading.com</a>, <a href=\"https://www.quantvps.com/blog/atr-stop-loss\">QuantVPS</a>, <a href=\"https://crosstrade.io/learn/risk-management/stop-loss-placement\">CrossTrade</a>. Consultés le 25 décembre 2026."
+---
+
+import Bars from '../../../components/Bars.astro';
+import Eq from '../../../components/Eq.astro';
+import Figure from '../../../components/Figure.astro';
+import Key from '../../../components/Key.astro';
+import Table from '../../../components/Table.astro';
+import { formats } from '../../../lib/format';
+import d from '../../../generated/atr-stop.json';
+
+{/* Every number computed for this post comes from python/atr_stop.py. */}
+
+export const f = formats('fr');
+export const hit = (m, k, of = d.hits) => of[d.held.indexOf(k)][d.times.indexOf(m)];
+export const quarter = (k) => f.n(d.quarter[d.held.indexOf(k)][0], 1);
+export const span = (k) => d.quarter_span.map((x) => f.n(x[d.held.indexOf(k)], 1)).join(' à ');
+export const nq = d.time.NQ;
+export const es = d.time.ES;
+export const at = (m, time) => m.rows.find((r) => r[0] === time);
+export const clock = (t) => { const [h, m] = t.split(':'); return m === '00' ? `${h} h` : `${h} h ${m}`; };
+export const picked = ['0:00', '3:00', '6:30', '8:30', '9:00', '9:30', '10:00', '11:00', '12:30', '14:00', '15:00', '18:00', '20:00', '22:30'];
+export const lasts = { 3: '15 minutes', 6: '30 minutes', 12: '1 heure', 24: '2 heures', 48: '4 heures' };
+export const names = { NQ: 'Nasdaq 100 (NQ)', ES: 'S&amp;P 500 (ES)', CL: 'Pétrole brut (CL)', GC: 'Or (GC)' };
+
+Un stop de 2 ATR est touché par le bruit dans {hit(2, 3)} trades sur 100 gardés trois bougies, dans {hit(2, 12)} sur 100 gardés douze et dans {hit(2, 48)} sur 100
+gardés 48. Le multiplicateur dépend donc du temps que vous passez dans le trade. Pour un stop que le bruit atteint une fois sur quatre, prenez
+environ {quarter(3)} ATR pour trois bougies, {quarter(6)} pour six, {quarter(12)} pour douze et {quarter(24)} pour 24.
+
+Sur les graphiques intraday de futures, l’heure compte tout autant. Sur le NQ, le même stop de 2 ATR a été touché en moins d’une heure dans {at(nq, '9:00')[1]} entrées sur 100
+entre 9 h et 9 h 30, et dans {at(nq, '11:00')[1]} sur 100 entre 11 h et 11 h 30. Aucun multiplicateur ne corrige cela, car l’ATR ne connaît que les bougies derrière lui.
+
+<Key items={[
+  [`${hit(2, 3)} sur 100`, 'stops de 2 ATR touchés en 3 bougies'],
+  [`${hit(2, 12)} sur 100`, 'en 12 bougies'],
+  [`${hit(2, 48)} sur 100`, 'en 48 bougies'],
+]} />
+
+## À quelle fréquence un stop de 1, 1,5, 2 ou 3 ATR est touché
+
+Nous avons pris {d.charts} graphiques, huit marchés en bougies de cinq minutes, 15 minutes, une heure et un jour, {f.n(1000 * Math.floor(d.candles / 1000))} bougies en tout. À la
+clôture de chaque bougie, nous avons ouvert un trade à l’achat et un à la vente, avec le stop à un multiple de l’ATR(14). Ces trades n’ont pas d’opinion :
+tout ce qui touche leur stop est donc du bruit.
+
+<Table head={['Bougies gardées', '1 ATR', '1,5 ATR', '2 ATR', '3 ATR']} num={[1, 2, 3, 4]}
+  rows={d.held.map((k) => [String(k), ...[1, 1.5, 2, 3].map((m) => String(hit(m, k)))])} />
+
+Les nombres sont des stops touchés pour 100 trades, en moyenne sur les {d.charts} graphiques. Ils dépendent à peine du marché. La moitié des résultats par graphique se trouve
+à moins de {f.point(d.typical)} points de cette moyenne, et le stop de 2 ATR gardé douze bougies a été touché dans {hit(2, 12, d.low)} à {hit(2, 12, d.high)} trades sur 100, selon le graphique. Un
+prix fait de tirages à pile ou face donne {hit(2, 3, d.coin)}, {hit(2, 12, d.coin)} et {hit(2, 48, d.coin)} dans la colonne des 2 ATR.
+
+Les guides habituels recommandent 1,5 à 2 ATR en day trading et 2 à 3 en swing trading. Les trois que nous avons lus ne disent pas pour combien de bougies,
+et c’est cela qui décide du résultat. Un day trade de deux heures sur un graphique en cinq minutes a 24 bougies devant lui. Le bruit atteint son stop de 1,5 ATR
+dans {hit(1.5, 24)} cas sur 100 et son stop de 2 ATR dans {hit(2, 24)}.
+
+## Quel multiplicateur d’ATR utiliser
+
+Décidez d’abord combien de temps le trade peut durer et à quelle fréquence vous acceptez d’être sorti par le bruit. Lisez ensuite le multiplicateur.
+
+<Table head={['Bougies gardées', 'Sur un graphique en 5 minutes', 'Touché 1 fois sur 4', 'Touché 1 fois sur 2']} num={[2, 3]}
+  rows={d.held.map((k, i) => [String(k), lasts[k], `${f.n(d.quarter[i][0], 1)} ATR`, `${f.n(d.quarter[i][1], 1)} ATR`])} />
+
+Pour une fois sur quatre, il existe une formule courte qui reste à moins de {f.point(d.rule_off)} % du tableau :
+
+<Eq lines={['multiplicateur = 0,75 × √bougies', '12 bougies : 0,75 × 3,46 = 2,6 ATR']} />
+
+La racine carrée signifie qu’un multiplicateur doublé achète quatre fois plus de temps. Les graphiques pris un par un s’écartent de la moyenne. Pour douze bougies, ils
+demandaient de {span(12)} ATR, pour 48 bougies de {span(48)}.
+
+Un stop plus large exige une position plus petite, sinon il augmente la perte en même temps que les chances. Qui passe de 1,5 à 3 ATR et veut risquer le même
+argent trade une taille moitié moindre.
+
+## Les stops en ATR et l’heure de la journée
+
+Le tableau ci-dessus fait la moyenne de toutes les heures. Sur un graphique intraday de futures, cela cache la plus grosse erreur. L’ATR(14) en bougies de cinq minutes tire la moitié de sa
+valeur des 50 dernières minutes environ. Avant l’ouverture de New York, il a vu une matinée calme, et à 11 h il se souvient encore de l’ouverture.
+
+<Figure title="Le même stop de 2 ATR sur le NQ, selon l’heure d’entrée" sub="Stops touchés en moins d’une heure pour 100 entrées, graphique en cinq minutes, heure de New York">
+  <Bars slot="chart" rows={nq.rows.map((r) => [r[0], r[1]])} named={{ '9:00': '9 h', '11:00': '11 h', '20:00': '20 h' }} unit="sur 100" ticks={['0:00', '6:00', '12:00', '18:00']} />
+  Entrées à chaque clôture de cinq minutes sur {nq.days} jours de trading, du {f.date(nq.from)} au {f.date(nq.to)}, à l’achat et à la vente. Les entrées de 16 h à 18 h et après 23 h manquent, car la plupart n’ont pas une heure complète de prix devant elles.
+</Figure>
+
+<Table head={['Entrée à partir de (New York)', 'NQ, touchés sur 100', 'NQ, stop en points', 'ES, touchés sur 100', 'ES, stop en points']} num={[1, 2, 3, 4]}
+  rows={picked.map((t) => [clock(t), String(at(nq, t)[1]), f.n(at(nq, t)[3]), String(at(es, t)[1]), f.n(at(es, t)[3], 1)])} />
+
+Le stop est étroit quand le danger est devant et large quand il est passé. Entre 9 h et 9 h 30, le stop de 2 ATR sur le NQ mesure {f.n(at(nq, '9:00')[3])} points et
+l’ouverture est encore à venir. À 11 h, il mesure {f.n(at(nq, '11:00')[3])} points, presque le double, et le marché se calme.
+
+Le pétrole brut et l’or montrent le même schéma, avec {d.time.CL.atr[0]} à {d.time.CL.atr[1]} stops touchés sur 100 pour le pétrole et {d.time.GC.atr[0]} à {d.time.GC.atr[1]} pour l’or, selon la demi-heure.
+
+## Une autre longueur d’ATR ou une autre séance n’y change rien
+
+- **Longueur.** Avec l’ATR(7), les stops touchés sur le NQ allaient de {nq.lengths[7][0]} à {nq.lengths[7][1]} sur 100 au fil de la journée, avec l’ATR(14) de {nq.lengths[14][0]} à {nq.lengths[14][1]} et avec l’ATR(50) de {nq.lengths[50][0]} à {nq.lengths[50][1]}. Une moyenne plus longue est plus lisse et encore plus en retard.
+- **Bougies de nuit.** Un graphique qui ne montre que la séance régulière a un ATR plus grand après l’ouverture, parce qu’il se souvient de la séance de la veille et non de la nuit. Pour les entrées sur le NQ de 9 h 35 à 9 h 55, il était de {f.n(nq.session[0][3])} points au lieu de {f.n(nq.session[0][1])}, et le stop de 2 ATR a été touché dans {nq.session[0][4]} cas sur 100 au lieu de {nq.session[0][2]}. À 13 h, les deux graphiques concordent.
+
+Le second point explique pourquoi deux traders avec les mêmes réglages peuvent avoir des stops différents. Si le vôtre paraît faux à l’ouverture, vérifiez d’abord
+si le graphique inclut la nuit.
+
+## Un stop tiré de la même heure des jours précédents
+
+On peut aussi juger l’heure qui vient d’après la même heure des jours précédents. Nous avons mesuré l’amplitude du
+prix dans l’heure suivant chaque heure d’entrée sur les jours des deux dernières semaines, et pris une part de cette moyenne comme stop.
+
+<Table head={['Touchés sur 100, par demi-heure', '2 ATR', 'Même heure, jours précédents']} num={[1, 2]}
+  rows={Object.keys(names).map((k) => [names[k], `${d.time[k].atr[0]} à ${d.time[k].atr[1]}`, `${d.time[k].hour[0]} à ${d.time[k].hour[1]}`])} />
+
+Les deux stops sont touchés aussi souvent sur la journée entière, {nq.share} fois sur 100 pour le NQ. Le second reste bien plus près de ce chiffre à chaque heure. Avec
+quelque {nq.days} jours par demi-heure, environ {f.point(nq.off)} points de plus ou de moins relèvent du hasard.
+
+En règle générale pour ces quatre marchés, 70 % de l’amplitude moyenne de l’heure donnait un stop touché dans {Math.min(...Object.values(d.time).map((x) => x.seventy[0]))} à {Math.max(...Object.values(d.time).map((x) => x.seventy[0]))} trades sur 100 en une heure. L’amplitude
+typique de chaque heure sur le NQ et l’ES se trouve dans notre article sur [la meilleure heure pour trader](/fr/blog/best-time-to-trade-nq-es-futures/).
+
+## Ce que coûte un stop ATR serré
+
+- **Des trades qui seraient revenus.** Parmi les stops de 1 ATR touchés en douze bougies, {hit(1, 12, d.back)} sur 100 appartenaient à des trades en gain au bout des douze. À 2 ATR, c’était {hit(2, 12, d.back)}, à 3 ATR {hit(3, 12, d.back)}. La plupart des trades stoppés auraient de toute façon fini dans le rouge.
+- **Des frais.** Un aller-retour sur l’ES coûte environ {f.n(d.cost.ES.points, 1)} point avec des frais typiques et un tick de slippage de chaque côté. Un ATR typique sur son graphique en cinq minutes est de {f.n(d.cost.ES.atr, 1)} points : les frais prennent donc {f.point(d.cost.ES.share[0])} % du risque avec un stop de 1 ATR et {f.point(d.cost.ES.share[2])} % avec 2 ATR. Sur le NQ, c’est {Math.round(d.cost.NQ.share[0])} % et {Math.round(d.cost.NQ.share[2])} %.
+
+Aucun de ces chiffres ne dit qu’un stop large rapporte davantage. Il est touché moins souvent et perd plus à chaque fois.
+
+## Comment cela a été mesuré
+
+L’ATR(14) utilise le lissage de Wilder, réglage par défaut sur TradingView. Un stop compte comme touché quand une bougie l’atteint. Les graphiques journaliers de futures
+remontent à 2000, les graphiques horaires à deux ans et ceux en cinq minutes à deux mois. Les chiffres par heure de la journée commencent le {f.date(nq.from)}. Pour les cryptomonnaies, les graphiques journaliers remontent à 2019, les horaires à cinq ans et ceux en cinq minutes à six mois. Les {d.charts} graphiques ne sont pas
+indépendants les uns des autres, puisque le NQ et l’ES bougent ensemble et que les mêmes semaines figurent dans plusieurs tailles de bougie. Nous avons écarté {f.n(d.left_out)} bougies au
+prix manifestement faux.
+
+La part de l’amplitude utilisée dans le tableau des quatre marchés a été fixée sur les deux mois qui ont servi au test, tout comme le multiplicateur auquel elle
+est comparée. Un trade doté d’un véritable avantage serait stoppé moins souvent que ceux-ci. À quelle fréquence le sont les vôtres, seuls vos propres trades peuvent le montrer.
+
+Ce sont des chiffres sur le passé, et non un conseil d’achat ou de vente. [Luft](/fr/luft/) estime le bruit à partir des deux sources, les dernières bougies et la même heure
+des jours précédents. Quand on lui demandait un stop sur l’ES touché une fois sur quatre en 15 minutes, les siens étaient touchés dans 22 % à 28 % des cas, selon l’heure. Avec l’ATR, c’était 9 % à 49 %.
