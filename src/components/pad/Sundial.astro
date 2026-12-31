@@ -1,0 +1,26 @@
+---
+/** The round pad with the oval that we fitted to it, and the southern mast with its shadow. The numbers come from python/pad.py. */
+import { Picture } from 'astro:assets';
+import oval from '../../assets/pad/oval.webp';
+import mast from '../../assets/pad/mast.webp';
+import d from '../../generated/pad.json';
+const [x, y, a, b, turn] = d.draw.oval, { foot, tip, shadow } = d.draw;
+const line = (p: number[], q: number[]) => `M${p.join(' ')} L${q.join(' ')}`;
+const at = (px: number, py: number, w: number, h: number) => `left:${(100 * px) / w}%;top:${(100 * py) / h}%`;
+---
+<figure class="houses">
+  <div>
+    <Picture src={oval} alt="The round pad, seen from the side. An oval line follows the outer edge of its white ring." formats={['avif']} fallbackFormat="webp" widths={[480, 760, 1140, 1540]} sizes="(max-width: 1000px) calc(100vw - 40px), 760px" quality={78} loading="lazy" />
+    <svg viewBox="0 0 1540 1100" aria-hidden="true"><g transform={`translate(${x} ${y}) rotate(${turn})`}>
+      <ellipse class="shade" rx={a} ry={b} /><ellipse class="road" rx={a} ry={b} />
+      <path class="shade" d={`M${-a} 0 H${a} M0 ${-b} V${b}`} /><path class="compass" d={`M${-a} 0 H${a} M0 ${-b} V${b}`} style="stroke:#fff" />
+    </g></svg>
+    <em style={at(x + 330, y - 62, 1540, 1100)}>{d.ours.wide.toLocaleString('en-GB')} pixels</em><em style={at(x - 185, y + 330, 1540, 1100)}>{d.ours.high} pixels</em>
+  </div>
+  <div>
+    <Picture src={mast} alt="A thin mast at the edge of the pad. Its shadow runs up and to the right." formats={['avif']} fallbackFormat="webp" widths={[480, 760, 1140, 1380]} sizes="(max-width: 1000px) calc(100vw - 40px), 760px" quality={78} loading="lazy" />
+    <svg viewBox="0 0 690 460" aria-hidden="true"><path class="shade" d={`${line(foot, tip)} ${line(foot, shadow)}`} /><path class="road" d={`${line(foot, tip)} ${line(foot, shadow)}`} /></svg>
+    <em style={`right:${100 - (100 * (tip[0] - 14)) / 690}%;top:38%`}>Mast, {d.ours.mast} pixels</em><em style={at(shadow[0] - 38, shadow[1] + 78, 690, 460)}>Shadow, {d.ours.seen} pixels</em>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>

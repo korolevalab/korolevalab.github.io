@@ -1,0 +1,223 @@
+---
+title: "How to work out when a photo was taken"
+search: "How to find when a photo was taken"
+summary: "In 2019 Donald Trump posted a picture of a burnt launch pad and didn't say when it was taken. An OSINT exercise with shadows, a map and one satellite."
+topic: "OSINT"
+date: "2026-12-31"
+sources:
+  - "The photo. US National Geospatial-Intelligence Agency, public domain, <a href=\"https://commons.wikimedia.org/wiki/File:2019-08-29_Safir_launch_failure.jpg\">as it was posted in 2019</a> and <a href=\"https://commons.wikimedia.org/wiki/File:2019_Safir_rocket_explosion_U.S._overhead_imagery_-_NGA_declass.pdf\">as it was released in 2022</a>. Wikimedia Commons."
+  - "NPR on the released sheet, 18 November 2022, in the copy of <a href=\"https://www.opb.org/article/2022/11/18/trump-tweeted-an-image-from-a-spy-satellite-declassified-document-shows/\">Oregon Public Broadcasting</a>"
+  - "Associated Press on the pictures by Planet, 29 August 2019, in the copy of <a href=\"https://www.pbs.org/newshour/world/satellite-photos-show-apparent-explosion-on-iran-space-center-launch-pad\">PBS NewsHour</a>"
+  - "Marco Langbroek. <i>Image from Trump tweet identified as imagery by USA 224</i>, 1 September 2019, with the orbit that we used. <a href=\"https://sattrackcam.blogspot.com/2019/09/image-from-trump-tweet-identified-as.html\">sattrackcam.blogspot.com</a>"
+  - "Janes. <i>Trump confirms explosion on Iranian satellite launch pad</i>, 5 September 2019. <a href=\"https://www.janes.com/defence-intelligence-insights/defence-news/trump-confirms-explosion-on-iranian-satellite-launch-pad\">janes.com</a>"
+  - "Wikipedia on the <a href=\"https://en.wikipedia.org/wiki/Snowflake_ID\">numbers of posts</a> on X and on <a href=\"https://en.wikipedia.org/wiki/Iran_Standard_Time\">Iranian time</a>"
+  - "The Saturday in Tokyo, as solved by <a href=\"https://github.com/kn1cht/kn1cht-zenn-contents/blob/main/articles/diver-osint-ctf-2026-kn1cht.md\">kn1cht</a> and by the <a href=\"https://github.com/diver-osint-ctf/writeups/tree/main/diver2026/misc/sunny_saturday\">organisers of DIVER OSINT CTF 2026</a>, both in Japanese"
+  - "The small pictures of the pad contain modified Copernicus Sentinel data 2019. We worked out the position of the Sun with the formulas of <a href=\"https://gml.noaa.gov/grad/solcalc/calcdetails.html\">NOAA</a>."
+  - "The second photo. Brian Jeffery Beggerly, <a href=\"https://creativecommons.org/licenses/by/2.0/\">CC BY 2.0</a>. <a href=\"https://commons.wikimedia.org/wiki/File:Shadow_of_the_Eiffel_Tower,_December_17,_2005.jpg\">Wikimedia Commons</a>. We cut a piece out of it. The tower and the hotel are where <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> has them, © OpenStreetMap contributors, ODbL."
+---
+
+import Shot from '../../components/place/Shot.astro';
+import Sundial from '../../components/pad/Sundial.astro';
+import Views from '../../components/signals/Views.astro';
+import Table from '../../components/Table.astro';
+import large from '../../assets/pad/large.webp';
+import d from '../../generated/pad.json';
+
+{/* The angles, the times, the passes of the satellite and the pictures come from python/pad.py. */}
+
+export const o = d.ours;
+export const [before, that, after] = d.passes;
+
+On 30 August 2019 Donald Trump posted a photo of a burnt launch pad in Iran and wrote that the United States had nothing to do with it. He didn't say when the photo was taken, or by what.
+
+<Shot name="tweet" from="pad" first alt="A round launch pad in a desert, seen from above and from one side. Part of it is burnt black. Labels point at damaged vehicles and a damaged tower.">The photo as it was posted. The bright spot in the middle is a lamp or a flash, because this is a photo of a printed sheet. US National Geospatial-Intelligence Agency, public domain.</Shot>
+
+Two days later a man in the Netherlands who watches satellites as a hobby had both answers, and he had the first one to the second. You are going to try the same.
+
+The place is given this time. It is the round pad of the space centre in the Iranian province of Semnan, at 35.2346 N, 53.9210 E. You need the
+[Copernicus Browser](https://browser.dataspace.copernicus.eu/) for free satellite pictures, [SunCalc](https://www.suncalc.org/) for the Sun, any program that shows you the pixels of a picture, and an evening.
+
+## What in a photo tells the time
+
+In 2026 the teams at DIVER, a Japanese OSINT competition, got a video of a crossing in Tokyo. It had been filmed on a clear Saturday, and they had to name the day and the minute.
+
+A clock in the video said about a quarter past four. A façade with an exhibition on it left three Saturdays. One solver [calculated the direction of the Sun](https://github.com/kn1cht/kn1cht-zenn-contents/blob/main/articles/diver-osint-ctf-2026-kn1cht.md)
+for each of them, 268, 271 and 273 degrees, and the first fitted the shadows best. The [organisers](https://github.com/diver-osint-ctf/writeups/tree/main/diver2026/misc/sunny_saturday) had a much simpler way in mind.
+There are people walking about on a motorway in the video, and it was open to them for one weekend.
+
+Both ways lead to 25 April. Of 865 teams, 91 got there.
+
+The Sun is a good clock and a poor calendar. In a week it moved by two or three degrees in Tokyo, and it does as much in a quarter of an hour. So take the hour from the shadows and look for the day somewhere else.
+
+<Table head={['What you see', 'What it can tell you', 'How it can fool you']} rows={[
+  ['Shadows', 'The hour, if you know the place and roughly the date', 'The Sun is at the same height twice a day'],
+  ['A clock in the picture', 'The minute', 'Clocks stop, and nobody tells the photographer'],
+  ['Paint, scaffolding, posters, damage', 'Before or after a dated picture of the same place', 'You need that dated picture'],
+  ['Clouds, snow, wet ground', 'Which days it can’t have been', 'It may have rained in the next street only'],
+  ['The day of publication', 'The latest possible moment', 'It says nothing about the earliest'],
+  ['The time in the file', 'The second', 'Somebody had to set that clock'],
+]} />
+
+## What you have
+
+The address of the post ends in 1167493371973255170. Keep this number, there is something in it.
+
+Don't measure in the posted picture. A sharper copy of the same sheet came out later, and here is <a href={large.src}>its photo in full size</a>. We have cut off the edges of the sheet, because a part of the answer is printed there.
+
+## Your assignment
+
+Write one page that a stranger can check.
+
+1. What is the latest moment at which the photo can have been taken? You can get this one to the second.
+2. What is the earliest? Look for free satellite pictures of the pad from the days before and after.
+3. What time of day was it? Work from the shadows, and say how far off you could be.
+4. Which day was it? If you are left with more than one, say what would decide between them.
+
+Mark each claim as established, likely or unknown. If you remember the story, forget it for the evening, and don't look for articles about the photo before your page is written.
+
+Stop after three hours, wherever you are. If you are stuck for twenty minutes, open one hint.
+
+<div class="hints">
+<details><summary>First hint, on the number</summary><p>X counts time in the numbers of its posts. Divide the number by 2<sup>22</sup>, drop what is behind the point, and add 1288834974657. What you get are milliseconds since the beginning of 1970, in Greenwich.</p></details>
+<details><summary>Second hint, on the oval</summary><p>The pad is round, and in the photo it isn't. The height of the oval divided by its width is the sine of the angle at which the camera looked down.</p></details>
+<details><summary>Third hint, on the masts</summary><p>Four thin masts stand round the pad. The southern one, at the lower edge, has its whole shadow on level ground. From the angle in the second hint you can work out how long the mast and the shadow really are, compared with each other. That gives you the height of the Sun.</p></details>
+<details>
+<summary>Fourth hint, on the day</summary>
+
+The camera was on a satellite, USA 224. Its orbit isn't published, but amateurs follow it, and this is what they had for 27 August 2019. Any program that works with satellite orbits can read these two lines.
+
+```
+1 37348U 11002A   19239.00965638 0.00010600  00000-0  95384-4 0    03
+2 37348  97.9000 349.1166 0536016 134.6567 225.3431 14.78336728    04
+```
+
+</details>
+</div>
+
+<div class="halt"><b>Stop here and write your page</b><p>Below are the hour, the minute and the day.</p></div>
+
+## Between which days
+
+The number of the post gives {d.sent} GMT on 30 August 2019. The photo is older than that.
+
+For the other end we went to Sentinel-2, a pair of European satellites that photograph the same spot every few days. A pixel is ten metres, so the whole pad is six pixels wide. That is enough, because the Iranians had painted it bright blue.
+
+<Views from="pad" bar="100 m" share={22.7} items={[
+  { name: 'day-before', title: '23 August', text: 'The pad is whole', alt: 'A bright blue disc with a white ring on brown desert' },
+  { name: 'day-haze', title: '28 August, 07:19 GMT', text: 'Whole, as far as the clouds let us see', alt: 'The same blue disc, pale and noisy under thin cloud' },
+  { name: 'day-after', title: '2 September', text: 'The north-eastern side is black', alt: 'The disc with a black patch covering its upper right side' },
+]}>The launch pad with north at the top. Contains modified Copernicus Sentinel data 2019.</Views>
+
+On 28 August there were clouds, and we had to pull the contrast up until everything else looked dreadful. The disc is blue and has no dark patch like the one on 2 September. A small burn could still be hiding there.
+
+The news helps a little. On Thursday 29 August the Associated Press [wrote about pictures](https://www.pbs.org/newshour/world/satellite-photos-show-apparent-explosion-on-iran-space-center-launch-pad) by the company Planet, on which about half of the blue paint was gone.
+
+So the photo was taken after the morning of the 28th and before the evening of the 30th. It has daylight and shadows in it, and there are three days to choose from.
+
+## What time it was
+
+In the photo the pad is {o.wide.toLocaleString('en-GB')} pixels wide and {o.high} pixels high. From straight above it would be a circle. {o.high} divided by {o.wide.toLocaleString('en-GB')} is {(o.high / o.wide).toFixed(2)}, and that is the sine of {Math.round(o.look)} degrees, so
+the camera looked down at {Math.round(o.look)} degrees.
+
+<Sundial>The oval that we fitted to the outer edge of the white ring, and the southern mast with its shadow. Photo: US National Geospatial-Intelligence Agency, public domain.</Sundial>
+
+The mast is {o.mast} pixels long. From this angle everything upright looks shorter than it is, and with that put right it is {o.tall}. The shadow has {o.seen} pixels. It is shortened too, in the direction away from the camera, and in truth it has {o.shadow}.
+
+A mast of {o.tall} with a shadow of {o.shadow} means that the Sun stood {o.sun} degrees above the horizon. On 29 August it did so twice, at {d.height.morning} and at {d.height.afternoon} GMT. In the morning the shadows there point north-west. Ours points north-east, so it was {d.height.afternoon}.
+
+On the 28th and the 30th the Sun was at nearly the same height at this minute, with a difference of less than half a degree. We can't measure that well. The mast will tell you the hour and shrug at the day.
+
+A shadow has a direction as well, and that makes a second clock. For this one you need to know where north is, and here we had some trouble.
+
+There is an arrow with an N on the sheet. On the paper it leans {d.arrow[0]} degrees to the left. But does it lie on the paper or on the ground? Laid on the ground it leans {d.arrow[1]}, and the time comes out as {d.byarrow[1]} or {d.byarrow[0]}, depending on what the person who drew it had in mind.
+
+So we left the arrow alone and compared the photo with the satellite view of Google Maps. The small house on the left gave us {d.house.north} degrees and {d.house.time}. That was wrong, and it took us a while to see why it might be. The house doesn't stand on the pad. When you look down at
+45 degrees, every metre by which a thing stands higher or lower moves it by a metre on the ground.
+
+The masts stand at the edge of the pad, all at about the same height. The feet of three of them can be found in the photo and on the map. They say that the camera looked towards {Math.round(d.north)} degrees, and then the Sun was at {Math.round(d.bearing)}.
+
+<Table head={['Clock', 'GMT', 'Nine draws of ten lie between']} num={[1, 2]} rows={[
+  ['Length of the shadow', d.height.afternoon, `${d.spread.height[0]} and ${d.spread.height[1]}`],
+  ['Direction of the shadow', d.direction, `${d.spread.direction[0]} and ${d.spread.direction[1]}`],
+]} />
+
+For the last column we moved every point that we had measured by a few pixels at random, four hundred times. This shows what a shaky hand does. It doesn't know about mistakes like the one with the house, so on our page we wrote "between 09:35 and 10:00".
+
+## Which day it was
+
+A photo has a camera, and this one was somewhere up in the south, looking down at 45 degrees. If it was on a satellite, the satellite had to be there at that minute.
+
+The United States doesn't publish the orbits of its reconnaissance satellites. But they shine in the evening sky like all the others, and there are people who go out with a camera and a good clock and measure them. Marco Langbroek, the man from the beginning, [printed the orbit](https://sattrackcam.blogspot.com/2019/09/image-from-trump-tweet-identified-as.html)
+of one called USA 224, as it was on 27 August. We gave it to a program and asked when the satellite came over the pad by day.
+
+<Table head={['Day', 'GMT', 'Highest above the horizon']} num={[1, 2]} rows={d.passes.map((p) => [`${p.day} August`, p.time, `${p.height}°`])} />
+
+To look down at the pad at 45 degrees, a satellite has to stand 45 degrees above the horizon there. On the 28th and on the 30th it didn't get higher than {before.height}. On the 29th it passed almost overhead, and on its way down to the south it was at our {Math.round(o.look)} degrees at {d.orbit.time} GMT, {d.orbit.km} kilometres away.
+
+From there it would have looked towards {d.orbit.from - 180} degrees, and the masts say {Math.round(d.north)}. So the minute, the angle and the direction all fit, on one day out of three.
+
+You should know that we had read Langbroek's article before we got to the masts, and knew what ought to come out. He has 09:44:21 from the orbit and 09:46 from the shadows. The analysts of [Janes](https://www.janes.com/defence-intelligence-insights/defence-news/trump-confirms-explosion-on-iranian-satellite-launch-pad), who used
+the shadows, wrote that it was between nine and ten on 29 August.
+
+## The sheet itself
+
+In November 2022 the National Geospatial-Intelligence Agency released the sheet, after a [request by NPR](https://www.opb.org/article/2022/11/18/trump-tweeted-an-image-from-a-spy-satellite-declassified-document-shows/) and a review that went through the whole Pentagon.
+
+<Shot name="page" from="pad" alt="The whole sheet. Above the photo are a headline, black bars and the date 29 August 2019.">The released sheet. The red codes on the black bars give the reason why something is hidden. US National Geospatial-Intelligence Agency, public domain.</Shot>
+
+The date is in the upper right corner, 29 August 2019. We can't find an hour on it. If there was one, it is under a black bar.
+
+## The page we would hand in
+
+> **The burnt launch pad at Semnan**
+>
+> The photo was taken on 29 August 2019 at about 09:44 GMT, which was 14:14 in Iran.
+>
+> **Established.** It was taken before {d.sent} GMT on 30 August, when it was posted. It was early afternoon in Iran, between 09:35 and 10:00 GMT. Two measurements of one shadow say so, and they are eight minutes apart.
+>
+> **Likely.** The day is 29 August and the camera was on USA 224. On the three days in question this satellite was in the right place once, at {d.orbit.time}. The sheet has the same date.
+>
+> **Unknown.** When the pad burnt. It looks whole on 28 August at 07:19 GMT, through cloud.
+>
+> **What would change our mind.** Another satellite that stood 45 degrees high in the south at about 09:45 on the 28th. We have checked only this one.
+
+## Mark your page
+
+This scale is ours, there is no official one. It has 100 points.
+
+<Table head={['Points', 'For what']} rows={[
+  ['15', 'You have the time of the post to the second'],
+  ['15', 'You found the pad before and after, and you mention the clouds on 28 August'],
+  ['25', 'Your time is within 15 minutes of 09:44. Within 45 minutes you get ten'],
+  ['15', 'You say how far off you could be, and 09:44 lies inside'],
+  ['20', 'You have 29 August, and a reason that isn’t a shadow'],
+  ['10', 'Established, likely and unknown are kept apart'],
+]} />
+
+Then go out on a sunny day and take a photo of a lamp post with its shadow. Write the time on a piece of paper, put it away, and give the photo to a friend together with the name of the street.
+
+## A second assignment, thirty minutes
+
+This photo was taken from the Eiffel Tower, and the shadow is the tower's own.
+
+<Shot name="paris-shadow" from="pad" alt="Paris from above. A wide shadow falls across the houses, and almost in line with it a single tall building stands on the horizon.">Photo: Brian Jeffery Beggerly, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), cut.</Shot>
+
+The file says that it was taken on 17 December 2005 at 05:30:30. Suppose that the day is right. What time was it in Paris? And what does the mistake tell you about the camera?
+
+<div class="hints">
+<details>
+<summary>Our answer, for when you have yours</summary>
+
+On that day the Sun rose in Paris at {d.paris.sunrise}. At half past five it was dark.
+
+The tall building is a hotel at Porte Maillot, the Hyatt Regency. On the map it lies in the direction of {d.paris.hotel} degrees from the tower. The middle of the shadow is a little to the left of it, and with this lens the distance makes {d.paris.aside} degrees. So the shadow falls towards {(d.paris.hotel - d.paris.aside).toFixed(1)} degrees, and the Sun is
+on the opposite side, at {d.paris.sun}. On 17 December it was there at {d.paris.local}.
+
+We have put the camera in the middle of the tower. It may have been fifteen metres to one side, and that would make about three minutes.
+
+So the clock in the camera was slow by six hours and a few minutes. New York is six hours behind Paris. It looks as if the camera had come over from the American east coast and nobody had told it, though other places keep the same time.
+
+The day is the weak spot. A week earlier or later the Sun came to this place within a few minutes of the same time, so the shadow can't confirm it. All we have for the 17th is the word of a clock that was six hours wrong.
+
+</details>
+</div>

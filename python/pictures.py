@@ -161,10 +161,28 @@ def canal():
     return water + f'<g transform="rotate(-52) scale(.98)">{hull}{boxes}</g>'
 
 
+def lines():
+    """Houses on a hill, and the lines of sight that meet at the camera."""
+    house = lambda x, y, s, c: rect(x - 52 * s, y - 46 * s, 104 * s, 92 * s, c, 5) + path(f"M{x - 70 * s} {y - 44 * s} L{x} {y - 104 * s} L{x + 70 * s} {y - 44 * s} Z", INK)
+    places = ((-290, -70, 1.1, WHITE), (-60, -190, .85, VIOLET), (120, -40, 1.1, WHITE), (300, -170, .85, VIOLET))
+    hill = path("M-900 30 C-520 -20 -300 -140 0 -170 C300 -200 560 -150 900 -230 V700 H-900 Z", LILAC)
+    sight = "".join(path(f"M-20 330 L{x} {y + 30 * s}", stroke=INK, width=7, more='stroke-dasharray="4 20" stroke-linecap="round"') for x, y, s, _ in places)
+    return hill + rect(-900, 170, 1800, 600, MID) + sight + "".join(house(*p) for p in places) + disc(-20, 330, 46, WHITE) + disc(-20, 330, 30, VIOLET)
+
+
+def sundial():
+    """A round pad with a mast, and the shadow that tells the time."""
+    ring = lambda rx, ry, c: f'<ellipse cx="0" cy="130" rx="{rx}" ry="{ry}" fill="{c}"/>'
+    pad = ring(430, 240, MID) + ring(388, 212, WHITE) + ring(330, 176, LILAC)
+    shadow = path("M-8 130 L262 238 L250 268 L-8 158 Z", INK)
+    mast = rect(-16, -330, 32, 480, VIOLET, 6) + rect(-46, -300, 92, 60, VIOLET, 8)
+    return disc(-300, -270, 100, WHITE) + disc(-300, -270, 70, VIOLET) + pad + shadow + mast
+
+
 POSTS = {"apex-topstep-trailing-drawdown": drawdown, "atr-stop-loss-multiplier": atr, "beneficial-ownership-register-by-country": doors,
          "best-time-to-trade-nq-es-futures": hours, "deflated-sharpe-ratio": sharpe, "does-rsi-work-5-minute-chart": rsi,
          "how-to-check-if-a-company-is-legit-in-uae": uae, "how-to-find-out-who-owns-a-company": owner,
-         "how-to-use-gotha": proof, "how-to-use-luft": cone, "is-tradingview-backtest-accurate": coin, "maltego-alternatives": tools, "strange-aircraft-on-flightradar24": platform, "check-news-with-satellite-images": canal}
+         "how-to-use-gotha": proof, "how-to-use-luft": cone, "is-tradingview-backtest-accurate": coin, "maltego-alternatives": tools, "strange-aircraft-on-flightradar24": platform, "check-news-with-satellite-images": canal, "how-to-find-where-a-photo-was-taken": lines, "how-to-find-when-a-photo-was-taken": sundial}
 
 
 async def main(only=()):
