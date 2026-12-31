@@ -43,6 +43,10 @@ A push to `main` makes Cloudflare build the site and publish it (Worker `korolev
 - `draft: true` keeps a job out of the build. Do that, or remove the file, on the day the job is taken: Google does not allow jobs that are no longer open.
 - The terms that all jobs share and the countries where a person may live are in `src/lib/jobs.ts`.
 
+## Accounts
+
+People use Gotha and Luft in the browser through a server of its own, the project `korolevalab-server`. `ACCOUNTS` in `src/lib/site.ts` is its address. While it is empty, the header and the pages of the programs lead to the form for access. With an address the header gets **Sign in** and **Create account**, and the buttons under Gotha and Luft lead to a new account with that program chosen. To look at it before: `PUBLIC_ACCOUNTS=http://my.localhost:8300 npm run dev`.
+
 ## Languages
 
 The whole site stands in English, Spanish (`/es/`), Brazilian Portuguese (`/pt-br/`), German (`/de/`) and French (`/fr/`). The demo of Gotha, the help of both programs, their pictures and the jobs are in English only. A page keeps its English address after the language.

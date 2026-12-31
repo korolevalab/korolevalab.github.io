@@ -3,7 +3,7 @@ import type { Words } from './en';
 /** Spanish without a country, read in Latin America and in Spain. The reader is "usted". */
 const es: Words = {
   ui: {
-    skip: 'Ir al contenido', enlarge: 'Ampliar la imagen', main: 'Menú principal', menu: 'Menú', crumbs: 'Ruta de navegación', language: 'Idioma', access: 'Solicitar acceso', motto: 'Inteligencia para personas y mercados.',
+    skip: 'Ir al contenido', enlarge: 'Ampliar la imagen', main: 'Menú principal', menu: 'Menú', crumbs: 'Ruta de navegación', language: 'Idioma', access: 'Solicitar acceso', enter: 'Iniciar sesión', join: 'Crear cuenta', motto: 'Inteligencia para personas y mercados.',
     nav: [['/gotha/', 'Gotha'], ['/luft/', 'Luft'], ['/blog/', 'Blog'], ['/about/', 'Nosotros']],
     foot: [
       { label: 'Productos', title: 'Productos', links: [['/gotha/', 'Gotha'], ['/gotha/demo/', 'Demo de Gotha'], ['/gotha/sources/', 'Registros por país'], ['/luft/', 'Luft'], ['/luft/tested-setups/', '32 setups a prueba'], ['/luft/help/', 'Ayuda de Luft (en inglés)'], ['/gotha/help/', 'Ayuda de Gotha (en inglés)'], ['/releases/', 'Versiones']] },

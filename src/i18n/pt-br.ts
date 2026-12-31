@@ -3,7 +3,7 @@ import type { Words } from './en';
 /** Portuguese of Brazil. The reader is "você", and the programs take the article: "o Gotha", "o Luft". */
 const pt: Words = {
   ui: {
-    skip: 'Ir para o conteúdo', enlarge: 'Ampliar a imagem', main: 'Menu principal', menu: 'Menu', crumbs: 'Trilha de navegação', language: 'Idioma', access: 'Solicitar acesso', motto: 'Inteligência para pessoas e mercados.',
+    skip: 'Ir para o conteúdo', enlarge: 'Ampliar a imagem', main: 'Menu principal', menu: 'Menu', crumbs: 'Trilha de navegação', language: 'Idioma', access: 'Solicitar acesso', enter: 'Entrar', join: 'Criar conta', motto: 'Inteligência para pessoas e mercados.',
     nav: [['/gotha/', 'Gotha'], ['/luft/', 'Luft'], ['/blog/', 'Blog'], ['/about/', 'Sobre']],
     foot: [
       { label: 'Produtos', title: 'Produtos', links: [['/gotha/', 'Gotha'], ['/gotha/demo/', 'Demo do Gotha'], ['/gotha/sources/', 'Registros por país'], ['/luft/', 'Luft'], ['/luft/tested-setups/', '32 setups testados'], ['/luft/help/', 'Ajuda do Luft (em inglês)'], ['/gotha/help/', 'Ajuda do Gotha (em inglês)'], ['/releases/', 'Versões']] },

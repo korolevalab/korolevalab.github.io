@@ -4,7 +4,7 @@ import '../styles/global.css';
 import Languages from '../components/Languages.astro';
 import Queen from '../components/Queen.astro';
 import { at, bare, CODES, langOf, langsOf, OG_LOCALES, to, words } from '../i18n';
-import { EMAIL, NAME, URL_, VIOLET, mail, ld as toLd } from '../lib/site';
+import { ACCOUNTS, EMAIL, NAME, URL_, VIOLET, mail, signUp, ld as toLd } from '../lib/site';
 
 interface Props {
   /** The whole title for search results and the browser tab: 60 characters at most. */
@@ -25,6 +25,8 @@ if (!existsSync(`public/og/${card}.png`)) throw new Error(`public/og/${card}.png
 const path = Astro.url.pathname;
 const canonical = URL_ + path;
 const on = (href: string) => (path.startsWith(at(lang, href)) ? 'page' : undefined);
+/** The way in: to an account once there is a server for it, before that to the form for access. */
+const doors: [string, string][] = ACCOUNTS ? [[`${ACCOUNTS}/enter`, ui.enter], [signUp(), ui.join]] : [['/contact/', ui.access]], [button, buttonLabel] = doors.at(-1)!;
 /** The other languages of this page, for search engines and messages. */
 const all = langsOf(bare(path)), others = all.length > 1 ? all : [];
 ---
@@ -59,11 +61,11 @@ const all = langsOf(bare(path)), others = all.length > 1 ? all : [];
   </head>
   <body>
     <a class="skip" href="#main">{ui.skip}</a>
-    <header class="top"><div class="wrap">
+    <header class:list={['top', { doors: ACCOUNTS }]}><div class="wrap">
       <a class="brand" href={at(lang, '/')}><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><Queen size={30} color={VIOLET} /></svg>{NAME}</a>
-      <nav class="main" aria-label={ui.main}>{ui.nav.map(([href, label]) => <a {...to(lang, href)} aria-current={on(href)}>{label}</a>)}<a class="btn" href={at(lang, '/contact/')}>{ui.access}</a></nav>
+      <nav class="main" aria-label={ui.main}>{ui.nav.map(([href, label]) => <a {...to(lang, href)} aria-current={on(href)}>{label}</a>)}{doors.slice(0, -1).map(([href, label]) => <a href={href}>{label}</a>)}<a class="btn" {...to(lang, button)}>{buttonLabel}</a></nav>
       <Languages />
-      <details class="menu"><summary>{ui.menu}</summary><nav aria-label={ui.menu}>{[...ui.nav, ['/contact/', ui.access]].map(([href, label]) => <a {...to(lang, href)} aria-current={on(href)}>{label}</a>)}<Languages /></nav></details>
+      <details class="menu"><summary>{ui.menu}</summary><nav aria-label={ui.menu}>{[...ui.nav, ...doors].map(([href, label]) => <a {...to(lang, href)} aria-current={on(href)}>{label}</a>)}<Languages /></nav></details>
     </div></header>
     <main id="main"><slot /></main>
     <footer class="foot"><div class="wrap">

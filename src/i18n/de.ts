@@ -3,7 +3,7 @@ import type { Words } from './en';
 /** German. The reader is "Sie". Quotation marks are „…“, and a space stands before % and $. */
 const de: Words = {
   ui: {
-    skip: 'Zum Inhalt', enlarge: 'Bild vergrößern', main: 'Hauptmenü', menu: 'Menü', crumbs: 'Navigationspfad', language: 'Sprache', access: 'Zugang anfragen', motto: 'Klarheit über Menschen und Märkte.',
+    skip: 'Zum Inhalt', enlarge: 'Bild vergrößern', main: 'Hauptmenü', menu: 'Menü', crumbs: 'Navigationspfad', language: 'Sprache', access: 'Zugang anfragen', enter: 'Anmelden', join: 'Konto erstellen', motto: 'Klarheit über Menschen und Märkte.',
     nav: [['/gotha/', 'Gotha'], ['/luft/', 'Luft'], ['/blog/', 'Blog'], ['/about/', 'Über uns']],
     foot: [
       { label: 'Produkte', title: 'Produkte', links: [['/gotha/', 'Gotha'], ['/gotha/demo/', 'Demo von Gotha'], ['/gotha/sources/', 'Register nach Ländern'], ['/luft/', 'Luft'], ['/luft/tested-setups/', '32 Setups im Test'], ['/luft/help/', 'Hilfe zu Luft (englisch)'], ['/gotha/help/', 'Hilfe zu Gotha (englisch)'], ['/releases/', 'Versionen']] },

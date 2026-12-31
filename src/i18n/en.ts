@@ -3,7 +3,7 @@ type Pairs = [string, string][];
 
 const en = {
   ui: {
-    skip: 'Skip to the text', enlarge: 'Enlarge the picture', main: 'Main', menu: 'Menu', crumbs: 'Breadcrumb', language: 'Language', access: 'Request access', motto: 'Intelligence for people and markets.',
+    skip: 'Skip to the text', enlarge: 'Enlarge the picture', main: 'Main', menu: 'Menu', crumbs: 'Breadcrumb', language: 'Language', access: 'Request access', enter: 'Sign in', join: 'Create account', motto: 'Intelligence for people and markets.',
     nav: [['/gotha/', 'Gotha'], ['/luft/', 'Luft'], ['/blog/', 'Blog'], ['/about/', 'About']] as Pairs,
     foot: [
       { label: 'Products', title: 'Products', links: [['/gotha/', 'Gotha'], ['/gotha/demo/', 'Demo of Gotha'], ['/gotha/sources/', 'Registries by country'], ['/luft/', 'Luft'], ['/luft/tested-setups/', '32 tested trading setups'], ['/luft/help/', 'Help for Luft'], ['/gotha/help/', 'Help for Gotha'], ['/releases/', 'Releases']] as Pairs },

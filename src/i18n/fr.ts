@@ -3,7 +3,7 @@ import type { Words } from './en';
 /** French, read in France and in other countries. The reader is "vous". The apostrophe is ’, quotation marks are « … », and a space that does not break stands before : ; ? ! % and $. */
 const fr: Words = {
   ui: {
-    skip: 'Aller au texte', enlarge: 'Agrandir l’image', main: 'Menu principal', menu: 'Menu', crumbs: 'Fil d’Ariane', language: 'Langue', access: 'Demander un accès', motto: 'L’intelligence des personnes et des marchés.',
+    skip: 'Aller au texte', enlarge: 'Agrandir l’image', main: 'Menu principal', menu: 'Menu', crumbs: 'Fil d’Ariane', language: 'Langue', access: 'Demander un accès', enter: 'Se connecter', join: 'Créer un compte', motto: 'L’intelligence des personnes et des marchés.',
     nav: [['/gotha/', 'Gotha'], ['/luft/', 'Luft'], ['/blog/', 'Blog'], ['/about/', 'À propos']],
     foot: [
       { label: 'Produits', title: 'Produits', links: [['/gotha/', 'Gotha'], ['/gotha/demo/', 'Démo de Gotha'], ['/gotha/sources/', 'Registres par pays'], ['/luft/', 'Luft'], ['/luft/tested-setups/', '32 setups à l’épreuve'], ['/luft/help/', 'Aide de Luft (en anglais)'], ['/gotha/help/', 'Aide de Gotha (en anglais)'], ['/releases/', 'Versions']] },
