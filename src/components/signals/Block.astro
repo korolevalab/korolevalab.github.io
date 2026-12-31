@@ -1,0 +1,16 @@
+---
+/** The American list of addresses, true to scale, and its first 601 places enlarged. */
+const ALL = 915399, FIRST = 601;
+const at: [registration: string, address: string, place: number][] = [['N1FU', 'A00092', 146], ['N1LY', 'A00113', 275], ['N1NX', 'A00144', 324], ['N1WT', 'A00208', 520]];
+---
+<figure class="block">
+  <div class="frame">
+    <p class="fig-title">Four registrations at the very start of the list</p>
+    <p class="fig-sub">The upper bar is the whole American list of {ALL.toLocaleString('en')} addresses, true to scale. The thin line at its left end is the first {FIRST}. The lower bar shows those {FIRST} enlarged.</p>
+    <div class="all"><i style={`width:${(100 * FIRST) / ALL}%`}></i><span>1</span><span>{ALL.toLocaleString('en')}</span></div>
+    <svg class="fan" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H.3L100 10H0Z" /></svg>
+    <div class="first">{at.map(([registration, address, place]) => <span class={registration.toLowerCase()} style={`left:${(100 * place) / FIRST}%`}><b>{registration}</b><small>{address}</small></span>)}</div>
+    <div class="ends"><span>N1, place 1</span><span>N1ZZ, place {FIRST}</span></div>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>

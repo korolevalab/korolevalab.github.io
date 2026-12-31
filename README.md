@@ -101,4 +101,6 @@ A person who opens an English address from outside is led to the language of the
 | Numbers of the post on TradingView's backtest | `src/generated/backtest.json`, written by `python/backtest.py` from a checkout of Luft |
 | Numbers of the post on the ATR stop | `src/generated/atr-stop.json`, written by `python/atr_stop.py` from a checkout of Luft |
 | Numbers of the post on Maltego alternatives | `src/generated/osint-tools.json`, written by `python/osint_tools.py` from the public code on GitHub |
+| Satellite pictures, measurements and ship counts of the post on checking the news | `src/assets/suez` and `src/generated/suez.json`, written by `python/suez.py` from the open pictures of Copernicus (Sentinel-1 and Sentinel-2, need their credit line beside the pictures) |
+| Satellite pictures, places and distances of the post on aircraft that are oil platforms | `src/assets/signals` and `src/generated/signals.json`, written by `python/signals.py` from the open pictures of NASA (GIBS) and Copernicus (Sentinel-2, needs its credit line beside the pictures) |
 | Numbers of the post on companies in the UAE | `src/generated/uae.json`, written by `python/uae.py` from the LEI index and the sanctions lists that Gotha has downloaded |

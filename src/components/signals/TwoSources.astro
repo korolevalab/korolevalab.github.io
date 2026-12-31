@@ -1,0 +1,14 @@
+---
+/** What of a card on a flight tracker is transmitted and what is looked up. */
+import d from '../../generated/signals.json';
+const [la, lo] = d.signals.whpd.measured;
+const radio = [['Address', 'A00113'], ['Callsign', 'KL61WHPD'], ['Altitude', '75 ft'], ['Position', `${la.toFixed(3)} N, ${lo.toFixed(3)} E`]];
+const looked = [['Address', 'A00113'], ['Registration', 'N1LY'], ['Aircraft', 'Cessna 182S Skylane'], ['Photo', 'Piaggio P-180']];
+---
+<figure class="twosources">
+  <div>
+    <dl><p>Received by radio</p>{radio.map(([k, v], i) => <div class:list={[i === 0 && 'key-row']}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    <dl><p>Looked up in a database</p>{looked.map(([k, v], i) => <div class:list={[i === 0 && 'key-row']}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>

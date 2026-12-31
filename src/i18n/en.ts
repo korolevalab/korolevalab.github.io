@@ -380,7 +380,7 @@ const en = {
   blog: {
     title: 'Blog on due diligence and trading risk · Koroleva Lab', h1: 'Notes from the lab',
     lead: 'What we find in public records, in market risk and in trading strategies that look too good, with the sources and the calculations.',
-    topics: { 'Due diligence': 'Due diligence', 'Trading risk': 'Trading risk', 'Testing strategies': 'Testing strategies', Guides: 'Guides' },
+    topics: { 'Due diligence': 'Due diligence', OSINT: 'OSINT', 'Trading risk': 'Trading risk', 'Testing strategies': 'Testing strategies', Guides: 'Guides' },
     rss: 'New posts also appear in the <a class="more" href="/feed.xml">RSS feed</a>.',
     feed: 'Koroleva Lab blog', feedText: 'Articles on due diligence, market risk and testing trading strategies.',
     updated: 'Updated {date}', minutes: '{n} minutes to read', onPage: 'On this page', more: 'More posts', sources: 'Sources',

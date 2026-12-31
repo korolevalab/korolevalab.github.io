@@ -1,0 +1,33 @@
+---
+/** The ship on two days with her outline, her angle to the canal and the strip of water behind her stern. The numbers come from python/suez.py. */
+import { Picture } from 'astro:assets';
+import first from '../../assets/suez/measured-24.webp';
+import last from '../../assets/suez/measured-29.webp';
+import d from '../../generated/suez.json';
+const { left, top, side } = d.crop, { axis } = d.ship;
+const turn = (a: number, r: number, [x, y]: number[]) => [x + r * Math.sin((a * Math.PI) / 180), y - r * Math.cos((a * Math.PI) / 180)];
+const text = (p: number[]) => p.map((v) => v.toFixed(1)).join(' ');
+const days = [{ day: '24 March 2021', src: first, m: d.ship['24'] }, { day: '29 March 2021', src: last, m: d.ship['29'] }].map(({ day, src, m }) => {
+  const stern = [m.middle[0] - left, m.middle[1] - top], slope = (axis * Math.PI) / 180;
+  // From the middle of the stern straight across to the water's edge on the west side.
+  const bank = [stern[0] - m.stern * Math.cos(slope), stern[1] - m.stern * Math.sin(slope)];
+  return { day, src, m, stern, bank, outline: m.outline.map(([x, y]) => text([x - left, y - top])).join(' L'), a: turn(axis, 250, stern), b: turn(m.heading, 250, stern), label: turn((axis + m.heading) / 2, 292, stern), far: turn(axis, 400, stern) };
+});
+---
+<figure class="measured">
+  <div>{days.map(({ day, src, m, stern, bank, outline, a, b, label, far }) => <div>
+    <span class="view">
+      <Picture src={src} alt={`The ship in the canal on ${day}, her bow at the east bank`} formats={['avif']} fallbackFormat="webp" widths={[380, 560, 760, 1100]} sizes="(max-width: 760px) calc(100vw - 40px), 373px" quality={82} loading="lazy" />
+      <svg viewBox={`0 0 ${side} ${side}`} aria-hidden="true">
+        <path class="ship" d={`M${outline} Z`} />
+        <path class="line" d={`M${text(stern)} L${text(far)}`} />
+        <path class="arc" d={`M${text(a)} A250 250 0 0 1 ${text(b)}`} />
+        <path class="gap" d={`M${text(stern)} L${text(bank)}`} />
+        <text x={label[0]} y={label[1] + 8} text-anchor="middle">{Math.round(m.angle)}°</text>
+        <text x={bank[0] - 10} y={bank[1] + 42} text-anchor="middle">{Math.round(m.stern)} m</text>
+      </svg>
+    </span>
+    <b>{day}</b><span>10:41 in Egypt</span>
+  </div>)}</div>
+  <figcaption><slot /></figcaption>
+</figure>

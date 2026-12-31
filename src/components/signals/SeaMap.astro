@@ -1,0 +1,26 @@
+---
+/** The six signals on a satellite picture of the Bohai Sea. The picture and all places come from python/signals.py; the labels are text, so they stay readable on a phone. */
+import { Picture } from 'astro:assets';
+import sea from '../../assets/signals/sea.webp';
+import d from '../../generated/signals.json';
+type Name = keyof typeof d.signals;
+const none = 'no callsign';
+/** Three signals stand so close together that they share a label. */
+const labels: { at: Name; side: 'left' | 'right'; lines: [callsign: string, feet: number][] }[] = [
+  { at: 'north', side: 'left', lines: [[none, 150]] },
+  { at: 'pl', side: 'right', lines: [['PL193HPC', 150]] },
+  { at: 'cep', side: 'left', lines: [['KL61CEP', 50], ['B352WHPB', 150], ['KL61WHPD', 75]] },
+  { at: 'south', side: 'right', lines: [[none, 150]] },
+];
+const spot = ([x, y]: number[]) => `left:${x}%;top:${y}%`;
+---
+<figure class="seamap">
+  <div class="sea">
+    <Picture src={sea} alt="The Bohai Sea from space. The Shandong peninsula lies in the south and the Liaodong peninsula in the east." formats={['avif']} fallbackFormat="webp" widths={[480, 760, 1140, 1520, 2280]} sizes="(max-width: 1000px) calc(100vw - 40px), 760px" quality={76} loading="eager" fetchpriority="high" />
+    {Object.entries(d.towns).map(([name, at]) => <span class:list={['town', name === 'Bohai Sea' && 'water', name === 'Dongying' && 'wide-only']} style={spot(at)}>{name}</span>)}
+    {Object.values(d.signals).map((s) => <i class="dot" style={spot(s.at)}></i>)}
+    {labels.map(({ at, side, lines }) => <span class:list={['tag', side]} style={spot(d.signals[at].at)}>{lines.map(([callsign, feet]) => <span class:list={[callsign === none && 'none']}><b>{callsign}</b> {feet} ft</span>)}</span>)}
+    <span class="scale" style={`width:${d.scale}%`}>50 km</span>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>

@@ -143,10 +143,28 @@ def proof():
     return f'<g transform="translate(46 8) scale(.8)">{drawn}</g>'
 
 
+def platform():
+    """An oil platform above the water, and the aircraft that a map makes of it below."""
+    water = 40
+    rig = rect(-250, water - 210, 500, 74, INK, 10) + rect(-190, water - 300, 210, 92, INK, 8) + rect(60, water - 268, 150, 60, INK, 8)
+    rig += path(f"M100 {water - 268} L142 {water - 420} L184 {water - 268} Z", INK) + rect(-300, water - 236, 90, 22, INK, 8)
+    rig += "".join(rect(x, water - 150, 34, 150, INK) for x in (-206, -17, 172)) + path(f"M-189 {water} L0 {water - 130} L189 {water}", stroke=INK, width=16)
+    plane = path("M0 -190 C28 -190 34 -150 34 -110 V-52 L250 66 V112 L34 50 V136 L92 180 V214 L0 190 L-92 214 V180 L-34 136 V50 L-250 112 V66 L-34 -52 V-110 C-34 -150 -28 -190 0 -190 Z", VIOLET)
+    return rect(-800, water, 1600, 420, LILAC) + rig + f'<g transform="translate(0 {water + 205}) rotate(180) scale(.92)">{plane}</g>'
+
+
+def canal():
+    """A long ship across a canal, seen from above."""
+    boxes = "".join(rect(x, -34, w, 68, c, 4) for x, w, c in ((-196, 62, VIOLET), (-122, 84, WHITE), (-26, 84, VIOLET), (70, 62, WHITE)))
+    hull = path("M-250 -50 H214 C252 -50 292 -22 302 0 C292 22 252 50 214 50 H-250 C-262 50 -268 42 -268 32 V-32 C-268 -42 -262 -50 -250 -50 Z", INK)
+    water = path("M-306 -560 H54 L306 560 H-54 Z", LILAC) + path("M-306 -560 L-54 560", stroke=MID, width=14) + path("M54 -560 L306 560", stroke=MID, width=14)
+    return water + f'<g transform="rotate(-52) scale(.98)">{hull}{boxes}</g>'
+
+
 POSTS = {"apex-topstep-trailing-drawdown": drawdown, "atr-stop-loss-multiplier": atr, "beneficial-ownership-register-by-country": doors,
          "best-time-to-trade-nq-es-futures": hours, "deflated-sharpe-ratio": sharpe, "does-rsi-work-5-minute-chart": rsi,
          "how-to-check-if-a-company-is-legit-in-uae": uae, "how-to-find-out-who-owns-a-company": owner,
-         "how-to-use-gotha": proof, "how-to-use-luft": cone, "is-tradingview-backtest-accurate": coin, "maltego-alternatives": tools}
+         "how-to-use-gotha": proof, "how-to-use-luft": cone, "is-tradingview-backtest-accurate": coin, "maltego-alternatives": tools, "strange-aircraft-on-flightradar24": platform, "check-news-with-satellite-images": canal}
 
 
 async def main(only=()):

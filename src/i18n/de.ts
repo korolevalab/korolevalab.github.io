@@ -491,7 +491,7 @@ const de: Words = {
   blog: {
     title: 'Blog zu Due Diligence und Trading-Risiko · Koroleva Lab', h1: 'Notizen aus dem Labor',
     lead: 'Was wir in öffentlichen Registern, im Marktrisiko und in allzu schönen Trading-Strategien finden, mit den Quellen und den Rechnungen.',
-    topics: { 'Due diligence': 'Due Diligence', 'Trading risk': 'Risiko im Trading', 'Testing strategies': 'Strategien im Test', Guides: 'Anleitungen' },
+    topics: { 'Due diligence': 'Due Diligence', OSINT: 'OSINT', 'Trading risk': 'Risiko im Trading', 'Testing strategies': 'Strategien im Test', Guides: 'Anleitungen' },
     rss: 'Neue Beiträge erscheinen auch im <a class="more" href="/feed.xml">RSS-Feed</a>.',
     feed: 'Blog von Koroleva Lab', feedText: 'Beiträge über Due Diligence, Marktrisiko und das Testen von Trading-Strategien.',
     updated: 'Aktualisiert am {date}', minutes: '{n} Minuten Lesezeit', onPage: 'Auf dieser Seite', more: 'Weitere Beiträge', sources: 'Quellen',

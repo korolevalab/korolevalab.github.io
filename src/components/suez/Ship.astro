@@ -1,0 +1,9 @@
+---
+/** The ship across the canal the day after she ran aground, 4.2 by 2.7 kilometres. Made by python/suez.py. */
+import { Picture } from 'astro:assets';
+import ship from '../../assets/suez/ship.webp';
+---
+<figure class="shipview">
+  <span class="view"><Picture src={ship} alt="A satellite view of the Suez Canal between fields and desert. A long ship lies across it from bank to bank." formats={['avif']} fallbackFormat="webp" widths={[480, 760, 1140, 1680]} sizes="(max-width: 1000px) calc(100vw - 40px), 760px" quality={80} loading="eager" fetchpriority="high" /><i style="width:11.9%">500 m</i></span>
+  <figcaption><slot /></figcaption>
+</figure>

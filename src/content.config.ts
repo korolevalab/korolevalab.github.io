@@ -14,7 +14,7 @@ const blog = defineCollection({
     search: z.string().max(45),
     /** The summary under the heading, in lists and in search results. */
     summary: z.string().min(70).max(165),
-    topic: z.enum(['Due diligence', 'Trading risk', 'Testing strategies', 'Guides']),
+    topic: z.enum(['Due diligence', 'OSINT', 'Trading risk', 'Testing strategies', 'Guides']),
     date: isoDate,
     updated: isoDate.optional(),
     /** Short HTML strings: author, year, title in italics, link. */

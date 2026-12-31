@@ -1,0 +1,22 @@
+---
+/** Names of platforms in a field for eight characters. `out` is the place of the letter that was left out. */
+const rows: { name: string; letters: string; out?: number; note?: string }[] = [
+  { name: 'KL6-1 CEP', letters: 'KL61CEP' },
+  { name: 'KL6-1 WHPD', letters: 'KL61WHPD' },
+  { name: 'PL19-3 WHPC', letters: 'PL193WHPC', out: 5 },
+  { name: 'BZ35-2 WHPB', letters: 'BZ352WHPB', out: 1 },
+  { name: 'NB35-2 WHPB', letters: 'NB352WHPB', out: 0, note: 'another field' },
+];
+const sent = ({ letters, out }: (typeof rows)[number]) => [...letters].filter((_, i) => i !== out).join('');
+---
+<figure class="callsigns">
+  <div class="frame">
+    <p class="fig-title">Eight places for a name</p>
+    <p class="fig-sub">What is left of the names of the platforms when the punctuation goes and only eight characters fit.</p>
+    <ul>{rows.map((r) => <li class:list={[r.note && 'other']}>
+      <span>{r.name}{r.note && <small>{r.note}</small>}</span>
+      <span class="cells" role="img" aria-label={`Sent as ${sent(r)}`}>{[...r.letters].map((c, i) => <i class:list={[i === r.out && 'out']}>{c}</i>)}{r.letters.length < 8 && <i class="empty"></i>}</span>
+    </li>)}</ul>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>

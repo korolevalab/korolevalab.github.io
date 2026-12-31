@@ -1,0 +1,315 @@
+---
+title: "When an aircraft on the map is something else"
+search: "Strange aircraft on Flightradar24 off China"
+summary: "Six aircraft hang 50 to 150 feet above the sea off China. An OSINT exercise with real data: find out what they are, then compare your page with ours."
+topic: "OSINT"
+date: "2026-12-31"
+sources:
+  - "DIVER OSINT CTF 2025. <i>unknown_aircraft</i>, the task, its two screenshots and the official solution. <a href=\"https://github.com/diver-osint-ctf/writeups/tree/main/diver2025/report/unknown_aircraft\">github.com</a>"
+  - "Sun, J. <i>The 1090 Megahertz Riddle</i>, on aircraft identification and category. <a href=\"https://mode-s.org/1090mhz/content/ads-b/2-identification.html\">mode-s.org</a>"
+  - "Shandong Maritime Safety Administration. <i>Notice 0250 of 2024</i> on the platforms of Kenli 6-1. <a href=\"https://www.msa.gov.cn/page/article.do?articleId=3122E996-9CB1-4CD2-A1D1-DE91D8D89FFB&channelId=E8A9BF8F-7A10-4C13-BAD3-7A6A80A85612\">msa.gov.cn</a>. Read in a search result, because the site refused our connection."
+  - "CNOOC Limited. <i>Kenli 6-1 Oilfield 5-1, 5-2, 6-1 Block Development Project commences production</i>, 26 December 2022. <a href=\"https://www.fuelsandlubes.com/newswire/cnooc-limited-announces-kenli-6-1-oilfield-5-1-5-2-6-1-block-development-project-commences-production/\">fuelsandlubes.com</a>"
+  - "Federal Aviation Administration. <i>ADS-B Gulf of America Surveillance</i>. <a href=\"https://www.faa.gov/air_traffic/technology/adsb/atc/gulf\">faa.gov</a>"
+  - "Civil Aviation News of China on the ADS-B station of the platform Liwan 3-1, 20 April 2018, in Chinese. <a href=\"http://www.caacnews.com.cn/1/3/201804/t20180420_1246023.html\">caacnews.com.cn</a>"
+  - "Satellite pictures: MODIS on Terra, 11 May 2025, from <a href=\"https://worldview.earthdata.nasa.gov/\">NASA's Global Imagery Browse Services</a>, part of its Earth Science Data and Information System. Sentinel-2: contains modified <a href=\"https://browser.dataspace.copernicus.eu/\">Copernicus</a> Sentinel data 2025 and 2026. Brightness and contrast were raised for this post."
+---
+
+import Block from '../../components/signals/Block.astro';
+import Callsigns from '../../components/signals/Callsigns.astro';
+import SeaMap from '../../components/signals/SeaMap.astro';
+import TwoSources from '../../components/signals/TwoSources.astro';
+import Views from '../../components/signals/Views.astro';
+import Table from '../../components/Table.astro';
+import d from '../../generated/signals.json';
+
+{/* The places, the distances and the pictures come from python/signals.py. */}
+
+export const s = d.signals;
+export const place = ([la, lo], n = 3) => `${la.toFixed(n)} N, ${lo.toFixed(n)} E`;
+export const apart = (x) => `${x.apart.toFixed(1)} km`;
+export const link = (url, text) => `<a href="${url}">${text}</a>`;
+
+At 19:00 UTC on 10 May 2025 a flight tracker showed a group of aircraft off the coast of China. Several had American
+registrations. One was listed as a business jet.
+
+They were at 50, 75 and 150 feet. Fifty feet is about the height of a five-storey house, and it is an unusual place for a
+business jet. In China it was three in the morning.
+
+<SeaMap>The six signals over the Bohai Sea, with the altitude that the tracker gave for each. The satellite picture was taken later the same morning, 11 May 2025 in China. Picture: NASA, MODIS on Terra.</SeaMap>
+
+They also were not going anywhere. The task comes from a competition, DIVER OSINT CTF 2025, and its organisers looked two of
+the aircraft up on a second tracker. It had seen both many times, [each at its own spot](https://github.com/diver-osint-ctf/writeups/tree/main/diver2025/report/unknown_aircraft).
+
+That makes three odd facts, and each has a dull explanation of its own: a bad altitude, a frozen map, a typing error in a
+database. Write the three down before you read on. After that we will look for one explanation that covers all of them, and
+it is a dull one too.
+
+You need the [two screenshots](https://github.com/diver-osint-ctf/writeups/tree/main/diver2025/report/unknown_aircraft/public),
+a browser and an evening. One team of 668 solved this task. The solution sits in the folder above the screenshots. Leave it
+closed for now.
+
+## Six cards
+
+Open both pictures and copy the cards into a table. It takes five minutes, and it makes you read every field.
+
+<Table head={['Callsign', 'Aircraft on the card', 'Registration', 'Altitude']} num={[3]} rows={[
+  ['KL61CEP', 'Beech D95A Travel Air', 'N1NX', '50 ft'],
+  ['KL61WHPD', 'Cessna 182S Skylane', 'N1LY', '75 ft'],
+  ['B352WHPB', 'Airbus Helicopters H125', 'N1FU', '150 ft'],
+  ['PL193HPC', 'Airbus Helicopters H125', 'N1WT', '150 ft'],
+  ['none', 'Piper PA-12 Super Cruiser', 'none', '150 ft'],
+  ['none', 'Bombardier Global 6000', 'none', '150 ft'],
+]} />
+
+Now look at the photo on the card of N1LY. The card says Cessna 182S, a small aeroplane with one engine at the front. The
+photo shows a long white executive aircraft with an engine on each wing and the propellers behind them.
+
+Keep this card in mind. It gives away how the whole map is made.
+
+## Where a flight tracker gets its data
+
+A card is put together from two sources.
+
+The first is radio. A transponder broadcasts short messages that anybody nearby can receive, and the system is called ADS-B.
+Four things in them matter here: a 24-bit address, a callsign, an altitude and a position. The callsign has
+[room for eight characters](https://mode-s.org/1090mhz/content/ads-b/2-identification.html), and they are whatever somebody typed in.
+
+The second is a database. The tracker takes the address, looks it up, and adds the registration, the type and a photo. None of
+these three came from the thing that is transmitting.
+
+<TwoSources>The card of N1LY, taken apart. The address is all that connects the two halves. The position is our measurement from the screenshot.</TwoSources>
+
+In the United States the address goes with the registration. The [register of the FAA](https://registry.faa.gov/aircraftinquiry/Search/NNumberInquiry)
+shows it as "Mode S Code": A00113 for N1LY, A00144 for N1NX. And registrations are reused. [Two aircraft are listed](https://airport-data.com/aircraft/N1LY)
+under N1LY, a Piaggio P-180 built in 1991 and a Cessna 182S built in 2000. The Cessna has the registration today, and the photo
+looks very much like the Piaggio.
+
+So one card shows a Cessna, a Piaggio and a signal from the sea off China, and the only thing they share is a number.
+
+Go back to your table and cross out the type and the registration. You may put them back once you know why the address led
+there.
+
+## Four explanations
+
+Write down every explanation you can defend, and for each of them what else would have to be true. Here are ours.
+
+<Table head={['Explanation', 'What else we should see']} rows={[
+  ['Real aircraft, shown in the wrong place<br />because satellite navigation is jammed', 'Other traffic in the same area is displaced too'],
+  ['Real helicopters, parked on something at sea', 'Every signal is a helicopter, and the callsigns belong to an operator'],
+  ['Somebody posing as American aircraft', 'The callsigns fit the pose'],
+  ['Something fixed to the seabed is transmitting', 'The callsigns and the positions belong to that thing'],
+]} />
+
+The second one is better than it looks. A helicopter that stands on a deck 150 feet above the water gives you the altitude, the
+place and the lack of movement, all at once. If your report doesn't mention it, somebody will ask.
+
+## Your assignment
+
+Write one page that a stranger can check. It answers three questions: what these are not, what they are, and why they send a
+signal at all.
+
+Give a source for every claim, and mark each one as established, likely or unknown. The organisers' rules say that a post on
+social media doesn't count as a source, so go and find what the post was based on.
+
+Stop after three hours, wherever you are. If you are stuck for twenty minutes, open one hint.
+
+<div class="hints">
+<details><summary>First hint, on the callsigns</summary><p>A callsign has no hyphens. The names of real things often do. Put them back.</p></details>
+<details><summary>Second hint, on the language</summary><p>The sea is Chinese, and so are the documents about it. Search on Baidu, with spaces between the parts of the callsign.</p></details>
+<details><summary>Third hint, on other maps</summary><p>Aircraft have a map and so do ships. Look at the same water on the other one.</p></details>
+<details><summary>Fourth hint, on looking down</summary><p>European satellites photograph this sea every few days, and the <a href="https://browser.dataspace.copernicus.eu/">pictures are free</a>. One pixel is 10 metres.</p></details>
+</div>
+
+<div class="halt"><b>Stop here and write your page</b><p>Everything below is our own answer, with the pictures that give it away.</p></div>
+
+## What they are not
+
+Four of the six cards show aeroplanes, and an aeroplane can't stay in one place in the air. These would have to do it at 150
+feet or lower, over water, at three in the morning.
+
+The altitude deserves less trust than it gets. The cards give a barometric altitude, which is worked out from air pressure
+against a standard value. When the pressure is 3 hectopascals off that standard, the reading is off by about 80 feet. Take 50 and
+150 as "very low" and build nothing on the difference between them.
+
+There is also a trap here. You have two pictures, the six signals are in the same places in both, and it is tempting to write
+that they did not move.
+
+Look at the yellow freighter QTR8985, which is in both pictures as well. By our measurement it moved about three kilometres
+between them. A cruising Boeing 777 does that in roughly a quarter of a minute, and in a quarter of a minute very little can be
+said about standing still. The proof has to come from somewhere else, and we get to it below.
+
+Meanwhile the real aircraft were at home. When we looked on 31 December 2026, [N1LY](https://www.airnavradar.com/data/registration/N1LY)
+had last been seen ten days earlier near Sebring, Florida, and the last flight of [N1NX](https://www.airnavradar.com/data/registration/N1NX)
+was from West Virginia to North Carolina.
+
+## Why they look American
+
+Each country has a [block of addresses](http://www.aerotransport.org/html/ICAO_hex_decode.html). China has 780000 to 7BFFFF, and the
+United States has A00000 to AFFFFF. The American list runs in the order of the registrations: N1 is first, N1A second, N1AA third.
+
+<Block>The addresses of the four signals that show a registration, as the organisers of the task give them, and their places in the list.</Block>
+
+N1 with up to two letters takes the first 601 of 915,399 places, and all four of our signals are in there. Draw four places at
+random once a second, and you would wait about 170,000 years for that.
+
+Low numbers at the start of a block look like something that was typed in when the equipment was set up, or that it was delivered
+with. We have no document that says which, so in the report this is *likely*.
+
+The two cards without a registration fit the same picture. Flightradar24 shows some aircraft
+[by type alone](https://support.fr24.com/support/solutions/articles/3000117426) when their owners have asked for privacy. The addresses
+of two such aircraft were probably taken as well.
+
+## What the callsigns say
+
+Put the hyphens back. KL61CEP becomes KL6-1 CEP, and in that form it turns up in notices to shipping. Kenli 6-1 is an oil field in
+the south of the Bohai Sea, in about 19 metres of water. When this part of it started up in 2022, the operator, CNOOC, described
+[one central platform and six wellhead platforms](https://www.fuelsandlubes.com/newswire/cnooc-limited-announces-kenli-6-1-oilfield-5-1-5-2-6-1-block-development-project-commences-production/).
+CEP is the [central platform](https://www.upstreamonline.com/field-development/central-hub-sets-sail-for-major-chinese-offshore-field/2-1-1825500), and WHP
+is a wellhead platform.
+
+The other two callsigns look misspelled until you count to eight.
+
+<Callsigns>PL is Penglai and BZ is Bozhong, both of them oil fields in the same sea. Their names were one letter too long, so somebody left a letter out. The last row is a field with the same number that would give the same callsign.</Callsigns>
+
+The last row is where a good report can still go wrong. Nanpu 35-2 is a real oil field, and NB352WHPB also turns into B352WHPB when
+you drop one letter. The organisers' own solution comes across Nanpu first. The name can't decide between the two, so the position
+has to.
+
+## Where they are
+
+The second screenshot shows six airports whose coordinates are public. We used them to turn pixels into degrees, and checked the
+result on the airports themselves: the error is under a kilometre. The first screenshot was tied to the second through two route
+points that appear in both.
+
+Three signals sit on the platforms whose names they carry. PL193HPC is {d.published.pl} km from the place where
+[OpenStreetMap](https://www.openstreetmap.org/node/7715468838) has PL19-3 WHPC. KL61WHPD and KL61CEP are {d.published.whpd.toFixed(1)} and {d.published.cep} km from the
+coordinates of KL6-1 WHPD and KL6-1 CEP in a [notice to shipping of 2024](https://www.msa.gov.cn/page/article.do?articleId=3122E996-9CB1-4CD2-A1D1-DE91D8D89FFB&channelId=E8A9BF8F-7A10-4C13-BAD3-7A6A80A85612).
+
+One thing about that notice belongs in the report. The site of the Chinese maritime administration refused our connection, and we
+have the coordinates from a search result that quotes it. If the site lets you in, open the notice and save the page.
+
+## What stands there
+
+A coordinate says where something should be. The Sentinel-2 satellites of the European Union show whether it is there. We went
+to all six places, the two without a callsign included.
+
+<Views items={[
+  { name: 'cep', title: 'KL61CEP', text: 'Several platforms, joined by bridges', alt: 'A group of platforms joined by narrow bridges in a grey-green sea' },
+  { name: 'whpd', title: 'KL61WHPD', text: 'One small platform', alt: 'A single small bright structure in open water' },
+  { name: 'b352', title: 'B352WHPB', text: 'One platform', alt: 'A single bright structure in open water, with a dark streak of water behind it' },
+  { name: 'pl', title: 'PL193HPC', text: 'A platform with a ship beside it', alt: 'A structure in open water, with a ship and its wake beside it' },
+  { name: 'north', title: 'No callsign, in the north', text: 'A platform of several parts', alt: 'A long structure of several parts in a dark blue sea' },
+  { name: 'south', title: 'No callsign, in the south', text: 'One platform', alt: 'A single white structure in dark green water, with a pale streak behind it' },
+]}>Every place on one morning, 4 June 2025. Each picture is a kilometre wide, and one pixel of the original is 10 metres. Contains modified Copernicus Sentinel data 2025.</Views>
+
+There is a structure at every one of the six, within about a kilometre of the point we had measured.
+
+<Table head={['Signal', 'On the screenshot', 'The structure', 'Apart']} num={[3]} rows={[
+  ['KL61CEP', place(s.cep.measured), place(s.cep.stands), apart(s.cep)],
+  ['KL61WHPD', place(s.whpd.measured), place(s.whpd.stands), apart(s.whpd)],
+  ['B352WHPB', place(s.b352.measured), place(s.b352.stands), apart(s.b352)],
+  ['PL193HPC', place(s.pl.measured), place(s.pl.stands), apart(s.pl)],
+  ['none, north', place(s.north.measured), place(s.north.stands), apart(s.north)],
+  ['none, south', place(s.south.measured), place(s.south.stands), apart(s.south)],
+]} />
+
+A bright spot on one picture could be a ship at anchor. So we looked at each place on at least ten clear days between January 2025
+and November 2026. Ships came and went, and the structures were there every time.
+
+<Views columns={4} items={[
+  { name: 'south-2025-02-19', title: '19 February 2025', alt: 'The structure in green water, with a plume of sand behind it' },
+  { name: 'south-2025-06-04', title: '4 June 2025', alt: 'The same structure in dark green water' },
+  { name: 'south-2026-05-05', title: '5 May 2026', alt: 'The same structure in turquoise water with waves' },
+  { name: 'south-2026-11-26', title: '26 November 2026', alt: 'The same structure in water the colour of sand' },
+]}>The southern signal without a callsign on four days. The water changes its colour with the season and the silt, and the structure keeps its place. Contains modified Copernicus Sentinel data 2025 and 2026.</Views>
+
+This settles the question of movement, which the two screenshots could not.
+
+It also helps with B352WHPB. The structure under it stands {d.bozhong} km east of the [central platform of Bozhong 35-2](https://www.openstreetmap.org/node/7715468829),
+which on OpenStreetMap belongs to the group in the picture of KL61CEP. Nanpu 35-2 lies in the [central part](https://www.offshore-technology.com/projects/nanbao-35-2-oil-field-s1-area-central-bohai/) of the Bohai Sea and
+our signal is in the south. The organisers also found a "BZ35_2WHPBPLATFORM" on a map of ships, in about the same place. We did not
+find published coordinates for that one platform, so its name stays *likely*.
+
+## Why they send a signal
+
+This part is worth a third of the marks, and it is the easiest one to make up.
+
+Helicopters carry people to platforms. They fly low, far from the coast, where radar doesn't see them. The answer the organisers had
+in mind is that the signal keeps helicopters from hitting the platform.
+
+There is good evidence that platforms and ADS-B go together. In the Gulf of Mexico the FAA relies on it because
+[radar was never possible there](https://www.faa.gov/air_traffic/technology/adsb/atc/gulf), and its ground stations can stand on oil platforms.
+In April 2018 the air traffic service of Shenzhen put a station on a [gas platform in the South China Sea](http://www.caacnews.com.cn/1/3/201804/t20180420_1246023.html).
+CNOOC and a helicopter operator were to use its data to follow helicopters.
+
+Read those two again, though. Both are about stations that receive, and our platforms transmit.
+
+For transmitting we have less. The standard has a category for a [ground obstruction](https://mode-s.org/1090mhz/content/ads-b/2-identification.html),
+so somebody did foresee fixed things that broadcast. You will meet two of them in the second assignment. But we found no document in
+which CNOOC or a Chinese authority says that these platforms do it, or why. The helicopter explanation stays *likely* until somebody
+finds one.
+
+The organisers cite two papers of the International Civil Aviation Organization here. On 31 December 2026 both links were dead.
+
+## What happened to the four explanations
+
+<Table head={['Explanation', 'What we found']} rows={[
+  ['Jamming', 'The freighter follows its airway across the same water. Displaced aircraft wouldn’t end up within about a kilometre of six structures, three of them under their own names'],
+  ['Parked helicopters', 'The callsigns name the platforms, and all four known addresses come from the first 601 of 915,399'],
+  ['A pose', 'Whoever wants to pass for an American aircraft doesn’t put the name of an oil platform in the callsign'],
+  ['Something fixed', 'It covers the altitude, the lack of movement, the callsigns and the positions. The registrations need one more step, a lookup in a database that had no reason to expect a platform'],
+]} />
+
+## The page we would hand in
+
+> **Six signals over the Bohai Sea, 10 May 2025, 19:00 UTC**
+>
+> The signals come from structures fixed at sea. Three are oil platforms that we can name, a fourth very probably is one too, and two we can place but not name. We found nothing that points to a real aircraft.
+>
+> **Established.** A structure stands within about a kilometre of each of the six measured points, on at least ten clear days between January 2025 and November 2026. Our measuring error is about the same. The callsigns KL61CEP, KL61WHPD and PL193HPC match the platforms KL6-1 CEP, KL6-1 WHPD and PL19-3 WHPC in name and in place. Two of the published places come from an official notice that we have read only in a search result.
+>
+> **Likely.** B352WHPB is BZ35-2 WHPB. The American registrations come from addresses at the very start of the American block, probably entered when the equipment was set up. The signals are there to warn helicopters.
+>
+> **Unknown.** The names of the two platforms without a callsign. Who chose the addresses. Whether the platforms still transmit: on 31 December 2026 the open network adsb.lol showed other aircraft in the area and none of the four known addresses.
+>
+> **What would change our mind.** A flight history in which any of the six moves.
+
+## Mark your page
+
+Use the organisers' scale. It has 300 points, and a claim without evidence gets none.
+
+<Table head={['Points', 'For what']} rows={[
+  ['100', 'You show that these are not aircraft, with evidence for two of three: altitude, speed, lack of movement'],
+  ['100', 'You name three platforms or more. Two are worth 75, one is worth 50'],
+  ['100', 'You explain why they transmit and support it with an example from other platforms. The bare idea of helicopters is worth 30'],
+]} />
+
+Then give the page to somebody who hasn't seen the pictures. They should be able to tell you which of your sentences you are least
+sure of.
+
+The organisers offer up to 100 points more for something important that they did not think of, and they suggest the two signals
+without a callsign. We know where both platforms stand, at {place(s.north.stands)} and at {place(s.south.stands)}. What they are called is still open.
+
+## A second assignment, thirty minutes
+
+Two more things that don't fly, and these are on the air as we write. Their addresses are 424A71 and 424A72, and they are near
+Aberdeen in Scotland, where helicopters leave for the platforms of the North Sea.
+
+Open [the first](https://api.adsb.lol/v2/hex/424a71) and [the second](https://api.adsb.lol/v2/hex/424a72) in the raw data of adsb.lol. You will get
+a few lines with a position, an altitude and a category. Find out what stands at each place and what it is called, and write two
+sentences about how these signals differ from the ones in the Bohai Sea.
+
+<div class="hints">
+<details>
+<summary>Our answer, for when you have yours</summary>
+
+424A71 is on a lattice tower on Brimmond Hill, west of the city. 424A72 is on the
+[Balgownie transmitter](https://en.wikipedia.org/wiki/Balgownie_transmitting_station). On OpenStreetMap both towers are within about two
+metres of the signal.
+
+These two say what they are. Their category is C3, a [point obstacle](https://github.com/xoolive/jet1090/releases/tag/v0.9.0), and their
+addresses come from the British block. The platforms in the Bohai Sea had American addresses, and on the map they became a Cessna and
+two helicopters. Their cards don't show which category they sent.
+
+</details>
+</div>

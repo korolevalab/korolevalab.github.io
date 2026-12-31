@@ -1,0 +1,216 @@
+---
+title: "How to check the news with a free satellite picture"
+search: "Check the news with free satellite images"
+summary: "One morning in 2021 the ship in the Suez Canal was afloat, turned or still stuck, depending on whom you asked. An OSINT exercise with free satellite pictures."
+topic: "OSINT"
+date: "2026-12-31"
+sources:
+  - "Panama Maritime Authority. <i>Final investigation report, Ever Given, 23 March 2021</i>, R-026-2021-DIAM. <a href=\"https://gcaptain.com/wp-content/uploads/2023/07/Final-Investigation-Report-Ever-Given-23-March-2021.pdf\">gcaptain.com</a>"
+  - "Bloomberg in the Daily Maverick. <i>Giant vessel is now afloat, Inchcape says</i>, 29 March 2021. <a href=\"https://www.dailymaverick.co.za/article/2021-03-29-giant-vessel-is-now-afloat-inchcape-says-suez-update/\">dailymaverick.co.za</a>"
+  - "Khaleej Times. <i>As it happened</i>, on the statements of the canal authority and of the owner on 29 March 2021. <a href=\"https://www.khaleejtimes.com/world/mena/as-it-happened-ever-given-ship-blocking-suez-canal-has-been-freed\">khaleejtimes.com</a>"
+  - "Copernicus. <i>Ships waiting to cross the Suez Canal</i>, 26 March 2021, in the copy of the Belgian science policy office. <a href=\"https://eo.belspo.be/en/news/ships-waiting-cross-suez-canal\">belspo.be</a>. We read the number for 27 March in a search result, because the original pages now lead somewhere else."
+  - "German Aerospace Center. <i>Congestion on the Suez Canal</i>, 26 March 2021. <a href=\"https://www.dlr.de/en/zki/latest/news/2021/congestion-on-the-suez-canal\">dlr.de</a>"
+  - "Counts of Leth Agencies, in <a href=\"https://www.freightwaves.com/news/scores-of-container-ships-waiting-to-transit-suez-canal\">FreightWaves</a>, <a href=\"https://www.supplychaindive.com/news/timeline-ever-given-evergreen-blocked-suez-canal-supply-chain/597660/\">Supply Chain Dive</a> and <a href=\"https://science.nasa.gov/earth/earth-observatory/traffic-jam-on-the-suez-canal-148114\">NASA Earth Observatory</a>"
+  - "European Space Agency on <a href=\"https://www.esa.int/Applications/Observing_the_Earth/Copernicus/Sentinel-2\">Sentinel-2</a> and <a href=\"https://www.esa.int/Applications/Observing_the_Earth/Copernicus/Sentinel-1/Introducing_Sentinel-1\">Sentinel-1</a>. The pictures contain modified <a href=\"https://browser.dataspace.copernicus.eu/\">Copernicus</a> Sentinel data 2021. We raised brightness and contrast."
+---
+
+import Gulf from '../../components/suez/Gulf.astro';
+import Measured from '../../components/suez/Measured.astro';
+import Ship from '../../components/suez/Ship.astro';
+import Views from '../../components/signals/Views.astro';
+import Table from '../../components/Table.astro';
+import d from '../../generated/suez.json';
+
+{/* The angles, the distances, the counts and the pictures come from python/suez.py. */}
+
+export const n = d.count;
+export const a = d.ship['24'];
+export const b = d.ship['29'];
+export const r = Math.round;
+
+At 07:31 on 29 March 2021 a news site reported that the giant ship in the Suez Canal [was afloat](https://www.dailymaverick.co.za/article/2021-03-29-giant-vessel-is-now-afloat-inchcape-says-suez-update/).
+She had been lying across it for six days.
+
+By late morning there were three versions. A shipping agent, Inchcape, said that she had been refloated. The canal authority said that she had been turned
+80 percent in the right direction, and that her stern was 102 metres from the shore, where it had been four. Her owner said that she had turned and was
+[not afloat](https://www.khaleejtimes.com/world/mena/as-it-happened-ever-given-ship-blocking-suez-canal-has-been-freed).
+
+At 10:41 a satellite went over. It does that every five days, and it doesn't read the news. The picture has been free ever since.
+
+<Ship>The Ever Given on 24 March 2021, the day after she ran aground. The air was hazy. The ship is 400 metres long, and one pixel of the original picture is 10 metres. Contains modified Copernicus Sentinel data 2021.</Ship>
+
+There was a second argument that week, about the queue. On 25 March there were 110 ships waiting, or 156, or more than 230.
+
+You are going to settle the first question and put some order into the second. You need the [Copernicus Browser](https://browser.dataspace.copernicus.eu/),
+which has a "Use anonymously" button for people who don't want an account, and an evening.
+
+## Two kinds of picture
+
+The European Union pays for two families of satellites that are useful here, and gives their pictures away.
+
+<Table head={['', 'Sentinel-2', 'Sentinel-1']} rows={[
+  ['What it is', 'A camera', 'A radar'],
+  ['It needs', 'Daylight and a clear sky', 'Neither. It lights the ground itself'],
+  ['Water looks', 'Blue, green or brown', 'Black when it is calm, grey in wind'],
+  ['A ship looks', 'Like a ship, if she is long enough', 'Like a bright spot, sometimes with a cross of light through it'],
+  ['Pictures from those days', '24 and 29 March', '21, 24, 25 and 27 March'],
+]} />
+
+Radar sends out a pulse and records what comes back. Calm water throws the pulse away from the satellite, and steel throws a lot of it straight back. For counting
+ships that is ideal. For telling one ship from another it is nearly useless.
+
+<Views columns={2} from="suez" bar="300 m" items={[
+  { name: 'seen-light', title: 'Sentinel-2', text: '24 March, 10:41 in Egypt', alt: 'The ship across the canal in colour, with rows of containers visible' },
+  { name: 'seen-radar', title: 'Sentinel-1', text: '25 March, 17:48 in Egypt', alt: 'The same place on radar. The ship is a thick white stroke across a black canal, with bright spots around her' },
+]}>The same ship seen by a camera and by a radar. Each picture is 1.5 kilometres wide. The bright spots near the bow on the right are other vessels and the banks. Contains modified Copernicus Sentinel data 2021.</Views>
+
+The pictures are stamped in UTC, and Egypt was two hours ahead. Write both times into your notes from the start.
+
+## Three statements
+
+Before you open the picture, write down what each statement would look like from above. It is much harder to be honest about this afterwards.
+
+<Table head={['Who', 'What they said', 'What the picture would show']} rows={[
+  ['Inchcape', 'She has been refloated', 'Water on every side of the ship, or no ship'],
+  ['The canal authority', 'Turned 80 percent in the right direction, stern 102 metres from the shore', 'A ship almost in line with the canal, and a wide strip of water behind her'],
+  ['The owner', 'She has turned and is not afloat', 'The stern has moved and the bow has not'],
+]} />
+
+The authority said this before 11:30, because in the same statement it announced that the work would go on at that time. So the satellite came over in the right hour.
+
+## Your assignment
+
+Write one page that a stranger can check. It answers two questions.
+
+1. Where was the ship at 10:41 on 29 March, and which of the three statements does the picture support? Measure her angle to the canal and the distance from her stern
+   to the western bank, on 24 March and on 29 March.
+2. How many ships were waiting at the southern end of the canal on 25 March? Count them on radar, and write next to the number what exactly you have counted.
+
+The ship lay at 30.0177 N, 32.5802 E, by the [accident report](https://gcaptain.com/wp-content/uploads/2023/07/Final-Investigation-Report-Ever-Given-23-March-2021.pdf).
+The queue is south of there, in the Gulf of Suez. Mark each claim as established, likely or unknown.
+
+Stop after three hours, wherever you are. If you are stuck for twenty minutes, open one hint.
+
+<div class="hints">
+<details><summary>First hint, on your ruler</summary><p>The report gives the length of the ship: 399.98 metres. Measure that before you measure anything else. The difference tells you how far to trust your other numbers.</p></details>
+<details><summary>Second hint, on things that are not ships</summary><p>Buoys and platforms are bright on radar too. They were there before the accident, so look for them on 21 March, and strike out whatever stands in the same place on every picture.</p></details>
+<details><summary>Third hint, on the word "waiting"</summary><p>Ships anchor off Suez every day of the year. Count them on 21 March as well.</p></details>
+</div>
+
+<div class="halt"><b>Stop here and write your page</b><p>Below are our measurements and our count.</p></div>
+
+## Where the ship was at 10:41
+
+We laid a rectangle of the ship's size over both pictures and turned it until its long sides matched hers. Then we measured from the rectangle.
+
+<Measured>The outline has the true size of the ship. The dashed line runs along the canal, and the thick one goes from the middle of the stern to the water's edge. Contains modified Copernicus Sentinel data 2021.</Measured>
+
+The stern had moved. Its middle was about {r(b.stern)} metres from the western bank, against {r(a.stern)} on 24 March. The bow was where it had been, at the eastern bank.
+
+<Table head={['', '24 March', '29 March']} num={[1, 2]} rows={[
+  ['Angle between the ship and the canal', `${r(a.angle)}°`, `${r(b.angle)}°`],
+  ['Middle of the stern to the western bank', `${r(a.stern)} m`, `${r(b.stern)} m`],
+  ['Nearest corner of the stern to the same bank', `${r(a.corner)} m`, `${r(b.corner)} m`],
+]} />
+
+Our distances are good to about 10 metres, which is one pixel, and the angles to about two degrees.
+
+**The 102 metres hold.** Measured from the middle of the stern, we get {r(b.stern)}.
+
+**The four metres we can't find.** On our picture the nearest corner is about {r(a.corner)} metres from the water's edge. The picture was taken a day after the accident, and the bank goes on
+under water, where a camera doesn't see it. Either could explain the difference.
+
+**The 80 percent we can't find either.** The angle went from {r(a.angle)} degrees to {r(b.angle)}, which is a little more than a third of the way. Four fifths of the way would have left
+about eight degrees, and nobody would mistake that for this picture. We don't know what the authority had measured.
+
+The accident report came out two years later. It says that the stern was refloated at 04:30 that morning and that the ship came free at 15:05. So at 10:41 Inchcape was right about
+one end of her, and the owner had described the whole ship.
+
+## How many ships were waiting
+
+We let a program look for spots on the water that are much brighter than the sea around them. It counts a spot if it covers at least 4,000 square metres, lies more than a kilometre
+off the coast and is north of 29.40 degrees.
+
+Then we took things out. Seven bright objects stood in the same place on all four pictures. Whatever they are, they were there before the accident. A very bright ship also leaves
+a thin streak of light, and sometimes a pale copy of herself some five kilometres away along the track of the satellite. These went too.
+
+Our first filter for the pale copies was too keen. On 25 March it threw out seven real ships, some of them among the largest in the picture. We noticed only because we looked at everything it
+had rejected, one spot at a time. A few small spots are still a matter of opinion, so read our numbers as good to within a handful.
+
+<Gulf>The head of the Gulf of Suez on radar. Every ring is a ship that we counted. The canal begins at the top. Contains modified Copernicus Sentinel data 2021.</Gulf>
+
+The count doesn't depend much on our choice of size. With spots half as large it is {d.threshold['20']['25']} for 25 March, and with spots more than twice as large it is {d.threshold['90']['25']}.
+
+Others counted that week too.
+
+<Table head={['Date', 'Others', 'Copernicus', 'Our count']} num={[2, 3]} rows={[
+  ['21 March', '', '', `${n['21']}`],
+  ['24 March', 'Leth Agencies, a shipping agent: 30', '78', `${n['24']}`],
+  ['25 March', '', '110', `${n['25']}`],
+  ['27 March', 'German Aerospace Center: over 160', '140', `${n['27']}`],
+  ['28 March', 'Leth Agencies: 171', '', ''],
+]} />
+
+We are above Copernicus by {n['24'] - 78}, {n['25'] - 110} and {n['27'] - 140}. A gap that stays the same for three days looks like two people who drew their line in different places. We
+included the ships off Ain Sokhna on the western shore and those near the port, and Copernicus doesn't say where its line runs. The growth is the same: {n['27'] - n['24']} ships
+in three days by our count, 62 by theirs.
+
+The agent's 30 is harder to place. The article that quotes it doesn't say which ships were counted. A radar sees everything that floats, and an agent may count only those that have asked for a passage.
+
+Now the numbers from the beginning. The 110 are the ships south of the canal. The [156](https://www.supplychaindive.com/news/timeline-ever-given-evergreen-blocked-suez-canal-supply-chain/597660/) are
+an agent's total for both ends and the lake in the middle. The 230 come from Lloyd's List, quoted in the accident report, which doesn't say what they include. All of them were printed as ships that were waiting.
+
+And on 21 March, an ordinary Sunday, there were already {n['21']} ships in the same water. So of the {n['25']} on 25 March, about {n['25'] - n['21']} are there because of the accident. One Sunday is a thin
+basis for "ordinary", and the report should say so.
+
+## The page we would hand in
+
+> **The Ever Given on the morning of 29 March 2021, and the queue south of Suez**
+>
+> At 10:41 local time her stern was well clear of the western bank, and her bow was still at the eastern one. The statement of her owner fits the picture best.
+>
+> **Established.** The angle between ship and canal fell from {r(a.angle)} to {r(b.angle)} degrees between 24 and 29 March, give or take two. The middle of the stern was {r(b.stern)} metres from the western bank, give or take ten, which agrees with the 102 metres of the canal authority. On 25 March there were {n['25']} ships of some size in the Gulf of Suez north of 29.40 degrees, more than a kilometre off the coast.
+>
+> **Likely.** She was still aground at the bow. The picture shows the bow at the bank and can't show the bottom, but the accident report has her free only at 15:05. About {n['25'] - n['21']} of the ships in the gulf were there because the canal was closed. This rests on one earlier picture.
+>
+> **Unknown.** What the authority meant by 80 percent. Which of the ships were going to use the canal. Their names.
+>
+> **What would change our mind.** A sharper picture from the same hour with water between the bow and the bank.
+
+## Mark your page
+
+There is no official scale for this one, so here is ours. It has 100 points, and a claim without evidence gets none.
+
+<Table head={['Points', 'For what']} rows={[
+  ['20', 'You measured the length of the ship first and got between 380 and 420 metres'],
+  ['30', 'Your angles are within five degrees of ours and your distances within 20 metres'],
+  ['20', 'You say of each statement which part the picture supports and which it doesn’t'],
+  ['20', 'Your count for 25 March comes with a border, a smallest size and a date to compare with. If your border is ours, it lies between 115 and 145'],
+  ['10', 'You say what a satellite can’t tell you'],
+]} />
+
+Then give the page to somebody who hasn't seen the pictures. They should be able to repeat your count without asking you anything.
+
+## A second assignment, thirty minutes
+
+When the ship came free, she didn't go far. The canal authority wanted money for the blocked week, and she was held in the Great Bitter Lake, halfway along the canal, for
+[more than three months](https://www.pbs.org/newshour/world/suez-canal-releases-hulking-ever-given-vessel-after-settlement-deal).
+
+Find her there on the Sentinel-2 picture of 3 April 2021. Prove in one sentence that it is her. Then find the last picture that shows her in the lake, and the first one that doesn't.
+
+<div class="hints">
+<details>
+<summary>Our answer, for when you have yours</summary>
+
+She lay near 30.36 N, 32.38 E. No other ship in the lake on 3 April is as long, and the white blocks of containers are divided as they were in the canal.
+
+The last picture with her is from 7 July at 10:41. She was released that day and seen sailing north. On the next one, of 12 July, the place is empty.
+
+<Views from="suez" bar="400 m" items={[
+  { name: 'lake-0403', title: '3 April 2021', alt: 'The long white ship at anchor in dark green water' },
+  { name: 'lake-0707', title: '7 July 2021', alt: 'The same ship at anchor, turned, with streaks on the water around her' },
+  { name: 'lake-0712', title: '12 July 2021', alt: 'The same place without the ship' },
+]}>Two kilometres of the Great Bitter Lake. Contains modified Copernicus Sentinel data 2021.</Views>
+
+</details>
+</div>
