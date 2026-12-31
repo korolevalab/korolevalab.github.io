@@ -179,10 +179,18 @@ def sundial():
     return disc(-300, -270, 100, WHITE) + disc(-300, -270, 70, VIOLET) + pad + shadow + mast
 
 
+def peaks():
+    """Rows of mountains, and the skyline that finds the place."""
+    sky = "M-900 -20 L-640 -120 L-430 -30 L-170 -330 L40 -110 L210 -230 L420 -10 L640 -140 L900 -30"
+    back = path(sky + " V700 H-900 Z", MID)
+    front = path("M-900 190 C-620 40 -420 60 -200 150 C40 250 260 60 480 90 C680 120 780 180 900 170 V700 H-900 Z", VIOLET)
+    return disc(290, -300, 84, WHITE) + back + path(sky, stroke=WHITE, width=26) + front + path("M-900 330 C-500 270 -100 300 200 350 C480 390 700 350 900 330 V700 H-900 Z", INK) + disc(-170, -330, 46, WHITE) + disc(-170, -330, 30, VIOLET)
+
+
 POSTS = {"apex-topstep-trailing-drawdown": drawdown, "atr-stop-loss-multiplier": atr, "beneficial-ownership-register-by-country": doors,
          "best-time-to-trade-nq-es-futures": hours, "deflated-sharpe-ratio": sharpe, "does-rsi-work-5-minute-chart": rsi,
          "how-to-check-if-a-company-is-legit-in-uae": uae, "how-to-find-out-who-owns-a-company": owner,
-         "how-to-use-gotha": proof, "how-to-use-luft": cone, "is-tradingview-backtest-accurate": coin, "maltego-alternatives": tools, "strange-aircraft-on-flightradar24": platform, "check-news-with-satellite-images": canal, "how-to-find-where-a-photo-was-taken": lines, "how-to-find-when-a-photo-was-taken": sundial}
+         "how-to-use-gotha": proof, "how-to-use-luft": cone, "is-tradingview-backtest-accurate": coin, "maltego-alternatives": tools, "strange-aircraft-on-flightradar24": platform, "check-news-with-satellite-images": canal, "how-to-find-where-a-photo-was-taken": lines, "how-to-find-when-a-photo-was-taken": sundial, "how-to-identify-mountains-in-a-photo": peaks}
 
 
 async def main(only=()):

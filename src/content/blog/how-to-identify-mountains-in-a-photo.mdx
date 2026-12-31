@@ -1,0 +1,217 @@
+---
+title: "How to identify the mountains in a photo"
+search: "How to identify mountains in a photo"
+summary: "A photo called Scotland-24, a list of 1,198 viewpoints and one skyline that fits. An OSINT exercise that goes from a row of mountains to a car park."
+topic: "OSINT"
+date: "2026-12-31"
+sources:
+  - "The photos. Martin de Lusenet, <a href=\"https://creativecommons.org/licenses/by/2.0/\">CC BY 2.0</a>, Wikimedia Commons: <a href=\"https://commons.wikimedia.org/wiki/File:Scotland-24_(14950971262).jpg\">Scotland-24</a>, <a href=\"https://commons.wikimedia.org/wiki/File:Scotland-5_(8033862063).jpg\">Scotland-5</a>, <a href=\"https://commons.wikimedia.org/wiki/File:Scotland-25_(14776570337).jpg\">Scotland-25</a> and, for the hour and the place only, <a href=\"https://commons.wikimedia.org/wiki/File:Scotland-19_(8123093549).jpg\">Scotland-19</a>. We made them smaller, cut pieces out and drew lines on them."
+  - "DIVER OSINT CTF 2025, the task <a href=\"https://github.com/diver-osint-ctf/writeups/tree/main/diver2025/geo/convenience\">convenience</a> with its solution, in Japanese and English"
+  - "Viewpoints, summits, islands and streams from <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>, as they were on 31 December 2026. © OpenStreetMap contributors, ODbL."
+  - "Heights from the Copernicus DEM, © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under Copernicus by the European Union and ESA. Skye from above contains modified Copernicus Sentinel data 2019. Scotland is from NASA's Blue Marble."
+  - "Wikipedia on the <a href=\"https://en.wikipedia.org/wiki/Canon_EOS_450D\">Canon EOS 450D</a>, <a href=\"https://en.wikipedia.org/wiki/Glamaig\">Glamaig</a>, the <a href=\"https://en.wikipedia.org/wiki/Bealach_na_B%C3%A0\">Bealach na Bà</a> and <a href=\"https://en.wikipedia.org/wiki/Beinn_Alligin\">Beinn Alligin</a>"
+---
+
+import Ridges from '../../components/ridge/Ridges.astro';
+import Shot from '../../components/place/Shot.astro';
+import Answer from '../../components/ridge/Answer.astro';
+import Views from '../../components/signals/Views.astro';
+import Table from '../../components/Table.astro';
+import large from '../../assets/ridge/large.webp';
+import d from '../../generated/ridge.json';
+
+{/* The ridges, the viewpoints, the misses and the pictures come from python/ridge.py. */}
+
+export const s = d.spot;
+export const n = (v) => v.toLocaleString('en-GB');
+export const crowlin = d.ends['Crowlin Islands'].map(([x]) => Math.abs(x));
+export const names = ['Bealach na Bà', 'Old Man of Storr, Skye', 'Storr Lookout Point, Skye', 'View Point, below the Storr', 'No name, on the road to the Bealach na Bà', 'No name, on the Solway Firth'];
+
+On 31 December 2026 Wikimedia Commons had a shelf called [Unidentified mountains of Scotland](https://commons.wikimedia.org/wiki/Category:Unidentified_mountains_of_Scotland), with 17 photos on it. This is one of them.
+
+<Shot name="photo" from="ridge" first alt="Dark rocky ground, a wide strip of sea with two tiny islands, a long low island and behind it rows of blue mountains under clouds. The last one on the right is a round cone.">Photo: Martin de Lusenet, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), made smaller. The original page is linked at the very end.</Shot>
+
+Its author called it Scotland-24 and gave it the tags "blue", "mountains" and "scotland". All three are correct.
+
+You are going to name the mountains, and then find the spot where the camera stood. You need a map, [Overpass Turbo](https://overpass-turbo.eu/), [PeakFinder](https://www.peakfinder.com/), which draws the mountains you would see from any point on Earth, and an evening.
+
+## Ask for a list
+
+You could look at pictures of Scottish mountains until one of them seems familiar. It may even work. But when it does you have one candidate and no idea how many others would have looked just as good.
+
+People who win competitions often go the other way. They ask a map for every place that is possible, and then they strike places out.
+
+In 2025 the teams at DIVER, a Japanese OSINT competition, had to find a park in the prefecture of Aomori. It has a convenience store and a supermarket within about 100 metres, and it is the southernmost one of its kind. Nobody can walk through a whole prefecture in 24 hours. You can ask OpenStreetMap, though. The [official solution](https://github.com/diver-osint-ctf/writeups/tree/main/diver2025/geo/convenience) uses [Bellingcat's search](https://osm-search.bellingcat.com/), where you tick the three things, set the distance and get about four places. Of 668 teams, 63 solved it.
+
+Mountains are good for this kind of work, because the height of the ground is known almost everywhere and is free to use. A computer can stand on any point of the map and draw the horizon. What you compare is the line where the mountains end and the sky begins.
+
+<Table head={['What you see', 'What it gives you', 'How it can fool you']} rows={[
+  ['The far skyline', 'The region, and the direction in which the camera looked', 'It hardly changes when you walk a few hundred metres'],
+  ['A near hill or island in front of a far one', 'The spot. Take a step to the side and the near one slides along the far one', 'You have to know which hill it is'],
+  ['A flat top', 'Nothing for now. It may be a ridge or the lower edge of a cloud', 'Both look the same from thirty kilometres away'],
+  ['Water', 'Everything that can’t be seen across water is out', 'A long lake looks like the sea'],
+  ['The lens, if the file names it', 'How many degrees the photo is wide', 'Somebody may have cut the edges off'],
+]} />
+
+## What you have
+
+Measure in <a href={large.src}>the photo in a larger size</a>. The file on Commons still knows the camera, a Canon EOS 450D with the lens at 80 millimetres, and the time, 18 September 2012 at 13:55. It has no coordinates.
+
+## Your assignment
+
+Write one page that a stranger can check.
+
+1. Which mountains are these? Name three, with their heights.
+2. Where could the photo have been taken? Make a list, and say where it comes from and how long it is.
+3. Strike places out until one is left. Give the reason for every round.
+4. Where was the camera, and how far off could you be?
+5. Check your answer with something that isn't a mountain.
+
+Mark each claim as established, likely or unknown. Leave the photographer's other pictures for the fifth question.
+
+Stop after three hours, wherever you are. If you are stuck for twenty minutes, open one hint.
+
+<div class="hints">
+<details><summary>First hint, on the lens</summary><p>The sensor of this camera is 22.2 millimetres wide, and the lens was at 80. That makes a picture 16 degrees wide, and this one has lost a little at the edges. Set the view in PeakFinder to about {Math.round(d.wide)} degrees, or everything will look too small.</p></details>
+<details>
+<summary>Second hint, on the list</summary>
+
+People take photos where there is a place to stop the car. OpenStreetMap has a mark for viewpoints, and Overpass Turbo gives you all of them in Scotland:
+
+```
+area["ISO3166-2"="GB-SCT"]->.s;
+nwr["tourism"="viewpoint"](area.s);
+out center;
+```
+
+</details>
+<details><summary>Third hint, on the height</summary><p>You look down on the long island and on the small one at the lower left. So the camera stood high. Of the viewpoints on the list, {d.high} are more than 400 metres above the sea.</p></details>
+<details><summary>Fourth hint, on the round mountain</summary><p>The cone on the right is on the Isle of Skye. It is 775 metres high, it is called Glamaig, and there is a pub at the foot of it from which people race to the top.</p></details>
+</div>
+
+<div class="halt"><b>Stop here and write your page</b><p>Below are the mountains and the car park.</p></div>
+
+## All of Scotland, and why that went wrong
+
+We began with too much confidence. We told a program to stand on every piece of land from the Solway Firth to Shetland, one point every 500 metres, and to look all round from each. That is {n(d.land.points)} points, and a part of them is in England and Ireland, because the maps come in rectangles.
+
+From each point it laid the skyline of the photo over the calculated one and measured how far apart they were. Then we looked at the best places, and they were nonsense. The best one was near Annan, in the far south, and looked over the Solway Firth at England.
+
+The right place was in there too. The nearest point of our grid came {n(d.land.rank)}th.
+
+The grid was too coarse. Our nearest point was {n(d.land.away)} metres from the camera, and {d.degree} pixels of this photo are one degree. When you move by a few hundred metres, mountains at 29 kilometres and mountains at 39 shift against each other by dozens of pixels, and the right place looks as wrong as all the others.
+
+Something else had misled us before that. The camera was tilted by {s.tilt} degrees, which nobody notices in a photo of clouds. On this one it lifts one end of the skyline by about eighty pixels. If your line fits on the left and floats above the mountains on the right, turn the photo a little.
+
+## 1,198 viewpoints
+
+By then we suspected that this was Skye, seen from the mainland. We didn't tell the program. We thought about people instead. Most of them take a photo like this next to a parked car. OpenStreetMap knew {n(d.viewpoints)} viewpoints in Scotland on 31 December 2026.
+
+<Views from="ridge" items={[
+  { name: 'map-all', title: `${n(d.viewpoints)} viewpoints`, text: 'Everything on the list', alt: 'Scotland from space with hundreds of dots, most of them between Glasgow and Edinburgh and in the west' },
+  { name: 'map-sea', title: `${n(d.sea)} with water in front`, text: 'Over the whole width of the photo', alt: 'The same map with the dots left along the coasts' },
+  { name: 'map-one', title: 'One that fits', text: 'The Bealach na Bà', alt: 'The same map with a single dot on the west coast, opposite Skye' },
+]}>Shetland is outside the picture but on the list. Viewpoints: © OpenStreetMap contributors. Background: NASA Blue Marble.</Views>
+
+The first round was about water. It fills the photo from edge to edge, so in some direction the sea has to fill 15 degrees of the view. That left {n(d.sea)}.
+
+The second was about the skyline. We marked it by hand at 49 points and only where we could see it. In the middle the summits are in the cloud. The flat top on the left looked like a cloud too, so we left both out. A gap costs you little. A point on the edge of a cloud can cost you the answer.
+
+Then we let the program move up to a hundred metres around every viewpoint, turn the camera and tilt it.
+
+<Table head={['The six best', 'First run, pixels off', 'Finer heights, pixels off']} num={[1, 2]} rows={d.table.map((t, i) => [names[i], t.rough.toFixed(1), t.fine.toFixed(1)])} />
+
+After the first run the winner was {d.table[0].rough} pixels off and the second {d.table[1].rough}. We wouldn't sign that. For the first run we had used heights every 90 metres, so we repeated the six best with heights every 30. Now the first is off by {d.table[0].fine} pixels, in a photo {n(4075)} pixels wide. The next best is {d.table[4].fine} off, and it is another stop on the same road.
+
+The Bealach na Bà is a pass on the Applecross peninsula. The name is pronounced roughly "byalach na bah", and the road goes up from the sea to more than 600 metres.
+
+## Which mountains they are
+
+Once you know the spot you can draw every ridge that ought to be visible from there. The white line is the horizon, and the violet ones are ridges in front of it.
+
+<Ridges>The mountains in two halves with the calculated ridges, and the same six summits from above. Photo: Martin de Lusenet, CC BY 2.0. Heights: Copernicus DEM. Skye from space contains modified Copernicus Sentinel data 2019.</Ridges>
+
+<Table head={['', 'Summit', 'Metres', 'Kilometres away']} num={[2, 3]} rows={d.peaks.map((p, i) => [String(i + 1), p.name === 'Sgùrr Mhàiri' ? 'Sgùrr Mhàiri, the top of Glamaig' : p.name, p.high, String(Math.round(p.km))])} />
+
+We had fitted only the skyline, at both ends. All the violet lines are a present. They fall on ridges that the program had never been told about, and the horizon in the middle runs through the clouds, where the highest of the Cuillin are.
+
+We were wrong about the flat top on the left. The calculated horizon is just as flat there and lies within a few pixels of it. It is a mountain, Sgùrr nan Eag, 924 metres high.
+
+## Where exactly
+
+A skyline 30 kilometres away is generous. From the viewpoint it fits best, but spots nearly {n(Math.round(s.first / 100) * 100)} metres away fit almost as well.
+
+So we took the nearest things in the photo that have a sharp end, the long island and the small one at the lower left. These are Scalpay and the Crowlin Islands. If the camera had stood right on the pin, the end of the Crowlin Islands would be {crowlin[0]} pixels away from where it is. {s.pin} metres further to the south-east it is {crowlin[1]}, and
+the skyline is still off by only {s.miss.toFixed(1)}.
+
+That puts the camera at {s.lat.toFixed(4)} N, {Math.abs(s.lon).toFixed(4)} W, about twenty metres from the road and fifty from the car park. How sure is that? Spots up to {s.then} metres away are still tolerable.
+
+## A way without mountains
+
+Now you may look at the photographer's other pictures. Commons has more than twenty from this trip, and the camera wrote the time into each of them.
+
+<Table head={['18 September 2012', 'Photo', 'Place, as Commons has it']} rows={[
+  ['12:11', 'Scotland-19', 'Lochcarron'],
+  ['13:55', 'Scotland-24', 'Unidentified'],
+  ['16:50', 'Scotland-5', 'Applecross'],
+]} />
+
+The pass lies between Lochcarron and Applecross. There is a longer way round by the coast, so this isn't proof, but an hour and three quarters after Lochcarron the top of the pass is a good place to be.
+
+The picture from Applecross is worth a look. It was taken at the shore.
+
+<Shot name="shore" from="ridge" alt="Dark sea under heavy clouds. Behind it, pale in the rain, stand the same mountains with the round cone on the right.">The same cone three hours later, from sea level. Photo: Martin de Lusenet, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), made smaller.</Shot>
+
+If you had found this one first, you would have had the region in a minute. We asked you to leave it for the end because most photos you'll have to place don't come with an album.
+
+## The page we would hand in
+
+> **Scotland-24**
+>
+> The photo shows the Isle of Skye from the Bealach na Bà, the pass above Applecross. The camera stood close to the car park, at about {s.lat.toFixed(4)} N, {Math.abs(s.lon).toFixed(4)} W, and looked towards {s.way} degrees.
+>
+> **Established.** The mountains are the Red Hills and the Cuillin of Skye, and the cone on the right is Glamaig. The calculated skyline is off by about {Math.round(s.miss)} pixels in {n(4075)}, and the ridges in front of it fit without having been used.
+>
+> **Likely.** The spot, to within {n(Math.round(s.then / 50) * 50)} metres. The skyline allows more, the two islands don't. The photographer was in Lochcarron before and in Applecross after, and the pass is on the way.
+>
+> **Unknown.** Whether the clock of the camera was right. It matters only for the order of the pictures.
+>
+> **What would change our mind.** A place that isn't marked as a viewpoint and fits equally well. We have searched the rest of Scotland only in steps of 500 metres, and that was too coarse to find even the right one.
+
+## Mark your page
+
+This scale is ours, there is no official one. It has 100 points.
+
+<Table head={['Points', 'For what']} rows={[
+  ['20', 'You have Glamaig and two more names'],
+  ['20', 'There is a list, and you say where it comes from and what may be missing from it'],
+  ['15', 'Every round of striking out has a reason'],
+  ['25', 'Your spot is within 200 metres of the car park. Anywhere on the road over the pass gets ten'],
+  ['10', 'You checked it with something that isn’t a mountain'],
+  ['10', 'Established, likely and unknown are kept apart'],
+]} />
+
+Then try it with a photo of your own that has mountains in it. Your phone probably wrote the place into the file. Give the picture to a friend without the data and see how close they get.
+
+## A second assignment, thirty minutes
+
+This is Scotland-25. On 31 December 2026 it was among the unidentified ones too.
+
+<Shot name="second" from="ridge" alt="A meadow in evening light with a stream, a small footbridge and a tree full of red berries. Behind a wooded slope there is water, and beyond it three brown mountains.">Photo: Martin de Lusenet, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), made smaller. The lens was at 25 millimetres, so it is 48 degrees wide.</Shot>
+
+It was taken on the same day at 18:30, an hour and forty minutes after the one in Applecross. Which mountains are these, and in which village is the footbridge?
+
+<div class="hints">
+<details>
+<summary>Our answer, for when you have yours</summary>
+
+The two high ones are Beinn Alligin, on the other side of Loch Torridon. The one with its head in the cloud is Sgùrr Mòr, {d.second.peaks[1].high} metres, and the broad one next to it is Tom na Gruagaich, {d.second.peaks[2].high} metres. The low one on the left is An Ruadh-mheallan.
+
+<Answer>Photo: Martin de Lusenet, CC BY 2.0, cut. Heights: Copernicus DEM.</Answer>
+
+This time the list was easy to make. The water in the photo is close, so the camera was near the shore, and after Applecross the road follows the coast to the north. We took every point on the peninsula lower than 80 metres, one every hundred metres. There were {n(d.second.points)}, and the best were all together at Arinacrinachd, a hamlet on the south side of the loch.
+
+The skyline alone left a strip of about two hundred metres. A stream runs through it, the {d.second.stream}, and satellite pictures show a small footbridge across it at {(57.5590).toFixed(4)} N, {(5.7708).toFixed(4)} W. The photographer stood in the meadow about thirty metres west of it. The map doesn't have the bridge, by the way. We looked there first.
+
+</details>
+</div>

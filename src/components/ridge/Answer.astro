@@ -1,0 +1,13 @@
+---
+/** The mountains of the second photo with the calculated ridges and the names of three summits. The numbers come from python/ridge.py. */
+import { Picture } from 'astro:assets';
+import ridge from '../../assets/ridge/second-ridge.webp';
+import d from '../../generated/ridge.json';
+---
+<figure class="houses">
+  <div>
+    <Picture src={ridge} alt="Three mountains beyond the water with thin lines along their ridges" formats={['avif']} fallbackFormat="webp" widths={[480, 760, 1140, 1520]} sizes="(max-width: 1000px) calc(100vw - 40px), 760px" quality={78} loading="lazy" />
+    {d.second.peaks.map((p, i) => <span class="no" style={`left:${p.at[0]}%;top:${p.at[1] - 11}%`}>{i + 1}</span>)}
+  </div>
+  <figcaption>{d.second.peaks.map((p, i) => `${i + 1}. ${p.name}, ${p.high} m`).join('. ')}. <slot /></figcaption>
+</figure>
