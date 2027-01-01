@@ -5,9 +5,10 @@
   const input = document.getElementById("jump-query");
   const list = document.getElementById("jump-results");
   const empty = document.getElementById("jump-empty");
-  // The last row checks the words themselves in open sources.
-  const quick = list.querySelector("[data-quick]");
-  const pages = [...list.children].filter(item => item !== quick);
+  // The last rows take the words themselves: to what is stored here, and to open sources.
+  const wide = [...list.querySelectorAll("[data-words]")];
+  const pages = [...list.children].filter(item => !wide.includes(item));
+  const CASES = 5;
   const mac = /Mac|iPhone|iPad/.test(navigator.platform);
   document.querySelector("[data-jump-key]").textContent = mac ? "⌘K" : "Ctrl K";
   let timer = null;
@@ -50,11 +51,20 @@
   }
 
   function show(records, query) {
-    for (const page of pages) page.hidden = !page.textContent.toLowerCase().includes(query.toLowerCase());
-    quick.hidden = query.length < 3;
-    quick.querySelector("input").value = query;
-    quick.querySelector("strong > span").textContent = query;
-    list.replaceChildren(...records.map(record), ...pages, quick);
+    // Cases come up by their name, a few at most; the pages of the menu are there from the start.
+    const words = query.toLowerCase();
+    let cases = 0;
+    for (const page of pages) {
+      const named = "named" in page.dataset;
+      const fits = (named ? page.querySelector("strong") : page).textContent.toLowerCase().includes(words);
+      page.hidden = !fits || named && (words.length < 2 || ++cases > CASES);
+    }
+    for (const row of wide) {
+      row.hidden = query.length < (row.dataset.words === "find" ? 2 : 3);
+      row.querySelector("input").value = query;
+      row.querySelector("strong > span").textContent = query;
+    }
+    list.replaceChildren(...records.map(record), ...pages, ...wide);
     empty.hidden = shown().length > 0;
     choose(shown()[0]);
     waiting = false;

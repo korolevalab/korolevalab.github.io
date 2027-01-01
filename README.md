@@ -87,7 +87,7 @@ A person who opens an English address from outside is led to the language of the
 | Results of the tested setups | `src/data/setups.json`, written by `python/setups.py` from a checkout of Luft |
 | Dates for 2027 | `src/data/schedules.json`; `asOf` is the day they were last compared with the official pages |
 | Prices and forecasts of the demo on `/luft/` | `src/data/luft-demo.json`, written by `python/luft_demo.py` from a checkout of Luft |
-| The copy of Gotha in `/gotha/demo/` | `public/gotha/demo`, written by `python/gotha_demo.py` from a running Gotha that holds invented records only |
+| The copy of Gotha in `/gotha/demo/` | `public/gotha/demo`, written by `python/gotha_demo.py` from a running Gotha that holds invented records only, with the world from the satellite in tiles (Sentinel-2 cloudless 2016 by EOX, CC BY 4.0, needs its credit line on the map) |
 | The bar, the messages and the search in that copy | `python/gotha_demo_files` |
 | Pictures of the case and of the account on `/gotha/` and of the network on the home page | `src/assets/tour`, `src/data/tour.json` and `src/assets/home/gotha.webp`, written by `python/gotha_tour.py` from the same Gotha |
 | Pictures of the villa, the jet, the yacht, the money, the accounts, the photo and the world map on `/gotha/` | `src/assets/tour`, written by `python/gotha_finds.py` with the menu and the maps of a running Gotha; the maps are real, and their sources stay named on the pictures |

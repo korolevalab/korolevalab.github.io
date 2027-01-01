@@ -18,6 +18,7 @@
       return found ? json(found) : new Response("{}", {status: 404});
     }
     if (url.pathname === "/links/count") return json(known.links);
+    if (options?.method === "POST") return new Response("", {status: 404}); // what somebody types stays on the page
     return ask(base + url.pathname, options);
   };
 
@@ -31,12 +32,12 @@
   }
   // What a button of the program would start, and a finished example of it.
   const answers = [
-    [/\/investigate$|\/research$/, "Gotha would now ask every source it has.", "investigations/20/", "See a finished one"],
+    [/\/investigate$|\/check$|\/research$/, "Gotha would now ask every source it has.", "investigations/20/", "See a finished one"],
     [/^\/research/, "Gotha would now search the web and the registries.", "review/search-1/", "See a finished search"],
     [/^\/lookups/, "Gotha would now ask the open sources.", "lookups/19/", "See a finished check"],
     [/\/reports(\/checks|\/new)?$/, "Gotha would now make the checks and write the report.", "reports/8/", "See a finished report"],
-    [/\/security$/, "Gotha would now read the public records of the domain.", "entities/2/security/", "See a finished check"],
-    [/\/save$/, "In the program, this goes into your records now."],
+    [/^\/find/, "Gotha would now look for these words in notes, pages and reports."],
+    [/\/save$|^\/questions/, "In the program, this goes into your records now."],
     [/^\/updates|^\/links/, "In the program, this is remembered."],
   ];
   document.addEventListener("submit", event => {
@@ -61,6 +62,7 @@
     const link = event.target.closest("a[href]");
     if (!link || link.closest(".demo-bar")) return;
     const address = link.getAttribute("href");
+    if (link.closest(".ground-credit")) return; // whose map it is
     if (/^https?:/.test(address)) { event.preventDefault(); say("Sources do not open in the demo."); return; }
     if (/^(mailto|tel):/.test(address)) { event.preventDefault(); say("Contacts do not open in the demo."); return; }
     if (!address.startsWith("/") || address.startsWith("/gotha/")) return;

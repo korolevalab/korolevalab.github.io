@@ -5,8 +5,8 @@
     for (const goal of goals) goal.checked = goal.value === button.dataset.research;
   }));
 
-  // A list of accounts closes like any menu: with a click elsewhere or Escape.
-  const lists = [...document.querySelectorAll(".contact-more")];
+  // The menus and the lists of accounts close with a click elsewhere or Escape.
+  const lists = [...document.querySelectorAll(".contact-more, main details.menu")];
   document.addEventListener("click", event => {
     for (const list of lists) if (!list.contains(event.target)) list.open = false;
   });

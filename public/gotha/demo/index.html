@@ -6,42 +6,64 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gotha</title>
-  <link rel="icon" href="/gotha/demo/static/img/icon-48.png?v=97171b5c5511" sizes="48x48" type="image/png">
-  <link rel="icon" href="/gotha/demo/static/img/logo.svg?v=403898fdea06" sizes="any" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/gotha/demo/static/img/icon-180.png?v=12acb6f05aac">
-  <link rel="stylesheet" href="/gotha/demo/static/css/gotha.css?v=e7aa77830d8d">
-  <script src="/gotha/demo/static/js/jump.js?v=60a94278138e" defer></script>
+  <link rel="icon" href="/gotha/demo/static/img/icon-48.png?v=3b24d7500d18" sizes="48x48" type="image/png">
+  <link rel="icon" href="/gotha/demo/static/img/favicon.svg?v=9ea719e5c27b" sizes="any" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/gotha/demo/static/img/icon-180.png?v=12334ab40a47">
+  <link rel="stylesheet" href="/gotha/demo/static/css/gotha.css?v=4674594aa684">
+  <link rel="stylesheet" href="/gotha/demo/static/css/simple.css?v=09a55e3da887">
+  <script src="/gotha/demo/static/js/jump.js?v=cb7e5b44e3a1" defer></script>
   <script src="/gotha/demo/static/js/pictures.js?v=bf283b60bcf4" defer></script>
-  <script src="/gotha/demo/static/js/search-box.js?v=fcbdf8f6cb68" defer></script><script src="/gotha/demo/static/js/live.js?v=e3ab2760d55a" defer></script><script src="/gotha/demo/static/js/links.js?v=f610e0f51e07" defer></script>
+  <script src="/gotha/demo/static/js/once.js?v=6ef2354d9137" defer></script>
+  <script src="/gotha/demo/static/js/notify.js?v=4b14b16dc555" defer></script>
+  
+  
+  <script src="/gotha/demo/static/js/search-box.js?v=18601b2f63a9" defer></script><script src="/gotha/demo/static/js/home.js?v=b3daabd7ba99" defer></script><script src="/gotha/demo/static/js/lists.js?v=f7e507897f8f" defer></script><script src="/gotha/demo/static/js/live.js?v=3747cd5ee096" defer></script><script src="/gotha/demo/static/js/links.js?v=f610e0f51e07" defer></script>
   <link rel="stylesheet" href="/gotha/demo/demo.css">
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to the page</a>
 <aside class="sidebar">
-  <a class="brand" href="/gotha/demo/"><img src="/gotha/demo/static/img/logo.svg?v=403898fdea06" alt="" width="28" height="28">Gotha</a>
+  <a class="brand" href="/gotha/demo/"><img src="/gotha/demo/static/img/logo-word.svg?v=e74eacccae4d" alt="Gotha" width="127" height="42"></a>
   <button type="button" class="jump-button" data-jump aria-keyshortcuts="Meta+K Control+K"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Go to…</span><kbd data-jump-key>Ctrl K</kbd></button>
   <nav class="menu" aria-label="Main">
-    <a href="/gotha/demo/" class="active" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="/gotha/demo/research/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Search</span></a><a href="/gotha/demo/review/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13l3-8h10l3 8v6H4zM4 13h5l1 2.5h4l1-2.5h5"/></svg><span>Review</span><span class="menu-count" aria-label="3 to review">3</span></a><a href="/gotha/demo/people/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 20c0-3.6 2.7-5.5 6-5.5s6 1.9 6 5.5M16 5.5a3.5 3.5 0 010 6M18 15c2 .7 3 2.4 3 5"/></svg><span>Records</span></a><a href="/gotha/demo/reports/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6zM9 12h6M9 16h6"/></svg><span>Reports</span></a>
+    <a href="/gotha/demo/" class="active" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="/gotha/demo/people/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 20c0-3.6 2.7-5.5 6-5.5s6 1.9 6 5.5M16 5.5a3.5 3.5 0 010 6M18 15c2 .7 3 2.4 3 5"/></svg><span>People</span></a><a href="/gotha/demo/organizations/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 21V4h9v17M14 9h5v12M3 21h18M8 8h3M8 12h3M8 16h3M16.5 13h.1M16.5 17h.1"/></svg><span>Companies</span></a><a data-off><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-6h4v6"/></svg><span>Property</span></a><a data-off data-wide><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10.5 13.5L3 10l1.5-1.5 7 .5L16 4.5c1-1 3.5-1.5 4-1s0 3-1 4L14.5 12l.5 7-1.5 1.5-3.5-7zM10.5 13.5l-4 4M4 16.5l3.5 3.5"/></svg><span>Jets &amp; yachts</span></a><a href="/gotha/demo/graph/" data-wide><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="6" r="2.5"/><circle cx="5.5" cy="17" r="2.5"/><circle cx="18.5" cy="17" r="2.5"/><path d="M10.7 8.2L6.8 14.8M13.3 8.2l3.9 6.600M8 17h8"/></svg><span>Network</span></a><a data-off data-wide><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8h3.5L9 5.5h6L16.5 8H20v11H4z"/><circle cx="12" cy="13" r="3.3"/></svg><span>Check a photo</span></a><a href="/gotha/demo/questions/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11h-9l-4.5 4v-4H4z"/><path d="M10 9a2 2 0 113 1.7c-.7.4-1 .7-1 1.500M12 13.9v.1"/></svg><span>Questions</span><span class="menu-count" aria-label="3 to review">3</span></a><a href="/gotha/demo/tools/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><path d="M16.8 13.5v6.500M13.5 16.8h6.5"/></svg><span>More tools</span></a>
   </nav>
   <nav class="menu service" aria-label="Service">
     <a data-off><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg><span>Activity</span></a><a href="/gotha/sources/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Sources</span></a>
   </nav>
+  
 </aside>
 <main id="content">
 
-<p class="home-brand"><img src="/gotha/demo/static/img/logo.svg?v=403898fdea06" alt="" width="32" height="32">Gotha</p>
-<h1 class="home-title">Who are you looking for?</h1>
 
 
-<form class="ask" method="post" action="/research" enctype="multipart/form-data">
+<p class="home-brand"><img src="/gotha/demo/static/img/logo-word.svg?v=e74eacccae4d" alt="Gotha" width="146" height="48"></p>
+<h1 class="home-title">Who or what do you want to check?</h1>
+
+
+
+<form class="ask simple" method="post" action="/research" enctype="multipart/form-data" data-understand="/research/understand">
   
-  <textarea name="text" rows="2" aria-label="Who are you looking for?" placeholder="Founders of property companies in Dubai who also invest in crypto" data-for="people person company check document"></textarea>
-  <label class="ask-main" data-for="document">PDF, HTML or text file<input type="file" name="file" accept=".pdf,.html,.htm,.txt"></label>
+  
+  <input type="hidden" name="told" value="">
+  <textarea name="text" rows="1" aria-label="Who or what do you want to check?" placeholder="Type a name, a company, a phone number, a link…" data-for="auto people person company check document"></textarea>
+  <p class="ask-file" hidden><strong></strong> <button type="button" class="link-button">Take it away</button></p>
+  <div class="ask-says" data-for="auto" role="status" data-hint="Drop a picture, a letter or a document here, and Gotha looks at that."><p class="muted">Drop a picture, a letter or a document here, and Gotha looks at that.</p></div>
   <label class="ask-main" data-for="wikidata">Who to list<select name="preset"><option value="wealth">Wealthiest people (net worth)</option><option value="leaders">Chairs, CEOs, board members and founders of organizations</option><option value="officials">Current office holders</option></select></label>
-  <p class="muted ask-main" data-for="check">Free, without a language model, in a few seconds. Nothing is added to your records, and email addresses and phone numbers are not sent anywhere.</p>
-  <details class="ask-details" data-for="people person company document wikidata">
-    <summary>Details</summary>
-    <div class="ask-fields">
+  <details class="ask-details">
+    <summary>More options</summary>
+    <span class="segmented" role="radiogroup" aria-label="What to search for">
+      <label class="toggle"><input type="radio" name="mode" value="auto" data-hint="A name, a link, an email address, a number… or describe who you are looking for" checked><span>Automatic</span></label>
+      <label class="toggle"><input type="radio" name="mode" value="people" data-hint="Founders of property companies in Dubai who also invest in crypto"><span>People by description</span></label>
+      <label class="toggle"><input type="radio" name="mode" value="person" data-hint="Name of the person"><span>One person</span></label>
+      <label class="toggle"><input type="radio" name="mode" value="company" data-hint="Name or number of the company"><span>One company</span></label>
+      <label class="toggle"><input type="radio" name="mode" value="check" data-hint="A domain, a username, a profile link, an IP address, a wallet, a name"><span>Quick check</span></label>
+      <label class="toggle"><input type="radio" name="mode" value="document" data-hint="Paste a link or a text, or choose a file below"><span>From a document</span></label>
+      <label class="toggle"><input type="radio" name="mode" value="wikidata" data-hint=""><span>Wikidata lists</span></label>
+    </span>
+    <p class="muted small" data-for="auto">Gotha sees by itself what you typed, and says it before anything starts. Choose a kind here to decide it yourself.</p>
+    <p class="muted small" data-for="check">Free, without a language model, in a few seconds. Nothing is added to your records. Email addresses and phone numbers stay on this computer until you press “Ask these directories” on the answer.</p>
+    <div class="ask-fields" data-for="people person company document wikidata">
       <label data-for="people person company wikidata"><span data-for="people">Countries</span><span data-for="person company wikidata">Country</span><input name="countries" value="" placeholder="United Arab Emirates"></label>
       <label data-for="people person">Role<input name="role" value="" placeholder="Founder or CEO"></label>
       <label data-for="people person">Sector<input name="sector" value="" placeholder="Real estate"></label>
@@ -54,109 +76,148 @@
       <label data-for="document">Kind of source<select name="source_kind"><option value="official">Official</option><option value="filing">Filing</option><option value="registry">Registry</option><option value="news" selected>News</option><option value="reference">Reference</option><option value="ranking">Ranking</option><option value="social">Social</option><option value="other">Other</option></select></label>
       <label data-for="document">Title<input name="title" value=""></label>
       <label class="wide" data-for="document">Where a file or a text was published<input type="url" name="original_url" value="" placeholder="https://"></label>
+      <label class="wide">Why, for the search log<input name="reason" maxlength="500" value="" placeholder="Who could have signed the contract"></label>
       <label class="check-row wide" data-for="document"><input type="checkbox" name="prefilter"> A long report: read only the pages about boards, management and owners</label>
     </div>
   </details>
   <div class="ask-foot">
-    <span class="segmented" role="radiogroup" aria-label="What to search for">
-      <label class="toggle"><input type="radio" name="mode" value="people" data-hint="Founders of property companies in Dubai who also invest in crypto" checked><span>People by description</span></label>
-      <label class="toggle"><input type="radio" name="mode" value="person" data-hint="Name of the person"><span>One person</span></label>
-      <label class="toggle"><input type="radio" name="mode" value="company" data-hint="Name or number of the company"><span>One company</span></label>
-      <label class="toggle"><input type="radio" name="mode" value="check" data-hint="A domain, a username, a profile link, an IP address, a wallet, a name"><span>Quick check</span></label>
-      <label class="toggle"><input type="radio" name="mode" value="document" data-hint="Paste a link or a text, or choose a file below"><span>From a document</span></label>
-      <label class="toggle"><input type="radio" name="mode" value="wikidata" data-hint=""><span>Wikidata lists</span></label>
-    </span>
+    <label class="button small secondary ask-add" data-for="auto document">Add a file<input type="file" name="file" accept=".pdf,.html,.htm,.txt,.eml,.emlx,.msg,image/*" aria-label="Add a file: a picture, a letter or a document"></label>
     <span class="ask-actions">
-      <button type="submit"><span data-for="people person company document wikidata">Search</span><span data-for="check">Check</span></button>
+      <button type="submit"><span data-for="auto people person company document wikidata">Check</span><span data-for="check">Check</span></button>
       <button type="submit" class="secondary" name="action" value="save" data-for="people">Save for later</button>
     </span>
   </div>
 </form>
-<p class="ask-note">Results wait in Review. Nothing is saved without your decision.</p>
 
 
-<div class="strip links" data-links-count="/links/count" hidden><p><strong></strong> <span class="soft">between your records: things they share although nothing connects them</span></p><a class="button small secondary" href="/gotha/demo/links/">Look</a></div>
-<div class="home-columns" id="home-now">
-  <div>
-    <section class="home-block">
-      <h2>Waiting for you</h2>
-      <div class="rows">
-        <div class="row">
-          <div class="avatar small avatar placeholder">IR</div>
-          <a class="row-text" href="/gotha/demo/investigations/20/"><strong>Iván Robledo</strong><span class="row-sub">3 new facts, 5 contacts, 4 organizations, 4 connections</span></a>
-          <a class="button small secondary" href="/gotha/demo/investigations/20/" aria-label="Results: Iván Robledo">Results</a>
-        </div>
-        <div class="row">
-          <div class="avatar small avatar placeholder">AQ</div>
-          <a class="row-text" href="/gotha/demo/review/record-4/"><strong>Andrés Quiroga</strong><span class="row-sub">2 new facts, 1 fact differs from the record, 1 contact</span></a>
-          <a class="button small secondary" href="/gotha/demo/review/record-4/" aria-label="Review: Andrés Quiroga">Review</a>
-        </div>
-        <div class="row">
-          <span class="avatar small mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span>
-          <a class="row-text" href="/gotha/demo/review/search-1/"><strong>Search: Solar and storage founders</strong><span class="row-sub">4 people, 4 organizations, 4 connections</span></a>
-          <a class="button small secondary" href="/gotha/demo/review/search-1/" aria-label="Review: Search: Solar and storage founders">Review</a>
-        </div>
-      </div>
+
+
+<ul class="starts" aria-label="What you can check">
+  <li><button type="button" data-hint="Full name of the person"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 20c0-3.6 2.7-5.5 6-5.5s6 1.9 6 5.5M16 5.5a3.5 3.5 0 010 6M18 15c2 .7 3 2.4 3 5"/></svg>Person</button></li><li><button type="button" data-hint="Name of the company"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 21V4h9v17M14 9h5v12M3 21h18M8 8h3M8 12h3M8 16h3M16.5 13h.1M16.5 17h.1"/></svg>Company</button></li><li><button type="button" data-hint="+44 20 7946 0018 or name@company.com"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.3 4h2.9l1.6 4.1-2 1.5a12 12 0 005.6 5.6l1.5-2 4.1 1.6v2.9c0 1.3-1 2.3-2.3 2.2C10.5 19.3 4.7 13.5 4.1 6.3 4 5 5 4 6.3 4z"/></svg>Phone or email</button></li><li><button type="button" data-hint="Paste the link"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.4 3.8 5.3 3.8 8.5s-1.3 6.1-3.8 8.5c-2.5-2.4-3.8-5.3-3.8-8.5s1.3-6.1 3.8-8.5z"/></svg>Website or profile</button></li><li><button type="button" data-hint="" data-accept="image/*"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8h3.5L9 5.5h6L16.5 8H20v11H4z"/><circle cx="12" cy="13" r="3.3"/></svg>Photo</button></li><li><button type="button" data-hint="" data-accept=".eml,.emlx,.msg"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5.5" width="17" height="13" rx="2.8"/><path d="M4.4 7.6l7.6 5.6 7.6-5.6"/></svg>Suspicious letter</button></li>
+  <li><a data-off><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21c4.5-5 6.5-8 6.5-11a6.5 6.5 0 10-13 0c0 3 2 6 6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Place of a photo</a></li>
+</ul>
+
+<div id="home-now">
+
+</div>
+
+
+<div class="strip links quiet" data-links-count="/links/count" hidden><p><strong></strong> <span class="soft">between your records: things they share although nothing connects them</span></p><a class="button small secondary" href="/gotha/demo/links/">Look</a></div>
+
+
+
+<div class="home-columns">
+<div>
+  <section class="home-block">
+    <div class="part-head"><h2>Recent records</h2><span><a class="quiet-link" href="/gotha/demo/people/">People</a> <a class="quiet-link" href="/gotha/demo/organizations/">Companies</a></span></div>
+    <table class="list-table standings">
+      <thead><tr><th scope="col">Name</th><th scope="col">Status</th><th scope="col" class="num wide-only">Findings</th><th scope="col" class="num wide-only">Last check</th></tr></thead>
+      <tbody>
+        <tr data-href="/gotha/demo/entities/15/">
+          <td><div class="who"><div class="avatar small logo avatar placeholder">HR</div><span><a class="row-link" href="/gotha/demo/entities/15/">Harlan Ridge</a><span class="row-sub">Infrastructure investor</span></span></div></td>
+          <td><span class="state is-unknown">Not checked yet</span></td>
+          <td class="num wide-only">4</td>
+          <td class="num wide-only"><span class="empty-value" aria-label="Never">—</span></td>
+        </tr>
+        <tr data-href="/gotha/demo/entities/14/">
+          <td><div class="who"><div class="avatar small avatar placeholder">GH</div><span><a class="row-link" href="/gotha/demo/entities/14/">Grace Harlan</a><span class="row-sub">Partner at Harlan Ridge</span></span></div></td>
+          <td><span class="state is-unknown">Not checked yet</span></td>
+          <td class="num wide-only"><span class="empty-value" aria-label="None">—</span></td>
+          <td class="num wide-only"><span class="empty-value" aria-label="Never">—</span></td>
+        </tr>
+        <tr data-href="/gotha/demo/entities/13/">
+          <td><div class="who"><div class="avatar small logo avatar placeholder">MF</div><span><a class="row-link" href="/gotha/demo/entities/13/">Márquez Foundation</a><span class="row-sub">Scholarships for engineers</span></span></div></td>
+          <td><span class="state is-unknown">Not checked yet</span></td>
+          <td class="num wide-only"><span class="empty-value" aria-label="None">—</span></td>
+          <td class="num wide-only"><span class="empty-value" aria-label="Never">—</span></td>
+        </tr>
+        <tr data-href="/gotha/demo/entities/12/">
+          <td><div class="who"><div class="avatar small avatar placeholder">TM</div><span><a class="row-link" href="/gotha/demo/entities/12/">Tomás Márquez</a><span class="row-sub">Director of the Márquez Foundation</span></span></div></td>
+          <td><span class="state is-unknown">Not checked yet</span></td>
+          <td class="num wide-only"><span class="empty-value" aria-label="None">—</span></td>
+          <td class="num wide-only"><span class="empty-value" aria-label="Never">—</span></td>
+        </tr>
+        <tr data-href="/gotha/demo/entities/11/">
+          <td><div class="who"><div class="avatar small logo avatar placeholder">AE</div><span><a class="row-link" href="/gotha/demo/entities/11/">Andean Energy Council</a><span class="row-sub">Industry association</span></span></div></td>
+          <td><span class="state is-unknown">Not checked yet</span></td>
+          <td class="num wide-only"><span class="empty-value" aria-label="None">—</span></td>
+          <td class="num wide-only"><span class="empty-value" aria-label="Never">—</span></td>
+        </tr>
+        <tr data-href="/gotha/demo/entities/10/">
+          <td><div class="who"><div class="avatar small logo avatar placeholder">UD</div><span><a class="row-link" href="/gotha/demo/entities/10/">Universidad del Cerro</a><span class="row-sub">Private university</span></span></div></td>
+          <td><span class="state is-unknown">Not checked yet</span></td>
+          <td class="num wide-only"><span class="empty-value" aria-label="None">—</span></td>
+          <td class="num wide-only"><span class="empty-value" aria-label="Never">—</span></td>
+        </tr>
+        <tr data-href="/gotha/demo/entities/9/">
+          <td><div class="who"><div class="avatar small avatar placeholder">PS</div><span><a class="row-link" href="/gotha/demo/entities/9/">Paula Santacruz</a><span class="row-sub">Chair of Costa Grid</span></span></div></td>
+          <td><span class="state is-unknown">Not checked yet</span></td>
+          <td class="num wide-only"><span class="empty-value" aria-label="None">—</span></td>
+          <td class="num wide-only"><span class="empty-value" aria-label="Never">—</span></td>
+        </tr>
+        <tr data-href="/gotha/demo/entities/8/">
+          <td><div class="who"><div class="avatar small logo avatar placeholder">CG</div><span><a class="row-link" href="/gotha/demo/entities/8/">Costa Grid</a><span class="row-sub">Regional grid operator</span></span></div></td>
+          <td><span class="state is-unknown">Not checked yet</span></td>
+          <td class="num wide-only">2</td>
+          <td class="num wide-only"><span class="empty-value" aria-label="Never">—</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+  
+  <section class="home-block">
+    <div class="part-head"><h2>Network</h2><a class="quiet-link" href="/gotha/demo/graph/">Open</a></div>
+    <div id="network" class="graph-canvas small" data-height="380" role="img" aria-label="The best connected records and what connects them"></div>
+    <script type="application/json" id="network-data">{"links": [{"category": "position", "citations": 1, "directed": true, "end": null, "ended": false, "evidence": "reported", "has_allegation": false, "id": 1, "role": "founder", "source": 1, "start": "2016", "target": 2, "title": ""}, {"category": "ownership", "citations": 2, "directed": true, "end": null, "ended": false, "evidence": "confirmed", "has_allegation": false, "id": 2, "role": "shareholder", "source": 1, "start": null, "target": 2, "title": ""}, {"category": "ownership", "citations": 1, "directed": true, "end": null, "ended": false, "evidence": "reported", "has_allegation": false, "id": 5, "role": "investor", "source": 1, "start": null, "target": 3, "title": ""}, {"category": "education", "citations": 2, "directed": true, "end": "1997", "ended": true, "evidence": "confirmed", "has_allegation": false, "id": 10, "role": "alumnus", "source": 1, "start": null, "target": 10, "title": ""}, {"category": "membership", "citations": 2, "directed": true, "end": null, "ended": false, "evidence": "confirmed", "has_allegation": false, "id": 12, "role": "member", "source": 1, "start": null, "target": 11, "title": ""}, {"category": "family", "citations": 2, "directed": false, "end": null, "ended": false, "evidence": "confirmed", "has_allegation": false, "id": 14, "role": "sibling", "source": 1, "start": null, "target": 12, "title": ""}, {"category": "position", "citations": 2, "directed": true, "end": null, "ended": false, "evidence": "confirmed", "has_allegation": false, "id": 16, "role": "chair", "source": 1, "start": null, "target": 13, "title": ""}, {"category": "professional", "citations": 2, "directed": false, "end": null, "ended": false, "evidence": "confirmed", "has_allegation": false, "id": 20, "role": "business_partner", "source": 1, "start": null, "target": 7, "title": ""}, {"category": "position", "citations": 1, "directed": true, "end": null, "ended": false, "evidence": "reported", "has_allegation": false, "id": 3, "role": "ceo", "source": 4, "start": "2020", "target": 2, "title": ""}, {"category": "transaction", "citations": 2, "directed": true, "end": null, "ended": false, "evidence": "confirmed", "has_allegation": false, "id": 4, "role": "investor", "source": 3, "start": "2021", "target": 2, "title": ""}, {"category": "ownership", "citations": 1, "directed": true, "end": null, "ended": false, "evidence": "reported", "has_allegation": false, "id": 17, "role": "shareholder", "source": 15, "start": null, "target": 2, "title": ""}, {"category": "transaction", "citations": 1, "directed": true, "end": null, "ended": false, "evidence": "reported", "has_allegation": false, "id": 19, "role": "partner", "source": 8, "start": "2024", "target": 2, "title": ""}, {"category": "position", "citations": 2, "directed": true, "end": null, "ended": false, "evidence": "confirmed", "has_allegation": false, "id": 6, "role": "executive", "source": 5, "start": "2019", "target": 3, "title": ""}, {"category": "transaction", "citations": 1, "directed": true, "end": null, "ended": false, "evidence": "reported", "has_allegation": false, "id": 7, "role": "investor", "source": 3, "start": "2022", "target": 6, "title": ""}, {"category": "education", "citations": 1, "directed": true, "end": "2001", "ended": true, "evidence": "reported", "has_allegation": false, "id": 11, "role": "alumnus", "source": 4, "start": null, "target": 10, "title": ""}, {"category": "position", "citations": 2, "directed": true, "end": null, "ended": false, "evidence": "confirmed", "has_allegation": false, "id": 8, "role": "founder", "source": 7, "start": "2021", "target": 6, "title": ""}, {"category": "position", "citations": 1, "directed": true, "end": null, "ended": false, "evidence": "reported", "has_allegation": false, "id": 9, "role": "chair", "source": 9, "start": "2018", "target": 8, "title": ""}, {"category": "membership", "citations": 1, "directed": true, "end": null, "ended": false, "evidence": "reported", "has_allegation": false, "id": 13, "role": "member", "source": 9, "start": null, "target": 11, "title": ""}, {"category": "position", "citations": 1, "directed": true, "end": null, "ended": false, "evidence": "reported", "has_allegation": false, "id": 15, "role": "executive", "source": 12, "start": null, "target": 13, "title": ""}], "meta": {"center": null, "truncated": true}, "nodes": [{"country": "CL", "degree": 8, "hub": false, "id": 1, "kind": "person", "label": "Elena M\u00e1rquez", "photo": "", "subtitle": "Founder and chair of Solar Altiplano", "url": "/gotha/demo/entities/1/"}, {"country": "CL", "degree": 6, "hub": false, "id": 2, "kind": "organization", "label": "Solar Altiplano", "photo": "", "subtitle": "Solar developer and operator", "url": "/gotha/demo/entities/2/"}, {"country": "ES", "degree": 4, "hub": false, "id": 3, "kind": "organization", "label": "Lumbre Capital", "photo": "", "subtitle": "Climate technology fund", "url": "/gotha/demo/entities/3/"}, {"country": "CL", "degree": 2, "hub": false, "id": 4, "kind": "person", "label": "Andr\u00e9s Quiroga", "photo": "", "subtitle": "Chief executive of Solar Altiplano", "url": "/gotha/demo/entities/4/"}, {"country": "ES", "degree": 1, "hub": false, "id": 5, "kind": "person", "label": "Nora Feldmann", "photo": "", "subtitle": "Managing partner of Lumbre Capital", "url": "/gotha/demo/entities/5/"}, {"country": "AR", "degree": 2, "hub": false, "id": 6, "kind": "organization", "label": "Pampa Storage", "photo": "", "subtitle": "Battery storage developer", "url": "/gotha/demo/entities/6/"}, {"country": "AR", "degree": 2, "hub": false, "id": 7, "kind": "person", "label": "Iv\u00e1n Robledo", "photo": "", "subtitle": "Co-founder of Pampa Storage", "url": "/gotha/demo/entities/7/"}, {"country": "MX", "degree": 2, "hub": false, "id": 8, "kind": "organization", "label": "Costa Grid", "photo": "", "subtitle": "Regional grid operator", "url": "/gotha/demo/entities/8/"}, {"country": "MX", "degree": 2, "hub": false, "id": 9, "kind": "person", "label": "Paula Santacruz", "photo": "", "subtitle": "Chair of Costa Grid", "url": "/gotha/demo/entities/9/"}, {"country": "CL", "degree": 2, "hub": false, "id": 10, "kind": "organization", "label": "Universidad del Cerro", "photo": "", "subtitle": "Private university", "url": "/gotha/demo/entities/10/"}, {"country": "PE", "degree": 2, "hub": false, "id": 11, "kind": "organization", "label": "Andean Energy Council", "photo": "", "subtitle": "Industry association", "url": "/gotha/demo/entities/11/"}, {"country": "CL", "degree": 2, "hub": false, "id": 12, "kind": "person", "label": "Tom\u00e1s M\u00e1rquez", "photo": "", "subtitle": "Director of the M\u00e1rquez Foundation", "url": "/gotha/demo/entities/12/"}, {"country": "CL", "degree": 2, "hub": false, "id": 13, "kind": "organization", "label": "M\u00e1rquez Foundation", "photo": "", "subtitle": "Scholarships for engineers", "url": "/gotha/demo/entities/13/"}, {"country": "US", "degree": 2, "hub": false, "id": 15, "kind": "organization", "label": "Harlan Ridge", "photo": "", "subtitle": "Infrastructure investor", "url": "/gotha/demo/entities/15/"}]}</script>
+  </section>
+  
+</div>
+
+<div>
+  
+  <section class="home-block">
+    <div class="part-head"><h2>Needs your answer</h2></div>
+    <div class="rows">
       
-    </section>
-    <section class="home-block">
-      <h2>What's new</h2>
-      <div class="rows news-rows">
-  <div class="row">
-    <div class="avatar small logo avatar placeholder">SA</div>
-    <div class="row-text"><strong><a href="https://solaraltiplano.example/" rel="noopener noreferrer" target="_blank">Website and mail security: A browser may still open it without encryption</a></strong><span class="row-sub">The site does not send the Strict-Transport-Security header.</span>
-      <span class="row-sub"><a href="/gotha/demo/entities/2/">Solar Altiplano</a> · 25 December 2026</span></div>
-    <form method="post" action="/updates/seen"><input type="hidden" name="id" value="2"><input type="hidden" name="back" value="home"><button type="submit" class="small secondary" aria-label="Seen: Website and mail security: A browser may still open it without encryption">Seen</button></form>
-  </div>
+      <div class="row"><div class="avatar small avatar placeholder">IR</div><a class="row-text" href="/gotha/demo/questions/record-7/"><strong>Iván Robledo</strong><span class="row-sub">3 new facts, 5 contacts, 4 organizations, 4 connections</span></a><a class="button small secondary" href="/gotha/demo/questions/record-7/" aria-label="Answer: Iván Robledo">Answer</a></div>
+      
+      <div class="row"><div class="avatar small avatar placeholder">AQ</div><a class="row-text" href="/gotha/demo/questions/record-4/"><strong>Andrés Quiroga</strong><span class="row-sub">2 new facts, 1 fact differs from the record, 1 contact</span></a><a class="button small secondary" href="/gotha/demo/questions/record-4/" aria-label="Answer: Andrés Quiroga">Answer</a></div>
+      
+      <div class="row"><span class="avatar small mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span><a class="row-text" href="/gotha/demo/review/search-1/"><strong>Search: Solar and storage founders</strong><span class="row-sub">4 people, 4 organizations, 4 connections</span></a><a class="button small secondary" href="/gotha/demo/review/search-1/" aria-label="Answer: Search: Solar and storage founders">Answer</a></div>
+    </div>
+  </section>
+  
+  
+  <section class="home-block">
+    <div class="part-head"><h2>What’s new</h2></div>
+    <div class="rows news-rows">
   <div class="row">
     <div class="avatar small logo avatar placeholder">SA</div>
     <div class="row-text"><strong><a href="https://contratos.example/4711" rel="noopener noreferrer" target="_blank">Colombian public contracts: Solar modules for 40 rural schools</a></strong><span class="row-sub">2026-12, COP 3.1 billion</span>
-      <span class="row-sub"><a href="/gotha/demo/entities/2/">Solar Altiplano</a> · 25 December 2026</span></div>
+      <span class="row-sub"><a href="/gotha/demo/entities/2/">Solar Altiplano</a> · 1 January 2027</span></div>
     <form method="post" action="/updates/seen"><input type="hidden" name="id" value="1"><input type="hidden" name="back" value="home"><button type="submit" class="small secondary" aria-label="Seen: Colombian public contracts: Solar modules for 40 rural schools">Seen</button></form>
   </div>
 </div>
-      
-    </section>
-    <section class="home-block">
-      <h2>Latest reports</h2>
-      <div class="rows">
-  <div class="row">
-    <div class="avatar small logo avatar placeholder">SA</div>
-    <a class="row-text" href="/gotha/demo/reports/8/"><strong>Solar Altiplano</strong><span class="row-sub">25 December 2026, 10 of 10 checks made</span></a>
-    <span class="level level-medium">Matters to look into</span>
-  </div>
-  <div class="row">
-    <div class="avatar small avatar placeholder">EM</div>
-    <a class="row-text" href="/gotha/demo/reports/7/"><strong>Elena Márquez</strong><span class="row-sub">25 December 2026, 10 of 10 checks made</span></a>
-    <span class="level level-low">Nothing serious found</span>
-  </div>
+  </section>
+  
+  
 </div>
-      
-    </section>
-  </div>
-  <div>
-    
-    <section class="home-block">
-      <h2>Recently updated</h2>
-      <div class="rows">
-        <div class="row"><div class="avatar small logo avatar placeholder">HR</div><a class="row-text" href="/gotha/demo/entities/15/"><strong>Harlan Ridge</strong><span class="row-sub">Infrastructure investor</span></a></div>
-        <div class="row"><div class="avatar small avatar placeholder">GH</div><a class="row-text" href="/gotha/demo/entities/14/"><strong>Grace Harlan</strong><span class="row-sub">Partner at Harlan Ridge</span></a></div>
-        <div class="row"><div class="avatar small logo avatar placeholder">MF</div><a class="row-text" href="/gotha/demo/entities/13/"><strong>Márquez Foundation</strong><span class="row-sub">Scholarships for engineers</span></a></div>
-        <div class="row"><div class="avatar small avatar placeholder">TM</div><a class="row-text" href="/gotha/demo/entities/12/"><strong>Tomás Márquez</strong><span class="row-sub">Director of the Márquez Foundation</span></a></div>
-        <div class="row"><div class="avatar small logo avatar placeholder">AE</div><a class="row-text" href="/gotha/demo/entities/11/"><strong>Andean Energy Council</strong><span class="row-sub">Industry association</span></a></div>
-      </div>
-    </section>
-  </div>
+
 </div>
+<script src="/gotha/demo/static/vendor/d3.min.js?v=f2094bbf6141" defer></script><script src="/gotha/demo/static/js/network.js?v=ac453f308c2d" defer></script>
+
 
 <nav class="home-service" aria-label="More"><button type="button" class="secondary" data-jump><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>Go to…</button><a class="button secondary" data-off><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg>Activity</a><a class="button secondary" href="/gotha/sources/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Sources</a></nav>
 </main>
 <dialog class="jump" id="jump" aria-label="Go to">
-  <input type="search" id="jump-query" role="combobox" aria-expanded="true" aria-controls="jump-results" aria-label="Person, company, page, domain or username" placeholder="Person, company, page, domain or username" autocomplete="off" spellcheck="false">
+  <input type="search" id="jump-query" role="combobox" aria-expanded="true" aria-controls="jump-results" maxlength="300" aria-label="Person, company, page, domain or username" placeholder="Person, company, page, domain or username" autocomplete="off" spellcheck="false">
   <ul id="jump-results" role="listbox" aria-label="Results">
-    <li role="option" data-page><a href="/gotha/demo/" tabindex="-1">Home</a></li><li role="option" data-page><a href="/gotha/demo/research/" tabindex="-1">Search</a></li><li role="option" data-page><a href="/gotha/demo/review/" tabindex="-1">Review</a></li><li role="option" data-page><a href="/gotha/demo/people/" tabindex="-1">Records</a></li><li role="option" data-page><a href="/gotha/demo/reports/" tabindex="-1">Reports</a></li><li role="option" data-page><a data-off tabindex="-1">Activity</a></li><li role="option" data-page><a href="/gotha/sources/" tabindex="-1">Sources</a></li>
-    <li role="option" data-page><a href="/gotha/demo/organizations/" tabindex="-1">Organizations</a></li><li role="option" data-page><a href="/gotha/demo/graph/" tabindex="-1">Network</a></li><li role="option" data-page><a href="/gotha/demo/map/" tabindex="-1">Map</a></li><li role="option" data-page><a href="/gotha/demo/links/" tabindex="-1">Hidden links</a></li><li role="option" data-page><a data-off tabindex="-1">What&#39;s new</a></li>
-    <li role="option" data-quick hidden><form method="post" action="/lookups"><input type="hidden" name="q"><button type="submit" tabindex="-1"><strong>Quick check: <span></span></strong><span class="row-sub">In open sources, as a domain, a username, an IP address, a wallet or a name</span></button></form></li>
+    <li role="option" data-page><a href="/gotha/demo/" tabindex="-1">Home</a></li><li role="option" data-page><a href="/gotha/demo/people/" tabindex="-1">People</a></li><li role="option" data-page><a href="/gotha/demo/organizations/" tabindex="-1">Companies</a></li><li role="option" data-page><a data-off tabindex="-1">Property</a></li><li role="option" data-page><a data-off tabindex="-1">Jets &amp; yachts</a></li><li role="option" data-page><a href="/gotha/demo/graph/" tabindex="-1">Network</a></li><li role="option" data-page><a data-off tabindex="-1">Check a photo</a></li><li role="option" data-page><a href="/gotha/demo/questions/" tabindex="-1">Questions</a></li><li role="option" data-page><a href="/gotha/demo/tools/" tabindex="-1">More tools</a></li><li role="option" data-page><a data-off tabindex="-1">Activity</a></li><li role="option" data-page><a href="/gotha/sources/" tabindex="-1">Sources</a></li>
+    <li role="option" data-page><a href="/gotha/demo/research/" tabindex="-1">Search with all options</a></li><li role="option" data-page><a href="/gotha/demo/review/" tabindex="-1">All proposals at once</a></li><li role="option" data-page><a data-off tabindex="-1">Cases</a></li><li role="option" data-page><a href="/gotha/demo/reports/" tabindex="-1">Reports</a></li><li role="option" data-page><a href="/gotha/demo/map/" tabindex="-1">Map</a></li><li role="option" data-page><a href="/gotha/demo/links/" tabindex="-1">Hidden links</a></li><li role="option" data-page><a data-off tabindex="-1">What a picture file gives away</a></li><li role="option" data-page><a data-off tabindex="-1">Check a letter</a></li><li role="option" data-page><a data-off tabindex="-1">Saved pages</a></li><li role="option" data-page><a data-off tabindex="-1">Find in notes, pages and reports</a></li><li role="option" data-page><a data-off tabindex="-1">Export records and connections</a></li><li role="option" data-page><a data-off tabindex="-1">What&#39;s new</a></li><li role="option" data-page><a data-off tabindex="-1">Notifications</a></li>
+    
+    
+    <li role="option" data-words="find" hidden><form method="get" action="/find"><input type="hidden" name="q"><button type="submit" tabindex="-1"><strong>Find: <span></span></strong><span class="row-sub">In your notes, saved pages, reports and records</span></button></form></li>
+    <li role="option" data-words="search" hidden><form method="post" action="/research" enctype="multipart/form-data"><input type="hidden" name="text"><button type="submit" tabindex="-1"><strong>Search: <span></span></strong><span class="row-sub">In open sources. Gotha sees by itself what it is</span></button></form></li>
   </ul>
   <p class="muted small" id="jump-empty" hidden>Nothing found.</p>
 </dialog>
