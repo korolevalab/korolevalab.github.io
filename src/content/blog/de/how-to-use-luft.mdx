@@ -23,9 +23,9 @@ Diese Anleitung begleitet einen Trade in Bitcoin vom ersten Blick auf den Chart 
 Futures auf den S&P&nbsp;500, den Nasdaq, Öl, Gold und US-Staatsanleihen funktioniert jeder Schritt genauso.
 
 <Key items={[
-  ['0,444 BTC', 'ist die Größe, bei der ein Stop außerhalb des Rauschens einer Stunde 250\u00a0$ kostet'],
-  ['22,93\u00a0$', 'kostet dieser Trade, ein Zehntel des riskierten Geldes'],
-  ['210 von 1.000', 'Tradern, die eine Münze werfen, schneiden so gut ab wie einer mit 923\u00a0$ Gewinn'],
+  ['0,783 BTC', 'ist die Größe, bei der ein Stop außerhalb des Rauschens einer Stunde 250\u00a0$ kostet'],
+  ['39,67\u00a0$', 'kostet dieser Trade, ein Sechstel des riskierten Geldes'],
+  ['187 von 1.000', 'Tradern, die eine Münze werfen, schneiden so gut ab wie einer mit 1.459\u00a0$ Gewinn'],
 ]} />
 
 ## Was Sie nach dem Start von Luft sehen
@@ -90,7 +90,7 @@ Die Positionsgröße folgt aus zwei Entscheidungen: wie viel Sie verlieren könn
 
 > **Größe** = (Höchstverlust − Kosten) ÷ Abstand vom Einstieg zum Stop
 
-Im Bild darf der Trader 250&nbsp;$ verlieren. Der Einstieg liegt bei etwa 48.389 und der Stop bei 47.878,8, der Abstand beträgt also rund 510&nbsp;$. Dazu kommen 23&nbsp;$ Kosten. Das sind (250 − 23) ÷ 510, also rund 0,44 BTC. Luft nimmt die genauen Kurse, rundet ab und schreibt 0,444.
+Im Bild darf der Trader 250&nbsp;$ verlieren. Der Einstieg liegt bei etwa 49.262 und der Stop bei 48.993,8, der Abstand beträgt also rund 268&nbsp;$. Dazu kommen 40&nbsp;$ Kosten. Das sind (250 − 40) ÷ 268, also rund 0,78 BTC. Luft nimmt die genauen Kurse, rundet ab und schreibt 0,783.
 
 <Marked name="luft-ticket" alt="Die Order in Luft mit sieben nummerierten Teilen: Richtung, Höchstverlust, Haltedauer, Stop und Ziel, Prüfungen, Größe und Kosten, Knopf" items={[
   '<b>Buy (kaufen) oder Sell short (leerverkaufen).</b> Darunter: Mit <b>Market</b> sind Sie sofort im Trade, <b>Limit</b> wartet auf Ihren Kurs.',
@@ -115,7 +115,7 @@ Unter dem Stop gibt es zwei Knöpfe. **Wide** (weit) setzt ihn dorthin, wohin da
 einer ruhigen Nacht liegen sie nah, an einem hektischen Nachmittag weit entfernt. Ein fester Abstand oder ein festes Vielfaches der ATR kann das nicht. In unserem Test erreichte das Rauschen einen Stop von 2 ATR in [9 von 100 Trades über drei Kerzen
 und in 65 von 100 über 48](/de/blog/atr-stop-loss-multiplier/).
 
-Die Haltedauer zählt mehr, als die meisten erwarten. Hier sind dieselben 250&nbsp;$ in Bitcoin, im Abstand weniger Minuten abgelesen, mit dem Stop auf **Wide**:
+Die Haltedauer zählt mehr, als die meisten erwarten. Hier sind dieselben 250&nbsp;$ in Bitcoin an einem unruhigeren Tag als dem im Bild, im Abstand weniger Minuten abgelesen, mit dem Stop auf **Wide**:
 
 | Haltedauer | Abstand des Stops | Größe | Kosten | Anteil an Ihren 250&nbsp;$ |
 |---|---|---|---|---|
@@ -155,9 +155,9 @@ Sobald Sie den Knopf drücken, tritt an die Stelle der Order eine Karte.
 
 - **Close** (schließen) beendet den Trade sofort.
 - **Close half** (zur Hälfte schließen) löst die eine Hälfte auf und lässt die andere laufen.
-- **Stop to break-even** (Stop auf Break-even) verschiebt den Stop dorthin, wo alle Kosten gedeckt sind. Die Karte sagt, ab welchem Gewinn das möglich ist, im Bild ab etwa 35&nbsp;$.
+- **Stop to break-even** (Stop auf Break-even) verschiebt den Stop dorthin, wo alle Kosten gedeckt sind. Die Karte sagt, ab welchem Gewinn das möglich ist, im Bild ab etwa 33&nbsp;$.
 
-Interessant ist die Wahrscheinlichkeit, dass das Rauschen den Stop erreicht. Im Bild lag sie beim Einstieg bei 10&nbsp;%, jetzt liegt sie bei 16&nbsp;%. Das ist ein normaler Verlauf und kein Grund einzugreifen. Luft meldet sich, wenn sich
+Interessant ist die Wahrscheinlichkeit, dass das Rauschen den Stop erreicht. Im Bild lag sie beim Einstieg bei 9&nbsp;%, jetzt liegt sie bei 14&nbsp;%. Das ist ein normaler Verlauf und kein Grund einzugreifen. Luft meldet sich, wenn sich
 wirklich etwas ändert: wenn die Wahrscheinlichkeit springt, wenn Wirtschaftsdaten anstehen oder wenn keine Kurse mehr kommen.
 
 Sie müssen nicht vor dem Bildschirm sitzen bleiben. [Ihr Telefon](/luft/docs/phone/) kann Ihnen melden, wenn der Trade schließt.
@@ -168,15 +168,15 @@ Die meisten Trading-Tagebücher sind Listen von Gewinnen und Verlusten. Nützlic
 
 <Marked name="luft-trade" alt="Ein abgeschlossener Trade in der Black box von Luft: der Weg des Kurses, die Teile des Ergebnisses und derselbe Einstieg mit anderen Ausstiegen" items={[
   '<b>Der Weg des Kurses</b> zwischen Einstieg, Stop und Ziel. Der Abschnitt, in dem Sie im Trade waren, ist farbig, und die Aufzeichnung läuft nach Ihrem Ausstieg weiter.',
-  '<b>Woraus das Ergebnis besteht.</b> Die Idee brachte 26,88\u00a0$, die Gebühren nahmen 11,58\u00a0$, und 15,27\u00a0$ blieben übrig.',
+  '<b>Woraus das Ergebnis besteht.</b> Die Idee brachte 151,61\u00a0$, die Gebühren nahmen 10,95\u00a0$, und nach allen Kosten blieben 142,25\u00a0$ übrig.',
   '<b>Derselbe Einstieg, anders gehandelt.</b> Was ein weiterer Stop gebracht hätte oder ein Trade ohne Ziel.',
 ]} />
 
 Ein einzelner Trade beweist wenig. Alle zusammen sagen mehr:
 
 <Marked name="luft-money" alt="Wohin das Geld in Luft ging: Ideen vor Kosten, Gebühren und die Karte Skill or luck" items={[
-  '<b>Ideen, vor allen Kosten:</b> +855,43\u00a0$. Unter dem Strich waren die Einstiege richtig.',
-  '<b>Gebühren:</b> −738,79\u00a0$. Das sind 86 Cent von jedem Dollar, den die Ideen verdient haben.',
+  '<b>Ideen, vor allen Kosten:</b> +1.238,04\u00a0$. Unter dem Strich waren die Einstiege richtig.',
+  '<b>Gebühren:</b> −877,78\u00a0$. Das sind 71 Cent von jedem Dollar, den die Ideen verdient haben.',
   '<b>Skill or luck (Können oder Glück).</b> Der durchschnittliche Trade in R und der Bereich, in dem der wahre Durchschnitt wahrscheinlich liegt.',
 ]} />
 
@@ -188,7 +188,7 @@ Zwei Gewohnheiten machen das Tagebuch besser:
 2. **Schreiben Sie einen Satz.** Die Karte dafür steht unter dem offenen Trade. Was haben Sie gesehen, und was würde Sie widerlegen?
 
 Nach 20 Trades vergleicht die Tabelle **Patterns, or luck?** (Muster oder Zufall?) sie nach Markt, Richtung, Wochentag, Uhrzeit und Schlagwort. Die letzte Spalte sagt, wie oft allein der Zufall eine so auffällige Gruppe hervorbringt. Auf dem Konto in
-unseren Bildern sah der Dienstag schlecht aus, mit durchschnittlich −0,25 R gegenüber +0,04 R an den anderen Tagen. Das schafft der Zufall in 88 von 100 Fällen, es gibt also keinen Grund, dienstags nicht mehr zu handeln.
+unseren Bildern sah der Mittwoch gut aus, mit durchschnittlich +0,29 R gegenüber −0,05 R an den anderen Tagen. Das schafft der Zufall in 57 von 100 Fällen, es gibt also keinen Grund, mittwochs mehr zu handeln.
 
 Dann kommt die unbequeme Karte. Vor jedem Trade schreibt Luft auf, was es dazu sagt: ja, nein oder eine kleinere Größe. **If you had listened to Luft** (wenn Sie auf Luft gehört hätten) rechnet aus, [was das gebracht hätte](/luft/docs/listening-to-luft/).
 
@@ -199,9 +199,9 @@ Größen und Haltedauern, aber an zufällig gezogenen Tagen.
 
 Drücken Sie zuerst **An invented trader** (ein erfundener Trader). Bei jedem seiner 138 Trades hat eine Münze entschieden, ob er für 10.000&nbsp;$ Bitcoin kauft oder verkauft, zu den echten Kursen der letzten drei Monate.
 
-<Marked name="luft-twins" alt="Tausend Zwillinge in Luft als Punkte, nach ihrem Ergebnis geordnet; die Münze mit +923 $ steht mitten unter ihnen, 210 waren genauso gut oder besser" />
+<Marked name="luft-twins" alt="Tausend Zwillinge in Luft als Punkte, nach ihrem Ergebnis geordnet; die Münze mit +1.459 $ steht unter ihnen, 187 waren genauso gut oder besser" />
 
-Die Münze endete nach Gebühren mit 923&nbsp;$ Gewinn. So ein Ergebnis zeigt man seinen Freunden, und 210 von 1.000 Zwillingen waren mindestens genauso gut. Um von Können zu sprechen, verlangt Luft weniger als 20.
+Die Münze endete nach Gebühren mit 1.459&nbsp;$ Gewinn. So ein Ergebnis zeigt man seinen Freunden, und 187 von 1.000 Zwillingen waren mindestens genauso gut. Um von Können zu sprechen, verlangt Luft weniger als 20.
 
 Für Ihre eigene Antwort brauchen Sie 50 abgeschlossene Trades an mindestens zehn Tagen. Sie können vom Übungskonto stammen, von [Ihrem Konto bei Binance](/luft/docs/connect-binance/), [aus NinjaTrader 8](/luft/docs/connect-ninjatrader/) oder
 [aus einer Datei](/luft/docs/twins/). Nehmen Sie alle, auch die schlechten Monate.
@@ -240,7 +240,7 @@ Die Seite **Detector** (Detektor) macht dasselbe mit den Strategien anderer Leut
 
 <Marked name="luft-detector" alt="Der Detector von Luft zu einer Strategie aus TradingView: Urteil, was vom Gewinn übrig bleibt, was noch gefunden wurde, Vergleich mit dem Zufall" items={[
   '<b>Das Urteil</b> in einem Satz. Diese Strategie führte ihre Orders zu Heikin-Ashi-Kursen aus, und zu solchen Durchschnitten konnte niemand handeln.',
-  '<b>Was übrig bleibt.</b> Die Liste behauptet 51.057\u00a0$. Mit echten Kursen, Gebühren und Slippage ist es ein Verlust von 7.307\u00a0$.',
+  '<b>Was übrig bleibt.</b> Die Liste behauptet 51.611\u00a0$. Mit echten Kursen, Gebühren und Slippage ist es ein Verlust von 6.582\u00a0$.',
   '<b>Was noch gefunden wurde.</b> Hier hatte das Skript seine Vergangenheit umgeschrieben: 45 alte Trades fehlten im neueren Export.',
   '<b>Ist es Glück?</b> Dieselben Trades, tausendmal an zufälligen anderen Tagen.',
 ]} />

@@ -23,9 +23,9 @@ This guide goes through one trade on Bitcoin from the first look at the chart to
 step works the same for futures on the S&P 500, the Nasdaq, oil, gold and Treasuries.
 
 <Key items={[
-  ['0.444 BTC', 'the size that loses $250 at a stop placed outside the noise of an hour'],
-  ['$22.93', 'the costs of that trade, a tenth of the money at risk'],
-  ['210 of 1,000', 'traders who toss a coin end as well as one with a profit of $923'],
+  ['0.783 BTC', 'the size that loses $250 at a stop placed outside the noise of an hour'],
+  ['$39.67', 'the costs of that trade, a sixth of the money at risk'],
+  ['187 of 1,000', 'traders who toss a coin end as well as one with a profit of $1,459'],
 ]} />
 
 ## What you see when Luft opens
@@ -89,7 +89,7 @@ The size of a position follows from two decisions: how much you can lose, and wh
 
 > **Size** = (most you can lose − costs) ÷ distance from entry to stop
 
-In the picture the trader may lose $250. The entry is near 48,389 and the stop at 47,878.8, so the distance is about $510. The costs are $23. That is (250 − 23) ÷ 510, about 0.44 BTC. Luft takes the exact prices, rounds down and writes 0.444.
+In the picture the trader may lose $250. The entry is near 49,262 and the stop at 48,993.8, so the distance is about $268. The costs are $40. That is (250 − 40) ÷ 268, about 0.78 BTC. Luft takes the exact prices, rounds down and writes 0.783.
 
 <Marked name="luft-ticket" alt="The order in Luft with seven numbered parts: side, most you can lose, time in the trade, stop and target, checks, size and costs, button" items={[
   '<b>Buy or sell short.</b> Below it, <b>Market</b> gets you in at once and <b>Limit</b> waits for your price.',
@@ -114,7 +114,7 @@ Under the stop there are two buttons. **Wide** puts it where noise gets 1 time i
 close, on a busy afternoon far away. A fixed distance, or a fixed multiple of ATR, cannot do that. In our test a stop of 2 ATR was hit by noise in [9 of 100 trades held for three candles and in 65 of 100 held for
 48](/blog/atr-stop-loss-multiplier/).
 
-The holding time matters more than most people expect. Here is the same $250 on Bitcoin, minutes apart, with the stop on **Wide**:
+The holding time matters more than most people expect. Here is the same $250 on Bitcoin on a busier day than the one in the picture, minutes apart, with the stop on **Wide**:
 
 | Time in the trade | Distance of the stop | Size | Costs | Costs of your $250 |
 |---|---|---|---|---|
@@ -154,9 +154,9 @@ Press the button, and a card takes the place of the order.
 
 - **Close** ends the trade now.
 - **Close half** takes half of it off and leaves the rest running.
-- **Stop to break-even** moves the stop to where all costs are covered. The card says from which profit on that is possible, in the picture from about $35.
+- **Stop to break-even** moves the stop to where all costs are covered. The card says from which profit on that is possible, in the picture from about $33.
 
-The odds are the interesting part. The trade in the picture was opened with a 10% chance that noise reaches the stop, and stands at 16%. That is a normal course of events and no reason to act. Luft speaks up when something
+The odds are the interesting part. The trade in the picture was opened with a 9% chance that noise reaches the stop, and stands at 14%. That is a normal course of events and no reason to act. Luft speaks up when something
 really changes: when the odds jump, when a release is due, or when the prices stop coming in.
 
 Leave the screen if you like. [Your phone](/luft/docs/phone/) can tell you when the trade closes.
@@ -167,15 +167,15 @@ Most journals are lists of wins and losses. The useful question is *why* the mon
 
 <Marked name="luft-trade" alt="A finished trade in the Black box of Luft: the path of the price, the parts of the result, and the same entry with other exits" items={[
   '<b>The path of the price</b> between entry, stop and target. The part you were in is coloured, and the recording goes on after your exit.',
-  '<b>What the result is made of.</b> The idea earned $26.88, fees took $11.58, and $15.27 were left.',
+  '<b>What the result is made of.</b> The idea earned $151.61, fees took $10.95, and $142.25 were left, with the other costs counted.',
   '<b>The same entry, traded differently.</b> What a wider stop would have brought, or no target.',
 ]} />
 
 One trade proves little. The sum of all of them says more:
 
 <Marked name="luft-money" alt="Where the money went in Luft: ideas before cost, fees, and the card Skill or luck" items={[
-  '<b>Ideas, before any cost:</b> +$855.43. The entries were right on balance.',
-  '<b>Fees:</b> −$738.79. That is 86 cents of every dollar the ideas made.',
+  '<b>Ideas, before any cost:</b> +$1,238.04. The entries were right on balance.',
+  '<b>Fees:</b> −$877.78. That is 71 cents of every dollar the ideas made.',
   '<b>Skill or luck.</b> The average trade in R, and the range in which the true average probably lies.',
 ]} />
 
@@ -186,8 +186,8 @@ Two habits make the journal better:
 1. **Tag the trade in its first minutes.** "By plan", "revenge", "news". A tag that you add when you know the result only explains the result. Luft notes when you put it and compares only the early ones.
 2. **Write one sentence.** The card is under the open trade. What did you see, and what would prove you wrong?
 
-After 20 trades the table **Patterns, or luck?** compares them by market, side, weekday, time of day and tag. Its last column says how often chance alone produces a group that striking. On the account in our pictures Tuesday looked bad, with an
-average of −0.25 R against +0.04 R on the other days. Chance does that in 88 of 100 cases, so there is no reason to give up Tuesdays.
+After 20 trades the table **Patterns, or luck?** compares them by market, side, weekday, time of day and tag. Its last column says how often chance alone produces a group that striking. On the account in our pictures Wednesday looked good, with an
+average of +0.29 R against −0.05 R on the other days. Chance does that in 57 of 100 cases, so there is no reason to trade more on Wednesdays.
 
 Then comes the uncomfortable card. Before every trade Luft writes down what it says to it: go, no, or a smaller size. **If you had listened to Luft** counts [what listening would have been worth](/luft/docs/listening-to-luft/).
 
@@ -197,9 +197,9 @@ You are in profit. Would anybody be who had traded as often, as large and in the
 
 Press **An invented trader** first. For each of its 138 trades a coin decided whether to buy or to sell $10,000 of Bitcoin, at the real prices of the last three months.
 
-<Marked name="luft-twins" alt="A thousand twins in Luft drawn as dots by their result; the coin with +$923 stands in the middle of them, 210 did as well or better" />
+<Marked name="luft-twins" alt="A thousand twins in Luft drawn as dots by their result; the coin with +$1,459 stands among them, 187 did as well or better" />
 
-The coin ended with a profit of $923 after fees. That is a result people show to their friends, and 210 of 1,000 twins did at least as well. To speak of skill, Luft wants fewer than 20.
+The coin ended with a profit of $1,459 after fees. That is a result people show to their friends, and 187 of 1,000 twins did at least as well. To speak of skill, Luft wants fewer than 20.
 
 For your own answer you need 50 finished trades on at least ten days. They can come from the practice account, from [your account at Binance](/luft/docs/connect-binance/) or [in NinjaTrader 8](/luft/docs/connect-ninjatrader/), or
 [from a file](/luft/docs/twins/). Take all of them, the bad months too.
@@ -238,7 +238,7 @@ The page **Detector** does the same for strategies of other people. Export the l
 
 <Marked name="luft-detector" alt="The Detector of Luft on a strategy from TradingView: verdict, what is left of the profit, what else was found, comparison with luck" items={[
   '<b>The verdict</b> in one sentence. This strategy filled its orders at Heikin Ashi prices, averages nobody could trade at.',
-  '<b>What is left.</b> The list claims $51,057. With real prices, fees and slippage it is a loss of $7,307.',
+  '<b>What is left.</b> The list claims $51,611. With real prices, fees and slippage it is a loss of $6,582.',
   '<b>What else was found.</b> Here the script had rewritten its past: 45 old trades were gone from the newer export.',
   '<b>Is it luck?</b> The same trades on random other days, a thousand times.',
 ]} />

@@ -23,9 +23,9 @@ Esta guía sigue una operación en Bitcoin desde la primera mirada al gráfico h
 pasos son iguales para los futuros del S&P 500, el Nasdaq, el petróleo, el oro y las notas del Tesoro.
 
 <Key items={[
-  ['0,444 BTC', 'el tamaño que pierde US$250 con un stop puesto fuera del ruido de una hora'],
-  ['US$22,93', 'los costos de esa operación, una décima parte del dinero en riesgo'],
-  ['210 de 1000', 'traders que lanzan una moneda terminan igual de bien o mejor que uno con US$923 de ganancia'],
+  ['0,783 BTC', 'el tamaño que pierde US$250 con un stop puesto fuera del ruido de una hora'],
+  ['US$39,67', 'los costos de esa operación, una sexta parte del dinero en riesgo'],
+  ['187 de 1000', 'traders que lanzan una moneda terminan igual de bien o mejor que uno con US$1459 de ganancia'],
 ]} />
 
 ## Qué se ve al abrir Luft
@@ -89,7 +89,7 @@ El tamaño de una posición sale de dos decisiones: cuánto puede perder y en qu
 
 > **Tamaño** = (lo máximo que puede perder − costos) ÷ distancia de la entrada al stop
 
-En la imagen, el trader puede perder US$250. La entrada está cerca de 48.389 y el stop en 47.878,8, así que la distancia es de unos US$510. Los costos son US$23. Eso es (250 − 23) ÷ 510, unos 0,44 BTC. Luft toma los precios exactos, redondea hacia abajo y escribe 0,444.
+En la imagen, el trader puede perder US$250. La entrada está cerca de 49.262 y el stop en 48.993,8, así que la distancia es de unos US$268. Los costos son US$40. Eso es (250 − 40) ÷ 268, unos 0,78 BTC. Luft toma los precios exactos, redondea hacia abajo y escribe 0,783.
 
 <Marked name="luft-ticket" alt="La orden en Luft con siete partes numeradas: dirección, lo máximo que puede perder, duración de la operación, stop y objetivo, comprobaciones, tamaño y costos, botón" items={[
   '<b>Buy</b> (comprar) o <b>Sell short</b> (vender en corto). Debajo, <b>Market</b> (a mercado) entra de inmediato y <b>Limit</b> (limitada) espera su precio.',
@@ -114,7 +114,7 @@ Debajo del stop hay dos botones. **Wide** (amplio) lo pone donde el ruido llega 
 cerca; en una tarde agitada, lejos. Una distancia fija, o un múltiplo fijo del ATR, no puede hacer eso. En nuestra prueba, el ruido tocó un stop de 2 ATR en [9 de cada 100 operaciones de tres velas y en 65 de cada 100 de
 48](/es/blog/atr-stop-loss-multiplier/).
 
-La duración importa más de lo que cree la mayoría. Estos son los mismos US$250 en Bitcoin, con minutos de diferencia y el stop en **Wide**:
+La duración importa más de lo que cree la mayoría. Estos son los mismos US$250 en Bitcoin en un día más movido que el de la imagen, con minutos de diferencia y el stop en **Wide**:
 
 | Duración de la operación | Distancia del stop | Tamaño | Costos | Costos sobre los US$250 |
 |---|---|---|---|---|
@@ -154,9 +154,9 @@ Pulse el botón, y una tarjeta ocupará el lugar de la orden.
 
 - **Close** (cerrar) termina la operación ahora mismo.
 - **Close half** (cerrar la mitad) retira la mitad y deja correr el resto.
-- **Stop to break-even** (stop al punto de equilibrio) lleva el stop al precio que cubre todos los costos. La tarjeta dice a partir de qué ganancia se puede; en la imagen, desde unos US$35.
+- **Stop to break-even** (stop al punto de equilibrio) lleva el stop al precio que cubre todos los costos. La tarjeta dice a partir de qué ganancia se puede; en la imagen, desde unos US$33.
 
-Lo interesante es la probabilidad. La operación de la imagen se abrió con un 10% de probabilidad de que el ruido llegara al stop, y ahora está en el 16%. Es lo normal en el curso de una operación y no obliga a hacer nada. Luft avisa cuando algo
+Lo interesante es la probabilidad. La operación de la imagen se abrió con un 9% de probabilidad de que el ruido llegara al stop, y ahora está en el 14%. Es lo normal en el curso de una operación y no obliga a hacer nada. Luft avisa cuando algo
 cambia de verdad: cuando la probabilidad da un salto, cuando está por salir un dato económico o cuando dejan de llegar los precios.
 
 Si quiere, aléjese de la pantalla. [Su teléfono](/luft/docs/phone/) puede avisarle cuando se cierre la operación.
@@ -167,15 +167,15 @@ Casi todos los diarios son listas de ganancias y pérdidas. La pregunta útil es
 
 <Marked name="luft-trade" alt="Una operación terminada en la Black box de Luft: el camino del precio, las partes del resultado y la misma entrada con otras salidas" items={[
   '<b>El camino del precio</b> entre la entrada, el stop y el objetivo. El tramo en el que usted estuvo dentro va en color, y la grabación sigue después de su salida.',
-  '<b>De qué se compone el resultado.</b> La idea ganó US$26,88, las comisiones se llevaron US$11,58 y quedaron US$15,27.',
+  '<b>De qué se compone el resultado.</b> La idea ganó US$151,61, las comisiones se llevaron US$10,95 y, con los demás costos, quedaron US$142,25.',
   '<b>La misma entrada, con otra salida.</b> Lo que habría dado un stop más amplio, o no poner objetivo.',
 ]} />
 
 Una sola operación demuestra poco. La suma de todas dice más:
 
 <Marked name="luft-money" alt="Adónde fue el dinero en Luft: las ideas antes de costos, las comisiones y la tarjeta Skill or luck" items={[
-  '<b>Las ideas, antes de costos:</b> +US$855,43. En conjunto, las entradas fueron acertadas.',
-  '<b>Las comisiones:</b> −US$738,79. Son 86 centavos de cada dólar que ganaron las ideas.',
+  '<b>Las ideas, antes de costos:</b> +US$1238,04. En conjunto, las entradas fueron acertadas.',
+  '<b>Las comisiones:</b> −US$877,78. Son 71 centavos de cada dólar que ganaron las ideas.',
   '<b>Skill or luck</b> (habilidad o suerte). La operación media en R y el rango en el que probablemente está la media verdadera.',
 ]} />
 
@@ -186,8 +186,8 @@ Dos hábitos mejoran el diario:
 1. **Ponga una etiqueta en los primeros minutos.** «By plan» (según el plan), «revenge» (revancha), «news» (noticias). Una etiqueta puesta cuando ya se conoce el resultado solo explica el resultado. Luft anota en qué momento la puso y compara solo las tempranas.
 2. **Escriba una frase.** La tarjeta está debajo de la operación abierta. ¿Qué vio, y qué demostraría que se equivoca?
 
-Después de 20 operaciones, la tabla **Patterns, or luck?** (¿patrones o suerte?) las compara por mercado, dirección, día de la semana, hora del día y etiqueta. La última columna dice con qué frecuencia el puro azar produce un grupo tan llamativo. En la cuenta de nuestras imágenes, los martes se veían mal, con una
-media de −0,25 R frente a +0,04 R en los demás días. El azar hace eso en 88 de cada 100 casos, así que no hay motivo para renunciar a los martes.
+Después de 20 operaciones, la tabla **Patterns, or luck?** (¿patrones o suerte?) las compara por mercado, dirección, día de la semana, hora del día y etiqueta. La última columna dice con qué frecuencia el puro azar produce un grupo tan llamativo. En la cuenta de nuestras imágenes, los miércoles se veían bien, con una
+media de +0,29 R frente a −0,05 R en los demás días. El azar hace eso en 57 de cada 100 casos, así que no hay motivo para operar más los miércoles.
 
 Después viene la tarjeta incómoda. Antes de cada operación, Luft deja escrito qué opina de ella: adelante, no, o un tamaño menor. **If you had listened to Luft** (si le hubiera hecho caso a Luft) calcula [cuánto habría valido hacerle caso](/luft/docs/listening-to-luft/).
 
@@ -197,9 +197,9 @@ Usted va ganando. ¿Iría ganando también cualquiera que hubiera operado con la
 
 Pulse primero **An invented trader** (un trader inventado). En cada una de sus 138 operaciones, una moneda decidió si compraba o vendía US$10.000 de Bitcoin, a los precios reales de los últimos tres meses.
 
-<Marked name="luft-twins" alt="Mil gemelos en Luft, dibujados como puntos según su resultado; la moneda, con +US$923, está en medio de ellos, y a 210 les fue igual de bien o mejor" />
+<Marked name="luft-twins" alt="Mil gemelos en Luft, dibujados como puntos según su resultado; la moneda, con +US$1459, está entre ellos, y a 187 les fue igual de bien o mejor" />
 
-La moneda terminó con una ganancia de US$923 después de comisiones. Es un resultado que la gente les enseña a sus amigos, y a 210 de los 1000 gemelos les fue al menos igual de bien. Para hablar de habilidad, Luft pide que sean menos de 20.
+La moneda terminó con una ganancia de US$1459 después de comisiones. Es un resultado que la gente les enseña a sus amigos, y a 187 de los 1000 gemelos les fue al menos igual de bien. Para hablar de habilidad, Luft pide que sean menos de 20.
 
 Para su propia respuesta necesita 50 operaciones terminadas en al menos diez días. Pueden venir de la cuenta de práctica, de [su cuenta de Binance](/luft/docs/connect-binance/), de [NinjaTrader 8](/luft/docs/connect-ninjatrader/) o
 [de un archivo](/luft/docs/twins/). Inclúyalas todas, también las de los meses malos.
@@ -238,7 +238,7 @@ La página **Detector** hace lo mismo con las estrategias de otros. Exporte la l
 
 <Marked name="luft-detector" alt="El Detector de Luft con una estrategia de TradingView: veredicto, lo que queda de la ganancia, qué más se encontró y la comparación con la suerte" items={[
   '<b>El veredicto</b> en una frase. Esta estrategia ejecutaba sus órdenes a precios de Heikin Ashi, promedios a los que nadie podía operar.',
-  '<b>Lo que queda.</b> La lista dice haber ganado US$51.057. Con precios reales, comisiones y deslizamiento, es una pérdida de US$7307.',
+  '<b>Lo que queda.</b> La lista dice haber ganado US$51.611. Con precios reales, comisiones y deslizamiento, es una pérdida de US$6582.',
   '<b>Qué más se encontró.</b> Aquí el script había reescrito su pasado: 45 operaciones antiguas ya no estaban en la exportación más nueva.',
   '<b>¿Es suerte?</b> Las mismas operaciones en otros días al azar, mil veces.',
 ]} />

@@ -1,7 +1,7 @@
 """Pictures of a running program with the parts that matter outlined and numbered, wide and for a phone.
 
 Used by luft_guide.py and gotha_guide.py. A shot is a page, what to press on it, and the parts to mark: selectors of Playwright. The rest of the screen
-is dimmed a little. The numbers stand in the picture, their explanations in the text (src/components/Marked.astro).
+turns a little paler. The numbers stand in the picture, their explanations in the text (src/components/Marked.astro).
 """
 import base64
 import io
@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "src" / "assets" / "guide"
 FONT = base64.b64encode((ROOT / "public" / "fonts" / "manrope-latin.woff2").read_bytes()).decode()
 STILL = "*{scrollbar-width:none!important;caret-color:transparent!important}::-webkit-scrollbar{display:none!important}"
-LINE, BADGE, INK = "#c9a4ff", "#c9a4ff", "#17131f"
+LINE, BADGE, INK = "#5b2da3", "#5b2da3", "#ffffff"
 COLUMN = 720  # how wide a picture stands in the text: lines and numbers are drawn so that they look the same in each
 
 
@@ -66,13 +66,13 @@ def draw(browser, picture, boxes, clip, dim, scale, phone, gap=5, side=0):
         holes += f"M{x0 + q} {y0}H{x1 - q}Q{x1} {y0} {x1} {y0 + q}V{y1 - q}Q{x1} {y1} {x1 - q} {y1}H{x0 + q}Q{x0} {y1} {x0} {y1 - q}V{y0 + q}Q{x0} {y0} {x0 + q} {y0}Z"
         lines += f'<rect x="{x0}" y="{y0}" width="{x1 - x0}" height="{y1 - y0}" rx="{q}" fill="none" stroke="{LINE}" stroke-width="{2.2 * k}" filter="url(#g)"/>'
         if n:
-            badges += (f'<circle cx="{bx}" cy="{by}" r="{r}" fill="{BADGE}" stroke="#0f0b16" stroke-width="{2.5 * k}"/>'
+            badges += (f'<circle cx="{bx}" cy="{by}" r="{r}" fill="{BADGE}" stroke="#ffffff" stroke-width="{2.5 * k}"/>'
                        f'<text x="{bx}" y="{by}" dy=".355em" text-anchor="middle" font-size="{15 * k}">{n}</text>')
     page = browser.new_context(viewport={"width": round(w), "height": round(h)}, device_scale_factor=scale).new_page()
     page.set_content(f"""<style>@font-face{{font-family:M;src:url(data:font/woff2;base64,{FONT});font-weight:200 800}}*{{margin:0}}text{{font-family:M;font-weight:800;fill:{INK}}}
       img,svg{{position:absolute;left:0;top:0;width:{w}px;height:{h}px;display:block}}</style><img src="data:image/png;base64,{base64.b64encode(data.getvalue()).decode()}">
-      <svg viewBox="0 0 {w} {h}"><filter id="g" x="-30%" y="-30%" width="160%" height="160%" filterUnits="objectBoundingBox"><feDropShadow dx="0" dy="0" stdDeviation="{4 * k}" flood-color="#a26bff" flood-opacity=".75"/></filter>
-      <path d="M0 0H{w}V{h}H0Z{holes}" fill="#08050e" fill-opacity="{dim}" fill-rule="evenodd"/>{lines}{badges}</svg>""")
+      <svg viewBox="0 0 {w} {h}"><filter id="g" x="-30%" y="-30%" width="160%" height="160%" filterUnits="objectBoundingBox"><feDropShadow dx="0" dy="0" stdDeviation="{4 * k}" flood-color="#7b4bd6" flood-opacity=".32"/></filter>
+      <path d="M0 0H{w}V{h}H0Z{holes}" fill="#ffffff" fill-opacity="{dim * 1.5:.2f}" fill-rule="evenodd"/>{lines}{badges}</svg>""")
     page.evaluate("document.fonts.ready")
     page.wait_for_timeout(120)
     out = Image.open(io.BytesIO(page.screenshot())).convert("RGB")
@@ -99,7 +99,7 @@ def run(site, shots, only=(), css="", ready=2500):
                 tall = phone and len(s.get("marks", ())) > 1 and s.get("tall", 1700)          # on a phone the parts stand below each other: the picture runs from the first to the last
                 size = (390, tall or s.get("height", 780)) if phone else s.get("size", (1280, 800))
                 scale = 2
-                page = browser.new_context(viewport={"width": size[0], "height": size[1]}, device_scale_factor=scale, color_scheme="dark", reduced_motion="reduce",
+                page = browser.new_context(viewport={"width": size[0], "height": size[1]}, device_scale_factor=scale, color_scheme="light", reduced_motion="reduce",
                                            has_touch=False, locale="en-US", bypass_csp=True).new_page()
                 page.set_default_timeout(9000)
                 page.on("pageerror", lambda e: print("ERROR", str(e)[:200]))

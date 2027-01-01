@@ -345,13 +345,13 @@ const de: Words = {
     no: 'Jemand muss Nein sagen',
     noText: 'Das Tagesverlustlimit, der Trailing Drawdown Ihrer Prop-Firma, Gebühren, Slippage, ein Zinsentscheid in elf Minuten. Luft behält alles zugleich im Blick und nennt Ihnen eine Zahl: die größte Position, die Sie sich noch leisten können. An manchen Tagen ist sie null.',
     noFacts: [['Es sagt Nein', 'Stop im Rauschen, Limit fast aufgebraucht, zu viele Verluste in Folge'], ['Es sagt: kleiner', 'Die Größe, die jede Regel einhält, und die Regel, die entscheidet']],
-    noAlt: 'Luft mit einem Bitcoin-Chart und der Order daneben: 600 $ waren gewünscht, die Regeln erlauben 250 $, und ein gelber Hinweis sagt, dass Gebühren und Slippage 44 % des Stop-Abstands kosten',
+    noAlt: 'Luft mit einem Bitcoin-Chart und der Order daneben: Der Stop steht so nah, dass Gebühren und Slippage 102 % seines Abstands kosten würden und das Rauschen allein ihn in 41 % der Fälle erreicht, und auf der Schaltfläche steht: Your rules say no (Ihre Regeln sagen Nein)',
     twins: 'Lernen Sie tausend andere Versionen von sich kennen',
     twinsText: [
       'Alle tausend handeln dieselben Märkte, dieselbe Richtung, dieselben Größen, zu denselben Uhrzeiten, nur an anderen Tagen. Luft lässt sie alle durchspielen und zeigt, wo Sie unter ihnen stehen. Von dort sieht ein guter Monat anders aus.',
-      'Hier hat eine Münze jede Entscheidung getroffen und lag am Ende trotzdem 690\u00a0$ im Plus. 206 ihrer tausend Zwillinge waren mindestens genauso gut.',
+      'Hier hat eine Münze jede Entscheidung getroffen und lag am Ende trotzdem 1.459\u00a0$ im Plus. 187 ihrer tausend Zwillinge waren mindestens genauso gut.',
     ],
-    twinsAlt: '1.000 Kopien einer Trading-Historie als Punkte nach ihrem Ergebnis, 206 davon mindestens so gut wie der Trader',
+    twinsAlt: '1.000 Kopien einer Trading-Historie als Punkte nach ihrem Ergebnis, 187 davon mindestens so gut wie der Trader',
     days: [
       ['Ein Tag kann zu gut sein', 'Viele Prop-Firmen wollen sehen, dass nicht ein einziger Glückstag die ganze Arbeit getan hat. Bringt Ihr bester Tag einen zu großen Anteil, rückt das Ziel von Ihnen weg.', 'Luft rechnet das vor dem Trade aus. Wo ein Tag 55\u00a0% bringen darf, macht ein bester Tag von 1.800\u00a0$ aus einem Gewinnziel von 3.000\u00a0$ eines von 3.273\u00a0$. Das Orderticket nennt das Kursziel, bei dem das Gewinnziel bleibt, wo es ist.'],
       ['Schreiben Sie es auf, bevor Sie wissen, wie es ausgeht', 'Nach einem Verlust war jeder Einstieg ein Impuls. Nach einem Gewinn war er der Plan. Deshalb wird ein Schlagwort nur dann mit dem Zufall verglichen, wenn es von Anfang an am Trade hing.', 'Neben Ihrer Notiz bewahrt Luft den Chart beim Einstieg und am Ende auf. Sie sehen, was Sie damals gesehen haben.'],
@@ -385,10 +385,10 @@ const de: Words = {
   trade: {
     name: 'Vom Plan zum Ergebnis', label: 'Luft, Moment für Moment', file: 'Die nächste Stunde',
     steps: {
-      plan: { label: 'Vorher', title: 'Sie nennen den Verlust. Luft nennt die Größe', text: 'Stop, Ziel und Kosten folgen daraus, und an beiden Linien im Chart steht der Betrag.', alt: 'Luft vor einem Trade in Bitcoin: höchstens 100 $ Verlust, daraus die Größe, der Stop bei −100 $, das Ziel bei +177 $ und die Kosten' },
+      plan: { label: 'Vorher', title: 'Sie nennen den Verlust. Luft nennt die Größe', text: 'Stop, Ziel und Kosten folgen daraus, und an beiden Linien im Chart steht der Betrag.', alt: 'Luft vor einem Trade in Bitcoin: höchstens 100 $ Verlust, daraus die Größe, der Stop bei −100 $, das Ziel bei +168 $ und die Kosten' },
       lever: { label: 'Hebel', title: 'Mit 25x wäre der Trade an 56 Tagen des letzten Jahres zwangsweise beendet worden', text: 'Jedes rote Feld ist einer davon.', alt: 'Ein Kalender des letzten Jahres mit 56 roten Tagen, an denen eine Bitcoin-Position mit Hebel 25x liquidiert worden wäre' },
-      run: { label: 'Währenddessen', title: 'Wie weit bis zum Stop, wie weit bis zum Ziel', text: 'Schließen, zur Hälfte schließen oder den Stop auf Break-even setzen.', alt: 'Drei offene Übungstrades in Luft: Bitcoin short mit +142 $, Solana short mit +25 $ und Ether long mit −6 $, dazu Stop, Einstieg und Ziel im Chart' },
-      after: { label: 'Danach', title: 'Was der Kurs brachte, was die Kosten nahmen', text: 'Zwölf Stunden in drei Zeilen.', alt: 'Luft nach dem Trade: Die Kursbewegung brachte 151,70 $, die Kosten nahmen 8,30 $, das Ergebnis ist +143,40 $, und der Weg vom Einstieg zum Ausstieg ist im Chart eingezeichnet' },
+      run: { label: 'Währenddessen', title: 'Wie weit bis zum Stop, wie weit bis zum Ziel', text: 'Schließen, zur Hälfte schließen oder den Stop auf Break-even setzen.', alt: 'Drei offene Übungstrades in Luft: Bitcoin short mit +162 $, Ether long mit +1 $ und Solana short mit −17 $, dazu Stop, Einstieg und Ziel im Chart' },
+      after: { label: 'Danach', title: 'Was der Kurs brachte, was die Kosten nahmen', text: 'Zwölf Stunden in drei Zeilen.', alt: 'Luft nach dem Trade: Die Kursbewegung brachte 170,01 $, die Kosten nahmen 8,58 $, das Ergebnis ist +161,44 $, und der Weg vom Einstieg zum Ausstieg ist im Chart eingezeichnet' },
     },
   },
   desk: {

@@ -29,6 +29,9 @@ def plain(page, phone, tf="1h"):
 def ticket(page, phone):
     plain(page, phone)
     tab("Trade")(page, phone)
+    page.fill("#risk", "250")
+    page.keyboard.press("Tab")
+    page.wait_for_timeout(2500)
 
 
 def cone(page, phone):
@@ -89,7 +92,8 @@ def replay(page, phone):
 
 
 def one(page, phone):
-    page.locator("tbody#trades tr >> nth=0").first.click()
+    page.evaluate("""() => { const gain = (r) => Number((r.textContent.match(/\\+\\$([\\d,.]+\\.\\d\\d)/) || [0, '0'])[1].replace(/,/g, ''));
+      [...document.querySelectorAll('tbody#trades tr')].slice(0, 20).sort((a, b) => gain(b) - gain(a))[0].click(); }""")          # one that reached its target shows more than one that went nowhere
     page.wait_for_timeout(2500)
     page.evaluate("document.querySelector('#detail').scrollIntoView({block: 'start'})")
 
@@ -112,7 +116,7 @@ def part(title):
 BOX = (900, 900)
 SHOTS = {
     "luft-screen": dict(path="/#chart", size=(1180, 760), do=ticket, gap=1, dim=0, marks=[("#pair", "ml"), ("#grid", "tm"), ("#panel", "bm"), ("#dock", "ml"), ("#account", "tr"), (".jump", "ml")],
-                        phone=dict(tall=1500)),
+                        phone=dict(tall=1500, marks=[("#pair", "ml"), ("#grid", "tm"), ("#panel", "bm"), None, ("#account", "tr"), (".jump", "br")])),
     "luft-ticket": dict(path="/#chart", size=(1180, 900), do=ticket, clip="#ticket", pad=10, dim=0, gap=3, side=5,
                         marks=[("#ticket .side", "ml"), ("#ticket .field:has(#risk)", "ml"), ("#ticket .field:has(#holds)", "ml"), ("#ticket .two", "ml"), ("#verdict", "ml"), ("#sum", "ml"), ("#send", "ml")],
                         phone=False),
@@ -126,9 +130,9 @@ SHOTS = {
     "luft-alerts": dict(path="/#chart", size=(1180, 620), do=tab("Alerts"), clip="#panel", pad=8, marks=[], phone=False),
     "luft-rules": dict(path="/#rules", size=(1040, 800), do=limits, dim=0, gap=2, clip=[part("One trade"), "[name=daily_loss]"], pad=6, marks=[(part("One trade"), "tl"), (part("The day"), "tl")], phone=dict(height=1250, most=630)),
     "luft-journal": dict(path="/#blackbox", size=(900, 660), dim=0, marks=[], phone=dict(height=844)),
-    "luft-money": dict(path="/#blackbox", size=(1040, 460), do=heading("Where the money went"), dim=.35, marks=[(".bars .bar.total >> nth=0", "ml"), (".bars .bar:not(.total) >> nth=0", "ml"), (card("Skill or luck"), "tr")], phone=dict(height=844)),
+    "luft-money": dict(path="/#blackbox", size=(1040, 460), do=heading("Where the money went"), dim=.35, gap=.5, side=7, marks=[(".bars .bar.total >> nth=0", "ml"), (".bars .bar:not(.total) >> nth=0", "ml"), (card("Skill or luck"), "tr")], phone=dict(height=844)),
     "luft-patterns": dict(path="/#blackbox", size=(900, 500), do=heading("Patterns, or luck?"), clip="#patterns", pad=8, marks=[], phone=dict(height=844)),
-    "luft-listen": dict(path="/#blackbox", size=(900, 640), do=heading("If you had listened to Luft"), clip="#worth .worth", pad=20, marks=[], phone=dict(height=844)),
+    "luft-listen": dict(path="/#blackbox", size=(900, 640), do=heading("If you had listened to Luft"), clip="#worth .worth", pad=6, marks=[], phone=dict(height=844)),
     "luft-trade": dict(path="/#blackbox", size=(1040, 720), do=one, dim=0, marks=[("#path", "ml"), ("#detail .bars", "ml"), ("#detail table >> nth=0", "tr")], phone=dict(height=844)),
     "luft-twins": dict(path="/#twin", size=(900, 860), do=press("text=An invented trader", wait=7000), marks=[], phone=dict(height=844)),
     "luft-words": dict(path="/#lab", size=(900, 560), do=lab, marks=[], phone=dict(height=700)),

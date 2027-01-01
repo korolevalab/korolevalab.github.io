@@ -16,7 +16,7 @@
 
   function draw(network, marked = {}) {
     erase();
-    erase = drawNetwork(canvas, network, {height: 620, center: network.meta?.center, onSelect: tell, ...marked});
+    erase = drawNetwork(canvas, network, {height: canvas.clientHeight || 560, center: network.meta?.center, onSelect: tell, ...marked});
   }
 
   // The kinds of connection to count stay as the address of the page has them.
@@ -34,18 +34,21 @@
     const link = element("a", d.label);
     link.href = d.url;
     title.append(link);
-    const own = element("a", "Put in the center", "button small");
+    const own = element("a", "Put in the center", "link-button");
     const params = connections();
     params.set("center", d.id);
     own.href = `/graph?${params}`;
-    const goal = element("button", "Find a way here", "small secondary");
+    const goal = element("button", "Find a way here", "link-button");
     goal.type = "button";
     goal.addEventListener("click", () => {
       pathForm.elements.to.value = `${d.label} [#${d.id}]`;
-      pathForm.elements.from.focus();
+      pathForm.elements.from.focus({preventScroll: true});
+      pathForm.scrollIntoView({block: "nearest"});
     });
-    info.replaceChildren(title, element("p", d.subtitle || d.kind, "muted small"),
-      element("p", `${d.degree} connection${d.degree === 1 ? "" : "s"}`, "small"), own, goal);
+    const links = element("p", undefined, "node-ways");
+    links.append(own, goal);
+    info.replaceChildren(title, element("p", `${d.subtitle || d.kind} · ${d.degree} connection${d.degree === 1 ? "" : "s"}`, "muted small"), links);
+    info.hidden = false;
   }
 
   pathForm.addEventListener("submit", async event => {
@@ -76,7 +79,9 @@
       drawAll();
     });
     pathResults.replaceChildren(...blocks, back);
+    info.hidden = true;
     draw(result.graph, {
+      ways: result.paths.map(path => path.nodes),
       pathNodes: new Set(result.paths.flatMap(path => path.nodes)),
       pathLinks: new Set(result.paths.flatMap(path => path.links)),
     });

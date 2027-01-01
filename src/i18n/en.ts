@@ -264,13 +264,13 @@ const en = {
     no: 'Someone has to say no',
     noText: 'The daily loss limit, the trailing drawdown of your prop firm, fees, slippage, a rate decision in eleven minutes. Luft holds all of it at once and gives you one number: the largest size you can still afford. Some days the number is zero.',
     noFacts: [['It says no', 'Stop inside the noise, limit nearly used up, too many losses in a row'], ['It says smaller', 'The size that keeps to every rule, with the rule that decides']] as Pairs,
-    noAlt: 'Luft with a Bitcoin chart and the order beside it: $600 was asked for, the rules allow $250, and a yellow note says that fees and slippage take 44% of the stop distance',
+    noAlt: 'Luft with a Bitcoin chart and the order beside it: the stop stands so close that fees and slippage would take 102% of its distance and noise alone reaches it 41% of the time, and the button says: Your rules say no',
     twins: 'Meet a thousand other versions of you',
     twinsText: [
       'They trade the same markets, the same sides, the same sizes, at the same hours, on other days. Luft lets them all play out and shows where you stand among them. A good month looks different from there.',
-      'Here a coin made every decision and still finished $690 ahead. 206 of its thousand twins did at least as well.',
+      'Here a coin made every decision and still finished $1,459 ahead. 187 of its thousand twins did at least as well.',
     ],
-    twinsAlt: '1,000 copies of a trading record as dots by their result, 206 of them at least as good as the trader',
+    twinsAlt: '1,000 copies of a trading record as dots by their result, 187 of them at least as good as the trader',
     days: [
       ['A day can be too good', 'Many prop firms want to see that one lucky day did not do all the work. If your best day brings too large a share, the goal moves away from you.', 'Luft does the sum before the trade. Where one day may bring 55%, a best day of $1,800 turns a goal of $3,000 into $3,273. The ticket names the target at which the goal stays where it is.'],
       ['Write it down before you know', 'After a loss, every entry was an impulse. After a win, it was the plan. So a tag is compared with luck only if it was on the trade at its very start.', 'Beside your note Luft keeps the chart at the entry and at the end. You see what you saw then.'],
@@ -304,10 +304,10 @@ const en = {
   trade: {
     name: 'From the plan to the result', label: 'Luft, moment by moment', file: 'Face the next hour',
     steps: {
-      plan: { label: 'Before', title: 'You name the loss. Luft names the size', text: 'Stop, target and costs follow from it, and both lines on the chart carry the money.', alt: 'Luft before a trade in Bitcoin: $100 at most to lose, and from it the size, the stop at −$100, the target at +$177 and the costs' },
+      plan: { label: 'Before', title: 'You name the loss. Luft names the size', text: 'Stop, target and costs follow from it, and both lines on the chart carry the money.', alt: 'Luft before a trade in Bitcoin: $100 at most to lose, and from it the size, the stop at −$100, the target at +$168 and the costs' },
       lever: { label: 'Leverage', title: 'With 25x, 56 days of the last year would have closed the trade by force', text: 'Every red square is one of them.', alt: 'A calendar of the last year with 56 red days on which a Bitcoin position with 25x leverage would have been liquidated' },
-      run: { label: 'During', title: 'How far to the stop, how far to the target', text: 'Close it, close half, or move the stop to break-even.', alt: 'Three open practice trades in Luft: Bitcoin short at +$142, Solana short at +$25 and Ether long at −$6, with stop, entry and target on the chart' },
-      after: { label: 'After', title: 'What the price brought, what the costs took', text: 'Twelve hours in three lines.', alt: 'Luft after the trade: the price move brought $151.70, the costs took $8.30, the result is +$143.40, and the way from entry to exit is drawn on the chart' },
+      run: { label: 'During', title: 'How far to the stop, how far to the target', text: 'Close it, close half, or move the stop to break-even.', alt: 'Three open practice trades in Luft: Bitcoin short at +$162, Ether long at +$1 and Solana short at −$17, with stop, entry and target on the chart' },
+      after: { label: 'After', title: 'What the price brought, what the costs took', text: 'Twelve hours in three lines.', alt: 'Luft after the trade: the price move brought $170.01, the costs took $8.58, the result is +$161.44, and the way from entry to exit is drawn on the chart' },
     },
   },
   /** The practice desk on /luft/. It goes to the browser as data, so it holds plain strings only. */

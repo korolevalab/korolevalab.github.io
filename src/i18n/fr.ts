@@ -344,13 +344,13 @@ const fr: Words = {
     no: 'Quelqu’un doit dire non',
     noText: 'La limite de perte journalière, le trailing drawdown de votre prop firm, les frais, le slippage, une décision de taux dans onze minutes. Luft tient compte de tout à la fois et vous donne un seul nombre\u00a0: la plus grande taille que vous puissiez encore vous permettre. Certains jours, ce nombre est zéro.',
     noFacts: [['Il dit non', 'Stop dans le bruit, limite presque épuisée, trop de pertes d’affilée'], ['Il dit moins', 'La taille qui respecte toutes les règles, avec la règle qui décide']],
-    noAlt: 'Luft avec un graphique du Bitcoin et l’ordre à côté\u00a0: 600\u00a0$ ont été demandés, les règles autorisent 250\u00a0$, et une note jaune indique que les frais et le slippage prennent 44\u00a0% de la distance au stop',
+    noAlt: 'Luft avec un graphique du Bitcoin et l’ordre à côté\u00a0: le stop est si proche que les frais et le slippage prendraient 102\u00a0% de sa distance et que le bruit seul l’atteint dans 41\u00a0% des cas, et le bouton dit Your rules say no (vos règles disent non)',
     twins: 'Rencontrez mille autres versions de vous',
     twinsText: [
       'Elles tradent les mêmes marchés, dans le même sens, avec les mêmes tailles, aux mêmes heures, d’autres jours. Luft les laisse toutes aller au bout et montre où vous vous situez parmi elles. Un bon mois a une autre allure, vu de là.',
-      'Ici, une pièce de monnaie a pris toutes les décisions et a tout de même fini avec 690\u00a0$ de gain. 206 de ses mille jumeaux ont fait au moins aussi bien.',
+      'Ici, une pièce de monnaie a pris toutes les décisions et a tout de même fini avec 1\u00a0459\u00a0$ de gain. 187 de ses mille jumeaux ont fait au moins aussi bien.',
     ],
-    twinsAlt: '1\u00a0000 copies d’un historique de trading sous forme de points classés par résultat, dont 206 au moins aussi bonnes que le trader',
+    twinsAlt: '1\u00a0000 copies d’un historique de trading sous forme de points classés par résultat, dont 187 au moins aussi bonnes que le trader',
     days: [
       ['Une journée peut être trop bonne', 'Beaucoup de prop firms veulent voir qu’un seul jour de chance n’a pas fait tout le travail. Si votre meilleure journée apporte une part trop grande, l’objectif s’éloigne de vous.', 'Luft fait le calcul avant le trade. Là où une journée peut apporter 55\u00a0%, une meilleure journée à 1\u00a0800\u00a0$ transforme un objectif de 3\u00a0000\u00a0$ en 3\u00a0273\u00a0$. Le ticket indique le take profit avec lequel l’objectif reste où il est.'],
       ['Notez-le avant de savoir', 'Après une perte, chaque entrée était une impulsion. Après un gain, c’était le plan. Une étiquette n’est donc comparée au hasard que si elle figurait sur le trade dès le tout début.', 'À côté de votre note, Luft garde le graphique à l’entrée et à la fin. Vous voyez ce que vous voyiez alors.'],
@@ -384,10 +384,10 @@ const fr: Words = {
   trade: {
     name: 'Du plan au résultat', label: 'Luft, moment par moment', file: 'Affronter l’heure qui vient',
     steps: {
-      plan: { label: 'Avant', title: 'Vous donnez la perte. Luft donne la taille', text: 'Le stop, l’objectif et les frais en découlent, et les deux lignes du graphique portent les montants.', alt: 'Luft avant un trade sur le Bitcoin\u00a0: 100\u00a0$ de perte au maximum, et à partir de là la taille, le stop à −100\u00a0$, l’objectif à +177\u00a0$ et les frais' },
+      plan: { label: 'Avant', title: 'Vous donnez la perte. Luft donne la taille', text: 'Le stop, l’objectif et les frais en découlent, et les deux lignes du graphique portent les montants.', alt: 'Luft avant un trade sur le Bitcoin\u00a0: 100\u00a0$ de perte au maximum, et à partir de là la taille, le stop à −100\u00a0$, l’objectif à +168\u00a0$ et les frais' },
       lever: { label: 'Levier', title: 'Avec un levier de 25x, 56 jours de l’année écoulée auraient fermé le trade de force', text: 'Chaque carré rouge est l’un d’eux.', alt: 'Un calendrier de l’année écoulée avec 56 jours rouges, où une position sur le Bitcoin avec un levier de 25x aurait été liquidée' },
-      run: { label: 'Pendant', title: 'Combien jusqu’au stop, combien jusqu’à l’objectif', text: 'Clôturez tout, clôturez la moitié, ou ramenez le stop au point mort.', alt: 'Trois trades fictifs ouverts dans Luft\u00a0: Bitcoin à la vente à +142\u00a0$, Solana à la vente à +25\u00a0$ et Ether à l’achat à −6\u00a0$, avec le stop, l’entrée et l’objectif sur le graphique' },
-      after: { label: 'Après', title: 'Ce que le prix a apporté, ce que les frais ont pris', text: 'Douze heures en trois lignes.', alt: 'Luft après le trade\u00a0: le mouvement du prix a rapporté 151,70\u00a0$, les frais ont pris 8,30\u00a0$, le résultat est de +143,40\u00a0$, et le chemin de l’entrée à la sortie est tracé sur le graphique' },
+      run: { label: 'Pendant', title: 'Combien jusqu’au stop, combien jusqu’à l’objectif', text: 'Clôturez tout, clôturez la moitié, ou ramenez le stop au point mort.', alt: 'Trois trades fictifs ouverts dans Luft\u00a0: Bitcoin à la vente à +162\u00a0$, Ether à l’achat à +1\u00a0$ et Solana à la vente à −17\u00a0$, avec le stop, l’entrée et l’objectif sur le graphique' },
+      after: { label: 'Après', title: 'Ce que le prix a apporté, ce que les frais ont pris', text: 'Douze heures en trois lignes.', alt: 'Luft après le trade\u00a0: le mouvement du prix a rapporté 170,01\u00a0$, les frais ont pris 8,58\u00a0$, le résultat est de +161,44\u00a0$, et le chemin de l’entrée à la sortie est tracé sur le graphique' },
     },
   },
   desk: {

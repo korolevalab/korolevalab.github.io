@@ -345,13 +345,13 @@ const es: Words = {
     no: 'Alguien tiene que decir que no',
     noText: 'El límite de pérdida diaria, el trailing drawdown de su cuenta de fondeo, las comisiones, el deslizamiento, una decisión de tasas dentro de once minutos. Luft lo tiene todo en cuenta a la vez y le da un solo número: el mayor tamaño que todavía puede permitirse. Hay días en que ese número es cero.',
     noFacts: [['Dice que no', 'Stop dentro del ruido, límite casi agotado, demasiadas pérdidas seguidas'], ['Dice que menos', 'El tamaño que cumple todas las reglas, y cuál de ellas decide']],
-    noAlt: 'Luft con un gráfico de Bitcoin y la orden al lado: se pidieron US$600, las reglas permiten US$250, y un aviso amarillo dice que las comisiones y el deslizamiento se llevan el 44% de la distancia al stop',
+    noAlt: 'Luft con un gráfico de Bitcoin y la orden al lado: el stop está tan cerca que las comisiones y el deslizamiento se llevarían el 102% de su distancia y el ruido por sí solo lo alcanza el 41% de las veces, y el botón dice: Your rules say no (sus reglas dicen que no)',
     twins: 'Conozca a otras mil versiones de usted',
     twinsText: [
       'Operan los mismos mercados, en la misma dirección, con los mismos tamaños y a las mismas horas, pero en otros días. Luft deja que todas lleguen hasta el final y le muestra qué lugar ocupa usted entre ellas. Desde ahí, un buen mes se ve distinto.',
-      'Aquí una moneda tomó todas las decisiones y aun así terminó ganando US$690. De sus mil gemelas, 206 lo hicieron igual de bien o mejor.',
+      'Aquí una moneda tomó todas las decisiones y aun así terminó ganando US$1459. De sus mil gemelas, 187 lo hicieron igual de bien o mejor.',
     ],
-    twinsAlt: '1000 copias de un historial de trading como puntos según su resultado; 206 de ellas son al menos tan buenas como el trader',
+    twinsAlt: '1000 copias de un historial de trading como puntos según su resultado; 187 de ellas son al menos tan buenas como el trader',
     days: [
       ['Un día puede ser demasiado bueno', 'Muchas empresas de fondeo quieren ver que un día de suerte no hizo todo el trabajo. Si su mejor día aporta una parte demasiado grande, la meta se le aleja.', 'Luft hace la cuenta antes de la operación. Donde un solo día puede aportar hasta el 55%, una ganancia de US$1800 en el mejor día convierte una meta de US$3000 en una de US$3273. La orden indica el objetivo con el que la meta se queda donde está.'],
       ['Escríbalo antes de saber cómo acaba', 'Después de una pérdida, toda entrada fue un impulso. Después de una ganancia, era el plan. Por eso una etiqueta se compara con la suerte solo si estaba en la operación desde el primer momento.', 'Junto a su nota, Luft guarda el gráfico de la entrada y el del final. Usted ve lo que vio entonces.'],
@@ -385,10 +385,10 @@ const es: Words = {
   trade: {
     name: 'Del plan al resultado', label: 'Luft, momento a momento', file: 'Enfrentar la próxima hora',
     steps: {
-      plan: { label: 'Antes', title: 'Usted fija la pérdida. Luft fija el tamaño', text: 'De ahí salen el stop, el objetivo y los costos, y las dos líneas del gráfico muestran el dinero.', alt: 'Luft antes de una operación en Bitcoin: US$100 de pérdida como máximo, y de ahí el tamaño, el stop en −US$100, el objetivo en +US$177 y los costos' },
+      plan: { label: 'Antes', title: 'Usted fija la pérdida. Luft fija el tamaño', text: 'De ahí salen el stop, el objetivo y los costos, y las dos líneas del gráfico muestran el dinero.', alt: 'Luft antes de una operación en Bitcoin: US$100 de pérdida como máximo, y de ahí el tamaño, el stop en −US$100, el objetivo en +US$168 y los costos' },
       lever: { label: 'Apalancamiento', title: 'Con 25x, 56 días del último año habrían cerrado la operación a la fuerza', text: 'Cada cuadro rojo es uno de ellos.', alt: 'Un calendario del último año con 56 días rojos en los que una posición de Bitcoin con apalancamiento 25x habría sido liquidada' },
-      run: { label: 'Durante', title: 'Cuánto falta para el stop, cuánto para el objetivo', text: 'Cerrar, cerrar la mitad o llevar el stop al punto de equilibrio.', alt: 'Tres operaciones de práctica abiertas en Luft: Bitcoin en corto con +US$142, Solana en corto con +US$25 y Ether en largo con −US$6, con stop, entrada y objetivo en el gráfico' },
-      after: { label: 'Después', title: 'Lo que trajo el precio, lo que se llevaron los costos', text: 'Doce horas en tres líneas.', alt: 'Luft después de la operación: el movimiento del precio trajo US$151,70, los costos se llevaron US$8,30, el resultado es +US$143,40, y el camino de la entrada a la salida está dibujado en el gráfico' },
+      run: { label: 'Durante', title: 'Cuánto falta para el stop, cuánto para el objetivo', text: 'Cerrar, cerrar la mitad o llevar el stop al punto de equilibrio.', alt: 'Tres operaciones de práctica abiertas en Luft: Bitcoin en corto con +US$162, Ether en largo con +US$1 y Solana en corto con −US$17, con stop, entrada y objetivo en el gráfico' },
+      after: { label: 'Después', title: 'Lo que trajo el precio, lo que se llevaron los costos', text: 'Doce horas en tres líneas.', alt: 'Luft después de la operación: el movimiento del precio trajo US$170,01, los costos se llevaron US$8,58, el resultado es +US$161,44, y el camino de la entrada a la salida está dibujado en el gráfico' },
     },
   },
   desk: {

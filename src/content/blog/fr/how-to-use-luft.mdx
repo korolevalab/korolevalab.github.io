@@ -23,9 +23,9 @@ Ce guide suit un seul trade sur le Bitcoin, du premier regard sur le graphique j
 étape est la même pour les futures sur le S&P 500, le Nasdaq, le pétrole, l’or et les bons du Trésor américain.
 
 <Key items={[
-  ['0,444 BTC', 'la taille qui perd 250 $ avec un stop placé hors du bruit d’une heure'],
-  ['22,93 $', 'les frais de ce trade, un dixième de l’argent en risque'],
-  ['210 sur 1 000', 'traders qui jouent à pile ou face finissent aussi bien ou mieux que l’un d’eux, qui a gagné 923 $'],
+  ['0,783 BTC', 'la taille qui perd 250 $ avec un stop placé hors du bruit d’une heure'],
+  ['39,67 $', 'les frais de ce trade, un sixième de l’argent en risque'],
+  ['187 sur 1 000', 'traders qui jouent à pile ou face finissent aussi bien ou mieux que l’un d’eux, qui a gagné 1 459 $'],
 ]} />
 
 ## Ce que l’on voit en ouvrant Luft
@@ -89,7 +89,7 @@ La taille d’une position découle de deux décisions : combien vous pouvez pe
 
 > **Taille** = (maximum que vous pouvez perdre − frais) ÷ distance entre l’entrée et le stop
 
-Dans l’image, le trader peut perdre 250 $. L’entrée est près de 48 389 et le stop à 47 878,8, soit une distance d’environ 510 $. Les frais sont de 23 $. Cela donne (250 − 23) ÷ 510, environ 0,44 BTC. Luft prend les prix exacts, arrondit vers le bas et écrit 0,444.
+Dans l’image, le trader peut perdre 250 $. L’entrée est près de 49 262 et le stop à 48 993,8, soit une distance d’environ 268 $. Les frais sont de 40 $. Cela donne (250 − 40) ÷ 268, environ 0,78 BTC. Luft prend les prix exacts, arrondit vers le bas et écrit 0,783.
 
 <Marked name="luft-ticket" alt="L’ordre dans Luft avec sept parties numérotées : sens, maximum à perdre, durée du trade, stop et objectif, contrôles, taille et frais, bouton" items={[
   '<b>Buy</b> (acheter) ou <b>Sell short</b> (vendre à découvert). En dessous, <b>Market</b> (au marché) vous fait entrer tout de suite et <b>Limit</b> (à cours limité) attend votre prix.',
@@ -114,7 +114,7 @@ Sous le stop, il y a deux boutons. **Wide** (large) le place là où le bruit ar
 proches, un après-midi agité, loin. Une distance fixe, ou un multiple fixe de l’ATR, ne sait pas faire cela. Dans notre test, le bruit a touché un stop de 2 ATR dans [9 trades sur 100 tenus trois bougies et dans 65 sur 100 tenus
 48](/fr/blog/atr-stop-loss-multiplier/).
 
-La durée compte plus que la plupart des gens ne le pensent. Voici les mêmes 250 $ sur le Bitcoin, à quelques minutes d’intervalle, avec le stop sur **Wide** :
+La durée compte plus que la plupart des gens ne le pensent. Voici les mêmes 250 $ sur le Bitcoin, un jour plus agité que celui de l’image, à quelques minutes d’intervalle, avec le stop sur **Wide** :
 
 | Durée du trade | Distance du stop | Taille | Frais | Part de vos 250 $ |
 |---|---|---|---|---|
@@ -154,9 +154,9 @@ Cliquez sur le bouton, et une carte prend la place de l’ordre.
 
 - **Close** (fermer) termine le trade tout de suite.
 - **Close half** (fermer la moitié) en retire la moitié et laisse courir le reste.
-- **Stop to break-even** (stop au point mort) déplace le stop là où tous les frais sont couverts. La carte dit à partir de quel gain c’est possible, dans l’image à partir d’environ 35 $.
+- **Stop to break-even** (stop au point mort) déplace le stop là où tous les frais sont couverts. La carte dit à partir de quel gain c’est possible, dans l’image à partir d’environ 33 $.
 
-La probabilité est la partie intéressante. Le trade de l’image a été ouvert avec 10 % de chances que le bruit atteigne le stop, et il en est à 16 %. C’est le cours normal des choses et non une raison d’agir. Luft prend la parole quand quelque chose
+La probabilité est la partie intéressante. Le trade de l’image a été ouvert avec 9 % de chances que le bruit atteigne le stop, et il en est à 14 %. C’est le cours normal des choses et non une raison d’agir. Luft prend la parole quand quelque chose
 change vraiment : quand la probabilité fait un bond, quand une publication approche ou quand les prix cessent d’arriver.
 
 Quittez l’écran si vous voulez. [Votre téléphone](/luft/docs/phone/) peut vous prévenir quand le trade se ferme.
@@ -167,15 +167,15 @@ La plupart des journaux sont des listes de gains et de pertes. La question utile
 
 <Marked name="luft-trade" alt="Un trade terminé dans la Black box de Luft : le trajet du prix, les parties du résultat et la même entrée avec d’autres sorties" items={[
   '<b>Le trajet du prix</b> entre l’entrée, le stop et l’objectif. La partie où vous étiez dedans est en couleur, et l’enregistrement continue après votre sortie.',
-  '<b>De quoi est fait le résultat.</b> L’idée a rapporté 26,88 $, les commissions ont pris 11,58 $, et il est resté 15,27 $.',
+  '<b>De quoi est fait le résultat.</b> L’idée a rapporté 151,61 $, les commissions ont pris 10,95 $, et, tous frais déduits, il est resté 142,25 $.',
   '<b>La même entrée, tradée autrement.</b> Ce qu’aurait donné un stop plus large, ou l’absence d’objectif.',
 ]} />
 
 Un seul trade prouve peu. La somme de tous en dit davantage :
 
 <Marked name="luft-money" alt="Où est passé l’argent dans Luft : les idées avant frais, les commissions et la carte Skill or luck" items={[
-  '<b>Les idées, avant tous frais :</b> +855,43 $. Dans l’ensemble, les entrées étaient justes.',
-  '<b>Les commissions :</b> −738,79 $. Soit 86 cents de chaque dollar rapporté par les idées.',
+  '<b>Les idées, avant tous frais :</b> +1 238,04 $. Dans l’ensemble, les entrées étaient justes.',
+  '<b>Les commissions :</b> −877,78 $. Soit 71 cents de chaque dollar rapporté par les idées.',
   '<b>Skill or luck</b> (talent ou chance). Le trade moyen en R, et la fourchette où se trouve probablement la vraie moyenne.',
 ]} />
 
@@ -186,8 +186,8 @@ Deux habitudes améliorent le journal :
 1. **Mettez une étiquette dans les premières minutes.** « By plan » (selon le plan), « revenge » (revanche), « news » (actualité). Une étiquette ajoutée quand on connaît le résultat ne fait qu’expliquer le résultat. Luft note le moment où vous la mettez et ne compare que les premières.
 2. **Écrivez une phrase.** La carte se trouve sous le trade ouvert. Qu’avez-vous vu, et qu’est-ce qui prouverait que vous avez tort ?
 
-Après 20 trades, le tableau **Patterns, or luck?** (des régularités, ou de la chance ?) les compare par marché, sens, jour de la semaine, heure et étiquette. Sa dernière colonne dit à quelle fréquence le hasard seul produit un groupe aussi frappant. Sur le compte de nos images, le mardi avait mauvaise mine, avec une
-moyenne de −0,25 R contre +0,04 R les autres jours. Le hasard fait cela dans 88 cas sur 100 : il n’y a donc aucune raison de renoncer aux mardis.
+Après 20 trades, le tableau **Patterns, or luck?** (des régularités, ou de la chance ?) les compare par marché, sens, jour de la semaine, heure et étiquette. Sa dernière colonne dit à quelle fréquence le hasard seul produit un groupe aussi frappant. Sur le compte de nos images, le mercredi avait bonne mine, avec une
+moyenne de +0,29 R contre −0,05 R les autres jours. Le hasard fait cela dans 57 cas sur 100 : il n’y a donc aucune raison de trader davantage le mercredi.
 
 Vient ensuite la carte qui dérange. Avant chaque trade, Luft écrit ce qu’il en dit : oui, non, ou une taille plus petite. **If you had listened to Luft** (si vous aviez écouté Luft) calcule [ce que l’écouter aurait valu](/luft/docs/listening-to-luft/).
 
@@ -197,9 +197,9 @@ Vous êtes en gain. N’importe qui le serait-il en ayant tradé aussi souvent, 
 
 Cliquez d’abord sur **An invented trader** (un trader inventé). Pour chacun de ses 138 trades, une pièce a décidé d’acheter ou de vendre 10 000 $ de Bitcoin, aux vrais prix des trois derniers mois.
 
-<Marked name="luft-twins" alt="Mille jumeaux dans Luft, dessinés comme des points selon leur résultat ; la pièce, avec +923 $, se trouve au milieu d’eux, et 210 ont fait aussi bien ou mieux" />
+<Marked name="luft-twins" alt="Mille jumeaux dans Luft, dessinés comme des points selon leur résultat ; la pièce, avec +1 459 $, se trouve parmi eux, et 187 ont fait aussi bien ou mieux" />
 
-La pièce a fini avec un gain de 923 $ après frais. C’est un résultat que l’on montre à ses amis, et 210 jumeaux sur 1 000 ont fait au moins aussi bien. Pour parler de talent, Luft en veut moins de 20.
+La pièce a fini avec un gain de 1 459 $ après frais. C’est un résultat que l’on montre à ses amis, et 187 jumeaux sur 1 000 ont fait au moins aussi bien. Pour parler de talent, Luft en veut moins de 20.
 
 Pour votre propre réponse, il vous faut 50 trades terminés sur au moins dix jours. Ils peuvent venir du compte fictif, de [votre compte chez Binance](/luft/docs/connect-binance/), de [NinjaTrader 8](/luft/docs/connect-ninjatrader/) ou
 [d’un fichier](/luft/docs/twins/). Prenez-les tous, les mauvais mois aussi.
@@ -238,7 +238,7 @@ La page **Detector** (détecteur) fait la même chose pour les stratégies des a
 
 <Marked name="luft-detector" alt="Le Detector de Luft sur une stratégie de TradingView : verdict, ce qui reste du gain, ce qui a été trouvé d’autre, comparaison avec la chance" items={[
   '<b>Le verdict</b> en une phrase. Cette stratégie exécutait ses ordres aux prix Heikin Ashi, des moyennes auxquelles personne ne pouvait trader.',
-  '<b>Ce qui reste.</b> La liste affiche 51 057 $. Avec de vrais prix, des commissions et du slippage, c’est une perte de 7 307 $.',
+  '<b>Ce qui reste.</b> La liste affiche 51 611 $. Avec de vrais prix, des commissions et du slippage, c’est une perte de 6 582 $.',
   '<b>Ce qui a été trouvé d’autre.</b> Ici, le script avait réécrit son passé : 45 anciens trades avaient disparu de l’export le plus récent.',
   '<b>Est-ce de la chance ?</b> Les mêmes trades à d’autres jours tirés au sort, mille fois.',
 ]} />

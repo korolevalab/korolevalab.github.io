@@ -257,18 +257,23 @@
 .has-tiles:active { cursor: grabbing; }
 .ground, .ground-names { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
 .ground { filter: brightness(.86) saturate(.82) contrast(1.04); }
-.is-streets > .ground { filter: invert(1) hue-rotate(180deg) brightness(.95) contrast(.86) saturate(.55); }
+.is-streets > .ground { filter: saturate(.5) contrast(.94) brightness(1.03); }
+:root[data-look="dark"] .is-streets > .ground { filter: invert(1) hue-rotate(180deg) brightness(.95) contrast(.86) saturate(.55); }
 .ground img { position: absolute; top: 0; left: 0; max-width: none; opacity: 0; transform-origin: 0 0; }
 .ground img.is-there { opacity: 1; }
-.ground-land { fill: #2a2236; stroke: #3d3349; stroke-width: .6; vector-effect: non-scaling-stroke; }
+.ground-land { fill: light-dark(#eae5f2, #2a2236); stroke: light-dark(#d3cadf, #3d3349); stroke-width: .6; vector-effect: non-scaling-stroke; }
 .ground-borders { fill: none; stroke: rgba(255, 255, 255, .42); stroke-width: .7; vector-effect: non-scaling-stroke; }
 .has-ground > .ground-names .ground-land { display: none; }
 .has-ground.is-streets > .ground-names .ground-borders, .has-ground > .ground-names.is-near .ground-borders { display: none; }
 .ground-names text { fill: rgba(255, 255, 255, .92); font-size: 11.5px; font-weight: 520; text-anchor: middle; paint-order: stroke; stroke: rgba(8, 8, 12, .72); stroke-width: 3px; stroke-linejoin: round; }
 .ground-names text.is-land { fill: rgba(255, 255, 255, .66); font-size: 11px; font-weight: 560; letter-spacing: .09em; text-transform: uppercase; }
+/* Without the squares the land is drawn in the colours of the look, and the names with it. */
+:root[data-look="light"] :not(.has-ground) > .ground-names text { fill: var(--muted); stroke: var(--halo); }
+/* Over a satellite picture, which is dark in both looks. */
+.has-ground:not(.is-streets) .map-labels text { fill: #fff; stroke: rgba(8, 8, 12, .75); }
 .ground-controls { position: absolute; top: .7rem; right: .7rem; z-index: 3; display: flex; gap: .5rem; cursor: default; }
 .ground-steps, .ground-layers { display: flex; gap: 1px; border-radius: 9px; background: var(--line); overflow: hidden; }
-:is(.ground-steps, .ground-layers) button { height: 2rem; min-width: 2.1rem; margin: 0; padding: 0 .75rem; border: 0; border-radius: 0; background: rgba(20, 16, 27, .9); color: var(--soft); font-size: .85rem; }
+:is(.ground-steps, .ground-layers) button { height: 2rem; min-width: 2.1rem; margin: 0; padding: 0 .75rem; border: 0; border-radius: 0; background: var(--over); color: var(--soft); font-size: .85rem; }
 :is(.ground-steps, .ground-layers) button:hover { background: var(--raised); color: var(--text); }
 .ground-layers button[aria-pressed="true"] { background: var(--raised); color: var(--text); }
 .ground-credit { position: absolute; right: 0; bottom: 0; z-index: 2; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin: 0; padding: .1rem .5rem; border-radius: 7px 0 0; background: rgba(12, 10, 17, .66); font-size: 10.5px; line-height: 1.5; cursor: default; }
@@ -288,8 +293,8 @@
 .things-map .home { fill: var(--amber); stroke: var(--side); stroke-width: 2; }
 .map-pin { position: absolute; display: flex; align-items: center; gap: .4rem; height: 1.9rem; margin: -.95rem 0 0 -.95rem; font-size: .85rem; font-weight: 550; white-space: nowrap; }
 .map-pin[hidden] { display: none; }
-.map-pin .pic { width: 1.9rem; height: 1.9rem; padding: .42rem; border: 1px solid var(--accent); border-radius: 50%; background: #2b1f3d; color: var(--accent-text); stroke-width: 3.4; }
-.map-pin span { padding: .05rem .45rem; border-radius: 6px; background: rgba(16, 13, 21, .78); }
+.map-pin .pic { width: 1.9rem; height: 1.9rem; padding: .42rem; border: 1px solid var(--accent); border-radius: 50%; background: light-dark(#fff, #2b1f3d); color: var(--accent-text); stroke-width: 3.4; }
+.map-pin span { padding: .05rem .45rem; border-radius: 6px; background: var(--over); }
 .map-pin.to-left { flex-direction: row-reverse; margin-left: 0; transform: translateX(calc(-100% + .95rem)); }
 .map-pin:hover { z-index: 2; color: var(--text); }
 .map-pin:hover .pic { background: var(--accent); color: var(--accent-ink); }

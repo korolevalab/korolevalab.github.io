@@ -603,7 +603,7 @@
     data.points.forEach((point, order) => { point.order = order; });
     const counts = d3.rollup(data.points, points => points.length, point => point.country);
     const shade = d3.scaleSequentialLog([1, Math.max(2, d3.max(counts.values()) || 2)],
-      d3.interpolateRgb("#7d5aa8", "#b98af0"));
+      share => `color-mix(in srgb, light-dark(#6a35c4, #b98af0) ${Math.round(share * 100)}%, light-dark(#a98bd8, #7d5aa8))`);
     land.selectAll("path").data([...features.values()].filter(feature => counts.has(feature.id))).join("path")
       .attr("class", "land has").style("fill", feature => shade(counts.get(feature.id)))
       .on("click", (event, feature) => openCountry(feature.id))

@@ -43,7 +43,7 @@ main{padding:28px 36px 0!important;max-width:none!important;height:740px;overflo
 .sc h1{margin:0;font-size:28px;line-height:1.2;letter-spacing:-.025em}.sc .lead{margin:4px 0 18px;color:var(--soft);font-size:15px}
 .sc h2{margin:0 0 6px;font-size:16px}.sc strong{font-weight:620}.s{display:block;color:var(--muted);font-size:13.5px;line-height:1.35}
 .ic{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
-.fc{display:inline-flex;flex:none;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#3d2a55;color:var(--text);font-size:14px;font-weight:650}.fc.sq{border-radius:10px;background:var(--raised);color:var(--soft)}
+.fc{display:inline-flex;flex:none;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#e6dff6;color:#4a2590;font-size:14px;font-weight:650}.fc.sq{border-radius:10px;background:var(--raised);color:var(--soft)}
 .st{display:inline-flex;align-items:baseline;gap:8px;color:var(--soft);font-size:14px;white-space:nowrap}.st:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}.st.a{color:var(--amber-text)}.st.a:before{background:var(--amber);border-radius:1px;transform:rotate(45deg)}.st.r{color:var(--rose-text)}.st.r:before{background:var(--rose);border-radius:1px}
 .bar{display:flex;align-items:center;gap:0 34px;padding:13px 20px;border-left:3px solid var(--line-strong);border-radius:4px 14px 14px 4px;background:var(--panel)}.bar.r{border-left-color:var(--rose)}.bar dl{display:flex;gap:34px;margin:0}.bar dt{color:var(--muted);font-size:13px}.bar dd{margin:1px 0 0;font-size:16.5px;font-weight:620;font-variant-numeric:tabular-nums}.bar .rose{color:var(--rose-text)}.bar .st{margin-left:auto}
 .own{display:flex;align-items:center;gap:11px;line-height:1.3}
@@ -59,9 +59,9 @@ table{width:100%;border-collapse:collapse;font-size:14.5px}th{padding:0 14px 7px
 /* one photo */
 .snap{display:grid;grid-template-columns:1.18fr 1fr;gap:34px}.post{margin:0;border-radius:14px;overflow:hidden;background:var(--panel)}.post img{display:block;width:100%;height:528px;object-fit:cover}.post figcaption{display:flex;align-items:center;gap:13px;padding:14px 18px;font-size:15.5px;line-height:1.4}
 .fx{margin:0 0 18px}.fx div{display:grid;grid-template-columns:104px 1fr;padding:9.5px 0;border-top:1px solid var(--line);font-size:15px}.fx dt{color:var(--muted)}.fx dd{margin:0;font-weight:560}.fx .s{font-weight:400}.snap .map{height:304px;margin:0}.snap .ground-controls,.snap .ground-names,.duo .ground-names{display:none}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}.duo .map{height:478px;margin:0}.duo .map>img{display:block;width:100%;height:100%;object-fit:cover}.duo svg.pin{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}.tagline{position:absolute;left:14px;top:14px;z-index:4;padding:5px 12px;border-radius:8px;background:rgba(12,9,17,.82);font-size:13.5px;font-weight:600}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}.duo .map{height:478px;margin:0}.duo .map>img{display:block;width:100%;height:100%;object-fit:cover}.duo svg.pin{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}.tagline{position:absolute;left:14px;top:14px;z-index:4;padding:5px 12px;border-radius:8px;background:rgba(12,9,17,.82);color:#fff;font-size:13.5px;font-weight:600}
 .pin circle{fill:#1b1226;stroke:#d3a6ff;stroke-width:2.2}.pin text{fill:#fff;font-size:14px;font-weight:700;text-anchor:middle}.pin .halo{fill:none;stroke:rgba(8,6,12,.55);stroke-width:6}.pin .field{fill:rgba(196,139,250,.1);stroke:#d3a6ff;stroke-width:2.4;stroke-linejoin:round}
-.same{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:18px 0 0;padding:0;list-style:none}.same li{display:flex;gap:11px;align-items:flex-start;font-size:14.5px;line-height:1.35}.same b{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border:2px solid #d3a6ff;border-radius:50%;font-size:13px}
+.same{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:18px 0 0;padding:0;list-style:none}.same li{display:flex;gap:11px;align-items:flex-start;font-size:14.5px;line-height:1.35}.same b{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border:2px solid var(--accent);border-radius:50%;font-size:13px}
 .go{display:flex;align-items:center;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}.go strong{margin-right:auto;font-size:17px}.go span{padding:7px 14px;border:1px solid var(--line-strong);border-radius:9px;font-size:14px;font-weight:560}
 /* the world */
 .world .map{height:560px;margin:0}.world #w .arc{fill:none;stroke-width:2.1;stroke-linecap:round}.world #w .glow{fill:none;stroke-width:9;opacity:.2;stroke-linecap:round}.world #w .hub{fill:#1b1226;stroke-width:2.4}.world #w .in{font-size:11.5px;font-weight:700;stroke:none;text-anchor:middle}.key{display:flex;gap:26px;margin:14px 0 0;color:var(--soft);font-size:14px}.key i{display:inline-block;width:22px;height:3px;margin:0 9px 4px 0;border-radius:2px}.key .n{margin-left:auto;color:var(--muted)}
@@ -128,7 +128,7 @@ def drone():
 
 def sun(b, phone):
     """The page of Gotha that finds places by a shadow, for the minute of the photo. A post of one metre stands for the thing in the picture."""
-    g = b.new_context(viewport={"width": 390, "height": 500} if phone else {"width": 1280, "height": 740}, device_scale_factor=2, reduced_motion="reduce", color_scheme="dark", bypass_csp=True).new_page()
+    g = b.new_context(viewport={"width": 390, "height": 500} if phone else {"width": 1280, "height": 740}, device_scale_factor=2, reduced_motion="reduce", color_scheme="light", bypass_csp=True).new_page()
     g.on("pageerror", lambda e: print("ERROR", e))
     g.goto(BASE + "/shadow")
     plain, exif = io.BytesIO(), Image.Exif()
@@ -257,8 +257,8 @@ FLOW_JS = """([icons, phone]) => { const box = document.getElementById('flow'), 
  const N = {bal:[0,0,'BO','','Baltasar Ondarreta','Signs the contract'],ciro:[1,0,'CB','','Ciro Belvanza','Owns the builder'],ines:[2,0,'IO','','Inés Ondarreta','Owns the holding'],state:[0,1,ic('state'),'sq','Ministry of public works','Pays from the budget'],nort:[1,1,ic('works'),'sq','Nortavia Obras','No staff, no diggers'],corv:[2,1,ic('key'),'sq','Corvantes Holding','British Virgin Islands']};
  const at = n => [X(col[N[n][0]]), Y(row[N[n][1]])]; const G = phone ? [['house','Villa','€18.4M',.17],['yacht','Yacht','€39M',.5],['plane','Jet','$24.5M',.83]] : [['house','Villa in Antibes','€18.4 million',.3],['yacht','Yacht Bruma Clara','€39 million',.6],['plane','Gulfstream G550','$24.5 million',.9]];
  let s = '', h = ''; const [m,n,c] = ['state','nort','corv'].map(at), k = phone ? .6 : 1;
- s += `<path d="M${m}L${n}" stroke="#5b4a78" stroke-width="${30*k}"/><path d="M${n}L${c}" stroke="#8a6a3a" stroke-width="${14*k}"/>`;
- G.forEach(([kind,name,sum,f]) => { const q = phone ? [X(f), Y(.9)] : [X(1)-190, Y(f)]; s += phone ? `<path d="M${c}C${c[0]} ${(c[1]+q[1])/2} ${q[0]} ${(c[1]+q[1])/2} ${q}" stroke="#8d4a57" stroke-width="3"/>` : `<path d="M${c}C${(c[0]+q[0])/2} ${c[1]} ${(c[0]+q[0])/2} ${q[1]} ${q}" stroke="#8d4a57" stroke-width="5"/>`;
+ s += `<path d="M${m}L${n}" stroke="#cdbff0" stroke-width="${30*k}"/><path d="M${n}L${c}" stroke="#f0c98a" stroke-width="${14*k}"/>`;
+ G.forEach(([kind,name,sum,f]) => { const q = phone ? [X(f), Y(.9)] : [X(1)-190, Y(f)]; s += phone ? `<path d="M${c}C${c[0]} ${(c[1]+q[1])/2} ${q[0]} ${(c[1]+q[1])/2} ${q}" stroke="#e59aa9" stroke-width="3"/>` : `<path d="M${c}C${(c[0]+q[0])/2} ${c[1]} ${(c[0]+q[0])/2} ${q[1]} ${q}" stroke="#e59aa9" stroke-width="5"/>`;
   h += `<div class="got" style="left:${q[0]}px;top:${q[1]}px">${ic(kind)}<div><strong>${name}</strong><span class="s">${sum}</span></div></div>`; });
  const tie = (a,b) => `<path d="M${at(a)}L${at(b)}" stroke="var(--line-strong)" stroke-width="1.5" stroke-dasharray="5 5"/>`; s += tie('bal','state')+tie('ciro','nort')+tie('ines','corv')+tie('bal','ciro')+tie('ciro','ines');
  for (const [i,j,f,css,name,says] of Object.values(N)) h += `<div class="nd" style="left:${X(col[i])}px;top:${Y(row[j])}px"><span class="fc ${css}">${f}</span><strong>${name}</strong><span class="s wide">${says}</span></div>`;
@@ -276,7 +276,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(executable_path=os.environ["CHROMIUM"])
     for phone in (False, True):
         size = {"width": 390, "height": 500} if phone else {"width": 1280, "height": 740}
-        g = b.new_context(viewport=size, device_scale_factor=2, reduced_motion="reduce", color_scheme="dark", bypass_csp=True).new_page()
+        g = b.new_context(viewport=size, device_scale_factor=2, reduced_motion="reduce", color_scheme="light", bypass_csp=True).new_page()
         g.on("pageerror", lambda e: print("ERROR", e))
         g.goto(BASE + "/property")
         g.add_style_tag(content=CSS)

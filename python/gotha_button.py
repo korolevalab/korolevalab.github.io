@@ -1,4 +1,4 @@
-"""Takes the pictures of the browser button, the page it saved, the one box and the page Sources, for /gotha/.
+"""Takes the pictures of the browser button, the page it saved, the one box, the page Sources, a part of a review, of a report and the network, for /gotha/ and /press/.
 
     CHROMIUM=<path> EXTENSION=<Gotha>/gotha/extension uv run --with playwright --with pillow python python/gotha_button.py http://localhost:8791
 
@@ -15,6 +15,7 @@ from PIL import Image
 from playwright.async_api import async_playwright
 
 SITE = sys.argv[1].rstrip("/")
+AROUND = 18  # white around a part, so that its words do not touch the edge
 ROOT = Path(__file__).resolve().parent.parent
 POST, EXTENSION = ROOT / "python" / "gotha_demo_files" / "post.html", Path(os.environ["EXTENSION"])
 ADDRESS = "https://x.com/emarquezexample/status/1998765432101234567"
@@ -24,16 +25,16 @@ BROWSER = """window.chrome = { tabs: { query: async () => [{ id: 1, url: %r, tit
   storage: { local: { get: async () => ({ connection: { base: 'http://127.0.0.1:8000', key: 'made-up-key-of-nobody' } }), set() {}, remove() {} }, session: { get: async () => ({}), remove: async () => {}, onChanged: { addListener() {} } } } };
   window.fetch = async () => new Response('{"profile": ""}', { headers: { 'Content-Type': 'application/json' } });""" % (ADDRESS, TITLE)
 FRAME = """<!doctype html><meta charset="utf-8"><style>
-* { box-sizing: border-box; } body { margin: 0; width: 760px; height: 600px; background: #100d15; font: 14px/1.4 system-ui, sans-serif; color: #cfc6da; overflow: hidden; }
-.bar { display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 14px; background: #1d1824; border-bottom: 1px solid #2b2435; }
-.bar i { width: 11px; height: 11px; border-radius: 50%%; background: #453b52; } .bar b { flex: 1; margin: 0 8px 0 14px; padding: 6px 14px; border-radius: 15px; background: #100d15; font-weight: 400; color: #a096ae; white-space: nowrap; }
-.bar span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: #3a2f4a; } .bar img { width: 21px; height: 21px; display: block; }
-.page { display: block; width: 760px; height: 548px; } .up { position: absolute; top: 60px; right: 12px; width: %dpx; border: 1px solid #3c3348; border-radius: 12px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.65), 0 2px 8px rgba(0,0,0,.5); } .up img { display: block; width: 100%%; }
+* { box-sizing: border-box; } body { margin: 0; width: 760px; height: 600px; background: #f4f7f8; font: 14px/1.4 system-ui, sans-serif; color: #241c2e; overflow: hidden; }
+.bar { display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 14px; background: #ece7f5; border-bottom: 1px solid #ddd5ea; }
+.bar i { width: 11px; height: 11px; border-radius: 50%%; background: #c6bbd9; } .bar b { flex: 1; margin: 0 8px 0 14px; padding: 6px 14px; border-radius: 15px; background: #fff; font-weight: 400; color: #5d5269; white-space: nowrap; }
+.bar span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: #d9cff0; } .bar img { width: 21px; height: 21px; display: block; }
+.page { display: block; width: 760px; height: 548px; } .up { position: absolute; top: 60px; right: 12px; width: %dpx; border: 1px solid #d8cfe2; border-radius: 12px; overflow: hidden; box-shadow: 0 24px 60px rgba(51,34,92,.28), 0 2px 8px rgba(51,34,92,.14); } .up img { display: block; width: 100%%; }
 </style><div class="bar"><i></i><i></i><i></i><b>x.com/emarquezexample/status/1998765432101234567</b><span><img src="http://shot/icon"></span></div><img class="page" src="http://shot/page"><div class="up"><img src="http://shot/popup"></div>"""
 
 
 async def new(browser, width, height):
-    page = await browser.new_page(viewport={"width": width, "height": height}, device_scale_factor=2, color_scheme="dark")
+    page = await browser.new_page(viewport={"width": width, "height": height}, device_scale_factor=2, color_scheme="light")
     page.set_default_timeout(8000)
     return page
 
@@ -73,7 +74,12 @@ async def part(page, name, first, last, width=None):
     """The part of a page from one element to another."""
     box = await page.evaluate("""([a, b]) => { const r = document.querySelector(a).getBoundingClientRect(), l = document.querySelector(b).getBoundingClientRect(); return [r.x, r.y + scrollY, Math.max(r.right, l.right), l.bottom + scrollY]; }""", [first, last])
     x, y, right, bottom = box
-    keep(await page.screenshot(full_page=True, clip={"x": x, "y": y, "width": width or right - x, "height": bottom - y}), name)
+    cut = Image.open(io.BytesIO(await page.screenshot(full_page=True, clip={"x": x, "y": y, "width": width or right - x, "height": bottom - y}))).convert("RGB")
+    whole = Image.new("RGB", (cut.width + 4 * AROUND, cut.height + 4 * AROUND), await page.evaluate("getComputedStyle(document.body).backgroundColor"))
+    whole.paste(cut, (2 * AROUND, 2 * AROUND))
+    data = io.BytesIO()
+    whole.save(data, "PNG")
+    keep(data.getvalue(), name)
 
 
 async def saved(browser):
@@ -87,7 +93,7 @@ async def box(browser):
     await page.goto(SITE + "/")
     await page.locator(".ask textarea").fill("https://x.com/emarquezexample")
     await page.locator(".ask-says strong").first.wait_for()
-    await page.wait_for_timeout(400)
+    await page.wait_for_timeout(1500)
     await page.evaluate("document.activeElement.blur()")
     await part(page, "box", ".home-title", ".ask")
 
@@ -100,10 +106,38 @@ async def sources(browser):
     await part(page, "connect", "#wikidata", "#companies-house")
 
 
+async def named(page, **found):
+    """Gives elements found by their words a name for part()."""
+    for name, words in found.items():
+        await page.locator(words).first.evaluate("(e, name) => { e.id = name; }", name)
+
+
+async def review(browser):
+    page = await new(browser, 1000, 1400)
+    await page.goto(SITE + "/review?record=7")
+    await named(page, top="main h2:has-text('Iván Robledo')", end="div.fact:not(.small):has-text('Birth year')")
+    await part(page, "review", "#top", "#end", 690)
+
+
+async def report(browser):
+    page = await new(browser, 1000, 1400)
+    await page.goto(SITE + "/reports/8")
+    await named(page, top="main :text-is('Matters to look into')", end="main p:has-text('Next step:')")
+    await part(page, "report-part", "#top", "#end", 714)
+
+
+async def network(browser):
+    page = await new(browser, 1400, 1010)
+    await page.goto(SITE + "/graph?center=1&depth=2")
+    await page.wait_for_timeout(2500)
+    await named(page, top="main form input[name=q]")
+    await part(page, "network", "#top", "#graph", await page.evaluate("document.querySelector('#graph').getBoundingClientRect().width"))
+
+
 async def main():
     async with async_playwright() as pw:
         browser = await pw.chromium.launch(executable_path=os.environ.get("CHROMIUM"))
-        await asyncio.gather(button(browser), saved(browser), box(browser), sources(browser))
+        await asyncio.gather(button(browser), saved(browser), box(browser), sources(browser), review(browser), report(browser), network(browser))
         await browser.close()
 
 
