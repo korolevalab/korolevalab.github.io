@@ -1,0 +1,27 @@
+---
+/** The right-hand part of the photo with five numbered things in it, and the same five on the aerial photo with the lines of sight. The numbers come from python/clue.py. */
+import { Picture } from 'astro:assets';
+import strip from '../../assets/clue/strip.webp';
+import above from '../../assets/clue/above.webp';
+import d from '../../generated/clue.json';
+const spot = ([x, y]: number[]) => `left:${x}%;top:${y}%`;
+/** In the photo the number stands above the thing. */
+const over = ([x, y]: number[]) => `left:${Math.min(97, x)}%;top:${Math.max(9, y - 24)}%`;
+const line = (p: number[]) => `M${d.spot.at[0]} ${d.spot.at[1]} L${p[0]} ${p[1]}`;
+---
+<figure class="houses">
+  <div>
+    <Picture src={strip} alt="A road with a barrier, a footbridge at its far end, a headland with pines on the right, then rocks, a strip of sand and the sea. Five places are numbered." formats={['avif']} fallbackFormat="webp" widths={[480, 760, 1140, 1520]} sizes="(max-width: 1000px) calc(100vw - 40px), 760px" quality={78} loading="lazy" />
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{d.marks.map((m) => <path d={`M${Math.min(97, m.photo[0])} ${Math.max(9, m.photo[1] - 20)} L${m.photo[0]} ${m.photo[1]}`} vector-effect="non-scaling-stroke" />)}</svg>
+    {d.marks.map((m, i) => <span class="no" style={over(m.photo)}>{i + 1}</span>)}
+  </div>
+  <div>
+    <Picture src={above} alt="The same place from above: the road along the sea, the footbridge, the headland and the beach. Five lines run from one spot on the road." formats={['avif']} fallbackFormat="webp" widths={[480, 760, 1140, 1680]} sizes="(max-width: 1000px) calc(100vw - 40px), 760px" quality={76} loading="lazy" />
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{d.marks.map((m) => <path d={line(m.at)} vector-effect="non-scaling-stroke" />)}</svg>
+    {d.marks.map((m, i) => <span class="no" style={spot(m.at)}>{i + 1}</span>)}
+    <span class="dot" style={spot(d.spot.at)}></span>
+    <em style={`left:${d.spot.at[0] - 9}%;top:${d.spot.at[1] + 4}%`}>The camera</em>
+    <span class="scale" style="width:20%">100 m</span>
+  </div>
+  <figcaption>{d.marks.map((m, i) => `${i + 1}. ${m.name}`).join('. ')}. <slot /></figcaption>
+</figure>

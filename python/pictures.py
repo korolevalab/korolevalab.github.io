@@ -187,10 +187,20 @@ def peaks():
     return disc(290, -300, 84, WHITE) + back + path(sky, stroke=WHITE, width=26) + front + path("M-900 330 C-500 270 -100 300 200 350 C480 390 700 350 900 330 V700 H-900 Z", INK) + disc(-170, -330, 46, WHITE) + disc(-170, -330, 30, VIOLET)
 
 
+
+def footbridge():
+    """A road to the horizon beside the sea, and the one footbridge across it."""
+    sea = rect(-900, -70, 1800, 600, LILAC) + disc(-250, -300, 78, WHITE)
+    hill = path("M-900 -260 C-700 -300 -480 -200 -330 -70 L-300 530 H-900 Z", MID)
+    road = path("M-620 460 L-46 -70 L46 -70 L420 460 Z", INK) + "".join(path(f"M{-w - s} {y} L{w - s} {y} L{w * 1.5 - s * 1.5} {y + h} L{-w * 1.5 - s * 1.5} {y + h} Z", WHITE) for w, s, y, h in ((5, 5, 0, 40), (9, 18, 90, 70), (15, 44, 230, 130)))
+    bridge = rect(-900, -190, 1240, 74, VIOLET) + rect(250, -130, 56, 330, VIOLET)
+    return sea + hill + road + bridge + disc(0, -153, 74, WHITE) + disc(0, -153, 48, VIOLET)
+
+
 POSTS = {"apex-topstep-trailing-drawdown": drawdown, "atr-stop-loss-multiplier": atr, "beneficial-ownership-register-by-country": doors,
          "best-time-to-trade-nq-es-futures": hours, "deflated-sharpe-ratio": sharpe, "does-rsi-work-5-minute-chart": rsi,
          "how-to-check-if-a-company-is-legit-in-uae": uae, "how-to-find-out-who-owns-a-company": owner,
-         "how-to-use-gotha": proof, "how-to-use-luft": cone, "is-tradingview-backtest-accurate": coin, "maltego-alternatives": tools, "strange-aircraft-on-flightradar24": platform, "check-news-with-satellite-images": canal, "how-to-find-where-a-photo-was-taken": lines, "how-to-find-when-a-photo-was-taken": sundial, "how-to-identify-mountains-in-a-photo": peaks}
+         "how-to-use-gotha": proof, "how-to-use-luft": cone, "is-tradingview-backtest-accurate": coin, "maltego-alternatives": tools, "strange-aircraft-on-flightradar24": platform, "check-news-with-satellite-images": canal, "how-to-find-where-a-photo-was-taken": lines, "how-to-find-when-a-photo-was-taken": sundial, "how-to-identify-mountains-in-a-photo": peaks, "which-clue-in-a-photo-to-look-up-first": footbridge}
 
 
 async def main(only=()):
