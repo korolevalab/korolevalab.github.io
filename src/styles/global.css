@@ -358,26 +358,28 @@ button.btn { cursor: pointer; font-family: inherit; }
 .screen-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; height: 60px; padding: 0 12px 0 20px; border-bottom: 1px solid var(--w-line); background: var(--w-bar); }
 .screen .app { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16.5px; letter-spacing: -.02em; color: var(--w-text); }
 .screen .app svg { display: block; width: auto; height: 36px; }
-/* The logo file is made for a dark ground: on the light bar it takes the colours the program gives it there. */
-.desk .app [stroke="#F4F0FB"] { stroke: #12103e; }
-.desk .app [fill="#F4F0FB"] { fill: #12103e; }
-.desk .app [stroke="#8EDAFB"] { stroke: #45b8e8; }
-.desk .app [fill="#8EDAFB"] { fill: #45b8e8; }
+/* The logo files are made for a dark ground: on a light one they take the colours the programs give them there. */
+:is(.desk .app, .panel .name) [stroke="#F4F0FB"] { stroke: #12103e; }
+:is(.desk .app, .panel .name) [fill="#F4F0FB"] { fill: #12103e; }
+:is(.desk .app, .panel .name) [stroke="#8EDAFB"] { stroke: #45b8e8; }
+:is(.desk .app, .panel .name) [fill="#8EDAFB"] { fill: #45b8e8; }
+.panel .name [stroke="#FBC173"] { stroke: #f2a444; }
+.panel .name [fill="#FBC173"] { fill: #f2a444; }
 .screen .enter { justify-self: end; display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border: 0; border-radius: 8px; background: var(--w-raise); color: var(--w-text); font-weight: 600; font-size: 14.5px; line-height: 1.3; white-space: nowrap; }
 .screen .enter:hover { background: var(--w-line); }
 
 /* the two programs on the home page */
 .stage .wrap.panels { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
-.panel { --bg: #18141e; position: relative; display: grid; grid-template-columns: minmax(0, 37fr) minmax(0, 63fr); align-items: center; border-radius: 16px; background: var(--bg); color: #b9b0c6; overflow: hidden; box-shadow: 0 30px 60px -34px rgba(23, 19, 31, .6); }
-.panel.luft { --bg: #171122; }
+.panel { position: relative; display: grid; grid-template-columns: minmax(0, 37fr) minmax(0, 63fr); align-items: center; border-radius: 16px; background: #fff; color: var(--text); overflow: hidden; box-shadow: 0 0 0 1px #e0dae8, 0 1px 2px rgba(23, 19, 31, .05), 0 24px 48px -24px rgba(60, 40, 110, .22); transition: box-shadow .25s; }
+.panel:hover { box-shadow: 0 0 0 1px #cbc0de, 0 1px 2px rgba(23, 19, 31, .05), 0 28px 54px -22px rgba(60, 40, 110, .3); }
 .panel-text { position: relative; z-index: 1; align-self: stretch; display: flex; flex-direction: column; padding: 44px 0 44px 48px; }
 /* A logo is 78 units high and its mark 48 of them: the rest is room for the tail of the g, and the margins take it back. */
 .panel .name { display: block; margin: 0; }
 .panel .name svg { display: block; width: auto; height: 72px; margin: -14px 0; }
-.panel h2 { margin-top: auto; padding-top: 40px; color: #fff; font-size: clamp(32px, 3.7vw, 50px); line-height: 1.07; letter-spacing: -.035em; }
+.panel h2 { margin-top: auto; padding-top: 40px; font-size: clamp(32px, 3.7vw, 50px); line-height: 1.07; letter-spacing: -.035em; }
 .panel p { max-width: 370px; margin-top: 18px; font-size: 17px; line-height: 1.55; text-wrap: balance; }
 .panel .keep { white-space: nowrap; }
-.panel .go { display: inline-flex; align-items: center; white-space: nowrap; gap: 10px; margin-top: 30px; font-weight: 600; color: #fff; }
+.panel .go { display: inline-flex; align-items: center; white-space: nowrap; gap: 10px; margin-top: 30px; font-weight: 600; color: var(--violet); }
 .panel .go svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; }
 .panel:hover .go svg { transform: translateX(6px); }
 .panel picture, .panel picture img { display: block; width: 100%; height: auto; }
@@ -555,6 +557,7 @@ button.btn { cursor: pointer; font-family: inherit; }
   .panel p { margin-top: 12px; font-size: 16px; }
   .panel .go { margin-top: 18px; font-size: 16.5px; }
   .panel.luft picture { padding-right: 0; -webkit-mask-image: none; mask-image: none; }
+  .panel.gotha picture { -webkit-mask-image: linear-gradient(transparent, #000 9%); mask-image: linear-gradient(transparent, #000 9%); }
   .gate { min-height: 0; }
   .gate .art { height: 340px; }
   .gate::after { inset: 150px 0 0; background: linear-gradient(transparent, var(--bg) 150px); }
