@@ -35,6 +35,11 @@ export const breadcrumbs = (trail: [name: string, path: string][], lang: Lang = 
   itemListElement: ([[NAME, '/'], ...trail] as [string, string][]).map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: URL_ + at(lang, path) })),
 });
 
+/** The home page of a program is the top of a site of its own, and this is the name of that site in search results. */
+export const website = (name: string, path: string) => ({
+  '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${URL_}${path}#website`, name, alternateName: `${name} by ${NAME}`, url: URL_ + path, inLanguage: LANGS.map((l) => CODES[l]), publisher: ORG,
+});
+
 export const software = (name: string, path: string, category: string, description: string, features: string[], image: string) => ({
   '@context': 'https://schema.org', '@type': 'SoftwareApplication', '@id': `${URL_}${path}#software`, name, url: URL_ + path,
   applicationCategory: category, description, featureList: features, image: URL_ + image, screenshot: URL_ + image, creator: ORG, publisher: ORG,

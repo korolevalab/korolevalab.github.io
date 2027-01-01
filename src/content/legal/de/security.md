@@ -1,7 +1,7 @@
 ---
 title: "Sicherheit"
 description: "Wie Gotha und Luft Ihre Daten im Browser und auf dem Mac schützen, worum Sie sich selbst kümmern und wie Sie Koroleva Lab eine Sicherheitslücke melden."
-lead: "Jeder hat seine eigene Kopie von Gotha und Luft. Im Browser liegt sie hinter Ihrer Anmeldung auf unserem Server, auf dem Mac auf Ihrem eigenen Computer."
+lead: "Ihre Kopie von Gotha oder Luft gehört nur Ihnen. Im Browser liegt sie hinter Ihrer Anmeldung auf unserem Server, auf dem Mac auf Ihrem eigenen Computer."
 short: "Wie Ihre Daten geschützt sind und wie Sie eine Schwachstelle melden."
 group: "Trust"
 order: 2

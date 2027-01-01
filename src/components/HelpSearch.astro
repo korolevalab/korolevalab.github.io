@@ -1,10 +1,10 @@
 ---
-/** The search of a help. It reads one small file at the first letter and finds words in titles, headings and texts, part by part. */
+/** The search of the documentation. It reads one small file at the first letter and finds words in titles, headings and texts, part by part. */
 import { HELP, type Program } from '../lib/help';
 interface Props { program: Program }
 const { program } = Astro.props, h = HELP[program];
 ---
-<form class="helpsearch" role="search" action={`/${program}/help/`} data-help={program}>
+<form class="helpsearch" role="search" action={`/${program}/docs/`} data-help={program}>
   <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.6" /><path d="M13.2 13.2 17.5 17.5" /></svg>
   <input type="search" name="q" placeholder={h.ask} aria-label={`Search ${h.title}`} autocomplete="off" role="combobox" aria-expanded="false" aria-controls="found" aria-autocomplete="list" />
   <kbd aria-hidden="true">/</kbd>
@@ -20,7 +20,7 @@ const { program } = Astro.props, h = HELP[program];
   const SKIP = new Set('a an and are as at be by can do does for from how i in into is it me my of on or the to what when where which who why with'.split(' '));
 
   document.querySelectorAll<HTMLFormElement>('form[data-help]').forEach((form) => {
-    const input = form.querySelector('input')!, list = form.querySelector<HTMLElement>('.found')!, status = form.querySelector('[role="status"]')!, base = `/${form.dataset.help}/help/`;
+    const input = form.querySelector('input')!, list = form.querySelector<HTMLElement>('.found')!, status = form.querySelector('[role="status"]')!, base = form.getAttribute('action')!;
     let rows: Promise<Row[]> | undefined, on = -1, hits: Hit[] = [];
     const load = () => (rows ??= fetch(`${base}search.json`).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).catch(() => { rows = undefined; return []; }));
 

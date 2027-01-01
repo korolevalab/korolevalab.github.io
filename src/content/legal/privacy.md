@@ -14,7 +14,7 @@ Koroleva Lab is responsible for the personal data described here. Write to [laun
 
 ## When you visit this site
 
-The pages are stored at Cloudflare and delivered by it. To send you a page, Cloudflare processes your IP address, the address you opened and what your browser says about itself. If a page fails to load, your browser may report the failure to Cloudflare. Cloudflare also tells the site which country the IP address belongs to, and the site opens in the language of that country if there is a version in it. The choice is stored nowhere.
+This site stands at three addresses: korolevalab.com, gotha.korolevalab.com and luft.korolevalab.com. The pages are stored at Cloudflare and delivered by it. To send you a page, Cloudflare processes your IP address, the address you opened and what your browser says about itself. If a page fails to load, your browser may report the failure to Cloudflare. Cloudflare also tells the site which country the IP address belongs to, and the site opens in the language of that country if there is a version in it. The choice is stored nowhere.
 
 Cloudflare also counts visits with its Web Analytics. We see which pages were opened, from which site and country, on what kind of device, browser and operating system, and how fast they loaded. Cloudflare states that it uses [no cookies or local storage for this and does not fingerprint visitors](https://www.cloudflare.com/web-analytics/). We cannot tell from it who you are.
 
@@ -36,21 +36,21 @@ We keep a letter for as long as its matter is open and for as long as a law obli
 
 ## When you have an account
 
-An account holds your name, your email address, the language of your letters, what you wrote about your purpose, the programs that are open for you and when you last used them, the day it was made and the monthly sum for the language model. It also holds which documents you accepted, and when. Of your password we keep a fingerprint, not the password itself. If you have set up a code from your phone, we keep the secret from which the codes are calculated, and fingerprints of the spare codes.
+An account is for one program. If you use both, you have two accounts, and they are kept apart. Each holds your name, your email address, the language of your letters, what you wrote about your purpose, whether the program is open for you and when you last used it, the day it was made and the monthly sum for the language model. It also holds which documents you accepted, and when. Of your password we keep a fingerprint, not the password itself. If you have set up a code from your phone, we keep the secret from which the codes are calculated, and fingerprints of the spare codes.
 
 For every browser in which you are signed in we keep its kind, such as Safari on a Mac, and when it was last used. You see this list under **Account**, and you can sign out everywhere else there. A sign-in ends by itself after 12 hours without use, and after 14 days in any case. To stop people who guess passwords or send floods of requests, the server counts for about a day how many attempts came from one IP address.
 
 The addresses of the accounts and of the programs set only the cookies they need: for the sign-in, for the language you chose, and one by which the server knows your browser again, so that we can write to you when somebody signs in from another one. The language stays for a year, the mark of your browser for 180 days. They count no visits and show no advertising.
 
-We write to your address about the account alone: links for a password, a new sign-in, a change of your password or your code, a program that is open for you, and the end of the account.
+We write to your address about the account alone: links for a password, a new sign-in, a change of your password or your code, the news that the program is open for you, and the end of the account.
 
 We need these data to give you the account you asked for (Article 6(1)(b)) and to protect it (Article 6(1)(f)). A request that nobody confirms is deleted after three days.
 
-You can delete your account at any time under **Account**, together with everything in both programs. It is then gone from the server, and from our backups after seven days. If your account is paused, write to us and we delete it. Your request, and a note when you delete your account, also reach our mailbox as a letter with your name, your email address and what you wrote about your purpose. If these should go as well, write to us.
+You can delete your account at any time under **Account**, together with everything in its program. If you have one for the other program as well, that one stays until you delete it there. The account you deleted is then gone from the server, and from our backups after seven days. If your account is paused, write to us and we delete it. Your request, and a note when you delete your account, also reach our mailbox as a letter with your name, your email address and what you wrote about your purpose. If these should go as well, write to us.
 
 ## When you use Gotha or Luft
 
-**In the browser** you have a copy of each program of your own, on a server that we rent. Records, reports, trades, settings and the keys you connect lie there, apart from everybody else's. We store them for you and use them for nothing else. We see whether your copy runs, how much room it takes and what its language model has cost, and the error messages of the program. We open it only if you ask us to help you with something in it, or if a law obliges us to.
+**In the browser** you have a copy of your own of each program that is open for you, on a server that we rent. Records, reports, trades, settings and the keys you connect lie there, apart from everybody else's. We store them for you and use them for nothing else. We see whether your copy runs, how much room it takes and what its language model has cost, and the error messages of the program. We open it only if you ask us to help you with something in it, or if a law obliges us to.
 
 Every day the server makes an encrypted backup of all accounts and copies and keeps it for seven days. Each program also makes a backup inside your copy every day, and some of these stay for up to half a year. Gotha makes one more before an update and before two records become one, and keeps it for up to five weeks. What you delete in a program is still in its backups until they run out; the daily ones you can also remove there yourself.
 

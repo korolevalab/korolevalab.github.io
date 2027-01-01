@@ -1,7 +1,7 @@
 ---
 title: "Terms of use"
 description: "The terms for korolevalab.com and for your account: the site, its articles and demonstrations, and Gotha and Luft in the browser."
-lead: "These terms cover this site, its articles and its two demonstrations, and your account for Gotha and Luft in the browser. The Mac apps come with a licence of their own."
+lead: "These terms cover this site, its articles and its two demonstrations, and your account for Gotha or Luft in the browser. The Mac apps come with a licence of their own."
 short: "What you may do with this site and your account, and what we do not promise."
 group: "Legal"
 order: 2
@@ -44,7 +44,7 @@ We link to other sites because they are useful or are our sources. We have no in
 
 Gotha and Luft are in private development. Access is given on request, and we may decline it.
 
-An account is for one person who is at least 18 years old. Keep your password to yourself, and tell us if somebody else has come in.
+An account is for one program, and for one person who is at least 18 years old. Keep your password to yourself, and tell us if somebody else has come in.
 
 What you enter and what you make with the programs belongs to you. You allow us to store it and to work with it as far as the programs need that to run for you.
 

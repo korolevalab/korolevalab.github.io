@@ -1,10 +1,12 @@
+import { PROGRAMS, siteOf } from '../../worker/hosts.js';
+
 /**
  * Google Analytics. It sets cookies, so it is not loaded where the law asks for consent first: in the European Economic
  * Area with its overseas regions, the United Kingdom and Switzerland. Those visits are counted by Cloudflare Web Analytics,
  * which needs no cookies. Automated browsers and copies of the site on other addresses are not counted either.
  * /privacy/ describes this: change the two together.
  */
-const ID = 'G-W5BELDQH92', HOST = 'korolevalab.com';
+const ID = 'G-W5BELDQH92', ORIGINS = ['', ...PROGRAMS].map((program) => siteOf('https://korolevalab.com', program));
 const CONSENT = 'AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH AX GF GP MF MQ RE YT'.split(' ');
 
 declare global { interface Window { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void } }
@@ -13,7 +15,7 @@ declare global { interface Window { dataLayer?: unknown[]; gtag?: (...args: unkn
 const country = () => fetch('/cdn-cgi/trace').then((r) => r.text()).then((t) => /^loc=(?!XX)([A-Z]{2})$/m.exec(t)?.[1], () => undefined);
 
 export async function count() {
-  if (location.hostname !== HOST || navigator.webdriver) return;
+  if (!ORIGINS.includes(location.origin) || navigator.webdriver) return;
   const from = await country();
   if (!from || CONSENT.includes(from)) return;
   window.dataLayer = [];

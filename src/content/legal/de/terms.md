@@ -1,7 +1,7 @@
 ---
 title: "Nutzungsbedingungen"
 description: "Die Bedingungen für korolevalab.com und für Ihr Konto: die Website, ihre Beiträge und Demos sowie Gotha und Luft im Browser."
-lead: "Diese Bedingungen gelten für die Website, ihre Beiträge und ihre beiden Demos sowie für Ihr Konto, mit dem Sie Gotha und Luft im Browser nutzen. Für die Mac-Apps gilt eine eigene Lizenz."
+lead: "Diese Bedingungen gelten für die Website, ihre Beiträge und ihre beiden Demos sowie für Ihr Konto, mit dem Sie Gotha oder Luft im Browser nutzen. Für die Mac-Apps gilt eine eigene Lizenz."
 short: "Was Sie mit dieser Website und Ihrem Konto tun dürfen und was wir nicht versprechen."
 group: "Legal"
 order: 2
@@ -44,7 +44,7 @@ Wir verlinken auf andere Websites, weil sie nützlich sind oder uns als Quelle d
 
 Gotha und Luft sind in Entwicklung und nicht öffentlich. Zugang gibt es auf Anfrage, und wir können ihn ablehnen.
 
-Ein Konto ist für eine einzige Person bestimmt, die mindestens 18 Jahre alt ist. Behalten Sie Ihr Passwort für sich und sagen Sie uns, wenn jemand anderes hineingekommen ist.
+Ein Konto ist für ein Programm und für eine einzige Person bestimmt, die mindestens 18 Jahre alt ist. Behalten Sie Ihr Passwort für sich und sagen Sie uns, wenn jemand anderes hineingekommen ist.
 
 Was Sie eingeben und was Sie mit den Programmen erstellen, gehört Ihnen. Sie erlauben uns, es zu speichern und damit zu arbeiten, soweit die Programme das brauchen, um für Sie zu laufen.
 

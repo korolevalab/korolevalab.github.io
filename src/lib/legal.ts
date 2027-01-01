@@ -12,7 +12,7 @@ export function text(html: string, lang: Lang) {
   const country = new Intl.DisplayNames([lang], { type: 'region' }), local = /^http:\/\/(localhost|[\w.-]+\.localhost)(:|$)/.test(ACCOUNTS);
   return fill(html, Object.fromEntries(Object.entries(PARTNERS).map(([part, x]) => {
     if (x.company && x.country) return [part, `${x.company} (${country.of(x.country)})`];
-    if (import.meta.env.PROD && !local) throw new Error(`PARTNERS.${part} in src/lib/site.ts has to name a company and its country: the privacy statement speaks of it. To look at the site before, build it with PUBLIC_ACCOUNTS=http://my.localhost:8300.`);
+    if (import.meta.env.PROD && !local) throw new Error(`PARTNERS.${part} in src/lib/site.ts has to name a company and its country: the privacy statement speaks of it. To look at the site before, build it with PUBLIC_ACCOUNTS=http://localhost:8300.`);
     return [part, `[${part}: company, country]`];
   })));
 }

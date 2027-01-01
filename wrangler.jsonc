@@ -4,14 +4,20 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": false,
   "preview_urls": false,
-  // The Worker answers for the form of the jobs and for the English pages that exist in other languages (worker/language.js); everything else comes straight from the files
-  "assets": { "directory": "./dist", "binding": "ASSETS", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page", "run_worker_first": ["/api/*", "/", "/gotha/", "/gotha/sources/", "/luft/*", "/blog/*", "/calendar/*", "/about/", "/contact/", "/releases/", "/press/",
-    "/legal/", "/privacy/", "/terms/", "/risk-disclosure/", "/responsible-use/", "/security/", "/accessibility/", "/research-standards/"] },
+  // The lab and the site of each program. A deployment makes the DNS records and the certificates for them. app. and account. below the programs are not here: they belong to the server of the accounts.
+  "routes": [
+    { "pattern": "korolevalab.com", "custom_domain": true },
+    { "pattern": "gotha.korolevalab.com", "custom_domain": true },
+    { "pattern": "luft.korolevalab.com", "custom_domain": true }
+  ],
+  // The Worker finds the page for an address and its language (worker/index.js). Styles, letters and pictures are the same on every site and come straight from the files.
+  "assets": { "directory": "./dist", "binding": "ASSETS", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page",
+    "run_worker_first": ["/*", "!/_astro/*", "!/fonts/*", "!/og/*", "!/pictures/*", "!/.well-known/*", "!/favicon.svg", "!/logo.png"] },
   // The form of the jobs and the letters about the server. The address that receives them is the secret INBOX of the Worker, the key of the captcha under a job the secret TURNSTILE_SECRET.
   "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["launch@korolevalab.com"] }],
   "ratelimits": [{ "name": "LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }],
   // The server of the accounts, looked at every five minutes (worker/watch.js). Empty, nothing is asked.
-  "vars": { "WATCH": "https://my.korolevalab.com" },
+  "vars": { "WATCH": "https://app.gotha.korolevalab.com https://account.gotha.korolevalab.com https://app.luft.korolevalab.com https://account.luft.korolevalab.com" },
   "triggers": { "crons": ["*/5 * * * *"] },
   "durable_objects": { "bindings": [{ "name": "WATCHER", "class_name": "Watch" }] },
   "migrations": [{ "tag": "watch", "new_sqlite_classes": ["Watch"] }]

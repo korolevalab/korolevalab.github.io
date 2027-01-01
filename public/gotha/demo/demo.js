@@ -63,7 +63,7 @@
     const address = link.getAttribute("href");
     if (/^https?:/.test(address)) { event.preventDefault(); say("Sources do not open in the demo."); return; }
     if (/^(mailto|tel):/.test(address)) { event.preventDefault(); say("Contacts do not open in the demo."); return; }
-    if (!address.startsWith("/") || address.startsWith("/gotha/")) return;
+    if (!address.startsWith("/") || address.startsWith(`${base}/`) || address === "/gotha/sources/") return;
     event.preventDefault();
     const page = (await data).pages[address];
     if (page !== undefined) location.href = `${base}/${page}`;
@@ -71,8 +71,8 @@
   document.addEventListener("DOMContentLoaded", () => {
     const bar = document.createElement("div");
     bar.className = "demo-bar";
-    bar.innerHTML = '<a class="back" href="/gotha/"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8 1.5L3.5 6 8 10.5"/></svg>Koroleva Lab</a>'
-      + '<span>Demo</span><a class="go" href="/contact/">Request access</a>';
+    bar.innerHTML = '<a class="back" href="/gotha/"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8 1.5L3.5 6 8 10.5"/></svg>Gotha</a>'
+      + '<span>Demo</span><a class="go" href="/sign-in/">Request access</a>';
     document.querySelector(".skip-link")?.after(bar);
     toast = document.createElement("div");
     toast.className = "demo-toast";

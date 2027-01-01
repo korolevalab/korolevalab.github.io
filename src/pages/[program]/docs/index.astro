@@ -9,13 +9,13 @@ import { EMAIL, mail, URL_ } from '../../../lib/site';
 
 export const getStaticPaths = () => PROGRAMS.map((program) => ({ params: { program } }));
 const program = Astro.params.program as Program, h = HELP[program], all = await topics(program), other = HELP[program === 'luft' ? 'gotha' : 'luft'];
-const top = h.top.map((x) => all.find((t) => slug(t.id) === x)!), url = `${URL_}/${program}/help/`;
+const top = h.top.map((x) => all.find((t) => slug(t.id) === x)!), url = `${URL_}/${program}/docs/`;
 const page = {
   '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${url}#help`, name: h.title, url, description: h.description, inLanguage: 'en', publisher: ORG, about: { '@id': `${URL_}/${program}/#software` },
   hasPart: all.map((t) => ({ '@type': 'TechArticle', headline: t.data.title, url: URL_ + address(program, t) })),
 };
 ---
-<Base title={`${h.title} · Koroleva Lab`} description={h.description} card={`help-${program}`} ld={[page, breadcrumbs([[h.name, `/${program}/`], ['Help', `/${program}/help/`]])]}>
+<Base title={`${h.title} · Koroleva Lab`} description={h.description} card={`help-${program}`} ld={[page, breadcrumbs([[h.name, `/${program}/`], ['Docs', `/${program}/docs/`]])]}>
   <PageHead title={h.title} lead={h.lead} crumbs={[[`/${program}/`, h.name]]}><HelpSearch program={program} /></PageHead>
   <div class="wrap helphub">
     <section class="most" aria-label="Asked most"><h2>Asked most</h2>
@@ -26,6 +26,6 @@ const page = {
     </section>
     <section class="further"><div><h2>Read it in one go</h2><p><a href={h.guide[0]}>{h.guide[1]}</a></p></div>
       <div><h2>Not in here?</h2><p>Write to <a href={mail(`${h.name}: a question`)}>{EMAIL}</a>. The answer becomes a page.</p></div>
-      <div><h2>The other program</h2><p><a href={`/${other.name.toLowerCase()}/help/`}>{other.title}</a></p></div></section>
+      <div><h2>The other program</h2><p><a href={`/${other.name.toLowerCase()}/docs/`}>{other.title}</a></p></div></section>
   </div>
 </Base>

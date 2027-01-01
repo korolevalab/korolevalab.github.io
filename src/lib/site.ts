@@ -1,14 +1,23 @@
 /** Names, colours and links shared by every page. */
+import { seen } from '../../worker/hosts.js';
+
 export const URL_ = 'https://korolevalab.com';
 export const EMAIL = 'launch@korolevalab.com';
 export const NAME = 'Koroleva Lab';
 /** The public key of Turnstile, the captcha under a job. Its other half is the secret TURNSTILE_SECRET of the Worker. */
 export const CAPTCHA = '0x4AAAAAAHKLOh5hfjxsVvoe';
-/** Where people ask for access and sign in: the address of korolevalab-server. Its pages open in the language that is named. */
-export const ACCOUNTS: string = import.meta.env.PUBLIC_ACCOUNTS || 'https://my.korolevalab.com';
-export const signIn = (lang: string) => `${ACCOUNTS}/enter?lang=${lang}`;
-/** The form for access, with a program chosen if one is named. */
-export const signUp = (lang: string, program?: 'gotha' | 'luft') => `${ACCOUNTS}/sign-up?${program ? `program=${program}&` : ''}lang=${lang}`;
+export type Program = 'gotha' | 'luft';
+/** The program to whose site a page belongs, by its English address. Each has a site of its own, such as gotha.korolevalab.com (worker/hosts.js). */
+export const programOf = (path: string) => (seen(path)[0] || undefined) as Program | undefined;
+/**
+ * Where korolevalab-server is. Each program has accounts of its own, at an address made of this one and its name:
+ * https://account.gotha.korolevalab.com. The pages there open in the language that is named.
+ */
+export const ACCOUNTS: string = import.meta.env.PUBLIC_ACCOUNTS || URL_;
+const door = (program: Program) => ACCOUNTS.replace('://', `://account.${program}.`);
+export const signIn = (lang: string, program: Program) => `${door(program)}/enter?lang=${lang}`;
+/** The form for access to a program. */
+export const signUp = (lang: string, program: Program) => `${door(program)}/sign-up?lang=${lang}`;
 /**
  * The companies that work for the accounts, by name and country (two letters): who rents out the server, who delivers the
  * letters, and whose language model reads for Gotha. The privacy statement names them (src/lib/legal.ts), and the site is not

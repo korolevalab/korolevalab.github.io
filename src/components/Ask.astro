@@ -1,8 +1,8 @@
 ---
-/** The closing band of a page: a line, the button and, with `demo`, a second button. The text is optional. The button opens the form for access, for a `program` if one is named, or a letter with a `subject`. */
-import { langOf, to } from '../i18n';
-import { mail, signUp } from '../lib/site';
-interface Props { title: string; subject?: string; program?: 'gotha' | 'luft'; label: string; demo?: [href: string, label: string] }
+/** The closing band of a page: a line, the button and, with `demo`, a second button. The text is optional. The button opens the form for access to a `program`, or a letter with a `subject`; without either it leads to the choice of a program. */
+import { at, langOf, to } from '../i18n';
+import { mail, signUp, type Program } from '../lib/site';
+interface Props { title: string; subject?: string; program?: Program; label: string; demo?: [href: string, label: string] }
 const { title, subject, program, label, demo } = Astro.props, lang = langOf(Astro.url.pathname);
 ---
-<section class="ask"><div class="wrap"><div><h2>{title}</h2>{Astro.slots.has('default') && <p><slot /></p>}</div><div class="row"><a class="btn" href={subject ? mail(subject) : signUp(lang, program)}>{label}</a>{demo && <a class="btn line" {...to(lang, demo[0])}>{demo[1]}</a>}</div></div></section>
+<section class="ask"><div class="wrap"><div><h2>{title}</h2>{Astro.slots.has('default') && <p><slot /></p>}</div><div class="row"><a class="btn" href={subject ? mail(subject) : program ? signUp(lang, program) : at(lang, '/sign-in/')}>{label}</a>{demo && <a class="btn line" {...to(lang, demo[0])}>{demo[1]}</a>}</div></div></section>

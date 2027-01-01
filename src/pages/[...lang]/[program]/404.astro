@@ -1,0 +1,9 @@
+---
+/** The page for an address that does not exist on the site of a program. astro.config.mjs gives the file its name. */
+import Missing from '../../../components/Missing.astro';
+import { LANGS } from '../../../i18n';
+import { PROGRAMS } from '../../../lib/help';
+
+export const getStaticPaths = () => LANGS.flatMap((l) => PROGRAMS.map((program) => ({ params: { lang: l === 'en' ? undefined : l, program } })));
+---
+<Missing />

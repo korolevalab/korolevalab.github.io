@@ -1,8 +1,8 @@
 /**
- * Looks at the server of the accounts from outside: a server that is away cannot say so itself. Every five minutes the Worker
- * asks its /gate/status. It writes to the mailbox of the lab when two looks in a row or three within an hour find something
- * wrong, once a day while it lasts, and when a whole hour was well again. WATCH in wrangler.jsonc is the address of the server;
- * empty, nothing is asked.
+ * Looks at the server of Gotha and Luft from outside: a server that is away cannot say so itself. Every five minutes the Worker
+ * asks /gate/status at each of its addresses, since each has a DNS record and a certificate of its own. It writes to the mailbox
+ * of the lab when two looks in a row or three within an hour find something wrong, once a day while it lasts, and when a whole
+ * hour was well again. WATCH in wrangler.jsonc holds the addresses, with a space between them; empty, nothing is asked.
  */
 import { DurableObject } from 'cloudflare:workers';
 
@@ -33,25 +33,36 @@ export async function ask(address, get = fetch) {
   }
 }
 
-export function letter(state, looks, address) {
-  const of = looks.filter((l) => l.state === state), host = new URL(address).host;
+/** One look at all the addresses: `away` if one of them is, with the names of those that are. */
+export async function survey(addresses, get = fetch) {
+  const states = await Promise.all(addresses.map((address) => ask(address, get)));
+  const silent = addresses.filter((_, i) => states[i] === 'away').map((address) => new URL(address).host);
+  return { state: silent.length ? 'away' : states.includes('trouble') ? 'trouble' : 'ok', silent: silent.length < addresses.length ? silent : [] };
+}
+
+/** `silent` names the addresses that do not answer while others do. */
+export function letter(state, looks, silent = []) {
+  const of = looks.filter((l) => l.state === state), server = 'The server of Gotha and Luft';
   const when = `${new Date(of[0].at).toISOString().slice(0, 16).replace('T', ' ')} UTC`;
   const seen = `${of.length} of the last ${looks.length} looks, one every five minutes, the first at ${when}`;
   return {
-    ok: { subject: `${host} is well again`, text: `${address} answers as it should since ${when}.` },
-    trouble: { subject: `${host} needs you`, text: `The server says that something is wrong: ${seen}.\n\nOn the server, ./lab-server status names it.` },
-    away: { subject: `${host} does not answer`, text: `Nobody could sign in at ${address}: ${seen}.\n\nLook at the server: does it run, does its disk have room, what does ./lab-server logs say?` },
+    ok: { subject: `${server} is well again`, text: `All its addresses answer as they should since ${when}.` },
+    trouble: { subject: `${server} needs you`, text: `It says that something is wrong: ${seen}.\n\nOn the server, ./lab-server status names it.` },
+    away: silent.length
+      ? { subject: `No answer at ${silent.join(', ')}`, text: `The server answers at its other addresses: ${seen}.\n\nLook at the DNS record and the certificate of ${silent.join(' and ')}. What does ./lab-server logs say?` }
+      : { subject: `${server} does not answer`, text: `Nobody can sign in to Gotha or Luft: ${seen}.\n\nLook at the server: does it run, does its disk have room, what does ./lab-server logs say?` },
   }[state];
 }
 
 /** What was seen and told. One object for the whole site, so two letters never cross. */
 export class Watch extends DurableObject {
   async look() {
-    const { WATCH: address, INBOX: to, EMAIL } = this.env, now = Date.now(), { storage } = this.ctx;
-    const { memory, tell } = next((await storage.get('memory')) ?? NEW, await ask(address), now);
+    const { WATCH, INBOX: to, EMAIL } = this.env, now = Date.now(), { storage } = this.ctx;
+    const { state, silent } = await survey(WATCH.split(' ').filter(Boolean));
+    const { memory, tell } = next((await storage.get('memory')) ?? NEW, state, now);
     await storage.put('memory', memory);
     if (!tell) return;
-    await EMAIL.send({ from: { email: 'launch@korolevalab.com', name: 'Koroleva Lab' }, to, ...letter(tell, memory.looks, address) });
+    await EMAIL.send({ from: { email: 'launch@korolevalab.com', name: 'Koroleva Lab' }, to, ...letter(tell, memory.looks, silent) });
     // Only now: a letter that has not left is tried again in five minutes.
     await storage.put('memory', { ...memory, told: tell, at: now });
   }

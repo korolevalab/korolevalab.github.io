@@ -8,8 +8,8 @@ export const PROGRAMS: Program[] = ['luft', 'gotha'];
 /** Both helps: the name of the program, what stands at the top, the topics most people need, and the groups in their order. */
 export const HELP: Record<Program, { name: string; title: string; lead: string; description: string; ask: string; top: string[]; guide: [string, string]; groups: [name: string, about: string][] }> = {
   luft: {
-    name: 'Luft', title: 'Luft Help', ask: 'How do I…', lead: 'Every screen and every number of Luft, one question to a page.',
-    description: 'Help for Luft, the risk desk for futures traders: the chart, the forecast, practice trades, limits, the journal, the strategy lab and the detector.',
+    name: 'Luft', title: 'Luft Docs', ask: 'How do I…', lead: 'Every screen and every number of Luft, one question to a page.',
+    description: 'Documentation of Luft, the risk desk for futures traders: the chart, the forecast, practice trades, limits, the journal, the strategy lab and the detector.',
     top: ['first-five-minutes', 'plan-a-practice-trade', 'forecast', 'prop-firm-evaluation', 'black-box', 'strategy-lab'],
     guide: ['/blog/how-to-use-luft/', 'How to use Luft, from the first chart to an honest answer'],
     groups: [
@@ -22,8 +22,8 @@ export const HELP: Record<Program, { name: string; title: string; lead: string; 
     ],
   },
   gotha: {
-    name: 'Gotha', title: 'Gotha Help', ask: 'How do I…', lead: 'From the first name to a report with sources, one question to a page.',
-    description: 'Help for Gotha, the program for OSINT and due diligence: check a person or a company, verify letters and photos, map connections, write a report.',
+    name: 'Gotha', title: 'Gotha Docs', ask: 'How do I…', lead: 'From the first name to a report with sources, one question to a page.',
+    description: 'Documentation of Gotha, the program for OSINT and due diligence: check a person or a company, verify letters and photos, map connections, write a report.',
     top: ['check-a-person-or-company', 'answer-questions', 'check-an-email', 'where-a-photo-was-taken', 'usernames-and-accounts', 'due-diligence-report'],
     guide: ['/blog/how-to-use-gotha/', 'How to use Gotha, from a name to a report'],
     groups: [
@@ -37,7 +37,7 @@ export const HELP: Record<Program, { name: string; title: string; lead: string; 
   },
 };
 
-/** The topics of one program in the order of the help. */
+/** The topics of one program in the order of the documentation. */
 export async function topics(program: Program) {
   const groups = HELP[program].groups.map(([name]) => name);
   const all = (await getCollection('help', ({ id }) => id.startsWith(`${program}/`))).sort((a, b) => groups.indexOf(a.data.group) - groups.indexOf(b.data.group) || a.data.order - b.data.order);
@@ -46,10 +46,10 @@ export async function topics(program: Program) {
     if (!groups.includes(t.data.group)) throw new Error(`${t.id}: there is no group "${t.data.group}" in src/lib/help.ts`);
     for (const r of t.data.related) if (!known.has(r)) throw new Error(`${t.id}: there is no topic "${r}"`);
   }
-  for (const t of HELP[program].top) if (!known.has(t)) throw new Error(`The help of ${program} has no topic "${t}"`);
+  for (const t of HELP[program].top) if (!known.has(t)) throw new Error(`The documentation of ${program} has no topic "${t}"`);
   return all;
 }
-export const address = (program: Program, t: Topic) => `/${program}/help/${slug(t.id)}/`;
+export const address = (program: Program, t: Topic) => `/${program}/docs/${slug(t.id)}/`;
 
 /** The words of a topic without its marks, part by part, for the search. */
 export async function parts(t: Topic) {

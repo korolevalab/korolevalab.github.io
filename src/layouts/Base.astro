@@ -3,8 +3,10 @@ import { existsSync } from 'node:fs';
 import '../styles/global.css';
 import Languages from '../components/Languages.astro';
 import Queen from '../components/Queen.astro';
+import gothaLogo from '../assets/gotha.svg?url';
+import luftLogo from '../assets/luft.svg?url';
 import { at, bare, CODES, langOf, langsOf, OG_LOCALES, to, words } from '../i18n';
-import { EMAIL, NAME, URL_, VIOLET, mail, signIn, signUp, ld as toLd } from '../lib/site';
+import { EMAIL, NAME, URL_, VIOLET, mail, programOf, signIn, signUp, ld as toLd } from '../lib/site';
 
 interface Props {
   /** The whole title for search results and the browser tab: 60 characters at most. */
@@ -25,8 +27,11 @@ if (!existsSync(`public/og/${card}.png`)) throw new Error(`public/og/${card}.png
 const path = Astro.url.pathname;
 const canonical = URL_ + path;
 const on = (href: string) => (path.startsWith(at(lang, href)) ? 'page' : undefined);
-/** The way in, for people with an account and for those without. */
-const doors: [string, string][] = [[signIn(lang), ui.enter], [signUp(lang), ui.access]];
+/** Each program has a site of its own, with its name and its pages at the top. The way in, for people with an account and for those without, is its own as well; the pages of the lab lead to the choice. */
+const program = programOf(bare(path));
+const own = program && { name: { gotha: 'Gotha', luft: 'Luft' }[program], logo: { gotha: gothaLogo, luft: luftLogo }[program], home: `/${program}/` };
+const nav = program ? ui.own[program] : ui.nav;
+const doors: [string, string][] = program ? [[signIn(lang, program), ui.enter], [signUp(lang, program), ui.access]] : [['/sign-in/', ui.enter], ['/sign-in/', ui.access]];
 /** The other languages of this page, for search engines and messages. */
 const all = langsOf(bare(path)), others = all.length > 1 ? all : [];
 ---
@@ -40,11 +45,11 @@ const all = langsOf(bare(path)), others = all.length > 1 ? all : [];
     {noindex ? <meta name="robots" content="noindex" /> : <Fragment><meta name="robots" content="max-image-preview:large, max-snippet:-1" /><link rel="canonical" href={canonical} /></Fragment>}
     {others.map((l) => <link rel="alternate" hreflang={CODES[l]} href={URL_ + at(l, bare(path))} />)}
     {others.length > 0 && <link rel="alternate" hreflang="x-default" href={URL_ + bare(path)} />}
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={own?.logo ?? '/favicon.svg'} type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/logo.png" />
     <link rel="alternate" type="application/rss+xml" title={words[lang].blog.feed} href={at(lang, '/feed.xml')} />
     <meta property="og:type" content={type} />
-    <meta property="og:site_name" content={NAME} />
+    <meta property="og:site_name" content={own?.name ?? NAME} />
     {others.map((l) => <meta property={l === lang ? 'og:locale' : 'og:locale:alternate'} content={OG_LOCALES[l]} />)}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -62,10 +67,11 @@ const all = langsOf(bare(path)), others = all.length > 1 ? all : [];
   <body>
     <a class="skip" href="#main">{ui.skip}</a>
     <header class="top doors"><div class="wrap">
-      <a class="brand" href={at(lang, '/')}><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><Queen size={30} color={VIOLET} /></svg>{NAME}</a>
-      <nav class="main" aria-label={ui.main}>{ui.nav.map(([href, label]) => <a {...to(lang, href)} aria-current={on(href)}>{label}</a>)}<a href={doors[0][0]}>{doors[0][1]}</a><a class="btn" href={doors[1][0]}>{doors[1][1]}</a></nav>
+      {own && <a class="brand" href={at(lang, own.home)}><img src={own.logo} alt="" width="30" height="30" />{own.name}</a>}
+      <a class:list={own ? ['brand', 'maker'] : ['brand']} href={at(lang, '/')}><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><Queen size={30} color={VIOLET} /></svg>{NAME}</a>
+      <nav class="main" aria-label={ui.main}>{nav.map(([href, label]) => <a {...to(lang, href)} aria-current={on(href)}>{label}</a>)}<a {...to(lang, doors[0][0])} aria-current={on(doors[0][0])}>{doors[0][1]}</a><a class="btn" {...to(lang, doors[1][0])}>{doors[1][1]}</a></nav>
       <Languages />
-      <details class="menu"><summary>{ui.menu}</summary><nav aria-label={ui.menu}>{[...ui.nav, ...doors].map(([href, label]) => <a {...to(lang, href)} aria-current={on(href)}>{label}</a>)}<Languages /></nav></details>
+      <details class="menu"><summary>{ui.menu}</summary><nav aria-label={ui.menu}>{[...nav, ...doors].map(([href, label]) => <a {...to(lang, href)} aria-current={label === ui.access ? undefined : on(href)}>{label}</a>)}<Languages /></nav></details>
     </div></header>
     <main id="main"><slot /></main>
     <footer class="foot"><div class="wrap">

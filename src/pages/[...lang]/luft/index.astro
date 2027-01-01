@@ -8,16 +8,17 @@ import Desk from '../../../components/Desk.astro';
 import Tour from '../../../components/Tour.astro';
 import trade from '../../../assets/luft-trade.webp';
 import twins from '../../../assets/luft-twins.webp';
-import { at, langPaths, rich, words, type Lang, to } from '../../../i18n';
+import { at, fill, langPaths, rich, words, type Lang, to } from '../../../i18n';
+import { signIn, signUp } from '../../../lib/site';
 import Base from '../../../layouts/Base.astro';
-import { breadcrumbs, software } from '../../../lib/schema';
+import { breadcrumbs, software, website } from '../../../lib/schema';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const { luft: t, ui } = words[lang];
 ---
 <Base title={t.title} description={t.description} card="luft"
-  ld={[software('Luft', '/luft/', 'FinanceApplication', t.description, t.features, '/og/luft.png'), breadcrumbs([['Luft', '/luft/']], lang)]}>
+  ld={[...(lang === 'en' ? [website('Luft', '/luft/')] : []), software('Luft', '/luft/', 'FinanceApplication', t.description, t.features, '/og/luft.png'), breadcrumbs([['Luft', '/luft/']], lang)]}>
   <PageHead title={t.h1} lead={t.lead} />
   <div class="stage one"><div class="wrap"><Desk lang={lang} /></div></div>
 
@@ -71,7 +72,7 @@ const { luft: t, ui } = words[lang];
     {t.away.map(([title, ...texts]) => <div class="copy"><h2>{title}</h2>{texts.map((p) => <p>{p}</p>)}</div>)}
   </div>
   <div class="wrap pair even after">
-    {t.anywhere.map(([title, ...texts]) => <div class="copy"><h2>{title}</h2>{texts.map((p) => <p>{p}</p>)}</div>)}
+    {t.anywhere.map(([title, ...texts], i) => <div class="copy"><h2>{title}</h2>{texts.map((p) => <p>{p}</p>)}{i === 0 && <div class="row"><a class="btn" href={signIn(lang, 'luft')}>{fill(ui.into, { program: 'Luft' })}</a><a class="btn line" href={signUp(lang, 'luft')}>{ui.access}</a></div>}</div>)}
   </div></section>
 
   <section class="sec"><div class="wrap">
@@ -80,7 +81,7 @@ const { luft: t, ui } = words[lang];
   </div></section>
   <section class="sec tint"><div class="wrap pair even">
     <div class="copy"><h2>{t.guide.title}</h2><p>{t.guide.text}</p><div class="row"><a class="btn" href={at(lang, '/blog/how-to-use-luft/')}>{t.guide.go}</a></div></div>
-    <div class="copy"><h2>{t.guide.help}</h2><p>{t.guide.helpText}</p><div class="row"><a class="btn line" {...to(lang, '/luft/help/')}>{t.guide.helpGo}</a></div></div>
+    <div class="copy"><h2>{t.guide.help}</h2><p>{t.guide.helpText}</p><div class="row"><a class="btn line" {...to(lang, '/luft/docs/')}>{t.guide.helpGo}</a></div></div>
   </div></section>
   <Ask title={t.ask} program="luft" label={ui.access} demo={['#try', t.demo]} />
 </Base>

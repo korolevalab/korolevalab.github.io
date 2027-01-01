@@ -16,7 +16,7 @@ export async function getStaticPaths() {
   return lists.flatMap(({ program, all }) => all.map((topic, i) => ({ params: { program, topic: slug(topic.id) }, props: { program, topic, all, before: all[i - 1], after: all[i + 1] } })));
 }
 const { program, topic, all, before, after } = Astro.props as { program: Program; topic: Awaited<ReturnType<typeof topics>>[number]; all: Awaited<ReturnType<typeof topics>>; before?: Awaited<ReturnType<typeof topics>>[number]; after?: Awaited<ReturnType<typeof topics>>[number] };
-const d = topic.data, h = HELP[program], path = Astro.url.pathname, hub = `/${program}/help/`, f = formats('en');
+const d = topic.data, h = HELP[program], path = Astro.url.pathname, hub = `/${program}/docs/`, f = formats('en');
 const { Content, headings } = await render(topic), heads = headings.filter((x) => x.depth === 2);
 const related = d.related.map((x) => all.find((t) => slug(t.id) === x)!);
 const article = {
@@ -24,10 +24,10 @@ const article = {
   mainEntityOfPage: URL_ + path, image: `${URL_}/og/help-${program}.png`, isPartOf: { '@id': `${URL_}${hub}#help` }, about: { '@id': `${URL_}/${program}/#software` },
 };
 ---
-<Base title={`${d.search} · ${h.title}`} description={d.description} card={`help-${program}`} type="article" modified={d.updated} ld={[article, breadcrumbs([[h.name, `/${program}/`], ['Help', hub], [d.search, path]])]}>
-  <div class="helphead"><PageHead title={d.title} lead={d.description} crumbs={[[`/${program}/`, h.name], [hub, 'Help']]}><HelpSearch program={program} /></PageHead></div>
+<Base title={`${d.search} · ${h.title}`} description={d.description} card={`help-${program}`} type="article" modified={d.updated} ld={[article, breadcrumbs([[h.name, `/${program}/`], ['Docs', hub], [d.search, path]])]}>
+  <div class="helphead"><PageHead title={d.title} lead={d.description} crumbs={[[`/${program}/`, h.name], [hub, 'Docs']]}><HelpSearch program={program} /></PageHead></div>
   <div class="wrap help">
-    <nav class="topics" aria-label="Topics of the help">
+    <nav class="topics" aria-label="Topics of the documentation">
       <details open><summary>All topics</summary>
         {h.groups.map(([name]) => <div><b>{name}</b>{all.filter((t) => t.data.group === name).map((t) => <a href={address(program, t)} aria-current={t.id === topic.id ? 'page' : undefined}>{t.data.title}</a>)}</div>)}
       </details>

@@ -1,7 +1,7 @@
 ---
 title: "Conditions d’utilisation"
 description: "Les conditions de korolevalab.com et de votre compte : le site, ses articles et ses démonstrations, et Gotha et Luft dans le navigateur."
-lead: "Ces conditions couvrent ce site, ses articles et ses deux démonstrations, ainsi que votre compte pour Gotha et Luft dans le navigateur. Les applications pour Mac ont leur propre licence."
+lead: "Ces conditions couvrent ce site, ses articles et ses deux démonstrations, ainsi que votre compte pour Gotha ou Luft dans le navigateur. Les applications pour Mac ont leur propre licence."
 short: "Ce que vous pouvez faire de ce site et de votre compte, et ce que nous ne promettons pas."
 group: "Legal"
 order: 2
@@ -44,7 +44,7 @@ Nous renvoyons à d’autres sites parce qu’ils sont utiles ou qu’ils sont n
 
 Gotha et Luft sont en développement privé. L’accès est accordé sur demande, et nous pouvons le refuser.
 
-Un compte est destiné à une seule personne, âgée d’au moins 18 ans. Gardez votre mot de passe pour vous, et prévenez-nous si quelqu’un d’autre est entré.
+Un compte est destiné à un seul programme et à une seule personne, âgée d’au moins 18 ans. Gardez votre mot de passe pour vous, et prévenez-nous si quelqu’un d’autre est entré.
 
 Ce que vous saisissez et ce que vous créez avec les programmes vous appartient. Vous nous autorisez à le conserver et à le traiter dans la mesure où les programmes en ont besoin pour vous servir.
 

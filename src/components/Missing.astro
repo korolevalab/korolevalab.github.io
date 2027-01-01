@@ -1,13 +1,15 @@
 ---
 /** The page for an address that does not exist, in the language of that address. */
 import Base from '../layouts/Base.astro';
-import { at, langOf, words } from '../i18n';
+import { at, bare, langOf, words } from '../i18n';
+import { programOf } from '../lib/site';
 import PageHead from './PageHead.astro';
 
-const lang = langOf(Astro.url.pathname), t = words[lang].missing;
+const lang = langOf(Astro.url.pathname), t = words[lang].missing, program = programOf(bare(Astro.url.pathname));
+const ways = [[program ? `/${program}/` : '/', t.home], ['/gotha/', 'Gotha'], ['/luft/', 'Luft'], ['/blog/', 'Blog']].filter(([href], i) => i === 0 || href !== `/${program}/`);
 ---
 <Base title={t.title} description={t.description} noindex>
   <PageHead title={t.h1} lead={t.lead}>
-    <div class="row"><a class="btn" href={at(lang, '/')}>{t.home}</a><a class="btn line" href={at(lang, '/gotha/')}>Gotha</a><a class="btn line" href={at(lang, '/luft/')}>Luft</a><a class="btn line" href={at(lang, '/blog/')}>Blog</a></div>
+    <div class="row">{ways.map(([href, label], i) => <a class:list={['btn', { line: i > 0 }]} href={at(lang, href)}>{label}</a>)}</div>
   </PageHead>
 </Base>

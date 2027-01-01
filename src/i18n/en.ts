@@ -3,17 +3,25 @@ type Pairs = [string, string][];
 
 const en = {
   ui: {
-    skip: 'Skip to the text', enlarge: 'Enlarge the picture', main: 'Main', menu: 'Menu', crumbs: 'Breadcrumb', language: 'Language', access: 'Request access', enter: 'Sign in', motto: 'Intelligence for people and markets.',
+    skip: 'Skip to the text', enlarge: 'Enlarge the picture', main: 'Main', menu: 'Menu', crumbs: 'Breadcrumb', language: 'Language', access: 'Request access', enter: 'Sign in', into: 'Sign in to {program}', motto: 'Intelligence for people and markets.',
     nav: [['/gotha/', 'Gotha'], ['/luft/', 'Luft'], ['/blog/', 'Blog'], ['/about/', 'About']] as Pairs,
+    own: {
+      gotha: [['/gotha/demo/', 'Demo'], ['/gotha/sources/', 'Registries'], ['/gotha/docs/', 'Docs'], ['/gotha/courses/', 'Courses']] as Pairs,
+      luft: [['/luft/#try', 'Demo'], ['/luft/tested-setups/', 'Tested setups'], ['/luft/docs/', 'Docs']] as Pairs,
+    },
     foot: [
-      { label: 'Products', title: 'Products', links: [['/gotha/', 'Gotha'], ['/gotha/demo/', 'Demo of Gotha'], ['/gotha/sources/', 'Registries by country'], ['/luft/', 'Luft'], ['/luft/tested-setups/', '32 tested trading setups'], ['/luft/help/', 'Help for Luft'], ['/gotha/help/', 'Help for Gotha'], ['/releases/', 'Releases']] as Pairs },
-      { label: 'Research', title: 'Research', links: [['/blog/', 'Blog'], ['/calendar/', 'Economic calendar 2027'], ['/research-standards/', 'Research standards'], ['/feed.xml', 'RSS feed']] as Pairs },
+      { label: 'Products', title: 'Products', links: [['/gotha/', 'Gotha'], ['/gotha/demo/', 'Demo of Gotha'], ['/gotha/sources/', 'Registries by country'], ['/luft/', 'Luft'], ['/luft/tested-setups/', '32 tested trading setups'], ['/luft/docs/', 'Luft Docs'], ['/gotha/docs/', 'Gotha Docs'], ['/releases/', 'Releases']] as Pairs },
+      { label: 'Research', title: 'Research', links: [['/gotha/courses/', 'Course in OSINT'], ['/blog/', 'Blog'], ['/calendar/', 'Economic calendar 2027'], ['/research-standards/', 'Research standards'], ['/feed.xml', 'RSS feed']] as Pairs },
       { label: 'Company', title: 'Company', links: [['/about/', 'About'], ['/contact/', 'Contact'], ['/jobs/', 'Jobs'], ['/press/', 'Press'], ['https://github.com/korolevalab', 'GitHub']] as Pairs },
       { label: 'Trust and legal', title: 'Trust', links: [['/security/', 'Security'], ['/responsible-use/', 'Responsible use'], ['/privacy/', 'Privacy'], ['/terms/', 'Terms of use'], ['/risk-disclosure/', 'Risk disclosure'], ['/accessibility/', 'Accessibility']] as Pairs },
     ],
     small: 'founded by <a href="https://evakoroleva.com/">Eva Koroleva</a>. Luft and everything on this site about trading are for information and practice, and are no investment advice.',
   },
   missing: { title: 'Page not found · Koroleva Lab', description: 'This page does not exist.', h1: 'This square is empty', lead: 'The address may be misspelled, or the page has moved.', home: 'Home' },
+  signIn: {
+    title: 'Sign in to Gotha and Luft · Koroleva Lab', description: 'Gotha and Luft open in the browser, on any computer. Each of them has an account of its own: sign in to yours, or request access.',
+    h1: 'Choose a program', lead: 'Gotha and Luft each have an account of their own.', gotha: 'The people, companies and money behind a name', luft: 'Charts and a risk desk for traders',
+  },
   home: {
     title: 'OSINT and market risk intelligence · Koroleva Lab',
     description: 'Koroleva Lab builds intelligence software. Gotha maps the people, companies and money behind a name. Luft is a risk desk for futures traders who work alone.',
@@ -44,6 +52,13 @@ const en = {
         ['Is that curve too beautiful?', 'A strategy or a signal channel that is always right, taken apart trade by trade.'],
       ] as Pairs },
     ],
+    /** The map of everything: the programs at sites of their own, and the lab. */
+    map: 'Everything in one place',
+    sites: [
+      ['Gotha', 'Look into a person or a company: registries, courts, sanctions lists and the press.', [['/gotha/', 'gotha.korolevalab.com'], ['/gotha/demo/', 'Demo'], ['/gotha/docs/', 'Docs'], ['/gotha/courses/', 'Course in OSINT']]],
+      ['Luft', 'A risk desk for futures: see how far noise reaches before you enter.', [['/luft/', 'luft.korolevalab.com'], ['/luft/#try', 'Demo'], ['/luft/docs/', 'Docs'], ['/luft/tested-setups/', '32 tested trading setups']]],
+      ['Koroleva Lab', 'Due diligence, trading risk, and the dates that move the markets.', [['/blog/', 'Blog'], ['/calendar/', 'Economic calendar 2027'], ['/releases/', 'Releases'], ['/research-standards/', 'Research standards']]],
+    ] as [name: string, text: string, links: Pairs][],
     lab: 'From the lab', blog: 'Blog',
     pages: [
       ['/luft/tested-setups/', 'Measured with Luft', '32 famous trading setups went on trial. None survived', 'Golden cross, RSI, MACD, Bollinger bands and breakouts on 420,000 trades after costs, with the result of each by timeframe.'],
@@ -157,7 +172,7 @@ const en = {
       ['Accounts and emails', 'A username goes to the sites that are asked about it. An email is read in your copy and not stored; only Google\'s DNS service is asked, about the domains of its sender and its signatures.'],
       ['Latest version', '0.4.0 of 28 December 2026. <a href="/releases/#gotha-0.4.0">What is new</a>.'],
     ] as Pairs,
-    guide: { title: 'How to use Gotha', text: 'One investigation from the first name to the report: namesakes, usernames, a suspicious letter, a photo without a place.', go: 'Read the guide', help: 'Gotha Help', helpText: 'A page for each question and a search: checks, proof, connections, saved pages, cases, reports.', helpGo: 'Open the Help' },
+    guide: { title: 'How to use Gotha', text: 'One investigation from the first name to the report: namesakes, usernames, a suspicious letter, a photo without a place.', go: 'Read the guide', help: 'Gotha Docs', helpText: 'A page for each question and a search: checks, proof, connections, saved pages, cases, reports.', helpGo: 'Open the docs' },
     ask: 'Whose name would you enter first?', demo: 'Enter the demo',
   },
   tour: {
@@ -283,7 +298,7 @@ const en = {
       ['Latest version', '0.3.0 of 27 December 2026. <a href="/releases/#luft-0.3.0">What is new</a>.'],
       ['No advice', 'A forecast can be wrong, and past hours do not promise future ones. Nothing here is advice to buy or sell.'],
     ] as Pairs,
-    guide: { title: 'How to use Luft', text: 'One trade from the first look at the chart to the verdict, with every part of the screen explained.', go: 'Read the guide', help: 'Luft Help', helpText: 'A page for each question and a search: the forecast, the ticket, prop firm rules, the journal, the lab.', helpGo: 'Open the Help' },
+    guide: { title: 'How to use Luft', text: 'One trade from the first look at the chart to the verdict, with every part of the screen explained.', go: 'Read the guide', help: 'Luft Docs', helpText: 'A page for each question and a search: the forecast, the ticket, prop firm rules, the journal, the lab.', helpGo: 'Open the docs' },
     ask: 'Where does it usually go wrong?', demo: 'Face another hour',
   },
   trade: {
@@ -372,7 +387,7 @@ const en = {
     description: 'Write to Koroleva Lab about Gotha and Luft, about an error on this site or a security problem in one of the programs, or with a press question.',
     crumb: 'Contact', h1: 'Write to us', lead: 'One address for everything. We answer by email.', email: 'Email',
     facts: [
-      ['Access to a program', 'Ask for it on <a href="{access}">the page for new accounts</a>, with a few words about what you want to use it for.'],
+      ['Access to a program', 'Open <a href="/sign-in/">the sign-in page</a>, press <b>Request access</b> under the program and write a few words about what you want to use it for.'],
       ['Your account', 'The name, the password, the code from your phone and the browsers that are signed in are all under <b>Account</b>. If the way in is lost, write to us.'],
       ['An error on this site', 'The address of the page, what is wrong and, if you have one, a source.'],
       ['A security problem', 'What you found and how to repeat it. The <a href="/security/">rules for research</a> are short.'],

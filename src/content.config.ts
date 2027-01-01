@@ -40,12 +40,12 @@ const legal = defineCollection({
   }),
 });
 
-/** The help of Gotha and Luft at /gotha/help/ and /luft/help/: one page for one question, in English like the programs themselves. */
+/** The documentation of Gotha and Luft at /gotha/docs/ and /luft/docs/: one page for one question, in English like the programs themselves. */
 const help = defineCollection({
   loader: glob({ base: './src/content/help', pattern: '{gotha,luft}/*.mdx' }),
   schema: z.object({
     title: z.string().max(70),
-    /** The title in search results, up to 42 characters: the name of the help and of the site follow it. */
+    /** The title in search results, up to 42 characters: the name of the documentation follows it. */
     search: z.string().max(42),
     /** The line under the heading, in lists and in search results. */
     description: z.string().min(60).max(165),
@@ -53,7 +53,7 @@ const help = defineCollection({
     group: z.string(),
     order: z.number(),
     updated: isoDate,
-    /** Other words for the same thing, for the search of the help. */
+    /** Other words for the same thing, for the search. */
     words: z.string().default(''),
     /** The addresses of topics that help further. */
     related: z.array(z.string()).max(4).default([]),

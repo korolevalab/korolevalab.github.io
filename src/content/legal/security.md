@@ -1,7 +1,7 @@
 ---
 title: "Security"
 description: "How Gotha and Luft protect your data in the browser and on a Mac, what is up to you, and how to report a security problem to Koroleva Lab."
-lead: "Everybody has a copy of Gotha and Luft of their own. In the browser it lies on our server behind your sign-in, on a Mac on your own computer."
+lead: "Your copy of Gotha or Luft is yours alone. In the browser it lies on our server behind your sign-in, on a Mac on your own computer."
 short: "How your data is protected, and how to report a weakness."
 group: "Trust"
 order: 2

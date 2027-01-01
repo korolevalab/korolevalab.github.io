@@ -3,17 +3,25 @@ import type { Words } from './en';
 /** German. The reader is "Sie". Quotation marks are „…“, and a space stands before % and $. */
 const de: Words = {
   ui: {
-    skip: 'Zum Inhalt', enlarge: 'Bild vergrößern', main: 'Hauptmenü', menu: 'Menü', crumbs: 'Navigationspfad', language: 'Sprache', access: 'Zugang anfragen', enter: 'Anmelden', motto: 'Klarheit über Menschen und Märkte.',
+    skip: 'Zum Inhalt', enlarge: 'Bild vergrößern', main: 'Hauptmenü', menu: 'Menü', crumbs: 'Navigationspfad', language: 'Sprache', access: 'Zugang anfragen', enter: 'Anmelden', into: 'Bei {program} anmelden', motto: 'Klarheit über Menschen und Märkte.',
     nav: [['/gotha/', 'Gotha'], ['/luft/', 'Luft'], ['/blog/', 'Blog'], ['/about/', 'Über uns']],
+    own: {
+      gotha: [['/gotha/demo/', 'Demo'], ['/gotha/sources/', 'Register'], ['/gotha/docs/', 'Doku'], ['/gotha/courses/', 'Kurse']],
+      luft: [['/luft/#try', 'Demo'], ['/luft/tested-setups/', 'Setups im Test'], ['/luft/docs/', 'Doku']],
+    },
     foot: [
-      { label: 'Produkte', title: 'Produkte', links: [['/gotha/', 'Gotha'], ['/gotha/demo/', 'Demo von Gotha'], ['/gotha/sources/', 'Register nach Ländern'], ['/luft/', 'Luft'], ['/luft/tested-setups/', '32 Setups im Test'], ['/luft/help/', 'Hilfe zu Luft (englisch)'], ['/gotha/help/', 'Hilfe zu Gotha (englisch)'], ['/releases/', 'Versionen']] },
-      { label: 'Forschung', title: 'Forschung', links: [['/blog/', 'Blog'], ['/calendar/', 'Wirtschaftskalender 2027'], ['/research-standards/', 'Forschungs\u00adstandards'], ['/feed.xml', 'RSS-Feed']] },
+      { label: 'Produkte', title: 'Produkte', links: [['/gotha/', 'Gotha'], ['/gotha/demo/', 'Demo von Gotha'], ['/gotha/sources/', 'Register nach Ländern'], ['/luft/', 'Luft'], ['/luft/tested-setups/', '32 Setups im Test'], ['/luft/docs/', 'Doku zu Luft (englisch)'], ['/gotha/docs/', 'Doku zu Gotha (englisch)'], ['/releases/', 'Versionen']] },
+      { label: 'Forschung', title: 'Forschung', links: [['/gotha/courses/', 'OSINT-Kurs (englisch)'], ['/blog/', 'Blog'], ['/calendar/', 'Wirtschaftskalender 2027'], ['/research-standards/', 'Forschungs\u00adstandards'], ['/feed.xml', 'RSS-Feed']] },
       { label: 'Unternehmen', title: 'Unternehmen', links: [['/about/', 'Über uns'], ['/contact/', 'Kontakt'], ['/jobs/', 'Jobs'], ['/press/', 'Presse'], ['https://github.com/korolevalab', 'GitHub']] },
       { label: 'Vertrauen und Rechtliches', title: 'Vertrauen', links: [['/security/', 'Sicherheit'], ['/responsible-use/', 'Verantwortungs\u00advoller Einsatz'], ['/privacy/', 'Datenschutz'], ['/terms/', 'Nutzungs\u00adbedingungen'], ['/risk-disclosure/', 'Risikohinweis'], ['/accessibility/', 'Barrierefreiheit']] },
     ],
     small: 'gegründet von <a href="https://evakoroleva.com/">Eva Koroleva</a>. Das Programm Luft und alles, was diese Website über Trading sagt, dienen der Information und der Übung und sind keine Anlageberatung.',
   },
   missing: { title: 'Seite nicht gefunden · Koroleva Lab', description: 'Diese Seite gibt es nicht.', h1: 'Dieses Feld ist leer', lead: 'Vielleicht enthält die Adresse einen Tippfehler, oder die Seite ist umgezogen.', home: 'Startseite' },
+  signIn: {
+    title: 'Bei Gotha und Luft anmelden · Koroleva Lab', description: 'Gotha und Luft öffnen sich im Browser, an jedem Computer. Jedes Programm hat ein eigenes Konto: Melden Sie sich an oder fragen Sie Zugang an.',
+    h1: 'Wählen Sie ein Programm', lead: 'Gotha und Luft haben jeweils ein eigenes Konto.', gotha: 'Die Menschen, Firmen und Gelder hinter einem Namen', luft: 'Charts und ein Risk Desk für Trader',
+  },
   home: {
     title: 'Software für OSINT und Marktrisiken · Koroleva Lab',
     description: 'Koroleva Lab baut Analysesoftware. Gotha zeigt die Menschen, Firmen und Gelder hinter einem Namen. Luft ist ein Risk Desk für Futures-Trader, die allein arbeiten.',
@@ -43,6 +51,13 @@ const de: Words = {
         ['War es Können?', 'Tausend Versionen von Ihnen handeln dieselben Märkte an anderen Tagen. Dann sehen Sie, wo Sie unter ihnen stehen.'],
         ['Ist diese Kurve zu schön?', 'Eine Strategie oder ein Signalkanal, der immer recht hat, Trade für Trade zerlegt.'],
       ] },
+    ],
+    /** The map of the lab: every site with its address. */
+    map: 'Alles an einem Ort',
+    sites: [
+      ['Gotha', 'Menschen und Firmen prüfen: Register, Gerichte, Sanktionslisten und Presse.', [['/gotha/', 'gotha.korolevalab.com'], ['/gotha/demo/', 'Demo (englisch)'], ['/gotha/docs/', 'Doku (englisch)'], ['/gotha/courses/', 'OSINT-Kurs (englisch)']]],
+      ['Luft', 'Ein Risk Desk für Futures: sehen, wie weit das Rauschen reicht, bevor Sie einsteigen.', [['/luft/', 'luft.korolevalab.com'], ['/luft/#try', 'Demo'], ['/luft/docs/', 'Doku (englisch)'], ['/luft/tested-setups/', '32 Setups im Test']]],
+      ['Koroleva Lab', 'Due Diligence, Risiko im Trading und die Termine, die Märkte bewegen.', [['/blog/', 'Blog'], ['/calendar/', 'Wirtschaftskalender 2027'], ['/releases/', 'Versionen'], ['/research-standards/', 'Forschungsstandards']]],
     ],
     lab: 'Aus dem Labor', blog: 'Blog',
     pages: [
@@ -155,7 +170,7 @@ const de: Words = {
       ['Konten und E-Mails', 'Ein Benutzername geht an die Websites, die danach gefragt werden. Eine E-Mail wird in Ihrer Kopie gelesen und nicht gespeichert; gefragt wird nur der DNS-Dienst von Google, nach den Domains des Absenders und der Signaturen.'],
       ['Neueste Version', '0.4.0 vom 28. Dezember 2026. <a href="/releases/#gotha-0.4.0">Was neu ist</a>.'],
     ],
-    guide: { title: 'So nutzen Sie Gotha', text: 'Eine Recherche vom ersten Namen bis zum Bericht: Namensvettern, Benutzernamen, ein verdächtiger Brief, ein Foto ohne Ort.', go: 'Anleitung lesen', help: 'Hilfe zu Gotha', helpText: 'Eine Seite für jede Frage und eine Suche: Prüfungen, Belege, Verbindungen, gespeicherte Seiten, Fälle, Berichte. Auf Englisch.', helpGo: 'Hilfe öffnen' },
+    guide: { title: 'So nutzen Sie Gotha', text: 'Eine Recherche vom ersten Namen bis zum Bericht: Namensvettern, Benutzernamen, ein verdächtiger Brief, ein Foto ohne Ort.', go: 'Anleitung lesen', help: 'Dokumentation zu Gotha', helpText: 'Eine Seite für jede Frage und eine Suche: Prüfungen, Belege, Verbindungen, gespeicherte Seiten, Fälle, Berichte. Auf Englisch.', helpGo: 'Dokumentation öffnen' },
     ask: 'Welchen Namen würden Sie zuerst eingeben?', demo: 'Zur Demo',
   },
   tour: {
@@ -364,7 +379,7 @@ const de: Words = {
       ['Neueste Version', '0.3.0 vom 27. Dezember 2026. <a href="/releases/#luft-0.3.0">Was neu ist</a>.'],
       ['Keine Beratung', 'Eine Prognose kann falsch sein, und vergangene Stunden versprechen nichts über künftige. Nichts hier ist eine Empfehlung zum Kauf oder Verkauf.'],
     ],
-    guide: { title: 'So nutzen Sie Luft', text: 'Ein Trade vom ersten Blick auf den Chart bis zum Urteil, mit jedem Teil des Bildschirms erklärt.', go: 'Anleitung lesen', help: 'Hilfe zu Luft', helpText: 'Eine Seite für jede Frage und eine Suche: die Prognose, die Order, die Regeln der Prop-Firmen, das Journal, das Labor. Auf Englisch.', helpGo: 'Hilfe öffnen' },
+    guide: { title: 'So nutzen Sie Luft', text: 'Ein Trade vom ersten Blick auf den Chart bis zum Urteil, mit jedem Teil des Bildschirms erklärt.', go: 'Anleitung lesen', help: 'Dokumentation zu Luft', helpText: 'Eine Seite für jede Frage und eine Suche: die Prognose, die Order, die Regeln der Prop-Firmen, das Journal, das Labor. Auf Englisch.', helpGo: 'Dokumentation öffnen' },
     ask: 'Woran scheitert es meistens?', demo: 'Noch eine Stunde',
   },
   trade: {
@@ -483,7 +498,7 @@ const de: Words = {
     description: 'Schreiben Sie Koroleva Lab zu Gotha und Luft, zu einem Fehler auf dieser Website, zu einer Sicherheitslücke in einem der Programme oder mit einer Presseanfrage.',
     crumb: 'Kontakt', h1: 'Schreiben Sie uns', lead: 'Eine Adresse für alles. Wir antworten per E-Mail.', email: 'E-Mail',
     facts: [
-      ['Zugang zu einem Programm', 'Fragen Sie ihn auf der <a href="{access}">Seite für neue Konten</a> an, mit ein paar Worten dazu, wofür Sie das Programm einsetzen möchten.'],
+      ['Zugang zu einem Programm', 'Drücken Sie auf der <a href="/sign-in/">Anmeldeseite</a> unter dem Programm auf <b>Zugang anfragen</b> und schreiben Sie in wenigen Worten, wofür Sie es einsetzen möchten.'],
       ['Ihr Konto', 'Den Namen, das Passwort, den Code von Ihrem Telefon und die angemeldeten Browser verwalten Sie unter <b>Konto</b>. Wenn Sie nicht mehr hineinkommen, schreiben Sie uns.'],
       ['Ein Fehler auf dieser Website', 'Die Adresse der Seite, was falsch ist und, falls vorhanden, eine Quelle.'],
       ['Eine Sicherheitslücke', 'Was Sie gefunden haben und wie es sich nachstellen lässt. Die <a href="/security/">Regeln für die Sicherheitsforschung</a> sind kurz.'],

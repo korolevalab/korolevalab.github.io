@@ -1,16 +1,7 @@
 ---
-import { existsSync } from 'node:fs';
-import { render } from 'astro:content';
-import MdTable from '../../../components/MdTable.astro';
-import PageHead from '../../../components/PageHead.astro';
-import Pre from '../../../components/Pre.astro';
-import Sources from '../../../components/Sources.astro';
-import { at, CODES, fill, LANGS, words } from '../../../i18n';
-import Base from '../../../layouts/Base.astro';
-import { minutes, posts, slug } from '../../../lib/blog';
-import { formats } from '../../../lib/format';
-import { breadcrumbs, ORG } from '../../../lib/schema';
-import { URL_ } from '../../../lib/site';
+import Article from '../../../components/Article.astro';
+import { LANGS } from '../../../i18n';
+import { posts, slug } from '../../../lib/blog';
 
 export async function getStaticPaths() {
   const lists = await Promise.all(LANGS.map(async (lang) => ({ lang, all: await posts(lang) })));
@@ -19,29 +10,5 @@ export async function getStaticPaths() {
   })));
 }
 const { lang, post, others } = Astro.props;
-const p = post.data, t = words[lang].blog, f = formats(lang);
-const { Content, headings } = await render(post);
-const path = Astro.url.pathname, address = `/blog/${slug(post.id)}/`;
-/* Drawings without words: Google shows them small beside a result. The card with the title stays for links in messages. */
-const pictures = ['16x9', '4x3', '1x1'].map((shape) => `/pictures/${slug(post.id)}-${shape}.png`);
-for (const x of pictures) if (!existsSync(`public${x}`)) throw new Error(`public${x} is missing. Draw it with python/pictures.py (see README.md).`);
-const article = {
-  '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.summary, datePublished: p.date, dateModified: p.updated ?? p.date,
-  articleSection: t.topics[p.topic], author: ORG, publisher: ORG, mainEntityOfPage: URL_ + path, image: pictures.map((x) => URL_ + x), isPartOf: { '@id': `${URL_}${at(lang, '/blog/')}#blog` }, inLanguage: CODES[lang],
-  ...(lang === 'en' ? {} : { translationOfWork: { '@type': 'BlogPosting', '@id': URL_ + address } }),
-};
 ---
-<Base title={`${p.search} · Koroleva Lab`} description={p.summary} card={slug(post.id)} type="article" published={p.date} modified={p.updated ?? p.date}
-  ld={[article, breadcrumbs([['Blog', '/blog/'], [p.search, address]], lang)]}>
-  <PageHead title={p.title} lead={p.summary} crumbs={[[at(lang, '/blog/'), 'Blog']]}>
-    <div class="meta"><span>{t.topics[p.topic]}</span><time datetime={p.date}>{f.date(p.date)}</time>{p.updated && <span>{fill(t.updated, { date: f.date(p.updated) })}</span>}<span>{fill(t.minutes, { n: minutes(post.body) })}</span></div>
-  </PageHead>
-  <div class="wrap cols">
-    <article class="prose"><Content components={{ table: MdTable, pre: Pre }} /><Sources items={p.sources} title={t.sources} /></article>
-    <aside>
-      <div><b>{t.onPage}</b>{headings.filter((h) => h.depth === 2).map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}</div>
-      {others.length > 0 && <div><b>{t.more}</b>{others.map((o) => <a href={at(lang, `/blog/${slug(o.id)}/`)}>{o.data.title}</a>)}</div>}
-      <div><b>{t.software}</b>{t.programs.map(([href, name]) => <a href={at(lang, href)}>{name}</a>)}</div>
-    </aside>
-  </div>
-</Base>
+<Article lang={lang} post={post} others={others} />

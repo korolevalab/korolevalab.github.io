@@ -1,4 +1,4 @@
-/** The open jobs, in English like the help. A job is a file in src/content/jobs, and its name is the address: /jobs/<name>/. */
+/** The open jobs, in English like the documentation. A job is a file in src/content/jobs, and its name is the address: /jobs/<name>/. */
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { ORG } from './schema';
 import { NAME, URL_ } from './site';

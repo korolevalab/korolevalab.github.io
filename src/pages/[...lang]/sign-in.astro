@@ -1,0 +1,31 @@
+---
+import PageHead from '../../components/PageHead.astro';
+import gothaDoor from '../../assets/doors/gotha.svg?url';
+import luftDoor from '../../assets/doors/luft.svg?url';
+import gothaLogo from '../../assets/gotha.svg?url';
+import luftLogo from '../../assets/luft.svg?url';
+import Base from '../../layouts/Base.astro';
+import { fill, langPaths, words, type Lang } from '../../i18n';
+import { signIn, signUp, type Program } from '../../lib/site';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const { ui, signIn: t, gotha, luft } = words[lang];
+/** The pictures are the ones of the sign-in pages themselves, in korolevalab-server. */
+const doors: { program: Program; name: string; logo: string; art: string; title: string; text: string }[] = [
+  { program: 'gotha', name: 'Gotha', logo: gothaLogo, art: gothaDoor, title: gotha.h1, text: t.gotha },
+  { program: 'luft', name: 'Luft', logo: luftLogo, art: luftDoor, title: luft.h1, text: t.luft },
+];
+---
+<Base title={t.title} description={t.description} card="home">
+  <PageHead title={t.h1} lead={t.lead} />
+  <div class="stage"><div class="wrap">
+    {doors.map((x) => <section class:list={['gate', x.program]}>
+      <img class="art" src={x.art} alt="" width="900" height="1100" />
+      <span class="name"><img src={x.logo} alt="" width="34" height="34" />{x.name}</span>
+      <h2>{x.title}</h2>
+      <p>{x.text}</p>
+      <div class="row"><a class="btn" href={signIn(lang, x.program)}>{fill(ui.into, { program: x.name })}</a><a class="btn line" href={signUp(lang, x.program)} aria-label={`${ui.access}: ${x.name}`}>{ui.access}</a></div>
+    </section>)}
+  </div></div>
+</Base>

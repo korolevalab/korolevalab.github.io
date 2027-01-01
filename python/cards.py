@@ -28,8 +28,9 @@ CARDS = {
     "blog": ("Notes from the lab", "Blog"),
     "calendar": ("Economic calendar 2027 with Fed and CPI dates", "Dates for 2027"),
     "jobs": ("There is a seat at the board", "Jobs"),
-    "help-luft": ("Every screen, every number", "Luft Help"),
-    "help-gotha": ("From a name to a report", "Gotha Help"),
+    "osint": ("Find the place, the hour and the aircraft", "Course in OSINT"),
+    "help-luft": ("Every screen, every number", "Luft Docs"),
+    "help-gotha": ("From a name to a report", "Gotha Docs"),
 }
 
 # The same pages in the other languages (src/i18n), drawn into a folder of their own: public/og/es and so on.

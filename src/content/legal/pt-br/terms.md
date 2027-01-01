@@ -1,7 +1,7 @@
 ---
 title: "Termos de uso"
 description: "Os termos do korolevalab.com e da sua conta: o site, os seus artigos e demonstrações, e o Gotha e o Luft no navegador."
-lead: "Estes termos valem para este site, os seus artigos e as suas duas demonstrações, e para a sua conta do Gotha e do Luft no navegador. Os aplicativos para Mac têm uma licença própria."
+lead: "Estes termos valem para este site, os seus artigos e as suas duas demonstrações, e para a sua conta do Gotha ou do Luft no navegador. Os aplicativos para Mac têm uma licença própria."
 short: "O que você pode fazer com este site e com a sua conta, e o que não prometemos."
 group: "Legal"
 order: 2
@@ -44,7 +44,7 @@ Colocamos links para outros sites porque eles são úteis ou são nossas fontes.
 
 O Gotha e o Luft estão em desenvolvimento privado. O acesso é concedido mediante solicitação, e podemos recusá-lo.
 
-Uma conta é para uma única pessoa, que tenha pelo menos 18 anos. Guarde a sua senha só para você e avise-nos se outra pessoa tiver entrado.
+Uma conta é para um só programa e para uma única pessoa, que tenha pelo menos 18 anos. Guarde a sua senha só para você e avise-nos se outra pessoa tiver entrado.
 
 O que você insere e o que você cria com os programas pertence a você. Você nos permite armazenar esse conteúdo e trabalhar com ele na medida em que os programas precisem disso para funcionar para você.
 

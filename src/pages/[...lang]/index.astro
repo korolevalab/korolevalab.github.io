@@ -10,15 +10,15 @@ import conePhone from '../../assets/home/luft-phone.webp';
 import networkPhone from '../../assets/tour/connect-phone.webp';
 import Base from '../../layouts/Base.astro';
 import { at, langPaths, to, words, type Lang } from '../../i18n';
-import { posts, slug } from '../../lib/blog';
+import { address, all as everything } from '../../lib/blog';
 import { organization } from '../../lib/schema';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const { home: t, ui, blog: { topics } } = words[lang];
 
-// The newest post of every topic, so that both products are on the page, then the next newest.
-const all = await posts(lang);
+// The newest post or lesson of every topic, so that both products are on the page, then the next newest.
+const all = await everything(lang);
 const first = all.filter((p, i) => all.findIndex((q) => q.data.topic === p.data.topic) === i);
 const latest = [...new Set([...first, ...all])].slice(0, 4).sort((a, b) => all.indexOf(a) - all.indexOf(b));
 ---
@@ -32,6 +32,11 @@ const latest = [...new Set([...first, ...all])].slice(0, 4).sort((a, b) => all.i
     <Panel href={at(lang, '/luft/')} name="Luft" logo={luftLogo} title={t.luft.title} wide={cone} phone={conePhone} go={t.luft.go}
       alt={t.luft.alt}><Fragment set:html={t.luft.text} /></Panel>
   </div></div>
+
+  <section class="sec"><div class="wrap">
+    <h2>{t.map}</h2>
+    <div class="groups">{t.sites.map(([name, text, links]) => <div><h3>{name}</h3><p>{text}</p><ul>{links.map(([href, label]) => <li><a {...to(lang, href)}>{label}</a></li>)}</ul></div>)}</div>
+  </div></section>
 
   <section class="sec"><div class="wrap pair even creed">
     <h2>{t.creed}</h2>
@@ -50,7 +55,7 @@ const latest = [...new Set([...first, ...all])].slice(0, 4).sort((a, b) => all.i
     <div class="split"><h2>{t.lab}</h2><a class="more" {...to(lang, '/blog/')}>{t.blog}</a></div>
     <div class="list">
       {t.pages.map(([href, label, title, text]) => <a class="post" href={at(lang, href)}><span>{label}</span><div><h3>{title}</h3><p>{text}</p></div></a>)}
-      {latest.map((p) => <a class="post" href={at(lang, `/blog/${slug(p.id)}/`)}><span>{topics[p.data.topic]}</span><div><h3>{p.data.title}</h3><p>{p.data.summary}</p></div></a>)}
+      {latest.map((p) => <a class="post" href={at(lang, address(p))}><span>{topics[p.data.topic]}</span><div><h3>{p.data.title}</h3><p>{p.data.summary}</p></div></a>)}
     </div>
   </div></section>
 

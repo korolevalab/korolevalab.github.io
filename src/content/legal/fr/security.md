@@ -1,7 +1,7 @@
 ---
 title: "Sécurité"
 description: "Comment Gotha et Luft protègent vos données dans le navigateur et sur Mac, ce qui dépend de vous, et comment signaler un problème de sécurité à Koroleva Lab."
-lead: "Chacun a sa propre copie de Gotha et de Luft. Dans le navigateur, elle se trouve sur notre serveur, derrière votre connexion ; sur Mac, sur votre propre ordinateur."
+lead: "Votre copie de Gotha ou de Luft n’est qu’à vous. Dans le navigateur, elle se trouve sur notre serveur, derrière votre connexion ; sur Mac, sur votre propre ordinateur."
 short: "Comment vos données sont protégées, et comment signaler une faille."
 group: "Trust"
 order: 2

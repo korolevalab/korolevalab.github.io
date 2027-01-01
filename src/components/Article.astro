@@ -1,0 +1,45 @@
+---
+/** A post of the blog or a lesson of a course. */
+import { existsSync } from 'node:fs';
+import { render } from 'astro:content';
+import { at, CODES, fill, words, type Lang } from '../i18n';
+import Base from '../layouts/Base.astro';
+import { address as of, isLesson, minutes, slug, type Post } from '../lib/blog';
+import { formats } from '../lib/format';
+import { breadcrumbs, ORG } from '../lib/schema';
+import { URL_ } from '../lib/site';
+import MdTable from './MdTable.astro';
+import PageHead from './PageHead.astro';
+import Pre from './Pre.astro';
+import Sources from './Sources.astro';
+
+interface Props { lang: Lang; post: Post; others: Post[] }
+const { lang, post, others } = Astro.props;
+const p = post.data, t = words[lang].blog, f = formats(lang);
+const { Content, headings } = await render(post);
+const path = Astro.url.pathname, address = of(post), isOne = isLesson(post);
+/** What it is a part of: the blog, or the course. */
+const whole: [name: string, path: string][] = isOne ? [['Gotha', '/gotha/'], ['Courses', '/gotha/courses/']] : [['Blog', '/blog/']];
+/* Drawings without words: Google shows them small beside a result. The card with the title stays for links in messages. */
+const pictures = ['16x9', '4x3', '1x1'].map((shape) => `/pictures/${slug(post.id)}-${shape}.png`);
+for (const x of pictures) if (!existsSync(`public${x}`)) throw new Error(`public${x} is missing. Draw it with python/pictures.py (see README.md).`);
+const article = {
+  '@context': 'https://schema.org', '@type': isOne ? ['Article', 'LearningResource'] : 'BlogPosting', headline: p.title, description: p.summary, datePublished: p.date, dateModified: p.updated ?? p.date,
+  articleSection: t.topics[p.topic], author: ORG, publisher: ORG, mainEntityOfPage: URL_ + path, image: pictures.map((x) => URL_ + x), isPartOf: { '@id': isOne ? `${URL_}/gotha/courses/#course` : `${URL_}${at(lang, '/blog/')}#blog` }, inLanguage: CODES[lang],
+  ...(lang === 'en' ? {} : { translationOfWork: { '@type': 'BlogPosting', '@id': URL_ + address } }),
+};
+---
+<Base title={`${p.search} · Koroleva Lab`} description={p.summary} card={slug(post.id)} type="article" published={p.date} modified={p.updated ?? p.date}
+  ld={[article, breadcrumbs([...whole, [p.search, address]], lang)]}>
+  <PageHead title={p.title} lead={p.summary} crumbs={whole.map(([name, href]) => [at(lang, href), name])}>
+    <div class="meta"><span>{t.topics[p.topic]}</span><time datetime={p.date}>{f.date(p.date)}</time>{p.updated && <span>{fill(t.updated, { date: f.date(p.updated) })}</span>}<span>{fill(t.minutes, { n: minutes(post.body) })}</span></div>
+  </PageHead>
+  <div class="wrap cols">
+    <article class="prose"><Content components={{ table: MdTable, pre: Pre }} /><Sources items={p.sources} title={t.sources} /></article>
+    <aside>
+      <div><b>{t.onPage}</b>{headings.filter((h) => h.depth === 2).map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}</div>
+      {others.length > 0 && <div><b>{isOne ? 'Lessons' : t.more}</b>{others.map((o) => <a href={at(lang, of(o))}>{o.data.title}</a>)}</div>}
+      <div><b>{t.software}</b>{t.programs.map(([href, name]) => <a href={at(lang, href)}>{name}</a>)}</div>
+    </aside>
+  </div>
+</Base>

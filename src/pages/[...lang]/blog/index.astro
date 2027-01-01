@@ -3,7 +3,7 @@ import PageHead from '../../../components/PageHead.astro';
 import PostRow from '../../../components/PostRow.astro';
 import { at, langPaths, rich, words, type Lang } from '../../../i18n';
 import Base from '../../../layouts/Base.astro';
-import { posts, slug } from '../../../lib/blog';
+import { address, posts } from '../../../lib/blog';
 import { breadcrumbs, ORG } from '../../../lib/schema';
 import { URL_ } from '../../../lib/site';
 
@@ -12,7 +12,7 @@ const { lang } = Astro.props as { lang: Lang };
 const t = words[lang].blog, all = await posts(lang), url = URL_ + at(lang, '/blog/');
 const blog = {
   '@context': 'https://schema.org', '@type': 'Blog', '@id': `${url}#blog`, name: t.feed, url, description: t.lead, publisher: ORG,
-  blogPost: all.map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: `${url}${slug(p.id)}/`, datePublished: p.data.date })),
+  blogPost: all.map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: URL_ + at(lang, address(p)), datePublished: p.data.date })),
 };
 ---
 <Base title={t.title} description={t.lead} card="blog" ld={[blog, breadcrumbs([['Blog', '/blog/']], lang)]}>
