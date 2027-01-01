@@ -1,0 +1,33 @@
+---
+/** How far the weekend price was from the opening, hour by hour, beside the miss of Friday's price. */
+import { WIDE, hour } from './tally';
+interface Props { hours: number[]; friday: number; max: number }
+const { hours, friday, max } = Astro.props, X = (k: number) => (100 * hour(k)) / WIDE, Y = (v: number) => 100 - (100 * v) / max;
+const marks = [[19, 'Sat noon'], [43, 'Sun noon'], [49, '17:55']] as const;
+---
+<div class="wklrn" role="img" aria-label={`Average distance from the opening in percentage points. Friday's price: ${friday}. Weekend price: ${marks.map(([k, n]) => `${hours[k]} at ${n}`).join(', ')}.`}>
+  {[0, .5, 1, 1.5, 2].map((v) => <em style={`top:${Y(v)}%`}><span>{v.toFixed(1)}</span></em>)}
+  <div class="wklrn-field">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="wklrn-flat" d={`M0 ${Y(friday)}H${X(49)}`} /><path data-learn d={hours.map((v, k) => `${k ? 'L' : 'M'}${X(k).toFixed(2)} ${Y(v).toFixed(2)}`).join('')} /></svg>
+    <b class="wklrn-old" style={`top:${Y(friday)}%`}>Friday's price {friday.toFixed(2)}</b>
+    {marks.map(([k]) => <Fragment><i data-dot={k} style={`left:${X(k)}%;top:${Y(hours[k])}%`}></i><b class="wklrn-num" style={`left:${X(k)}%;top:${Y(hours[k])}%`}>{hours[k].toFixed(2)}</b></Fragment>)}
+    <div class="wklrn-foot">{marks.map(([k, n]) => <span class:list={[k === 49 && 'wklrn-end', k === 43 && 'wklrn-late']} style={`left:${X(k)}%`}>{n}</span>)}</div>
+  </div>
+</div>
+<style>
+  .wklrn { position: relative; height: 270px; margin: 30px 0 34px; font: 600 14px/20px Manrope, sans-serif; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .wklrn > em { position: absolute; left: 0; right: 0; border-top: 1px solid #eeebf2; font-style: normal; }
+  .wklrn > em span { position: absolute; left: 0; top: -10px; width: 28px; background: #fff; font-weight: 500; font-size: 13.5px; color: var(--muted); }
+  .wklrn-field { position: absolute; inset: 0 0 0 38px; }
+  .wklrn svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .wklrn path { fill: none; stroke: var(--violet); stroke-width: 3; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .wklrn .wklrn-flat { stroke: #857d93; stroke-width: 2; stroke-dasharray: 5 4; }
+  .wklrn b { position: absolute; white-space: nowrap; font-weight: 700; }
+  .wklrn-old { right: 4%; margin-top: -24px; color: var(--muted); }
+  .wklrn-field i { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--violet); box-shadow: 0 0 0 2px #fff; }
+  .wklrn-num { transform: translate(-100%, 8px); color: var(--violet); }
+  .wklrn-foot { position: absolute; left: 0; right: 0; top: 100%; }
+  .wklrn-foot span { position: absolute; top: 8px; transform: translateX(-50%); white-space: nowrap; font-weight: 500; font-size: 13.5px; color: var(--muted); }
+  .wklrn-foot .wklrn-end { transform: translateX(-38%); }
+  @media (max-width: 600px) { .wklrn { height: 240px; } .wklrn-foot .wklrn-late { transform: translateX(-82%); } }
+</style>

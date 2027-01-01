@@ -1,0 +1,39 @@
+---
+/** For each market the forced trade as a part of what is traded in the half hour before, on a usual day and on a day of five percent. */
+interface Row { name: string; time: string; share_usual: number; share_five: number; need_five: number }
+interface Props { rows: Row[]; max: number; step: number }
+const { rows, max, step } = Astro.props, X = (v: number) => ((100 * v) / max).toFixed(3), ticks: number[] = [];
+for (let v = 0; v <= max; v += step) ticks.push(v);
+const money = (v: number) => (v >= 1e9 ? `$${(v / 1e9).toFixed(1)}bn` : `$${Math.round(v / 1e6)}m`);
+---
+<div class="fsh" role="img" aria-label={rows.map((r) => `${r.name}: ${r.share_usual} percent on a usual day, ${r.share_five} percent on a day of five percent, ${money(r.need_five)}`).join('. ')}>
+  <div class="fsh-head"><span class="fsh-few">Usual day</span><span class="fsh-lot">Day of 5 percent, and in dollars</span></div>
+  {rows.map((r) => <div class="fsh-row">
+    <span><b>{r.name}</b><small>{r.time} p.m.</small></span>
+    <div class="fsh-track">{ticks.map((v) => <s style={`left:${X(v)}%`}></s>)}<i data-v={r.share_five} style={`width:${X(r.share_five)}%`}></i><u data-v={r.share_usual} style={`width:${X(r.share_usual)}%`}></u><em style={`left:${X(r.share_five)}%`}>{r.share_five}%</em></div>
+    <strong>{money(r.need_five)}</strong>
+  </div>)}
+  <div class="fsh-axis"><div>{ticks.map((v) => <span style={`left:${X(v)}%`}>{v}%</span>)}</div></div>
+</div>
+<style>
+  .fsh { margin-top: 12px; font: 600 14px/1.2 Manrope, sans-serif; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .fsh-head { display: flex; flex-wrap: wrap; gap: 4px 20px; padding-bottom: 10px; }
+  .fsh-head span::before { content: ''; display: inline-block; width: 11px; height: 11px; margin-right: 7px; border-radius: 2px; vertical-align: -1px; background: var(--ink); }
+  .fsh-head .fsh-lot { color: var(--violet); }
+  .fsh-head .fsh-lot::before { background: var(--violet); }
+  .fsh-row, .fsh-axis { display: grid; grid-template-columns: 104px 1fr 62px; align-items: center; }
+  .fsh-row { min-height: 46px; border-top: 1px solid #eeebf2; }
+  .fsh-row small { display: block; margin-top: 2px; font-weight: 500; font-size: 13px; color: var(--muted); }
+  .fsh-row b { font-weight: 600; }
+  .fsh-row strong { text-align: right; font-weight: 700; color: var(--violet); }
+  .fsh-track { position: relative; height: 46px; }
+  .fsh-track s { position: absolute; top: 0; bottom: 0; border-left: 1px solid #f1eef5; }
+  .fsh-track i, .fsh-track u { position: absolute; left: 0; border-radius: 0 3px 3px 0; }
+  .fsh-track i { top: 12px; height: 22px; background: var(--violet); }
+  .fsh-track u { top: 19px; height: 8px; min-width: 2px; background: var(--ink); box-shadow: 0 0 0 2px #fff; }
+  .fsh-track em { position: absolute; top: 14px; margin-left: 7px; font-style: normal; font-weight: 700; }
+  .fsh-axis { height: 24px; border-top: 1px solid #a8a2b3; font-weight: 500; font-size: 13.5px; color: var(--muted); }
+  .fsh-axis div { grid-column: 2; position: relative; height: 24px; }
+  .fsh-axis span { position: absolute; top: 5px; transform: translateX(-50%); }
+  @media (max-width: 600px) { .fsh { font-size: 13px; } .fsh-row, .fsh-axis { grid-template-columns: 84px 1fr 68px; } }
+</style>

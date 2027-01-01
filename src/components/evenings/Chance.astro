@@ -1,0 +1,21 @@
+---
+/** How often somebody who is exactly right one time in four sees none, one, two and more breakouts in twenty evenings. */
+interface Props { chance: number[] }
+const shown = Astro.props.chance.slice(0, 12), most = Math.max(...shown) * 1.12;
+---
+<div class="evc" role="img" aria-label={`Of 100 sets of twenty evenings: ${shown.map((v, k) => `${k} breakouts in ${v}`).join(', ')}.`}>
+  <div class="evc-cols">{shown.map((v, k) => <i class:list={[k >= 2 && k <= 8 && 'evc-loud']} style={`height:${((100 * v) / most).toFixed(2)}%`}><em>{v < 1 ? v.toFixed(1) : Math.round(v)}</em></i>)}</div>
+  <div class="evc-names">{shown.map((_, k) => <span>{k}</span>)}</div>
+  <p>Breakouts in twenty evenings</p>
+</div>
+<style>
+  .evc { margin-top: 18px; font: 500 14px/1.3 Manrope, sans-serif; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .evc-cols { display: flex; align-items: flex-end; gap: 6px; height: 180px; border-bottom: 1px solid #a8a2b3; }
+  .evc-cols i { position: relative; flex: 1; border-radius: 3px 3px 0 0; background: #cfc9d9; }
+  .evc-cols .evc-loud { background: var(--violet); }
+  .evc-cols em { position: absolute; left: 50%; bottom: calc(100% + 3px); transform: translateX(-50%); font-style: normal; font-weight: 600; color: var(--ink); }
+  .evc-names { display: flex; gap: 6px; margin-top: 5px; }
+  .evc-names span { flex: 1; text-align: center; }
+  .evc p { margin: 4px 0 0; text-align: center; }
+  @media (max-width: 600px) { .evc-cols, .evc-names { gap: 3px; } .evc { font-size: 13px; } }
+</style>

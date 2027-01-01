@@ -2,7 +2,7 @@
 /** A blind day of the course in trading: a real day without its date and its name, twenty decisions, and a thousand coins beside you. The first day is the same for everybody, the others come by chance. The rules stand in day.ts and are checked against python/blind.py. */
 import { ld } from '../../lib/site';
 import { draw } from './chart';
-import { dollars, open, Run, type Data } from './day';
+import { dollars, open, Run, told, type Data } from './day';
 interface Props { data: Data; title: string; before: string; away: number }
 const { data, title, before, away } = Astro.props;
 const run = new Run(data, open(data.days[0]), 10_000), [, many] = data.unit, time = data.every * data.minutes;
@@ -21,6 +21,7 @@ const gap = time >= 60 ? 'an hour' : `${time} minutes`;
     <p class="bday-hear" aria-live="polite" data-hear></p>
 
     <div class="bday-panel" data-panel="before">
+      {run.d.ahead && <p class="bday-known" data-known>{told(run.d, data)}</p>}
       <p>What's the most you will lose in one trade? You can't change it once the day has begun.</p>
       <div class="bday-fields"><label>My rule, $ a trade<input inputmode="decimal" value="100" data-in="rule" /></label><button type="button" class="bday-main" data-do="begin">Begin the day</button></div>
     </div>
@@ -64,7 +65,7 @@ const gap = time >= 60 ? 'an hour' : `${time} minutes`;
 
 <script>
   import { draw, strip } from './chart';
-  import { COINS, coins, dollars, fits, liquidation, most, open, risk, Run, signed, type Data, type Trade } from './day';
+  import { COINS, coins, dollars, fits, liquidation, most, open, risk, Run, signed, told, type Data, type Trade } from './day';
   const box = document.querySelector<HTMLElement>('[data-bday]')!, r = JSON.parse(document.querySelector('[data-bday-days]')!.textContent!) as Data;
   const at = <T extends HTMLElement>(name: string) => box.querySelector<T>(`[data-${name}]`)!, field = (name: string) => box.querySelector<HTMLInputElement>(`[data-in="${name}"]`)!;
   const chart = at('chart'), still = matchMedia('(prefers-reduced-motion: reduce)'), lent = r.times > 1, [one, many] = r.unit;
@@ -103,6 +104,7 @@ const gap = time >= 60 ? 'an hour' : `${time} minutes`;
     for (const p of box.querySelectorAll<HTMLElement>('[data-panel]')) p.hidden = p.dataset.panel !== panel;
     box.classList.toggle('runs', phase === 'runs');
     const price = phase === 'runs' ? run.d.p[run.seen - 1][3] : run.price;
+    if (run.d.ahead) say('known', told(run.d, r));
     say('step', phase === 'over' ? 'The end' : `${Math.min(run.j + 1, r.steps)} of ${r.steps}`); say('price', dollars(price)); say('account', dollars(run.value(price)));
     say('rule', phase === 'before' ? 'not set' : `${dollars(run.rule, run.rule % 100 ? 2 : 0)} a trade`);
     if (t) {
@@ -187,6 +189,8 @@ const gap = time >= 60 ? 'an hour' : `${time} minutes`;
   .bday-chart :global(.bd-now) { stroke: var(--ink); stroke-dasharray: 2 4; }
   .bday-chart :global(.bd-price) { fill: var(--ink); font-weight: 700; }
   .bday-chart :global(.bd-level) { fill: none; stroke-width: 1.5; }
+  .bday-chart :global(.bd-level.known) { stroke: #a79fb5; stroke-dasharray: 1 5; stroke-linecap: round; }
+  .bday-chart :global(.bd-say.known) { font-weight: 500; fill: var(--muted); }
   .bday-chart :global(.bd-level.stop) { stroke: var(--ink); stroke-dasharray: 5 4; }
   .bday-chart :global(.bd-level.shut) { stroke: var(--stop); stroke-width: 2; }
   .bday-chart :global(.bd-say) { font-weight: 600; fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
@@ -211,6 +215,7 @@ const gap = time >= 60 ? 'an hour' : `${time} minutes`;
   .bday button:focus-visible, .bday input:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
   .bday .bday-main { border-color: var(--violet); background: var(--violet); color: #fff; }
   .bday .bday-main:hover:not(:disabled) { background: var(--violet-dark); color: #fff; }
+  .bday .bday-known { margin: 0 0 14px; }
   .bday .bday-note { margin: 12px 0 14px; font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; }
   .bday .bday-note.over { color: var(--stop); }
   .bday-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: auto; }

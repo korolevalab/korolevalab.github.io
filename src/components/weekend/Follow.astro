@@ -1,0 +1,39 @@
+---
+/** The move of the weekend price until Sunday 17:55 against the move at the opening, one dot for each weekend. On the slanted line the weekend price was right. */
+interface Dot { sunday: string; evening: number; open: number }
+interface Props { dots: Dot[]; reach: number; names: Record<string, [text: string, side: string]> }
+const { dots, reach, names } = Astro.props, X = (v: number) => 50 + (50 * v) / reach, Y = (v: number) => 50 - (50 * v) / reach;
+const ticks = [-8, -4, 0, 4, 8], sign = (v: number) => (v ? `${v > 0 ? '+' : '−'}${Math.abs(v)}%` : '0');
+---
+<div class="wkfol" role="img" aria-label={`${dots.length} weekends. ${Object.keys(names).map((s) => { const d = dots.find((x) => x.sunday === s)!; return `${names[s][0]}: weekend price ${d.evening} percent, opening ${d.open} percent`; }).join('. ')}.`}>
+  <p>Opening against Friday</p>
+  <div class="wkfol-box">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100L100 0" /></svg>
+    {ticks.map((v) => <Fragment><u class:list={['wkfol-h', !v && 'wkfol-zero']} style={`top:${Y(v)}%`}><span>{sign(v)}</span></u><u class:list={['wkfol-v', !v && 'wkfol-zero']} style={`left:${X(v)}%`}><span>{sign(v)}</span></u></Fragment>)}
+    {dots.map((d) => <i data-follow={`${d.evening},${d.open}`} class:list={[names[d.sunday] && 'wkfol-named']} style={`left:${X(d.evening)}%;top:${Y(d.open)}%`}></i>)}
+    {Object.entries(names).map(([s, [text, side]]) => { const d = dots.find((x) => x.sunday === s)!; return <b class={`wkfol-${side}`} style={`left:${X(d.evening)}%;top:${Y(d.open)}%`}>{text}</b>; })}
+  </div>
+  <p class="wkfol-under">Weekend price on Sunday at 17:55, against Friday</p>
+</div>
+<style>
+  .wkfol { margin-top: 12px; font: 500 14px/20px Manrope, sans-serif; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .wkfol p { margin: 0 0 12px; font: inherit; color: var(--muted); }
+  .wkfol .wkfol-under { margin: 32px 0 0 48px; text-align: center; }
+  .wkfol-box { position: relative; height: 420px; margin-left: 48px; }
+  .wkfol-box svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .wkfol-box path { fill: none; stroke: #857d93; stroke-width: 1.5; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; }
+  .wkfol-h, .wkfol-v { position: absolute; text-decoration: none; }
+  .wkfol-h { left: 0; right: 0; border-top: 1px solid #eeebf2; }
+  .wkfol-v { top: 0; bottom: 0; border-left: 1px solid #eeebf2; }
+  .wkfol-zero { border-color: #a8a2b3; }
+  .wkfol-h span { position: absolute; left: -48px; top: -10px; font-size: 13.5px; color: var(--muted); }
+  .wkfol-v span { position: absolute; top: 100%; margin-top: 6px; transform: translateX(-50%); font-size: 13.5px; color: var(--muted); }
+  .wkfol-box i { position: absolute; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: var(--violet); opacity: .62; }
+  .wkfol-box .wkfol-named { opacity: 1; box-shadow: 0 0 0 2px #fff; }
+  .wkfol-box b { position: absolute; white-space: nowrap; font-weight: 600; background: #fff; padding: 0 3px; }
+  .wkfol-right { transform: translate(9px, -50%); }
+  .wkfol-left { transform: translate(calc(-100% - 9px), -50%); }
+  .wkfol-above { transform: translate(-50%, calc(-100% - 8px)); }
+  .wkfol-below { transform: translate(-12px, 10px); }
+  @media (max-width: 600px) { .wkfol { font-size: 13px; } .wkfol-box { height: 320px; margin-left: 42px; } .wkfol-h span { left: -42px; } .wkfol .wkfol-under { margin-left: 42px; } }
+</style>

@@ -1,0 +1,46 @@
+---
+/** One line over time with numbered moments, which are named in a list below, so that the drawing stays readable on a phone. Points are [x, value] or [x, value, high, low]. */
+interface Mark { x: number; time: string; text: string; strong?: boolean }
+interface Props { points: number[][]; marks: Mark[]; from: number; to: number; low: number; high: number; rules: number[]; ticks: [number, string][]; alt: string; digits?: number }
+const { points, marks, from, to, low, high, rules, ticks, alt, digits = 0 } = Astro.props;
+const X = (v: number) => (100 * (v - from)) / (to - from), Y = (v: number) => (100 * (high - v)) / (high - low), p = (x: number, v: number) => `${X(x).toFixed(2)} ${Y(v).toFixed(2)}`;
+const band = points[0].length > 2 ? `M${points.map((r) => p(r[0], r[2])).join('L')}L${[...points].reverse().map((r) => p(r[0], r[3])).join('L')}Z` : '';
+const name = (v: number) => (v === 0 ? '0' : `${v < 0 ? '−' : '+'}${Math.abs(v).toFixed(digits)}%`);
+---
+<div class="hck">
+  <div class="hck-view" role="img" aria-label={alt}>
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      {rules.map((v) => <path class:list={['hck-rule', v === 0 && 'hck-zero']} d={`M0 ${Y(v).toFixed(2)}H100`} />)}
+      {band && <path class="hck-band" d={band} />}
+      {marks.map((m) => <path class:list={['hck-post', m.strong && 'hck-strong']} d={`M${X(m.x).toFixed(2)} 0V100`} />)}
+      <path class="hck-line" d={`M${points.map((r) => p(r[0], r[1])).join('L')}`} />
+    </svg>
+    {rules.map((v) => <em style={`top:${Y(v).toFixed(2)}%`}>{name(v)}</em>)}
+    {marks.map((m, i) => <b class:list={[m.strong && 'hck-strong']} style={`left:${X(m.x).toFixed(2)}%`}>{i + 1}</b>)}
+  </div>
+  <div class="hck-x" aria-hidden="true">{ticks.map(([v, t]) => <span style={`left:${X(v).toFixed(2)}%`}>{t}</span>)}</div>
+  <ol>{marks.map((m, i) => <li><b class:list={[m.strong && 'hck-strong']}>{i + 1}</b><time>{m.time}</time><span>{m.text}</span></li>)}</ol>
+</div>
+<style>
+  .hck { margin-top: 40px; font: 500 15px/1.4 Manrope, sans-serif; font-variant-numeric: tabular-nums; }
+  .hck-view { position: relative; height: 230px; margin-left: 44px; }
+  .hck-view svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hck-view path { fill: none; vector-effect: non-scaling-stroke; }
+  .hck-rule { stroke: #eeebf2; stroke-width: 1; }
+  .hck-zero { stroke: #a8a2b3; }
+  .hck-view .hck-band { fill: var(--lilac); opacity: .55; }
+  .hck-line { stroke: var(--violet); stroke-width: 2.25; stroke-linejoin: round; }
+  .hck-post { stroke: #857d93; stroke-width: 1; stroke-dasharray: 3 3; }
+  .hck-post.hck-strong { stroke: var(--ink); stroke-dasharray: none; stroke-width: 1.5; }
+  .hck-view em { position: absolute; right: 100%; transform: translateY(-50%); margin-right: 8px; font-style: normal; font-size: 13.5px; line-height: 1; color: var(--muted); white-space: nowrap; }
+  .hck b { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #e9e6ee; color: var(--ink); font-size: 13px; line-height: 1; font-weight: 700; }
+  .hck b.hck-strong { background: var(--ink); color: #fff; }
+  .hck-view b { position: absolute; bottom: 100%; margin: 0 0 4px -11px; }
+  .hck-x { position: relative; height: 26px; margin-left: 44px; font-size: 13.5px; color: var(--muted); }
+  .hck-x span { position: absolute; top: 6px; transform: translateX(-50%); white-space: nowrap; }
+  .hck ol { margin: 10px 0 0; padding: 0; list-style: none; }
+  .hck li { display: grid; grid-template-columns: 30px 74px 1fr; align-items: start; margin: 0; padding: 7px 0; border-top: 1px solid #eeebf2; }
+  .hck li::before { content: none; }
+  .hck time { color: var(--ink); font-weight: 700; }
+  @media (max-width: 600px) { .hck { font-size: 14px; } .hck-view { height: 200px; } .hck li { grid-template-columns: 30px 66px 1fr; } }
+</style>

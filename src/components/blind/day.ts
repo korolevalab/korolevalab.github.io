@@ -1,12 +1,14 @@
 /** A real day traded without its date and its name: the rules, for the page. python/blind.py holds the same rules a second time, and the two have to agree.
  * Prices are whole cents, scaled so that the price at the first decision is $100. A buyer is side 1, a seller side -1. Money is in cents too. */
-export interface Row { name: string; date: string; digits: number; real: [open: number, close: number]; first: number; candles: string; mark?: string }
+export interface Row { name: string; date: string; digits: number; real: [open: number, close: number]; first: number; candles: string; mark?: string; ahead?: Ahead }
+/** What was known before a day after results: the move that the options had expected, in percent, the close of the evening before, and the two prices that far from it, in cents like the candles. */
+export interface Ahead { percent: number; close: number; low: number; high: number }
 /** `shown` candles stand on the chart before the first decision, then come `steps` decisions, `every` candles apart, and after `candles` the day is over. `times` is how many times the own money a trade may be worth, `kept` the maintenance margin. A trade costs `cents` a unit or the part `fee` of its worth, each way. */
 export interface Rules { unit: [one: string, many: string]; shown: number; steps: number; every: number; candles: number; minutes: number; times: number; kept: number; cents: number; fee: number; account: number }
 export interface Data extends Rules { days: Row[] }
 /** One candle: open, high, low, close, and the lowest and highest mark price. */
 export type Candle = [o: number, h: number, l: number, c: number, down: number, up: number];
-export interface Day { name: string; date: string; digits: number; real: [open: number, close: number]; p: Candle[] }
+export interface Day { name: string; date: string; digits: number; real: [open: number, close: number]; p: Candle[]; ahead?: Ahead }
 export interface Trade { side: 1 | -1; units: number; entry: number; stop?: number; away?: number; from: number; to?: number; out?: number; how?: 'you' | 'stop' | 'exchange' | 'evening'; result?: number; risk: number; over: boolean }
 
 const SIGNS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!#$%()*+,-./:;=?@[]^_{|}~', N = SIGNS.length;
@@ -27,7 +29,7 @@ export function open(d: Row): Day {
     const o = before + flat(v[i]), c = o + flat(v[i + 1]), h = Math.max(o, c) + v[i + 2], l = Math.min(o, c) - v[i + 3];
     p.push([o, h, l, c, m.length ? l + flat(m[k]) : l, m.length ? h + flat(m[k + 1]) : h]); before = c;
   }
-  return { name: d.name, date: d.date, digits: d.digits, real: d.real, p };
+  return { name: d.name, date: d.date, digits: d.digits, real: d.real, p, ahead: d.ahead };
 }
 
 const whole = (x: number) => Math.floor(x + .5);
@@ -87,6 +89,12 @@ export function coins(r: Rules, d: Day, trades: Trade[], seed = 2027): number[] 
 }
 
 export const dollars = (cents: number, digits = 2) => `${cents < 0 ? '−' : ''}$${(Math.abs(cents) / 100).toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
+/** What the reader is told before the first decision of a day after results. */
+export function told(d: Day, r: Rules): string {
+  if (!d.ahead) return '';
+  const { percent, close } = d.ahead, first = d.p[r.shown][0], gap = (100 * (first - close)) / close;
+  return `The company has reported since yesterday's close. The options had expected a move of ${percent.toFixed(1)} percent, up or down. The share opens ${Math.abs(gap) < .05 ? 'where it closed' : `${Math.abs(gap).toFixed(1)} percent ${gap < 0 ? 'lower' : 'higher'}`}.`;
+}
 export const signed = (cents: number, digits = 2) => (cents > 0 ? '+' : '') + dollars(cents, digits);
 
 /** One reader on one day. `j` is the decision, `seen` how many candles the chart shows, `deepest` how far the account has stood below its best, at the end of a candle. */

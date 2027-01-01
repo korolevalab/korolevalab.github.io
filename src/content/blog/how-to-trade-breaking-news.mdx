@@ -1,0 +1,227 @@
+---
+title: "What to do in the first minutes of breaking news"
+search: "How to trade breaking news"
+summary: "Two headlines, two days apart, with almost the same message and nearly the same price. One was false. Write a rule for news that holds on both days."
+topic: "Trading"
+date: "2027-01-01"
+sources:
+  - "Prices: candles of one minute of the perpetual contract BTCUSDT at Binance, January 2023 to December 2026, and candles of one second of the spot market on 9 April 2025, from <a href=\"https://data.binance.vision/?prefix=data/futures/um/daily/klines/BTCUSDT/1m/\">data.binance.vision</a>"
+  - "The false headline: <a href=\"https://www.politifact.com/factchecks/2025/apr/08/tweets/trump-hassett-tariff-pause-stock-market-rally-x/\">PolitiFact</a>, 8 April 2025; <a href=\"https://www.wcbe.org/npr-news/2025-04-07/how-a-false-x-post-about-pausing-tariffs-led-to-multitrillion-dollar-market-swings\">NPR</a> and <a href=\"https://www.nbcnews.com/business/markets/errant-headline-tariffs-pause-briefly-sent-stocks-soaring-rcna200004\">NBC News</a>, 7 April 2025"
+  - "The true one: the president's posts with their times in the <a href=\"https://github.com/stiles/trump-truth-social-archive\">archive kept by CNN</a>; <a href=\"https://www.govinfo.gov/content/pkg/FR-2025-04-15/pdf/2025-06462.pdf\">Executive Order 14266</a>, Federal Register, 15 April 2025, public domain; <a href=\"https://www.presidency.ucsb.edu/documents/pool-reports-april-9-2025\">pool reports of 9 April 2025</a>"
+  - "Early access to the posts: <a href=\"https://www.yahoo.com/news/politics/articles/trump-early-access-truth-social-170914591.html\">Yahoo News</a> and <a href=\"https://time.com/article/2026/12/30/paid-access-to-trump-s-truth-social-posts-likely-violates-constitution-rules-judge\">Time</a>, 30 December 2026"
+  - "Reading speed: Marc Brysbaert, <i>How many words do we read per minute?</i>, Journal of Memory and Language 109, 2019, <a href=\"https://doi.org/10.1016/j.jml.2019.104047\">doi.org/10.1016/j.jml.2019.104047</a>"
+  - "The three headlines on bitcoin funds: <a href=\"https://cointelegraph.com/news/clarification-sharing-false-spot-bitcoin-etf-news\">Cointelegraph</a>, 16 October 2023; <a href=\"https://www.sec.gov/secgov-x-account\">SEC</a>, statements on its account, January 2024; The Block, <a href=\"https://www.theblock.co/news/business/2024-01-10-the-sec-said-it-has-approved-proposals-for-spot-bitcoin-etfs-on-an-accelerated-basis-271324\">10 January</a> and <a href=\"https://www.theblock.co/news/ecosystems/2024-01-11-spot-bitcoin-etf-approval-process-disaster-271901\">11 January 2024</a>"
+---
+
+import Clock from '../../components/headline/Clock.astro';
+import Kept from '../../components/headline/Kept.astro';
+import Tapes from '../../components/headline/Tapes.astro';
+import Figure from '../../components/Figure.astro';
+import Shot from '../../components/place/Shot.astro';
+import Table from '../../components/Table.astro';
+import d from '../../generated/headline.json';
+
+{/* All numbers come from python/headline.py. */}
+
+export const f = d.false;
+export const t = d.true;
+export const c = d.count;
+export const p = d.posts;
+export const s = d.funds;
+export const cash = (v) => (Math.round(v) ? `${v < 0 ? '−' : '+'}$${Math.abs(Math.round(v))}` : '$0');
+export const pct = (v, n = 1) => `${v < 0 ? '−' : '+'}${Math.abs(v).toFixed(n)}%`;
+export const usd = (v) => `$${Math.round(v).toLocaleString('en-US')}`;
+export const w = (x, n) => x.waits.find((r) => r.wait === n);
+export const word = (n) => ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'][n] ?? String(n);
+export const fund = (k) => s[k].waits.map((r) => pct(r[1]));
+
+Twice within three days of April 2025 the same news went round the world: 90 days without America's new tariffs, for every country except China. On the first day the president was said to be considering it, on the second to have done it. Nine minutes later bitcoin stood 3 percent higher the first time and 3.5 percent the second. One of the two headlines was false.
+
+Here are both days with the names covered. Guess before you read on.
+
+<Tapes>The perpetual contract on bitcoin at Binance, one minute at a time. Line: last price of each minute. Band: highest and lowest. Source: <a href="https://data.binance.vision/?prefix=data/futures/um/daily/klines/BTCUSDT/1m/">data.binance.vision</a>.</Tapes>
+
+So do you go along, go against it or sit still? Sit still, until you have read the news yourself in the place where the person or office that decides has published it. The price won't tell you whether the story is true.
+
+Nor is there much to miss. We took {c.n} sudden jumps of bitcoin in 2025 and 2026 and got in a minute late. Going along made money {c.along.won} times, going against {c.against.won} times.
+
+## How the false one travelled
+
+On 7 April, at about half past eight in New York, the president's economic adviser was asked on Fox News about a pause of 90 days. He said that the president would decide. Bitcoin stood at {usd(d.interview[0])} just before and at {usd(d.interview[1])} half an hour later, so nobody had heard anything new. At 10:11 it was a headline.
+
+<Figure title="The price was back before the White House denied the story" sub="7 April 2025, bitcoin in percent from the minute before, New York time">
+<Clock slot="chart" points={d.false_line} from={-4} to={36} low={-1} high={4} rules={[0, 2, 4]} ticks={[[1, '10:10'], [11, '10:20'], [21, '10:30'], [31, '10:40']]}
+  marks={[
+    { x: 2, time: '10:11', text: 'First post that reporters could date, by an account with about 700 followers. Two minutes later one with about 850,000 repeats it' },
+    { x: 5, time: '10:14', text: 'CNBC reads it out and puts it in a banner. The same minute ForexLive warns that the source is unclear' },
+    { x: 11, time: '10:20', text: 'Reuters has it, from CNBC' },
+    { x: 24, time: '10:33', text: 'CNBC reports that the White House calls it false', strong: true },
+  ]}
+  alt="Bitcoin climbs from 10:10 to 3.7 percent at 10:17, falls back to the starting price by 10:28, touches almost 3 percent once more within the minute 10:33 and falls back again. The first denial comes at 10:33." />
+Times from <a href="https://www.politifact.com/factchecks/2025/apr/08/tweets/trump-hassett-tariff-pause-stock-market-rally-x/">PolitiFact</a> and <a href="https://www.nbcnews.com/business/markets/errant-headline-tariffs-pause-briefly-sent-stocks-soaring-rcna200004">NBC News</a>, prices from Binance. We have no explanation for the jump in the minute of the denial.
+</Figure>
+
+CNBC said afterwards that it had aired unconfirmed information. Reuters withdrew its story and regretted the error. The account that had posted first said that trading desks had been sending the line since 10:09. Who wrote it we couldn't find out.
+
+What could you know in those ten minutes?
+
+- **There was nothing to open.** The headline named a person, and no place or time where he had said it.
+- **The second source was the first one again.** Reuters had it from CNBC, and CNBC [wouldn't say](https://www.wcbe.org/npr-news/2025-04-07/how-a-false-x-post-about-pausing-tariffs-led-to-multitrillion-dollar-market-swings) where it came from. Anybody who waited for "a second source" and bought after Reuters was stopped out {word(d.reuters[1])} minutes later.
+- **The one who decides said nothing.** The president's own account sent out eight posts between 10:04 and 10:20, and none mentions a pause.
+
+The denial came 23 minutes after bitcoin had begun to rise. Whoever had bought between 10:11 and 10:18, with a stop like ours, was out by 10:24. All you can notice in time is that nobody confirms.
+
+## How the true one began
+
+On 9 April the president posted it himself, at 1:18 p.m. and 40 seconds. The price fell.
+
+<Figure title="The first answer to the good news was to sell" sub="9 April 2025, bitcoin second by second, in percent from the moment of the post">
+<Clock slot="chart" points={d.spot.map((v, k) => [k - 20, v])} from={-20} to={80} low={-1} high={1} rules={[-1, 0, 1]} ticks={[[0, '1:18:40'], [30, '1:19:10'], [60, '1:19:40']]}
+  marks={[
+    { x: 0, time: '1:18:40', text: 'The post appears', strong: true },
+    { x: d.spot_low[0], time: '1:19:06', text: `The lowest price, ${pct(d.spot_low[1])}` },
+    { x: d.spot_back, time: '1:19:19', text: 'Back where it was. From here it goes up' },
+  ]}
+  alt="The price stands still until the post, falls by about 0.8 percent within 26 seconds, is back after 39 seconds and almost one percent higher after 75." />
+Spot market of Binance, last price of every second. Time of the post: <a href="https://github.com/stiles/trump-truth-social-archive">archive kept by CNN</a>.
+</Figure>
+
+The post begins with China, whose tariff goes up to 125 percent. The word "PAUSE" is number {p.pause} of {p.words}. At the [usual speed of reading](https://doi.org/10.1016/j.jml.2019.104047), 238 words a minute, you arrive there after {Math.round((60 * p.pause) / 238)} seconds. We can't prove that the price turned because people had got to the end. Whoever acted on the first line sold close to the bottom.
+
+This one could be opened. It stood on the account of the man who decides, with a time on it. At 1:32 reporters at the White House were [told](https://www.presidency.ucsb.edu/documents/pool-reports-april-9-2025) that an official would come out and explain it.
+
+<Shot name="order" from="headline" alt="Two cuts from a printed page. Executive Order 14266 of April 9, 2025, Modifying Reciprocal Tariff Rates To Reflect Trading Partner Retaliation and Alignment. Below, a paragraph that suspends duties for a period of 90 days, except with respect to the PRC.">The paper behind the post, printed six days later. Two cuts from the <a href="https://www.govinfo.gov/content/pkg/FR-2025-04-15/pdf/2025-06462.pdf">Federal Register of 15 April 2025</a>, pages 15625 and 15626, public domain. We marked the words.</Shot>
+
+You will be late in any case. Since August 2026 firms have been able to pay up to $100,000 a month to get these posts milliseconds sooner. On 29 December a judge [called that](https://time.com/article/2026/12/30/paid-access-to-trump-s-truth-social-posts-likely-violates-constitution-rules-judge) a likely breach of the Constitution, and a ban is still undecided.
+
+## What you have
+
+- The prices of every minute of [7 April](https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2025-04-07.zip) and [9 April](https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2025-04-09.zip). You need the first five columns: time, first, highest, lowest and last price. The contract follows bitcoin and can also be sold first and bought back later.
+- Your own stop and the sum you accept to lose. Ours: $100, one percent away, out after an hour, 0.05 percent of fees for each order. The size follows from [the stop](/luft/courses/where-to-put-a-stop-loss/).
+
+"Going along" means trading in the direction the price has taken since the headline.
+
+## Your assignment
+
+Write one page with your rule for news and what it did on both days. Allow an hour and a half.
+
+1. In the instrument say after one, three, five and nine minutes which day you take for the false one, and note how sure you are. Then look at the hour.
+2. In the spreadsheet find the last minute before each move. Wait one full minute, get in at the first price of the next one, and work out what going along and going against brought. Do the same for three, five and nine minutes, and compare with the instrument.
+3. Go through the numbered moments under the two charts. From which minute could **you** have known what was true, and from what?
+4. Write your rule in one sentence. It says what you wait for, how long, what you risk, and what you do if it doesn't come.
+5. Apply it to both days. Then set the instrument to it as well as you can, and see what it does on {c.n} jumps.
+6. For one market of your own write down who decides there, and the address where they publish first.
+
+<div class="hints">
+<details><summary>First hint, the times</summary><p>The file counts milliseconds in world time, and New York was four hours behind it. In a spreadsheet <code>=A2/86400000+DATE(1970,1,1)</code> turns them into a date. The moves begin after 14:09 on 7 April and after 17:17 on 9 April.</p></details>
+<details><summary>Second hint, the size</summary><p>Fees are paid twice, so a hit stop costs 1.1 percent of the position. $100 ÷ 1.1% is a position of {usd(100 / 0.011)}. If you have bought and the lowest price of a minute is under your stop, you are out.</p></details>
+<details><summary>Third hint, the sentence</summary><p>"I trade if the news is true" is no rule, because it doesn't say how you find out. A stranger with a clock should be able to follow your sentence.</p></details>
+</div>
+
+<div class="halt"><b>Stop here and write your page</b><p>Below are our trades on both days, the count of all jumps and our sentence.</p></div>
+
+## What the price could tell us
+
+We had hoped for a sign in the price, and found none. After one minute the false headline looked better, {pct(w(f, 1).move)} against {pct(w(t, 1).move)}. After three it was still ahead, after five and nine the true one was. In the first ten minutes the price covered {f.range.toFixed(2)} percent a minute on the false day and {t.range.toFixed(2)} on the true one, more than ten times as much as in the month before.
+
+<Table head={['You wait', '7 April, false: along', 'against', '9 April, true: along', 'against']} num={[1, 2, 3, 4]} rows={[1, 3, 5, 9].map((n) => [`${n} minute${n > 1 ? 's' : ''}`, cash(w(f, n).along), cash(w(f, n).against), cash(w(t, n).along), cash(w(t, n).against)])} />
+
+On the false day somebody could know that the story was wrong, sell after one, three or five minutes and lose their $100 all the same. The price went on climbing and took the stop first. And on the true day it was down after one minute, so going along meant selling, straight into the rise.
+
+If you wait three minutes and then go along, the two days together bring {cash(w(f, 3).along + w(t, 3).along)}. Here we could have stopped and felt clever.
+
+## Forty-six jumps, chosen before we knew the end
+
+Two days are an illustration, so we looked for more, by a rule. A jump is a minute in which bitcoin stands 2 percent or more away from where it was ten minutes before. After each we left out 24 hours, because jumps of one day belong together. That gave {c.found} in 2025 and 2026. We struck out {word(c.struck)} that came within an hour after figures on jobs or prices or a decision of the Fed, because those are on the calendar.
+
+<Figure title="Most jumps held for an hour, and about half of them went on" sub={`${c.n} jumps, in their own direction. Black line: when the jump was noticed. Dot: an hour later`}>
+<Kept slot="chart" list={c.list} further={c.further} />
+Percent from the price ten minutes before the jump was noticed. Source: Binance, one minute at a time.
+</Figure>
+
+An hour later {c.half} of the {c.n} had kept at least half of the move, and only {word(c.gone)} had lost it all. But you get in after the jump, and from there {c.further} went further and {c.n - c.further} came back.
+
+<Table head={['In after one minute, $100 at risk', 'Made money', 'Average']} num={[1, 2]} rows={[
+  [`Going along, 2025 and 2026`, `${c.along.won} of ${c.n}`, cash(c.along.mean)],
+  [`Going against`, `${c.against.won} of ${c.n}`, cash(c.against.mean)],
+  [`Going along, 2023 and 2024`, `${c.old.along.won} of ${c.old.n}`, cash(c.old.along.mean)],
+  [`Going against`, `${c.old.against.won} of ${c.old.n}`, cash(c.old.against.mean)],
+]} />
+
+Is {cash(c.along.mean)} something? A coin that picks the side at each of the {c.n} jumps does at least as well in {c.coin.as_good.toFixed(0)} tries out of 100. Fills that are a twentieth of a percent worse leave {cash(c.worse[0].mean)}. If a jump begins at 1.5 percent, there are {c.other['1.5'].along.n} of them and going along loses {usd(-c.other['1.5'].along.mean)} on average. At 2.5 percent there are {c.other['2.5'].along.n}, and it loses {usd(-c.other['2.5'].along.mean)}.
+
+The false headline isn't among the {c.n}. Bitcoin had already jumped at 9:53 that morning, and by our rule that one took the day.
+
+**What this count can't show.** We found these jumps because they were large. News that moved nothing is missing, and we haven't looked up what was behind each jump.
+
+So we turned it round and chose by the word. From 20 January 2025 to the end of 2026 the president's account wrote about tariffs on {p.n} occasions, posts within an hour taken as one. Ten minutes later bitcoin had moved by 1 percent or more on {word(p.big)} of them. That's {p.big_share.toFixed(0)} in 100, against {p.usual_share} at the same minute of the weeks around it. An hour after the post five of the six still had more than half of their move. Going along after those ten minutes made money in {word(p.rows.filter((r) => r[3] > 0).length)} of them.
+
+## What waiting costs
+
+<Table head={['What you wait for', '7 April', '9 April']} num={[1, 2]} rows={[
+  ['Nothing, in after three minutes', cash(w(f, 3).along), cash(w(t, 3).along)],
+  ['The source itself, read to the end, in after five', '$0, never came', cash(w(t, 5).along)],
+  ['The source, and an official in front of the cameras, in at 1:38 p.m.', '$0, never came', cash(d.second_voice[0])],
+]} />
+
+CBS dates its [clip](https://www.cbsnews.com/video/treasury-secretary-scott-bessent-comments-on-trumps-tariff-pause/) of the official, in the code of the page, to 1:37. By then bitcoin was {((100 * d.second_price) / t.before - 100).toFixed(1)} percent up, and little of the hour's move was left.
+
+## The page we would hand in
+
+> **Our rule.** I do nothing on a headline until I have read it, to the last word, where the person or office that decides has published it; if it isn't there after ten minutes I leave it alone, and if it is I may go along once, with half my usual loss, my usual stop and an hour's time.
+>
+> **7 April.** Nothing to open by 10:20. No trade, $0.
+>
+> **9 April.** Opened at once, read by 1:23. In at {usd(t.waits[2].price)}, out after an hour, {cash(w(t, 5).along / 2)} for $50 at risk.
+>
+> **Why half.** On {c.n} jumps we found no gain that a coin couldn't explain. Not trading at all would be just as good an answer.
+>
+> **What we already hold.** Keeps its stop. A headline is no reason to move it.
+>
+> **What we don't know.** Who wrote the false headline, and how often a jump like this rests on a false one.
+>
+> **Where we look first.** Tariffs: the president's account, then whitehouse.gov. Rates: federalreserve.gov. Funds and companies: sec.gov. For a war there is no such address, so there we sit still.
+
+## Mark your page
+
+This scale is ours, there is no official one. It has 100 points.
+
+<Table head={['Points', 'For what']} rows={[
+  ['10', 'Four guesses, written down before the hour was uncovered'],
+  ['25', 'The trades on both days by hand, within a few dollars of the instrument'],
+  ['15', 'For each day the minute from which you could know, and from what'],
+  ['25', 'One sentence with the source, the time limit, the risk and the way out'],
+  ['15', 'The sentence applied to both days without changing a word'],
+  ['10', 'Who decides in your own market, with an address that you have opened'],
+]} />
+
+## A second assignment, fifteen minutes
+
+Before January 2024 no fund that holds bitcoin was traded on an American stock exchange. The regulator, the SEC, had to allow it. Three times in three months came the news that it had.
+
+<Table head={['New York time', 'Where it stood', 'After 1 min', '3', '5', '9']} num={[2, 3, 4, 5]} rows={[
+  ['16 October 2023, 9:24 a.m.', 'On X, from the account of a news site. No link', ...fund('site')],
+  ['9 January 2024, 4:11 p.m.', 'On X, from the official account of the SEC', ...fund('account')],
+  ['10 January 2024, 3:55 p.m.', 'In a news report on an order on sec.gov. The link soon leads to an error page', ...fund('order')],
+]} />
+
+1. Which ones were true?
+2. On which does your rule trade, and with what result? The [files](https://data.binance.vision/?prefix=data/futures/um/daily/klines/BTCUSDT/1m/) are in the same place. New York was four hours behind world time in October and five in January.
+3. Do you want to change a word in your sentence?
+
+<div class="hints">
+<details>
+<summary>The answer, for when you have yours</summary>
+
+Only the last one. In October 2023 the [news site](https://cointelegraph.com/news/clarification-sharing-false-spot-bitcoin-etf-news) had posted an unconfirmed screenshot without asking an editor. Bitcoin went up by {s.site.high.toFixed(0)} percent, and after an hour {s.site.hour.toFixed(1)} percent was left.
+
+On 9 January somebody had [taken over the SEC's account](https://www.sec.gov/secgov-x-account) through the phone number linked to it. Fifteen minutes later the chair's account said so. By then bitcoin was already below where it had started.
+
+On 10 January the order was real, and after an hour the price stood where it had been.
+
+Anybody who bought after five minutes, with a stop one percent away, lost $100 each time, on the true one as well. Our own rule stays out in October, buys on both days in January and loses $50 each time.
+
+So we looked at our sentence again. On 9 January there was no order on the SEC's website. "In two places that don't share a password" would have kept us out. On 9 April the same words would have meant waiting for the cameras, and {cash(d.second_voice[0] / 2)} in place of {cash(w(t, 5).along / 2)}. We have added them.
+
+</details>
+</div>

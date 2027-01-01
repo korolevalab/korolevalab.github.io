@@ -1,0 +1,201 @@
+---
+title: "Five minutes after the inflation figure"
+search: "How to trade CPI, jobs and Fed days"
+summary: "Everybody knows the minute of the next inflation report. Measure what the first five minutes did to twelve stops, and decide before which dates you stand aside."
+topic: "Trading"
+date: "2027-01-01"
+sources:
+  - "Prices: candles and single trades of BTCUSDT, XAUUSDT (follows gold) and SPYUSDT (follows the S&P 500) from the <a href=\"https://data.binance.vision/?prefix=data/futures/um/\">archive of Binance</a>, 2022 to 2026. Real futures on gold and the S&P 500, and the S&P 500 since 2008: Yahoo Finance. All counts are ours"
+  - "Dates: Office of Management and Budget, schedules for <a href=\"https://www.whitehouse.gov/wp-content/uploads/2025/09/pfei_schedule_release_dates_cy2026.pdf\">2026</a> and <a href=\"https://www.whitehouse.gov/wp-content/uploads/2026/10/FY2027-PFEI.pdf\">2027</a>. The two that moved: <a href=\"https://news.bgov.com/daily-labor-report/january-us-jobs-report-rescheduled-for-feb-11-bls-says\">Bloomberg Government</a>, 4 February 2026. Federal Reserve, <a href=\"https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm\">calendar of meetings</a>"
+  - "The report of 10 December 2026: <a href=\"https://www.bls.gov/developers/\">Bureau of Labor Statistics</a>. What was expected: <a href=\"https://www.fxempire.com/forecasts/article/november-cpi-falls-0-1-as-core-inflation-cools-gold-drops-and-dollar-rises-1651252\">FXEmpire</a>. Why gold fell: <a href=\"https://finimize.com/content/gold-slid-as-a-soft-cpi-failed-to-calm-fed-fears\">Finimize</a>"
+  - "Savor and Wilson, <a href=\"https://ideas.repec.org/a/cup/jfinqa/v48y2013i02p343-375_00.html\"><i>How Much Do Investors Care About Macroeconomic Risk?</i></a>, Journal of Financial and Quantitative Analysis, 2013"
+  - "European Central Bank: <a href=\"https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html\">meetings</a> and <a href=\"https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html\">times</a>"
+---
+
+import Later from '../../components/release/Later.astro';
+import Mornings from '../../components/release/Mornings.astro';
+import Seconds from '../../components/release/Seconds.astro';
+import Spread from '../../components/release/Spread.astro';
+import Figure from '../../components/Figure.astro';
+import Shot from '../../components/place/Shot.astro';
+import Table from '../../components/Table.astro';
+import d from '../../generated/release.json';
+
+{/* All numbers come from python/release.py. */}
+
+export const c = d.case;
+export const g = d.markets.gold;
+export const s = d.markets.shares;
+export const b = d.markets.bitcoin;
+export const o = d.older;
+export const L = d.late.gold;
+export const wait = (row, minutes) => Math.round(row.share[o.waits.indexOf(minutes)]);
+export const usd = (v, digits = 0) => `$${v.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
+export const signed = (v) => `${v < 0 ? '−' : '+'}${Math.abs(v).toFixed(2)}`;
+export const date = (x) => new Date(`2026-${x}T12:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }).replace('Sept', 'Sep');
+export const WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+export const SPECIAL = { '06-10': 'off', '10-27': 'trade' };
+export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+export const plan = (kind, m, word) => { const x = d.plan[kind].find((v) => Number(v.slice(0, 2)) === m + 1); return x ? `${WEEK[new Date(`2027-${x}T12:00Z`).getUTCDay()]} ${Number(x.slice(3))}, <b>${SPECIAL[x] ?? word}</b>` : ''; };
+
+On 10 December 2026, seconds before 8:30 in New York, two people opened a trade in gold. One bought and one sold, both at {usd(c.entry)}. Each had a stop {g.prices.stop} percent away. On ordinary mornings three such trades out of four are still there after an hour.
+
+At 8:30 came the American inflation report for November. Prices had fallen by {Math.abs(d.figure.month)} percent in a month. Without food and energy they had risen by {d.figure.core}, where economists had [expected 0.3](https://www.fxempire.com/forecasts/article/november-cpi-falls-0-1-as-core-inflation-cools-gold-drops-and-dollar-rises-1651252). For gold that should be good news. It pays no interest, so it gains when people expect lower rates.
+
+The price jumped, and the seller was out after two seconds. Then it turned around. The buyer was out after {Math.round(c.bought)}.
+
+<Figure title="Two seconds for the seller, 65 for the buyer" sub="Gold on 10 December 2026 around 8:30 in New York, lowest to highest price of each second"><Seconds slot="chart" />Trades in XAUUSDT, a contract at Binance that follows gold and never closes. The real gold future went {d.real.gold.five[4].future[1]} percent up and {d.real.gold.five[4].future[0]} down within the same five minutes.</Figure>
+
+[The explanation](https://finimize.com/content/gold-slid-as-a-soft-cpi-failed-to-calm-fed-fears) came afterwards. The Federal Reserve had raised its rate the day before, and one soft figure didn't change what traders expected from it. Over twelve months prices were still up {d.figure.year} percent.
+
+Is it worth holding a position through a minute like that? With a stop of the usual size, no. In 2026 the inflation report threw out the buyer or the seller within five minutes on {g.prices.five.one} of 12 mornings, and each time it took less than one. On ordinary days that happens on {g.prices.calm.mornings} mornings in a hundred. We also found no sign that anybody gets paid for sitting through it.
+
+So be out before the minute. After a morning report you can come back soon, after a Fed decision you can't. If you have to stay in, you need a smaller size and a wider stop. You'll count how much of each below.
+
+## Three releases and their minutes
+
+<Table head={['Release', 'From', 'New York time', 'In 2027']} rows={[
+  ['Inflation, called CPI', 'Bureau of Labor Statistics', '8:30 a.m.', '12 dates'],
+  ['Jobs, the Employment Situation', 'Bureau of Labor Statistics', '8:30 a.m.', '12 dates'],
+  ['Interest rate', 'Federal Reserve', '2 p.m., questions from the press at 2:30', '8 meetings'],
+]} />
+
+The American stock exchanges open an hour after the morning reports. Futures, currencies and coins are open before, so that's where the first price is made.
+
+The dates of the reports are published in the autumn before, and they can still move. In February 2026 a government shutdown pushed the jobs report to the 11th and the inflation report [to the 13th](https://news.bgov.com/daily-labor-report/january-us-jobs-report-rescheduled-for-feb-11-bls-says). Whoever had marked only the 11th stood aside on the right day for the wrong report.
+
+<Shot name="schedule" from="release" alt="Part of a printed table of release dates of the Bureau of Labor Statistics. For January to May it gives the jobs report on 9, 6, 6, 3 and 8, producer prices on 14, 12, 12, 14 and 13 and the consumer price index on 13, 11, 11, 10 and 12. The February dates of the jobs report and of the consumer price index are marked.">The [official schedule for 2026](https://www.whitehouse.gov/wp-content/uploads/2025/09/pfei_schedule_release_dates_cy2026.pdf), as it stood in the autumn of 2025. We marked the two dates that moved.</Shot>
+
+## What you have
+
+Every release of 2026 in three markets, with your stop in all of them at once.
+
+<Mornings>One-minute candles of XAUUSDT, SPYUSDT (since 6 April) and BTCUSDT at Binance. The first two are contracts that follow gold and the S&P 500.</Mornings>
+
+You enter at the last price before the minute and stay for an hour. A stop counts as hit when the price touches it, and costs are left out. Ordinary days are the {g.prices.calm.days} weekdays of 2026 on which the stock exchange was open and none of the three came out, {s.prices.calm.days} for the S&P 500. Their figure takes buyers and sellers together.
+
+Your usual stop is the widest one that still loses a quarter of its trades to noise. Why a quarter, and how the size follows from it, is in [where to put a stop loss](/luft/courses/where-to-put-a-stop-loss/).
+
+## Your assignment
+
+Write one page that says what you will do on each of these dates. Allow an hour and a half.
+
+1. Take the S&P 500, inflation, bought, just before. Find the widest stop that still shows 25 in 100 within the hour on ordinary days. That's your usual stop.
+2. Count the mornings on which it was hit within five minutes, for the buyer and for the seller. On how many was at least one of them out?
+3. Do the same for jobs and for the Fed.
+4. Now go back to inflation and widen the stop until only about a quarter of buyers and sellers together are out within the hour. How many times your usual stop is that, and what does it do to your size?
+5. Enter 5, 30 and 60 minutes after the release. Find the usual stop for each entry again. From when on does a release day treat you like any other?
+6. Put your answer to the test in a second market.
+7. Say in one sentence each what "trade", "wait" and "off" mean for you. Then write one of the three beside every date of 2027, [inflation and jobs](/calendar/us-cpi-and-jobs-report-dates-2027/) and [the Fed](/calendar/fomc-meeting-dates-2027/). Two of them need a second look.
+
+<div class="hints">
+<details><summary>First hint, on the later entries</summary><p>The stock exchange opens at 9:30, and that makes every morning wilder. Compare with ordinary days at the same hour, never with your first stop.</p></details>
+<details><summary>Second hint, on the two dates</summary><p>Read the notes beside the Fed's meetings. And see whether another central bank has the same morning.</p></details>
+<details><summary>Third hint, for a market that isn't here</summary><p>You need one-minute candles. For a buyer, take the last price before 8:30 and the lowest of the next five candles, for a seller the highest. The stop was hit if it's no wider than that distance.</p></details>
+</div>
+
+<div class="halt"><b>Stop here and write your page</b><p>Below are our counts, a rule that lasted one afternoon, and the calendar.</p></div>
+
+## Who was still in after five minutes
+
+<Table head={['One of the two out', 'Inflation', 'Jobs', 'The Fed', 'Ordinary mornings']} num={[1, 2, 3, 4]} rows={[['Gold', g], ['S&P 500', s], ['Bitcoin', b]].map(([name, m]) => [`${name}, stop ${m.prices.stop.toFixed(2)}%`, ...['prices', 'jobs', 'fed'].map((k) => `${m[k].five.one} of ${m[k].five.n}`), `${m.prices.calm.mornings} in 100`])} />
+
+That's within five minutes. For the Fed the stop is {g.fed.stop} percent in gold and {b.fed.stop} in bitcoin, because ordinary afternoons are quieter. Mornings with producer prices or retail sales count as ordinary here. Without them the stop in gold is {d.strict.stop} percent, and the count stays the same.
+
+Could eight of twelve be chance? We drew twelve ordinary mornings out of a hat, {d.luck.draws.toLocaleString('en-US')} times. The most we ever got was {['', 'one', 'two', 'three', 'four', 'five', 'six'][d.luck.most]}.
+
+<Figure title="A typical release makes the next five minutes at least five times as wide" sub="Gold in 2026, from the lowest to the highest price of the five minutes, in percent"><Spread slot="chart" />Candles of XAUUSDT. In the middle inflation mornings were {g.prices.range} percent wide and ordinary ones {g.prices.usual_range}.</Figure>
+
+Twelve is still a small number, and three markets on one morning are one event. So we took bitcoin back to 2022, each year with its own stop. One of the two was out within five minutes on {o.prices.one} of {o.prices.n} inflation mornings, {o.jobs.one} of {o.jobs.n} for jobs and {o.fed.one} of {o.fed.n} Fed afternoons.
+
+And the twelve are two groups. From January to May gold hit a stop on one morning of five, from June on all seven times. Our guess is the Fed. In July [three of its members](https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm) voted for a higher rate, and in September it came. So we look at the last three reports before each new one.
+
+### One second late
+
+Once a stop has been touched, it sells at whatever the price is by then. In the single trades around all 32 releases in gold, {L.n} stops went off within five minutes, {L.within} of them in the first ten seconds.
+
+The next trade was never more than {L.first} percent beyond the stop. One second later the price was typically {L.middle.toFixed(2)} percent beyond, and in {L.tenth} cases a tenth of a percent or more. The worst was the jobs report of 4 September, with {L.worst.second.toFixed(1)} percent. A buyer who got that price lost more than three times what they had planned.
+
+On 7 August gold fell by {d.early.fall} percent twelve seconds **before** the jobs report, and most of it was back by 8:30. So 8:29 is no time to be closing a trade either. We take 8:25.
+
+### The first minute is right and no help
+
+After an hour gold was still on the side of its first minute on {g.prices.same} of 12 inflation mornings. But you only know the first minute when it's over, and from there the price went further the same way on {g.prices.on} of 12. That's a coin toss.
+
+## How long to wait
+
+Our first rule was to wait five minutes. In gold it looked perfect. Of 24 trades opened at 8:35 after an inflation report {g.prices.after5.hit} were stopped within the hour, no more than on ordinary days.
+
+Then we counted the {o.morning.n} reports on inflation and jobs since 2022 in bitcoin, and the rule was gone.
+
+<Figure title="Half an hour helps in the morning. After the Fed even two hours are too few" sub="Bitcoin 2022 to 2026, trades out of 100 that are stopped within an hour, by minutes between the release and the entry"><Later slot="chart" />Candles of BTCUSDT. The stop is always the one that takes out 25 in 100 on ordinary days at that hour. Shaded: nine of ten results if the same number of days is drawn again at random.</Figure>
+
+Five minutes after the report {wait(o.morning, 5)} in 100 were stopped, after half an hour {wait(o.morning, 30)}. Waiting longer changed little, so we take nine o'clock. But of the trades opened at nine in the S&P 500, {s.prices.after30.hit} of {s.prices.after30.of} were stopped after inflation and {s.jobs.after30.hit} of {s.jobs.after30.of} after jobs.
+
+After the Fed bitcoin had {wait(o.afternoon, 30)} in 100 after half an hour and {wait(o.afternoon, 60)} after an hour.
+
+## If you can't get out
+
+Somebody who holds for weeks won't leave for every report. In gold three out of four trades survived with {g.prices.times} times the usual stop on inflation mornings, {g.jobs.times} times for jobs and {g.fed.times} for the Fed. In bitcoin since 2022 it was {o.prices.times}, {o.jobs.times} and {o.fed.times}.
+
+For the morning reports we make it three times the distance and a third of the size. For $100 that means about two ounces of gold at December's price, where the usual stop would allow six. On Fed afternoons in gold that wasn't enough, 5 trades of 16 were still out within the hour.
+
+Is there a reward for holding on? There used to be, [says one study](https://ideas.repec.org/a/cup/jfinqa/v48y2013i02p343-375_00.html). From 1958 to 2009 American shares earned 0.11 percent more than cash on days with such news, and 0.01 on others. Since 2008 the S&P 500 gained {d.since2008.prices.mean} percent on the average of {d.since2008.prices.n} inflation days, {d.since2008.jobs.mean} on {d.since2008.jobs.n} jobs days and {d.since2008.other.mean} on all others. The first number is uncertain by {d.since2008.prices.error} either way, so we can't tell the three apart.
+
+## The page we would hand in
+
+> **Trade.** An ordinary day, with the usual stop and size.
+>
+> **Wait.** Nothing open from 8:25 to 9:00 New York time. After that the usual stop for that hour.
+>
+> **Off.** Out before the release, by 1:55 p.m. for the Fed, and no new trade until the next day.
+>
+> **If we hold anyway.** A third of the size, three times the distance. Before the Fed a sixth and six times.
+
+<Table head={['2027', 'Jobs, 8:30', 'Inflation, 8:30', 'The Fed, 2 p.m.']} rows={MONTHS.map((name, m) => [name, plan('jobs', m, 'wait'), plan('prices', m, 'wait'), plan('fed', m, 'off')])} />
+
+> **The two exceptions.** On 10 June the European Central Bank announces its decision at 8:15 New York time and takes questions from 8:45, with American inflation in between. We take the day off. On 27 October the Fed only talks about its strategy. [It says](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm) there will be no decision.
+>
+> **Every Monday** we check the week's dates again at the source. In 2026 two of them moved.
+>
+> **What we don't know.** Whether 2027 will be like the spring of 2026 or like the autumn. And how far a contract at Binance can be trusted in the wildest second. In the last five releases it hit the same stops as the real futures on gold and the S&P 500. But on 7 August it fell {d.real.gold.most[0]} percent further than real gold.
+
+## Mark your page
+
+This scale is ours, there is no official one. It has 100 points.
+
+<Table head={['Points', 'For what']} rows={[
+  ['10', `A usual stop for the S&P 500, ${s.prices.stop} percent before 8:30`],
+  ['20', 'Who was out within five minutes, for all three releases'],
+  ['15', `The wider stop, ${s.prices.need} percent in the S&P 500, with a smaller size`],
+  ['20', 'Later entries compared with ordinary days at the same hour'],
+  ['10', 'A second market, and what it did to your rule'],
+  ['15', 'Trade, wait and off in one sentence each, with a clock time'],
+  ['10', 'All 32 dates have a word, 10 June and 27 October a second look'],
+]} />
+
+## A second assignment, twenty minutes
+
+The eight Fed afternoons of 2026 in gold. The statement comes at 2:00, the questions from 2:30.
+
+<Table head={['Change since just before 2:00, %', '2:05', '2:30', '3:00', '4:00']} num={[1, 2, 3, 4]} rows={d.fed.rows.map((r) => [date(r.day), ...r.moves.map(signed)])} />
+
+1. On how many afternoons was the price at 4:00 on the same side as at 2:05?
+2. Somebody sold at 2:05 on 9 December because the Fed had raised its rate. What had they made by 2:30, and by 4:00?
+3. Why doesn't it help to wait until 2:30?
+4. In London, at what time does the statement of 17 March 2027 come out? And in Berlin, the jobs report of 5 November?
+
+<div class="hints">
+<details>
+<summary>The answer, for when you have yours</summary>
+
+On {d.fed.same} of the eight, and two of those were back within 0.05 percent of where they began.
+
+By 2:30 they were about half a percent ahead. By 4:00 gold stood {Math.abs(d.fed.rows[7].moves[3] - d.fed.rows[7].moves[0]).toFixed(1)} percent above the price at which they had sold.
+
+At 2:30 the second event begins. On {d.fed.second} of the eight afternoons the half hour of questions was wider than the half hour after the statement. An ordinary half hour at that time of day is {d.fed.calm[1].toFixed(1)} percent wide, and the calmest of these eight had {Math.min(...d.fed.rows.map((r) => r.wide[1])).toFixed(1)}.
+
+At 6 p.m. in London and at 1:30 p.m. in Berlin, each an hour earlier than usual. America changes its clocks on 14 March and 7 November, Europe on 28 March and 31 October.
+
+</details>
+</div>

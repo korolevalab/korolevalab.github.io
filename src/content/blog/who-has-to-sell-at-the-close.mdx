@@ -1,0 +1,225 @@
+---
+title: "Who has to sell, and when"
+search: "When do leveraged ETFs rebalance?"
+summary: "On 30 January 2026 a silver fund had to sell more than it was worth by the evening. Work out who must trade before the close, and how much."
+topic: "Trading"
+date: "2027-01-01"
+sources:
+  - "The funds: ProShares' daily files of value, shares and assets, for example <a href=\"https://accounts.profunds.com/etfdata/ByFund/AGQ-historical_nav.csv\">AGQ</a>, <a href=\"https://accounts.profunds.com/etfdata/ByFund/ZSL-historical_nav.csv\">ZSL</a> and <a href=\"https://accounts.profunds.com/etfdata/ByFund/TQQQ-historical_nav.csv\">TQQQ</a>, to 31 December 2026, the <a href=\"https://www.proshares.com/our-etfs/leveraged-and-inverse/agq\">page of AGQ</a> and the <a href=\"https://www.proshares.com/globalassets/proshares/prospectuses/proshares_trustii_prospectus_s3a3.pdf\">prospectus</a> of 27 March 2026"
+  - "30 January 2026: <a href=\"https://www.bis.org/publications/qr-202603/boom-and-bust-recent-silver-and-gold-rush-role-leveraged-retail-investors\">Boom and bust of the recent silver and gold rush</a>, BIS Quarterly Review, March 2026; <a href=\"https://www.home.saxo/en-gb/content/articles/commodities/silver-when-a-record-rally-turns-into-a-record-rout-02022026\">Saxo</a>, 2 February 2026; Barchart at <a href=\"https://finance.yahoo.com/news/commodity-roundup-january-top-performers-164408171.html\">Yahoo Finance</a> on the March future. Open contracts: <a href=\"https://publicreporting.cftc.gov/resource/6dca-aqww.json?cftc_contract_market_code=084691\">CFTC</a>"
+  - "Minutes of silver: <a href=\"https://data.binance.vision/?prefix=data/futures/um/daily/klines/XAGUSDT/1m/\">archive of Binance</a>, XAGUSDT, a contract that follows silver, January to December 2026. All other prices and volumes: Yahoo Finance, for example <a href=\"https://finance.yahoo.com/quote/LNG/history/\">Cheniere</a>"
+  - "The index: S&P Dow Jones Indices on <a href=\"https://press.spglobal.com/2026-12-04-Cheniere-Energy-and-Roivant-Sciences-Set-to-Join-S-P-500-Others-to-Join-S-P-MidCap-400-and-S-P-SmallCap-600\">4 December</a> and <a href=\"https://press.spglobal.com/2026-08-13-Reddit-Set-to-Join-S-P-500-and-Sun-Communities-to-Join-S-P-MidCap-400\">13 August 2026</a>. Estimates: Bloomberg Intelligence, as reported by <a href=\"https://www.ebc.com/forex/cheniere-energy-sp500-inclusion-lng-stock\">EBC</a>, and JPMorgan, as reported by <a href=\"https://www.wealthprofessional.ca/news/industry-news/reddit-joins-the-sp-500-forcing-index-funds-to-buy-nearly-us3-billion-in-shares/393285\">Wealth Professional</a>"
+  - "5 November 2026: Nomura, as reported by <a href=\"https://investinglive.com/education/5-forced-sellers-that-can-turn-a-market-dip-into-a-rout-and-how-to-spot-them/\">investingLive</a>"
+  - "Baltussen, Da, Lammers and Martens, <a href=\"https://www3.nd.edu/~zda/intramom.pdf\">Hedging demand and market intraday momentum</a>, Journal of Financial Economics, 2021"
+---
+
+import Ahead from '../../components/forced/Ahead.astro';
+import Auction from '../../components/forced/Auction.astro';
+import Friday from '../../components/forced/Friday.astro';
+import Halves from '../../components/forced/Halves.astro';
+import Must from '../../components/forced/Must.astro';
+import Clip from '../../components/gauge/Clip.astro';
+import Eq from '../../components/Eq.astro';
+import Figure from '../../components/Figure.astro';
+import Table from '../../components/Table.astro';
+import margins from '../../assets/forced/margins.webp';
+import times from '../../assets/forced/times.webp';
+import d from '../../generated/forced.json';
+
+{/* All numbers come from python/forced.py. */}
+
+export const [agq, zsl] = d.case.lines;
+export const s = d.silver;
+export const a = d.silver.ahead;
+export const x = d.index;
+export const ndx = Object.fromEntries(d.nasdaq.map((r) => [r.day, r]));
+export const mk = Object.fromEntries(d.markets.map((r) => [r.key, r]));
+export const sign = (v, t) => (v < 0 ? '−\u2060' : '') + t;
+export const pc = (v, n = 1) => `${v < 0 ? '−\u2060' : v > 0 ? '+' : ''}${Math.abs(v).toFixed(n)}%`;
+export const mn = (v) => sign(v, Math.round(Math.abs(v) / 1e6).toLocaleString('en-US'));
+export const bn = (v) => `$${(Math.abs(v) / 1e9).toFixed(1)} billion`;
+export const n = (v) => Math.round(v).toLocaleString('en-US');
+export const words = { 4: 'four', 5: 'five', 10: 'ten' };
+export const many = (v) => (v / 1e6).toFixed(1);
+export const off = (v, k = 2) => Math.abs(v).toFixed(k);
+
+On Friday 30 January 2026, at five to one in New York, silver stood {off(s.till_start, 1)} percent below the afternoon before. In the next half hour it lost another {off(s.last_half, 0)}. Half an hour after that it was {off(s.next_half, 0)} percent higher again.
+
+Between the two, at 1:25, a fund called AGQ is valued. It promises twice the daily move of silver, and on Thursday it was worth $5.2 billion. After such a fall it held far too much silver for the money it had left, and it had to sell. By our sum that was more than the whole fund was worth by the evening.
+
+<Figure title="Silver fell hardest in the half hour before the fund was valued" sub="Dollars an ounce, minute by minute, 30 January 2026, New York time"><Friday slot="chart" prices={s.friday} from={s.from} low={70} high={104} band={[775, 805]} marks={[{ at: 775, price: s.points.start, side: 'l' }, { at: 805, price: s.points.end, side: 'l' }, { at: 835, price: s.points.after, side: 'u' }]} />A contract at Binance that follows silver. Its daily move is usually within a quarter of a percentage point of the real future's. That day it fell about two points less. Source: <a href="https://data.binance.vision/?prefix=data/futures/um/daily/klines/XAGUSDT/1m/">archive of Binance</a>.</Figure>
+
+So who has to sell?
+
+- **Funds that promise a multiple of a day's move**, in the last minutes before they are valued. For shares that's 4 p.m. in New York, for silver 1:25, for gold 1:30, for oil and gas 2:30.
+- **Index funds**, in the closing auction of the evening before a share joins or leaves.
+- **Accounts that can't meet a margin call**, at any hour, and usually after the price has moved already.
+
+## Why the fund for a fall sells too
+
+Take a fund with $100 that promises twice the move. It holds $200 of silver. Silver falls by 10 percent, the silver is worth $180, and the fund has $80 left. Twice 80 is 160, so it sells 20. What this does to the people who own such a fund is [another story](/luft/courses/why-leveraged-etfs-lose-money/).
+
+Its opposite makes money when silver falls. With $100 it has sold $200 of silver that it doesn't own. After the fall it owes $180 and has $120. Twice 120 is 240, so it sells another 60.
+
+<Eq lines={['trade = assets × m × (m−1) × move']} />
+
+The assets are those of the evening before, *m* is the factor.
+
+<Table head={['Factor', '3x', '2x', '−1x', '−2x', '−3x']} num={[1, 2, 3, 4, 5]} rows={[['Assets times the move, times', '6', '2', '2', '6', '12']]} />
+
+None is below zero. After a fall all of them sell, and after a rise all of them buy. Money that comes in during the day changes the sum, because the new shares have to be covered as well.
+
+<Clip src={times} alt="A table of funds and the time at which each is valued. Ultra Silver, AGQ, 1:25 p.m. Ultra Gold, UGL, 1:30 p.m. Ultra Bloomberg Crude Oil, UCO, and UltraShort Bloomberg Crude Oil, SCO, 2:30 p.m., all Eastern Time.">From the <a href="https://www.proshares.com/globalassets/proshares/prospectuses/proshares_trustii_prospectus_s3a3.pdf">prospectus</a> of 27 March 2026, page 7. The middle column is left out.</Clip>
+
+When exactly they trade before that hour the company decides from day to day, and it doesn't say. Its prospectus warns that this "may adversely affect the market price of such underlying futures contracts."
+
+## What you have
+
+<Must>Assets: <a href="https://accounts.profunds.com/etfdata/ByFund/AGQ-historical_nav.csv">ProShares</a>. Half hours: middle of 21 days in December 2026, from Yahoo Finance, without the short 24 December. The usual day is the middle of 2026.</Must>
+
+ProShares publishes value, shares and assets of every fund for every day, here for [AGQ](https://accounts.profunds.com/etfdata/ByFund/AGQ-historical_nav.csv) and its opposite [ZSL](https://accounts.profunds.com/etfdata/ByFund/ZSL-historical_nav.csv). Yahoo Finance has closing prices and volumes.
+
+On the evening of 4 December 2026 [S&P said](https://press.spglobal.com/2026-12-04-Cheniere-Energy-and-Roivant-Sciences-Set-to-Join-S-P-500-Others-to-Join-S-P-MidCap-400-and-S-P-SmallCap-600) that Cheniere Energy (LNG) and Roivant (ROIV) would join the S&P 500 before trading began on Monday 21 December. Mosaic (MOS) and Alexandria (ARE) would leave.
+
+## Your assignment
+
+One page, two hours.
+
+1. Build a sheet with one line for each fund. Factor, assets and move go in, the dollars to trade come out. Try $1 billion, 2x and a fall of 28.5 percent, then 3x.
+2. Take the values of AGQ and ZSL on 29 and 30 January 2026 from ProShares' files. How far did silver fall by them? Compare it with the closing prices of AGQ and of the plain silver fund SLV, and explain the difference.
+3. Work out what the two funds had to sell. Then put in the shares that were created or taken back that day.
+4. Compare a usual day with one of 5 percent in the six markets above. Where do the funds matter, and what does the comparison leave out?
+5. Compare the four shares' volume on 18 December with an average day in November. What did somebody earn who bought the two newcomers on the morning of 7 December and sold them to the index funds?
+6. Does it pay to run ahead of the funds? Write your rule down first, then test it on QQQ's candles of five minutes, over the last twenty trading days.
+7. Write three rules for your own orders, with the hour.
+
+<div class="hints">
+<details>
+<summary>The formulas for the sheet</summary>
+
+Columns: A name, B factor, C assets of the evening before, D move (a fall of 5 percent is -0.05), E new money, F held after the move, G own money, H should hold, I to trade.
+
+<Eq lines={['F2  =B2*C2*(1+D2)', 'G2  =MAX(0,C2*(1+B2*D2))+E2', 'H2  =B2*G2', 'I2  =H2-F2']} />
+
+Below zero means selling. With E empty it agrees with the instrument.
+
+</details>
+<details><summary>Silver's move from the fund's own value</summary><p>Divide the change of the value by the factor. New money is the change in the number of shares times the new value.</p></details>
+</div>
+
+<div class="halt"><b>Stop here and write your page</b><p>Below are our sums, four shares on one evening, and a year of running ahead.</p></div>
+
+## Three numbers for one Friday
+
+The test line gives ${n(d.plain.two / 1e6)} million, and the fund has $430 million left. With 3x it's ${off(d.plain.three / 1e9)} billion.
+
+<Table head={['', 'Thursday', 'Friday', 'Change']} num={[1, 2, 3]} rows={[['AGQ, value at 1:25', agq.value[0].toFixed(2), agq.value[1].toFixed(2), pc(agq.change)], ['AGQ, price at 4:00', ...d.case.price.AGQ.map((v, i) => (i < 2 ? v.toFixed(2) : pc(v)))], ['SLV, price at 4:00', ...d.case.price.SLV.map((v, i) => (i < 2 ? v.toFixed(2) : pc(v)))]]} />
+
+Half of {off(agq.change, 1)} is {off(agq.index, 1)}. So much silver had lost from 1:25 to 1:25, and the March future says the same, [$114.42](https://www.home.saxo/en-gb/content/articles/commodities/silver-when-a-record-rally-turns-into-a-record-rout-02022026) to [$78.53](https://finance.yahoo.com/news/commodity-roundup-january-top-performers-164408171.html). Then silver recovered, and the prices at four have part of that in them. With SLV's 28.5 percent AGQ's sale comes out $300 million too low.
+
+### What the two had to sell
+
+<Table head={['$ million', 'AGQ, 2x', 'ZSL, −2x']} num={[1, 2]} rows={[['Own money on Thursday', 'morning'], ['Held after the fall', 'held'], ['Own money after the fall', 'own'], ['Should hold', 'should'], ['<b>To sell</b>', 'trade'], ['New money that day', 'new'], ['<b>To sell, with the new money</b>', 'trade_all']].map(([t, k]) => [t, ...[agq, zsl].map((l) => (k.startsWith('trade') ? `<b>${mn(-l[k])}</b>` : mn(l[k])))])} />
+
+Together that's {bn(d.case.both.trade)}, or {bn(d.case.both.trade_all)} once the day's orders are in. People bought {off(agq.new_shares / 1e6)} million new shares of AGQ on the way down, and their money took $734 million off the sale.
+
+Values and shares come from ProShares, the sale is arithmetic. We found no record of the trades. Saxo's analyst [estimated](https://www.home.saxo/en-gb/content/articles/commodities/silver-when-a-record-rally-turns-into-a-record-rout-02022026) about $4 billion in those minutes for AGQ alone, more than our sum gives.
+
+Did it push silver down? $4.1 billion is as much as {n(Math.round(d.case.contracts.needed / 100) * 100)} March contracts, {d.case.contracts.share} percent of all that had been [open on Tuesday](https://publicreporting.cftc.gov/resource/6dca-aqww.json?cftc_contract_market_code=084691). No half hour in our year of minutes was worse than the one from 12:51. The BIS, a bank for central banks, [writes](https://www.bis.org/publications/qr-202603/boom-and-bust-recent-silver-and-gold-rush-role-leveraged-retail-investors) that such selling and the margin calls probably added to the fall, "creating a self-reinforcing loop of lower prices and further margin calls."
+
+Most of the fall had happened before 12:55, on a day when a new head of the Fed [was nominated](https://www.home.saxo/en-gb/content/articles/commodities/silver-when-a-record-rally-turns-into-a-record-rout-02022026). And the lowest price of the afternoon, {s.low.price}, came at 1:39, when we would have expected the funds to be done.
+
+### Where it matters
+
+<Figure title="On a day of 5 percent the Nasdaq funds need 42 percent of a usual last half hour" sub="What ProShares' funds have to trade, as a part of what is usually traded in the half hour before"><Halves slot="chart" rows={d.markets} max={50} step={10} />Assets of 31 December 2026. Half hour: the nearest future and the largest plain fund, as above. Sources: <a href="https://accounts.profunds.com/etfdata/ByFund/TQQQ-historical_nav.csv">ProShares</a> and Yahoo Finance.</Figure>
+
+We had expected the Nasdaq to swallow everything. But its five funds had grown to {bn(mk.nasdaq.assets)}. In the S&P 500 the sum drowns.
+
+On 5 November 2026 the Nasdaq-100 fell by {off(ndx['2026-11-05'].move, 1)} percent, and the five had to sell {bn(ndx['2026-11-05'].need)}, {ndx['2026-11-05'].share} percent of what the future and QQQ really traded in the last half hour. QQQ lost {off(ndx['2026-11-05'].last_half, 1)} percent in it. On 23 November they had to buy {bn(ndx['2026-11-23'].need)}, and it fell by {off(ndx['2026-11-23'].last_half, 1)}.
+
+The comparison leaves out the hundred shares themselves, the options, the closing auction and other companies' funds. For all leveraged funds a model of Nomura gave [about $56 billion](https://investinglive.com/education/5-forced-sellers-that-can-turn-a-market-dip-into-a-rout-and-how-to-spot-them/) on 5 November. And assets change: for 5 percent the silver funds needed ${mn(d.case.five_then)} million in January, and ${mn(mk.silver.need_five)} million at the end of the year.
+
+### Twenty-four days of trading in one evening
+
+<Figure title="Most of Cheniere's volume came at the close" sub="Million shares a day, December 2026"><Auction slot="chart" days={x.LNG.days} day={18} shown={x.LNG.shown} max={50e6} step={10e6} />At the close: the day's volume without its candles of five minutes until 4 p.m., so with anything reported later. Source: Yahoo Finance.</Figure>
+
+Index funds want the last close before a share joins, because the index counts from there. Bloomberg Intelligence had [estimated](https://www.ebc.com/forex/cheniere-energy-sp500-inclusion-lng-stock) their purchase at $11.7 billion, about 36 million shares. It was also the third Friday of December, when options and futures expire, so most shares trade more. But the S&P 500's own fund SPY had only {x.SPY_times} usual days.
+
+Cheniere closed {off(x.LNG.day, 1)} percent above the day before, and below where it had been at 3:40.
+
+<Table head={['', 'Volume on 18 December', 'From 7 to 18 December']} num={[1, 2]} rows={[['Cheniere, joins', 'LNG'], ['Roivant, joins', 'ROIV'], ['Mosaic, leaves', 'MOS'], ['Alexandria, leaves', 'ARE']].map(([t, k]) => [t, `${x[k].times.toFixed(0)} usual days`, pc(x[k].run)])} />
+
+Measured from the first price after the announcement. Whoever bought the newcomers early lost 6 and 10 percent, while the S&P 500 gained {x.SPY}. Four shares prove nothing. But whoever wanted to take the other side of this order had two weeks to come.
+
+### The account that has to pay
+
+A silver contract is 5,000 ounces. On Thursday it was worth ${n(d.case.one.worth)}, and a private trader needed about 12 percent of that as a deposit, some ${n(Math.round(d.case.one.deposit / 1e3) * 1e3)}. By 1:25 on Friday a buyer had lost ${n(d.case.one.lost)}, {d.case.one.times} times as much.
+
+<Clip src={margins} alt="A chart from 19 January to 13 February 2026. Silver falls from about 115 dollars to 85 on 30 January. The initial deposit for silver futures goes up in steps from about 10 percent to 12, then to 16.5 on 2 February and to almost 20 on 6 February. Gold goes from 5.5 to 10 percent.">Blue is the deposit for silver, raised three times in two weeks. Graph C2.C of the <a href="https://www.bis.org/publications/qr-202603/boom-and-bust-recent-silver-and-gold-rush-role-leveraged-retail-investors">BIS Quarterly Review</a>, March 2026.</Clip>
+
+Nobody publishes who was closed out. Where your own line is you can [work out](/luft/courses/how-liquidation-price-works/).
+
+### A year of running ahead
+
+The rule: at 12:55 see whether silver is up or down since 1:25 of the day before, go the same way, and get out at 1:25. All {a.days} trading days from 8 January on, before costs. We knew 30 January when we chose it.
+
+<Figure title="Running ahead paid on one Friday and lost on most other days" sub="Result of each trading day from 12:55 to 1:25 p.m., 2026"><Ahead slot="chart" rows={a.rows} low={-3} high={9} top="30 January" months={a.months} />A contract that follows silver, before costs. Source: <a href="https://data.binance.vision/?prefix=data/futures/um/daily/klines/XAGUSDT/1m/">archive of Binance</a>.</Figure>
+
+It won on {a.won} days and lost {off(a.mean)} percent a day on average, the {off(a.best, 1)} percent of 30 January included. If a coin chose the direction every day, {Math.round(100 * a.luck)} years in 100 would end as far from zero, so this can be luck.
+
+We ran {words[a.versions.length]} versions, from 12:55 or 1:15, on every day or only after a move of at least 1, 2, 3 or 5 percent. All of them lost, by {off(Math.max(...a.versions.map((v) => v.mean)))} to {off(Math.min(...a.versions.map((v) => v.mean)))} percent a day. In {words[a.versions.filter((v) => v.luck < 0.015).length]} of the five that start at 1:15 a coin gets as far in about 1 year of 100, or fewer. They share most of their days, so that's one finding. Perhaps too many run ahead. Whoever bets the other way meets a Friday like that one with up to {off(a.best, 1)} percent against them.
+
+Going against the move in the half hour after the valuation gave {pc(a.back_half.mean, 2)} a day, which can be luck too.
+
+We also took the last half hour of QQQ, SPY and four shares with large 2x funds, on {d.shares.QQQ.days} of {d.shares.QQQ.of} days since January 2025. The rest were short or have gaps at Yahoo. Five of the six lost a little. Strategy gained {off(d.shares.MSTR.mean)} percent a day, which a coin does {Math.round(100 * d.shares.MSTR.luck)} times in 100, or once in seven if it has six tries. QQQ's last twenty days of 2026 gave {pc(d.twenty.mean, 2)}.
+
+A [study](https://www3.nd.edu/~zda/intramom.pdf) of more than 60 futures from 1974 to 2020 did find that the last half hour follows the day. In our two years it mostly didn't.
+
+## The page we would hand in
+
+> **The sum.** Assets of the evening before × m × (m − 1) × the move. A fund for a fall trades on the same side as its twin.
+>
+> **30 January 2026.** From 1:25 to 1:25 silver lost {off(agq.index, 1)} percent. AGQ had to sell {bn(agq.trade)} and ZSL ${mn(-zsl.trade)} million, together {bn(d.case.both.trade_all)} after the day's orders. That's calculated, not published.
+>
+> **Where it matters.** In the Nasdaq-100, silver and oil, and hardly in gold and the S&P 500.
+>
+> **Index funds.** {x.LNG.times.toFixed(0)} usual days of Cheniere in one evening, and a price that stayed where it was.
+>
+> **Running ahead.** {a.won} good days of {a.days}, a loss of {off(a.mean)} percent a day before costs, and nine other versions that lost too.
+>
+> **Our rules.** One: if a market has moved 5 percent by noon, look up the assets and the hour. Two: no market order in the half hour before it, and no stop that we couldn't bear to see filled far away. At 1:20 that Friday a single minute went from {s.minute_1320[1]} to {s.minute_1320[0]}. Three: a share that joins an index we trade in the closing auction, where the others are.
+>
+> **What we don't know.** How much of the fall was theirs. Their trades, minute by minute, would change our mind.
+
+## Mark your page
+
+This scale is ours, there is no official one. 100 points.
+
+<Table head={['Points', 'For what']} rows={[
+  ['15', 'The sheet gives $570 million, and $1.71 billion for 3x'],
+  ['20', 'Silver\'s fall of 31.4 percent, and the two hours that explain the other numbers'],
+  ['20', 'Both sales, before and after the new shares, within $50 million of ours'],
+  ['10', 'Six markets compared, with two things that are left out'],
+  ['15', 'Four volumes and what the early buyer made'],
+  ['10', 'A rule written down before the test, and all twenty days'],
+  ['10', 'Three rules for your own orders, each with its hour'],
+]} />
+
+## A second assignment, twenty minutes
+
+On the evening of 13 August 2026 [S&P said](https://press.spglobal.com/2026-08-13-Reddit-Set-to-Join-S-P-500-and-Sun-Communities-to-Join-S-P-MidCap-400) that Reddit (RDDT) would join the S&P 500 before trading began on Tuesday 18 August. JPMorgan [estimated](https://www.wealthprofessional.ca/news/industry-news/reddit-joins-the-sp-500-forcing-index-funds-to-buy-nearly-us3-billion-in-shares/393285) that index funds had to buy 16.7 million shares.
+
+1. On which evening did they have to buy, and what part of that day's volume was it?
+2. Somebody buys at the first price after the announcement and sells to them. What is left?
+3. And somebody who already owned the share?
+
+<div class="hints">
+<details>
+<summary>The answer, for when you have yours</summary>
+
+On Monday 17 August. {many(x.RDDT.rows[2][3])} million shares changed hands, so the estimate is {x.RDDT.share} percent of them. A usual day in July had {many(x.RDDT.usual)}.
+
+The buyer paid {x.RDDT.rows[1][1]} on Friday morning and got {x.RDDT.rows[2][2].toFixed(2)}, a loss of {off(x.RDDT.run, 1)} percent. The owner had {x.RDDT.rows[0][2]} on the evening of the announcement and gained {off(x.RDDT.eve, 1)}.
+
+</details>
+</div>

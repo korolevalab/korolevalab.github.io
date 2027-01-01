@@ -16,7 +16,7 @@ export function draw(run: Run, w: number, h: number, before: string): string {
   const past = d.p.slice(0, r.shown), jump = d.p[r.shown][0] - past[r.shown - 1][3], moved = Math.abs(jump) > .5 * (Math.max(...past.map((c) => c[1])) - Math.min(...past.map((c) => c[2]))) ? jump : 0;
   const bars = d.p.slice(0, seen).map((c, k) => (k < r.shown ? c.map((v) => v + moved) as Candle : c));
   let lo = Math.min(now, ...bars.map((c) => c[2])), hi = Math.max(now, ...bars.map((c) => c[1]));
-  const span = Math.max(hi - lo, 100), near = [t?.stop, shut].filter((v): v is number => v !== undefined && v > lo - .45 * span && v < hi + .45 * span);
+  const span = Math.max(hi - lo, 100), near = [t?.stop, shut, d.ahead?.close, d.ahead?.low, d.ahead?.high].filter((v): v is number => v !== undefined && v > lo - .45 * span && v < hi + .45 * span);
   lo = Math.min(lo, ...near); hi = Math.max(hi, ...near); const room = Math.max((hi - lo) * .08, 12), a = lo - room, b = hi + room;
   const f = (v: number) => v.toFixed(1), X = (k: number) => k * slot, Y = (v: number) => (H * (b - v)) / (b - a);
   const shapes = { up: '', down: '' }, thin = { up: '', down: '' }, body = Math.max(1.6, join * slot * .64);
@@ -27,6 +27,9 @@ export function draw(run: Run, w: number, h: number, before: string): string {
   }
   const hour = 60 / r.minutes, each = n - r.shown > 100 ? 48 : small ? 24 : 12, hours: string[] = [];
   for (let k = 0; r.shown + k <= n; k += each) hours.push(`<text x="${f(X(r.shown + k))}" y="${h - 5}" text-anchor="middle">${k / hour} h</text>`);
+  /* On a day after results: the close of the evening before and the two prices that the options had expected, where they fit. */
+  const known = (d.ahead ? [[d.ahead.high, small ? 'Expected' : 'Expected, up'], [d.ahead.close, small ? 'Last close' : 'Close of the evening before'], [d.ahead.low, small ? 'Expected' : 'Expected, down']] as [number, string][] : []).filter(([v]) => v > a && v < b)
+    .map(([v, text]) => `<path class="bd-level known" d="M${f(X(r.shown))} ${f(Y(v))}H${f(W)}"/><text class="bd-say known" x="${f(X(r.shown) - 6)}" y="${f(Y(v) + 4)}" text-anchor="end">${text} ${dollars(v)}</text>`).join('');
   const level = (v: number | undefined, kind: string, text: string) => {
     if (v === undefined || !t) return '';
     const from = X(r.shown + t.from * r.every), late = from > W * (small ? .35 : .6);
@@ -47,9 +50,9 @@ export function draw(run: Run, w: number, h: number, before: string): string {
   }).join('');
   return `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><rect class="bd-past" x="0" y="0" width="${f(X(r.shown))}" height="${f(H)}"/>`
     + ticks(a, b, small ? 5 : 6).map((v) => `<path class="bd-rule" d="M0 ${f(Y(v))}H${f(W)}"/>${Math.abs(Y(v) - Y(now)) < 17 ? '' : `<text x="${f(W + 7)}" y="${f(Y(v) + 4)}">${dollars(v, v % 100 ? 2 : 0)}</text>`}`).join('')
-    + (moved ? `<text x="6" y="16">In fact ${dollars(Math.abs(moved))} ${moved < 0 ? 'higher' : 'lower'}</text>` : '') + `${X(r.shown) < 74 ? '' : `<text x="4" y="${h - 5}">${before}</text>`}${hours.join('')}`
+    + (moved && !(d.ahead && d.ahead.close > a && d.ahead.close < b) ? `<text x="6" y="${d.ahead && [d.ahead.low, d.ahead.high].some((v) => v < b && Y(v) < 32) ? f(H - 8) : 16}">In fact ${dollars(Math.abs(moved))} ${moved < 0 ? 'higher' : 'lower'}</text>` : '') + `${X(r.shown) < 74 ? '' : `<text x="4" y="${h - 5}">${before}</text>`}${hours.join('')}`
     + `<path class="bd-thin up" d="${thin.up}"/><path class="bd-thin down" d="${thin.down}"/><path class="bd-body up" d="${shapes.up}"/><path class="bd-body down" d="${shapes.down}"/>`
-    + (run.over ? '' : `<path class="bd-now" d="M${f(X(seen))} ${f(Y(now))}H${f(W)}"/>`) + `<text class="bd-price" x="${f(W + 7)}" y="${f(Y(now) + 4)}">${dollars(now)}</text>`
+    + known + (run.over ? '' : `<path class="bd-now" d="M${f(X(seen))} ${f(Y(now))}H${f(W)}"/>`) + `<text class="bd-price" x="${f(W + 7)}" y="${f(Y(now) + 4)}">${dollars(now)}</text>`
     + level(t?.stop, 'stop', 'Stop') + level(shut, 'shut', 'The exchange closes at') + marks + '</svg>';
 }
 

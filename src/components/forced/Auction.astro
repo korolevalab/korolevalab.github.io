@@ -1,0 +1,30 @@
+---
+/** Shares traded on each day of a month. The one day is split into what the candles show and the rest. */
+interface Props { days: number[][]; day: number; shown: number; max: number; step: number }
+const { days, day, shown, max, step } = Astro.props, H = (v: number) => ((100 * v) / max).toFixed(3), ticks: number[] = [];
+for (let v = 0; v <= max; v += step) ticks.push(v);
+const all = days.find(([d]) => d === day)![1], m = (v: number) => (v / 1e6).toFixed(1);
+---
+<div class="fsq" role="img" aria-label={`Million shares a day in December. ${days.map(([d, v]) => `${d}: ${m(v)}`).join(', ')}. Of the ${m(all)} on the ${day}th the candles of the day show ${m(shown)}.`}>
+  <div class="fsq-plot">
+    {ticks.map((v) => <s style={`bottom:${H(v)}%`}><em>{v / 1e6}</em></s>)}
+    <div class="fsq-cols">{days.map(([d, v]) => <div class="fsq-col">{d === day ? <><i class="fsq-rest" data-v={v - shown} style={`height:${H(v - shown)}%`}></i><i data-v={shown} style={`height:${H(shown)}%`}></i></> : <i data-v={v} style={`height:${H(v)}%`}></i>}</div>)}</div>
+    <strong>{m(all - shown)} million at the close<br />{m(shown)} million during the day</strong>
+  </div>
+  <div class="fsq-axis">{days.map(([d], i) => <span class:list={[(i % 2 || days[i - 1]?.[0] === day || days[i + 1]?.[0] === day) && 'fsq-odd', d === day && 'fsq-on']}>{d}</span>)}</div>
+</div>
+<style>
+  .fsq { margin: 18px 0 0 30px; font: 600 14px/1.35 Manrope, sans-serif; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .fsq-plot { position: relative; height: 260px; }
+  .fsq-plot s { position: absolute; left: 0; right: 0; border-top: 1px solid #eeebf2; text-decoration: none; }
+  .fsq-plot s em { position: absolute; right: 100%; top: -10px; margin-right: 8px; font-style: normal; font-weight: 500; font-size: 13.5px; color: var(--muted); }
+  .fsq-cols { position: absolute; inset: 0; display: flex; }
+  .fsq-col { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 2px; }
+  .fsq-col i { display: block; background: #8d8699; }
+  .fsq-col .fsq-rest { background: var(--violet); border-radius: 3px 3px 0 0; }
+  .fsq-plot strong { position: absolute; right: 42%; top: 2%; text-align: right; font-weight: 600; color: var(--violet); }
+  .fsq-axis { display: flex; height: 26px; border-top: 1px solid #a8a2b3; }
+  .fsq-axis span { flex: 1; padding-top: 5px; text-align: center; font-weight: 500; font-size: 13.5px; color: var(--muted); }
+  .fsq-axis .fsq-on { font-weight: 700; color: var(--violet); }
+  @media (max-width: 600px) { .fsq-plot { height: 230px; } .fsq-plot strong { font-size: 13px; } .fsq-axis { font-size: 12px; } .fsq-axis span { font-size: 12px; } .fsq-axis .fsq-odd:not(.fsq-on) { visibility: hidden; } }
+</style>

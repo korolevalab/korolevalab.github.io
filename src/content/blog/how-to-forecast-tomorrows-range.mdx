@@ -1,0 +1,208 @@
+---
+title: "How far the price can go by tomorrow"
+search: "How to forecast tomorrow's price range"
+summary: "Nobody can tell you where the price will go. How far it will get by tomorrow follows from the last 20 days. A rule, a score and ten minutes an evening."
+topic: "Trading"
+date: "2027-01-01"
+sources:
+  - "Daily highs, lows and closes from 2015 to 2026: Yahoo Finance for <a href=\"https://finance.yahoo.com/quote/SPY/history/\">SPY</a>, <a href=\"https://finance.yahoo.com/quote/QQQ/history/\">QQQ</a>, <a href=\"https://finance.yahoo.com/quote/NVDA/history/\">Nvidia</a>, <a href=\"https://finance.yahoo.com/quote/GLD/history/\">GLD</a>, <a href=\"https://finance.yahoo.com/quote/USO/history/\">USO</a> and the VIX, and the <a href=\"https://data.binance.vision/?prefix=data/spot/monthly/klines/BTCUSDT/1d/\">archive of Binance</a> for Bitcoin since August 2017. The sums are ours"
+  - "25 November 2026: <a href=\"https://investinglive.com/stocks/u-s-stocks-close-mixed-as-dow-reverses-a-1-105-point-drop/\">investingLive</a>"
+  - "Brier, G. W. (1950). <i>Verification of Forecasts Expressed in Terms of Probability</i>. Monthly Weather Review 78(1), US Weather Bureau. <a href=\"https://library.oarcloud.noaa.gov/docs.lib/htdocs/rescue/mwr/078/mwr-078-01-0001.pdf\">Scan at NOAA</a>"
+  - "Gneiting, T. and Raftery, A. E. (2007). <i>Strictly Proper Scoring Rules, Prediction, and Estimation</i>. Journal of the American Statistical Association 102, <a href=\"https://sites.stat.washington.edu/people/raftery/Research/PDF/Gneiting2007jasa.pdf\">page 370</a>. Our score is half of their interval score"
+  - "Jobs and inflation reports: schedules of the Office of Management and Budget and, for 2026 and 2027, the <a href=\"https://www.bls.gov/schedule/2027/\">calendar of the BLS</a>. Meetings of the Fed: <a href=\"https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm\">federalreserve.gov</a>. Nvidia's results: its <a href=\"https://data.sec.gov/submissions/CIK0001045810.json\">filings with the SEC</a>, form 8-K, item 2.02"
+---
+
+import Chance from '../../components/evenings/Chance.astro';
+import Fifths from '../../components/evenings/Fifths.astro';
+import Pair from '../../components/evenings/Pair.astro';
+import Rolling from '../../components/evenings/Rolling.astro';
+import Twenty from '../../components/evenings/Twenty.astro';
+import Eq from '../../components/Eq.astro';
+import Figure from '../../components/Figure.astro';
+import Shot from '../../components/place/Shot.astro';
+import Table from '../../components/Table.astro';
+import d from '../../generated/evenings.json';
+
+{/* All numbers come from python/evenings.py. */}
+
+export const c = d.case;
+export const g = d.game;
+export const k = d.known;
+export const z = d.known.nvidia;
+export const l = d.luck;
+export const all = Object.values(d.rules);
+export const outs = all.map((x) => x.new.rule.out);
+export const two = (v) => v.toFixed(2);
+export const pc = (v) => `${v.toFixed(2)}%`;
+export const usd = (v) => `$${v.toLocaleString('en-US', { minimumFractionDigits: v > 9999 ? 0 : 2, maximumFractionDigits: v > 9999 ? 0 : 2 })}`;
+export const cell = (x) => `${x.out} · ${two(x.score)}`;
+
+On 30 April 2026 SPY, a fund that holds the shares of the S&P 500, closed at {usd(c.calm.close)}. On 24 November it closed at {usd(c.wild.close)}. Say you bought a few on both evenings, to keep for a week. The price was the same, so you put the stop one percent below both times.
+
+On 1 May the fund never even touched your price. On 25 November it opened at {usd(c.wild.open)}, so your stop sold there, 2.2 percent down. Within twenty minutes it was at {usd(c.wild.low)}, and it ended the day at {usd(c.wild.end)}, almost where you had bought it.
+
+[Reports of the day](https://investinglive.com/stocks/u-s-stocks-close-mixed-as-dow-reverses-a-1-105-point-drop/) name chip shares, new tariffs, the war with Iran and an inflation figure, and no reason for the way back. Nobody could have told you that the evening before. But you could have known that it was no evening for one percent. Over the five days before, the fund had got {two(c.wild.mean5)} percent away from the last close on an average day. In April it had been {two(c.calm.mean5)}.
+
+<Figure title="The same price, and almost three times the distance" sub="SPY, every day from its lowest to its highest price, in percent of the close before"><Pair slot="chart" evenings={[c.calm, c.wild]} />Lilac is the range that the rule below gives for the next day. Red stuck out. Source: Yahoo Finance.</Figure>
+
+The rule goes like this. **Take the average distance of the last 5 days and that of the last 20, go halfway between them, and multiply by 1.3.** The price gets further than that on about one day in four. In 2026 it was {Math.min(...outs)} to {Math.max(...outs)} days in 100 in each of six markets, from the S&P 500 to Bitcoin.
+
+25 November was one of those, by a fifth of a percent. Even a stop at the edge would have been hit, in the worst ten minutes. And we picked this pair because it tells the story well. It stood third on our list of evenings with equal prices and very different weeks behind them. In the first, 2 June and 11 November, the rule said {two(c.first[0].rule)} and {two(c.first[1].rule)} percent, and the fund went {two(c.first[0].went)} and {two(c.first[1].went)}. One evening proves nothing.
+
+## What counts as far
+
+The **distance** of a day is how far the price got from the close of the evening before, up or down, whichever was more, in percent. Your **range** is tonight's close with the same distance above and below it.
+
+The usual range of a day, from its lowest to its highest price, leaves out the night. On 23 November SPY moved within {c.jump.high_low.toFixed(1)} percent and was up to {c.jump.went.toFixed(1)} percent away from Friday's close. If you hold something overnight, the second number is yours.
+
+**One time in four** means that on one day in four the price gets past one of the two edges, be it for a minute. Each edge alone was passed on 10 to 14 of 100 days. So by tomorrow a stop at the lower edge is reached about one time in eight, and so is a target at the upper edge. For a trade of an hour there is [another sum](/luft/courses/where-to-put-a-stop-loss/).
+
+## Calm follows calm
+
+<Figure title="After a wild day a wild one, after a good day anything" sub="SPY, 2016 to 2025, days in five equal groups, by their distance on the left and by their gain or loss on the right"><Fifths slot="chart" far={d.calm.SPY.far} rose={d.calm.SPY.rose} />Average distance and share of rising days on the day after. Source: Yahoo Finance.</Figure>
+
+After the wildest fifth of its days SPY went {d.calm.SPY.times} times as far as after the calmest. In gold, where the effect is weakest, it was {d.calm.GLD.times} times. The direction gives you nothing. SPY rose on {d.calm.SPY.after_up} of 100 days after a gain and on {d.calm.SPY.after_down} after a loss.
+
+## A score that you can't cheat
+
+If only breakouts count, a perfect result is easy. Say 50 percent on fifteen evenings and zero on five. That makes five breakouts in twenty, and you know nothing at all.
+
+Weather forecasters had this trouble first. In 1950 Glenn Brier of the US Weather Bureau worried that bad marking makes people forecast what scores well, whatever they think.
+
+<Shot name="hedging" from="evenings" alt="A few printed lines. The forecaster may often find himself choosing to ignore the verification system or to let it do the forecasting for him by hedging or playing the system, and this may lead him to forecast something other than what he thinks will occur. The words hedging or playing the system are marked.">Glenn W. Brier in the <a href="https://library.oarcloud.noaa.gov/docs.lib/htdocs/rescue/mwr/078/mwr-078-01-0001.pdf">Monthly Weather Review</a>, January 1950, public domain. We marked the words.</Shot>
+
+So width has to cost something.
+
+<Eq lines={['cost = distance + 4 × excess']} />
+
+The excess is what stuck out. If you say 1.5 percent and the price goes 1.2, the evening costs 1.5. If it goes 2.0, that's 1.5 + 4 × 0.5 = 3.5. Your score is the average of all evenings, and lower is better.
+
+Why four? Saying 0.1 more costs 0.1 on every evening and saves 0.4 on each one that breaks out. That pays as long as more than one in four does. So the cheapest distance is the one you believe in. [Statisticians](https://sites.stat.washington.edu/people/raftery/Research/PDF/Gneiting2007jasa.pdf) mark ranges by the same sum.
+
+## What you have
+
+<Twenty>Real days of 2026. The first set is the same for everybody, the others come by chance from six markets. Dark parts of the bars lie beyond the distance you are setting. Daily prices from Yahoo Finance and, for Bitcoin, from the <a href="https://data.binance.vision/?prefix=data/spot/monthly/klines/BTCUSDT/1d/">archive of Binance</a>.</Twenty>
+
+For your own market you need a year of daily prices. Yahoo Finance has them under Historical Data, and [GOOGLEFINANCE](https://support.google.com/docs/answer/3093281) brings them into a Google sheet. Put date, open, high, low and close into columns A to E, oldest day in row 2, and fill these two down.
+
+<Eq lines={['F3: =MAX(C3-E2,E2-D3)/E2*100', 'G22: =1.3*(AVERAGE(F18:F22)+AVERAGE(F3:F22))/2']} />
+
+F is the distance of the day, G what the rule says for the next one. Short days count like all others, and a weekend is one evening. Dividends stay in the price, which changes nothing here.
+
+## Your assignment
+
+An hour now, and then ten minutes on each of twenty evenings.
+
+1. Play the first set above by eye and write down the three numbers.
+2. Build the sheet for a market that you trade. Add the cost of each evening.
+3. Try the simplest forecast too, today's distance times 1.6. Over the last 200 days, count its breakouts and work out its average distance and its score. Do the same for the rule. What is wrong with it?
+4. Before the first evening, write down how many breakouts in twenty would make you change something.
+5. From Monday 4 January on, write down after each close how far tomorrow will go, and turn it into two prices. Put what the rule says beside it. Never touch a number again.
+6. Mark the evenings before a date in the calendar. In January there are three, the [jobs report](https://www.bls.gov/schedule/2027/) on the 8th, inflation on the 13th and [the Fed](https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm) on the 27th.
+7. After the twentieth evening work out your three numbers and those of the rule.
+
+<div class="hints">
+<details><summary>I have no idea what to write down</summary><p>Count how many of the last twenty days went further than the number you have in mind. Five would be one in four. Then ask whether the last week was calmer or wilder.</p></details>
+<details>
+<summary>The formulas for steps 2 and 3</summary>
+
+Cost of an evening, then breakouts and score of the rule over 200 days, if your last day stands in row 261.
+
+<Eq lines={['H23: =G22+4*MAX(0,F23-G22)', '=SUMPRODUCT(--(F62:F261>G61:G260))/200', '=AVERAGE(H62:H261)']} />
+
+</details>
+<details><summary>I'm out again by every evening</summary><p>Then the night isn't yours. Measure from the opening and do the rest in the same way.</p></details>
+</div>
+
+<div class="halt"><b>Stop here and write your page</b><p>Below are twenty evenings played by an AI, two rules that failed, and how little twenty evenings prove.</p></div>
+
+## The same twenty evenings, played by an AI
+
+The first set was drawn by lot. We gave it to an AI model one evening at a time, as bare numbers, and it had to name its distance before it saw the next day. It wasn't told the market. It's QQQ, a fund on the Nasdaq 100, in August 2026.
+
+<Table head={['', 'Broke out', 'Distance', 'Score']} num={[1, 2, 3]} rows={[['The AI', g.ours], ['The rule', g.rule], ['Today × 1.6', g.yesterday]].map(([n, x]) => [n, `${x.out} of 20`, pc(x.wide), two(x.score)])} />
+
+It beat our rule by {Math.round(100 * (1 - g.ours.score / g.rule.score))} percent, and somebody will surely sell that as a robot.
+
+<Figure title="Exactly right, and still two to eight breakouts" sub="Of 100 sets of twenty evenings, if the true chance is one in four every evening"><Chance slot="chart" chance={l.chance} />Computed. Twelve and more are left out.</Figure>
+
+Two to eight covers {l.two_to_eight} sets in 100. Nine or more happen in {Math.round(l.nine_or_more)}, none or one in {Math.round(l.none_or_one)}. On real prices the rule had two to eight breakouts in {Math.min(...Object.values(l.windows).map((x) => x.rule[0]))} to {Math.max(...Object.values(l.windows).map((x) => x.rule[0]))} of 100 stretches of twenty evenings, depending on the market.
+
+So nine breakouts probably mean that your ranges are too narrow, none that they are too wide, and three or seven mean very little. If your true rate is nine in twenty, it takes {l.needs['0.45']} evenings until that can be told from luck in four cases of five. For two in twenty it takes {l.needs['0.1']}.
+
+The score finds a bad rule sooner. From 2016 to 2025 ours beat today's distance times 1.6 in 94 to 98 of 100 stretches. Against one fixed distance a year it was {l.wins.SPY.last_year[0]} in SPY and {l.wins.GLD.last_year[0]} in gold, which is a coin toss.
+
+## Three rules on the days of 2026
+
+The multipliers come from 2016 to 2025. The days of 2026 only tested them.
+
+<Table head={['Breakouts in 100 days · score', 'The rule', 'Today × 1.6', 'One distance a year']} num={[1, 2, 3]} rows={all.map((x) => [x.name, cell(x.new.rule), cell(x.new.yesterday), cell(x.new.last_year)])} />
+
+**Today's distance times 1.6** was our first try. It breaks out about one time in four, as it should, and has the worst score in five of six markets, because it's almost a quarter wider than the rule. One odd day throws it off.
+
+**One distance a year** is what you have if you always put the stop at two percent. We took the one that a quarter of the days had passed in the year before. In SPY that gave {d.rules.SPY.new.last_year.out} breakouts in 100 in 2026. In gold it gave {d.rules.GLD.new.last_year.out} and in oil {d.rules.USO.new.last_year.out}, because the year before had been calmer. And SPY only looks fine.
+
+<Figure title="One fixed distance is broken all month or not at all" sub="SPY, breakouts in the last twenty evenings, 2016 to 2026. Shaded: two to eight"><Rolling slot="chart" days={l.roll.days} fixed={l.roll.last_year} rule={l.roll.rule} />Every fifth evening is drawn. Source: Yahoo Finance.</Figure>
+
+From 2 February to 2 March 2018 the fixed distance was broken on twenty days in a row. In {Math.round((100 * l.roll.none) / l.roll.of)} of 100 stretches it never was. The rule had no stretch without a breakout. But it learns of a storm one day late, and in March 2020 it was broken on {l.roll.max_rule} days of twenty.
+
+Other pairs of lengths, from 3 and 10 days to 10 and 60, changed the score by less than 3 percent. For SPY you can also divide the VIX, the index of expected swings, by 14. That scored {two(d.rules.SPY.new.vix.score)} in 2026 and about the same as the rule in the ten years before.
+
+## How far off it still is
+
+On half of all days the price used up no more than about 70 percent of the distance. On one in ten it went 1.4 times as far, on one in a hundred two and a half to three times. So it can help with a stop, and says little about the worst day.
+
+From 2016 to 2025 the rule was broken in SPY on {k.SPY.old.with.out} of 100 days with a jobs report, an inflation report or a decision of the Fed, and on {k.SPY.old.without.out} of 100 others. Luck explains about five points either way on {k.SPY.old.with.n} such days. With 1.5 in place of 1.3 it was {k.SPY.old.with_half}. In 2026 it was {k.SPY.new.with.out} against {k.SPY.new.without.out}, on too few days to settle anything. Oil doesn't care about these dates.
+
+Before a company's results the rule is useless. In Nvidia it was broken after {z.old[1]} of {z.old[0]} reports. The rule had said {two(z.rule_mean)} percent on average, and the share went {two(z.went_mean)}.
+
+## The page we would hand in
+
+> **Twenty evenings in QQQ, forecast by an AI.** {g.ours.out} breakouts, {two(g.ours.wide)} percent, score {two(g.ours.score)}. The rule had {g.rule.out}, {two(g.rule.wide)} percent and {two(g.rule.score)}.
+>
+> **What follows.** Its ranges aren't absurd. More can't be said yet.
+>
+> **From now on.** The rule every evening, with 1.5 before a jobs report, an inflation report or the Fed. Before a company's results we look at its own past results.
+>
+> **What would change our mind.** None or nine and more breakouts in the next twenty, or a worse score than the rule after sixty.
+>
+> **What we don't know.** Whether a storm begins tomorrow.
+
+Here is our first evening, from the closes of 31 December. It holds for Monday 4 January, in Bitcoin for 1 January in UTC.
+
+<Table head={['', 'Close', 'Distance', 'From', 'To']} num={[1, 2, 3, 4]} rows={d.tonight.map((x) => [x.name, usd(x.close), pc(x.rule), usd(x.low), usd(x.high)])} />
+
+## Mark your page
+
+This scale is ours, there is no official one. It has 100 points.
+
+<Table head={['Points', 'For what']} rows={[
+  ['20', `A sheet that is right. For SPY it says ${two(d.tonight[0].rule)} percent on 31 December`],
+  ['25', 'Twenty evenings, each written down before the next day began, none changed'],
+  ['20', 'Your three numbers and those of the rule, over the same evenings'],
+  ['10', 'The breakouts beside the two to eight that luck gives'],
+  ['10', "Today's distance times 1.6, and what is wrong with it"],
+  ['10', 'The dates in the calendar, marked beforehand'],
+  ['5', 'The number that would make you change something, older than the first evening'],
+]} />
+
+## A second assignment, twenty minutes
+
+Nvidia publishes its results after the close. This is how far the share went on the next day, in percent, after its last twelve reports before 2026, oldest first.
+
+<Eq lines={[0, 4, 8].map((n) => z.past.slice(n, n + 4).map((x) => two(x.went).padStart(5)).join('   '))} />
+
+1. Which distance did one in four of them pass?
+2. Say a distance for each of the four reports of 2026.
+3. The rule said {z.new.map((x) => two(x.rule)).join(', ').replace(/, ([^,]*)$/, ' and $1')}. What did it cost, and what did you?
+
+<div class="hints">
+<details>
+<summary>The answer, for when you have yours</summary>
+
+Three of the twelve went further than {two(z.said)}, so anything between that and {two(z.past.map((x) => x.went).sort((a, b) => b - a)[2])} will do. In 2026 the share went {z.new.map((x) => two(x.went)).join(', ').replace(/, ([^,]*)$/, ' and $1')}. With {two(z.said)} nothing breaks out, and the average cost is {two(z.score.results)}. The rule was broken twice and paid {two(z.score.rule)}.
+
+The last six were much calmer than the first six, {z.late.toFixed(1)} percent on average after {z.early.toFixed(1)}. If you trusted them more and said 9, you paid {two((9 * 4 + 4 * (z.new[2].went - 9)) / 4)}. But that rests on six days. The prices of options hold a [second opinion](/luft/courses/how-to-find-the-expected-move-from-options/) about each single evening.
+
+</details>
+</div>

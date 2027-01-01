@@ -1,0 +1,148 @@
+---
+/** The instrument of the post on weekend prices: real weekends without their dates. The reader sees the weekend price up to an hour, puts a guess for the opening beside it, and gets the real one and a score against Friday's price and the weekend price. Its first state comes from the server. The numbers are checked against python/weekend.py. */
+import data from '../../generated/weekend-rows.json';
+import { ld } from '../../lib/site';
+import { LOOKS, REACH, WIDE, money, path, percent, top, type Rows } from './tally';
+const rows = data as unknown as Rows, w = rows.oil[0], reach = REACH.oil, k = LOOKS[0].k;
+const names = [['oil', 'Oil'], ['gold', 'Gold'], ['shares', 'S&P 500']], scale = [1, .5, 0, -.5, -1];
+---
+<figure class="wkdo" data-wkdo>
+  <div class="wkdo-in">
+    <p class="wkdo-title">Guess the opening</p>
+    <p class="wkdo-sub">Real weekends of 2026, in no order. You get the date when the market opens.</p>
+    <div class="wkdo-tabs" role="group" aria-label="Market">{names.map(([id, name], i) => <button type="button" data-market={id} aria-pressed={i === 0 ? 'true' : 'false'}>{name}</button>)}</div>
+    <dl class="wkdo-sum" aria-live="polite">
+      <div><dt data-wk="when">{LOOKS[0].name}</dt><dd data-wk="now">{percent(w.l[k])}</dd></div>
+      <div><dt>Traded so far</dt><dd data-wk="traded">{money(w.t[0])}</dd></div>
+      <div><dt data-wk="name">Opening</dt><dd data-wk="open">closed</dd></div>
+    </dl>
+    <div class="wkdo-plot" aria-hidden="true">
+      {scale.map((s) => <em data-tick={s} style={`top:${50 - 50 * s}%`}><span>{s ? `${s > 0 ? '+' : '−'}${Math.abs((s * reach) / 100)}%` : 'Friday'}</span></em>)}
+      <div class="wkdo-field">
+        {[19, 43].map((h) => <u style={`left:${(100 * h) / WIDE}%`}></u>)}
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path data-line d={path(w.l, k, reach)} /></svg>
+        <i class="wkdo-aim" data-aim style={`top:${top(0, reach)}%`}></i>
+        <i class="wkdo-real" data-real hidden></i>
+      </div>
+      <div class="wkdo-hours"><span style={`left:${1900 / WIDE}%`}>Sat noon</span><span style={`left:${4300 / WIDE}%`}>Sun noon</span></div>
+    </div>
+    <label class="wkdo-guess"><span>Your guess for the opening <b data-wk="guess">0.00%</b></span><input type="range" min={-reach} max={reach} step="10" value="0" data-guess aria-valuetext="0.00%, Friday's price" /></label>
+    <div class="wkdo-acts"><button type="button" data-wait>Wait until Sunday noon</button><button type="button" class="wkdo-go" data-go>Open the market</button></div>
+    <p class="wkdo-note" data-wk="said" aria-live="polite">Weekend 1 of {rows.oil.length}. Zero is Friday's last price.</p>
+    <table class="wkdo-tab">
+      <caption data-wk="count">No weekend played yet</caption>
+      <thead><tr><th scope="col">Who says what</th><th scope="col">Missed by, points</th><th scope="col">Nearer than Friday</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">You</th><td data-miss="you">none</td><td data-near="you">0</td></tr>
+        <tr><th scope="row">The weekend price you saw</th><td data-miss="price">none</td><td data-near="price">0</td></tr>
+        <tr><th scope="row">Friday's price</th><td data-miss="friday">none</td><td></td></tr>
+      </tbody>
+    </table>
+    <noscript><p class="wkdo-note">Guessing needs JavaScript. What you see is one weekend in oil, up to Saturday noon.</p></noscript>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<script is:inline type="application/json" data-wkdo-rows set:html={ld(data)} />
+
+<script>
+  import { LOOKS, OPENING, REACH, STEP, WIDE, date, money, path, percent, points, tally, top, type Market, type Played, type Rows } from './tally';
+  const box = document.querySelector<HTMLElement>('[data-wkdo]')!, rows = JSON.parse(document.querySelector('[data-wkdo-rows]')!.textContent!) as Rows;
+  const at = <T extends Element = HTMLElement>(q: string) => box.querySelector<T>(q)!, say = (q: string, text: string) => { const e = at(q); if (e.textContent !== text) e.textContent = text; };
+  const slide = at<HTMLInputElement>('[data-guess]'), wait = at<HTMLButtonElement>('[data-wait]'), go = at<HTMLButtonElement>('[data-go]'), real = at('[data-real]');
+  const fresh = () => ({ i: 0, look: 0, guess: 0, open: false, played: [] as Played[] });
+  const all: Record<Market, ReturnType<typeof fresh>> = { oil: fresh(), gold: fresh(), shares: fresh() }; // each market keeps its own score
+  let market: Market = 'oil';
+
+  function show() {
+    const s = all[market], list = rows[market], w = list[s.i], reach = REACH[market], k = LOOKS[s.look].k, seen = w.l[k], t = tally(s.played), last = s.i === list.length - 1;
+    for (const b of box.querySelectorAll<HTMLElement>('[data-market]')) b.setAttribute('aria-pressed', String(b.dataset.market === market));
+    say('[data-wk="when"]', LOOKS[s.look].name); say('[data-wk="now"]', percent(seen)); say('[data-wk="traded"]', money(w.t[s.look])); say('[data-wk="name"]', market === 'shares' ? 'Future, 18:10' : 'Opening, 18:00'); say('[data-wk="open"]', s.open ? percent(w.o) : 'closed');
+    for (const e of box.querySelectorAll<HTMLElement>('[data-tick]')) { const v = Number(e.dataset.tick); e.firstElementChild!.textContent = v ? `${v > 0 ? '+' : '−'}${Math.abs((v * reach) / 100)}%` : 'Friday'; }
+    at('[data-line]').setAttribute('d', path(w.l, k, reach));
+    at('[data-aim]').style.top = `${top(s.guess, reach)}%`;
+    real.hidden = !s.open; real.style.cssText = `left:${(100 * OPENING) / WIDE}%;top:${top(w.o, reach)}%`;
+    Object.assign(slide, { min: String(-reach), max: String(reach), step: String(STEP[market]), disabled: s.open }); slide.value = String(s.guess);
+    slide.setAttribute('aria-valuetext', s.guess ? percent(s.guess) : "0.00%, Friday's price"); say('[data-wk="guess"]', percent(s.guess));
+    const done = s.open || s.look === 2;
+    wait.setAttribute('aria-disabled', String(done)); wait.textContent = s.look === 0 && !s.open ? 'Wait until Sunday noon' : s.look === 1 && !s.open ? 'Wait until Sunday 17:55' : 'No more waiting';
+    go.textContent = !s.open ? 'Open the market' : last ? 'Start again' : 'Next weekend';
+    const stop = Math.abs(w.o) > 100 ? `A stop 1 percent away on the ${w.o < 0 ? 'lower' : 'upper'} side would have been jumped over by ${points(Math.abs(w.o) - 100)} points.` : 'No stop 1 percent away was reached at the opening.';
+    say('[data-wk="said"]', s.open ? `${date(w.d)} 2026. You missed by ${points(Math.abs(w.o - s.guess))}, the weekend price by ${points(Math.abs(w.o - seen))}, Friday's price by ${points(Math.abs(w.o))}. ${stop}` : `Weekend ${s.i + 1} of ${list.length}. Zero is Friday's last price.`);
+    say('[data-wk="count"]', t.n ? `Average of ${t.n} weekend${t.n > 1 ? 's' : ''}` : 'No weekend played yet');
+    for (const [name, v] of [['you', t.you], ['price', t.price], ['friday', t.friday]] as const) say(`[data-miss="${name}"]`, t.n ? points(v) : 'none'); say('[data-near="you"]', String(t.youNearer)); say('[data-near="price"]', String(t.priceNearer));
+  }
+  for (const b of box.querySelectorAll<HTMLElement>('[data-market]')) b.addEventListener('click', () => { market = b.dataset.market as Market; show(); });
+  slide.addEventListener('input', () => { all[market].guess = Number(slide.value); show(); });
+  wait.addEventListener('click', () => { const s = all[market]; if (!s.open && s.look < 2) { s.look++; show(); } });
+  go.addEventListener('click', () => {
+    const s = all[market], list = rows[market], w = list[s.i];
+    if (!s.open) { s.open = true; s.played.push({ guess: s.guess, seen: w.l[LOOKS[s.look].k], open: w.o }); }
+    else if (s.i === list.length - 1) all[market] = fresh();
+    else Object.assign(s, { i: s.i + 1, look: 0, guess: 0, open: false });
+    show();
+  });
+  show();
+</script>
+
+<style>
+  .wkdo { margin: 2em 0; }
+  .wkdo-in { border: 1px solid var(--line); border-radius: 10px; padding: 24px 24px 20px; font: 500 15px/1.45 Manrope, sans-serif; }
+  .wkdo p { margin: 0; }
+  .wkdo .wkdo-title { font: 600 19px/1.35 Manrope, sans-serif; letter-spacing: -.015em; color: var(--ink); }
+  .wkdo .wkdo-sub { margin-top: 2px; color: var(--muted); }
+  .wkdo button { min-height: 44px; padding: 8px 14px; border: 1px solid #b8b3c1; border-radius: 8px; background: #fff; color: var(--text); font: inherit; cursor: pointer; }
+  .wkdo button:hover { border-color: var(--violet); }
+  .wkdo-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+  .wkdo-tabs button[aria-pressed='true'] { border-color: var(--violet); box-shadow: inset 0 0 0 1px var(--violet); color: var(--ink); font-weight: 700; }
+  .wkdo-sum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 12px 0 0; padding: 12px 16px; border-radius: 8px; background: var(--tint); }
+  .wkdo-sum dt { font-size: 14px; line-height: 1.3; color: var(--muted); }
+  .wkdo-sum dd { margin: 2px 0 0; font-size: 20px; line-height: 1.25; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .wkdo-sum div:first-child dd { color: var(--violet); }
+  .wkdo-plot { position: relative; height: 240px; margin: 20px 0 34px; }
+  .wkdo-plot em { position: absolute; left: 0; right: 0; height: 0; border-top: 1px solid #eeebf2; font-style: normal; }
+  .wkdo-plot em[data-tick='0'] { border-color: #a8a2b3; }
+  .wkdo-plot em span { position: absolute; left: 0; top: -10px; width: 50px; background: #fff; font-size: 13.5px; line-height: 20px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .wkdo-field { position: absolute; inset: 0 0 0 58px; }
+  .wkdo-field svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .wkdo-field path { fill: none; stroke: var(--violet); stroke-width: 2.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .wkdo-field u { position: absolute; top: 0; bottom: 0; border-left: 1px solid #eeebf2; }
+  .wkdo-aim { position: absolute; left: 0; right: 0; height: 0; border-top: 2px dashed #857d93; }
+  .wkdo-real { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 3px #fff; }
+  .wkdo-real[hidden] { display: none; }
+  .wkdo-hours { position: absolute; left: 58px; right: 0; top: 100%; }
+  .wkdo-hours span { position: absolute; top: 8px; transform: translateX(-50%); white-space: nowrap; font-size: 13.5px; line-height: 20px; color: var(--muted); }
+  .wkdo-guess { display: block; }
+  .wkdo-guess span { display: block; }
+  .wkdo-guess b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .wkdo input[type='range'] { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 0; background: transparent; cursor: ew-resize; }
+  .wkdo input[type='range']:focus-visible { outline: none; }
+  .wkdo input[type='range']:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 1px var(--violet), 0 0 0 6px var(--lilac); }
+  .wkdo input[type='range']:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 1px var(--violet), 0 0 0 6px var(--lilac); }
+  .wkdo input[type='range']:disabled { opacity: .45; cursor: default; }
+  .wkdo input[type='range']::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--lilac); }
+  .wkdo input[type='range']::-moz-range-track { height: 4px; border-radius: 2px; background: var(--lilac); }
+  .wkdo input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; box-sizing: border-box; width: 24px; height: 24px; margin-top: -10px; border: 3px solid #fff; border-radius: 50%; background: var(--violet); box-shadow: 0 0 0 1px var(--violet); }
+  .wkdo input[type='range']::-moz-range-thumb { box-sizing: border-box; width: 24px; height: 24px; border: 3px solid #fff; border-radius: 50%; background: var(--violet); box-shadow: 0 0 0 1px var(--violet); }
+  .wkdo-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .wkdo button[aria-disabled='true'] { border-color: var(--line); color: var(--muted); cursor: default; }
+  .wkdo .wkdo-go { border-color: var(--violet); background: var(--violet); color: #fff; font-weight: 700; }
+  .wkdo .wkdo-note { margin-top: 12px; min-height: 66px; font-size: 14.5px; color: var(--text); font-variant-numeric: tabular-nums; }
+  .wkdo-tab { width: 100%; margin: 6px 0 0; border-collapse: collapse; font: 500 15px/1.3 Manrope, sans-serif; font-variant-numeric: tabular-nums; }
+  .wkdo-tab caption { padding-bottom: 4px; text-align: left; font-weight: 700; color: var(--ink); }
+  .wkdo-tab th, .wkdo-tab td { padding: 7px 0; border-top: 1px solid #eeebf2; text-align: right; color: var(--text); }
+  .wkdo-tab thead th { border-top: 0; font-weight: 500; font-size: 14px; color: var(--muted); }
+  .wkdo-tab th:first-child { text-align: left; }
+  .wkdo-tab tbody th { font-weight: 600; color: var(--ink); }
+  @media (max-width: 600px) {
+    .wkdo-in { padding: 18px 14px 14px; }
+    .wkdo-sum { grid-template-columns: .8fr 1.2fr 1fr; gap: 8px; padding: 12px; }
+    .wkdo-sum dt { font-size: 13px; }
+    .wkdo-sum dd { font-size: 16px; }
+    .wkdo-plot { height: 210px; }
+    .wkdo button { padding: 8px 6px; }
+    .wkdo .wkdo-note { min-height: 126px; }
+    .wkdo-tab { font-size: 14px; }
+    .wkdo-tab th, .wkdo-tab td { padding-left: 6px; }
+    .wkdo-tab th:first-child { padding-left: 0; }
+  }
+</style>

@@ -1,0 +1,28 @@
+---
+/** Two weekends: how far above Friday's last price the weekend price stood, where the first trade was and where the market was ten minutes later. */
+interface Row { sunday: string; last: number; stood: number; first: number; ten: number }
+interface Props { rows: Row[]; max: number; lid: number }
+const { rows, max, lid } = Astro.props, above = (r: Row, v: number) => 100 * (v / r.last - 1), X = (v: number) => ((100 * v) / max).toFixed(3);
+const lines = [['stood', 'Weekend price'], ['first', 'First trade'], ['ten', '18:10']] as const, names = ['28 February and 1 March', '7 and 8 March'];
+---
+<div class="wklid" role="img" aria-label={rows.map((r, i) => `${names[i]}: Friday $${r.last.toFixed(2)}. ${lines.map(([k, n]) => `${n} $${r[k].toFixed(2)}, ${above(r, r[k]).toFixed(1)} percent above`).join('. ')}`).join('. ')}>
+  {rows.map((r, i) => <div class="wklid-part">
+    <p>{names[i]}<span>Friday ${r.last.toFixed(2)}</span></p>
+    {lines.map(([k, n]) => <div class="wklid-row"><span>{n}</span><div><i class:list={[k === 'stood' && 'wklid-hit']} data-lid={above(r, r[k]).toFixed(3)} style={`width:${X(above(r, r[k]))}%`}></i><b style={`left:${X(above(r, r[k]))}%`}>+{above(r, r[k]).toFixed(1)}%<em>${r[k].toFixed(2)}</em></b><u style={`left:${X(lid)}%`}></u></div></div>)}
+  </div>)}
+</div>
+<style>
+  .wklid { margin-top: 10px; font: 600 14px/1.2 Manrope, sans-serif; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .wklid-part p { display: flex; justify-content: space-between; margin: 14px 0 4px; font: 600 15px/1.3 Manrope, sans-serif; color: var(--ink); }
+  .wklid-part p span { font-weight: 500; color: var(--muted); }
+  .wklid-row { display: grid; grid-template-columns: 112px 1fr; align-items: center; height: 34px; border-top: 1px solid #eeebf2; }
+  .wklid-row > span { font-weight: 500; color: var(--text); }
+  .wklid-row > div { position: relative; height: 34px; margin-right: 108px; }
+  .wklid-row i { position: absolute; left: 0; top: 11px; height: 12px; border-radius: 0 3px 3px 0; background: #cfc9d9; }
+  .wklid-row .wklid-hit { background: var(--violet); }
+  .wklid-row b { position: absolute; top: 9px; margin-left: 8px; white-space: nowrap; line-height: 16px; font-weight: 700; }
+  .wklid-row em { margin-left: 6px; font-style: normal; font-weight: 500; color: var(--muted); }
+  .wklid-row u { position: absolute; top: 0; bottom: 0; border-left: 2px dashed #857d93; margin-left: -1px; }
+  .wklid-row .wklid-hit ~ b { padding-left: 2px; }
+  @media (max-width: 600px) { .wklid { font-size: 13px; } .wklid-row { grid-template-columns: 97px 1fr; } .wklid-row > div { margin-right: 106px; } .wklid-row b { margin-left: 5px; } .wklid-row em { margin-left: 4px; } }
+</style>

@@ -1,0 +1,41 @@
+---
+/** Bitcoin 2022 to 2026: how many of a hundred positions are stopped within an hour, by the time of the entry after the release. The stop is the one that 25 of 100 reach on ordinary days at that time. */
+import d from '../../generated/release.json';
+const o = d.older, TOP = 80, LAST = 120, X = (m: number) => (100 * m) / LAST, Y = (v: number) => (100 * (TOP - v)) / TOP;
+const line = (v: number[]) => v.map((s, i) => `${i ? 'L' : 'M'}${X(o.waits[i]).toFixed(2)} ${Y(s).toFixed(2)}`).join('');
+const band = (b: number[][]) => `${line(b.map((x) => x[1]))}${[...b].reverse().map((x, i) => `L${X(o.waits[b.length - 1 - i]).toFixed(2)} ${Y(x[0]).toFixed(2)}`).join('')}Z`;
+const at = (m: number) => o.waits.indexOf(m), times = [0, 30, 60, 90, 120];
+---
+<div class="rll" role="img" aria-label={`Entry just before the release: ${o.morning.share[0]} of 100 stopped at 8:30 and ${o.afternoon.share[0]} at two. ` + [5, 30, 60, 120].map((m) => `${m} minutes later: ${o.morning.share[at(m)]} and ${o.afternoon.share[at(m)]}`).join('. ')}>
+  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    {[0, 20, 40, 60, 80].map((v) => <path class="rll-rule" d={`M0 ${Y(v)}H100`} />)}
+    <path class="rll-band" d={band(o.afternoon.band)} /><path class="rll-band rll-v" d={band(o.morning.band)} />
+    <path class="rll-calm" d={`M0 ${Y(25)}H100`} /><path class="rll-line" d={line(o.afternoon.share)} /><path class="rll-line rll-v" d={line(o.morning.share)} />
+  </svg>
+  {o.waits.map((m, i) => <><u style={`left:${X(m)}%;top:${Y(o.afternoon.share[i])}%`} data-v={o.afternoon.share[i]}></u><u class="rll-v" style={`left:${X(m)}%;top:${Y(o.morning.share[i])}%`} data-v={o.morning.share[i]}></u></>)}
+  {[0, 20, 40, 60, 80].map((v) => <i style={`top:${Y(v)}%`}>{v}</i>)}
+  <b style={`right:0;top:${Y(70)}%`}>After the Fed, {o.afternoon.n} days</b>
+  <b class="rll-v" style={`right:0;top:${Y(40)}%`}>After inflation and jobs, {o.morning.n} days</b>
+  <b class="rll-g" style={`left:1%;top:${Y(22)}%`}>Ordinary days</b>
+  <div class="rll-axis" aria-hidden="true">{times.map((m) => <span style={`left:${X(m)}%`}>{m === 0 ? 'before' : `${m} min`}</span>)}</div>
+</div>
+<style>
+  .rll { position: relative; height: 290px; margin: 18px 34px 34px 24px; font: 700 14px/1.25 Manrope, sans-serif; font-variant-numeric: tabular-nums; }
+  .rll svg { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; overflow: visible; }
+  .rll path { fill: none; vector-effect: non-scaling-stroke; }
+  .rll-rule { stroke: #eeebf2; }
+  .rll path.rll-band { fill: #e6e2ec; }
+  .rll path.rll-band.rll-v { fill: #e6d9f8; }
+  .rll-calm { stroke: #8d8699; stroke-width: 1.6; stroke-dasharray: 5 4; }
+  .rll-line { stroke: var(--ink); stroke-width: 2.4; }
+  .rll-line.rll-v { stroke: var(--violet); }
+  .rll u { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border: 2px solid #fff; border-radius: 50%; background: var(--ink); }
+  .rll u.rll-v { background: var(--violet); }
+  .rll i { position: absolute; left: calc(100% + 10px); transform: translateY(-50%); font-style: normal; font-weight: 500; font-size: 13.5px; color: var(--muted); }
+  .rll b { position: absolute; white-space: nowrap; color: var(--ink); }
+  .rll b.rll-v { color: var(--violet); }
+  .rll b.rll-g { font-weight: 600; color: var(--muted); }
+  .rll-axis { position: absolute; left: 0; right: 0; top: 100%; font-weight: 500; font-size: 13.5px; color: var(--muted); }
+  .rll-axis span { position: absolute; top: 6px; transform: translateX(-50%); white-space: nowrap; }
+  @media (max-width: 600px) { .rll { height: 260px; margin-right: 28px; margin-left: 18px; font-size: 13px; } .rll-axis, .rll i { font-size: 12.5px; } }
+</style>

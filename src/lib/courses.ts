@@ -61,6 +61,12 @@ export const COURSES: Record<Program, { title: string; search: string; lead: str
       'why-the-vix-jumped-to-65',
       'are-prediction-market-prices-accurate',
       'insider-trading-on-prediction-markets',
+      'trade-a-hidden-day-after-earnings',
+      'how-to-trade-cpi-and-fed-days',
+      'how-to-trade-breaking-news',
+      'who-has-to-sell-at-the-close',
+      'what-weekend-prices-say-about-monday',
+      'how-to-forecast-tomorrows-range',
     ],
   },
 };

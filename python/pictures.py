@@ -606,6 +606,75 @@ def cups():
     return out + cup(0, WHITE, LILAC) + disc(0, 78, 98, VIOLET)
 
 
+def gap():
+    """A share closed high in the evening and begins far below in the morning, past the line that had been expected. The rest of the day is behind the blind."""
+    evening = "".join(rect(x - 4, y - 44, 8, h + 88, INK, 4) + rect(x - 25, y, 50, h, INK if k % 2 else VIOLET, 8) for k, (x, y, h) in enumerate(((-366, -186, 120), (-288, -226, 130), (-210, -196, 110))))
+    lines = "".join(rect(-392 + 62 * k, y, 36, 14, MID, 7) for y in (30,) for k in range(6))
+    morning = rect(-88, 96, 8, 200, INK, 4) + rect(-109, 130, 50, 120, VIOLET, 8)
+    return evening + lines + morning + curtain()
+
+
+def alarm():
+    """An alarm clock that goes off at half past eight, a little above the floor it stood on."""
+    at = lambda r, a: (r * math.sin(math.radians(a)), 20 - r * math.cos(math.radians(a)))
+    def bell(side):
+        x, y = at(330, 38 * side)
+        a = 38 * side
+        return f'<g transform="translate({x:.0f} {y:.0f}) rotate({a})">' + path("M-105 30 A105 105 0 0 1 105 30 Z", LILAC) + rect(-14, -112, 28, 40, INK) + "</g>"
+    out = rect(-800, 330, 1600, 120, INK)
+    for side in (-1, 1):
+        (x0, y0), (x1, y1) = at(230, 180 - 35 * side), at(330, 180 - 38 * side)
+        out += path(f"M{x0:.0f} {y0:.0f} L{x1:.0f} {y1:.0f}", stroke=INK, width=44) + bell(side)
+        for k, r in enumerate((372, 424)):  # it rings
+            a, b = at(r, side * (78 - 4 * k)), at(r, side * (102 + 4 * k))
+            out += path(f"M{a[0]:.0f} {a[1]:.0f} A{r} {r} 0 0 {1 if side > 0 else 0} {b[0]:.0f} {b[1]:.0f}", stroke=MID, width=20)
+    out += disc(0, 20, 270, VIOLET) + disc(0, 20, 212, WHITE)
+    for k in range(12):
+        x, y = at(178, 30 * k)
+        out += disc(x, y, 9 if k % 3 else 14, MID)
+    h, m = at(104, 255), at(150, 180)  # half past eight
+    out += path(f"M0 20 L{h[0]:.0f} {h[1]:.0f}", stroke=INK, width=30) + path(f"M0 20 L{m[0]:.0f} {m[1]:.0f}", stroke=INK, width=22) + disc(0, 20, 26, INK)
+    return out
+
+
+def sheets():
+    """Two sheets of news, one behind the other: the same lines on both, and the seal only on the one in front."""
+    def sheet(x, y, paper, line):
+        out = rect(x, y, 380, 560, paper)
+        for k, w in enumerate((280, 280, 180)):
+            out += rect(x + 50, y + 62 + 66 * k, w, 30, line)
+        return out
+    out = rect(-800, 300, 1600, 150, INK)
+    out += sheet(-330, -340, LILAC, WHITE) + sheet(-50, -230, WHITE, INK)
+    return out + disc(216, 196, 92, VIOLET) + disc(216, 196, 44, WHITE)
+
+
+def funnel():
+    """Everybody has to go through the same narrow door, and at the same minute."""
+    wall = "L330 -40 L78 200 V450 H800 V-40 Z"
+    out = path("M800 -40 " + wall, INK) + path("M-800 -40 L-330 -40 L-78 200 V450 H-800 Z", INK)
+    for x, y, r, fill in [(-118, -66, 150, VIOLET), (172, -112, 128, LILAC), (34, -322, 112, MID), (-262, -296, 92, LILAC), (262, -330, 78, VIOLET), (0, 148, 60, LILAC), (0, 330, 60, VIOLET)]:
+        out += disc(x, y, r, fill)
+    return out
+
+
+def step():
+    """Friday's price and Monday's, a step apart, and over the gap between them the price of the weekend, climbing late."""
+    out = rect(-800, 190, 570, 260, INK) + rect(250, -110, 550, 560, VIOLET)
+    for x, y, r, fill in [(-158, 128, 50, LILAC), (-34, 104, 50, LILAC), (88, 0, 62, MID), (196, -196, 84, INK)]:
+        out += disc(x, y, r, fill)
+    return out
+
+
+def frame():
+    """Bars of different length around one line, and a pale frame for the one that hasn't come yet."""
+    out = rect(-800, -8, 1600, 16, INK)
+    for x, up, down in [(-655, 60, 90), (-500, 110, 50), (-370, 80, 110), (-240, 190, 130), (-110, 250, 200), (20, 190, 270)]:
+        out += rect(x - 42, -up, 84, up + down, INK if x != 20 else MID, 14)
+    out += rect(110, -320, 250, 640, LILAC, 22) + rect(110, -320, 250, 34, VIOLET, 17) + rect(110, 286, 250, 34, VIOLET, 17)
+    return out + rect(110, -8, 250, 16, INK) + disc(235, 0, 50, VIOLET)
+
+
 POSTS = {"apex-topstep-trailing-drawdown": drawdown, "atr-stop-loss-multiplier": atr, "beneficial-ownership-register-by-country": doors,
          "best-time-to-trade-nq-es-futures": hours, "deflated-sharpe-ratio": sharpe, "does-rsi-work-5-minute-chart": rsi,
          "how-to-check-if-a-company-is-legit-in-uae": uae, "how-to-find-out-who-owns-a-company": owner,
@@ -637,7 +706,13 @@ POSTS = {"apex-topstep-trailing-drawdown": drawdown, "atr-stop-loss-multiplier":
          "do-0dte-options-make-money": melting,
          "why-the-vix-jumped-to-65": needle,
          "are-prediction-market-prices-accurate": twentieth,
-         "insider-trading-on-prediction-markets": cups}
+         "insider-trading-on-prediction-markets": cups,
+         "trade-a-hidden-day-after-earnings": gap,
+         "how-to-trade-cpi-and-fed-days": alarm,
+         "how-to-trade-breaking-news": sheets,
+         "who-has-to-sell-at-the-close": funnel,
+         "what-weekend-prices-say-about-monday": step,
+         "how-to-forecast-tomorrows-range": frame}
 
 
 async def main(only=()):

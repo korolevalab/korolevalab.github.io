@@ -1,0 +1,38 @@
+---
+/** One afternoon minute by minute, with the half hour before the valuation marked and four prices written at their place. */
+interface Props { prices: number[]; from: number; low: number; high: number; band: [number, number]; marks: { at: number; price: number; side: 'l' | 'r' | 'u' | 'd' }[] }
+const { prices, from, low, high, band, marks } = Astro.props, last = from + prices.length - 1;
+const X = (m: number) => ((100 * (m - from)) / (last - from)).toFixed(3), Y = (v: number) => ((100 * (high - v)) / (high - low)).toFixed(3);
+const clock = (m: number) => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')}`, ticks: number[] = [];
+for (let v = low; v <= high; v += 10) ticks.push(v);
+const hours = Array.from({ length: Math.floor((last - from) / 60) + 1 }, (_, i) => from + 60 * i);
+---
+<div class="fsf" role="img" aria-label={`Silver in dollars, minute by minute. ${marks.map((m) => `${clock(m.at)}: ${m.price}`).join('. ')}.`}>
+  <div class="fsf-plot">
+    {ticks.map((v) => <s style={`top:${Y(v)}%`}><em>${v}</em></s>)}
+    <u style={`left:${X(band[0])}%;width:${(Number(X(band[1])) - Number(X(band[0]))).toFixed(3)}%`}></u>
+    <b class="fsf-when" style={`left:${X(band[1])}%`}>1:25, the fund<br />is valued</b>
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d={prices.map((v, i) => `${i ? 'L' : 'M'}${X(from + i)} ${Y(v)}`).join('')} vector-effect="non-scaling-stroke" /></svg>
+    {marks.map((m) => <Fragment><i data-v={m.price} style={`left:${X(m.at)}%;top:${Y(m.price)}%`}></i><strong class={`fsf-${m.side}`} style={`left:${X(m.at)}%;top:${Y(m.price)}%`}>{m.price.toFixed(2)}</strong></Fragment>)}
+  </div>
+  <div class="fsf-axis">{hours.map((h, i) => <span class={i % 2 ? 'fsf-odd' : undefined} style={`left:${X(h)}%`}>{clock(h)}</span>)}</div>
+</div>
+<style>
+  .fsf { margin: 16px 8px 0 38px; font: 600 14px/1.2 Manrope, sans-serif; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .fsf-plot { position: relative; height: 300px; }
+  .fsf-plot s { position: absolute; left: 0; right: 0; border-top: 1px solid #eeebf2; text-decoration: none; }
+  .fsf-plot s em { position: absolute; right: 100%; top: -9px; margin-right: 8px; font-style: normal; font-weight: 500; font-size: 13.5px; color: var(--muted); }
+  .fsf-plot u { position: absolute; top: 0; bottom: 0; background: var(--pale); border-right: 2px solid var(--violet); }
+  .fsf-when { position: absolute; top: 0; margin-left: 10px; font-weight: 600; line-height: 1.3; color: var(--violet); white-space: nowrap; }
+  .fsf-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .fsf-plot path { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linejoin: round; }
+  .fsf-plot i { position: absolute; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: var(--violet); box-shadow: 0 0 0 2px #fff; }
+  .fsf-plot strong { position: absolute; padding: 0 3px; background: rgba(255, 255, 255, .82); border-radius: 3px; font-weight: 700; }
+  .fsf-l { transform: translate(calc(-100% - 10px), -50%); }
+  .fsf-r { transform: translate(10px, -50%); }
+  .fsf-u { transform: translate(-28%, calc(-100% - 11px)); }
+  .fsf-d { transform: translate(-50%, 11px); }
+  .fsf-axis { position: relative; height: 26px; border-top: 1px solid #a8a2b3; }
+  .fsf-axis span { position: absolute; top: 6px; transform: translateX(-50%); font-weight: 500; font-size: 13.5px; color: var(--muted); }
+  @media (max-width: 600px) { .fsf-plot { height: 260px; } .fsf-axis .fsf-odd { display: none; } .fsf { font-size: 13px; } }
+</style>

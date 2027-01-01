@@ -1,0 +1,95 @@
+---
+title: "Twenty decisions on the day after the results"
+search: "Practice trading the day after earnings"
+summary: "A share whose company reported last night, without its name. You know how far the options expected it to move. Then you have $10,000 and twenty decisions."
+topic: "Trading"
+blind: 3
+date: "2027-01-01"
+sources:
+  - "The prices: candles of five minutes from Yahoo Finance, for instance for <a href=\"https://finance.yahoo.com/quote/DELL/history/\">Dell</a>, 3 November to 18 December 2026. The simple plans and the coins were computed for this page"
+  - "What the options had expected, and who reported when: the archives <a href=\"https://www.dolthub.com/repositories/post-no-preference/options\">options</a> and <a href=\"https://www.dolthub.com/repositories/post-no-preference/earnings\">earnings</a> by post-no-preference at DoltHub, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>. The expected moves here are made from them and stand under the same licence"
+---
+
+import Day from '../../components/blind/Day.astro';
+import Table from '../../components/Table.astro';
+import d from '../../generated/blind-results-text.json';
+import days from '../../generated/blind-results.json';
+
+{/* All numbers come from python/blind_results.py. */}
+
+export const s = d.story;
+export const p = d.plans;
+export const a = d.pool;
+export const usd = (v, digits = 0) => `${v < 0 ? '−' : ''}$${Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
+export const row = (name, x) => [name, usd(x.made), usd(x.deepest), String(x.trades)];
+
+When a company publishes its results, the exchange is usually closed. By the time it opens, the share already stands somewhere else. What you can trade is the rest of the move.
+
+This is such a day. You aren't told the company. You are told how far the options had expected the share to go, and you see where it opens. The rest is as [on the first day](/luft/courses/trade-a-hidden-real-day/): $10,000 of your own, nothing borrowed, and a decision every twenty minutes.
+
+1. Set your rule as you did then, so that you can compare the days.
+2. Look at the dotted lines. One is the close of the evening before. The others lie as far from it as the options had expected, where they fit on the chart. We have worked out [where that number comes from](/luft/courses/how-to-find-the-expected-move-from-options/).
+3. Measure how far the price wandered in an hour yesterday. Then decide whether today will be as calm.
+
+<Day data={days} title="One share, the day after its results, $10,000" before="The day before" away={200}>Every candle is five minutes. The prices are scaled so that the first one you can trade at is $100, and the day before is moved to the same height. Buying costs one cent a share, and so does selling. You can sell shares you don't have and buy them back later. What the options had expected comes from the [archive of post-no-preference](https://www.dolthub.com/repositories/post-no-preference/options), CC BY-SA 4.0.</Day>
+
+## Put it beside the other two
+
+Take the same three numbers: the result, the largest loss on the way, and the trades over your rule.
+
+Then look at your first stop. If it was gone within minutes, you probably measured the day before and trusted it. The next section says what that costs.
+
+{d.others.days} more mornings of this kind are behind the button, drawn by chance. Each one shows you first what the options had expected.
+
+## What is left after the opening
+
+We took {a.n} shares on the day after their results, in November and December 2026.
+
+- **The larger part comes before you.** The options had expected {a.ahead} percent on average. The shares opened {a.gap} percent away from the evening before. From the opening to the evening they moved another {a.day} percent, up or down.
+- **The direction of the opening doesn't tell you much.** {a.on} shares went on the same way and {a.n - a.on} turned around. A tossed coin does that well or better one time in ten.
+- **Yesterday's stop is too close.** Take a distance that one in four random trades of an hour would have touched the day before. On the day after the results {a.hit} in 100 touched it, and {a.hit_first} in 100 during the first two hours. At twice the distance it was {a.hit_double} in 100.
+
+Twice the distance means half the shares, if your rule stays the same.
+
+The options had guessed well. By the evening the shares stood {a.whole} percent away from the day before on average, and {a.whole_over} of the {a.n} stood further away than expected. That's how it should be, because the number is an average and no limit.
+
+## Which day it was
+
+<div class="hints">
+<details data-bday-answer>
+<summary>The answer, for when you have played</summary>
+
+It was Wednesday, 25 November 2026, and the company was Dell.
+
+The evening before, it [had published](https://investors.delltechnologies.com/news-events/press-releases/detail/1665/dell-technologies-delivers-third-quarter-fiscal-2027-financial-results) a quarter with twice the revenue of a year earlier, and a higher forecast for the year. It also said that its servers and storage [would earn less](https://www.fxleaders.com/news/2026/11/25/dell-stock-price-q3-earnings-ai-server-revenue-forecast/) on every dollar of sales in the next quarter, just under 15 cents after 17, because memory had become expensive. The share first rose that evening. In the morning it opened at {usd(s.open, 2)}, {Math.abs(d.gap)} percent lower.
+
+At four o'clock it stood at {usd(s.close, 2)}. That's {d.whole} percent above the evening before, as if nothing had happened. The options had expected {d.ahead.toFixed(0)} percent.
+
+An [analysis](https://www.investing.com/analysis/1-dell-stocks-19-selloff-exposes-the-margin-risks-behind-record-ai-demand-200692335) of the same day had the share at $272 by midday and called the recovery failed. The best part of it was still to come.
+
+Five simple plans, with a rule of $100 and a stop {Math.round(d.away * 100)} cents away, measured on the day before:
+
+<Table head={['Plan', 'Result', 'Largest loss on the way', 'Trades']} num={[1, 2, 3]} rows={[
+  row('Buys at the first decision', p.buyer),
+  row('Sells at the first decision', p.seller),
+  row('Follows the last twenty minutes', p.follows),
+  row('Goes against the last twenty minutes', p.against),
+  row('Buys with everything, no stop', p.all),
+]} />
+
+Whoever bought at the opening and kept it made {usd(p.buyer.made)} and had risked {usd(-p.seller.made)}. Whoever sold was out within five minutes.
+
+Don't take it for a habit of falling shares. {a.wide} of our {a.n} opened at least 5 percent away from the evening before, and we took the one that ended nearest to it. It's the only one of the {a.wide} that got back there at all that day.
+
+On the {d.others.days} other days the plan that follows the price lost {usd(-d.others.follows.sum)} in all, and the one that goes against it made {usd(d.others.against.sum)}, with {d.others.against.won} good days and {d.others.days - d.others.against.won} bad ones.
+
+</details>
+</div>
+
+## How the page counts
+
+Stops, coins and your rule work [as on the first day](/luft/courses/trade-a-hidden-real-day/).
+
+The expected move is worked out from two pairs of options at the end of the evening before, at prices halfway between bid and ask, and the ordinary days are taken out. So it's the move for the report alone, from one close to the next. It names a distance and never a direction.
+
+We began with {a.n + a.lost.cheap + a.lost.options} reports of much-traded American shares, without the ones whose days we have described elsewhere. We left out {a.lost.cheap} shares under $10, where one cent is a large step, and {a.lost.options} without usable option prices. Companies that report in the same week share a market, so {a.n} mornings are fewer separate cases than they seem.

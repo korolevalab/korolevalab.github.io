@@ -1,0 +1,30 @@
+---
+/** Jumps side by side, from the smallest remainder to the largest: how far the price had gone when the jump was noticed, and where it stood an hour later, both in percent and in the direction of the jump. */
+interface Props { list: [jump: number, hour: number, day: string][]; further: number }
+const { list, further } = Astro.props, LOW = -2, HIGH = 6, Y = (v: number) => (100 * (HIGH - v)) / (HIGH - LOW);
+const clip = (v: number) => Math.max(LOW, Math.min(HIGH, v)), back = list.length - further;
+---
+<div class="hkp" role="img" aria-label={`${list.length} jumps. An hour later ${back} had lost some of the move and ${further} had gone further.`}>
+  <div class="hkp-view">
+    {[-2, 0, 2, 4, 6].map((v) => <span class:list={['hkp-rule', v === 0 && 'hkp-zero']} style={`top:${Y(v)}%`}><em>{v === 0 ? '0' : `${v < 0 ? '−' : '+'}${Math.abs(v)}%`}</em></span>)}
+    <div class="hkp-all">{list.map(([a, b]) => <i data-jump={a} data-hour={b}><u class={b >= a ? 'hkp-on' : 'hkp-back'} style={`top:${Y(clip(Math.max(a, b))).toFixed(2)}%;height:${Math.max(Y(clip(Math.min(a, b))) - Y(clip(Math.max(a, b))), .4).toFixed(2)}%`}></u><s style={`top:${Y(a).toFixed(2)}%`}></s><b class={b >= a ? 'hkp-on' : 'hkp-back'} style={`top:${Y(clip(b)).toFixed(2)}%`}></b></i>)}</div>
+  </div>
+  <div class="hkp-foot" aria-hidden="true" style={`grid-template-columns:${back}fr ${further}fr`}><span><b>{back}</b> came back a little or a lot</span><span><b>{further}</b> went on</span></div>
+</div>
+<style>
+  .hkp { margin-top: 18px; font: 500 15px/1.35 Manrope, sans-serif; font-variant-numeric: tabular-nums; }
+  .hkp-view { position: relative; height: 260px; margin-left: 44px; }
+  .hkp-rule { position: absolute; left: 0; right: 0; height: 0; border-top: 1px solid #eeebf2; }
+  .hkp-zero { border-color: #a8a2b3; }
+  .hkp-rule em { position: absolute; right: 100%; top: 0; transform: translateY(-50%); margin-right: 8px; font-style: normal; font-size: 13.5px; line-height: 1; color: var(--muted); white-space: nowrap; }
+  .hkp-all { position: absolute; inset: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
+  .hkp-all i { position: relative; }
+  .hkp-all u { position: absolute; left: 50%; width: 3px; margin-left: -1.5px; }
+  .hkp-all s { position: absolute; left: 10%; right: 10%; height: 2px; margin-top: -1px; background: var(--ink); }
+  .hkp-all b { position: absolute; left: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; }
+  .hkp-on { background: var(--violet); } .hkp-back { background: #a8a2b3; }
+  .hkp-foot { display: grid; margin: 10px 0 0 44px; color: var(--muted); }
+  .hkp-foot b { color: var(--ink); }
+  .hkp-foot span + span { padding-left: 10px; border-left: 1px solid var(--line); }
+  @media (max-width: 600px) { .hkp { font-size: 14px; } .hkp-view { height: 220px; } .hkp-all b { width: 6px; height: 6px; margin: -3px 0 0 -3px; } .hkp-all u { width: 2px; margin-left: -1px; } }
+</style>

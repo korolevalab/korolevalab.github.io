@@ -1,0 +1,157 @@
+---
+/** The instrument of the post on breaking news: the same headline on two days, minute by minute and without their names, and one rule that is tried on both and on all jumps. Its first state comes from the server. The numbers are checked against python/headline.py. */
+import data from '../../generated/headline-tapes.json';
+import { ld } from '../../lib/site';
+import { direction, shapes, signed, since, Y, type Data } from './trade';
+const d = data as unknown as Data, WAIT = 3, SPAN = 10;
+---
+<figure class="htp" data-htp>
+  <div class="htp-in">
+    <p class="htp-title">Two days, one headline. Which is the false one?</p>
+    <p class="htp-sub">Bitcoin in percent, from the last minute before the price moved</p>
+    <div class="htp-two">
+      {d.tapes.map((t, i) => { const s = shapes(t, WAIT, SPAN), v = since(t, t[WAIT][3]); return (
+        <section data-tape={i}>
+          <h3 data-name>Day {'AB'[i]}</h3>
+          <div class="htp-view">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              {[-2, 0, 2, 4, 6].map((y) => <path class:list={['htp-rule', y === 0 && 'htp-zero']} d={`M0 ${Y(y).toFixed(2)}H100`} />)}
+              <path class="htp-band" data-band d={s.band} /><path class="htp-line" data-line d={s.line} /><path class="htp-stop" data-stop d="" />
+            </svg>
+            {[0, 2, 4, 6].map((y) => <em class="htp-y" style={`top:${Y(y).toFixed(2)}%`}>{y ? `+${y}%` : '0'}</em>)}
+            <i class="htp-dot" data-in hidden></i><i class="htp-dot htp-out" data-out hidden></i>
+          </div>
+          <div class="htp-x" aria-hidden="true"><span data-x0>0</span><span data-x1>5</span><span data-x2>10 min</span></div>
+          <p class="htp-say" data-say aria-live="polite"><b>{signed(v)}</b> after {WAIT} minutes. Going along means {direction(t, WAIT) > 0 ? 'buying' : 'selling'}.</p>
+        </section>
+      ); })}
+    </div>
+    <div class="htp-set">
+      <div role="group" aria-label="Minutes you wait"><span>You wait</span><div class="htp-four">{d.waits.map((n) => <button type="button" data-wait={n} aria-pressed={n === WAIT ? 'true' : 'false'}>{n} min</button>)}</div></div>
+      <div role="group" aria-label="Which day is the false one"><span>The false one is</span><div class="htp-three"><button type="button" data-guess="0" aria-pressed="false">Day A</button><button type="button" data-guess="1" aria-pressed="false">Day B</button><button type="button" data-guess="2" aria-pressed="false">Can't tell</button></div></div>
+      <div role="group" aria-label="What you do"><span>You</span><div class="htp-three"><button type="button" data-what="along" aria-pressed="true">Go along</button><button type="button" data-what="against" aria-pressed="false">Go against</button><button type="button" data-what="nothing" aria-pressed="false">Sit still</button></div></div>
+      <label><span>Your stop is <b data-stopsay>1.00%</b> away</span><input type="range" min="0.5" max="3" step="0.25" value="1" data-slide aria-valuetext="1 percent" /></label>
+    </div>
+    <button type="button" class="htp-go" data-go aria-expanded="false">Show the hour after</button>
+    <div class="htp-more" data-more hidden>
+      <p class="htp-note" data-guesses></p>
+      <p class="htp-head">The same rule on all {d.n[0]} jumps of 2025 and 2026</p>
+      <p class="htp-sub">You wait from the minute in which the jump had reached 2 percent</p>
+      <div class="htp-bars" aria-hidden="true"><div data-bars></div><em data-top></em><em data-low>−$100</em></div>
+      <p class="htp-say" data-count aria-live="polite"></p>
+    </div>
+    <p class="htp-note">A hit stop costs $100, fees included. If it isn't hit, you are out after an hour.</p>
+    <noscript><p class="htp-note">The buttons need JavaScript. What you see are the first three minutes of both days.</p></noscript>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<script is:inline type="application/json" data-htp-data set:html={ld(data)} />
+
+<script>
+  import { HIGH, LOW, X, Y, cash, direction, price, shapes, signed, since, trade, type Data, type What } from './trade';
+  const box = document.querySelector<HTMLElement>('[data-htp]')!, d = JSON.parse(document.querySelector('[data-htp-data]')!.textContent!) as Data;
+  const at = <T extends Element = HTMLElement>(q: string, from: Element = box) => from.querySelector<T>(q)!, every = (q: string) => [...box.querySelectorAll<HTMLElement>(q)];
+  const NAMES = ['9 April 2025, true', '7 April 2025, false'], FALSE = 1, guesses: Record<number, number> = {};
+  const s = { wait: 3, what: 'along' as What, stop: 1, open: false };
+  const say = (e: Element, html: string) => { if (e.innerHTML !== html) e.innerHTML = html; };
+
+  function tape(i: number) {
+    const t = d.tapes[i], part = at(`[data-tape="${i}"]`), up = direction(t, s.wait), side = s.what === 'along' ? up : -up, trades = s.what !== 'nothing';
+    const span = s.open ? 70 : 10, last = s.open ? 70 : s.wait, { line, band } = shapes(t, last, span), r = trade(t, s.wait, side, s.stop);
+    at('[data-line]', part).setAttribute('d', line); at('[data-band]', part).setAttribute('d', band);
+    say(at('[data-name]', part), s.open ? NAMES[i] : `Day ${'AB'[i]}`);
+    say(at('[data-x1]', part), s.open ? '35' : '5'); say(at('[data-x2]', part), s.open ? '70 min' : '10 min');
+    const a = at('[data-in]', part), z = at('[data-out]', part), show = s.open && trades, level = since(t, r.level), place = (e: HTMLElement, k: number, v: number) => { e.style.cssText = `left:${X(k, span).toFixed(2)}%;top:${Y(v).toFixed(2)}%`; };
+    a.hidden = z.hidden = !show;
+    place(a, s.wait, since(t, r.entry)); place(z, r.stopped ? r.at : r.at - 1, since(t, r.out)); z.classList.toggle('htp-hit', r.stopped);
+    at('[data-stop]', part).setAttribute('d', show && level > LOW && level < HIGH ? `M${X(s.wait, span).toFixed(2)} ${Y(level).toFixed(2)}H${X(r.stopped ? Math.max(r.at, s.wait + 1) : r.at - 1, span).toFixed(2)}` : '');
+    const now = signed(since(t, t[s.wait][3])), minutes = `${s.wait} minute${s.wait === 1 ? '' : 's'}`, did = side > 0 ? 'Bought' : 'Sold';
+    say(at('[data-say]', part), !s.open
+      ? `<b>${now}</b> after ${minutes}. ${trades ? `Going ${s.what} means ${side > 0 ? 'buying' : 'selling'}.` : 'You only watch.'}`
+      : !trades ? '<b>$0</b> You only watched.'
+      : r.stopped ? `<b>${cash(r.money)}</b> ${did} at ${price(r.entry)}, stopped ${r.minutes < 1 ? 'within a minute' : `after ${r.minutes} minute${r.minutes === 1 ? '' : 's'}`}.`
+      : `<b>${cash(r.money)}</b> ${did} at ${price(r.entry)}, out after an hour at ${price(r.out)}.`);
+  }
+  function jumps() {
+    const bars = at('[data-bars]'), n = d.waits.indexOf(s.wait), k = d.stops.indexOf(s.stop), side = s.what === 'along' ? 0 : 1;
+    if (s.what === 'nothing') { bars.innerHTML = ''; say(at('[data-top]'), ''); say(at('[data-count]'), `<b>$0</b> each time, ${d.n[0]} times.`); return; }
+    const all = [...d.jumps[n][side][k]].sort((x, y) => y - x), top = Math.max(...all), full = top + 100, won = all.filter((v) => v > 0).length, [oldWon, oldMean] = d.older[n][side][k];
+    bars.innerHTML = all.map((v) => `<i class="${v > 0 ? 'htp-plus' : 'htp-minus'}" style="top:${((100 * (top - Math.max(v, 0))) / full).toFixed(2)}%;height:${Math.max((100 * Math.abs(v)) / full, 0.8).toFixed(2)}%"></i>`).join('');
+    say(at('[data-top]'), cash(top));
+    say(at('[data-count]'), `<b>${won} of ${d.n[0]}</b> made money. On average ${cash(d.means[n][side][k])} for $100 at risk. In the two years before it was ${oldWon} of ${d.n[1]}, and ${cash(oldMean)}.`);
+  }
+  function show() {
+    for (const [name, now] of [['wait', s.wait], ['what', s.what], ['guess', guesses[s.wait] ?? '']] as const) for (const b of every(`[data-${name}]`)) b.setAttribute('aria-pressed', String(b.dataset[name] === String(now)));
+    const slide = at<HTMLInputElement>('[data-slide]'); slide.value = String(s.stop); slide.setAttribute('aria-valuetext', `${s.stop} percent`); say(at('[data-stopsay]'), `${s.stop.toFixed(2)}%`);
+    tape(0); tape(1); jumps();
+    at('[data-more]').hidden = !s.open;
+    const go = at('[data-go]'); say(go, s.open ? 'Cover the hour again' : 'Show the hour after'); go.setAttribute('aria-expanded', String(s.open));
+    const made = Object.entries(guesses);
+    say(at('[data-guesses]'), made.length ? `You said: ${made.map(([n, g]) => `${g === 2 ? "can't tell" : `day ${'AB'[g]}`} after ${n} min`).join(', ')}. It was day ${'AB'[FALSE]}.` : `Day ${'AB'[FALSE]} was the false one.`);
+  }
+  for (const b of every('[data-wait]')) b.addEventListener('click', () => { s.wait = Number(b.dataset.wait); show(); });
+  for (const b of every('[data-what]')) b.addEventListener('click', () => { s.what = b.dataset.what as What; show(); });
+  for (const b of every('[data-guess]')) b.addEventListener('click', () => { guesses[s.wait] = Number(b.dataset.guess); show(); });
+  at<HTMLInputElement>('[data-slide]').addEventListener('input', (e) => { s.stop = Number((e.target as HTMLInputElement).value); show(); });
+  at('[data-go]').addEventListener('click', () => { s.open = !s.open; show(); });
+  show();
+</script>
+
+<style is:global>
+  .htp { margin: 2em 0; }
+  .htp-in { border: 1px solid var(--line); border-radius: 10px; padding: 24px 24px 18px; font: 500 15px/1.45 Manrope, sans-serif; }
+  .htp p { margin: 0; }
+  .htp .htp-title { font: 600 19px/1.35 Manrope, sans-serif; letter-spacing: -.015em; color: var(--ink); }
+  .htp .htp-sub { margin-top: 2px; color: var(--muted); }
+  .htp-two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 28px; margin-top: 18px; }
+  .htp-two h3 { margin: 0 0 8px; font: 700 15px/1.3 Manrope, sans-serif; letter-spacing: 0; color: var(--ink); }
+  .htp-view { position: relative; height: 210px; margin-left: 38px; }
+  .htp .htp-two .htp-view svg { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
+  .htp-view path { fill: none; vector-effect: non-scaling-stroke; }
+  .htp-rule { stroke: #eeebf2; stroke-width: 1; }
+  .htp-zero { stroke: #a8a2b3; }
+  .htp-view .htp-band { fill: var(--lilac); opacity: .55; }
+  .htp-line { stroke: var(--violet); stroke-width: 2.25; stroke-linejoin: round; }
+  .htp-stop { stroke: var(--stop); stroke-width: 2; stroke-dasharray: 5 4; }
+  .htp-y { position: absolute; right: 100%; transform: translateY(-50%); margin-right: 8px; font-style: normal; font-size: 13.5px; line-height: 1; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .htp-dot { position: absolute; box-sizing: border-box; width: 12px; height: 12px; margin: -6px 0 0 -6px; border: 2px solid #fff; border-radius: 50%; background: var(--ink); }
+  .htp-dot[hidden] { display: none; }
+  .htp-out { background: var(--violet); }
+  .htp-hit { background: var(--stop); }
+  .htp-x { display: flex; justify-content: space-between; margin: 6px 0 0 38px; font-size: 13.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .htp .htp-say { min-height: 44px; margin-top: 10px; color: var(--text); font-variant-numeric: tabular-nums; }
+  .htp-say b { color: var(--ink); font-weight: 700; }
+  .htp-set { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 28px; margin-top: 12px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .htp-set span { display: block; margin-bottom: 6px; }
+  .htp-set span b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .htp-four, .htp-three { display: grid; gap: 6px; grid-template-columns: repeat(4, 1fr); }
+  .htp-three { grid-template-columns: repeat(3, 1fr); }
+  .htp button { min-height: 44px; padding: 8px 6px; border: 1px solid #b8b3c1; border-radius: 8px; background: #fff; color: var(--text); font: inherit; line-height: 1.2; cursor: pointer; }
+  .htp button:hover { border-color: var(--violet); }
+  .htp button[aria-pressed='true'] { border-color: var(--violet); background: var(--pale); color: var(--violet-dark); font-weight: 700; }
+  .htp .htp-go { width: 100%; margin-top: 18px; border-color: var(--violet); background: var(--violet); color: #fff; font-weight: 700; }
+  .htp .htp-go:hover { background: var(--violet-dark); }
+  .htp input[type='range'] { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 0; background: transparent; cursor: ew-resize; }
+  .htp input[type='range']::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--lilac); }
+  .htp input[type='range']::-moz-range-track { height: 4px; border-radius: 2px; background: var(--lilac); }
+  .htp input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; box-sizing: border-box; width: 24px; height: 24px; margin-top: -10px; border: 3px solid #fff; border-radius: 50%; background: var(--violet); box-shadow: 0 0 0 1px var(--violet); }
+  .htp input[type='range']::-moz-range-thumb { box-sizing: border-box; width: 24px; height: 24px; border: 3px solid #fff; border-radius: 50%; background: var(--violet); box-shadow: 0 0 0 1px var(--violet); }
+  .htp input[type='range']:focus-visible { outline-offset: -4px; }
+  .htp-more { margin-top: 18px; }
+  .htp-more[hidden] { display: none; }
+  .htp .htp-head { margin-top: 14px; font-weight: 700; color: var(--ink); }
+  .htp-bars { position: relative; height: 120px; margin-top: 10px; padding-left: 52px; }
+  .htp-bars div { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; height: 100%; }
+  .htp-bars i { position: relative; margin: 0 12%; }
+  .htp-plus { background: var(--violet); }
+  .htp-minus { background: #d9a3ae; }
+  .htp-bars em { position: absolute; left: 0; font-style: normal; font-size: 13.5px; line-height: 1; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .htp-bars [data-top] { top: 0; } .htp-bars [data-low] { bottom: 0; }
+  .htp .htp-note { margin-top: 10px; font-size: 14px; color: var(--muted); }
+  @media (max-width: 600px) {
+    .htp-in { padding: 18px 14px 14px; }
+    .htp-two, .htp-set { grid-template-columns: 1fr; }
+    .htp-view { height: 168px; }
+    .htp .htp-say { min-height: 22px; }
+  }
+</style>

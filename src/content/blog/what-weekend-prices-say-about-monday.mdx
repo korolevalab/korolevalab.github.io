@@ -1,0 +1,227 @@
+---
+title: "What Saturday knows about Monday"
+search: "Weekend prices and the Monday gap"
+summary: "Oil, gold and shares now trade on weekends, in a market of their own. Compare its Sunday price with the opening of the week and see what it was worth."
+topic: "Trading"
+date: "2027-01-01"
+sources:
+  - "Prices on weekends: one-minute candles, index prices and funding of the contracts that follow oil (CLUSDT), gold (XAUUSDT) and the S&P 500 (SPYUSDT), from <a href=\"https://data.binance.vision/\">Binance's archive</a>, April to December 2026"
+  - "The futures: Yahoo Finance, CL=F, GC=F and ES=F"
+  - "The first weekends in March 2026: <a href=\"https://castlelabs.io/research/hyperliquid-oil-perps-vs-cme-wti-futures\">Castle Labs</a>, 1 April 2026, corrected on 22 December, and <a href=\"https://arrakis.finance/blog/hip3-oil-markets\">Arrakis</a>, 12 March 2026"
+  - "Rules of the contracts: <a href=\"https://docs.trade.xyz/consolidated-resources/changelog/archive/protocol/2026-03-13-discovery-bounds-v1/\">Discovery Bounds v1</a> of trade.xyz and <a href=\"https://www.binance.com/en/support/announcement/detail/d29b59c26a914c71b95e864369a6bfb0\">Binance's notice</a> of 5 May 2026 on the index at weekends"
+  - "Stops: CME, <a href=\"https://cmegroupclientsite.atlassian.net/wiki/spaces/EPICSANDBOX/pages/457087412/Order+Types+for+Futures+and+Options\">Order Types for Futures and Options</a>"
+  - "The regulator's questions: CFTC, <a href=\"https://www.cftc.gov/media/14306/OrderProceedingStayingSelfCertification070926/download\">order of 9 July 2026</a>"
+---
+
+import Anchor from '../../components/weekend/Anchor.astro';
+import Follow from '../../components/weekend/Follow.astro';
+import Learns from '../../components/weekend/Learns.astro';
+import Lid from '../../components/weekend/Lid.astro';
+import Opening from '../../components/weekend/Opening.astro';
+import Figure from '../../components/Figure.astro';
+import Shot from '../../components/place/Shot.astro';
+import Table from '../../components/Table.astro';
+import d from '../../generated/weekend.json';
+
+{/* All numbers come from python/weekend.py. */}
+
+export const oil = d.markets.oil;
+export const gold = d.markets.gold;
+export const sp = d.markets.shares;
+export const a = d.august;
+export const m = d.march;
+export const on = Object.fromEntries(d.table.map((x) => [x.sunday, x]));
+export const f2 = (v) => v.toFixed(2);
+export const f1 = (v) => v.toFixed(1);
+export const usd = (v) => `$${v.toFixed(2)}`;
+export const whole = (v) => `$${Math.round(v).toLocaleString('en-US')}`;
+export const signed = (v) => `${v < 0 ? '−' : '+'}${Math.abs(v).toFixed(2)}`;
+export const stop = 0.99 * a.last;
+export const six = (k, say) => f2(d.mirror.rows.reduce((s, r) => s + Math.abs(r[k] - say(r)), 0) / 6);
+
+On Friday 27 February 2026 a barrel of American oil last changed hands at [{usd(m[0].last)}](https://castlelabs.io/research/hyperliquid-oil-perps-vs-cme-wti-futures). That night, at a quarter past one in New York, the strikes on Iran began. The market was closed until Sunday evening.
+
+Some people traded all the same. At Hyperliquid, a crypto exchange that never closes, there is a contract that follows oil. It went up to {usd(m[0].stood)} and stayed there [for forty hours](https://arrakis.finance/blog/hip3-oil-markets), to the cent. Just below stood bids for $3.6 million, just above offers for $7,000.
+
+The contract had hit a ceiling. Until mid-March its price could move only [so far from Friday's](https://docs.trade.xyz/consolidated-resources/changelog/archive/protocol/2026-03-13-discovery-bounds-v1/): one divided by the highest leverage on offer. That was 20, so 5 percent.
+
+On Sunday at 18:00 the real market opened at {usd(m[0].first)}. Ten minutes later oil was at {usd(m[0].ten)}. And a week later it all happened again.
+
+<Figure title="Twice the weekend price stopped 5 percent above Friday's" sub="Oil against Friday's last price, March 2026, New York time"><Lid slot="chart" rows={m} max={21} lid={5} />Sources: Castle Labs, Arrakis and Yahoo Finance. The dashed line is the ceiling. The reports disagree on how long the price stood there on the second weekend.</Figure>
+
+So what do weekend prices say about Monday? These two said "at least 5 percent". On a screen it read like "5 percent".
+
+The ceilings are wider now, and there are enough weekends to count. Put shortly, a price from late on Sunday can be worth a lot, and one from Saturday hardly anything. It depends on the market and on how much is going on. Your stop does nothing until the opening, and is then filled, if at all, wherever the market happens to be. How late is late, and how much is a lot, you'll measure yourself.
+
+## A contract without anything to follow
+
+Such a contract is called a perpetual. It has no last day, and nobody ever delivers oil. Two things tie it to the real one.
+
+**The index** is the exchange's own reading of the price outside. **Funding** is a payment every few hours. If the contract stands above its index, whoever bet on a rise pays whoever bet on a fall, and the other way round.
+
+On a weekend there is no price outside. The exchange can leave the index at Friday's price, or make one from the contract's own orders. Both are done, and the screen doesn't say which.
+
+The American regulator, the CFTC, has its own questions.
+
+<Shot name="order" from="weekend" alt="A paragraph of a typed order. Two lines are marked: whether prices formed during overnight, weekend, and holiday periods are sufficiently liquid and reliable to resist manipulation. The text goes on to ask how weekend prices affect margin, liquidation and leveraged participants.">From the <a href="https://www.cftc.gov/media/14306/OrderProceedingStayingSelfCertification070926/download">order of 9 July 2026</a>, page 4, marks by us. Public domain.</Shot>
+
+With it the CFTC stopped a small oil future that was to trade around the clock at CME, the home of American oil futures. In October CME [withdrew it](https://liquidityfinder.com/news/cme-group-suspends-247-oil-contract-after-industry-raises-risk-concerns-2). Its one-ounce gold future has been open on weekends [since July](https://www.financemagnates.com/institutional-forex/cmes-247-gold-futures-draw-60-million-in-debut-weekend-while-crude-oil-stays-blocked/).
+
+## What a stop does until Sunday evening
+
+A [stop](/luft/courses/where-to-put-a-stop-loss/) in a future waits for a price. Between Friday at 17:00 and Sunday at 18:00 there is none, so it waits. If the first price is already beyond it, it goes off at once.
+
+What you get then depends on its kind. A plain stop takes whatever is there. CME's own version, the [stop with protection](https://cmegroupclientsite.atlassian.net/wiki/spaces/EPICSANDBOX/pages/457087412/Order+Types+for+Futures+and+Options), may only be filled within a fixed distance from your price. What is left over waits at that limit. After a big jump you can still be in the trade, with a stop that has already gone off. CME's text doesn't mention Sunday evening, so ask your broker which kind it sends.
+
+## What you have
+
+<Opening>Weekend prices: contracts that follow oil, gold and the S&P 500, from <a href="https://data.binance.vision/">Binance's archive</a>. {oil.evening.weekends} weekends from 5 April to 27 December 2026, {sp.evening.weekends} for the S&P. Its opening: future ES, Yahoo Finance.</Opening>
+
+How the weekends are counted:
+
+- **Friday's price** is the last one before the real market closed, mostly at 17:00. Before or after five holidays it closed earlier, and we start there. So the line doesn't always begin at zero.
+- **The weekend price** is the contract against itself on Friday.
+- **The opening** is the index one minute after 18:00 on Sunday, against the index on Friday. For the S&P 500 it's the real future at 18:10, for a reason that comes later.
+- **Left out** are only four weekends of the S&P. Its contract began a week later, and for three Sundays Yahoo has no prices.
+
+[One micro contract of oil](/luft/courses/what-one-futures-contract-moves/) is 100 barrels, so a dollar in the price is $100 in your account.
+
+## Your assignment
+
+Allow two hours.
+
+1. Play ten weekends of oil. Open five of them at Saturday noon and five at Sunday 17:55. Guess first.
+2. For each, note the weekend price, the opening and the dollars traded. If the opening is more than 1 percent from Friday, divide the weekend price by it. That's the share of the jump that was already there.
+3. Play ten weekends of gold or of the S&P 500, all opened at 17:55.
+4. Who was nearest on average: you, the weekend price or Friday's? How easily could a coin have done that?
+5. Take your worst oil weekend. You hold one micro contract from $80, on the wrong side, with a stop 1 percent away. What was the stop meant to cost, and what does it cost at the opening?
+6. Suppose such a weekend may cost you $300. How many contracts can you keep?
+7. Write down what you'd ask about a weekend price before you believe it. Try your questions on the price of {usd(m[0].stood)}.
+8. Next Sunday at 17:45 New York time, note the weekend price of oil and your own guess. Compare at 18:01 and 18:10. Looking needs no account.
+
+<div class="hints">
+<details><summary>First hint, on the share</summary><p>Why leave out the small jumps? Divide 0.20 by 0.02 and see what you get.</p></details>
+<details><summary>Second hint, on luck</summary><p>Throw a coin ten times. Eight heads or more come up about once in 18 tries, seven or more once in six.</p></details>
+<details><summary>Third hint, on the stop</summary><p>Barrels × price × jump. At the opening your stop's own price doesn't appear in the sum.</p></details>
+</div>
+
+<div class="halt"><b>Stop here and write your page</b><p>Below are all {oil.evening.weekends} weekends, the ones that went wrong and what the worst one cost.</p></div>
+
+## It learns on Sunday
+
+<Figure title="At Saturday noon the weekend price of oil was hardly better than Friday's" sub="Average distance from the opening in percentage points, 39 weekends of 2026"><Learns slot="chart" hours={d.hours} friday={oil.evening.friday} max={2.2} />Source: <a href="https://data.binance.vision/">Binance's archive</a>. New York time.</Figure>
+
+Friday's price missed the opening by {f2(oil.evening.friday)} percentage points on average. At Saturday noon the weekend price missed it by {f2(oil.saturday.price)}, on Sunday at noon by {f2(oil.noon.price)}, and at 16:55 by {f2(oil.before.price)}. The last hour added nothing.
+
+On {d.share.gaps} weekends oil opened at least 2 percent away from Friday. At Saturday noon typically {Math.round(d.share.saturday)} percent of the jump was there, at Sunday noon {Math.round(d.share.noon)}, at 16:55 {Math.round(d.share.before)}, and an hour later practically all of it.
+
+<Figure title="When the weekend price had gone far, the opening went the same way" sub="39 weekends in oil. On the dashed line the weekend price was exactly right"><Follow slot="chart" dots={d.dots} reach={10} names={{ '2026-08-02': ['2 August', 'right'], '2026-06-14': ['14 June', 'above'], '2026-06-21': ['21 June', 'right'], '2026-11-08': ['8 November', 'below'] }} />Source: <a href="https://data.binance.vision/">Binance's archive</a>.</Figure>
+
+On {d.loud.weekends} Sundays it stood at least 2 percent from Friday. The opening took the same side all {d.loud.side} times, and the miss was {f2(d.loud.price)} points instead of {f2(d.loud.friday)}. On {d.quiet.weekends} Sundays it had moved less than 1 percent. There it missed by {f2(d.quiet.price)} instead of {f2(d.quiet.friday)}, and the difference is about 20 cents a barrel.
+
+Is that luck? The weekend price was nearer on {oil.evening.nearer} of {oil.evening.weekends} weekends. A coin does that once in {(100 * Math.round(oil.evening.coin / 100)).toLocaleString('en-US')} tries. We also gave each weekend's gain or loss a sign by coin, 20,000 times, and never got as much.
+
+Ten minutes after the opening the misses are {f2(oil.ten.price)} and {f2(oil.ten.friday)}. Against the real future at Yahoo, which has {d.yahoo.weekends} of the Sundays, they are {f2(d.yahoo.price)} and {f2(d.yahoo.friday)}.
+
+The choice of year matters more. All {d.share.gaps} big jumps fall between April and August, and the five largest are all about Iran. Since September oil hasn't opened 2 percent away from Friday once. We know how good the weekend price was in one war.
+
+## Did people move it?
+
+This was our strongest doubt. A contract that's tied to something might simply be standing beside it.
+
+<Figure title="In April the index stood still, in August it went along with the contract" sub="Oil against Friday's index price, two weekends of 2026, New York time"><Anchor slot="chart" parts={d.two} names={['11 and 12 April', '1 and 2 August']} low={-9} high={9} ticks={[-8, -4, 0, 4, 8]} where={[[[40, 4.6], [60, -1.3]], [[30, 2.2], [26, -2.2]]]} />Source: <a href="https://data.binance.vision/">Binance's archive</a>.</Figure>
+
+Until early May Binance left the index of oil at Friday's price. On five weekends it didn't move before Sunday at 17:00, while the contract went up to 6.7 percent away from it. Since [8 May](https://www.binance.com/en/support/announcement/detail/d29b59c26a914c71b95e864369a6bfb0) it's an average of the contract's own orders on weekends, and changes every minute. Either way nothing outside was holding the price. Orders moved it, on 1 and 2 August {(on['2026-08-02'].trades / 1e6).toFixed(2)} million trades worth {whole(on['2026-08-02'].traded)} million.
+
+A typical weekend brings {whole(d.typical.oil.weekend)} million in oil, a third of one weekday. We had expected thin weekends to be the bad ones. But the thinner half missed by {f2(d.thin.price)} and the busier half by {f2(d.busy.price)}, because little is traded when little happens.
+
+## Three weekends that went wrong
+
+**14 June.** At 16:55 the weekend price was {f2(Math.abs(on['2026-06-14'].before))} percent down. Half an hour before the opening the president [announced a deal](https://fortune.com/2026/06/14/stock-market-today-dow-futures-us-iran-war-deal-hormuz-oil-prices-naval-blockade/) with Iran. At 17:55 it was {f2(Math.abs(on['2026-06-14'].evening))} down, and the market opened {f2(Math.abs(on['2026-06-14'].open))} lower.
+
+**21 June.** {f2(on['2026-06-21'].evening)} percent up, and the opening only {f2(on['2026-06-21'].open)}.
+
+**8 November.** {f2(on['2026-11-08'].evening)} up, and the opening {f2(Math.abs(on['2026-11-08'].open))} down.
+
+Our first count wrongly had 2 August on this list: {f1(Math.abs(on['2026-08-02'].evening))} percent down, before an opening that was only 5.5 lower. Yahoo's last candle on most Fridays ends with the official price of 14:30, here {usd(a.candle)}. The last trades were near {usd(a.last)}. Against those the first trade, {usd(a.first)}, was {f1(100 * (1 - a.first / a.last))} percent down and the price a minute later {f1(Math.abs(on['2026-08-02'].open))}.
+
+One of the March reports has [corrected itself](https://castlelabs.io/research/hyperliquid-oil-perps-vs-cme-wti-futures) as well: on its third weekend a price for May stood beside a future for April.
+
+## In gold and shares Friday's price does nearly as well
+
+<Table head={['Sunday 17:55', "Friday's price missed by", 'Weekend price missed by', 'Nearer', 'A coin does it once in']} num={[1, 2, 3, 4]} rows={[['Oil', oil], ['Gold', gold], ['S&P 500', sp]].map(([n, x]) => [n, f2(x.evening.friday), f2(x.evening.price), `${x.evening.nearer} of ${x.evening.weekends}`, `${(x.evening.coin > 1000 ? 100 * Math.round(x.evening.coin / 100) : Math.round(x.evening.coin)).toLocaleString('en-US')} tries`])} />
+
+Gold got the side right on {gold.evening.side} weekends of {gold.evening.weekends}. Binance's researchers had counted 89 percent in the spring, [one report says](https://news.bitcoin.com/weekend-crypto-perps-are-signal-not-noise-binance-research-finds/). Both markets jump little, and a better guess at 0.3 percent doesn't pay for much. In the S&P the price at Saturday noon was worse than Friday's, by {f2(sp.saturday.price)} against {f2(sp.saturday.friday)}.
+
+## What the stop cost
+
+On {d.stops.beyond} of {oil.evening.weekends} weekends oil opened more than 1 percent from Friday, {d.stops.up} times above and {d.stops.down} times below. The average of those jumps is {f1(d.stops.average)} percent, so a stop 1 percent away lost about three times the plan.
+
+The worst was 2 August. You hold one micro contract from {usd(a.last)}, with a stop at {usd(stop)}.
+
+<Table head={['Way out', 'Price', 'Loss']} num={[1, 2]} rows={[
+  ['As planned', usd(stop), whole(100 * (a.last - stop))],
+  ['At the first trade', usd(a.first), whole(100 * (a.last - a.first))],
+  ['A minute later', usd(a.minute), whole(100 * (a.last - a.minute))],
+  ['Protected stop, not filled, at the low of the week', usd(a.week_low), whole(100 * (a.last - a.week_low))],
+]} />
+
+For the last line we assumed a protection of half a dollar, half of the range CME [gave its small oil contract](https://www.cftc.gov/filings/ptc/ptc0708269259.pdf). The order would have waited at {usd(stop - 0.5)}, and the highest price of that week was {usd(a.week_high)}.
+
+If such a weekend may cost $300, the answer is no contract at all.
+
+You could sell the weekend contract against your future. Then you have new risks. The margin lies at another exchange, where Monday's gain on the future can't help you on Sunday. There may be a ceiling. And funding adds up: over 18 and 19 April it came to {f2(d.funding.oil['2026-04-19'])} percent, paid by the buyers. Since May it has never been more than {f2(d.funding_since)} in either direction.
+
+## The page we would hand in
+
+<Table head={['We ask', '$70.65 on Saturday, 28 February', `${f1(Math.abs(on['2026-08-02'].evening))} percent down on Sunday, 2 August`]} rows={[
+  ['Is there a limit, and are we at it?', 'Yes, 5 percent, and yes', 'Yes, <a href="https://www.binance.com/en/support/faq/360033525071">3 percent</a> from the index, and no'],
+  ['What is the index made of?', "Friday's price", "The contract's own orders"],
+  ['Is it the same month as our future?', 'Yes, April', 'Yes, it matched on Friday'],
+  ['How much was traded?', '$25 to 31 million, all weekend', `${whole(on['2026-08-02'].traded)} million`],
+  ['What time is it?', 'Far too early', '17:55'],
+  ['So it says', 'At least 5 percent up', 'About 7 down, give or take one or two'],
+]} />
+
+> **Price.** We don't look before Sunday at 17:00. If oil is then more than 2 percent from Friday, we expect the opening near there, give or take a point, and sometimes two and a half. If it's less than 1, we act as if nobody had told us.
+>
+> **Stop.** It counts as absent until Sunday at 18:00. On the worst weekend a micro contract had lost {whole(100 * (a.last - a.minute))} by the time it woke.
+>
+> **What we don't know.** Whether any of this holds in a year without a war, and at other exchanges.
+
+## Mark your page
+
+This scale is ours, there is no official one. It has 100 points.
+
+<Table head={['Points', 'For what']} rows={[
+  ['15', 'Twenty guesses, each written down before the opening'],
+  ['15', 'The shares of the jump, small jumps left out, Saturday and Sunday apart'],
+  ['15', 'A second market, and the difference in one sentence'],
+  ['15', 'A verdict on luck with a number in it'],
+  ['20', 'The worst weekend in dollars, as planned and as it came, and the number of contracts'],
+  ['15', 'Your questions, with the ceiling, the index and the hour among them'],
+  ['5', 'Next Sunday, done or with a date'],
+]} />
+
+## A second assignment, twenty minutes
+
+Somebody shows you a proof that the weekend price knows the S&P 500. It missed the opening by {f2(d.mirror.own.price)} points, Friday's price by {f2(d.mirror.own.friday)}, and it was nearer on {d.mirror.own.nearer} of {d.mirror.own.weekends} weekends. For the opening they took the index that the same exchange shows at 18:01. Here are the first six of the second half-year.
+
+<Table head={['Sunday', 'Weekend price, 17:55', "Exchange's index, 18:01", 'Real future, 18:10']} num={[1, 2, 3]} rows={d.mirror.rows.map((r) => [new Date(`${r.sunday}T12:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' }), signed(r.evening), signed(r.first), signed(r.future)])} />
+
+1. Work out the average miss of the weekend price and of Friday's, first against the index, then against the future.
+2. What is the index made of at 18:01? The fund behind this contract trades again from Sunday at 20:00.
+3. Which sentence would you let them publish?
+
+<div class="hints">
+<details>
+<summary>Our answer</summary>
+
+Against the index the weekend price misses by 0.045 and Friday's by {six('first', () => 0)}. Against the future it's {six('future', (r) => r.evening)} and {six('future', () => 0)}.
+
+At 18:01 the index is still made from the contract's own orders, so the weekend price is compared with itself six minutes later. At 20:00 it wakes up and trembles about fifty times as much, because now it reads a real price.
+
+Over all {d.mirror.future.weekends} weekends the honest numbers are {f2(d.mirror.future.price)} against {f2(d.mirror.future.friday)}, nearer {d.mirror.future.nearer} times. With the index at 20:05 they are {f2(d.mirror.eight.price)} against {f2(d.mirror.eight.friday)}, nearer {d.mirror.eight.nearer} times. We'd let them say that on Sunday evening it may know a little. The index of oil and gold reads the futures from 18:00, so the trap isn't there.
+
+</details>
+</div>

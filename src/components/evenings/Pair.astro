@@ -1,0 +1,30 @@
+---
+/** Two evenings at the same price: the twenty days before each, the distance that follows from them, and the day after. Both drawings have the same scale. */
+import { draw } from './bars';
+import type { Day } from './sums';
+interface Evening { date: string; close: number; rule: number; went: number; bars: number[][] }
+interface Props { evenings: Evening[] }
+const { evenings } = Astro.props, whole = (v: number) => Math.round(100 * v);
+const sets = evenings.map((e) => ({ ...e, days: e.bars.map(([u, d]) => [whole(u), whole(d)] as Day) })), top = 1.08 * Math.max(...sets.flatMap((e) => e.days.flat().map(Math.abs)));
+const name = (x: string) => new Date(`${x}T12:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+---
+<div class="evp">{sets.map((e) => <div>
+  <p><b>{name(e.date)}</b> ${e.close.toFixed(2)}</p>
+  <div role="img" aria-label={`The twenty days up to ${name(e.date)} and the day after. The rule said ${e.rule.toFixed(2)} percent, and the day went ${e.went.toFixed(2)}.`} set:html={draw({ days: e.days, before: 20, said: [whole(e.rule)], slots: 21, w: 340, h: 250, top, under: [[0, '20 days before'], [21, 'next day']] })} />
+  <p class="evp-sum">Said <b>{e.rule.toFixed(2)}%</b>, went <b>{e.went.toFixed(2)}%</b></p>
+</div>)}</div>
+<style>
+  .evp { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 28px; margin-top: 16px; font: 500 15px/1.4 Manrope, sans-serif; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .evp p { margin: 0 0 8px; }
+  .evp b { font-weight: 700; color: var(--ink); }
+  .evp .evp-sum { margin: 8px 0 0; }
+  .evp :global(svg) { display: block; width: 100%; height: auto; overflow: visible; font: 500 12.5px/1 Manrope, sans-serif; }
+  .evp :global(text) { fill: var(--muted); }
+  .evp :global(.evn-rule) { stroke: #eeebf2; }
+  .evp :global(.evn-zero) { stroke: #a8a2b3; }
+  .evp :global(.evn-gap) { stroke: #b9b2c5; stroke-dasharray: 2 3; }
+  .evp :global(.evn-day) { fill: #a79fb5; }
+  .evp :global(.evn-out) { fill: var(--stop); }
+  .evp :global(.evn-said) { fill: var(--lilac); }
+  @media (max-width: 600px) { .evp { grid-template-columns: 1fr; } }
+</style>

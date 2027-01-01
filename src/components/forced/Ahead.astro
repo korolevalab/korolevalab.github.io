@@ -1,0 +1,28 @@
+---
+/** One bar a trading day: what came of selling or buying ahead of the funds. The one large day carries its label. */
+interface Props { rows: number[]; low: number; high: number; top: string; months: [string, number][] }
+const { rows, low, high, top, months } = Astro.props, n = rows.length, Y = (v: number) => (100 * (high - v)) / (high - low), best = rows.indexOf(Math.max(...rows)), ticks: number[] = [];
+for (let v = Math.ceil(low / 2) * 2; v <= high; v += 2) ticks.push(v);
+---
+<div class="fsa" role="img" aria-label={`${n} days. ${rows.filter((x) => x > 0).length} above zero. The best, ${rows[best]} percent, was ${top}. The worst was ${Math.min(...rows)} percent.`}>
+  <div class="fsa-plot">
+    {ticks.map((v) => <s class={v ? undefined : 'fsa-zero'} style={`top:${Y(v).toFixed(3)}%`}><em>{v > 0 ? `+${v}` : v < 0 ? `−${-v}` : 0}%</em></s>)}
+    <svg viewBox={`0 0 ${n} 100`} preserveAspectRatio="none">{rows.map((v, i) => <rect x={i + .12} width=".76" y={Math.min(Y(v), Y(0)).toFixed(3)} height={Math.abs(Y(v) - Y(0)).toFixed(3)} class={v > 0 ? 'fsa-up' : 'fsa-down'} data-v={v} />)}</svg>
+    <strong style={`left:${((100 * (best + 1)) / n).toFixed(2)}%;top:${Y(rows[best]).toFixed(2)}%`}>+{rows[best].toFixed(1)}%, {top}</strong>
+  </div>
+  <div class="fsa-axis">{months.map(([name, i], k) => <span class={k % 2 ? 'fsa-odd' : undefined} style={`left:${((100 * i) / n).toFixed(2)}%`}>{name}</span>)}</div>
+</div>
+<style>
+  .fsa { margin: 18px 0 0 40px; font: 600 14px/1.2 Manrope, sans-serif; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .fsa-plot { position: relative; height: 280px; }
+  .fsa-plot s { position: absolute; left: 0; right: 0; border-top: 1px solid #eeebf2; text-decoration: none; }
+  .fsa-plot .fsa-zero { border-color: #a8a2b3; }
+  .fsa-plot s em { position: absolute; right: 100%; top: -9px; margin-right: 8px; font-style: normal; font-weight: 500; font-size: 13.5px; color: var(--muted); white-space: nowrap; }
+  .fsa-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .fsa-up { fill: var(--violet); }
+  .fsa-down { fill: #8d8699; }
+  .fsa-plot strong { position: absolute; margin: -2px 0 0 7px; font-weight: 700; color: var(--violet); white-space: nowrap; }
+  .fsa-axis { position: relative; height: 24px; }
+  .fsa-axis span { position: absolute; top: 5px; font-weight: 500; font-size: 13.5px; color: var(--muted); }
+  @media (max-width: 600px) { .fsa-plot { height: 230px; } .fsa-axis .fsa-odd { display: none; } }
+</style>

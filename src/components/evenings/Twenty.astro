@@ -1,0 +1,176 @@
+---
+/** The instrument of the post on tomorrow's range: twenty real evenings of a market without its name. The reader says how far tomorrow will get, sees what came, and has three numbers beside those of a plain rule at the end. Its first state comes from the server. The sums are checked against python/evenings.py. */
+import data from '../../generated/evenings-days.json';
+import { ld } from '../../lib/site';
+import { draw } from './bars';
+import { average, beyond, far, N, percent, type Data } from './sums';
+const d = data as unknown as Data, [m, a] = d.first, past = d.markets[m].days.slice(a - N, a), went = past.map(far), said = 5 * Math.round(average(went) / 5);
+---
+<figure class="evn" data-evn>
+  <div class="evn-in">
+    <p class="evn-title">Twenty evenings in a market without a name</p>
+    <p class="evn-sub">Each bar is a real day, from its lowest to its highest price. Zero is the close of the evening before.</p>
+    <dl class="evn-top">
+      <div><dt>Evening</dt><dd data-at="step">1 of {N}</dd></div>
+      <div><dt>Broke out</dt><dd data-at="out">none yet</dd></div>
+      <div><dt>Average distance</dt><dd data-at="wide">none yet</dd></div>
+      <div><dt>Score</dt><dd data-at="score">none yet</dd></div>
+    </dl>
+    <div class="evn-chart" data-at="chart" set:html={draw({ days: past, before: N, said: [], live: said, slots: 2 * N, w: 700, h: 300, under: [[0, 'The 20 days before'], [N, 'Your 20 evenings']] })} />
+    <p class="evn-hear" aria-live="polite" data-at="hear"></p>
+
+    <div data-at="ask">
+      <div class="evn-set">
+        <label for="evn-far">How far will it get tomorrow, up or down?</label>
+        <b class="evn-big" data-at="said">{percent(said)}</b>
+        <div class="evn-slide"><button type="button" data-do="less" aria-label="0.05 percent closer">−</button><input id="evn-far" type="range" min="5" max={50 * Math.ceil((4 * average(went)) / 50)} step="5" value={said} aria-valuetext={`${percent(said)}, ${beyond(went, said)} of the last 20 days went further`} data-at="slide" /><button type="button" data-do="more" aria-label="0.05 percent further">+</button></div>
+      </div>
+      <p class="evn-note"><b data-at="beyond">{beyond(went, said)}</b> of the last 20 days went further than that. One in four would be 5.</p>
+      <button type="button" class="evn-main" data-do="next">See the next day</button>
+      <noscript><p class="evn-note">The evenings need JavaScript to run.</p></noscript>
+    </div>
+
+    <div data-at="end" hidden>
+      <p class="evn-was"><b data-at="was" tabindex="-1"></b></p>
+      <table class="evn-tab">
+        <thead><tr><th></th><th>Broke out</th><th>Distance</th><th>Score</th></tr></thead>
+        <tbody>{[['you', 'You'], ['rule', 'The rule, dashed'], ['last', "Last year's distance"]].map(([k, name]) => <tr data-line={k}><th scope="row">{name}</th><td></td><td></td><td></td></tr>)}</tbody>
+      </table>
+      <p class="evn-note" data-at="luck"></p>
+      <details class="evn-list"><summary>Evening by evening</summary><div class="tablewrap"><table class="evn-tab"><thead><tr><th>Day</th><th>You said</th><th>The rule</th><th>It went</th><th>Cost you</th></tr></thead><tbody data-at="rows"></tbody></table></div><button type="button" data-do="copy">Copy for a spreadsheet</button></details>
+      <div class="evn-after"><button type="button" class="evn-main" data-do="other">Another market</button><button type="button" data-do="same">The same evenings again</button></div>
+    </div>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<script is:inline type="application/json" data-evn-days set:html={ld(data)} />
+
+<script>
+  import { draw } from './bars';
+  import { average, beyond, cost, day, far, N, percent, rule, sheet, type Data } from './sums';
+  const box = document.querySelector<HTMLElement>('[data-evn]')!, d = JSON.parse(document.querySelector('[data-evn-days]')!.textContent!) as Data;
+  const at = <T extends HTMLElement>(name: string) => box.querySelector<T>(`[data-at="${name}"]`)!, say = (name: string, text: string) => { const e = at(name); if (e.textContent !== text) e.textContent = text; };
+  const chart = at('chart'), slide = at<HTMLInputElement>('slide');
+  let m = d.markets[d.first[0]], a = d.first[1], said: number[] = [], now = Number(slide.value);
+  const went = () => m.days.slice(a, a + said.length).map(far), last = () => m.days.slice(a + said.length - N, a + said.length).map(far), over = () => said.length === N;
+  const plain = () => said.map((_, k) => rule(m.days.slice(a + k - N, a + k).map(far)));
+
+  function picture() {
+    const w = Math.max(280, chart.clientWidth), small = w < 560;
+    chart.innerHTML = draw({ days: m.days.slice(a - N, a + said.length), before: N, said, live: over() ? undefined : now, rule: over() ? plain() : undefined, slots: 2 * N, w, h: small ? 230 : 300, under: [[0, small ? '20 days before' : 'The 20 days before'], [N, 'Your 20 evenings']] });
+  }
+  function aim() {
+    now = Math.min(Number(slide.max), Math.max(5, now)); slide.value = String(now);
+    const n = beyond(last(), now);
+    say('said', percent(now)); say('beyond', String(n)); slide.setAttribute('aria-valuetext', `${percent(now)}, ${n} of the last 20 days went further`);
+    picture();
+  }
+  /** The slider reaches far enough for anything the last days make likely, and never shrinks within a set. */
+  const room = (from = 0) => { const l = last(); slide.max = String(Math.max(from, 50 * Math.ceil(Math.max(4 * average(l), 2 * Math.max(...l)) / 50))); };
+  function show() {
+    const s = said.length ? sheet(said, went()) : undefined;
+    say('step', over() ? 'The end' : `${said.length + 1} of ${N}`); say('out', s ? `${s.out} of ${said.length}` : 'none yet'); say('wide', s ? percent(s.wide) : 'none yet'); say('score', s ? (s.score / 100).toFixed(2) : 'none yet');
+    at('ask').hidden = over(); at('end').hidden = !over();
+    if (over()) finish(); else aim();
+  }
+  function finish() {
+    const g = went(), lines = { you: said, rule: plain(), last: said.map(() => m.last) }, date = (k: number, o: Intl.DateTimeFormatOptions) => day(d, m, k).toLocaleDateString('en-GB', { ...o, timeZone: 'UTC' });
+    say('was', `${m.name}, ${date(a, day(d, m, a).getUTCMonth() === day(d, m, a + N - 1).getUTCMonth() ? { day: 'numeric' } : { day: 'numeric', month: 'long' })} to ${date(a + N - 1, { day: 'numeric', month: 'long', year: 'numeric' })}`);
+    for (const [k, v] of Object.entries(lines)) { const s = sheet(v, g), c = box.querySelectorAll(`[data-line="${k}"] td`); c[0].textContent = `${s.out} of ${N}`; c[1].textContent = percent(s.wide); c[2].textContent = (s.score / 100).toFixed(2); }
+    const mine = sheet(said, g), theirs = sheet(lines.rule, g), gap = Math.round(100 * (mine.score / theirs.score - 1)), normal = mine.out >= 2 && mine.out <= 8;
+    say('luck', `${normal ? `Somebody who is exactly right usually gets two to eight, so ${mine.out} says little.` : mine.out < 2 ? `Somebody who is exactly right gets ${mine.out === 1 ? 'one or none' : 'none'} in ${mine.out === 1 ? '24 sets of a thousand' : '3 sets of a thousand'}. Your ranges were probably too wide.` : `Somebody who is exactly right gets ${mine.out} or more in at most 4 sets of a hundred. Your ranges were probably too narrow.`} A lower score is better. Yours is ${gap === 0 ? 'the same as' : `${Math.abs(gap)} percent ${gap < 0 ? 'better than' : 'worse than'}`} that of the rule.`);
+    at('rows').innerHTML = g.map((w, k) => `<tr><th scope="row">${date(a + k, { day: 'numeric', month: 'short' }).replace('Sept', 'Sep')}</th><td>${percent(said[k])}</td><td>${percent(lines.rule[k])}</td><td${w > said[k] ? ' class="evn-red"' : ''}>${percent(w)}</td><td>${(cost(said[k], w) / 100).toFixed(2)}</td></tr>`).join('');
+    picture();
+  }
+  function begin(market: typeof m, from: number) {
+    m = market; a = from; said = []; say('hear', ''); room(); now = 5 * Math.round(average(last()) / 5); show(); slide.focus({ preventScroll: true });
+    box.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+  const acts: Record<string, () => void> = {
+    less() { now -= 5; aim(); }, more() { now += 5; aim(); },
+    next() {
+      const w = far(m.days[a + said.length]), more = w - now;
+      said.push(now);
+      say('hear', more > 0 ? `It went ${percent(w)}, and ${percent(more)} of that stuck out. This evening costs ${(now / 100).toFixed(2)} + 4 × ${(more / 100).toFixed(2)} = ${(cost(now, w) / 100).toFixed(2)}.` : `It went ${percent(w)} and stayed inside. This evening costs ${(now / 100).toFixed(2)}.`);
+      if (!over()) room(Number(slide.max));
+      show(); if (over()) at('was').focus({ preventScroll: true });
+    },
+    other() { const all = d.markets.filter((x) => x !== m), x = all[Math.floor(Math.random() * all.length)]; begin(x, N + Math.floor(Math.random() * (x.days.length - 2 * N + 1))); },
+    same() { begin(m, a); },
+    copy() {
+      const g = went(), r = plain(), b = box.querySelector<HTMLElement>('[data-do="copy"]')!, rows = [['day', 'said, %', 'rule, %', 'went, %', 'cost'], ...g.map((w, k) => [day(d, m, a + k).toISOString().slice(0, 10), said[k] / 100, r[k] / 100, w / 100, cost(said[k], w) / 100])];
+      navigator.clipboard.writeText(rows.map((x) => x.join('\t')).join('\n')).then(() => { b.textContent = 'Copied'; }, () => { b.textContent = 'The browser did not allow it'; }).finally(() => setTimeout(() => { b.textContent = 'Copy for a spreadsheet'; }, 2500));
+    },
+  };
+  box.addEventListener('click', (e) => { const b = (e.target as Element).closest<HTMLElement>('[data-do]'); if (b) acts[b.dataset.do!](); });
+  slide.addEventListener('input', () => { now = Number(slide.value); aim(); });
+  new ResizeObserver(() => picture()).observe(chart);
+  room(); show();
+</script>
+
+<style>
+  .evn { margin: 2em 0; }
+  .evn-in { border: 1px solid var(--line); border-radius: 10px; padding: 24px 24px 20px; font: 500 15px/1.45 Manrope, sans-serif; }
+  .evn p { margin: 0; }
+  .evn .evn-title { font: 600 19px/1.35 Manrope, sans-serif; letter-spacing: -.015em; color: var(--ink); }
+  .evn .evn-sub { margin-top: 2px; color: var(--muted); }
+  .evn-top { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0 12px; }
+  .evn-top dt { font-size: 14px; color: var(--muted); }
+  .evn-top dd { margin: 2px 0 0; font-size: 17px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .evn-chart { min-height: 230px; }
+  .evn-chart :global(svg) { display: block; width: 100%; height: auto; overflow: visible; font: 500 12.5px/1 Manrope, sans-serif; }
+  .evn-chart :global(text) { fill: var(--muted); font-variant-numeric: tabular-nums; }
+  .evn-chart :global(.evn-rule) { stroke: #eeebf2; }
+  .evn-chart :global(.evn-zero) { stroke: #a8a2b3; }
+  .evn-chart :global(.evn-gap) { stroke: #b9b2c5; stroke-dasharray: 2 3; }
+  .evn-chart :global(.evn-day) { fill: #c3bccf; }
+  .evn-chart :global(.evn-past) { fill: #4a4356; }
+  .evn-chart :global(.evn-out) { fill: var(--stop); }
+  .evn-chart :global(.evn-said) { fill: #e9e1f7; }
+  .evn-chart :global(.evn-next) { fill: var(--lilac); }
+  .evn-chart :global(.evn-live) { fill: none; stroke: var(--violet); stroke-width: 1.5; }
+  .evn-chart :global(.evn-plain) { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 3 3; }
+  .evn .evn-hear { min-height: 48px; padding-top: 8px; font-size: 15px; line-height: 1.4; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .evn-set { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0 16px; padding: 12px 16px 6px; border-radius: 8px; background: var(--tint); }
+  .evn-set label { font-size: 16px; color: var(--ink); }
+  .evn-big { font-size: 30px; line-height: 1.1; letter-spacing: -.02em; color: var(--violet); font-variant-numeric: tabular-nums; }
+  .evn-slide { grid-column: 1 / -1; display: grid; grid-template-columns: 44px 1fr 44px; gap: 14px; align-items: center; padding: 6px 0; }
+  .evn input[type='range'] { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 0; background: transparent; cursor: ew-resize; }
+  .evn input[type='range']::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--lilac); }
+  .evn input[type='range']::-moz-range-track { height: 4px; border-radius: 2px; background: var(--lilac); }
+  .evn input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; box-sizing: border-box; width: 24px; height: 24px; margin-top: -10px; border: 3px solid #fff; border-radius: 50%; background: var(--violet); box-shadow: 0 0 0 1px var(--violet); }
+  .evn input[type='range']::-moz-range-thumb { box-sizing: border-box; width: 24px; height: 24px; border: 3px solid #fff; border-radius: 50%; background: var(--violet); box-shadow: 0 0 0 1px var(--violet); }
+  .evn input[type='range']:focus-visible { outline: 2px solid var(--violet); outline-offset: -4px; border-radius: 8px; }
+  .evn .evn-note { margin: 12px 0 14px; color: var(--text); font-variant-numeric: tabular-nums; }
+  .evn-note b { color: var(--ink); }
+  .evn button { min-height: 46px; padding: 8px 16px; border: 1px solid #b8b3c1; border-radius: 6px; background: #fff; color: var(--ink); font: 600 15.5px/1.3 Manrope, sans-serif; cursor: pointer; }
+  .evn button:hover { border-color: var(--violet); color: var(--violet); }
+  .evn button:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+  .evn .evn-slide button { padding: 0; font-size: 20px; }
+  .evn .evn-main { border-color: var(--violet); background: var(--violet); color: #fff; }
+  .evn .evn-main:hover { background: var(--violet-dark); color: #fff; }
+  .evn-was b { display: block; font-size: 21px; line-height: 1.3; letter-spacing: -.02em; color: var(--ink); outline: none; }
+  .evn-tab { width: 100%; margin: 12px 0 0; border-collapse: collapse; font: 500 15px/1.3 Manrope, sans-serif; font-variant-numeric: tabular-nums; }
+  .evn-tab :global(:is(th, td)) { padding: 8px 0; border-top: 1px solid #eeebf2; text-align: right; color: var(--text); }
+  .evn-tab thead th { border-top: 0; font-weight: 500; font-size: 14px; color: var(--muted); }
+  .evn-tab :global(th:first-child) { text-align: left; }
+  .evn-tab :global(tbody th) { font-weight: 600; color: var(--ink); }
+  .evn-tab [data-line='you'] td { font-weight: 700; color: var(--violet); }
+  .evn-tab :global(.evn-red) { font-weight: 700; color: var(--stop); }
+  .evn-list summary { padding: 10px 0; font-weight: 600; color: var(--violet); cursor: pointer; }
+  .evn-list button { margin-top: 14px; }
+  .evn-after { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  @media (max-width: 600px) {
+    .evn-in { padding: 18px 14px 14px; }
+    .evn-top { grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+    .evn .evn-hear { min-height: 68px; }
+    .evn-set { padding: 12px 12px 4px; }
+    .evn-slide { gap: 10px; }
+    .evn .evn-main { width: 100%; }
+    .evn-after button { flex: 1 1 100%; }
+    .evn-tab { font-size: 14px; }
+    .evn-tab thead th { font-size: 13px; }
+    .evn-list :global(:is(th, td)) { padding-left: 8px; }
+    .evn-list :global(th:first-child) { padding-left: 0; }
+  }
+</style>

@@ -1,0 +1,176 @@
+{
+ "name": "DELL",
+ "date": "2026-11-25",
+ "ahead": 15.0,
+ "gap": -9.2,
+ "whole": 0.8,
+ "day": 11.0,
+ "last": 294.58,
+ "away": 1.3,
+ "units": 75,
+ "known": {
+  "percent": 15.0,
+  "close": 11009,
+  "low": 9358,
+  "high": 12661
+ },
+ "story": {
+  "open": 267.57000732421875,
+  "close": 297.0439147949219,
+  "moved": 11.0,
+  "up": 11.3,
+  "down": -1.0,
+  "high_at": 77,
+  "low_at": 0,
+  "jump": -9.2,
+  "high": 297.8900146484375,
+  "low": 265.0
+ },
+ "plans": {
+  "buyer": {
+   "made": 825.0,
+   "deepest": 252.75,
+   "trades": 1,
+   "stopped": 0,
+   "closed": 0,
+   "ended": 78,
+   "best": {
+    "from": 0,
+    "to": 20,
+    "side": 1,
+    "units": 75,
+    "made": 825.0
+   }
+  },
+  "seller": {
+   "made": -99.0,
+   "deepest": 99.0,
+   "trades": 1,
+   "stopped": 1,
+   "closed": 0,
+   "ended": 0,
+   "best": {
+    "from": 0,
+    "to": 1,
+    "side": -1,
+    "units": 75,
+    "made": -99.0
+   }
+  },
+  "follows": {
+   "made": 250.5,
+   "deepest": 438.0,
+   "trades": 8,
+   "stopped": 4,
+   "closed": 0,
+   "ended": 0,
+   "best": {
+    "from": 5,
+    "to": 15,
+    "side": 1,
+    "units": 75,
+    "made": 631.5
+   }
+  },
+  "against": {
+   "made": -347.25,
+   "deepest": 754.5,
+   "trades": 15,
+   "stopped": 8,
+   "closed": 0,
+   "ended": 4,
+   "best": {
+    "from": 0,
+    "to": 1,
+    "side": 1,
+    "units": 75,
+    "made": 174.75
+   }
+  },
+  "all": {
+   "made": 1089.0,
+   "deepest": 333.63,
+   "trades": 1,
+   "stopped": 0,
+   "closed": 0,
+   "ended": 78,
+   "best": {
+    "from": 0,
+    "to": 20,
+    "side": 1,
+    "units": 99,
+    "made": 1089.0
+   }
+  },
+  "coin": {
+   "middle": -30.0,
+   "low": -489.0,
+   "high": 473.25,
+   "won": 476
+  }
+ },
+ "pool": {
+  "n": 39,
+  "lost": {
+   "cheap": 5,
+   "options": 20,
+   "short": 0
+  },
+  "wide": 17,
+  "ahead": 8.4,
+  "gap": 5.7,
+  "whole": 7.8,
+  "day": 4.1,
+  "gap_over": 6,
+  "whole_over": 17,
+  "on": 24,
+  "with_gap": 1.27,
+  "closed": 1,
+  "calm": 0.93,
+  "times": 1.4,
+  "hit": 38,
+  "hit_first": 60,
+  "hit_double": 12
+ },
+ "others": {
+  "follows": {
+   "won": 10,
+   "sum": -2831.92,
+   "best": 670.68,
+   "worst": -611.72
+  },
+  "against": {
+   "won": 11,
+   "sum": 731.1,
+   "best": 609.34,
+   "worst": -457.6
+  },
+  "days": 24,
+  "apart": [
+   3.8,
+   4.6,
+   4.7,
+   5.5,
+   5.5,
+   5.7,
+   5.8,
+   6.2,
+   6.6,
+   7.4,
+   7.5,
+   7.5,
+   7.7,
+   8.3,
+   8.9,
+   10.2,
+   10.6,
+   10.6,
+   10.7,
+   10.7,
+   12.1,
+   12.8,
+   15.4,
+   18.4
+  ]
+ }
+}

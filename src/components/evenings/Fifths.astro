@@ -1,0 +1,26 @@
+---
+/** Ten years of days in five equal groups, twice: by how far the day went, with how far the next one went, and by its change, with how often the next one rose. */
+interface Props { far: number[]; rose: number[] }
+const { far, rose } = Astro.props;
+const sides = [
+  { title: 'How far the next day went', values: far, top: 2.1, words: (v: number) => `${v.toFixed(2)}%`, ends: ['After the calmest fifth of days', 'After the wildest'] },
+  { title: 'How often the next day rose', values: rose, top: 100, words: (v: number) => `${v}%`, ends: ['After the worst fifth of days', 'After the best'] },
+];
+---
+<div class="evf">{sides.map((s, n) => <div role="img" aria-label={`${s.title}, in five groups from "${s.ends[0]}" to "${s.ends[1]}": ${s.values.map(s.words).join(', ')}.`}>
+  <p>{s.title}</p>
+  <div class="evf-cols">{s.values.map((v) => <i class:list={[!n && 'evf-loud']} style={`height:${((100 * v) / s.top).toFixed(2)}%`}><em>{s.words(v)}</em></i>)}</div>
+  <div class="evf-ends"><span>{s.ends[0]}</span><span>{s.ends[1]}</span></div>
+</div>)}</div>
+<style>
+  .evf { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 36px; margin-top: 16px; font: 500 14px/1.35 Manrope, sans-serif; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .evf p { margin: 0 0 6px; font-weight: 600; font-size: 15px; color: var(--ink); }
+  .evf-cols { display: flex; align-items: flex-end; gap: 7px; height: 190px; border-bottom: 1px solid #a8a2b3; }
+  .evf-cols i { position: relative; flex: 1; border-radius: 3px 3px 0 0; background: #cfc9d9; }
+  .evf-cols .evf-loud { background: var(--violet); }
+  .evf-cols em { position: absolute; left: 50%; bottom: calc(100% + 4px); transform: translateX(-50%); font-style: normal; font-weight: 600; color: var(--ink); }
+  .evf-ends { display: flex; justify-content: space-between; gap: 16px; margin-top: 7px; }
+  .evf-ends span { max-width: 48%; }
+  .evf-ends span:last-child { text-align: right; }
+  @media (max-width: 600px) { .evf { grid-template-columns: 1fr; } .evf-cols { height: 160px; } }
+</style>

@@ -1,0 +1,124 @@
+---
+/** The instrument of the post on inflation, jobs and the Fed: one stop on all the releases of 2026 at once, beside ordinary days. Its first state comes from the server. The numbers are checked against python/release.py. */
+import data from '../../generated/release-tape.json';
+import { ld } from '../../lib/site';
+import { count, draw, ENTRIES, ordinary, percent, read, scale, short, told, W, H, type Data } from './tape';
+const all = data as unknown as Data, kind = all.gold.prices, days = kind.rows.map(read), y = scale(days), stop = kind.stop, c = count(days, 0, true, stop);
+const markets = [['gold', 'Gold'], ['shares', 'S&P 500'], ['bitcoin', 'Bitcoin']], releases = [['prices', 'Inflation'], ['jobs', 'Jobs'], ['fed', 'The Fed']], sides = [['1', 'Bought'], ['0', 'Sold']], entries = ['Just before', '5 min after', '30 min after', '1 hour after'];
+---
+<figure class="rls" data-rls>
+  <div class="rls-in">
+    <p class="rls-title">One stop on a whole year of releases</p>
+    <div class="rls-pick">
+      <div role="group" aria-label="Market">{markets.map(([k, t], i) => <button type="button" data-market={k} aria-pressed={i === 0 ? 'true' : 'false'}>{t}</button>)}</div>
+      <div role="group" aria-label="Release">{releases.map(([k, t], i) => <button type="button" data-release={k} aria-pressed={i === 0 ? 'true' : 'false'}>{t}</button>)}</div>
+      <div role="group" aria-label="Side" class="rls-two">{sides.map(([k, t], i) => <button type="button" data-side={k} aria-pressed={i === 0 ? 'true' : 'false'}>{t}</button>)}</div>
+      <div role="group" aria-label="Entry" class="rls-four">{entries.map((t, i) => <button type="button" data-entry={ENTRIES[i]} aria-pressed={i === 0 ? 'true' : 'false'}>{t}</button>)}</div>
+    </div>
+    <div class="rls-stop">
+      <label><span>Stop <b data-say="stop">{percent(stop)}%</b> away</span><input type="range" min="5" max="250" value={stop} data-slide aria-valuetext={`${percent(stop)} percent`} /></label>
+      <button type="button" data-step="-1" aria-label="Closer by 0.01 percent">−</button><button type="button" data-step="1" aria-label="Further by 0.01 percent">+</button>
+    </div>
+    <div class="rls-sum" role="status">
+      <p><b data-say="five">{c.five} of {c.of}</b><span>out within 5 minutes</span><em><i data-say="calm5">{ordinary(kind, 0, 5, stop)}</i> in 100 on ordinary days</em></p>
+      <p><b data-say="hour">{c.hour} of {c.of}</b><span>out within the hour</span><em><i data-say="calm60">{ordinary(kind, 0, 60, stop)}</i> in 100 on ordinary days</em></p>
+    </div>
+    <div class="rls-grid" data-grid>{Array.from({ length: 12 }, (_, i) => { const d = days[i], g = draw(d, y, 0, true, stop); return <div class:list={['rls-day', g.f.out !== null && 'rls-hit']}>
+      <p><span data-date>{short(d.day)}</span><strong data-end>{told(g.f)}</strong></p>
+      <div><svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true"><path class="rls-rest" d={g.rest} /><path class="rls-trade" d={g.trade} /><path class="rls-line" d={g.line} /></svg><u style={g.at ? `left:${g.at[0].toFixed(1)}%;top:${g.at[1].toFixed(1)}%` : 'display:none'}></u></div>
+    </div>; })}</div>
+    <p class="rls-note">From 5 minutes before the release to 2 hours after it, all on one scale. Violet is your hour, red a stopped trade. The percentage is what the others had made by the end of the hour.</p>
+    <noscript><p class="rls-note">The controls need JavaScript. What you see is gold on the twelve inflation mornings, bought just before 8:30 with a stop {percent(stop)} percent away.</p></noscript>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<script is:inline type="application/json" data-rls-tape set:html={ld(data)} />
+
+<script>
+  import { count, draw, ordinary, percent, read, scale, short, told, type Data, type Market, type Release } from './tape';
+  const box = document.querySelector<HTMLElement>('[data-rls]')!, data = JSON.parse(document.querySelector('[data-rls-tape]')!.textContent!) as Data;
+  const cells = [...box.querySelectorAll<HTMLElement>('.rls-day')], slide = box.querySelector<HTMLInputElement>('[data-slide]')!;
+  const s = { market: 'gold' as Market, release: 'prices' as Release, buyer: true, after: 0, stop: Number(slide.defaultValue) };
+  const say = (name: string, text: string) => { const e = box.querySelector(`[data-say="${name}"]`)!; if (e.textContent !== text) e.textContent = text; };
+  const press = (name: string, value: string) => { for (const b of box.querySelectorAll<HTMLElement>(`[data-${name}]`)) b.setAttribute('aria-pressed', String(b.dataset[name] === value)); };
+
+  function show() {
+    const kind = data[s.market][s.release], days = kind.rows.map(read), y = scale(days), c = count(days, s.after, s.buyer, s.stop);
+    press('market', s.market); press('release', s.release); press('side', s.buyer ? '1' : '0'); press('entry', String(s.after));
+    slide.value = String(s.stop); slide.setAttribute('aria-valuetext', `${percent(s.stop)} percent`);
+    say('stop', `${percent(s.stop)}%`); say('five', `${c.five} of ${c.of}`); say('hour', `${c.hour} of ${c.of}`);
+    say('calm5', String(ordinary(kind, s.after, 5, s.stop))); say('calm60', String(ordinary(kind, s.after, 60, s.stop)));
+    cells.forEach((e, i) => {
+      const d = days[i]; e.hidden = !d; if (!d) return;
+      const g = draw(d, y, s.after, s.buyer, s.stop), dot = e.querySelector('u')!;
+      e.classList.toggle('rls-hit', g.f.out !== null);
+      e.querySelector('[data-date]')!.textContent = short(d.day); e.querySelector('[data-end]')!.textContent = told(g.f);
+      e.querySelector('.rls-rest')!.setAttribute('d', g.rest); e.querySelector('.rls-trade')!.setAttribute('d', g.trade); e.querySelector('.rls-line')!.setAttribute('d', g.line);
+      dot.style.cssText = g.at ? `left:${g.at[0].toFixed(1)}%;top:${g.at[1].toFixed(1)}%` : 'display:none';
+    });
+  }
+  box.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('button'); if (!b) return;
+    const { market, release, side, entry, step } = b.dataset;
+    if (market) s.market = market as Market;
+    if (release) s.release = release as Release;
+    if (side) s.buyer = side === '1';
+    if (entry) s.after = Number(entry);
+    if (step) s.stop = Math.min(250, Math.max(5, s.stop + Number(step)));
+    show();
+  });
+  slide.addEventListener('input', () => { s.stop = Number(slide.value); show(); });
+  show();
+</script>
+
+<style>
+  .rls { margin: 2em 0; }
+  .rls-in { border: 1px solid var(--line); border-radius: 10px; padding: 24px 24px 18px; font: 500 15px/1.4 Manrope, sans-serif; font-variant-numeric: tabular-nums; }
+  .rls p { margin: 0; }
+  .rls .rls-title { font: 600 19px/1.35 Manrope, sans-serif; letter-spacing: -.015em; color: var(--ink); }
+  .rls-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; margin-top: 14px; }
+  .rls-pick > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .rls-pick .rls-two { grid-template-columns: 1fr 1fr; }
+  .rls-pick .rls-four { grid-template-columns: repeat(4, 1fr); }
+  .rls button { min-height: 44px; padding: 4px 6px; border: 1px solid #c9c4d2; border-radius: 8px; background: #fff; color: var(--text); font: 600 14px/1.2 Manrope, sans-serif; cursor: pointer; }
+  .rls button:hover { border-color: var(--violet); }
+  .rls button[aria-pressed='true'] { border-color: var(--violet); background: var(--pale); color: var(--violet); }
+  .rls-stop { display: grid; grid-template-columns: 1fr 44px 44px; gap: 6px; align-items: end; margin-top: 16px; }
+  .rls-stop label span { display: block; }
+  .rls-stop b { font-size: 20px; color: var(--violet); }
+  .rls-stop button { font-size: 20px; }
+  .rls input[type='range'] { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 0; background: transparent; cursor: ew-resize; }
+  .rls input[type='range']:focus-visible { outline-offset: -2px; }
+  .rls input[type='range']::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--lilac); }
+  .rls input[type='range']::-moz-range-track { height: 4px; border-radius: 2px; background: var(--lilac); }
+  .rls input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; box-sizing: border-box; width: 24px; height: 24px; margin-top: -10px; border: 3px solid #fff; border-radius: 50%; background: var(--violet); box-shadow: 0 0 0 1px var(--violet); }
+  .rls input[type='range']::-moz-range-thumb { box-sizing: border-box; width: 24px; height: 24px; border: 3px solid #fff; border-radius: 50%; background: var(--violet); box-shadow: 0 0 0 1px var(--violet); }
+  .rls-sum { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; padding: 14px 16px; border-radius: 8px; background: var(--tint); }
+  .rls-sum b { display: block; font-size: 30px; line-height: 1.15; letter-spacing: -.03em; color: var(--ink); }
+  .rls-sum span { display: block; color: var(--ink); }
+  .rls-sum em { display: block; font-style: normal; font-size: 14px; color: var(--muted); }
+  .rls-sum i { font-style: normal; font-weight: 700; color: var(--ink); }
+  .rls-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 14px; margin-top: 18px; }
+  .rls-day[hidden] { display: none; }
+  .rls-day p { display: flex; justify-content: space-between; gap: 6px; font-size: 13.5px; line-height: 1.5; color: var(--muted); white-space: nowrap; }
+  .rls-day strong { font-weight: 700; color: var(--violet); }
+  .rls-day.rls-hit strong { color: var(--stop); }
+  .rls-day > div { position: relative; height: 112px; border-bottom: 1px solid #c9c4d2; background: linear-gradient(#e3e0e9, #e3e0e9) 4% 0 / 1px 100% no-repeat; }
+  .rls-day svg { display: block; width: 100%; height: 100%; margin: 0; overflow: visible; }
+  .rls-rest { fill: #c9c4d2; }
+  .rls-trade { fill: var(--violet); }
+  .rls-hit .rls-trade { fill: var(--stop); }
+  .rls-line { fill: none; stroke: var(--ink); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+  .rls-day u { position: absolute; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border: 2px solid #fff; border-radius: 50%; background: var(--stop); }
+  .rls .rls-note { margin-top: 14px; font-size: 14px; color: var(--muted); }
+  @media (max-width: 760px) {
+    .rls-in { padding: 18px 14px 14px; }
+    .rls-pick { grid-template-columns: 1fr; }
+    .rls-grid { grid-template-columns: repeat(3, 1fr); gap: 12px 10px; }
+    .rls-day p { display: block; font-size: 13px; line-height: 1.35; }
+    .rls-day p span, .rls-day p strong { display: block; }
+    .rls-day > div { height: 94px; }
+    .rls-sum { gap: 10px; padding: 12px; }
+    .rls-sum b { font-size: 25px; }
+  }
+</style>

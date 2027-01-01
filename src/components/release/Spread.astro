@@ -1,0 +1,34 @@
+---
+/** Gold: how wide the five minutes after each release were, one dot a release, beside the range in which 95 of 100 ordinary days stayed. */
+import d from '../../generated/release.json';
+const MOST = 2.6, X = (v: number) => (100 * v) / MOST, g = d.markets.gold;
+const rows = [['Inflation', '8:30', g.prices], ['Jobs', '8:30', g.jobs], ['The Fed', '2 p.m.', g.fed]] as const;
+---
+<div class="rlw" role="img" aria-label={rows.map(([n, , r]) => `${n}: ${r.ranges.join(', ')} percent. In the middle ${r.range}, on ordinary days ${r.usual_range}.`).join(' ')}>
+  <div class="rlw-head" aria-hidden="true"><span>95 of 100 ordinary days</span><span class="rlw-key">a release</span></div>
+  {rows.map(([name, clock, r]) => <div class="rlw-row">
+    <p><b>{name}</b><span>{clock}</span></p>
+    <div>{[0, .5, 1, 1.5, 2, 2.5].map((v) => <s style={`left:${X(v)}%`}></s>)}<em style={`width:${X(r.calm95)}%`} data-v={r.calm95}></em>{r.ranges.map((v) => <i style={`left:${X(v)}%`} data-v={v}></i>)}</div>
+  </div>)}
+  <div class="rlw-axis" aria-hidden="true"><div>{[0, .5, 1, 1.5, 2, 2.5].map((v) => <span style={`left:${X(v)}%`}>{v === 2.5 ? '2.5%' : v}</span>)}</div></div>
+</div>
+<style>
+  .rlw { margin-top: 12px; font: 500 14px/1.25 Manrope, sans-serif; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .rlw p { margin: 0; }
+  .rlw-head { display: flex; gap: 20px; padding: 0 0 10px 92px; color: var(--ink); }
+  .rlw-head span::before { content: ''; display: inline-block; width: 22px; height: 11px; margin-right: 7px; border-radius: 2px; background: #d5d0de; vertical-align: -1px; }
+  .rlw-head .rlw-key { color: var(--violet); }
+  .rlw-head .rlw-key::before { width: 11px; border-radius: 50%; background: var(--violet); opacity: .75; }
+  .rlw-row { display: grid; grid-template-columns: 92px 1fr; align-items: center; height: 56px; border-top: 1px solid #eeebf2; }
+  .rlw-row p b, .rlw-row p span { display: block; }
+  .rlw-row p b { font-weight: 700; }
+  .rlw-row p span { font-size: 13.5px; color: var(--muted); }
+  .rlw-row > div { position: relative; height: 56px; margin-right: 18px; }
+  .rlw-row s { position: absolute; top: 0; bottom: 0; border-left: 1px solid #f1eef5; }
+  .rlw-row em { position: absolute; left: 0; top: 16px; height: 24px; border-radius: 0 3px 3px 0; background: #d5d0de; }
+  .rlw-row i { position: absolute; top: 21px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--violet); opacity: .75; }
+  .rlw-axis { display: grid; grid-template-columns: 92px 1fr; height: 24px; border-top: 1px solid #a8a2b3; font-size: 13.5px; color: var(--muted); }
+  .rlw-axis div { grid-column: 2; position: relative; margin-right: 18px; }
+  .rlw-axis span { position: absolute; top: 5px; transform: translateX(-50%); }
+  @media (max-width: 600px) { .rlw-head { padding-left: 0; } .rlw-row, .rlw-axis { grid-template-columns: 68px 1fr; } }
+</style>

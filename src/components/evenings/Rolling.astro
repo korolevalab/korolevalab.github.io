@@ -1,0 +1,31 @@
+---
+/** How many of the last twenty evenings broke out, week after week: for one distance a year and for the rule. */
+interface Props { days: string[]; fixed: number[]; rule: number[] }
+const { days, fixed, rule } = Astro.props, first = Date.parse('2016-01-01'), span = Date.parse('2027-01-01') - first;
+const X = (d: string) => (1000 * (Date.parse(d) - first)) / span, Y = (v: number) => 200 - 10 * v;
+const line = (a: number[]) => a.map((v, k) => `${k ? `H${X(days[k]).toFixed(1)}V` : `M${X(days[0]).toFixed(1)} `}${Y(v)}`).join('');
+const rows: [string, number[], string][] = [["One distance a year, taken from the year before", fixed, 'evr-grey'], ['The rule, from the last 5 and 20 days', rule, 'evr-loud']];
+---
+<div class="evr">{rows.map(([name, a, kind]) => <div>
+  <p>{name}</p>
+  <div class="evr-box" role="img" aria-label={`${name}: between ${Math.min(...a)} and ${Math.max(...a)} breakouts in twenty evenings.`}>
+    <svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><rect class="evr-normal" x="0" width="1000" y={Y(8)} height={60} /><path class="evr-base" d="M0 200H1000" /><path class={kind} d={line(a)} /></svg>
+    {[0, 10, 20].map((v) => <span style={`top:${100 - 5 * v}%`}>{v}</span>)}
+  </div>
+</div>)}
+  <div class="evr-years" aria-hidden="true">{[2016, 2018, 2020, 2022, 2024, 2026].map((y) => <span style={`left:${(X(`${y}-07-01`) / 10).toFixed(2)}%`}>{y}</span>)}</div>
+</div>
+<style>
+  .evr { margin-top: 14px; font: 500 14px/1.35 Manrope, sans-serif; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .evr p { margin: 14px 0 8px; font-weight: 600; font-size: 15px; color: var(--ink); }
+  .evr-box { position: relative; height: 120px; margin-right: 30px; }
+  .evr-box svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .evr-box path { fill: none; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  .evr-normal { fill: var(--pale); }
+  .evr-base { stroke: #a8a2b3; }
+  .evr-grey { stroke: #857d93; }
+  .evr-loud { stroke: var(--violet); }
+  .evr-box span { position: absolute; left: calc(100% + 8px); transform: translateY(-50%); }
+  .evr-years { position: relative; height: 24px; margin: 8px 30px 0 0; }
+  .evr-years span { position: absolute; transform: translateX(-50%); }
+</style>
