@@ -1,0 +1,84 @@
+---
+title: "Twenty decisions on a day you can't recognise"
+search: "Practice trading on a hidden real day"
+summary: "A real market without its name and its date, $10,000 and twenty decisions. At the end you see which day it was, and what a thousand coins made of it."
+topic: "Trading"
+blind: 1
+date: "2027-01-01"
+sources:
+  - "The prices: candles of five minutes from Yahoo Finance for <a href=\"https://finance.yahoo.com/quote/SPY/history/\">SPY</a>, <a href=\"https://finance.yahoo.com/quote/NVDA/history/\">Nvidia</a>, <a href=\"https://finance.yahoo.com/quote/GLD/history/\">GLD</a> and <a href=\"https://finance.yahoo.com/quote/IBIT/history/\">IBIT</a>, 2 November to 31 December 2026. The simple plans and the coins were computed for this page"
+---
+
+import Day from '../../components/blind/Day.astro';
+import Table from '../../components/Table.astro';
+import all from '../../generated/blind.json';
+import days from '../../generated/blind-shares.json';
+
+{/* All numbers come from python/blind.py. */}
+
+export const d = all.shares;
+export const s = d.story;
+export const p = d.plans;
+export const usd = (v, digits = 0) => `${v < 0 ? '−' : ''}$${Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
+export const row = (name, x) => [name, usd(x.made), usd(x.deepest), String(x.trades)];
+
+It's easy to trade a day you already know. You see the fall on the chart and are quite sure you would have stayed out of it.
+
+This day is real too, but you won't be told which one it is. The name of the market and the date come at the end. It lasts six and a half hours, and every twenty minutes you can buy, sell or stay out. You have $10,000 of your own. Nothing is borrowed.
+
+Three things before you begin:
+
+1. Decide what one trade may lose. If you have no number yet, take $100. That's one percent of the account.
+2. Look at the shaded part of the chart, which is the day before. How far does the price wander within an hour? Your stop has to be further away than that.
+3. Work out the size last, from the other two. You can't move a stop once the trade is sent.
+
+<Day data={days} title="One market, one day, $10,000" before="The day before" away={100}>Every candle is five minutes. The prices are scaled so that the first one you can trade at is $100. If they jumped in the night, the day before is moved to the same height. Buying costs one cent a share, and so does selling. You can sell shares you don't have and buy them back later.</Day>
+
+## Three numbers for your sheet
+
+Write them down with today's date. You'll want them again after the next day.
+
+- **The result after costs.** It depends a good deal on the day, and you didn't choose the day.
+- **The largest loss on the way.** That's how far your account stood below its best. With real money you would have had to sit through it.
+- **The trades over your rule.** This is the only one of the three that was up to you alone.
+
+Then look at the coins. They traded whenever you did, with your size and your stop, and tossed for the direction. If 300 of the thousand did as well as you, chance alone brings a result like yours on three days in ten.
+
+One good day proves nothing, so there are {d.others.days} more behind the button, drawn by chance from four markets. All but {d.others.apart.filter((x) => x > d.apart).length === 1 ? 'one' : d.others.apart.filter((x) => x > d.apart).length} are quieter than the first.
+
+## Which day it was
+
+<div class="hints">
+<details data-bday-answer>
+<summary>The answer, for when you have played</summary>
+
+It was Thursday, 3 December 2026, and the market was IBIT, a fund that holds bitcoin. The day before, the American NSA [had urged](https://www.nicoyaresearch.com/p/crypto-corner-december-2026) everybody to move at once to encryption that quantum computers can't break. Bitcoin [lost 10 percent](https://news.bitcoin.com/bitcoin-worst-trading-days-2026-quantum-panic-fed-fears-market-meltdowns) that Thursday.
+
+The fund opened at {usd(s.open, 2)}, {Math.abs(s.jump)} percent below the evening before. Shortly after eleven it was {s.up} percent higher than that, shortly after three {Math.abs(s.down)} percent lower, and it ended {Math.abs(s.moved)} percent down.
+
+We let five simple plans trade the same day, with a rule of $100. Their stop was {Math.round(d.away * 100)} cents away. On the day before, one in four random trades of an hour would have touched it there.
+
+<Table head={['Plan', 'Result', 'Largest loss on the way', 'Trades']} num={[1, 2, 3]} rows={[
+  row('Buys at the first decision', p.buyer),
+  row('Sells at the first decision', p.seller),
+  row('Follows the last twenty minutes', p.follows),
+  row('Goes against the last twenty minutes', p.against),
+  row('Buys with everything, no stop', p.all),
+]} />
+
+The first two lines have the same result. The price went through the seller's stop in the first five minutes, and through the buyer's {p.buyer.ended * 5} minutes after the opening. They had opposite opinions and the same stop, and the stop was made for a calmer day.
+
+Following the price earned {usd(p.follows.made)}. Before you take that for a method: on the {d.others.days} other days it earned on {d.others.follows.won} and lost {usd(-d.others.follows.sum)} in all. Going against the price also earned on {d.others.against.won} days and lost {usd(-d.others.against.sum)}.
+
+We didn't pick the day by eye. In {d.days} days of four markets there were {d.wide} on which the highest and the lowest price lay at least 5 percent apart. Of these we took the one that ended nearest to where it had begun, for its size.
+
+</details>
+</div>
+
+## How the page counts
+
+A stop is filled at its own price, or at the opening of a candle that begins beyond it. In a real market you can get less.
+
+If your stop was hit, the coin stays in until your next decision. If you closed the trade yourself, the coin closes with you.
+
+A trade is over your rule if it could lose more at its stop than you allowed before the day began, costs included. A trade without a stop always is.

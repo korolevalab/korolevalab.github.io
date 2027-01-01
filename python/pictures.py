@@ -535,6 +535,24 @@ def evaluation():
     return sleeve + ground + coin + collar + lead + hand
 
 
+def hidden():
+    """Candles of a day, and the rest of it behind a closed blind."""
+    day = ((-366, 40, 130), (-288, -20, 120), (-210, -90, 140), (-132, -50, 100), (-54, 20, 150))
+    candles = "".join(rect(x - 4, y - 50, 8, h + 100, INK, 4) + rect(x - 25, y, 50, h, INK if k % 2 else VIOLET, 8) for k, (x, y, h) in enumerate(day))
+    return candles + curtain()
+
+
+def curtain():
+    """The closed blind of the blind days, in the right half."""
+    return "".join(rect(18, -212 + 62 * k, 366, 50, LILAC, 8) for k in range(7)) + rect(2, -246, 398, 26, INK, 8) + rect(197, 228, 8, 50, INK, 4) + disc(201, 288, 16, VIOLET)
+
+
+def lent():
+    """Five coins, of which one is the trader's own, in front of a closed blind."""
+    coins = "".join(rect(-366 + x, 150 - 78 * k, 270, 64, INK if k else VIOLET, 32) for k, x in enumerate((20, 0, 34, 8, 26)))
+    return coins + curtain()
+
+
 POSTS = {"apex-topstep-trailing-drawdown": drawdown, "atr-stop-loss-multiplier": atr, "beneficial-ownership-register-by-country": doors,
          "best-time-to-trade-nq-es-futures": hours, "deflated-sharpe-ratio": sharpe, "does-rsi-work-5-minute-chart": rsi,
          "how-to-check-if-a-company-is-legit-in-uae": uae, "how-to-find-out-who-owns-a-company": owner,
@@ -559,7 +577,9 @@ POSTS = {"apex-topstep-trailing-drawdown": drawdown, "atr-stop-loss-multiplier":
          "how-many-bets-do-you-hold": nine,
          "how-liquidation-price-works": margin,
          "why-leveraged-etfs-lose-money": doubled,
-         "how-to-size-a-prop-firm-evaluation": evaluation}
+         "how-to-size-a-prop-firm-evaluation": evaluation,
+         "trade-a-hidden-real-day": hidden,
+         "trade-a-hidden-day-with-5x-leverage": lent}
 
 
 async def main(only=()):

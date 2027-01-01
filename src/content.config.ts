@@ -19,6 +19,8 @@ const blog = defineCollection({
     updated: isoDate.optional(),
     /** Short HTML strings: author, year, title in italics, link. */
     sources: z.array(z.string()).default([]),
+    /** The number of a blind day: a page of a course on which the reader trades a real day, and which is not counted as a lesson. */
+    blind: z.number().int().optional(),
     /** Drafts appear in `npm run dev` only and are left out of the build. */
     draft: z.boolean().default(false),
   }),

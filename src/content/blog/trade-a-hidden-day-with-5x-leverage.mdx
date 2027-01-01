@@ -1,0 +1,85 @@
+---
+title: "Twenty decisions with five times your money"
+search: "Practice trading with 5x leverage"
+summary: "A real day in a coin you aren't told, with $10,000 and five times leverage. The exchange has a price of its own at which your trade is over."
+topic: "Trading"
+blind: 2
+date: "2027-01-01"
+sources:
+  - "The prices: candles of five minutes of nine perpetuals from <a href=\"https://data.binance.vision/?prefix=data/futures/um/daily/klines/\">the files of Binance</a>, of the last trade and of the mark price. The simple plans and the coins were computed for this page"
+  - "The evening: <a href=\"https://www.presidency.ucsb.edu/documents/truth-social-posts-october-10-2025\">posts of the American president</a> with their times, The American Presidency Project"
+---
+
+import Day from '../../components/blind/Day.astro';
+import Table from '../../components/Table.astro';
+import all from '../../generated/blind.json';
+import days from '../../generated/blind-coins.json';
+
+{/* All numbers come from python/blind.py. */}
+
+export const d = all.coins;
+export const s = d.story;
+export const p = d.plans;
+export const usd = (v, digits = 0) => `${v < 0 ? '−' : ''}$${Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
+export const row = (name, x) => [name, usd(x.made), usd(x.deepest), String(x.trades)];
+export const gone = d.shut.buyer.filter((x) => x !== null);
+export const clock = (candle) => `${Math.floor((240 + 5 * candle) / 60)}:${String((240 + 5 * candle) % 60).padStart(2, '0')}`;
+
+This time the exchange lends you four dollars for every one of yours. With $10,000 you can hold coins worth almost $50,000.
+
+There is a price for that. When a trade has eaten nearly all the money you put into it, the exchange closes it and keeps the rest. We have worked out [where that price comes from](/luft/courses/how-liquidation-price-works/). With five times leverage it lies about 19 percent away. The chart names it in red as long as you are in a trade.
+
+The market is a coin, and you aren't told which. You decide once an hour, twenty times. The first four hours are already on the chart.
+
+1. Set your rule as you did [on the first day](/luft/courses/trade-a-hidden-real-day/), so that you can compare the two.
+2. Measure how far the price wanders in an hour, and put the stop beyond that.
+3. Watch what the size does. If you hold $50,000 of coins, a move of one percent is $500.
+
+You may also leave the field for the stop empty. Then nobody closes the trade for you before the exchange does.
+
+<Day data={days} title="One coin, one day, $10,000 and five times as much to trade with" before="Before" away={200}>Every candle is five minutes. The prices are scaled so that the first one you can trade at is $100. Each way costs 0.05 percent of the whole position. The exchange goes by its mark price, so it can close a trade a moment before or after the candles reach the red line.</Day>
+
+## Compare it with the first day
+
+Take the same three numbers: the result, the largest loss on the way, and the trades over your rule.
+
+If the second one has grown much more than the first, look at your sizes. Leverage doesn't tell you to trade more. With the same rule and the same stop you buy the same number of coins as without it, and only put less of your own money into each trade.
+
+{d.others.days} more days are behind the button, drawn by chance from nine coins and all of 2026. All of them are quieter than this one.
+
+## Which day it was
+
+<div class="hints">
+<details data-bday-answer>
+<summary>The answer, for when you have played</summary>
+
+It was 10 October 2025, and the coin was Avalanche, AVAX for short. You traded from four in the morning until midnight, UTC.
+
+Until nine in the evening it was a bad day and not more than that. The price stood {Math.round(100 - d.prices[17])} percent below your first one. At 20:50 the American president [had announced](https://www.presidency.ucsb.edu/documents/truth-social-posts-october-10-2025) a tariff of 100 percent on goods from China. Between {clock(s.low_at)} and {clock(s.low_at + 1)} Avalanche fell as low as {usd(s.low, 2)}, {Math.round(Math.abs(s.down))} percent below the price at which you began. At midnight it was back at {usd(s.close, 2)}.
+
+Think of somebody who bought at one of the first {gone.length} decisions, with five times leverage and without a stop, and stayed. It doesn't matter which of the {gone.length}. The exchange closed every one of these trades between {clock(Math.min(...gone))} and {clock(Math.max(...gone) + 1)}. One of them had been open for seventeen hours, and one for a quarter of an hour.
+
+Five simple plans on the same day, with a rule of $100 and a stop {Math.round(d.away * 100)} cents away, measured in the first four hours:
+
+<Table head={['Plan', 'Result', 'Largest loss on the way', 'Trades']} num={[1, 2, 3]} rows={[
+  row('Buys at the first decision', p.buyer),
+  row('Sells at the first decision', p.seller),
+  row('Follows the last hour', p.follows),
+  row('Goes against the last hour', p.against),
+  row('Buys with everything, no stop', p.all),
+]} />
+
+The plan that follows the price made {usd(p.follows.made)}. One sale at three in the afternoon, kept until midnight, brought {usd(p.follows.best.made)}, and the other seven trades lost money together. On the {d.others.days} other days the same plan lost {usd(-d.others.follows.sum)}, which is about all it had made here.
+
+We took this day because we had written about that evening before, [in the same nine coins](/luft/courses/how-many-bets-do-you-hold/). This is the one that fell furthest. If you know the story and still didn't recognise it at 21:00, that's the point of hiding the date.
+
+</details>
+</div>
+
+## How the page counts
+
+The maintenance margin is 1 percent for every coin. That's our assumption. On an exchange it depends on the coin and on the size of the position.
+
+A stop is filled at its own price, or at the opening of a candle that begins beyond it. On a day when everybody sells you can get much less. Funding is left out.
+
+A trade can lose what you put into it and no more. The exchange keeps all of it when it closes the trade. If your stop would lose more than your rule allows, or you have none and your own money in the trade is more than the rule, it counts as a trade over your rule.

@@ -1,0 +1,361 @@
+{
+ "shares": {
+  "days": 148,
+  "wide": 24,
+  "date": "2026-12-03",
+  "name": "IBIT",
+  "apart": 7.5,
+  "away": 0.71,
+  "units": 136,
+  "story": {
+   "open": 29.82,
+   "close": 29.67,
+   "moved": -0.5,
+   "up": 4.4,
+   "down": -3.1,
+   "high_at": 19,
+   "low_at": 67,
+   "jump": -11.6,
+   "high": 31.12,
+   "low": 28.88
+  },
+  "plans": {
+   "buyer": {
+    "made": -72.27,
+    "deepest": 223.74,
+    "trades": 1,
+    "stopped": 1,
+    "closed": 0,
+    "ended": 3,
+    "best": {
+     "from": 0,
+     "to": 1,
+     "side": 1,
+     "units": 99,
+     "made": -72.27
+    }
+   },
+   "seller": {
+    "made": -72.27,
+    "deepest": 72.27,
+    "trades": 1,
+    "stopped": 1,
+    "closed": 0,
+    "ended": 0,
+    "best": {
+     "from": 0,
+     "to": 1,
+     "side": -1,
+     "units": 99,
+     "made": -72.27
+    }
+   },
+   "follows": {
+    "made": 368.27,
+    "deepest": 298.14,
+    "trades": 9,
+    "stopped": 5,
+    "closed": 0,
+    "ended": 0,
+    "best": {
+     "from": 6,
+     "to": 13,
+     "side": -1,
+     "units": 98,
+     "made": 444.92
+    }
+   },
+   "against": {
+    "made": -404.51,
+    "deepest": 659.27,
+    "trades": 18,
+    "stopped": 11,
+    "closed": 0,
+    "ended": 3,
+    "best": {
+     "from": 1,
+     "to": 2,
+     "side": 1,
+     "units": 100,
+     "made": 108.0
+    }
+   },
+   "all": {
+    "made": -51.48,
+    "deepest": 671.22,
+    "trades": 1,
+    "stopped": 0,
+    "closed": 0,
+    "ended": 78,
+    "best": {
+     "from": 0,
+     "to": 20,
+     "side": 1,
+     "units": 99,
+     "made": -51.48
+    }
+   },
+   "coin": {
+    "middle": 44.06,
+    "low": -370.02,
+    "high": 509.95,
+    "won": 557
+   }
+  },
+  "others": {
+   "follows": {
+    "won": 9,
+    "sum": -1067.94,
+    "best": 296.95,
+    "worst": -519.27
+   },
+   "against": {
+    "won": 9,
+    "sum": -227.85,
+    "best": 525.91,
+    "worst": -268.46
+   },
+   "days": 24,
+   "apart": [
+    1.0,
+    1.0,
+    1.1,
+    1.2,
+    1.2,
+    1.6,
+    1.6,
+    1.9,
+    2.0,
+    2.0,
+    2.0,
+    2.2,
+    2.5,
+    2.7,
+    2.8,
+    2.8,
+    3.0,
+    3.6,
+    4.4,
+    4.8,
+    5.0,
+    5.1,
+    5.1,
+    8.1
+   ]
+  }
+ },
+ "coins": {
+  "date": "2025-10-10",
+  "name": "AVAX",
+  "away": 0.41,
+  "units": 196,
+  "liquidation": [
+   80.81,
+   118.81
+  ],
+  "story": {
+   "open": 28.357,
+   "close": 20.608,
+   "moved": -27.3,
+   "up": 0.9,
+   "down": -70.3,
+   "high_at": 24,
+   "low_at": 208,
+   "jump": 0.0,
+   "high": 28.613,
+   "low": 8.433
+  },
+  "plans": {
+   "buyer": {
+    "made": -99.92,
+    "deepest": 264.56,
+    "trades": 1,
+    "stopped": 1,
+    "closed": 0,
+    "ended": 47,
+    "best": {
+     "from": 0,
+     "to": 4,
+     "side": 1,
+     "units": 196,
+     "made": -99.92
+    }
+   },
+   "seller": {
+    "made": -100.0,
+    "deepest": 100.0,
+    "trades": 1,
+    "stopped": 1,
+    "closed": 0,
+    "ended": 1,
+    "best": {
+     "from": 0,
+     "to": 1,
+     "side": -1,
+     "units": 196,
+     "made": -100.0
+    }
+   },
+   "follows": {
+    "made": 4492.44,
+    "deepest": 7487.2,
+    "trades": 8,
+    "stopped": 5,
+    "closed": 0,
+    "ended": 1,
+    "best": {
+     "from": 11,
+     "to": 20,
+     "side": -1,
+     "units": 196,
+     "made": 5030.23
+    }
+   },
+   "against": {
+    "made": -856.59,
+    "deepest": 1231.91,
+    "trades": 19,
+    "stopped": 14,
+    "closed": 0,
+    "ended": 12,
+    "best": {
+     "from": 5,
+     "to": 6,
+     "side": -1,
+     "units": 195,
+     "made": 208.73
+    }
+   },
+   "all": {
+    "made": -9984.9,
+    "deepest": 10403.22,
+    "trades": 1,
+    "stopped": 0,
+    "closed": 1,
+    "ended": 206,
+    "best": {
+     "from": 0,
+     "to": 18,
+     "side": 1,
+     "units": 498,
+     "made": -9984.9
+    }
+   },
+   "coin": {
+    "middle": -403.44,
+    "low": -1266.84,
+    "high": 772.54,
+    "won": 296
+   }
+  },
+  "shut": {
+   "buyer": [
+    206,
+    206,
+    206,
+    206,
+    206,
+    206,
+    206,
+    206,
+    206,
+    206,
+    206,
+    206,
+    207,
+    207,
+    207,
+    207,
+    207,
+    207,
+    null,
+    null
+   ],
+   "seller": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "prices": [
+   100.0,
+   100.16,
+   100.68,
+   99.98,
+   99.5,
+   100.16,
+   98.99,
+   99.56,
+   99.62,
+   99.83,
+   99.74,
+   98.42,
+   95.14,
+   94.59,
+   94.15,
+   93.43,
+   93.16,
+   88.17,
+   77.08,
+   73.18
+  ],
+  "others": {
+   "follows": {
+    "won": 9,
+    "sum": -4548.17,
+    "best": 414.59,
+    "worst": -1069.03
+   },
+   "against": {
+    "won": 11,
+    "sum": -4035.8,
+    "best": 381.68,
+    "worst": -1245.35
+   },
+   "days": 24,
+   "apart": [
+    1.6,
+    2.1,
+    3.0,
+    3.3,
+    3.3,
+    3.6,
+    3.7,
+    3.8,
+    3.8,
+    4.0,
+    4.0,
+    4.1,
+    4.5,
+    4.5,
+    5.6,
+    6.2,
+    6.4,
+    6.9,
+    7.3,
+    7.8,
+    8.2,
+    8.3,
+    9.1,
+    11.5
+   ]
+  }
+ }
+}

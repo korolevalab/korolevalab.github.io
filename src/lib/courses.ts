@@ -49,11 +49,13 @@ export const COURSES: Record<Program, { title: string; search: string; lead: str
       'market-limit-and-stop-orders',
       'how-much-to-bet',
       'where-to-put-a-stop-loss',
+      'trade-a-hidden-real-day',
       'what-one-futures-contract-moves',
       'how-liquidation-price-works',
       'why-leveraged-etfs-lose-money',
       'how-many-bets-do-you-hold',
       'how-to-size-a-prop-firm-evaluation',
+      'trade-a-hidden-day-with-5x-leverage',
     ],
   },
 };

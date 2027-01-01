@@ -1,0 +1,252 @@
+---
+/** A blind day of the course in trading: a real day without its date and its name, twenty decisions, and a thousand coins beside you. The first day is the same for everybody, the others come by chance. The rules stand in day.ts and are checked against python/blind.py. */
+import { ld } from '../../lib/site';
+import { draw } from './chart';
+import { dollars, open, Run, type Data } from './day';
+interface Props { data: Data; title: string; before: string; away: number }
+const { data, title, before, away } = Astro.props;
+const run = new Run(data, open(data.days[0]), 10_000), [, many] = data.unit, time = data.every * data.minutes;
+const gap = time >= 60 ? 'an hour' : `${time} minutes`;
+---
+<figure class="bday" data-bday data-before={before} data-away={away}>
+  <div class="bday-in">
+    <p class="bday-title">{title}</p>
+    <dl class="bday-top">
+      <div><dt>Decision</dt><dd data-step>1 of {data.steps}</dd></div>
+      <div><dt>Price</dt><dd data-price>{dollars(run.price)}</dd></div>
+      <div><dt>Your account</dt><dd data-account>{dollars(data.account)}</dd></div>
+      <div><dt>Your rule</dt><dd data-rule>not set</dd></div>
+    </dl>
+    <div class="bday-chart" data-chart set:html={draw(run, 700, 330, before)} />
+    <p class="bday-hear" aria-live="polite" data-hear></p>
+
+    <div class="bday-panel" data-panel="before">
+      <p>What's the most you will lose in one trade? You can't change it once the day has begun.</p>
+      <div class="bday-fields"><label>My rule, $ a trade<input inputmode="decimal" value="100" data-in="rule" /></label><button type="button" class="bday-main" data-do="begin">Begin the day</button></div>
+    </div>
+
+    <div class="bday-panel" data-panel="flat" hidden>
+      <div class="bday-fields"><label>Stop, $ from the price<input inputmode="decimal" value={(away / 100).toFixed(2)} data-in="away" /></label><label>{many[0].toUpperCase() + many.slice(1)}<input inputmode="numeric" value="" data-in="units" /></label><button type="button" data-do="fit">Fit to my rule</button></div>
+      <p class="bday-note" data-note></p>
+      <div class="bday-three">
+        <button type="button" data-do="buy"><b>Buy</b><span>earns when it rises</span></button>
+        <button type="button" data-do="sell"><b>Sell</b><span>earns when it falls</span></button>
+        <button type="button" data-do="wait"><b>Stay out</b><span>for {gap}</span></button>
+      </div>
+    </div>
+
+    <div class="bday-panel" data-panel="in" hidden>
+      <p class="bday-now"><b data-held></b><span data-made></span></p>
+      <p class="bday-note" data-ends></p>
+      <div class="bday-three two">
+        <button type="button" data-do="keep"><b>Keep it</b><span>for {gap}</span></button>
+        <button type="button" data-do="close"><b>Close it</b><span>at the price now</span></button>
+      </div>
+    </div>
+
+    <div class="bday-panel" data-panel="over" hidden>
+      <p class="bday-was"><b data-was tabindex="-1"></b><span data-went></span></p>
+      <dl class="bday-sum">
+        <div><dt>Result after costs</dt><dd data-result></dd></div>
+        <div><dt>Largest loss on the way</dt><dd data-deepest></dd></div>
+        <div><dt>Trades over your rule</dt><dd data-broke></dd></div>
+      </dl>
+      <p data-coins></p>
+      <div class="bday-strip" data-strip></div>
+      <details class="bday-list" data-list><summary>Your trades</summary><div class="tablewrap"><table class="tbl md"><thead><tr><th>You</th><th class="n">{many[0].toUpperCase() + many.slice(1)}</th><th class="n">In</th><th class="n">Stop</th><th class="n">Out</th><th>Ended by</th><th class="n">Result</th></tr></thead><tbody data-rows></tbody></table></div><button type="button" data-do="copy">Copy for a spreadsheet</button></details>
+      <div class="bday-after"><button type="button" class="bday-main" data-do="other">Trade another day</button><button type="button" data-do="same">The same day again</button></div>
+    </div>
+    <noscript><p class="bday-note">The day needs JavaScript to run.</p></noscript>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<script is:inline type="application/json" data-bday-days set:html={ld(data)} />
+
+<script>
+  import { draw, strip } from './chart';
+  import { COINS, coins, dollars, fits, liquidation, most, open, risk, Run, signed, type Data, type Trade } from './day';
+  const box = document.querySelector<HTMLElement>('[data-bday]')!, r = JSON.parse(document.querySelector('[data-bday-days]')!.textContent!) as Data;
+  const at = <T extends HTMLElement>(name: string) => box.querySelector<T>(`[data-${name}]`)!, field = (name: string) => box.querySelector<HTMLInputElement>(`[data-in="${name}"]`)!;
+  const chart = at('chart'), still = matchMedia('(prefers-reduced-motion: reduce)'), lent = r.times > 1, [one, many] = r.unit;
+  let day = 0, run = new Run(r, open(r.days[0]), 10_000), phase: 'before' | 'choose' | 'runs' | 'over' = 'before', own = false, left: number[] = [], ends: number[] = [];
+  const say = (name: string, text: string) => { const e = at(name); if (e.textContent !== text) e.textContent = text; };
+  const cents = (name: string) => { const v = Number(field(name).value.replace(/[$\s]/g, '').replace(',', '.')); return Number.isFinite(v) && v > 0 ? Math.round(v * 100) : undefined; };
+  const units = () => { const v = Number(field('units').value.replace(/[\s,]/g, '')); return Number.isInteger(v) && v > 0 ? v : 0; };
+  const count = (n: number, [a, b]: [string, string]) => `${n.toLocaleString('en-US')} ${n === 1 ? a : b}`;
+
+  function picture() {
+    const w = Math.max(280, chart.clientWidth);
+    chart.innerHTML = draw(run, w, w < 560 ? 230 : 330, box.dataset.before!);
+    if (phase === 'over' && ends.length) { const s = at('strip'); s.innerHTML = strip(ends, run.cash - r.account, Math.max(280, s.clientWidth), 130); }
+  }
+  /** What the trade in the two fields would be. Says why it can't be sent, if it can't. */
+  function plan() {
+    const price = run.price, away = cents('away'), limit = most(r, run.cash, price);
+    if (!own) field('units').value = String(away || lent ? Math.min(limit, fits(r, run.rule, price, away)) : limit);
+    const n = units(), shut = ([1, -1] as const).map((s) => liquidation(r, price, s)), worst = Math.max(risk(r, n, price, 1, away), risk(r, n, price, -1, away));
+    let text: string, bad = !n || n > limit;
+    if (field('away').value.trim() && !away) { text = 'The stop has to be a number of dollars, such as 1.50.'; bad = true; }
+    else if (!limit) text = `There isn't enough left for one ${one}.`;
+    else if (!n) text = own ? `Type a whole number of ${many}.` : `One ${one} ${away ? 'with this stop' : 'without a stop'} can already lose more than your rule.`;
+    else if (n > limit) text = `The account carries at most ${count(limit, r.unit)}.`;
+    else if (worst === Infinity) text = `Without a stop nothing limits the loss. It counts as a trade over your rule.`;
+    else {
+      const far = lent && (!away || worst >= Math.round((n * price) / r.times));
+      text = `${far ? (away ? 'The exchange closes it before your stop, and then it' : `Without a stop the exchange closes it, at ${dollars(shut[0]!)} if you buy and at ${dollars(shut[1]!)} if you sell. Then it`) : 'At the stop it'} loses ${dollars(worst)}, costs included${worst > run.rule ? `. That's over your rule of ${dollars(run.rule, run.rule % 100 ? 2 : 0)}` : ''}.`;
+    }
+    say('note', text); at('note').classList.toggle('over', worst > run.rule && !bad);
+    for (const b of box.querySelectorAll<HTMLButtonElement>('[data-do="buy"], [data-do="sell"]')) b.disabled = bad;
+    return { away, n, bad };
+  }
+  function show() {
+    const t = run.open, panel = phase === 'before' || phase === 'over' ? phase : t ? 'in' : 'flat';
+    for (const p of box.querySelectorAll<HTMLElement>('[data-panel]')) p.hidden = p.dataset.panel !== panel;
+    box.classList.toggle('runs', phase === 'runs');
+    const price = phase === 'runs' ? run.d.p[run.seen - 1][3] : run.price;
+    say('step', phase === 'over' ? 'The end' : `${Math.min(run.j + 1, r.steps)} of ${r.steps}`); say('price', dollars(price)); say('account', dollars(run.value(price)));
+    say('rule', phase === 'before' ? 'not set' : `${dollars(run.rule, run.rule % 100 ? 2 : 0)} a trade`);
+    if (t) {
+      const made = run.value(price) - run.cash, shut = liquidation(r, t.entry, t.side);
+      say('held', `${t.side > 0 ? 'Bought' : 'Sold'} ${count(t.units, r.unit)} at ${dollars(t.entry)}`); say('made', signed(made)); at('made').className = made < 0 ? 'less' : '';
+      const stop = t.stop === undefined ? '' : dollars(t.stop), near = t.stop !== undefined && (shut === undefined || t.side * (t.stop - shut) > 0);
+      say('ends', shut === undefined ? (stop ? `Your stop is at ${stop}.` : 'You have no stop.') : near ? `Your stop is at ${stop}. Without it the exchange would close the trade at ${dollars(shut)}.` : `The exchange closes it at ${dollars(shut)}${stop ? `, before your stop at ${stop}` : '. You have no stop'}.`);
+    } else if (panel === 'flat' && phase === 'choose') plan();
+    picture();
+  }
+  /** Lets the candles come until the next decision, one after the other. */
+  function go() {
+    phase = 'runs';
+    const next = () => {
+      const t = run.open, done = run.candle();
+      if (t && t.how && (t.how === 'stop' || t.how === 'exchange')) say('hear', t.how === 'stop' ? `Your stop was hit, and you ${t.side > 0 ? 'sold' : 'bought back'} at ${dollars(t.out!)}. Result ${signed(t.result!)}.` : `The exchange has closed your trade. Result ${signed(t.result!)}.`);
+      if (!done) { if (still.matches) next(); else { show(); setTimeout(next, Math.round(560 / r.every)); } return; }
+      phase = run.over ? 'over' : 'choose';
+      if (run.over) finish();
+      show();
+      if (box.contains(document.activeElement) || document.activeElement === document.body) (phase === 'over' ? at('was') : box.querySelector<HTMLElement>(`[data-panel="${run.open ? 'in' : 'flat'}"] [data-do="${run.open ? 'keep' : 'wait'}"]`)!).focus({ preventScroll: true });
+    };
+    next();
+  }
+  const ways: Record<NonNullable<Trade['how']>, string> = { you: 'you', stop: 'the stop', exchange: 'the exchange', evening: 'the end of the day' };
+  function finish() {
+    const made = run.cash - r.account, d = run.d, real = (v: number) => `$${v.toLocaleString('en-US', { minimumFractionDigits: d.digits, maximumFractionDigits: d.digits })}`, [a, z] = d.real, moved = (100 * (z - a)) / a;
+    const [y, m, n] = d.date.split('-').map(Number), when = new Date(Date.UTC(y, m - 1, n)).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+    say('was', `${d.name}, ${when}`); say('went', `From ${real(a)} to ${real(z)} while you could trade, ${Math.abs(moved) < .05 ? 'no change' : `${Math.abs(moved).toFixed(1)}% ${moved < 0 ? 'down' : 'up'}`}.`);
+    const broke = run.trades.filter((t) => t.over).length;
+    say('result', signed(made)); say('deepest', dollars(run.deepest)); say('broke', run.trades.length ? `${broke} of ${run.trades.length}` : 'no trades');
+    ends = run.trades.length ? coins(r, d, run.trades) : [];
+    const good = ends.filter((e) => e >= made).length;
+    say('coins', ends.length ? `${good.toLocaleString('en-US')} of ${COINS.toLocaleString('en-US')} coins did as well as you or better. They traded at your decisions, with your size and your stop, and only tossed for buying or selling. The coin in the middle ended the day at ${signed(ends[COINS / 2])}.` : 'You stayed out all day. That costs nothing, and the coins had nothing to copy.');
+    at('strip').hidden = at('list').hidden = !ends.length;
+    at('rows').innerHTML = run.trades.map((t) => `<tr><td>${t.side > 0 ? 'bought' : 'sold'}${t.over ? ', over the rule' : ''}</td><td class="n">${t.units}</td><td class="n">${dollars(t.entry)}</td><td class="n">${t.stop ? dollars(t.stop) : 'none'}</td><td class="n">${dollars(t.out!)}</td><td>${ways[t.how!]}</td><td class="n">${signed(t.result!)}</td></tr>`).join('');
+    if (day === 0) document.querySelector('[data-bday-answer]')?.setAttribute('open', '');
+  }
+  function begin(k: number) {
+    day = k; run = new Run(r, open(r.days[k]), run.rule); phase = 'before'; own = false; ends = []; field('away').value = (Number(box.dataset.away) / 100).toFixed(2); say('hear', ''); show();
+    box.scrollIntoView({ block: 'start', behavior: still.matches ? 'auto' : 'smooth' });
+  }
+  const acts: Record<string, () => void> = {
+    begin() { const v = cents('rule'); if (!v) { field('rule').focus(); return; } run.rule = v; phase = 'choose'; show(); },
+    fit() { own = false; plan(); },
+    buy() { const { away, n, bad } = plan(); if (bad) return; own = false; run.send(1, n, away); go(); },
+    sell() { const { away, n, bad } = plan(); if (bad) return; own = false; run.send(-1, n, away); go(); },
+    wait: go, keep: go,
+    close() { run.close(); say('hear', `Closed at ${dollars(run.price)}. Result ${signed(run.trades[run.trades.length - 1].result!)}. You can trade again at the same price.`); show(); },
+    other() { if (!left.length) left = r.days.map((_, k) => k).slice(1).sort(() => Math.random() - .5); begin(left.pop()!); },
+    same() { begin(day); },
+    copy() {
+      const rows = [['market', 'date', 'decision in', 'decision out', 'side', many, 'in', 'stop', 'out', 'ended by', 'result', 'over the rule'], ...run.trades.map((t) => [run.d.name, run.d.date, t.from + 1, t.to! < r.steps ? t.to! + 1 : 'end', t.side > 0 ? 'buy' : 'sell', t.units, t.entry / 100, t.stop ? t.stop / 100 : '', t.out! / 100, ways[t.how!], (t.result! / 100).toFixed(2), t.over ? 'yes' : 'no'])];
+      const b = box.querySelector<HTMLElement>('[data-do="copy"]')!;
+      navigator.clipboard.writeText(rows.map((x) => x.join('\t')).join('\n')).then(() => { b.textContent = 'Copied'; }, () => { b.textContent = 'The browser did not allow it'; }).finally(() => setTimeout(() => { b.textContent = 'Copy for a spreadsheet'; }, 2500));
+    },
+  };
+  box.addEventListener('click', (e) => { const b = (e.target as Element).closest<HTMLElement>('[data-do]'); if (b && phase !== 'runs') { if (['buy', 'sell', 'wait', 'keep'].includes(b.dataset.do!)) say('hear', ''); acts[b.dataset.do!](); } });
+  field('units').addEventListener('input', () => { own = true; plan(); });
+  field('away').addEventListener('input', () => plan());
+  field('rule').addEventListener('keydown', (e) => { if (e.key === 'Enter') acts.begin(); });
+  new ResizeObserver(() => picture()).observe(chart);
+  show();
+</script>
+
+<style>
+  .bday-in { border: 1px solid var(--line); border-radius: 10px; padding: 24px 24px 20px; }
+  .bday .bday-title { margin: 0 0 16px; font: 700 17px/1.35 Manrope, sans-serif; color: var(--ink); }
+  .bday p { margin: 0; }
+  .bday dt { font-size: 14px; color: var(--muted); }
+  .bday dd { margin: 2px 0 0; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .bday-top { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 0 0 14px; }
+  .bday-chart :global(svg), .bday-strip :global(svg) { display: block; width: 100%; height: auto; overflow: visible; font: 500 12.5px/1 Manrope, sans-serif; }
+  .bday-chart :global(text), .bday-strip :global(text) { fill: var(--muted); font-variant-numeric: tabular-nums; }
+  .bday-chart :global(.bd-past) { fill: var(--tint); }
+  .bday-chart :global(.bd-rule) { stroke: #eeebf2; }
+  .bday-chart :global(.bd-thin) { fill: none; stroke-width: 1; }
+  .bday-chart :global(.bd-thin.up) { stroke: #a79fb5; }
+  .bday-chart :global(.bd-thin.down) { stroke: #4a4356; }
+  .bday-chart :global(.bd-body.up) { fill: #b9b2c5; }
+  .bday-chart :global(.bd-body.down) { fill: #4a4356; }
+  .bday-chart :global(.bd-now) { stroke: var(--ink); stroke-dasharray: 2 4; }
+  .bday-chart :global(.bd-price) { fill: var(--ink); font-weight: 700; }
+  .bday-chart :global(.bd-level) { fill: none; stroke-width: 1.5; }
+  .bday-chart :global(.bd-level.stop) { stroke: var(--ink); stroke-dasharray: 5 4; }
+  .bday-chart :global(.bd-level.shut) { stroke: var(--stop); stroke-width: 2; }
+  .bday-chart :global(.bd-say) { font-weight: 600; fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+  .bday-chart :global(.bd-say.shut) { fill: var(--stop); }
+  .bday-chart :global(.bd-held) { stroke: var(--violet); stroke-width: 1.5; }
+  .bday-chart :global(.bd-in) { fill: var(--violet); stroke: #fff; stroke-width: 1.5; paint-order: stroke; }
+  .bday-chart :global(.bd-out) { fill: #fff; stroke: var(--violet); stroke-width: 2.5; }
+  .bday-chart :global(.bd-out.stop) { stroke: var(--ink); }
+  .bday-chart :global(.bd-out.exchange) { fill: var(--stop); stroke: #fff; stroke-width: 2; }
+  .bday-hear { min-height: 24px; padding-top: 6px; font-size: 14.5px; line-height: 1.4; font-weight: 600; color: var(--violet); font-variant-numeric: tabular-nums; }
+  .bday-panel { padding-top: 10px; font-size: 16px; line-height: 1.5; }
+  .bday-panel[data-panel='flat'], .bday-panel[data-panel='in'] { min-height: 206px; display: flex; flex-direction: column; }
+  .bday-panel[hidden] { display: none !important; }
+  .bday.runs .bday-panel { opacity: .45; }
+  .bday-fields { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; align-items: end; }
+  .bday-panel[data-panel='before'] .bday-fields { grid-template-columns: 1fr 1fr; margin-top: 14px; }
+  .bday label { font-size: 14px; line-height: 1.35; color: var(--text); }
+  .bday input { display: block; box-sizing: border-box; width: 100%; height: 46px; margin-top: 6px; padding: 0 12px; border: 1px solid #b8b3c1; border-radius: 6px; background: #fff; color: var(--ink); font: 600 16px/1 Manrope, sans-serif; font-variant-numeric: tabular-nums; }
+  .bday button { min-height: 46px; padding: 8px 14px; border: 1px solid #b8b3c1; border-radius: 6px; background: #fff; color: var(--ink); font: 600 15.5px/1.3 Manrope, sans-serif; cursor: pointer; }
+  .bday button:hover:not(:disabled) { border-color: var(--violet); color: var(--violet); }
+  .bday button:disabled { opacity: .45; cursor: default; }
+  .bday button:focus-visible, .bday input:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+  .bday .bday-main { border-color: var(--violet); background: var(--violet); color: #fff; }
+  .bday .bday-main:hover:not(:disabled) { background: var(--violet-dark); color: #fff; }
+  .bday .bday-note { margin: 12px 0 14px; font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .bday .bday-note.over { color: var(--stop); }
+  .bday-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: auto; }
+  .bday-three.two { grid-template-columns: 1fr 1fr; }
+  .bday-three button { min-height: 64px; text-align: left; }
+  .bday-three b { display: block; font-size: 17px; }
+  .bday-three span { display: block; font-size: 14px; font-weight: 500; color: var(--muted); }
+  .bday-now { display: flex; justify-content: space-between; gap: 16px; font-size: 19px; font-variant-numeric: tabular-nums; }
+  .bday-now b { color: var(--ink); }
+  .bday-now span { font-weight: 700; white-space: nowrap; color: var(--violet); }
+  .bday-now span.less { color: var(--stop); }
+  .bday-was b { display: block; font-size: 24px; line-height: 1.25; letter-spacing: -.02em; color: var(--ink); outline: none; }
+  .bday-was span { display: block; margin-top: 4px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .bday-sum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; padding: 14px 16px; border-radius: 8px; background: var(--tint); }
+  .bday-sum dd { font-size: 21px; }
+  .bday-strip { margin-top: 14px; }
+  .bday-strip :global(.bd-coins) { fill: #c9c2d6; }
+  .bday-strip :global(.bd-axis) { stroke: #b8b3c1; }
+  .bday-strip :global(.bd-you) { stroke: var(--violet); stroke-width: 2.5; }
+  .bday-strip :global(.bd-me) { fill: var(--violet); font-weight: 700; font-size: 14px; }
+  .bday-list { margin-top: 16px; }
+  .bday-list summary { padding: 6px 0; font-weight: 600; color: var(--violet); cursor: pointer; }
+  .bday-list :global(.tablewrap) { margin: 8px 0 14px; }
+  .bday-list :global(:is(th, td):nth-child(6)) { padding-left: 22px; }
+  .bday-after { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  @media (max-width: 600px) {
+    .bday-in { padding: 18px 14px 14px; }
+    .bday-top { grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+    .bday-fields { grid-template-columns: 1fr 1fr; }
+    .bday-fields [data-do='fit'] { grid-column: 1 / -1; }
+    .bday-panel[data-panel='flat'] { min-height: 276px; }
+    .bday-three { gap: 8px; }
+    .bday-three button { padding: 8px 10px; }
+    .bday-three span { font-size: 14px; line-height: 1.3; }
+    .bday-sum { grid-template-columns: 1fr; gap: 10px; }
+    .bday-sum div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .bday-after button { flex: 1 1 100%; }
+  }
+</style>

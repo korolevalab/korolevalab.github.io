@@ -23,7 +23,7 @@ const course = {
     <div class="row"><a class="btn" href={address(list[0])}>Start with the first lesson</a></div>
   </PageHead>
   <div class="wrap"><div class="list" style="padding:28px 0 104px">
-    {list.map((l, i) => <a class="post" href={address(l)}><span>Lesson {i + 1}<br />{minutes(l.body)} minutes to read</span><div><h2>{l.data.title}</h2><p>{l.data.summary}</p></div></a>)}
+    {list.map((l, i) => <a class="post" href={address(l)}><span>{l.data.blind ? <>Blind day {l.data.blind}<br />20 decisions</> : <>Lesson {i + 1 - list.slice(0, i).filter((x) => x.data.blind).length}<br />{minutes(l.body)} minutes to read</>}</span><div><h2>{l.data.title}</h2><p>{l.data.summary}</p></div></a>)}
     <a class="post" href={guide}><span>Guide</span><div><h2>{guideName}</h2><p>{c.guide}</p></div></a>
   </div></div>
 </Base>

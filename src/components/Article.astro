@@ -33,7 +33,7 @@ const article = {
 <Base title={`${p.search} · Koroleva Lab`} description={p.summary} card={slug(post.id)} type="article" published={p.date} modified={p.updated ?? p.date}
   ld={[article, breadcrumbs([...whole, [p.search, address]], lang)]}>
   <PageHead title={p.title} lead={p.summary} crumbs={whole.map(([name, href]) => [at(lang, href), name])}>
-    <div class="meta"><span>{t.topics[p.topic]}</span><time datetime={p.date}>{f.date(p.date)}</time>{p.updated && <span>{fill(t.updated, { date: f.date(p.updated) })}</span>}<span>{fill(t.minutes, { n: minutes(post.body) })}</span></div>
+    <div class="meta"><span>{t.topics[p.topic]}</span><time datetime={p.date}>{f.date(p.date)}</time>{p.updated && <span>{fill(t.updated, { date: f.date(p.updated) })}</span>}<span>{p.blind ? '20 decisions' : fill(t.minutes, { n: minutes(post.body) })}</span></div>
   </PageHead>
   <div class="wrap cols">
     <article class="prose"><Content components={{ table: MdTable, pre: Pre }} /><Sources items={p.sources} title={t.sources} /></article>
