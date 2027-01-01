@@ -729,7 +729,7 @@ const fr: IndustryWords = {
     ],
     'companies-registered-at-the-same-address': [
       'Quand une adresse ou un dirigeant en commun relie vraiment deux sociétés',
-      '89\u00a0088 sociétés partagent un immeuble à Londres. Un exercice pour distinguer un vrai lien entre deux sociétés d’une coïncidence, et pour le dessiner de façon que d’autres puissent le vérifier.',
+      'Environ 89\u00a0000 sociétés partagent un immeuble à Londres. Un exercice pour distinguer un vrai lien entre deux sociétés d’une coïncidence, et pour le dessiner de façon que d’autres puissent le vérifier.',
     ],
     'ofac-50-percent-rule-example': [
       'Listes de sanctions et règle des 50\u00a0%, avec un cas réel',

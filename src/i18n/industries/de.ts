@@ -729,7 +729,7 @@ const de: IndustryWords = {
     ],
     'companies-registered-at-the-same-address': [
       'Wann eine gemeinsame Adresse oder ein Geschäftsführer zwei Firmen wirklich verbindet',
-      '89.088 Firmen teilen sich ein Haus in London. Eine Übung: eine echte Verbindung zwischen zwei Firmen von einem Zufall unterscheiden und sie so zeichnen, dass andere sie prüfen können.',
+      'Rund 89.000 Firmen teilen sich ein Haus in London. Eine Übung: eine echte Verbindung zwischen zwei Firmen von einem Zufall unterscheiden und sie so zeichnen, dass andere sie prüfen können.',
     ],
     'ofac-50-percent-rule-example': [
       'Sanktionslisten und die 50-Prozent-Regel, an einem echten Beispiel',

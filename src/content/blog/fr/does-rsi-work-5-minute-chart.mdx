@@ -103,7 +103,7 @@ Les trois mêmes signaux sur les huit marchés, résultat moyen en R après frai
 <Table head={['Signal', ...TFS.map(([tf]) => frames[tf])]} num={[1, 2, 3, 4, 5]}
   rows={[['RSI(14)', 'rsi'], ['RSI(2)', 'rsi2'], ['Divergence', 'divergence']].map(([name, k]) => [name, ...TFS.map(([tf]) => R(d.setups[k][tf].net))])} />
 
-Les bougies plus longues perdent moins, parce que le stop est plus large et que les mêmes frais pèsent moins. Aucun des 15 résultats n’est au-dessus de zéro.
+Les bougies d’une heure et de quatre heures perdent beaucoup moins que celles de cinq minutes, parce que le stop est plus large et que les mêmes frais pèsent moins. En bougies journalières, les trois signaux perdent de nouveau plus qu’en quatre heures. Aucun des 15 résultats n’est au-dessus de zéro.
 
 C’est là où Connors l’utilisait que le RSI s’approche le plus d’un résultat : le RSI(2) en bougies journalières sur le S&P 500. Il a rapporté {R(d.daily.older)} R par trade dans la moitié ancienne
 de l’historique depuis {d.daily.from} et {R(d.daily.newer)} R dans la récente, {big(d.daily.n)} trades en tout. Le S&P 500 est aussi monté pendant la plus grande partie de cette période. Comparé à

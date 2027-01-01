@@ -729,7 +729,7 @@ const pt: IndustryWords = {
     ],
     'companies-registered-at-the-same-address': [
       'Quando o mesmo endereço ou administrador liga de fato duas empresas',
-      '89.088 empresas dividem um prédio em Londres. Um exercício para distinguir um vínculo real entre duas empresas de uma coincidência, e para desenhá-lo de um jeito que outros possam conferir.',
+      'Cerca de 89 mil empresas dividem um prédio em Londres. Um exercício para distinguir um vínculo real entre duas empresas de uma coincidência, e para desenhá-lo de um jeito que outros possam conferir.',
     ],
     'ofac-50-percent-rule-example': [
       'Listas de sanções e a regra dos 50%, com um exemplo real',

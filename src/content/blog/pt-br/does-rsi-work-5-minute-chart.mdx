@@ -107,7 +107,7 @@ Os mesmos três sinais nos oito mercados, resultado médio em R depois dos custo
 <Table head={['Sinal', ...TFS.map(([tf]) => frames[tf])]} num={[1, 2, 3, 4, 5]}
   rows={[['IFR(14)', 'rsi'], ['IFR(2)', 'rsi2'], ['Divergência', 'divergence']].map(([name, k]) => [name, ...TFS.map(([tf]) => R(d.setups[k][tf].net))])} />
 
-Candles mais longos perdem menos, porque o stop fica mais distante e os mesmos custos pesam menos. Nenhum dos 15 resultados está acima de zero.
+Candles de uma hora e de quatro horas perdem muito menos que os de cinco minutos, porque o stop fica mais distante e os mesmos custos pesam menos. Nos candles diários, os três sinais voltam a perder mais do que nos de quatro horas. Nenhum dos 15 resultados está acima de zero.
 
 O IFR chega mais perto de funcionar onde Connors o usava: o IFR(2) em candles diários do S&P 500. Ele rendeu {R(d.daily.older)} R por operação na metade mais antiga
 do histórico, que começa em {d.daily.from}, e {R(d.daily.newer)} R na mais recente, com {d.daily.n} operações ao todo. O S&P 500 também subiu durante a maior parte desse tempo. Na comparação com

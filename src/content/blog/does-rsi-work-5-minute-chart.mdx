@@ -98,7 +98,7 @@ The same three signals on all eight markets, average result in R after costs.
 <Table head={['Signal', ...TFS.map(([, name]) => name.replace('minutes', 'min'))]} num={[1, 2, 3, 4, 5]}
   rows={[['RSI(14)', 'rsi'], ['RSI(2)', 'rsi2'], ['Divergence', 'divergence']].map(([name, k]) => [name, ...TFS.map(([tf]) => R(d.setups[k][tf].net))])} />
 
-Longer candles lose less, because the stop is wider and the same costs weigh less. None of the 15 results is above zero.
+Hourly and four-hour candles lose far less than five-minute ones, because the stop is wider and the same costs weigh less. On daily candles all three signals lose more again than on four-hour ones. None of the 15 results is above zero.
 
 RSI comes closest to working where Connors used it: RSI(2) on daily candles of the S&P 500. It earned {R(d.daily.older)} R a trade in the older half
 of the history since {d.daily.from} and {R(d.daily.newer)} R in the newer half, {d.daily.n} trades in all. The S&P 500 also rose for most of that time. Measured against

@@ -729,7 +729,7 @@ const es: IndustryWords = {
     ],
     'companies-registered-at-the-same-address': [
       'Cuándo una dirección o un administrador en común unen de verdad a dos empresas',
-      '89.088 empresas comparten un edificio de Londres. Un ejercicio para distinguir un vínculo real entre dos empresas de una casualidad, y para dibujarlo de modo que otros puedan comprobarlo.',
+      'Unas 89.000 empresas comparten un edificio de Londres. Un ejercicio para distinguir un vínculo real entre dos empresas de una casualidad, y para dibujarlo de modo que otros puedan comprobarlo.',
     ],
     'ofac-50-percent-rule-example': [
       'Las listas de sanciones y la regla del 50%, con un ejemplo real',

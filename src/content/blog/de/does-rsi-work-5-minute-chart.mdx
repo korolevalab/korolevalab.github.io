@@ -104,7 +104,7 @@ Dieselben drei Signale an allen acht Märkten, durchschnittliches Ergebnis in R 
 <Table head={['Signal', ...TFS.map(([tf]) => frames[tf])]} num={[1, 2, 3, 4, 5]}
   rows={[['RSI(14)', 'rsi'], ['RSI(2)', 'rsi2'], ['Divergenz', 'divergence']].map(([name, k]) => [name, ...TFS.map(([tf]) => R(d.setups[k][tf].net))])} />
 
-Längere Kerzen verlieren weniger, weil der Stop weiter entfernt ist und dieselben Kosten weniger wiegen. Keines der 15 Ergebnisse liegt über null.
+Stunden- und Vier-Stunden-Kerzen verlieren viel weniger als Fünf-Minuten-Kerzen, weil der Stop weiter entfernt ist und dieselben Kosten weniger wiegen. Auf Tageskerzen verlieren alle drei Signale wieder mehr als auf Vier-Stunden-Kerzen. Keines der 15 Ergebnisse liegt über null.
 
 Am ehesten funktioniert der RSI dort, wo Connors ihn einsetzte: RSI(2) auf Tageskerzen des S&P 500. Er verdiente {R(d.daily.older)} R pro Trade in der älteren Hälfte
 der Historie seit {d.daily.from} und {R(d.daily.newer)} R in der jüngeren, insgesamt {d.daily.n} Trades. Allerdings ist auch der S&P 500 in dieser Zeit meistens gestiegen. Verglichen mit

@@ -103,7 +103,7 @@ Las mismas tres señales en los ocho mercados, resultado medio en R después de 
 <Table head={['Señal', ...TFS.map(([tf]) => frames[tf])]} num={[1, 2, 3, 4, 5]}
   rows={[['RSI(14)', 'rsi'], ['RSI(2)', 'rsi2'], ['Divergencia', 'divergence']].map(([name, k]) => [name, ...TFS.map(([tf]) => R(d.setups[k][tf].net))])} />
 
-Las velas más largas pierden menos, porque el stop es más amplio y los mismos costos pesan menos. Ninguno de los 15 resultados está por encima de cero.
+Las velas de una hora y de cuatro horas pierden mucho menos que las de cinco minutos, porque el stop es más amplio y los mismos costos pesan menos. En velas diarias, las tres señales vuelven a perder más que en las de cuatro horas. Ninguno de los 15 resultados está por encima de cero.
 
 Donde el RSI está más cerca de funcionar es donde lo usaba Connors: RSI(2) en velas diarias del S&P 500. Ganó {R(d.daily.older)} R por operación en la mitad más antigua
 del historial, que arranca en {d.daily.from}, y {R(d.daily.newer)} R en la más reciente, {d.daily.n} operaciones en total. También es verdad que el S&P 500 subió durante la mayor parte de ese tiempo. Comparada con
