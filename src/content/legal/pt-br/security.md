@@ -11,7 +11,7 @@ updated: "2026-12-31"
 ## No navegador
 
 - **Uma cópia para cada pessoa.** A sua tem contêiner, banco de dados, arquivos e chaves próprios. Uma cópia não recebe resposta de outra.
-- **Uma porta vigiada.** Toda solicitação passa primeiro pelo login. Uma senha tem pelo menos 15 caracteres, e só guardamos o hash dela. Atrás da senha pode haver ainda um código gerado pelo seu telefone.
+- **Uma porta vigiada.** Toda solicitação passa primeiro pelo login. Uma senha tem pelo menos 8 caracteres, com letras e números, e só guardamos o hash dela. Atrás da senha pode haver ainda um código gerado pelo seu telefone.
 - **Você fica sabendo.** Escrevemos a você quando alguém entra a partir de um navegador novo, quando a sua senha é alterada e quando vários códigos errados vêm depois da senha certa.
 - **Com criptografia.** O seu navegador e o servidor se comunicam por https. O backup diário do servidor é criptografado, e a chave dele fica em outro lugar.
 - **Quando a abrimos.** Só se você nos pedir ajuda com algo que está nela ou se uma lei nos obrigar a isso. O que vemos dela sem abri-la está na página sobre [privacidade](/pt-br/privacy/).

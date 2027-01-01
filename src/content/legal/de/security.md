@@ -11,7 +11,7 @@ updated: "2026-12-31"
 ## Im Browser
 
 - **Eine Kopie für jeden.** Ihre hat einen eigenen Container, eine eigene Datenbank, eigene Dateien und eigene Schlüssel. Keine Kopie bekommt von einer anderen eine Antwort.
-- **Eine bewachte Tür.** Jede Anfrage muss zuerst durch die Anmeldung. Ein Passwort hat mindestens 15 Zeichen, und wir speichern nur seinen Hashwert. Hinter dem Passwort kann noch ein Code von Ihrem Telefon stehen.
+- **Eine bewachte Tür.** Jede Anfrage muss zuerst durch die Anmeldung. Ein Passwort hat mindestens 8 Zeichen mit Buchstaben und Ziffern, und wir speichern nur seinen Hashwert. Hinter dem Passwort kann noch ein Code von Ihrem Telefon stehen.
 - **Sie erfahren davon.** Wir schreiben Ihnen, wenn sich jemand in einem neuen Browser anmeldet, wenn Ihr Passwort geändert wird und wenn auf das richtige Passwort mehrere falsche Codes folgen.
 - **Verschlüsselt.** Ihr Browser und der Server sprechen https miteinander. Das tägliche Backup des Servers ist verschlüsselt, und der Schlüssel dazu liegt an einem anderen Ort.
 - **Wann wir sie öffnen.** Nur wenn Sie uns bitten, Ihnen bei etwas darin zu helfen, oder wenn ein Gesetz uns dazu verpflichtet. Was wir sonst von ihr sehen, steht auf der Seite [Datenschutz](/de/privacy/).

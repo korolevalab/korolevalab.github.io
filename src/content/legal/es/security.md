@@ -11,7 +11,7 @@ updated: "2026-12-31"
 ## En el navegador
 
 - **Una copia para cada persona.** La suya tiene contenedor, base de datos, archivos y claves propios. Ninguna copia recibe respuesta de otra.
-- **Una puerta vigilada.** Toda petición pasa primero por el inicio de sesión. Una contraseña tiene al menos 15 caracteres, y guardamos solo su huella. Detrás de ella puede haber además un código que genera su teléfono.
+- **Una puerta vigilada.** Toda petición pasa primero por el inicio de sesión. Una contraseña tiene al menos 8 caracteres, con letras y números, y guardamos solo su huella. Detrás de ella puede haber además un código que genera su teléfono.
 - **Usted se entera.** Le escribimos cuando alguien inicia sesión desde un navegador nuevo, cuando cambia su contraseña y cuando a la contraseña correcta le siguen varios códigos equivocados.
 - **Cifrado.** Su navegador y el servidor se comunican por https. La copia de seguridad diaria del servidor está cifrada, y su clave se guarda en otro lugar.
 - **Cuándo la abrimos.** Solo si usted nos pide ayuda con algo que hay en ella o si una ley nos obliga. Lo que vemos de ella sin abrirla se explica en la página de [privacidad](/es/privacy/).

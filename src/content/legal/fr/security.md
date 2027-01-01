@@ -11,7 +11,7 @@ updated: "2026-12-31"
 ## Dans le navigateur
 
 - **Une copie par personne.** La vôtre a son propre conteneur, sa base de données, ses fichiers et ses clés. Une copie n’obtient aucune réponse d’une autre.
-- **Une porte gardée.** Chaque requête passe d’abord par la connexion. Un mot de passe compte au moins 15 caractères, et nous n’en gardons que l’empreinte. Un code que votre téléphone génère peut s’y ajouter.
+- **Une porte gardée.** Chaque requête passe d’abord par la connexion. Un mot de passe compte au moins 8 caractères, avec des lettres et des chiffres, et nous n’en gardons que l’empreinte. Un code que votre téléphone génère peut s’y ajouter.
 - **Vous êtes prévenu.** Nous vous écrivons quand quelqu’un se connecte depuis un nouveau navigateur, quand votre mot de passe est modifié et quand plusieurs codes erronés suivent le bon mot de passe.
 - **Chiffrement.** Votre navigateur et le serveur communiquent en https. La sauvegarde quotidienne du serveur est chiffrée, et la clé se trouve ailleurs.
 - **Quand nous l’ouvrons.** Seulement si vous nous demandez de vous aider sur quelque chose qui s’y trouve, ou si une loi nous y oblige. Ce que nous en voyons sans l’ouvrir figure sur la page [Confidentialité](/fr/privacy/).

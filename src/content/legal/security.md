@@ -11,7 +11,7 @@ updated: "2026-12-31"
 ## In the browser
 
 - **A copy for each person.** Yours has a container, a database, files and keys of its own. One copy gets no answer from another.
-- **A guarded door.** Every request passes the sign-in first. A password has at least 15 characters, and we keep only its fingerprint. A code from your phone can stand behind it.
+- **A guarded door.** Every request passes the sign-in first. A password has at least 8 characters, with letters and digits, and we keep only its fingerprint. A code from your phone can stand behind it.
 - **You hear about it.** We write to you when somebody signs in from a new browser, when your password is changed, and when several wrong codes follow the right password.
 - **Encrypted.** Your browser and the server speak https. The daily backup of the server is encrypted, and the key to it lies elsewhere.
 - **When we open it.** Only if you ask us to help you with something in it, or if a law obliges us to. What we see of it otherwise is on the page about [privacy](/privacy/).
