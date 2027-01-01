@@ -130,7 +130,8 @@ A person who opens an English address from outside is led to the language of the
 
 - The words are in `src/lib/industries.ts`, the pages in `src/pages/gotha/industries/`.
 - The names and the lines in the menu and on `/gotha/` are `ui.industries` in all six languages, in the same order. The build stops if the addresses differ.
-- The drawings are in `src/lib/schemes.ts`: for each page a large one, wide and for narrow screens, and a small one for the cards, and a second one for five of them. They are written into the page as SVG. The people and companies in them are made up; look a new name up before you use it.
+- Each page opens with a real case from the public record (`scene`) and has a second one further down (`detail`). Every case is worked out in a lesson or a post, which holds the facts and the sources: change both together. `src/components/Case.astro` lays it out, `src/components/Exhibits.astro` shows the photos and the papers.
+- A picture is named by its folder and name in `src/assets`. The credit and the licence stand on the page beside it. Marks on papers are violet.
 - Pictures for links in messages are `industries` and `industry-…` in `python/cards.py`.
 
 ## Where things are
@@ -192,5 +193,6 @@ A person who opens an English address from outside is led to the language of the
 | Photos, measurements, satellite passes and Sun times of the post on working out when a photo was taken | `src/assets/pad` and `src/generated/pad.json`, written by `python/pad.py` from Wikimedia Commons (US National Geospatial-Intelligence Agency, public domain; Brian Jeffery Beggerly, CC BY 2.0, needs the name beside the photo), Copernicus (Sentinel-2, needs its credit line beside the pictures) and the amateur orbit of USA 224 |
 | Photo, clues, shaded map and the fit of the post on finding out where a photo was taken | `src/assets/place` and `src/generated/place.json`, written by `python/place.py` from Wikimedia Commons (Caidsltd, CC BY 4.0, needs the name beside the photo), OpenStreetMap, the Environment Agency, Copernicus and NASA |
 | Satellite pictures, measurements and ship counts of the post on checking the news | `src/assets/suez` and `src/generated/suez.json`, written by `python/suez.py` from the open pictures of Copernicus (Sentinel-1 and Sentinel-2, need their credit line beside the pictures) |
+| Cards, cut photos, two papers with violet marks and the map of the demo on the pages of the industries | `src/assets/industries`, written by `python/industries.py` from the pictures of the posts, whose sources are named in this table. The photos of `abroad` and `hull` keep their licences: Raimond Spekking and Michielverbeek CC BY-SA 4.0, Baycrest CC BY-SA 2.5, kees torn CC BY-SA 2.0 |
 | Satellite pictures, places and distances of the post on aircraft that are oil platforms | `src/assets/signals` and `src/generated/signals.json`, written by `python/signals.py` from the open pictures of NASA (GIBS) and Copernicus (Sentinel-2, needs its credit line beside the pictures) |
 | Numbers of the post on companies in the UAE | `src/generated/uae.json`, written by `python/uae.py` from the LEI index and the sanctions lists that Gotha has downloaded |

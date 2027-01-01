@@ -36,8 +36,8 @@ CARDS = {
     "industry-defence": ("The fourth name behind the supplier", "Gotha for defence and national security"),
     "industry-police": ("The case is in the dates", "Gotha for law enforcement"),
     "industry-cyber": ("One letter away from your name", "Gotha for cyber threat intelligence"),
-    "industry-banking": ("24 percent is a number somebody chose", "Gotha for banks"),
-    "industry-insurance": ("Bad luck rarely shares a director", "Gotha for insurers"),
+    "industry-banking": ("44.95 percent is a number somebody chose", "Gotha for banks"),
+    "industry-insurance": ("Every loss has a witness", "Gotha for insurers"),
 }
 
 # The same pages in the other languages (src/i18n), drawn into a folder of their own: public/og/es and so on.

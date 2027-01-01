@@ -1,32 +1,34 @@
 /**
  * The pages under /gotha/industries/: what Gotha does for one field of work, in the words of that field. In English, like the documentation.
- * Every claim rests on a topic of the documentation (src/content/help/gotha). The drawings are in schemes.ts, the page is src/pages/gotha/industries/[industry].astro.
+ * Every claim about Gotha rests on a topic of the documentation (src/content/help/gotha). Each page opens with a real case, which a lesson or a post works out step by step: facts and sources stand there, and both are changed together.
+ * The pictures come from src/assets by folder and name, the page is src/pages/gotha/industries/[industry].astro.
  */
 import { words } from '../i18n';
 import { address as postAddress, all } from './blog';
-import type { Detail, Industry } from './schemes';
 
 type Pairs = [string, string][];
+/** A picture in src/assets as folder/name. `label` stands on a photo or under a paper, `bar` is the length on its scale and `share` how much of the width that takes. */
+export interface Exhibit { src: string; alt: string; label?: string; bar?: string; share?: number }
 /** A heading, a text and the page that goes deeper. */
 type Use = [head: string, text: string, href: string];
 
 export interface Page {
   slug: string;
-  /** Its drawings in schemes.ts. */
-  scheme: Industry;
+  /** The word for it in the names of its pictures. */
+  key: 'government' | 'defence' | 'police' | 'cyber' | 'banking' | 'insurance';
   /** For search results: 60 characters at most, then the description with 160. */
   title: string;
   description: string;
   h1: string;
   lead: string;
   demo: [href: string, label: string];
-  /** The large drawing at the top. */
-  scene: { title: string; text: string; alt: string };
+  /** A case from the public record: photos, the papers that settle it, and its days or numbers in a row. */
+  scene: { title: string; text: string[]; go: [href: string, label: string]; photos: Exhibit[]; papers: Exhibit[]; line: Pairs; credit: string };
   /** What the field knows and no brochure says. */
   creed: [title: string, ...text: string[]];
   uses: { title: string; items: Use[] };
-  /** The second drawing, or for the cyber page a story in the program. */
-  detail: { title: string; text: string[]; go: [href: string, label: string]; art?: Detail; alt?: string };
+  /** A second real thing, or for the cyber page a story in the program. */
+  detail: { title: string; text: string[]; go: [href: string, label: string]; exhibits?: Exhibit[]; credit?: string };
   /** A picture of the program. */
   shot: { title: string; text: string[]; alt: string; go: [href: string, label: string] };
   questions: { title: string; items: string[] };
@@ -46,15 +48,24 @@ const whoSees = 'The sanctions lists and seven of the eight aircraft registers a
 
 export const INDUSTRIES: Page[] = [
   {
-    slug: 'government', scheme: 'government',
+    slug: 'government', key: 'government',
     title: 'OSINT for government and public procurement · Gotha',
     description: 'Check bidders, owners and conflicts of interest before public money moves. Gotha reads registries, contracts, lobbying and sanctions, with proof for the audit.',
     h1: 'Public money leaves a trail',
     lead: 'Who bids, who owns the bidder, and who sits on both sides of the table. Gotha is OSINT software that reads company registries, contract registers and the press, and draws the ties between a budget and the people behind it.',
     demo: ['/gotha/demo/links/', 'See hidden links in the demo'],
     scene: {
-      title: 'Three bids, one man behind them', text: 'Each offer is in order. Only side by side do they show a director, a former director and an owner with one name.',
-      alt: 'A tender for a bridge of 64 million euros, three bidders and the person behind them. Ruben Salvarte has been a director of Veltrano Works since 2019, owns the winner Ostrell Build through a holding, and was a director of Cadmora Civil until March. The head of procurement is his sister.',
+      title: 'One card payment, 1,108 mattresses',
+      text: ['In January 2025 a town in the north of Brazil paid a food wholesaler 1.6 million reais by card. Seen alone, the line in the federal table looks like a scandal.',
+        'The contract stands in another register. It was for food, soap and bedding, for families after heavy rain. Each record knows a part, and only together do they tell the story.'],
+      go: [lesson('how-to-search-government-spending-in-another-language'), 'Follow the payment step by step'],
+      photos: [{ src: 'cartao/town', label: 'São Miguel do Guamá, Brazil, 18 July 2024', bar: '2 km', share: 18.2, alt: 'A satellite picture of a town with red roofs on a brown river that winds through dark green forest' }],
+      papers: [
+        { src: 'cartao/purpose', label: 'The contract: food baskets, cleaning and hygiene kits and bedding, for families hit by heavy rain', alt: 'The first clause of a contract in Portuguese. It lists food baskets, cleaning kits, hygiene kits and bedding for families affected by heavy rain in the town.' },
+        { src: 'cartao/items', label: 'Its second page: 1,108 mattresses at 415 reais', alt: 'Five lines of a list in typewriter letters with mattresses, blankets, pillowcases, sheets and pillows, their quantities and prices' },
+      ],
+      line: [['29 November 2024', 'The tender expects to pay 2,484,967 reais'], ['3 January 2025', 'The contract says 1,896,054'], ['17 January 2025', 'The card pays 1,593,082'], ['302,972 reais', 'The gap between the last two, and the next question']],
+      credit: 'Contains modified Copernicus Sentinel data 2024. Papers: Portal da Transparência and PNCP, the register of public contracts in Brazil.',
     },
     creed: ['A rigged tender looks perfect on paper',
       'Three offers, three letterheads, three signatures. Everything in the folder is in order, because the folder was made to be looked at. What gives it away stands elsewhere: in a commercial register two countries away, in an old list of directors, in a wedding announcement.',
@@ -67,13 +78,18 @@ export const INDUSTRIES: Page[] = [
       ['Declarations of assets', 'Aircraft, ships and land of a person, and of the companies that hold them instead.', docs('assets-and-property')],
       ['The file for the auditor', 'Every fact with its quote, its saved page and the day, in one package that opens without Gotha.', docs('hand-over-the-evidence')],
     ] },
-    detail: { title: 'The winner was 41 days old', art: 'age',
-      alt: 'The age of three bidders on the day of the tender. Veltrano Works was registered in 2012, Cadmora Civil in 2017, and Ostrell Build, which wins 64 million euros, 41 days before.',
-      text: ['The day a company was founded stands in almost every register, free for anybody to read. Alone it means nothing. Beside the day of the tender it is a question.',
-        'Gotha puts the life of a company on one line: when it was registered, who came and went, what it has won since. Read the dates of all bidders together, and the folder begins to talk.'],
-      go: [docs('work-on-a-case'), 'How a case keeps its timeline'] },
-    shot: { title: 'Then follow the money out', text: ['€480 million go from a ministry to a builder without diggers. €83 million go on to a holding, and from there into a villa, a yacht and a jet. Nineteen days after the contract the money is back with the family.', 'The contract register, the company register, the offshore papers and the land register each know one part. Here they are one picture.'],
-      alt: 'The way of the money in Gotha: 480 million euros from the ministry of public works to Nortavia Obras, 83 million on to Corvantes Holding, and from there a villa in Antibes, a yacht and a Gulfstream jet', go: ['/gotha/#finds', 'See the whole story, find by find'] },
+    detail: { title: '89,054 companies behind one door',
+      exhibits: [
+        { src: 'industries/door', label: 'Shelton Street, London', alt: 'The dark purple ground floor of a brick house in a narrow street, with a black door' },
+        { src: 'shelton/counter', label: 'Active companies at 71 to 75 Shelton Street, 31 December 2026', alt: 'A search in the British register: 89,054 results. Only 10,000 results can be displayed.' },
+        { src: 'shelton/release', label: 'GOV.UK, 24 September 2026', alt: 'A press release: Seven linked companies shut down after Insolvency Service investigation with Companies House. The companies appeared unrelated until a joint investigation uncovered similar conduct concerns.' },
+      ],
+      text: ['Two bidders with this address may have nothing in common but a letterbox. Two bidders who share a barn in Devon have some explaining to do.',
+        'Gotha compares the directors, addresses, accounts and certificates of everybody in a tender, and a rare thing in common weighs more than a common one. What is left at the top is worth a question to the bidder.'],
+      credit: `Photo: Maggie Jones, public domain, cut. The house with the companies stands at the other end of the street. Register: Companies House. Release: ${link('https://www.gov.uk/government/news/seven-linked-companies-shut-down-after-insolvency-service-investigation-with-companies-house', 'GOV.UK')}, Open Government Licence v3.0.`,
+      go: [docs('hidden-links'), 'How hidden links are found'] },
+    shot: { title: 'Then hold the declaration against the map', text: ['In our example a deputy minister declares one flat of 84 square metres. The land register of France has a villa by the sea, bought by a company for €18.4 million.', 'Behind the company stands a holding on the British Virgin Islands, and behind the holding his daughter, a student. Every step has its source, and the plot lies on a real aerial photo.'],
+      alt: 'The page Property in Gotha: a villa by the sea on an aerial photo with the outline of its plot, and beside it the chain of owners from a company and a holding to the daughter of a deputy minister', go: ['/gotha/#finds', 'See the whole story, find by find'] },
     questions: { title: 'Questions for the day before the signature', items: ['Which two bidders share an address?', 'Who was on the board before the name was changed?', 'Who bought the land before the road was announced?', 'Who won the last time, and who lost to them?'] },
     desks: { title: 'Who opens it', items: [
       ['Procurement', 'Checks every bidder while the tender is still open.'],
@@ -99,15 +115,28 @@ export const INDUSTRIES: Page[] = [
     ask: 'Which tender would you open first?',
   },
   {
-    slug: 'defence-and-national-security', scheme: 'defence',
+    slug: 'defence-and-national-security', key: 'defence',
     title: 'OSINT for defence and national security · Gotha',
     description: 'OSINT software for defense and national security: who owns a supplier, export control and sanctions lists, aircraft, foreign influence, every step on record.',
     h1: 'The fourth name behind the supplier',
     lead: 'The part comes from a friendly country. The money behind it may come from another one. Gotha follows suppliers, owners and aircraft across borders, and holds every name on the way against sanctions and export control lists.',
     demo: ['/gotha/demo/graph/', 'Open a network in the demo'],
     scene: {
-      title: 'Clean, clean, clean, listed', text: 'Check the supplier, and nothing comes up. Follow its owners, and at the third step a sanctions list answers.',
-      alt: 'A network of suppliers in rings around you. One way leads from Halvik Bearings in Norway, clean on every list, to its owner Tessaro Group in Czechia, to Orvenna Holding in Estonia, and to Zorvane Export, which is on two sanctions lists.',
+      title: 'A British chip, an owner in Shanghai',
+      text: ['Nexperia makes small, cheap chips, for coffee machines and for cars. When they stopped arriving in the autumn of 2025, Honda halted a factory in Mexico.',
+        'Some of them begin their life near Manchester. Who controls the company there? Nobody, says the British register. A court in Amsterdam and an annual report in Chinese have a longer answer.'],
+      go: [lesson('how-to-follow-a-company-owner-abroad'), 'Follow the owner step by step'],
+      photos: [
+        { src: 'industries/chip', label: 'The chip, in a coffee machine', alt: 'A green circuit board with push buttons and small black chips. White letters say espresso, on and off, aroma, steam and water.' },
+        { src: 'industries/nijmegen', label: 'Nijmegen', alt: 'A dark office tower with a slight bend in its middle under a blue sky' },
+        { src: 'industries/hongkong', label: 'Hong Kong', alt: 'A very tall office tower with a pointed golden top above a hazy harbour city' },
+      ],
+      papers: [
+        { src: 'abroad/nobody', label: 'Companies House on Nexperia UK, 31 December 2026', alt: 'An entry of the British register: the company knows or has reasonable cause to believe that there is no registrable person or registrable relevant legal entity in relation to the company.' },
+        { src: 'abroad/court', label: 'Amsterdam Court of Appeal, October 2025: Yuching is the sole shareholder of Nexperia Holding, and Wingtech holds Yuching', alt: 'A paragraph of a decision in Dutch. Marked are the words that Yuching is the sole shareholder of Nexperia Holding and that all shares in Yuching are held indirectly by Wingtech.' },
+      ],
+      line: [['Hazel Grove', 'Nexperia UK Ltd. Its register names no owner'], ['Nijmegen', 'Nexperia B.V., and above it Nexperia Holding'], ['Hong Kong', 'Yuching Holding Ltd. In October 2025 a court put its votes with an administrator'], ['Shanghai', `Wingtech Technology, ${link('https://www.nexperia.com/about/news-events/press-releases/Nexperia-s-response-on-announcement-of-US-Government-regarding-Wingtech', 'added to the US Entity List')} in December 2024`]],
+      credit: `Photos, all cut, our versions under the same licences: Raimond Spekking, ${link('https://creativecommons.org/licenses/by-sa/4.0/', 'CC BY-SA 4.0')}; Michielverbeek, CC BY-SA 4.0; Baycrest, ${link('https://creativecommons.org/licenses/by-sa/2.5/', 'CC BY-SA 2.5')}. Marked by us.`,
     },
     creed: ['Nobody ships under the name on the list',
       'A listed company knows that its name is burnt. So the order comes from a young trading house, the payment from a third country, and the signature from a director nobody has heard of. Each of them passes.',
@@ -120,13 +149,14 @@ export const INDUSTRIES: Page[] = [
       ['Where a picture was taken', 'A shadow, the height of the sun and a satellite map turn a photo into a place on the ground.', docs('where-a-photo-was-taken')],
       ['Your own side of the fence', 'What the websites and the mail of a contractor show to anybody who looks.', docs('website-security')],
     ] },
-    detail: { title: 'One aircraft, three flags', art: 'airframe',
-      alt: 'One aircraft in three registers: a leasing company in Guernsey from 2018 to 2021, a holding in the Cayman Islands from 2021 to 2024, a trust in the United States since 2024. The serial number of the airframe is 5217 in all three.',
-      text: ['Aircraft change owners, registers and paint. The serial number stays on the airframe from the factory to the scrapyard.',
-        'Gotha lays the registers of the United States, Canada, Australia, Brazil, Norway, the Cayman Islands, Guernsey and the Isle of Man side by side and follows that number from one to the next. What comes out is a history, with a name for every flag.'],
-      go: [docs('assets-and-property'), 'How aircraft are looked up'] },
-    shot: { title: 'Ties look different on a map', text: ['People, companies and money of one investigation, each at its place, on satellite imagery. A cluster in a small port says something that no table would have said.', 'Press a name, and the lines lead to everybody it is tied to.'],
-      alt: 'A satellite map of the world in Gotha with 14 people and companies of one investigation and 18 ties between them: who runs or owns what, where the money went, and who is family', go: ['/gotha/demo/map/', 'Open the map in the demo'] },
+    detail: { title: 'A burnt launch pad, and no date',
+      exhibits: [{ src: 'industries/pad', alt: 'A round launch pad in a desert from above. Part of it is burnt black, labels point at damaged vehicles and a damaged tower, and thin masts throw shadows.' }],
+      text: ['In August 2019 an American president posted this picture of a launch pad in Iran. He did not say when it was taken. The shadow of a mast does: between 09:35 and 10:00, world time. On those days one satellite stood in the right place once, on 29 August at 09:44.',
+        'In Gotha a shadow takes three clicks: the top, the foot and the end. Give it the place and the day, and it says at which hours the sun stood that high. If it never did, the day or the place is wrong.'],
+      credit: `US National Geospatial-Intelligence Agency, public domain. ${link(lesson('how-to-find-when-a-photo-was-taken'), 'How the hour was found')}.`,
+      go: [docs('where-a-photo-was-taken'), 'Time and place from a shadow'] },
+    shot: { title: 'The same companies on a map', text: ['The companies of one investigation, each at its place, on satellite imagery. A cluster in one small town says something that no table would have said.', 'Press a name to open its record. People have a map of their own.'],
+      alt: 'The page Map in Gotha: eight companies of one investigation at their places in North and South America and Europe, on satellite imagery, with a list beside the map', go: ['/gotha/demo/map/show-organizations/', 'Open the map in the demo'] },
     questions: { title: 'Questions that do not fit into a search engine', items: ['Who owns the only plant that makes this part?', 'Which board do these two suppliers share?', 'Under which flag did this aircraft fly before?', 'Who paid the institute that wrote the report?'] },
     desks: { title: 'Who opens it', items: [
       ['Supply chain security', 'Knows the owners of a supplier before the contract, and hears when they change.'],
@@ -152,15 +182,24 @@ export const INDUSTRIES: Page[] = [
     ask: 'Which supplier do you know only by name?',
   },
   {
-    slug: 'law-enforcement', scheme: 'police',
+    slug: 'law-enforcement', key: 'police',
     title: 'OSINT software for law enforcement · Gotha',
     description: 'OSINT for police and investigators: people, companies, accounts, photos and crypto wallets on one timeline, with saved pages, checksums and a search log.',
     h1: 'The case is in the dates',
-    lead: 'A website registered at night. A company with one director. A yacht that changes hands. Each stands in a record of its own. Gotha lays them on one line, and keeps the proof behind every point.',
+    lead: 'A website registered at night. A company with one director. A ship that changes her name. Each stands in a record of its own. Gotha lays them on one line, and keeps the proof behind every point.',
     demo: ['/gotha/demo/investigations/20/', 'See an investigation in the demo'],
     scene: {
-      title: 'Two years of records, ten days that matter', text: 'Companies, websites, accounts, property and pages, read together. In March 2026 all five move at once.',
-      alt: 'Two years of records on five lines. Six of them fall between 2 and 11 March 2026: a website is registered at night, a company with one director appears, an old account takes a new name, his other company is struck off, a yacht changes its owner, and his biography is taken down.',
+      title: 'Five names, one number',
+      text: ['In January 2026 the French navy stopped a tanker between Spain and Morocco. The order that keeps everybody 500 metres away from her never says what she is called. It gives her number.',
+        'Names, flags and owners change. The number stays from the shipyard to the scrapyard, and every change has a date that somebody wrote down.'],
+      go: [lesson('how-to-find-out-who-owns-a-ship'), 'Follow the ship step by step'],
+      photos: [{ src: 'hull/rotterdam', label: 'Rotterdam, 8 February 2018', alt: 'A large blue and white tanker seen from behind at a jetty, with the name HS Tosca on the stern. A small barge lies beside her, cranes stand on the far bank.' }],
+      papers: [
+        { src: 'hull/order', label: 'Order of the maritime prefect of the Mediterranean, 23 January 2026', alt: 'Article 1 of a French order. Navigation, anchoring, diving and bathing are forbidden within 500 metres of the ship referenced IMO 9288851. The number is marked.' },
+        { src: 'hull/stern', label: 'The same number on her stern, eight years earlier', alt: 'The blue stern of a tanker with three lines of white letters: HS Tosca, Valletta, IMO 9288851' },
+      ],
+      line: [['October 2004', 'HS Tosca, later under the flag of Malta'], ['December 2018', 'Carlton, Marshall Islands'], ['July 2022', 'Carl. Liberia, Gabon, Barbados'], ['April 2025', 'Grinch. Comoros, a flag in doubt'], ['May 2026', 'Transformer, Russia']],
+      credit: `Photo: kees torn, ${link('https://creativecommons.org/licenses/by-sa/2.0/', 'CC BY-SA 2.0')}, cut, our version under the same licence. Names and flags: VesselFinder. Marked by us.`,
     },
     creed: ['People forget. Registers keep the date',
       'A witness remembers that it was in spring. The domain registry remembers the second of March. A suspect has never heard of the company. The commercial register has him as its director for eleven weeks.',
@@ -173,10 +212,12 @@ export const INDUSTRIES: Page[] = [
       ['Suspicious letters', 'Who really signed an email, which way it came, and what in it does not fit.', docs('check-an-email')],
       ['Assets', 'Aircraft, ships and land of a person, and of the companies that hold them instead.', docs('assets-and-property')],
     ] },
-    detail: { title: 'A page can vanish overnight. Its copy stays', art: 'proof',
-      alt: 'What is kept of a page in four steps: the page as it stood with the marked sentence, its address and the time, a SHA-256 checksum, and one package with facts, pages and the log of every search.',
-      text: ['Press one button in the browser, and Gotha keeps the page you have open: its picture, its words, the address, the time and a SHA-256 checksum. The sentence you marked comes along as a quote.',
+    detail: { title: 'The court asked where the copy came from',
+      exhibits: [{ src: 'industries/opinion', label: 'US Court of Appeals for the Fifth Circuit, 20 January 2022', alt: 'A paragraph of a judgment. Marked are two passages: there was no testimony to authenticate the archived webpage, and a private internet archive falls short of being a source whose accuracy cannot reasonably be questioned.' }],
+      text: ['142,000 dollars hung on the terms of an auction house, and the page was gone from its site. Two copies of it came before the judges. They threw out both, because nobody could say at first hand where the copies came from.',
+        'Press one button in the browser, and Gotha keeps the page you have open: its picture, its words, the address, the time and a SHA-256 checksum. The sentence you marked comes along as a quote.',
         'At the end the whole case leaves as one package that opens on any computer. A prosecutor reads the fact, the page behind it and the way that led there.'],
+      credit: `Public domain, marked by us. ${link(lesson('how-to-save-a-web-page-as-evidence'), 'The case, and how to save a page')}.`,
       go: [docs('hand-over-the-evidence'), 'What is in the package'] },
     shot: { title: 'They will ask where you did not look', text: ['Every search is written down with its place, its time and its reason. The empty ones as well: 24 places where there was nothing are a part of the answer.', 'Calls and visits to an archive go into the same list, so the work of months can be read in one go.'],
       alt: 'The list What was searched on the record of Elena Márquez in Gotha: 32 searches, 8 of them with a result and 24 without, and a button to download the list as a table', go: [docs('history-and-changes'), 'How the log is kept'] },
@@ -205,15 +246,24 @@ export const INDUSTRIES: Page[] = [
     ask: 'What is the first name in your case?',
   },
   {
-    slug: 'cyber-threat-intelligence', scheme: 'cyber',
+    slug: 'cyber-threat-intelligence', key: 'cyber',
     title: 'OSINT for cyber threat intelligence · Gotha',
     description: 'OSINT for cyber threat intelligence: look-alike domains, phishing letters, certificates, breaches, and the accounts and companies behind them. Open data only.',
     h1: 'One letter away from your name',
     lead: 'Before the false invoice comes the false domain. Gotha finds the names that look like yours, shows which of them can receive mail, and follows the certificate, the account and the company behind them.',
     demo: ['/gotha/demo/lookups/19/', 'See a domain check in the demo'],
     scene: {
-      title: 'Five of your doubles are taken. Two can receive mail', text: 'And those two stand on one certificate, so somebody prepared them together.',
-      alt: 'The domain solaraltiplano.example and eleven names that differ from it by one letter. Some are free, some are registered, and two of them, with a doubled r and with a figure one, are registered, take mail and share one certificate.',
+      title: '32 names, one campaign',
+      text: ['In September 2024 the FBI took over 32 domains. Some were one ending away from a real newspaper, like tagesspiegel[.]co and lemonde[.]ltd.',
+        'The agents had customer files and payments. The public books of the internet had noted some of the same ties, free for anybody to read and exact to the second.'],
+      go: [lesson('how-to-find-out-who-is-behind-a-website'), 'Find the ties step by step'],
+      photos: [],
+      papers: [
+        { src: 'domain/caption', label: 'The affidavit, 4 September 2024', alt: 'The top of a court paper: United States of America versus Certain Domains, filed under seal, affidavit in support of seizure warrant. The first paragraph speaks of the seizure of 32 internet domains used for influence campaigns referred to as Doppelganger.' },
+        { src: 'industries/certificates', label: 'The certificates of lemonde[.]ltd in the public log', alt: 'A list of certificates for lemonde.ltd with the start dates marked: April and June 2023, then nothing until 4 September 2024, when the FBI had the name.' },
+      ],
+      line: [['1 second', 'between the registrations of sueddeutsche[.]co and tagesspiegel[.]co'], ['3 seconds', 'between grenzezank[.]com and lexomnium[.]com, bought with one payment'], ['20:10 to 20:13', 'the minutes in which 18 certificates for three of the names were renewed'], ['4 September 2024', 'the day on which all nine names of our lesson got a new certificate. It was the FBI’s']],
+      credit: 'US Department of Justice, public domain, cut. Certificates: crt.sh, marked by us.',
     },
     creed: ['An attack is prepared in public',
       'A domain has to be registered. A certificate has to be issued, and the public logs take note of it. A mail server has to be named. An account needs a past.',
@@ -254,15 +304,24 @@ export const INDUSTRIES: Page[] = [
     ask: 'What does your domain look like from outside?',
   },
   {
-    slug: 'banking', scheme: 'banking',
+    slug: 'banking', key: 'banking',
     title: 'OSINT for banks: KYB, AML, beneficial owners · Gotha',
     description: 'OSINT for banks: see who stands behind a 24% holding, screen clients against six official lists every day, and keep the proof for compliance, credit and audit.',
-    h1: '24 percent is a number somebody chose',
-    lead: 'Where the law asks at 25, structures are built at 24. Gotha looks behind every shareholder, shows where the lines meet, and holds the names against the sanctions lists every day.',
+    h1: '44.95 percent is a number somebody chose',
+    lead: 'Where the rule says 50, a stake ends at 44.95. Where the law asks at 25, it ends at 24. Gotha looks behind every shareholder, shows where the lines meet, and holds the names against the sanctions lists every day.',
     demo: ['/gotha/demo/reports/8/', 'Read a report in the demo'],
     scene: {
-      title: 'Three shareholders with 24 percent. One man with 72', text: 'Each of them stays below the line. Look behind all three, and they lead to the same door.',
-      alt: 'The shareholders of the shipping company Meridane. Aldworth Nominees, Kestrane Trading and Pellorin SIA hold 24 percent each, below the 25 percent from which a beneficial owner is named. Behind the three holdings in the United Kingdom, Estonia and Latvia stands one man, Aurel Brandiso, with 72 percent.',
+      title: 'Blocked, and on no list',
+      text: ['The largest alumina refinery in the European Union stands on the Shannon, in the west of Ireland. On 6 April 2018 it was blocked under American sanctions. Whoever searched the list for its name found nothing.',
+        'Its owner had been listed, and the owner held all of it. A search by name ends at the name. A chain of owners goes on.'],
+      go: [lesson('ofac-50-percent-rule-example'), 'Do the sums step by step'],
+      photos: [{ src: 'half/refinery', label: 'Aughinish, Ireland, 28 June 2018', alt: 'A satellite view of an estuary at low tide. A refinery with white and rust-red buildings stands on a point of land, a long jetty runs out from it, and south of it lie large red basins among green fields.' }],
+      papers: [
+        { src: 'half/sentence', label: 'The rule: guidance of the US Treasury, 2014', alt: 'A paragraph of a printed guidance. Any entity owned in the aggregate, directly or indirectly, 50 percent or more by one or more blocked persons is itself considered to be a blocked person, regardless of whether the entity itself is listed.' },
+        { src: 'half/seventy', label: 'The deal: letter of the Treasury to Congress, 19 December 2018', alt: 'Four printed lines. The stake in En+ will be reduced from approximately 70 percent to 44.95 percent, and it cannot be increased in the future.' },
+      ],
+      line: [['6 April 2018', 'Rusal goes on the list. Its refinery does not, and is blocked all the same'], ['50 percent', 'From this stake on a company counts as blocked, named or not'], ['44.95 percent', 'The stake that remains at the top of the chain after the deal'], ['27 January 2019', 'Rusal comes off the list, and the refinery is free']],
+      credit: 'Contains modified Copernicus Sentinel data 2018, cut and brightened. Papers: US Treasury, public domain, marked by us.',
     },
     creed: ['The client filled in the form',
       'The chart of the structure comes from the client. So do the list of owners, the purpose of the account and the name of the director. Whoever asks only the client gets the answer of the client.',
@@ -275,10 +334,12 @@ export const INDUSTRIES: Page[] = [
       ['Politically exposed clients', 'Positions, family, companies, gifts and property for those who need a longer look.', docs('influence')],
       ['Invoice and transfer fraud', 'The letter with the new account number: who signed it, and whose domain it really is.', docs('check-an-email')],
     ] },
-    detail: { title: 'A yearly review sleeps for 364 days', art: 'year',
-      alt: 'A year with one square for every day. On 9 January a client is checked and accepted. On 14 October its owner is put on a sanctions list, and the daily check finds it on that day.',
-      text: ['Checked in January, accepted, filed. In October the owner is put on a list, and the next review is due in January.',
-        'Gotha holds every record against the sanctions lists each day and makes the other free checks again every 30 days. A new listing, a new director, a lawsuit, a page that was quietly rewritten: you hear about it while it still matters.'],
+    detail: { title: 'A name is not a match',
+      exhibits: [{ src: 'namesake/judgment', label: 'US Supreme Court, TransUnion v. Ramirez, 25 June 2021', alt: 'A paragraph of a judgment. One sentence is marked: TransUnion did not compare any data other than first and last names. It goes on that the product generated many false positives.' }],
+      text: ['A man wanted to buy a car and was told that he stood on a terrorist list. He did not. Somebody had compared first and last names and nothing else. In the end the case had 8,185 people in it.',
+        'Gotha compares the year of birth, the country, the number in the register and the address, and says what fits and what does not. A weak match becomes a question to you.',
+        'It does so every day, with all six lists. A yearly review sleeps for 364.'],
+      credit: `Public domain, marked by us. ${link(lesson('how-to-tell-two-people-with-the-same-name-apart'), 'How to tell two people with one name apart')}.`,
       go: [docs('history-and-changes'), 'How changes are found'] },
     shot: { title: 'A level that two analysts would both reach', text: ['Fixed rules set the level of risk, so the same findings always give the same result. Every one of them has a number, and the number leads to the source.', 'The analysis is written from these numbered facts. A sentence without one does not stay. What was not checked is named as well, and the questions to ask the client are ready for the meeting.'],
       alt: 'Part of a due diligence report in Gotha: two suppliers sued over late payments, a fine, and an analysis whose sentences cite numbered facts', go: ['/gotha/demo/reports/8/', 'Read the whole report'] },
@@ -307,15 +368,25 @@ export const INDUSTRIES: Page[] = [
     ask: 'Which client would you look at again?',
   },
   {
-    slug: 'insurance', scheme: 'insurance',
+    slug: 'insurance', key: 'insurance',
     title: 'OSINT for insurance: claims and underwriting · Gotha',
     description: 'OSINT for insurers: find claims that share a director, an office or a photo, date the picture of the damage, and know a company before you write the policy.',
-    h1: 'Bad luck rarely shares a director',
-    lead: 'A fire, a flood, another fire, a lost cargo. Four companies, four adjusters, four files. Gotha shows what they have in common, and where it is written.',
+    h1: 'Every loss has a witness',
+    lead: 'A satellite over the canal, the clock in a camera, a date in a register. Gotha puts the claim beside the public record and shows where the two part ways.',
     demo: ['/gotha/demo/links/', 'See hidden links in the demo'],
     scene: {
-      title: 'Twelve claims in a year. Four belong together', text: 'One director, one photo, one website, one registered office. No single file shows it.',
-      alt: 'Twelve claims on a line from January to December. A warehouse fire in February, a flooded stock in May, a warehouse fire in August and a lost cargo in November are tied to each other: by one director, one photo of the damage, one website and one registered office.',
+      title: 'Three versions of one morning',
+      text: ['For six days the Ever Given lay across the Suez Canal. On the morning of 29 March 2021 she was afloat, said a shipping agent. She had turned, said the canal authority. She was not afloat, said her owner.',
+        'At 10:41 a satellite went over. It had no interest in the matter, and its picture is free.'],
+      go: [lesson('check-news-with-satellite-images'), 'Measure the picture yourself'],
+      photos: [
+        { src: 'suez/ship', label: 'The canal near Suez', alt: 'A satellite picture of the Suez Canal between dark green fields and bright desert. A long ship with white containers lies across it from bank to bank.' },
+        { src: 'suez/measured-24', label: '24 March 2021', alt: 'The ship from close above, across the canal from bank to bank, with rows of containers visible' },
+        { src: 'suez/measured-29', label: '29 March, 10:41', alt: 'The same place five days later. The stern of the ship has moved away from the western bank, the bow still touches the eastern one.' },
+      ],
+      papers: [],
+      line: [['07:31', 'A news site reports that the ship is afloat'], ['102 metres', 'from the stern to the shore, says the canal authority'], ['10:41', 'The picture: 106 metres, and the bow still at the bank'], ['15:05', 'The ship comes free, says the accident report two years later']],
+      credit: 'Contains modified Copernicus Sentinel data 2021, brightened. The ship is 400 metres long.',
     },
     creed: ['Every claim arrives alone',
       'One file, one adjuster, one loss. Taken alone, each of them is plausible. A ring lives on that: it counts on nobody laying the files side by side.',
@@ -328,10 +399,12 @@ export const INDUSTRIES: Page[] = [
       ['Aircraft, yachts, buildings', 'Who owns the thing that is insured, since when, and through which company.', docs('assets-and-property')],
       ['The file for the lawyer', 'Facts, pages, pictures and checksums in one package that opens without Gotha.', docs('hand-over-the-evidence')],
     ] },
-    detail: { title: 'The damage is older than the policy', art: 'older',
-      alt: 'A picture of a cracked roof on a line of time. Its file says it was taken on 3 February. The policy begins on 1 September, 210 days later, and the same picture comes with the claim of 20 October.',
-      text: ['A photo brings a file along, and the file often knows the day, the camera and the city. Gotha reads them and puts them beside the day the policy began.',
-        'The camera has a number, too. When two claims from two cities were photographed with the same one, somebody has to explain it. And a picture that you have seen before is known again, even cut, mirrored or made smaller.'],
+    detail: { title: 'The camera said 05:30. The sun said 11:33',
+      exhibits: [{ src: 'pad/paris-shadow', alt: 'Paris from above. A wide shadow falls across the houses, and almost in line with it a single tall building stands on the horizon.' }],
+      text: ['The shadow is that of the Eiffel Tower. By the file it is half past five in the morning of 17 December 2005, and at that hour Paris would be dark. The clock in the camera was six hours slow, as if it had just come over from New York.',
+        'A photo brings a file along, and the file often knows the day, the camera and the city. Gotha reads them, and a shadow tests them. Then the damage has a date, and you can put it beside the day on which the policy began.',
+        'The camera has a number, too. When two claims from two cities were photographed with the same one, somebody has to explain it.'],
+      credit: `Photo: Brian Jeffery Beggerly, ${link('https://creativecommons.org/licenses/by/2.0/', 'CC BY 2.0')}, cut. ${link(lesson('how-to-find-when-a-photo-was-taken'), 'How the hour was found')}.`,
       go: [docs('check-a-photo'), 'What a picture file says'] },
     shot: { title: 'The caption says one thing, the shadow another', text: ['Where the file is silent, the picture still speaks. A quay, four yachts and a round building fix the place. The length of a shadow fixes the hour.'],
       alt: 'A photo in three steps in Gotha', go: [docs('where-a-photo-was-taken'), 'How a place is found'] },
