@@ -79,7 +79,7 @@ A post with the topic `OSINT` is a lesson of the course at `/gotha/courses/`, in
 
 ## Accounts
 
-People use Gotha and Luft in the browser through a server of its own, the project `korolevalab-server`. Each program has accounts of its own, at `account.gotha.korolevalab.com` and `account.luft.korolevalab.com`. **Sign in** and **Request access** on the pages of a program lead to its accounts, with the language of the page (an Arabic page asks for English, because the accounts do not speak Arabic yet); on every other page they lead to `/sign-in/`, where people choose. `src/lib/site.ts` makes the addresses from `ACCOUNTS`.
+People use Gotha and Luft in the browser through a server of its own, the project `korolevalab-server`. Each program has accounts of its own, at `account.gotha.korolevalab.com` and `account.luft.korolevalab.com`. **Sign in** and **Request access** on the pages of a program lead to its accounts, with the language of the page; on every other page they lead to `/sign-in/`, where people choose. `src/lib/site.ts` makes the addresses from `ACCOUNTS`.
 
 Before this goes to `main`:
 
