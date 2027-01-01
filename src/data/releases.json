@@ -1,6 +1,75 @@
 [
   {
     "name": "Gotha",
+    "version": "0.6.0",
+    "date": "2027-01-01",
+    "page": "/gotha/",
+    "lead": "Gotha in the browser, a light theme and a new picture of the network.",
+    "added": [
+      ["In the browser", "Sign in with an account, and a copy of Gotha of your own opens on any computer, with its records, keys and backups."],
+      ["From the Mac to the browser and back", "One ZIP file holds everything. Gotha checks all of it and backs up what is there before it opens the new one."],
+      ["A light theme", "Gotha looks light or dark as your computer does. A button at the bottom of the menu turns to the other look, and the maps follow."],
+      ["The network, drawn anew", "The record you look at stands in the center and the others on rings around it, one ring for each step away. Point at a record to see only its own connections."],
+      ["A limit for the month", "Say how much the language model may cost in a month, and see what it has cost so far."],
+      ["Questions to the model", "Gotha asks the service behind the model not to keep what it was asked and what it answered about a person."],
+      ["A new logo", "In the menu, in the browser tab and in the Dock."],
+      ["Coming from 0.5.0", "The database keeps its form: there is nothing to do after the update."]
+    ]
+  },
+  {
+    "name": "Luft",
+    "version": "0.5.0",
+    "date": "2027-01-01",
+    "page": "/luft/",
+    "lead": "More than 350 markets of Hyperliquid, live around the clock, and Luft in the browser.",
+    "added": [
+      ["Markets of Hyperliquid", "Coins, shares such as Nvidia and Tesla, the S&P 500, gold, oil, euro and yen, as perpetual contracts that follow the price. Charts, order book, alerts, the Lab and practice trades work on every one."],
+      ["Markets by kind", "Press the name over the chart and choose crypto, shares, indices, metals and energy or currencies, or type a word such as gold."],
+      ["A forecast that has passed its trial", "Every day Luft tries the forecast of each of these markets on days the model has not seen, and shows it where it beats the plain average."],
+      ["Your account at Hyperliquid", "The public address of your wallet is all Luft needs: positions, stops, fills, funding and balance, three months back."],
+      ["In the browser", "Sign in with an account, and a copy of Luft of your own opens on any computer, with days and hours in your time zone."],
+      ["From the Mac to the browser and back", "One ZIP file holds everything. Luft checks all of it and backs up what is there before it opens the new one."],
+      ["When Binance asks to wait", "Luft waits as long as Binance asks and says until when. Live prices go on."],
+      ["A new logo", "In the head of the window, in the browser tab and in the Dock."],
+      ["Coming from 0.4.0", "Your data keep their form: there is nothing to do after the update."]
+    ]
+  },
+  {
+    "name": "Gotha",
+    "version": "0.5.0",
+    "date": "2026-12-28",
+    "page": "/gotha/",
+    "lead": "One button makes the whole check, and one page says what came of it.",
+    "added": [
+      ["The Overview", "A record opens with one line that says how it stands. Below are the findings, the gravest first, the questions to ask, the connections as a picture, what they own and a timeline. It prints as a PDF."],
+      ["Run the check", "One button makes every search Gotha has, shows which sources have answered and saves what is proven by itself. What it cannot decide is left for you."],
+      ["Questions", "One at a time, such as “Is this page about her?”. What you turn down stays turned down with the next check."],
+      ["Real maps", "The world from a satellite or the streets of OpenStreetMap, for people, companies, property, jets and yachts. What was seen once is there without the internet."],
+      ["Check a photo", "Gotha reads the place, the time and the camera from a picture. Mark a thing and its shadow, and it says at which hours and in which places the sun could have stood like that."],
+      ["A place in the menu", "People, Companies, Property, Jets & yachts and Network each have a page of their own."],
+      ["A name that several people have", "Gotha answers with a list of them, each with a picture and one line, to choose from."],
+      ["Coming from 0.4.0", "The database keeps its form: there is nothing to do after the update."]
+    ]
+  },
+  {
+    "name": "Luft",
+    "version": "0.4.0",
+    "date": "2026-12-28",
+    "page": "/luft/",
+    "lead": "The chart is an exchange now, with live prices and practice money.",
+    "added": [
+      ["The amount you can lose", "Type 100, and Luft works out the size, the stop, the target and the costs. The lines on the chart carry the money."],
+      ["Trades for four hours and for a day", "On the crypto perpetuals, with a forecast of their own. Funding until then is part of the calculation."],
+      ["Where an open trade stands", "Between the stop and the target, with three buttons: Close, Close half, Stop to break-even."],
+      ["A summary after every trade", "What the price move brought, what the costs took, why it ended and one thing worth knowing."],
+      ["Positions, history and order book", "In a table under the chart. A strip over it has the price, the change of the day, the range to expect and the next event."],
+      ["What leverage would do", "The days of the last year on which 10x, 25x, 50x or 100x would have liquidated the same position."],
+      ["Awake", "The Mac stays awake while a practice trade is open, and a trade can end by itself when its time is up."],
+      ["Coming from 0.3.0", "Your data keep their form: there is nothing to do after the update."]
+    ]
+  },
+  {
+    "name": "Gotha",
     "version": "0.4.0",
     "date": "2026-12-28",
     "page": "/gotha/",
