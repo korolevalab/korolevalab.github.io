@@ -164,7 +164,7 @@ export const INDUSTRIES: Page[] = [
     },
     creed: ['People forget. Registers keep the date',
       'A witness remembers that it was in spring. The domain registry remembers the second of March. A suspect has never heard of the company. The commercial register has him as its director for eleven weeks.',
-      'Much of a case lies in the open today, scattered over hundreds of sites that know nothing of each other. Gotha gathers it, dates it and puts it in order. What it means remains the work of an investigator.'],
+      'Much of a case lies in the open today, scattered over hundreds of sites that know nothing of each other. Gotha gathers it, dates it and puts it in order, and events that nobody had connected stand side by side.'],
     uses: { title: 'From one name to a file for court', items: [
       ['Accounts', 'One username on more than 80 sites, and two profiles side by side: one owner, or two?', docs('usernames-and-accounts')],
       ['Fraud and shell companies', 'Companies that share a director, an address, a phone number or a certificate, although nobody has written it down.', docs('hidden-links')],
