@@ -1,0 +1,258 @@
+---
+title: "Sanctions lists and the 50 percent rule, with a real example"
+search: "OFAC 50 percent rule example"
+summary: "A refinery in Ireland was blocked although no list named it. How to follow a stake through several companies, add up several owners and check a name."
+topic: "OSINT"
+date: "2027-01-01"
+sources:
+  - "US Treasury: <a href=\"https://home.treasury.gov/news/press-releases/sm0338\">announcement of 6 April 2018</a>, <a href=\"https://ofac.treasury.gov/media/16561/download\">letter to Congress of 19 December 2018</a>, <a href=\"https://ofac.treasury.gov/recent-actions/20190127\">deletions</a> and <a href=\"https://home.treasury.gov/news/press-releases/sm592\">announcement</a> of 27 January 2019, <a href=\"https://home.treasury.gov/news/press-releases/jy0608\">announcement of 24 February 2022</a> and <a href=\"https://home.treasury.gov/news/press-releases/jy2777\">of 10 January 2025</a>. Works of the US government, in the public domain. We cut pieces out of them and marked some words."
+  - "The American rule: <a href=\"https://ofac.treasury.gov/media/6186/download\">guidance of 13 August 2014</a> and <a href=\"https://ofac.treasury.gov/faqs/topic/1521\">questions 398 to 402</a>"
+  - "The British rule: OFSI, <a href=\"https://www.gov.uk/government/publications/financial-sanctions-general-guidance/uk-financial-sanctions-general-guidance\">general guidance</a>, section 4, as updated on 15 December 2026. The European rule: Council of the EU, <a href=\"https://data.consilium.europa.eu/doc/document/ST-11623-2024-INIT/en/pdf\">Best Practices</a> of 3 July 2024, paragraphs 63 to 67"
+  - "The lists, downloaded on 31 December 2026: <a href=\"https://sanctionslist.ofac.treas.gov/Home\">US</a>, <a href=\"https://www.gov.uk/government/publications/the-uk-sanctions-list\">UK</a>, <a href=\"https://data.europa.eu/data/datasets/consolidated-list-of-persons-groups-and-entities-subject-to-eu-financial-sanctions\">EU</a>, <a href=\"https://main.un.org/securitycouncil/en/content/un-sc-consolidated-list\">UN</a>"
+  - "Rusal: <a href=\"https://echanges.dila.gouv.fr/OPENDATA/AMF/BWR/8888/01/FCBWR109199_20180427.pdf\">annual report 2017</a>, pages 11 and 176 to 178, and <a href=\"https://newsfile.moomoo.com/public/NN-PersistNoticeAttachment/7781/20260318/12056504-0.PDF\">results for 2025</a>. En+: <a href=\"https://www.enplusgroup.com/upload/uf/e7f/EN_AR2018_ENG_FINAL.pdf\">annual report 2018</a>, pages 138 and 139, the <a href=\"https://enplusgroup.com/upload/iblock/14e/En_-Group-announces-the-completion-of-the-first-stage-of-the-securities-exchange-agreement-with-certain-subsidiaries-of-Glencore.pdf\">swap with Glencore</a>, the <a href=\"https://enplusgroup.com/upload/iblock/aa6/En+%20Group%20Purchase%20VTB%20Group%20shares.pdf\">shares bought from VTB</a>, and the <a href=\"https://enplusgroup.com/upload/iblock/7e3/01xq3n5410m0hx3dmlw3ow2qbk0bwls5/FS_6m_2026_ENG.pdf\">accounts to 30 June 2026</a>. The stake in Rusal in February 2020: <a href=\"https://www.mining.com/web/en-raises-stake-in-rusal-to-57-after-glencore-asset-swap/\">Reuters on Mining.com</a>"
+  - "Aughinish: RTÉ, <a href=\"https://www.rte.ie/news/ireland/2026/1211/1602602-aughinish-alumina/\">11 December 2026</a> and <a href=\"https://www.rte.ie/news/business/2022/0906/1320971-permission-granted-for-wider-residue-area-at-aughinish\">6 September 2022</a>"
+  - "The Swedish case: <a href=\"https://globalsanctions.com/2026/07/swedish-tax-authority-freezes-kubals-funds-as-controlled-by-deripaska/\">Global Sanctions</a>, 7 July 2026, <a href=\"https://da.se/2026/05/staten-kan-frysa-kubals-skattekonto-da-blir-det-konkurs\">Dagens Arbete</a>, 14 May 2026, and the company’s answer in the <a href=\"https://www.irishtimes.com/world/europe/2026/08/26/aughinish-claim-that-oligarch-retains-rusal-control-based-on-presumptions-company-argues/\">Irish Times</a>, 26 August 2026"
+  - "NIS: <a href=\"https://ir.nis.rs/wp-content/uploads/2023/04/AR_2022_eng.pdf\">annual report 2022</a>, pages 13 and 56. <a href=\"https://eur-lex.europa.eu/eli/reg/2022/428/oj/eng\">Regulation (EU) 2022/428</a>, Article 5aa and Annex XIX"
+  - "Satellite views: contains modified Copernicus Sentinel data 2018 and 2025, cut and brightened. Places checked with <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>"
+---
+
+import Shot from '../../components/place/Shot.astro';
+import Table from '../../components/Table.astro';
+import d from '../../generated/half.json';
+
+{/* The sums, the hits in the lists and the pictures come from python/half.py. */}
+
+export const pc = (x) => `${x.toFixed(2)}`;
+export const n = (x) => x.toLocaleString('en-GB');
+
+On the south side of the Shannon estuary, in the west of Ireland, stands the largest alumina refinery in the European Union. Alumina is the white powder that aluminium is made from. The refinery is called Aughinish, and we found its name on no sanctions list.
+
+On 6 April 2018 it was blocked under American sanctions all the same.
+
+<Shot name="refinery" from="half" first alt="A satellite view of an estuary at low tide. A refinery with white and rust-red buildings stands on a point of land, a long straight jetty runs out from it into deep water, and south of it lie large red basins among green fields.">Aughinish on 28 June 2018, twelve weeks later. The red ground is what is left of the ore. Contains modified Copernicus Sentinel data 2018, cut and brightened.</Shot>
+
+That day the US Treasury had put a Russian industrialist, Oleg Deripaska, on its list, and with him several of his companies. One was Rusal, which owns the refinery. The announcement gave twelve company names and added that they weren't all. Everybody was expected to work out the rest.
+
+<Shot name="closure" from="half" alt="Five printed lines. The designation of Rusal was felt immediately in the aluminium markets, the price soared, and Rusal subsidiaries in the United States, Ireland, Sweden, Jamaica, Guinea and elsewhere faced imminent closure without limited sanctions mitigation in the form of OFAC general licenses.">From the Treasury’s letter to Congress, 19 December 2018. OFAC is its sanctions office, and a general licence is an exception for everybody. Marked by us.</Shot>
+
+In January 2019 Rusal and two other companies came off the list, once his stake at the top had gone below 50 percent. He himself is still on it. You are going to do the sums for both days.
+
+## What a list leaves out
+
+Nobody who is bound by American law may pay a blocked company, supply it or buy from it, and its property in the United States is frozen. Four large lists are free to download. We took the files of 31 December 2026.
+
+<Table head={['List', 'Entries']} num={[1]} rows={[
+  ['United States, OFAC: the SDN list of blocked people and companies, and the smaller lists', n(d.lists.US)],
+  ['European Union', n(d.lists.EU)],
+  ['United Kingdom. Since January 2026 there is only one British list', n(d.lists.UK)],
+  ['United Nations', n(d.lists.UN)],
+]} />
+
+None of them names every company that is caught, and none of them tries to. This is the American rule:
+
+<Shot name="sentence" from="half" alt="A paragraph of a printed guidance. Any entity owned in the aggregate, directly or indirectly, 50 percent or more by one or more blocked persons is itself considered to be a blocked person, regardless of whether the entity itself is listed.">OFAC’s guidance of 13 August 2014. Marked by us.</Shot>
+
+So a clean search proves little. You need the owners too, and [this article](/blog/how-to-find-out-who-owns-a-company/) shows where to find them.
+
+## How a stake is counted down a chain
+
+It's tempting to multiply. A man has half of company A, and A has half of company B, so he has a quarter of B. For his dividend that's right.
+
+The American rule takes one company at a time and asks whether blocked owners together hold 50 percent or more of it. If they do, the company is blocked as well, and its own shares in other companies count in full. If they don't, its shares in other companies count as nothing. Here it is with four of the [Treasury's own examples](https://ofac.treasury.gov/faqs/401). X is on the list.
+
+<Table head={['Who owns what', 'Multiplied', 'By the rule', 'Last company']} rows={[
+  ['X has 50% of A. A has 50% of B', '25%', '50%', 'Blocked'],
+  ['X has 50% of A and 10% of B. A has 40% of B', '30%', '50%', 'Blocked'],
+  ['X has 50% of A and 25% of B. A and B have 25% of C each', '18.75%', '25%', 'Free'],
+  ['X has 25% of A and 25% of B. A and B have 50% of C each', '25%', '0%', 'Free'],
+]} />
+
+The second column is ours. Look at the first and the last line, where the same quarter gets two opposite answers.
+
+Two details matter. Stakes of different blocked owners are [added together](https://ofac.treasury.gov/faqs/399), even if they were listed for different reasons. And [control doesn't count](https://ofac.treasury.gov/faqs/398). If a listed man runs a company and owns 30 percent of it, the rule leaves it free. The Treasury can still list it by name.
+
+London and Brussels count in their own way.
+
+<Table head={['', 'United States', 'European Union', 'United Kingdom']} rows={[
+  ['The line', '50% or more', '50% or more, or a majority', 'More than 50% of shares or votes'],
+  ['Several listed owners', 'Added up', 'Added up', 'Not simply added, unless they act together'],
+  ['Control without the shares', 'Doesn’t count. Caution is advised', 'Counts, and can be disputed', 'Counts, for instance if he can choose most of the board'],
+]} />
+
+## How to read an entry
+
+<Shot name="entry" from="half" alt="One entry: United Company RUSAL PLC with addresses in Jersey, Moscow and Hong Kong, registration ID 94939, a company number and a business number in Hong Kong, two programme codes and the words Linked To EN+ GROUP PLC.">Rusal’s entry as it stood in the notice of 27 January 2019, when it was deleted. Marked by us.</Shot>
+
+The square brackets hold the legal order, and "Linked To" says through whom the company got there. The registration number matters most, since names are shared and changed.
+
+Type Kim into the four files and you get {d.names.Kim.letters} entries, because the letters are inside every Hakim. As a word of its own it's in {d.names.Kim.word}, which is still no answer. So go in three steps. Search for the letters, so that you miss nothing. Look whether they are a word of their own. Then compare what a name can't tell you: person or company, number, country, date of birth.
+
+## What you have
+
+- The Treasury's [announcement](https://home.treasury.gov/news/press-releases/sm0338) of 6 April 2018, its [letter](https://ofac.treasury.gov/media/16561/download) of 19 December 2018 and the [deletions](https://ofac.treasury.gov/recent-actions/20190127) of 27 January 2019.
+- Rusal's [annual report for 2017](https://echanges.dila.gouv.fr/OPENDATA/AMF/BWR/8888/01/FCBWR109199_20180427.pdf), pages 11 and 176 to 178.
+- En+'s [annual report for 2018](https://www.enplusgroup.com/upload/uf/e7f/EN_AR2018_ENG_FINAL.pdf), pages 138 and 139. En+ is the holding company above Rusal.
+- The four lists. The addresses are at the end of this page.
+
+## Your assignment
+
+Write one page about five companies: B-Finance, En+, EuroSibEnergo, Rusal and Aughinish Alumina.
+
+1. Write down the chain from Deripaska to the refinery on 6 April 2018, with a percentage, a source and a date for every step.
+2. Which of the five were named that day? Which would the rule have caught without being named? Show the sums.
+3. Rusal had a second large shareholder, SUAL Partners, with another man behind it who was listed on the same day. Do the two stakes add up?
+4. Do the sums again for 28 January 2019, the day after the deletion.
+5. The letter speaks of three percentages: approximately 70, 44.95 and 56.88. Find each in the companies' own papers, and say for which day it's true.
+6. Deripaska is on the British and the European list as well. How do B-Finance and En+ stand there today?
+7. Search the four lists for Rusal. Give every hit with its list and number, and say what it is.
+
+Stop after two hours, wherever you are. If you're stuck for twenty minutes, open one hint.
+
+<div class="hints">
+<details><summary>First hint, on the sums</summary><p>Begin at the top and don’t skip a company. Write "blocked" or "free" beside each one before you go to the next.</p></details>
+<details><summary>Second hint, on SUAL Partners</summary><p>Page 11 of Rusal’s report says how much of Rusal it holds. The second note on page 178 says who holds SUAL Partners.</p></details>
+<details><summary>Third hint, on the three percentages</summary><p>The letter was written before the deal was carried out. Look for what En+ announced on 1 February 2019 and in February 2020.</p></details>
+<details><summary>Fourth hint, on today</summary><p>Ask two questions for each company, one about the shares and one about control. Then look for news from Sweden in 2026.</p></details>
+</div>
+
+<div class="halt"><b>Stop here and write your page</b><p>Below are the sums and the hits.</p></div>
+
+## The evening of 6 April 2018
+
+<Table head={['Company and its owners', 'Sum', 'Named', 'Rule']} rows={[
+  ['<b>B-Finance.</b> Deripaska, through a trust and another company', 'Majority', 'Yes', 'Yes'],
+  ['<b>En+.</b> B-Finance 53.86%, Basic Element 12.21%, both his and both blocked', `${pc(d.before.enplus)}%`, 'Yes', 'Yes'],
+  ['<b>EuroSibEnergo.</b> En+', '100%', 'Yes', 'Yes'],
+  ['<b>Rusal.</b> En+ 48.13%, Deripaska himself 0.01%', `${pc(d.before.rusal)}%`, 'Yes', '<b>No</b>'],
+  ['<b>Aughinish.</b> Rusal', '100%', '<b>No</b>', 'Yes'],
+]} />
+
+We have no papers for the day itself. But the stakes in En+ are the same at the end of 2017 and at the end of 2018, so we take them for the day in between. Rusal's report is for 2017.
+
+We had expected the rule to run from the man down to the refinery. It stops at Rusal, {pc(d.before.missing)} points short of the half. Rusal was blocked because the Treasury wrote its name down, and this is the reason it gave:
+
+<Shot name="why" from="half" alt="A paragraph of a press release. United Company RUSAL PLC is being designated for being owned or controlled by, directly or indirectly, EN+ Group.">From the announcement of 6 April 2018. Marked by us.</Shot>
+
+"Owned or controlled" is wider than the rule. Once Rusal was blocked by name, the rule took over again. Rusal owned all of Aughinish, so the refinery was blocked too.
+
+If you multiply, you give Deripaska {d.before.multiplied} percent of the refinery. That's a fair description of his money and no help with the question.
+
+## The second shareholder
+
+On page 11 of the report the gap seems to close. SUAL Partners and its associates held 26.50 percent of Rusal, and a man behind them, Viktor Vekselberg, was listed on the same day. Add that, and you are at {pc(d.before.both)} percent.
+
+Page 178 undoes it. The companies linked to him controlled 35.84 percent of SUAL Partners. That's less than half, so as far as the report shows, SUAL Partners wasn't blocked, and its whole stake counts as nothing. Rusal stays at {pc(d.before.rusal)}.
+
+## The morning of 28 January 2019
+
+<Shot name="seventy" from="half" alt="Four printed lines. Deripaska's stake in En+ will be reduced from approximately 70 percent to 44.95 percent, and his stake cannot be increased in the future.">The letter to Congress, page 3. Marked by us.</Shot>
+
+A bank, VTB, took shares that had been pledged to it. Glencore, a trading company, swapped shares in Rusal for new ones in En+. Some went to a charitable foundation. Deripaska got no cash, and he may vote with 35 percent at most.
+
+<Table head={['Company and its owners', 'Sum', 'Named', 'Result']} rows={[
+  ['<b>B-Finance.</b> As before', 'Majority', 'Yes', 'Blocked'],
+  ['<b>En+.</b> B-Finance', '44.95%', 'No', 'Free'],
+  ['<b>EuroSibEnergo.</b> En+, which is free now', '0%', 'No', 'Free'],
+  ['<b>Rusal.</b> En+, which is free now, and his own shares', '0.01%', 'No', 'Free'],
+  ['<b>Aughinish.</b> Rusal, which is free now', '0%', 'No', 'Free'],
+]} />
+
+Nothing had changed in Ireland. The line had been crossed two companies further up.
+
+## Three percentages and their days
+
+**Approximately 70.** En+'s accounts have 66.07 percent for the end of 2017 and of 2018. We couldn't find out what else the Treasury counted.
+
+**44.95.** It's in the accounts, for 31 January 2019.
+
+**56.88.** This one cost us a correction, because we had written it beside January 2019.
+
+<Shot name="promise" from="half" alt="A paragraph of the letter: En+, once it is no longer subject to sanctions, shall continue to control Rusal through a 56.88 percent stake. Deripaska will only retain a direct interest of 0.01 percent.">The letter, page 6. "Shall continue" reads as if En+ already had it. Marked by us.</Shot>
+
+En+ reported 50.12 percent of Rusal on 1 February 2019, and the rest came a year later, in February 2020. It still has 56.88.
+
+That has a consequence. In 2018 the Treasury had to name Rusal to reach it. If En+ went back on the list tomorrow, the rule would do the work, all the way to the Shannon.
+
+## A sum can change while nobody trades
+
+After the deal VTB held 21.68 percent of En+. It wasn't a blocked bank then. In February 2020 En+ agreed to buy the shares back. By then they were {pc(d.bank.block)} percent.
+
+On 24 February 2022 the Treasury blocked VTB. Had the bank kept the shares, the sum would have been 44.95 + {pc(d.bank.block)} = {pc(d.bank.sum)}, and En+ would have been blocked that day with no trade and no new entry of its own. So write down the other large shareholders as well, and check them again when the lists change.
+
+## The same companies in London and Brussels today
+
+Deripaska is RUS0269 on the British list and EU.7890.86 on the European one. The UN list doesn't have him.
+
+**B-Finance** is on neither. It's his, according to En+'s accounts of 2018, and that is enough in both places. We found no later paper that names its owner.
+
+**En+** is below both lines. Its [accounts](https://enplusgroup.com/upload/iblock/7e3/01xq3n5410m0hx3dmlw3ow2qbk0bwls5/FS_6m_2026_ENG.pdf) to June 2026 say that his stake can't exceed 44.95 percent and that he votes with 35. What remains is control. In Britain the question is whether you can expect the company to be run as he wishes. The European guidance has an example of a listed man with 40 percent among small shareholders, and says that this may need a closer look.
+
+Sweden has taken one. Its tax agency decided in 2026 that Deripaska still controls En+, and so Rusal and its smelter at Sundsvall, and froze money on the smelter's tax account. A [Swedish paper](https://da.se/2026/05/staten-kan-frysa-kubals-skattekonto-da-blir-det-konkurs) says that the agency puts his real share at 53.7 percent.
+
+We looked for that number in the accounts and it isn't there. But it can be rebuilt. A Russian finance company holds {pc(d.sweden.rest)} percent of En+, and the agency doesn't accept it as an independent owner. Leave its shares out of the total, and 44.95 of the remaining {pc(100 - d.sweden.rest)} is {d.sweden.share} percent. That's our sum. In July the decision itself hadn't been published.
+
+The smelter says that all this rests on presumptions, and it has gone to court. We saw a headline that an appeal court has sided with it for the time being, and couldn't open the report.
+
+## Searching for Rusal
+
+<Table head={['Hit', 'What it is']} rows={[
+  ['US 10465 and UK INU0082', 'A part of Iran’s Revolutionary Guard. One of its names is "Jerusalem Force"'],
+  ['US 15493', 'A foundation with Jerusalem in its name'],
+  ['US 17187', 'An armed group "in the environs of Jerusalem"'],
+]} />
+
+Four entries, and every one is a JeRUSALem. As a word of its own Rusal is in none of the four files, and neither is the number 94939.
+
+Don't make a habit of throwing such hits away. Renova, the group of the second man, gives eight entries. Seven have something to do with renovation, mostly in Iran, and the eighth is the real one, US 24303.
+
+Old names need a search as well. Rusal and En+ have moved from Jersey to Russia since, and EuroSibEnergo has been called En+ Generation since December 2024. We found none of these names in the files.
+
+## The page we would hand in
+
+> **Five companies under Oleg Deripaska, 6 April 2018 and 28 January 2019**
+>
+> **Established.** On the first day B-Finance, En+, EuroSibEnergo and Rusal were blocked by name. Aughinish was blocked by the 50 percent rule, as a full subsidiary of Rusal. Blocked owners held {pc(d.before.enplus)} percent of En+ and, as far as its report shows, {pc(d.before.rusal)} percent of Rusal. On the second day his stake in En+ was 44.95 percent, and of the five only B-Finance was still blocked. None of the other four is on a US, UK, EU or UN list on 31 December 2026.
+>
+> **Likely.** B-Finance is caught in Britain and the EU as his property, though neither list names it.
+>
+> **Unknown.** Whether he controls En+ in the sense of the European rules. A Swedish agency says yes, the company says no, and a court has the case. What made up the Treasury's 70 percent.
+>
+> **What would change our mind.** A court decision in Sweden, a new listing of a large shareholder of En+, or a report with other percentages.
+
+## Mark your page
+
+This scale is ours, there is no official one. It has 100 points.
+
+<Table head={['Points', 'For what']} rows={[
+  ['10', 'The chain, with a source and a date for each percentage'],
+  ['20', 'The five companies on 6 April 2018: named or not, caught or not, with the sums'],
+  ['10', 'Rusal is below the half, and why it was blocked anyway'],
+  ['10', 'SUAL Partners counts as nothing, because of the 35.84 percent'],
+  ['15', 'The sums for 28 January 2019'],
+  ['10', 'The day for each of the three percentages'],
+  ['15', 'London and Brussels: shares and control kept apart, B-Finance not forgotten'],
+  ['10', 'The four hits for Rusal, with list, number and reason'],
+]} />
+
+## A second assignment, fifteen minutes
+
+<Shot name="danube" from="half" alt="A satellite view of a wide river on the left, a town with straight streets, narrow strips of fields, and in the middle a refinery with rows of round white tanks.">South of Pančevo in Serbia, 2 September 2025. The square with the white tanks is the refinery of NIS. Contains modified Copernicus Sentinel data 2025, cut and brightened.</Shot>
+
+NIS is a Serbian oil company. Its largest shareholder is Gazprom Neft of Russia, with 56.15 percent until 5 May 2022, exactly 50.00 percent from the next day, and 44.85 percent since February 2025.
+
+In March 2022 the EU forbade its companies to deal with firms outside the EU that Gazprom Neft owns "for more than 50 %". Contracts from before could run until 15 May. On 10 January 2025 the US Treasury blocked Gazprom Neft. Its rule you know.
+
+1. Was NIS under the European ban on 1 May 2022? And on 16 May?
+2. Would the American rule have caught NIS on 10 January 2025?
+3. What did the step to 44.85 percent change in Washington? Look the company up on the American list.
+
+<div class="hints">
+<details>
+<summary>The answer, for when you have yours</summary>
+
+1. Yes on 1 May, though old contracts could still be carried out. By the percentage, no on 16 May: 50.00 isn't more than 50. The step had been taken nine days before the old contracts ran out. Gazprom bought the 6.15 percent, and Gazprom wasn't on the list for that ban. The [annual report](https://ir.nis.rs/wp-content/uploads/2023/04/AR_2022_eng.pdf) gives no reason for the sale.
+2. Yes, because 50.00 is "50 percent or more". One and the same stake was low enough for Brussels and too high for Washington.
+3. It took NIS below the line of the rule. But the Treasury had also named it on 10 January, and a name stays on the list until the Treasury takes it off. NIS is still there, as number 52141.
+
+</details>
+</div>

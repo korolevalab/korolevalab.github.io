@@ -1,0 +1,247 @@
+---
+title: "How to check whether an image was made by AI"
+search: "How to check if an image is AI generated"
+summary: "Four pictures, some of them photographs and some made by a program. An OSINT exercise in checking the place and the day before you ask a detector."
+topic: "OSINT"
+date: "2027-01-01"
+sources:
+  - "Picture A. CaptJayRuffins, public domain, Wikimedia Commons: <a href=\"https://commons.wikimedia.org/wiki/File:MuseumNatHistBW20240117_115941.jpg\">MuseumNatHistBW20240117 115941</a>"
+  - "Picture B. Sérgio Valle Duarte, <a href=\"https://creativecommons.org/licenses/by/3.0/\">CC BY 3.0</a>, Wikimedia Commons: <a href=\"https://commons.wikimedia.org/wiki/File:Christmas_at_Arc_de_Triomphe_2023.png\">Christmas at Arc de Triomphe 2023</a>, cut in one place"
+  - "Picture C. Jean-Marc Astesana, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>, Wikimedia Commons: <a href=\"https://commons.wikimedia.org/wiki/File:Plougrescant_(Le_Gouffre)_(15856647468).jpg\">Plougrescant (Le Gouffre)</a>"
+  - "Picture D. Dennis S. Hurd, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, Wikimedia Commons: <a href=\"https://commons.wikimedia.org/wiki/File:Hotel_on_the_Coast_-_Flickr_-_Dennis_S._Hurd.jpg\">Hotel on the Coast</a>"
+  - "Picture E. Jishnu12684, public domain, Wikimedia Commons: <a href=\"https://commons.wikimedia.org/wiki/File:%E0%B0%9A%E0%B1%86%E0%B0%B0%E0%B1%81%E0%B0%B5%E0%B1%81%E0%B0%95%E0%B0%9F%E0%B1%8D%E0%B0%9F.png\">చెరువుకట్ట</a>. We cut off the lower edge."
+  - "For comparison, all from Wikimedia Commons and cut by us: Jakub Hałun, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, <a href=\"https://commons.wikimedia.org/wiki/File:Metropolitan_Museum_of_Art,_New_York_City,_20231006_125206.jpg\">the museum on 6 October 2023</a>; Andrew Bone, <a href=\"https://creativecommons.org/licenses/by/2.0/\">CC BY 2.0</a>, <a href=\"https://commons.wikimedia.org/wiki/File:Maison_du_Gouffre,_Plougrescant,_in_1997_(17303021821).jpg\">the house in 1997</a>; Cephas, <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\">CC BY-SA 3.0</a>, <a href=\"https://commons.wikimedia.org/wiki/File:Hussain_sagar_2.jpg\">the lake in Hyderabad</a>"
+  - "Aerial photos: USGS, The National Map, public domain; <a href=\"https://www.ign.fr/\">IGN</a>, now and 1950 to 1965, Licence Ouverte 2.0. The direction of Fifth Avenue: © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors, ODbL."
+  - "The Pentagon picture: <a href=\"https://www.nbcnews.com/tech/misinformation/fake-picture-explosion-pentagon-spooks-twitter-rcna85659\">NBC News</a>, <a href=\"https://www.newstribune.com/news/2023/may/23/fake-image-of-pentagon-explosion-briefly-sends\">Associated Press</a>, <a href=\"https://correctiv.org/faktencheck/2023/05/24/kuenstliche-intelligenz-wie-ein-fake-foto-einer-explosion-am-pentagon-um-die-welt-ging/\">Correctiv</a>, in German. The bridge: <a href=\"https://www.lbc.co.uk/article/ai-bridge-collapse-carlisle-lancaster-5HjdP6q_2/\">LBC</a>"
+  - "Detectors: Li and others, <a href=\"https://arxiv.org/abs/2505.12335\">Is Artificial Intelligence Generated Image Detection a Solved Problem?</a>, 2025, table 3, the SocialRF pictures"
+  - "The exhibitions: The Met on <a href=\"https://www.metmuseum.org/exhibitions/women-dressing-women\">Women Dressing Women</a>, <a href=\"https://www.metmuseum.org/exhibitions/vertigo-of-color\">Vertigo of Color</a> and <a href=\"https://www.metmuseum.org/exhibitions/nairy-baghramian-scratching-the-back\">Scratching the Back</a>. Snow in Central Park, the sky over LaGuardia and the temperature in Paris: <a href=\"https://www.ncei.noaa.gov/access\">NOAA</a>"
+---
+
+import Wall from '../../components/made/Wall.astro';
+import Shot from '../../components/place/Shot.astro';
+import Views from '../../components/signals/Views.astro';
+import Table from '../../components/Table.astro';
+import large from '../../assets/made/a-large.webp';
+import d from '../../generated/made.json';
+
+{/* The pictures, the lens, the hour and the weather come from python/made.py. */}
+
+export const m = d.museum;
+
+On the morning of 22 May 2023 a picture went round Twitter. Black smoke was rising beside a large pale building, and the building was said to be the Pentagon.
+
+It had first been posted at 8:42. At 10:06 it was picked up by an account that repeats Bloomberg's headlines to more than 650,000 followers, and the S&P 500 briefly fell by 0.3 percent. At 10:27 the local fire department wrote that there had been no explosion.
+
+Here is the Pentagon.
+
+<Shot name="pentagon" from="made" first alt="The Pentagon from above: a building with five equal sides, five rings of offices and a green courtyard, with motorways and car parks around it.">Aerial photo: USGS. The picture of the smoke is in [this article by Correctiv](https://correctiv.org/faktencheck/2023/05/24/kuenstliche-intelligenz-wie-ein-fake-foto-einer-explosion-am-pentagon-um-die-welt-ging/).</Shot>
+
+People argued about whether AI had made the picture. They looked at a fence that melted into a barrier and at a lamp post that had slipped off its foot. Correctiv, a German newsroom, also asked something simpler: is that the Pentagon? It isn't. The building looks quite different, and there's nothing like it nearby.
+
+You can find that out in a few minutes, and you don't have to know anything about AI.
+
+## Ask about the place first
+
+Programs get better every few months, and the melted fence of 2023 is gone. The Pentagon still has five sides. So we put the questions in this order.
+
+<Table head={['Question', 'Where to look', 'How it can fool you']} rows={[
+  ['Does the place look like that?', 'Aerial photos, and photos by other people', 'The picture may not name a place. Or the place is real and the event isn’t'],
+  ['Could it look like that on that day?', 'Weather records, old exhibitions, the Sun, the day of the first upload', 'Only works if the picture shows or claims a day'],
+  ['Who else would have seen it?', 'Other photos, traffic cameras, people on the spot', 'In the first minutes there may be nobody yet'],
+  ['What does the file say?', 'Marks that the program left in it', 'They are often lost on the way to you'],
+  ['What does a detector say?', 'Any of the websites', 'See below'],
+]} />
+
+The third question matters more than it seems. In December 2025, after a small earthquake, a picture of a broken railway bridge in Lancaster was sent around. The bridge was real and the damage wasn't. Network Rail heard of it at about half past twelve at night, stopped the trains, had the bridge inspected and opened the line again at about two. Thirty-two trains were late. An aerial photo wouldn't have helped there. Somebody had to go and look.
+
+## What the file can tell you
+
+Some programs sign their work. Content Credentials are a signed note inside the file that says what made it. SynthID is a mark in the picture itself, and you can't see it. OpenAI says that pictures from ChatGPT now [carry both](https://help.openai.com/en/articles/8912793-c2pa-chatgpt-images), and you can check them on [its own page](https://openai.com/verify). Google's pictures have SynthID, and [Gemini will look for it](https://support.google.com/gemini/answer/16722517) if you ask. Content Credentials from anyone can be read at [contentcredentials.org/verify](https://contentcredentials.org/verify).
+
+The signed note is easily lost. According to OpenAI a screenshot is enough, or saving the file in another format. SynthID is made to survive that, but each checker knows only the marks it was made for. So if you find a mark, you have learned something. If you find none, you know as much as before.
+
+## What a detector can tell you
+
+A detector gives you a percentage, and it's tempting to stop there.
+
+In 2025 researchers tried eleven of them on pictures from X, Facebook and Reddit. The one that did best over the whole test found 16 out of 100 fakes there, and it left almost every real photo alone. The one that found the most, 56 out of 100, also called 47 out of 100 real photos fake.
+
+These were research programs, and the ones you pay for may be better. Ask for the same two numbers before you trust one. How many fakes does it find, and how many real photos does it accuse? Then use it last, as one witness among several.
+
+## What you have
+
+Four pictures from Wikimedia Commons. At least one is a photograph, and at least one was made by a program.
+
+<Shot name="a" from="made" alt="A black and white picture of a long stone museum with arches, pairs of tall columns and wide steps, seen from across a street. Two banners hang between the columns. A man in a dark coat walks past an empty fountain.">**A.** Its page says: view of the Museum of Natural History from Fifth Avenue, black and white, generated by AI.</Shot>
+
+<Shot name="b" from="made" alt="The Arc de Triomphe at dusk in the snow, seen from above. Rings of stalls with lights stand around it, with people, cars, and trees white with frost.">**B.** Its title is "Christmas at Arc de Triomphe 2023".</Shot>
+
+<Shot name="c" from="made" alt="A small grey house squeezed between two huge rocks, beside a pool of water, with dry grass in front and a deep blue sky.">**C.** We took the title away, because it names the place.</Shot>
+
+<Shot name="d" from="made" alt="A tall old hotel with a domed tower on rocks above the sea. Purple flowers climb up its walls, and three old cars stand on the road below.">**D.** Its title is "Hotel on the Coast".</Shot>
+
+The authors are named at the very end, because their pages give the answers away. You will need <a href={large.src}>A in a larger size</a>. We removed the data that was inside the files.
+
+## Your assignment
+
+Write one page that a stranger can check.
+
+1. What does each picture claim to show? Write down the place and the day, if there are any.
+2. Check the place against an aerial photo, or against photos by other people.
+3. Check the day.
+4. Call each picture a photograph, made by a program, or undecided, and give the one fact that decides it. "The windows look odd" doesn't count.
+5. For A, find out on which day and at what hour it was taken, if it was taken at all.
+
+Mark each claim as established, likely or unknown. When all four answers are written down, and only then, try a detector on the pictures and note where it disagrees with you.
+
+Stop after two hours, wherever you are. If you are stuck for twenty minutes, open one hint.
+
+<div class="hints">
+<details><summary>First hint, on the banners in A</summary><p>You can read both of them in the larger picture. A museum keeps the pages of its old exhibitions, with the dates.</p></details>
+<details><summary>Second hint, on the ground in A</summary><p>It’s dirty, and it lies along the kerb and in the fountain. The American weather service has written down every day how much of it there was in Central Park. NOAA calls the table "daily summaries".</p></details>
+<details><summary>Third hint, on B</summary><p>Count the streets that end at the arch, on any map. Then look up how warm it was in Paris at Christmas 2023. It may also help you that the picture was uploaded on 9 November 2023.</p></details>
+<details>
+<summary>Fourth hint, on C</summary>
+
+The house is in Brittany. The French mapping institute has a site called [Remonter le temps](https://remonterletemps.ign.fr/), "going back in time", where you can put an aerial photo of today beside one from the 1950s.
+
+</details>
+</div>
+
+<div class="halt"><b>Stop here and write your page</b><p>Below are all four answers.</p></div>
+
+## C is a photograph
+
+It looks the most invented of the four. The house is called Castel Meur, and it stands at Plougrescant on the north coast of Brittany.
+
+<Views from="made" items={[
+  { name: 'house-1997', title: '1997', text: 'On paper, scanned later', alt: 'The same house between the same rocks, on an older colour print' },
+  { name: 'house-old', title: '1950 to 1965', text: 'From the air', alt: 'A grey aerial photo: two rocks, a light strip between them and a wall around the land' },
+  { name: 'house-now', title: 'Today', text: 'From the air', alt: 'The same place in colour: two rocks with a roof between them, the same wall, tracks and two cars' },
+]}>Photo: Andrew Bone, CC BY 2.0, cut. Aerial photos: IGN, 90 metres across.</Views>
+
+Try to find a witness that is older than the programs. In 1997 nothing could have made this picture at the press of a button, and in the 1950s certainly not. Here somebody on the ground and somebody in an aeroplane, more than thirty years apart, have recorded the same house between the same rocks.
+
+## B was made by a program
+
+<Views from="made" columns={2} items={[
+  { name: 'arch', title: 'The picture', text: 'Trees and one long building', alt: 'The arch in the snow with trees all around it' },
+  { name: 'arch-above', title: 'The place', text: 'Twelve avenues and the blocks between them', alt: 'The arch from above, in the middle of a round square. Twelve streets run away from it like rays, with dense blocks of buildings between them' },
+]}>Picture: Sérgio Valle Duarte, CC BY 3.0, cut. Aerial photo: IGN, 500 metres across.</Views>
+
+Twelve avenues meet at the Arc de Triomphe, and the blocks of houses between them come right up to the square. In the picture the arch stands in a park.
+
+The day is worse. The picture shows Christmas 2023 and was uploaded on 9 November 2023. When Christmas did come, the average temperature in Paris that day was {d.paris['2023-12-25']} degrees, which is hard on snow.
+
+Nobody was trying to fool you here. The page on Commons names the program, Midjourney, and gives the words that were typed in.
+
+## D has nothing to check
+
+There's no town in the title and no sign on the wall. We searched for a hotel like this and didn't find one, which proves very little, as there are a great many hotels. There is no mark in the file either.
+
+What we do have is the author's own word. The picture comes from Flickr, and there it has the tag "ai-generated image". Without that we would have written "undecided", and so should you.
+
+If somebody sends you a picture like this and wants you to believe it, ask where it is. Once there is a name, you can check it.
+
+## A is a photograph, whatever its page says
+
+The page is wrong about the museum too. The Museum of Natural History is on the other side of Central Park. This is the Metropolitan Museum of Art.
+
+<Views from="made" columns={2} items={[
+  { name: 'january', title: 'Picture A', text: 'The right-hand corner', alt: 'Black and white: an arched window with a banner, columns, a small bent sculpture at their foot and a tall dark tree' },
+  { name: 'october', title: '6 October 2023', text: 'By somebody else', alt: 'In colour: the same window with another banner, the same columns, the same sculpture in yellow and brown, and the same tree' },
+]}>Photos: CaptJayRuffins, public domain; Jakub Hałun, CC BY 4.0. Both cut.</Views>
+
+Look at the foot of the columns. There's a small bent sculpture in both pictures. It is one of four by Nairy Baghramian that stood there from 7 September 2023 to 28 May 2024, and then they were gone.
+
+<Views from="made" items={[
+  { name: 'women', title: 'From 7 December 2023', text: 'Women Dressing Women', alt: 'A banner with the words Women Dressing Women, half of it in bright sunlight' },
+  { name: 'vertigo', title: 'Until 21 January 2024', text: 'Vertigo of Color', alt: 'The lower half of a banner between columns, with the words Vertigo of Co' },
+  { name: 'snow', title: 'From 16 January 2024', text: 'Snow', alt: 'The edge of an empty fountain with a crust of snow on it and along its foot' },
+]}>Pieces of picture A. We made the snow lighter, because it lies in the shade.</Views>
+
+The two exhibitions were open together for {d.days} days. Snow lay in Central Park on only {['five', 'six', 'seven'][d.lying.length - 5]} of them, and they were the last six.
+
+<Table head={['January 2024', 'The sky at noon']} rows={[
+  ['Tuesday 16', 'Overcast, freezing rain'],
+  ['Wednesday 17', 'A few clouds'],
+  ['Thursday 18', 'Overcast, light snow'],
+  ['Friday 19', 'Overcast, light snow'],
+  ['Saturday 20', 'Scattered clouds'],
+  ['Sunday 21', 'Clear'],
+]} />
+
+The shadows in the picture are sharp, so the Sun was out. That leaves the 17th, the 20th and the 21st. At the weekend we would expect a crowd on those steps, and there are about ten people. The museum is closed on Wednesdays. At least it is today, and we couldn't confirm it for January 2024. So the 17th is likely.
+
+Then the hour. We straightened the wall on the right, so that you see it from the front.
+
+<Wall>Part of picture A, straightened by us. The lines follow the shadows of the gables.</Wall>
+
+The shadows slope down at {m.slope} degrees. This wall faces east-south-east, and on that day the angle would have been {m.hours['10']} degrees at ten o'clock, {m.hours['12']} at noon and {m.hours['14']} at two. So it was {m.hour}, give or take a quarter of an hour.
+
+You can't straighten a wall without knowing the lens, and the building gives you that as well. Its level lines all run to one point and its upright lines to another, and from the two points you can work out the focal length. We got {m.focal.toLocaleString('en-GB')} pixels.
+
+Now you can look at the data in the original file. It names a Samsung phone, 17 January 2024, 11:59:41, and a place on Fifth Avenue in front of the museum. It also gives the lens, and that makes 2,658 pixels.
+
+All of this could be typed into a false file. But then the program would have had to draw the wall in the perspective of that very lens, with the shadows of that very quarter of an hour, in the one week when both banners and the snow were there.
+
+What did AI do, then? We think that it turned a colour photo into a black and white one, and that the author took care to say so. On 14 February 2024 another user put the picture into the category [Unconfirmed likely AI-generated images to check](https://commons.wikimedia.org/wiki/Category:Unconfirmed_likely_AI-generated_images_to_check). Nearly three years later it was still there.
+
+## The page we would hand in
+
+> **Four pictures**
+>
+> **A is a photograph.** It shows the Metropolitan Museum of Art in New York on 17 January 2024, at about noon.
+> Established: the building, the days between 16 and 21 January, the hour to within fifteen minutes. The date in the file agrees with all three.
+> Likely: AI was used to make it black and white.
+> Unknown: whether it changed anything else. We compared the right-hand side with other photos. A small change in the sky would have escaped us.
+>
+> **B was made by a program.** Established: the surroundings of the arch are wrong, and the picture is older than the Christmas it shows.
+>
+> **C is a photograph.** Established: the house and the rocks are on a print from 1997 and on aerial photos from the 1950s or early 1960s.
+>
+> **D was made by a program.** Likely, because its author says so. Nothing in the picture itself can be checked.
+>
+> **What would change our mind.** A second photo of the hotel, by somebody else.
+
+## Mark your page
+
+This scale is ours, there is no official one. It has 100 points.
+
+<Table head={['Points', 'For what']} rows={[
+  ['20', 'All four answers are right. For D, "undecided" counts too'],
+  ['20', 'Each answer rests on a place or a day, and none of them on how the picture looks'],
+  ['15', 'A is the Metropolitan Museum'],
+  ['15', 'You have A between 16 and 21 January 2024, with the reasons'],
+  ['10', 'You have the hour of A, or you can say how one would get it'],
+  ['10', 'You have a witness for C that is older than 2020'],
+  ['10', 'Established, likely and unknown are kept apart'],
+]} />
+
+Ten more pictures are waiting in the category that A is in. If you can settle one, write your reasons on its discussion page.
+
+## A second assignment, fifteen minutes
+
+The title of this one is a word in Telugu, and the page translates it as "Tank Bund". That's the road along the lake in the middle of Hyderabad, in India.
+
+<Shot name="e" from="made" alt="A wide lake under a blue sky. On the far shore, in front of blocks of flats, sits a large brown statue of the Buddha. In front people stand at a low wall between two street lamps.">**E.** The author is named at the end.</Shot>
+
+Find one fact against it.
+
+<div class="hints">
+<details>
+<summary>The answer, for when you have yours</summary>
+
+There is a Buddha in that lake, and nearly everybody who goes there takes a picture of him.
+
+<Views from="made" columns={2} items={[
+  { name: 'statue', title: 'Picture E', text: 'Sitting, on the far shore', alt: 'A brown statue of a sitting Buddha on a high base on the shore' },
+  { name: 'statue-real', title: 'The lake in Hyderabad', text: 'Standing, in the water', alt: 'A dark statue of a standing Buddha on a platform in the middle of a lake' },
+]}>Pictures: Jishnu12684, public domain; Cephas, CC BY-SA 3.0. Both cut.</Views>
+
+He is standing up, and he has water on all sides.
+
+This file still says what made it. It has a plain line of text inside, "Made with Google AI", and Gemini had left a small sign in the lower right corner. We cut that off before we showed you the picture, which takes a second and is what anybody else would do.
+
+</details>
+</div>

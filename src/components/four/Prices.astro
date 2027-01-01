@@ -1,0 +1,40 @@
+---
+/** What each task of DIVER OSINT CTF 2024 paid against the number of teams that solved it, with the curve of the rule. Points and counts come from python/four.py. */
+import d from '../../generated/four.json';
+const MOST = 275, TOP = 560;
+const x = (solved: number) => (100 * solved) / MOST, y = (points: number) => 100 - (100 * points) / TOP;
+const paid = (solved: number) => Math.max(100, 500 - (400 * (solved - 1) ** 2) / 1e4);
+const curve = Array.from({ length: 101 }, (_, i) => `${i ? 'L' : 'M'}${x(i + 1).toFixed(2)} ${y(paid(i + 1)).toFixed(2)}`).join(' ') + ` L100 ${y(100).toFixed(2)}`;
+const ours = d.tasks.filter((t) => d.ours.includes(t.name));
+const ends = ours.find((t) => t.name === 'championships')!;
+---
+<figure>
+  <div class="frame">
+    <p class="fig-title">A task that 40 teams solve still pays 440 of 500 points</p>
+    <p class="fig-sub">Points at the end, by the number of teams that solved the task. {d.tasks.length} tasks of DIVER OSINT CTF 2024, a dot for each.</p>
+    <div class="prices" role="img" aria-label="The dots lie on one curve. It stays above 400 points up to about 50 teams, then falls to 100 points at about 100 teams and stays there.">
+      {[100, 200, 300, 400, 500].map((v) => <span class="level" style={`top:${y(v)}%`}>{v}</span>)}
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d={curve} vector-effect="non-scaling-stroke" /></svg>
+      {d.tasks.map((t) => <i class:list={[d.ours.includes(t.name) && 'ours']} style={`left:${x(t.solved)}%;top:${y(t.points)}%`} title={`${t.name}: ${t.points} points, solved by ${t.solved} teams`}></i>)}
+      <em class="hard" style={`left:${x(4)}%;top:${y(500)}%`}>Four of our five</em>
+      <em class="mild" style={`left:${x(ends.solved)}%;top:${y(ends.points)}%`}>The fifth</em>
+    </div>
+    <div class="teams" aria-hidden="true">{[0, 50, 100, 150, 200, 250].map((v) => <span style={`left:${x(v)}%`}>{v}</span>)}</div>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<style>
+  .prices { position: relative; height: 300px; margin-top: 18px; border-bottom: 1px solid var(--muted); }
+  .prices svg { position: absolute; inset: 0; width: 100%; height: 100% !important; overflow: visible; }
+  .prices path { fill: none; stroke: #c9c4d2; stroke-width: 2px; }
+  .level { position: absolute; left: 0; right: 0; border-top: 1px solid var(--line); font: 500 13px/18px Manrope, sans-serif; color: var(--muted); text-align: right; }
+  .prices i { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border: 1.5px solid #fff; border-radius: 50%; background: #8b8597; }
+  .prices i.ours { z-index: 1; width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px; background: var(--violet); }
+  .prices em { position: absolute; font: 600 14px/1.3 Manrope, sans-serif; color: var(--ink); white-space: nowrap; }
+  .hard { margin-top: -32px; }
+  .mild { margin: -10px 0 0 15px; }
+  .teams { position: relative; height: 20px; margin-top: 8px; font: 500 13px/20px Manrope, sans-serif; color: var(--muted); }
+  .teams span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+  .teams span:first-child { transform: none; }
+  @media (max-width: 600px) { .prices { height: 230px; } .prices i { width: 10px; height: 10px; margin: -5px 0 0 -5px; } .prices i.ours { width: 12px; height: 12px; margin: -6px 0 0 -6px; } }
+</style>

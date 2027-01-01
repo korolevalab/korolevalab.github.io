@@ -1,0 +1,30 @@
+---
+/** Half a year of one phone: a row for every day, from midnight to midnight, and a dot for every call or message that went out. The dots come from python/myself.py. */
+import { Picture } from 'astro:assets';
+import days from '../../assets/myself/days.webp';
+import d from '../../generated/myself.json';
+const hours = ['midnight', '6 am', 'noon', '6 pm', 'midnight'];
+---
+<figure>
+  <div class="frame">
+    <p class="fig-title">Calls and messages that went out from one phone</p>
+    <p class="fig-sub">One row for a day, one dot for a call or a message.</p>
+    <div class="plot">
+      <div class="hours" aria-hidden="true">{hours.map((h, i) => <span style={`left:${i * 25}%`}>{h}</span>)}</div>
+      <div class="months" aria-hidden="true">{d.phone.months.map(([m, y]) => <span style={`top:${y}%`}>{String(m).slice(0, 3)}</span>)}</div>
+      <Picture src={days} alt="Many rows of small dark dots, one row for a day. The left part, from about one in the morning until seven, is almost empty. From nine in the morning until midnight the dots lie close together." formats={['avif']} fallbackFormat="webp" widths={[480, 760, 1140, 1584]} sizes="(max-width: 1000px) calc(100vw - 80px), 700px" quality={80} loading="eager" />
+    </div>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<style>
+  .plot { position: relative; margin: 34px 0 4px 40px; }
+  .plot :global(img) { display: block; width: 100%; height: auto; border-radius: 4px; }
+  .hours span, .months span { position: absolute; font: 500 13px/1 Manrope, sans-serif; color: var(--muted); white-space: nowrap; }
+  .hours { position: absolute; left: 0; right: 0; top: -20px; }
+  .hours span { transform: translateX(-50%); }
+  .hours span:first-child { transform: none; }
+  .hours span:last-child { transform: translateX(-100%); }
+  .months { position: absolute; top: 0; bottom: 0; left: -40px; }
+  @media (max-width: 600px) { .plot { margin-left: 32px; } .months { left: -32px; } .hours span, .months span { font-size: 11.5px; } }
+</style>

@@ -1,0 +1,42 @@
+---
+/** Twenty facts as twenty squares, twice: what the page said that the model had named, and what other pages said. The counts come from python/helper.py. */
+import d from '../../generated/helper.json';
+type Part = [kind: string, count: number, label: string];
+const rows: [string, Part[]][] = [
+  ['On the page that the model named', [
+    ['whole', d.named.whole, 'say the whole sentence'], ['part', d.named.part, 'say a part of it'], ['not', d.named.silent + d.named.other, 'don’t say it'],
+    ['gone', d.named.gone, 'don’t exist'], ['shut', d.named.shut, 'refuse programs'],
+  ]],
+  ['On any page that opened', [['whole', d.found.whole, 'confirmed'], ['part', d.found.part, 'confirmed in part'], ['wrong', d.found.wrong, 'wrong']]],
+];
+---
+<figure>
+  <div class="frame">
+    <p class="fig-title">Twenty facts about an observatory, each with a source</p>
+    <p class="fig-sub">One square for each fact. The model answered from memory on 1 January 2027.</p>
+    {rows.map(([title, parts]) => <div class="tally">
+      <b>{title}</b>
+      <div class="cells" aria-hidden="true">{parts.flatMap(([kind, count]) => Array.from({ length: count }, () => <i class={kind} />))}</div>
+      <ul>{parts.map(([kind, count, label]) => <li><i class={kind} aria-hidden="true" />{count} {label}</li>)}</ul>
+    </div>)}
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<style>
+  .tally { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .tally > b { font: 600 15px/1.4 Manrope, sans-serif; color: var(--ink); }
+  .cells { display: grid; grid-template-columns: repeat(20, 1fr); gap: 5px; margin: 10px 0 12px; }
+  .cells i { aspect-ratio: 1; }
+  .tally i { border-radius: 4px; border: 2px solid var(--violet); }
+  i.whole { background: var(--violet); }
+  i.part { background: linear-gradient(135deg, var(--violet) 50%, #fff 50%); }
+  i.not { border-color: #b3adbf !important; background: #b3adbf; }
+  i.gone { border: 2px dashed #8d869a !important; }
+  i.shut { border-color: #cfcad8 !important; }
+  i.wrong { border-color: var(--stop) !important; background: var(--stop); }
+  .tally ul { display: flex; flex-wrap: wrap; gap: 4px 18px; list-style: none; margin: 0; padding: 0; }
+  .tally li { display: flex; align-items: center; gap: 7px; margin: 0; padding: 0; font: 500 14px/1.5 Manrope, sans-serif; color: var(--text); }
+  .tally li::before { content: none; }
+  .tally li i { width: 14px; height: 14px; }
+  @media (max-width: 600px) { .cells { grid-template-columns: repeat(10, 1fr); } }
+</style>

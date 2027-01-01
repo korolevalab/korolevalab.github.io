@@ -1,0 +1,248 @@
+---
+title: "When a shared address or director really links two companies"
+search: "How to find out if two companies are linked"
+summary: "89,088 companies share one building in London. An exercise in telling a real tie between two companies from a coincidence, and in drawing it so others can check it."
+topic: "OSINT"
+date: "2027-01-01"
+sources:
+  - "Companies House. The <a href=\"https://download.companieshouse.gov.uk/en_output.html\">monthly file of live companies</a>, 31 December 2026, and the public pages of the companies named here, read on the same day: <a href=\"https://find-and-update.company-information.service.gov.uk/company/11256401\">11256401</a>, <a href=\"https://find-and-update.company-information.service.gov.uk/company/11265254\">11265254</a>, <a href=\"https://find-and-update.company-information.service.gov.uk/company/11476734\">11476734</a>, <a href=\"https://find-and-update.company-information.service.gov.uk/company/11477266\">11477266</a>, <a href=\"https://find-and-update.company-information.service.gov.uk/company/05922774\">05922774</a>, <a href=\"https://find-and-update.company-information.service.gov.uk/company/05925693\">05925693</a>, and the companies that hold the last two, <a href=\"https://find-and-update.company-information.service.gov.uk/company/04267664/persons-with-significant-control\">04267664</a> and <a href=\"https://find-and-update.company-information.service.gov.uk/company/05925689/persons-with-significant-control\">05925689</a>. We cut pieces out of these pages, shortened some and marked dates and names. Companies House <a href=\"https://www.gov.uk/government/publications/companies-house-accreditation-to-information-fair-traders-scheme/public-task-copyright-and-crown-copyright\">sets no conditions</a> on how the register is used."
+  - "Insolvency Service and Companies House, <a href=\"https://www.gov.uk/government/news/seven-linked-companies-shut-down-after-insolvency-service-investigation-with-companies-house\">Seven linked companies shut down</a>, 24 September 2026, updated on 14 October. <a href=\"https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/\">Open Government Licence v3.0</a>"
+  - "The rules. Companies House on <a href=\"https://changestoukcompanylaw.campaign.gov.uk/improving-the-quality-of-data-on-our-registers/\">addresses that won’t do</a> and on <a href=\"https://www.gov.uk/guidance/report-a-company-using-your-personal-details-without-your-permission\">names used without permission</a>. GOV.UK on <a href=\"https://www.gov.uk/audit-exemptions-for-private-limited-companies\">companies that don’t need an auditor</a>"
+  - "Fosse Master Issuer plc, <a href=\"https://www.santander.co.uk/assets/s3fs-public/documents/C-2979%20Fosse%20Master%20Issuer%20PLC%202025%20v2.0%20RP%20-%20CSC%20signed_PwC%20signed.pdf\">annual report for 2025</a>, page 2 of the strategic report and note 16"
+  - "Global Legal Entity Identifier Foundation, records of <a href=\"https://search.gleif.org/#/record/213800MVYG7MLQM2LF25\">Permanent Master Issuer</a>, <a href=\"https://search.gleif.org/#/record/QJPKR9G6NB84N1WHW372\">Fosse Master Issuer</a>, <a href=\"https://search.gleif.org/#/record/213800U2NC79HDGLZN36\">Costa</a> and <a href=\"https://search.gleif.org/#/record/549300GVKMPD2UBZF867\">Fresh Trading</a>, 31 December 2026, CC0"
+  - "The Coca-Cola Company, <a href=\"https://www.coca-colacompany.com/media-center/the-coca-cola-company-announces-new-reporting-lines-for-costa-coffee-and-innocent-businesses-to-europe-operating-unit\">release of 1 November 2024</a>"
+  - "The photo of the street. Maggie Jones, public domain, Wikimedia Commons: <a href=\"https://commons.wikimedia.org/wiki/File:Shelton_Street_2022-08-25.jpg\">Shelton Street 2022-08-25</a>, cut. The size of the house: <a href=\"https://www.openstreetmap.org/way/560417482\">OpenStreetMap</a>, © OpenStreetMap contributors, ODbL"
+---
+
+import Key from '../../components/Key.astro';
+import Net from '../../components/shelton/Net.astro';
+import Rhythm from '../../components/shelton/Rhythm.astro';
+import Shot from '../../components/place/Shot.astro';
+import Table from '../../components/Table.astro';
+import d from '../../generated/shelton.json';
+
+{/* The counts, the days and the pictures come from python/shelton.py. */}
+
+export const n = (v) => v.toLocaleString('en-GB');
+export const co = (id, text, page = '') => `<a href="https://find-and-update.company-information.service.gov.uk/company/${id}${page}">${text}</a>`;
+export const filed = (id, text) => co(id, text, '/filing-history');
+export const release = 'https://www.gov.uk/government/news/seven-linked-companies-shut-down-after-insolvency-service-investigation-with-companies-house';
+export const fosse = 'https://www.santander.co.uk/assets/s3fs-public/documents/C-2979%20Fosse%20Master%20Issuer%20PLC%202025%20v2.0%20RP%20-%20CSC%20signed_PwC%20signed.pdf';
+export const lei = (id, text) => `<a href="https://search.gleif.org/#/record/${id}">${text}</a>`;
+export const share = (v) => `${Math.round((100 * v) / d.door)}%`;
+
+On 30 December 2026, a Wednesday, {d.born} companies were registered at one address in Covent Garden in London. Going by their papers, {d.kinds[0][1]} of them will write software and {d.kinds[1][1]} will sell things on the internet.
+
+<Shot name="street" from="shelton" first alt="A narrow wet street with four-storey brick houses on a grey day. The ground floor of one house is painted bright yellow, the one beside it dark purple.">Shelton Street in August 2022. The house this is about stands at the other end of it. Photo: Maggie Jones, public domain, cut.</Shot>
+
+The address is 71 to 75 Shelton Street. On the last day of the year {n(d.door)} companies had its postcode, out of {n(d.all)} on the British register. On the map the house covers 218 square metres and has four floors, which makes about a hundred companies to the square metre. They get along because they aren't there. You can rent an address for a company, and somebody takes in the post.
+
+Now imagine that you are handed two of these companies and asked whether they belong together. They have the same address, they were registered on the same day, and both write software. It sounds like a lot until you remember the other {d.kinds[0][1] - 2}.
+
+Below are six real companies. Some of them are linked and some only look it, and you are going to draw the difference.
+
+## How common is a coincidence?
+
+Once a month Companies House, the British register, gives away a [file](https://download.companieshouse.gov.uk/en_output.html) with every live company in the country. We took the one of 31 December 2026 and looked at everybody behind this door.
+
+<Key items={[
+  [n(d.door), 'companies with the postcode of 71 to 75 Shelton Street'],
+  [share(d.twin), 'of them have a neighbour there that was registered on the very same day'],
+  [share(d.close), 'have a neighbour registered on the same day for the same kind of business'],
+]} />
+
+Nearly every second company at this address could be paired off with a stranger on three counts at once. For a farm or a workshop it's another matter. If two companies share a barn in Devon, the barn alone says a good deal.
+
+You don't need the whole file for this. The [advanced search](https://find-and-update.company-information.service.gov.uk/advanced-search) takes an address, and the number on top is the one you want.
+
+<Shot name="counter" from="shelton" alt="A search result: 89,054 results. Only 10,000 results can be displayed.">The register's own count of active companies at this address, late on 31 December 2026.</Shot>
+
+## Ask two things of every tie
+
+How many others have it? And what else could have caused it?
+
+The second question is where drawings of networks go wrong. A firm that rents out an address often supplies the secretary as well and sends in the forms. Somebody writes down the address, the secretary and the way the forms are filled in, and believes that makes three ties. It's one tie, and it leads to the firm. A second tie counts only if the first doesn't explain it.
+
+<Table head={['They share', 'Where you see it', 'What else could explain it']} rows={[
+  ['An address', 'The first page of a company', 'A rented address, or the office of an accountant'],
+  ['A director', 'People', 'Two people with one name. A firm that supplies directors. A name <a href="https://www.gov.uk/guidance/report-a-company-using-your-personal-details-without-your-permission">used without permission</a>'],
+  ['A day of registration', 'The first page', 'An agent who registers dozens of companies a day'],
+  ['Habits: names, dates, kinds of forms', 'Filing history', 'An agent or accountant with many clients'],
+  ['A shareholder', 'People, then persons with significant control', 'Shares that are held for somebody else'],
+  ['A loan that both of them answer for', 'Charges', 'Hardly anything'],
+  ['A parent, named in the accounts of both', 'Filing history, or the website of the group', 'Hardly anything'],
+]} />
+
+On the drawing a line is solid if a document proves what is written beside it, and dashed if something else could explain it. Write on the line only what you have proved. "Same accountant" is a fact about two companies, and "same owner" is a different one.
+
+## What you have
+
+Six companies and their pages at [Companies House](https://find-and-update.company-information.service.gov.uk/). It's free and needs no account.
+
+<Table head={['Company', 'Number', 'Address on 31 December 2026']} rows={[
+  ['Farm Fresh Fruit and Vegetables', co('11265254', '11265254'), 'PO box, Cardiff'],
+  ['Fosse Master Issuer', co('05925693', '05925693'), '5 Churchill Place, London E14'],
+  ['Permanent Master Issuer', co('05922774', '05922774'), '5 Churchill Place, London E14'],
+  ['Quality Imports & Exports', co('11476734', '11476734'), 'PO box, Cardiff'],
+  ['Simple Food', co('11256401', '11256401'), 'Stratton Street, London W1'],
+  ['Wiseman Press', co('11477266', '11477266'), 'Waterside Drive, Reading'],
+]} />
+
+Simple Food was given a new name in 2023, and there are two people in it. We keep the old one.
+
+Leave people out of your page altogether. You won't need a single name, and a name on a register doesn't always mean that its owner knows about it.
+
+## Your assignment
+
+1. Look only at the first page of each company. Which of them would you pair off, and why?
+2. For each reason, find out how many other companies have the same thing in common.
+3. Look for a second tie that the first one doesn't explain. Give the companies that seem to share nothing as much time as the others.
+4. Which of your ties could a stranger have seen on 1 June 2026?
+5. Draw the network, with solid and dashed lines and a number on each. Under it write one row for every line: the tie, the page that shows it, and the best other explanation.
+6. Who is behind each group? One sentence, and how sure you are.
+
+Work from the register first and leave the news for the end. Stop after two hours, wherever you are. If you are stuck for twenty minutes, open one hint.
+
+<div class="hints">
+<details><summary>First hint, on the addresses</summary><p>Read the whole address, also the words in the middle. Whose address is it?</p></details>
+<details><summary>Second hint, on habits</summary><p>Open the filing histories of two companies side by side and read nothing but the dates on the left.</p></details>
+<details><summary>Third hint, on names</summary><p>A company can change its name. The old ones are at the bottom of the first page.</p></details>
+<details><summary>Fourth hint, on the right-hand side</summary><p>Nearly every line of a filing history has a document you can open. Look for the lines that don't.</p></details>
+<details><summary>Fifth hint, on Permanent and Fosse</summary><p>Open People, then Persons with significant control. Go to the company named there and do it again. At the end of the chain, leave the register. Companies that trade in finance have a second identity card, and you can look it up at <a href="https://search.gleif.org/">GLEIF</a>. Banks also put the accounts of such companies on their own websites.</p></details>
+</div>
+
+<div class="halt"><b>Stop here and draw your network</b><p>Below are the pairs, the bank and the court.</p></div>
+
+## How we did it, the shared addresses
+
+First a confession. We had read a government press release and knew from it that four of these six belong together. We wanted to see whether the register would have told us. The other two we picked because we expected them to look like twins. You had it harder.
+
+On the first page Farm Fresh and Quality Imports have the same PO box.
+
+<Shot name="address" from="shelton" alt="Two addresses, one above the other. Both say PO Box 4385, then the number of the company, then Companies House default address, Cardiff, CF14 8LH.">The first pages of Farm Fresh and Quality Imports. Marked by us.</Shot>
+
+The box belongs to the registrar. When Companies House finds that an address won't do, it [moves the company to its own](https://changestoukcompanylaw.campaign.gov.uk/improving-the-quality-of-data-on-our-registers/). On 31 December {n(d.default)} companies had this postcode. We dropped the line.
+
+Permanent and Fosse took longer. They were registered four days apart in September 2006. They have two directors in common and have had them since their first days. In March 2020 both moved house.
+
+<Shot name="moved" from="shelton" alt="Two lines of filing histories, one for Permanent and one for Fosse. Both say that the registered office changed from 35 Great St Helens to 1 Bartholomew Lane in London on 25 March 2020.">The filing histories of Permanent and Fosse. Dates marked by us.</Shot>
+
+Then there's the owner. Each of them belongs to a holding company, and behind both holding companies stands the same firm.
+
+<Shot name="trust" from="shelton" alt="Two pieces of the register. Permanent Holdings Limited is held by CSC Corporate Services (London) Limited with 75 percent or more of the shares. Fosse (Master Issuer) Holdings Limited is held by the same company, and Santander UK plc is listed there too, with significant influence or control.">Persons with significant control of the two holding companies. Shortened and marked by us.</Shot>
+
+So we had an address, two directors, a removal and a shareholder, and all of it leads to CSC, which does this for a living. The two directors are companies themselves, both with CSC in the name. The register counts {n(d.appointments[0])} appointments for one of them and {d.appointments[1]} for the other.
+
+The [accounts of Fosse](https://www.santander.co.uk/assets/s3fs-public/documents/C-2979%20Fosse%20Master%20Issuer%20PLC%202025%20v2.0%20RP%20-%20CSC%20signed_PwC%20signed.pdf) settle it. The company sells bonds that are backed by mortgages. It has no employees and, as it says itself, "no physical presence". CSC holds the shares of its parent in trust for certain charities. The one in control, it says, is Santander.
+
+Permanent was harder to pin down. The only bank on its pages in the register is Bank of New York Mellon, and that one is there as a trustee. When we tried to open Permanent's accounts, we were sent to a general page on GOV.UK instead. It does have a record at [GLEIF](https://search.gleif.org/#/record/213800MVYG7MLQM2LF25), the worldwide list of companies that trade in finance, and there its parents are Bank of Scotland and Lloyds Banking Group.
+
+<Net label="Permanent Master Issuer and Fosse Master Issuer are each joined to the firm CSC and each to a bank of its own, Lloyds and Santander. There is no line between the two." tall={400} boxes={[
+  { at: [50, 11], name: 'CSC', text: 'address, directors, shares', kind: 'other' },
+  { at: [21, 50], name: 'Permanent Master Issuer' },
+  { at: [79, 50], name: 'Fosse Master Issuer' },
+  { at: [21, 89], name: 'Lloyds Banking Group', kind: 'other' },
+  { at: [79, 89], name: 'Santander', kind: 'other' },
+]} lines={[{ a: 1, b: 0, no: 1 }, { a: 2, b: 0, no: 2 }, { a: 1, b: 3, no: 3 }, { a: 2, b: 4, no: 4 }]}>Two banking groups that use the same firm. The sources of the lines are in the table further down.</Net>
+
+## How we did it, the other companies
+
+Simple Food and Wiseman Press have addresses of their own, and no director sits in two of the four. We put a point on every day on which a form or a report was filed for a company, and left out the letters of the registrar and the court.
+
+<Rhythm>From the filing histories at Companies House, 2018 to 2026.</Rhythm>
+
+Simple Food and Farm Fresh filed something on the same day five times. Quality Imports and Wiseman Press did it six times. Permanent and Fosse, with four times as many filings, managed it once, on the day of the removal.
+
+Is five a lot? We drew {d.others} companies at random, 80 from one week of March 2018 and 80 from two days of July, and compared them two by two within each group, which makes {n(d.chance.pairs)} pairs. In {n(d.chance.days[0])} of them there was no common day at all, and in {n(d.chance.days[1])} there was one. A single pair had five. Then came nothing until nine, and the four pairs up there look like relatives too. Two of those companies share a house, a day of registration and half a name.
+
+One of the common days was a Saturday.
+
+<Shot name="saturday" from="shelton" alt="Two identical lines from two companies, 11256401 and 11265254. On 30 December 2023 each of them extended its accounting period from 31 March 2023 to 30 April 2023.">Simple Food and Farm Fresh on the Saturday before New Year's Eve. Dates marked by us.</Shot>
+
+We liked this one very much, until we asked what else could explain it. Accounts are due [nine months](https://www.gov.uk/prepare-file-annual-accounts-for-limited-company) after the end of the year, so for both companies the next day was the last. Whoever [moves the year](https://www.gov.uk/change-your-companys-year-end) by a month also moves the deadline. That is useful to anybody who is running late, and an accountant can be late for two clients at once.
+
+So the line between them is solid, and what we wrote on it is "filed on the same day, five times". Who owns them is another line, and we couldn't draw it.
+
+The old names fit. Until August 2024 Farm Fresh was called Simple Produce, and it had been registered five days after Simple Food. Quality Imports and Wiseman Press were registered on 22 and 23 July 2018, the first of which was a Sunday, and got their present names eight days apart in April 2024.
+
+## How we did it, the whole network
+
+Between the two pairs we found next to nothing, until we looked at the right-hand side.
+
+<Shot name="hollow" from="shelton" alt="Three lines from a filing history. The two lines with full accounts of 2022 and 2023 have nothing in the column View or Download. The line with the change of name has a PDF of three pages.">Wiseman Press. Two reports without a document, and a change of name with one.</Shot>
+
+For years all four had filed the short or unaudited accounts of a small company. During 2024 all four changed to "full accounts", and not one of these has a document to open. Our {d.others} random companies have {n(d.hollow_others[1])} sets of accounts between them, and every one has its document. That comparison limps a little, because none of those are full accounts. The ones of Permanent and Fosse are, and theirs are there. We don't know why these are missing or since when, so that line stayed dashed.
+
+Then there's the page called Insolvency. It says the same for all four: petition on 30 June 2026, wound up on 22 September 2026. On 1 June none of that was on the register. And here is the press release.
+
+<Shot name="release" from="shelton" alt="The head of a press release: Seven linked companies shut down after Insolvency Service investigation with Companies House. The companies appeared unrelated until a joint investigation uncovered similar conduct concerns.">GOV.UK, 24 September 2026. Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).</Shot>
+
+It names seven companies, among them our four, and says that they "were linked by similar incorporation histories, company name changes and comparable business descriptions". Their accounts appeared to contain false or misleading information about auditors, and audit firms named in them denied having done the work. Who was really in control of some of the companies the investigators couldn't find out.
+
+We tried the other three as well. One used to be called Special Produce. It was registered the day before Simple Food and has {d.special[0]} filing days in common with it. To another one the monthly file leads by itself. Wiseman Press has an odd pair of codes for its business, and only {d.codes} companies in the country have exactly those two. {d.codes_full === 2 ? 'Two' : d.codes_full} of the {d.codes} file full accounts. One is Wiseman Press, and the other is on the list of seven.
+
+<Net label="Simple Food and Farm Fresh are joined by a solid line, and so are Quality Imports and Wiseman Press. A dashed line runs between the two pairs. All four are joined to the court by solid lines." tall={460} boxes={[
+  { at: [20, 10], name: 'Simple Food' },
+  { at: [20, 90], name: 'Farm Fresh' },
+  { at: [80, 10], name: 'Quality Imports' },
+  { at: [80, 90], name: 'Wiseman Press' },
+  { at: [50, 50], name: 'High Court, Manchester', text: '22 September 2026', kind: 'other' },
+]} lines={[{ a: 0, b: 1, no: 5 }, { a: 2, b: 3, no: 6 }, { a: 0, b: 2, no: 7, weak: true }, { a: 1, b: 3, no: 7, weak: true }, { a: 0, b: 4, no: 8 }, { a: 1, b: 4, no: 8 }, { a: 2, b: 4, no: 8 }, { a: 3, b: 4, no: 8 }]}>On 1 June 2026 a stranger could draw lines 5 and 6. Line 8 didn't exist yet, and about line 7 we can't say.</Net>
+
+## The page we would hand in
+
+<Table head={['Line', 'The tie', 'Source', 'What else could explain it']} rows={[
+  ['1, 2', 'CSC supplies address and directors and holds the shares of the parent', `Control of ${co('04267664', 'Permanent Holdings', '/persons-with-significant-control')} and ${co('05925689', 'Fosse Holdings', '/persons-with-significant-control')}`, 'Nothing we can think of'],
+  ['3', 'Permanent belongs to the Lloyds group', lei('213800MVYG7MLQM2LF25', 'GLEIF'), 'The group reports this itself'],
+  ['4', 'Fosse is controlled by Santander', `<a href="${fosse}">Accounts for 2025</a>, note 16`, 'Nothing we can think of'],
+  ['5', 'Papers filed on the same day five times, 2019 to 2023', `${filed('11256401', 'Simple Food')}, ${filed('11265254', 'Farm Fresh')}`, 'One accountant, two clients'],
+  ['6', 'Papers filed on the same day six times, 2019 to 2023', `${filed('11476734', 'Quality Imports')}, ${filed('11477266', 'Wiseman Press')}`, 'One accountant, two clients'],
+  ['7', 'Full accounts since 2024, none with a document', 'The same four pages', 'A decision of the registrar'],
+  ['8', 'Wound up on one day and named as linked', `<a href="${release}">Insolvency Service</a>`, 'Nothing we can think of'],
+]} />
+
+> **Six companies, 31 December 2026**
+>
+> **Established.** Simple Food, Farm Fresh, Quality Imports and Wiseman Press belong to seven linked companies that the High Court wound up on 22 September 2026. Fosse is controlled by Santander, and Permanent is listed under Lloyds. What those two share comes from one service firm.
+>
+> **Likely.** Within each of the two pairs, one person or one office sent in the papers, for about four years.
+>
+> **Unknown.** Who controlled the four. Why their full accounts have no documents, and since when.
+>
+> **What would change our mind.** An accountant who can show that two of these were simply clients. A loan or a guarantee between Permanent and Fosse.
+
+## Mark your page
+
+This scale is ours, there is no official one. It has 100 points.
+
+<Table head={['Points', 'For what']} rows={[
+  ['15', 'The PO box in Cardiff is dropped, with the reason'],
+  ['15', 'Permanent and Fosse are kept apart, with a source for each bank'],
+  ['10', 'Everything they share is traced to one firm and counted once'],
+  ['20', 'The common filing days of both pairs, or another second tie that holds'],
+  ['10', 'The old names and the days of registration'],
+  ['10', 'The petition, and that it was not on the register yet on 1 June'],
+  ['15', 'A source and another explanation on every line'],
+  ['5', 'No person is named'],
+]} />
+
+## A second assignment, twenty minutes
+
+Costa Limited, number 01270695, is the coffee chain and has its office in High Wycombe. Innocent Limited, number 04007092, sells smoothies from Ladbroke Grove in London. They don't share an address, and among all the directors and secretaries they ever had we found nobody who served in both.
+
+1. Is there a tie? Write down the whole chain.
+2. Where does the British register stop?
+3. Find a second source for the tie, one that doesn't come from a register.
+
+<div class="hints">
+<details>
+<summary>The answer, for when you have yours</summary>
+
+1. Both belong to Coca-Cola. Costa is held directly, since 3 January 2019. Innocent is held by Fresh Trading Limited, and that one by European Refreshments.
+2. At European Refreshments, which has its address in Drogheda in Ireland. [GLEIF](https://search.gleif.org/#/record/549300GVKMPD2UBZF867) gets you across: there the ultimate parent of Fresh Trading is The Coca-Cola Company.
+3. In a [release of November 2024](https://www.coca-colacompany.com/media-center/the-coca-cola-company-announces-new-reporting-lines-for-costa-coffee-and-innocent-businesses-to-europe-operating-unit) the group speaks of its ownership of Costa and innocent.
+
+<Shot name="drinks" from="shelton" alt="Three pieces of the register. The Coca-Cola Company holds Costa Limited, Fresh Trading Limited holds Innocent Limited, and European Refreshments holds Fresh Trading Limited, each with 75 percent or more of the shares.">Persons with significant control, shortened by us.</Shot>
+
+</details>
+</div>

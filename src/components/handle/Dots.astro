@@ -1,0 +1,35 @@
+---
+/** Account numbers on X against the day on which the account was opened. Every dot is a museum, a university, a party, an embassy. Dots and counts come from python/handle.py. */
+import d from '../../generated/handle.json';
+const W = 760, H = 380, days = 4018, top = 2100; // January 2016 to December 2026, and 2.1 quintillion
+const x = (day: number) => (W * day) / days, y = (size: number) => H - (H * size) / top;
+const day = (s: string) => (Date.parse(`${s.slice(0, 10)}T00:00:00Z`) - Date.UTC(2016, 0, 1)) / 864e5;
+const dots = (d.opened.dots as [number, number][]).map(([a, b]) => `M${x(a).toFixed(1)} ${y(b).toFixed(1)}h0`).join('');
+const gop = { left: x(day(d.account.opened)), top: y(+d.account.number / 1e15) };
+const years = [2016, 2018, 2020, 2022, 2024, 2026];
+---
+<figure>
+  <div class="frame">
+    <p class="fig-title">The later the account, the larger its number</p>
+    <p class="fig-sub">{d.opened.all.toLocaleString('en-GB')} accounts of museums, universities, parties, embassies and the like. Numbers in quintillions, with 18 zeros.</p>
+    <div class="plot" role="img" aria-label={`The dots lie on one straight line that rises from 2016 to 2026. ${d.opened.far} dots lie off it.`}>
+      {[.5, 1, 1.5, 2].map((v) => <span class="row" style={`top:${(100 * y(v * 1000)) / H}%`}>{v.toFixed(1)}</span>)}
+      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true"><path d={dots} vector-effect="non-scaling-stroke" /></svg>
+      <b style={`left:${(100 * gop.left) / W}%;top:${(100 * gop.top) / H}%`}><em>@10_gop</em></b>
+    </div>
+    <div class="axis" aria-hidden="true">{years.map((v) => <span style={`left:${(100 * x(day(`${v}-01-01`))) / W}%`}>{v}</span>)}</div>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<style>
+  .plot { position: relative; height: 300px; margin-top: 22px; border-bottom: 1px solid var(--muted); }
+  .plot svg { position: absolute; inset: 0; width: 100%; height: 100% !important; overflow: hidden; }
+  .plot path { fill: none; stroke: var(--violet); stroke-width: 5px; stroke-linecap: round; opacity: .55; }
+  .row { position: absolute; left: 0; right: 0; border-top: 1px solid var(--line); font: 500 13px/18px Manrope, sans-serif; color: var(--muted); }
+  .plot b { position: absolute; width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px; border: 2.5px solid var(--ink); border-radius: 50%; }
+  .plot em { position: absolute; left: 16px; top: 8px; font: 600 14px/1.3 Manrope, sans-serif; color: var(--ink); }
+  .axis { position: relative; height: 20px; margin-top: 8px; font: 500 13px/20px Manrope, sans-serif; color: var(--muted); }
+  .axis span { position: absolute; }
+  .axis span::before { content: ''; position: absolute; left: 0; top: -8px; height: 5px; border-left: 1px solid var(--muted); }
+  @media (max-width: 600px) { .plot { height: 220px; } .plot path { stroke-width: 4px; } }
+</style>

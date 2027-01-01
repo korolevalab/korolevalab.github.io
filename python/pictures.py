@@ -197,10 +197,246 @@ def footbridge():
     return sea + hill + road + bridge + disc(0, -153, 74, WHITE) + disc(0, -153, 48, VIOLET)
 
 
+def witness():
+    """A picture of a house between two rocks, and behind it the same house on an older print."""
+    def scene(x, y, k, sky, rock, house, ground):
+        at = lambda *p: " ".join(f"{x + k * a:.0f} {y + k * b:.0f}" for a, b in zip(p[::2], p[1::2]))
+        return rect(x - 300 * k, y - 210 * k, 600 * k, 420 * k, sky) + path(f"M{at(-300, 120)} L{at(-210, -40)} L{at(-120, -70)} L{at(-60, 120)} Z M{at(60, 120)} L{at(90, -110)} L{at(170, -140)} L{at(250, -20)} L{at(300, 120)} Z", rock) \
+            + path(f"M{at(-85, 120)} L{at(-85, 10)} L{at(0, -60)} L{at(85, 10)} L{at(85, 120)} Z", house) + rect(x - 300 * k, y + 120 * k, 600 * k, 90 * k, ground)
+    frame = lambda x, y, k, c: rect(x - 322 * k, y - 232 * k, 644 * k, 464 * k, c, 10)
+    old = frame(-120, -130, .98, WHITE) + scene(-120, -130, .98, LILAC, MID, WHITE, MID)
+    new = frame(110, 110, 1.0, INK) + scene(110, 110, 1.0, GROUND, VIOLET, WHITE, LILAC)
+    return old + new
+
+
+def suitcase():
+    """A page with one line gone from it, and the line lying beside the page."""
+    page = rect(-330, -350, 560, 760, INK, 30) + rect(-360, -380, 560, 760, WHITE, 30)
+    rows = "".join(rect(-300, y, w, 44, LILAC, 10) for y, w in ((-310, 300), (-230, 440), (-150, 380), (150, 440), (230, 340), (310, 200)))
+    hole = rect(-300, -62, 440, 150, INK, 16) + rect(-284, -46, 424, 134, VIOLET, 12)
+    piece = f'<g transform="translate(262 214) rotate(-17)">{rect(-206, -60, 440, 150, INK, 16)}{rect(-220, -75, 440, 150, MID, 16)}{rect(-172, -24, 344, 48, WHITE, 10)}</g>'
+    return f'<g transform="translate(-26 -14) scale(.86)"><g transform="rotate(-5) scale(.96)">{page}{rows}{hole}</g>{piece}</g>'
+
+
+def oldest():
+    """A shaft goes down through the layers of the ground to the one sheet that lies lowest."""
+    layer = lambda y, a, fill: path(f"M-900 {y} C-600 {y - a} -350 {y + a} 0 {y} S600 {y - a} 900 {y} V600 H-900 Z", fill)
+    sheet = lambda x, y, k, fill, line: rect(x - 62 * k, y - 82 * k, 124 * k, 164 * k, fill, 12) + "".join(rect(x - 36 * k, y - 46 * k + i * 36 * k, (72 if i < 2 else 44) * k, 13 * k, line, 6) for i in range(3))
+    ground = layer(-190, 40, LILAC) + layer(0, 46, MID) + layer(190, 40, INK)
+    loose = "".join(f'<g transform="rotate({turn} {x} {y})">' + sheet(x, y, .8, fill, line) + "</g>" for x, y, turn, fill, line in ((-250, -92, -14, WHITE, LILAC), (255, -100, 11, WHITE, LILAC), (-300, 94, 9, LILAC, MID), (290, 92, -10, LILAC, MID)))
+    return ground + loose + path("M-112 -420 H112 V300 A112 112 0 0 1 -112 300 Z", GROUND) + sheet(0, 286, 1.05, VIOLET, WHITE)
+
+
+def keep():
+    """A web page in a preserving jar with the lid on."""
+    glass = path("M-250 -190 C-330 -160 -350 -110 -350 -40 V270 C-350 340 -310 380 -240 380 H240 C310 380 350 340 350 270 V-40 C350 -110 330 -160 250 -190 Z", LILAC)
+    shelf = rect(-900, 380, 1800, 200, INK)
+    lid = rect(-272, -330, 544, 104, VIOLET, 20) + rect(-240, -232, 480, 50, MID, 8)
+    sheet = rect(-210, -110, 420, 430, WHITE, 18) + path("M-210 -34 V-92 C-210 -102 -202 -110 -192 -110 H192 C202 -110 210 -102 210 -92 V-34 Z", INK)
+    dots = "".join(disc(x, -72, 13, c) for x, c in ((-174, LILAC), (-134, MID), (-94, WHITE)))
+    text = "".join(rect(-168, y, w, 28, c, 14) for y, w, c in ((8, 336, LILAC), (66, 270, LILAC), (124, 336, VIOLET), (182, 200, LILAC), (240, 300, LILAC)))
+    shine = path("M-300 -60 C-304 -96 -296 -120 -276 -136", stroke=WHITE, width=22) + path("M-300 20 V190", stroke=WHITE, width=22)
+    return shelf + glass + f'<g transform="rotate(-5 0 120)">{sheet}{dots}{text}</g>' + lid + shine
+
+
+def rivals():
+    """Four ways lead on from one aircraft. Three of them are barred, one arrives."""
+    bar = lambda x, y, turn: f'<g transform="translate({x} {y}) rotate({turn})">{rect(-22, -74, 44, 148, INK, 8)}</g>'
+    ways = path("M-120 10 C20 0 110 -210 250 -320", stroke=LILAC, width=46) + path("M-120 10 C40 0 140 -110 290 -130", stroke=LILAC, width=46) + path("M-120 10 C20 30 100 210 220 310", stroke=LILAC, width=46)
+    plane = "M70 40 C70 12 20 0 -40 0 L-90 0 L-250 -250 L-330 -250 L-250 0 L-390 0 L-450 -84 L-510 -84 L-478 40 L-510 164 L-450 164 L-390 80 L-250 80 L-330 330 L-250 330 L-90 80 L-40 80 C20 80 70 68 70 40 Z"
+    return ways + bar(262, -328, -36) + bar(304, -132, -8) + bar(230, 318, 36) + path("M-120 10 C60 20 140 72 300 72", stroke=VIOLET, width=54) + disc(310, 72, 92, VIOLET) + disc(310, 72, 38, WHITE) + f'<g transform="translate(-40 -20) scale(.72)">{path(plane, INK, INK, 30)}</g>'
+
+
+def abroad():
+    """A chain that runs on across the borders of several countries, with one link in sight that says whose it is."""
+    lands = rect(-900, -600, 690, 1200, LILAC) + rect(-210, -600, 420, 1200, WHITE) + rect(210, -600, 690, 1200, LILAC)
+    borders = "".join(path(f"M{x} -600 V600", stroke=MID, width=16, more='stroke-dasharray="46 34"') for x in (-210, 210))
+    ring = lambda x, c: f'<rect x="{x - 165}" y="-105" width="330" height="210" rx="105" fill="none" stroke="{c}" stroke-width="58"/>'
+    bar = lambda x: rect(x - 122, -32, 244, 64, INK, 32)
+    chain = "".join(ring(x, VIOLET if x == 0 else INK) for x in (-840, -420, 0, 420, 840)) + "".join(bar(x) for x in (-630, -210, 210, 630))
+    return lands + borders + f'<g transform="rotate(-14)">{chain}</g>'
+
+
+def half():
+    """Three vessels on a staircase. What stands at the half or higher runs over into the next one."""
+    out = path("M-900 -60 H-130 V-40 H-90 V200 H190 V420 H900 V520 H-900 Z", LILAC)
+    def vessel(x, y, full):
+        w, h = 250, 250
+        glass = path(f"M{x} {y} V{y + h - 40} Q{x} {y + h} {x + 40} {y + h} H{x + w - 40} Q{x + w} {y + h} {x + w} {y + h - 40} V{y} Z", WHITE)
+        top = y + h * (1 - full)
+        water = path(f"M{x} {top} V{y + h - 40} Q{x} {y + h} {x + 40} {y + h} H{x + w - 40} Q{x + w} {y + h} {x + w} {y + h - 40} V{top} Z", VIOLET)
+        return glass + water
+    a, b, c = (-400, -310), (-120, -50), (160, 170)
+    out += vessel(*a, .55) + vessel(*b, .55) + vessel(*c, .3)
+    for x, y, drop in ((-150, -185, 250), (130, 75, 268)):
+        out += path(f"M{x - 20} {y + 23} H{x + 62} Q{x + 100} {y + 23} {x + 100} {y + 62} V{y + drop}", stroke=VIOLET, width=46)
+    for x, y in (a, b, c):
+        out += path(f"M{x} {y} V{y + 210} Q{x} {y + 250} {x + 40} {y + 250} H{x + 210} Q{x + 250} {y + 250} {x + 250} {y + 210} V{y + 172}", stroke=INK, width=24) + path(f"M{x + 250} {y} V{y + 125}", stroke=INK, width=24)
+    return f'<g transform="translate(-6 -18) scale(.92)">{out}</g>'
+
+
+def hull():
+    """The stern of a ship: two lines painted over, and the short one below them still there."""
+    house = rect(-170, -450, 340, 220, WHITE) + "".join(rect(x, -372, 52, 46, VIOLET, 6) for x in (-132, -62, 10, 80))
+    hull = path("M-385 -230 H385 C385 20 360 190 290 330 H-290 C-360 190 -385 20 -385 -230 Z", INK)
+    old = rect(-250, -140, 500, 92, VIOLET, 8) + rect(-180, -18, 360, 66, VIOLET, 8)
+    number = rect(-130, 84, 260, 46, WHITE, 8)
+    swell = "M-800 262 Q-700 202 -600 262 T-400 262 T-200 262 T0 262 T200 262 T400 262 T600 262 T800 262 V450 H-800 Z"
+    return house + hull + old + number + path(swell, LILAC)
+
+
+def cartao():
+    """A table in which one row has been pulled out."""
+    out = rect(-390, -370, 650, 900, WHITE, 28) + rect(-390, -370, 650, 84, INK, 28) + rect(-390, -330, 650, 44, INK)
+    for y, widths in [(-235, (230, 120, 176)), (-105, (120, 256, 150)), (190, (180, 130, 216)), (320, (256, 170, 100))]:
+        x = -344
+        for i, w in enumerate(widths):
+            out += rect(x, y, w, 64, MID if i == 1 else LILAC, 32)
+            x += w + 16
+    out += rect(-270, 8, 690, 134, VIOLET, 24)
+    return out + rect(-226, 43, 216, 64, LILAC, 32) + rect(6, 43, 130, 64, LILAC, 32) + disc(346, 75, 38, WHITE)
+
+
+def shelton():
+    """A wall of letter boxes, and a thread between two of them."""
+    out, w, h, lit = "", 244, 214, ((0, 2), (2, 4))
+    for row in range(3):
+        for col in range(7):
+            x, y, on = (col - 3) * 276 - w / 2, (row - 1) * 246 - h / 2, (row, col) in lit
+            out += rect(x, y, w, h, VIOLET if on else LILAC, 16) + rect(x + 46, y + 46, w - 92, 30, WHITE if on else MID, 15)
+    (ax, ay), (bx, by) = (((col - 3) * 276, (row - 1) * 246 - h / 2 + 61) for row, col in lit)
+    return out + path(f"M{ax} {ay} C{ax} {ay + 330} {bx - 300} {by + 190} {bx} {by}", stroke=INK, width=26) + disc(ax, ay, 30, INK) + disc(bx, by, 30, INK)
+
+
+def myself():
+    """Somebody seen from behind in front of a round mirror, and the reflection is put together from pieces."""
+    glass = disc(0, -60, 372, INK) + disc(0, -60, 330, WHITE)
+    shape = "M0 -262 A96 96 0 0 1 0 -70 A96 96 0 0 1 0 -262 Z M-190 190 V98 C-190 -6 -110 -40 0 -40 C110 -40 190 -6 190 98 V190 Z"
+    step, tiles = 76, ""
+    for row in range(-4, 4):
+        for col in range(-3, 3):
+            x, y = col * step, row * step + 42
+            fill = {(-3, 0): MID, (-2, 1): MID, (1, -1): LILAC, (-1, -3): MID, (0, -2): LILAC, (1, 2): LILAC, (-3, 2): LILAC, (0, 1): MID}.get((col, row), VIOLET)
+            tiles += rect(x + 3, y + 3, step - 6, step - 6, fill, 8)
+    mirror = f'<clipPath id="bust"><path d="{shape}"/></clipPath><g clip-path="url(#bust)">{tiles}</g>'
+    loose = f'<g transform="translate(196 -150) rotate(16)">{rect(-35, -35, 70, 70, VIOLET, 8)}</g><g transform="translate(-214 -96) rotate(-12)">{rect(-35, -35, 70, 70, MID, 8)}</g>'
+    viewer = path("M-330 470 C-330 300 -230 262 -120 262 H120 C230 262 330 300 330 470 Z", INK, GROUND, 26) + path("M-62 300 V216 H62 V300 Z", INK) + disc(0, 168, 128, GROUND) + disc(0, 168, 114, INK)
+    return rect(-800, 330, 1600, 120, LILAC) + glass + mirror + loose + viewer
+
+
+def namesake():
+    """Two people behind one name plate."""
+    def bust(x, coat, face):
+        return path(f"M{x - 200} 450 V230 C{x - 200} 90 {x - 120} 20 {x} 20 C{x + 120} 20 {x + 200} 90 {x + 200} 230 V450 Z", coat) + disc(x, -150, 138, face)
+    # a hat with its brim turned up, as sailors of the 1760s wore it
+    hat = path("M-376 -262 C-330 -214 -272 -200 -212 -200 C-152 -200 -94 -214 -48 -262 C-98 -266 -112 -338 -212 -338 C-312 -338 -326 -266 -376 -262 Z", INK)
+    plate = rect(-396, 164, 800, 196, INK, 26) + rect(-410, 150, 800, 196, WHITE, 26) + rect(-340, 198, 380, 44, VIOLET, 22) + rect(80, 198, 240, 44, VIOLET, 22) + rect(-340, 272, 260, 30, LILAC, 15)
+    return bust(212, LILAC, MID) + bust(-212, MID, VIOLET) + hat + plate
+
+
+def handle():
+    """Two posts, and the clock inside one of them."""
+    import math
+    back = rect(-60, -372, 430, 300, LILAC, 56) + path("M250 -110 L350 10 L330 -140 Z", LILAC) + rect(20, -300, 270, 40, WHITE, 20) + rect(150, -228, 150, 40, WHITE, 20)
+    front = rect(-386, -210, 620, 500, INK, 90) + path("M-290 250 L-340 400 L-130 270 Z", INK)
+    x, y = -76, 40
+    face = disc(x, y, 196, VIOLET) + disc(x, y, 158, WHITE)
+    for k in range(12):
+        a = math.radians(30 * k); r = 11 if k % 3 == 0 else 6
+        face += disc(round(x + 126 * math.sin(a), 1), round(y - 126 * math.cos(a), 1), r, MID)
+    hand = lambda deg, long, w, c: path(f"M{x} {y} L{x + long * math.sin(math.radians(deg)):.1f} {y - long * math.cos(math.radians(deg)):.1f}", stroke=c, width=w)
+    return back + front + face + hand(222, 74, 26, INK) + hand(150, 104, 20, VIOLET) + disc(x, y, 20, INK)
+
+
+def archive():
+    """A shelf of closed volumes, and one drawn out with a slip of paper in it."""
+    out = rect(-800, 300, 1600, 150, LILAC)
+    for x, h, w in ((-790, 500, 130), (-650, 560, 110), (-530, 470, 140), (-380, 540, 120), (-250, 500, 120), (130, 540, 130), (270, 470, 120), (400, 560, 130), (540, 500, 110), (660, 540, 140)):
+        out += rect(x, 300 - h, w, h, INK, 14) + rect(x, 300 - h + 70, w, 22, MID) + rect(x, 226, w, 22, MID)
+    out += path("M-30 -250 V-395 L34 -355 L98 -395 V-250 Z", WHITE)
+    out += rect(-112, -290, 224, 680, VIOLET, 18) + rect(-112, -214, 224, 24, LILAC) + rect(-112, 210, 224, 24, LILAC)
+    return out + rect(-72, -120, 144, 190, WHITE, 10) + rect(-44, -76, 88, 22, INK, 8) + rect(-44, -28, 88, 22, INK, 8) + rect(-44, 20, 54, 22, INK, 8)
+
+
+def domain():
+    """A web page stands like a screen in a room. Hands hold it from behind, and two shoes show below."""
+    floor = rect(-900, 300, 1800, 300, LILAC)
+    leg = lambda x, way: rect(x - 42, 120, 84, 190, INK) + path(f"M{x - 46 * way} 352 V286 H{x + 46 * way} C{x + 60 * way} 312 {x + 138 * way} 300 {x + 142 * way} 352 Z", VIOLET)
+    page = rect(-330, -330, 660, 520, WHITE, 26) + path("M-330 -226 V-304 A26 26 0 0 1 -304 -330 H304 A26 26 0 0 1 330 -304 V-226 Z", INK)
+    dots = "".join(disc(x, -278, 15, c) for x, c in ((-122, LILAC), (-76, MID), (-30, WHITE))) + rect(10, -294, 130, 32, MID, 16)
+    words = rect(-278, -172, 250, 190, LILAC, 12) + "".join(rect(18, y, w, 32, LILAC, 16) for y, w in ((-172, 260), (-118, 200), (-64, 260), (-10, 150))) + "".join(rect(-278, y, w, 32, LILAC, 16) for y, w in ((64, 556), (120, 400)))
+    hand = lambda x: "".join(rect(x + k * 47, -372 + (10 if k in (0, 3) else 0), 41, 104 - (14 if k in (0, 3) else 0), VIOLET, 20) for k in range(4))
+    return floor + leg(-120, -1) + leg(120, 1) + page + dots + words + hand(-344) + hand(162)
+
+
+def exposed():
+    """A suitcase that is shut, and a sleeve and a tie that hang out of it."""
+    floor = rect(-900, 300, 1800, 300, LILAC)
+    handle = path("M-110 -226 V-300 A40 40 0 0 1 -70 -340 H70 A40 40 0 0 1 110 -300 V-226", stroke=INK, width=44)
+    case = rect(-390, -230, 780, 540, VIOLET, 54) + rect(-390, 10, 780, 30, INK)
+    straps = "".join(rect(x - 34, -230, 68, 540, MID) + rect(x - 52, -16, 104, 84, WHITE, 14) + rect(x - 24, 8, 48, 36, INK, 8) for x in (-250, 250))
+    sleeve = path("M-150 28 L-20 28 L-44 300 L-158 292 Z", WHITE) + path("M-163 292 L-39 301 L-44 372 L-168 362 Z", INK)
+    tie = path("M74 28 H134 L178 300 L118 384 L56 300 Z", INK) + path("M82 92 L142 72 L147 104 L79 128 Z M72 180 L157 152 L163 186 L67 218 Z M60 272 L171 236 L176 272 L58 308 Z", LILAC)
+    return floor + handle + case + straps + sleeve + tie
+
+
+def header():
+    """An envelope with its row of postmarks, one upon the other, and a clock hand in each."""
+    envelope = rect(-384, -196, 780, 500, INK, 34) + rect(-400, -214, 780, 500, WHITE, 34)
+    flap = path("M-366 -190 L-10 70 L346 -190", stroke=LILAC, width=30)
+    def mark(x, y, r, colour, hour, minute):
+        hand = lambda a, l: f"L{x + l * math.sin(math.radians(a)):.0f} {y - l * math.cos(math.radians(a)):.0f}"
+        return disc(x, y, r + 20, WHITE) + disc(x, y, r, colour) + disc(x, y, r - 30, WHITE) + path(f"M{x} {y} {hand(hour, r * .42)} M{x} {y} {hand(minute, r * .6)}", stroke=colour, width=26)
+    return f'<g transform="translate(-16 -22) rotate(-4) scale(.95)">{envelope}{flap}{mark(-196, 196, 128, MID, 240, 0)}{mark(36, 176, 128, INK, 320, 90)}{mark(262, 190, 148, VIOLET, 40, 180)}</g>'
+
+
+def trail():
+    """One coin rolls up to a wall, and behind the wall all coins are the same."""
+    out = rect(10, -470, 830, 940, INK)
+    for x in (90, 230, 370, 510, 650):
+        for y in (-350, -210, -70, 70, 210, 350):
+            out += disc(x, y, 50, LILAC)
+    out += "".join(disc(x, 0, 17, MID) for x in range(-860, -380, 62))
+    return out + disc(-210, 0, 160, VIOLET) + disc(-210, 0, 122, GROUND) + disc(-210, 0, 92, VIOLET)
+
+
+def helper():
+    """A dome that exists only as measured points, over ground with a gap in it. The highest point is the answer."""
+    out = rect(-800, 250, 500, 200, INK) + rect(300, 250, 500, 200, INK)
+    for k in range(1, 8):
+        a = math.radians(180 - (k - 1) * 30)
+        out += disc(round(330 * math.cos(a), 1), round(140 - 400 * math.sin(a), 1), 88 if k == 4 else 58, VIOLET if k == 4 else MID)
+    return out
+
+
+def four():
+    """A rowing boat from above: three at the oars and one who steers."""
+    water = rect(-1400, -1000, 2800, 2000, LILAC)
+    water += "".join(path(f"M{x} {y} h{w}", stroke=MID, width=16) for x, y, w in ((-560, -330, 170), (250, 330, 190), (-520, 300, 120), (330, -310, 130)))
+    oars = ""
+    for x, side in ((-190, -1), (0, 1), (190, -1)):
+        oars += path(f"M{x} {20 * side} L{x + 96} {318 * side}", stroke=INK, width=20) + path(f"M{x + 84} {272 * side} L{x + 118} {378 * side}", stroke=INK, width=58)
+    hull = path("M-470 0 C-400 -112 -250 -128 0 -128 C250 -128 400 -98 520 0 C400 98 250 128 0 128 C-250 128 -400 112 -470 0 Z", WHITE)
+    seats = "".join(rect(x - 20, -104, 40, 208, GROUND, 8) for x in (-190, 0, 190))
+    crew = "".join(disc(x, 0, 66, INK) for x in (-190, 0, 190)) + disc(-352, 0, 66, VIOLET)
+    return f'<g transform="rotate(-24) scale(.8)">{water}{oars}{hull}{seats}{crew}</g>'
+
+
 POSTS = {"apex-topstep-trailing-drawdown": drawdown, "atr-stop-loss-multiplier": atr, "beneficial-ownership-register-by-country": doors,
          "best-time-to-trade-nq-es-futures": hours, "deflated-sharpe-ratio": sharpe, "does-rsi-work-5-minute-chart": rsi,
          "how-to-check-if-a-company-is-legit-in-uae": uae, "how-to-find-out-who-owns-a-company": owner,
-         "how-to-use-gotha": proof, "how-to-use-luft": cone, "is-tradingview-backtest-accurate": coin, "maltego-alternatives": tools, "strange-aircraft-on-flightradar24": platform, "check-news-with-satellite-images": canal, "how-to-find-where-a-photo-was-taken": lines, "how-to-find-when-a-photo-was-taken": sundial, "how-to-identify-mountains-in-a-photo": peaks, "which-clue-in-a-photo-to-look-up-first": footbridge}
+         "how-to-use-gotha": proof, "how-to-use-luft": cone, "is-tradingview-backtest-accurate": coin, "maltego-alternatives": tools, "strange-aircraft-on-flightradar24": platform, "check-news-with-satellite-images": canal, "how-to-find-where-a-photo-was-taken": lines, "how-to-find-when-a-photo-was-taken": sundial, "how-to-identify-mountains-in-a-photo": peaks, "which-clue-in-a-photo-to-look-up-first": footbridge, "how-to-check-if-an-image-is-ai-generated": witness,
+         "how-to-start-an-osint-investigation": suitcase, "how-to-find-the-oldest-page-about-something": oldest,
+         "how-to-save-a-web-page-as-evidence": keep,
+         "how-to-test-rival-explanations": rivals,
+         "how-to-follow-a-company-owner-abroad": abroad, "ofac-50-percent-rule-example": half,
+         "how-to-find-out-who-owns-a-ship": hull, "how-to-search-government-spending-in-another-language": cartao,
+         "companies-registered-at-the-same-address": shelton, "how-to-find-out-what-is-online-about-me": myself,
+         "how-to-tell-two-people-with-the-same-name-apart": namesake, "how-to-find-accounts-by-username": handle,
+         "how-to-find-a-person-in-national-archives": archive, "how-to-find-out-who-is-behind-a-website": domain,
+         "how-to-see-what-a-company-exposes-online": exposed, "how-to-read-email-headers": header,
+         "how-to-trace-a-bitcoin-payment": trail, "how-to-use-ai-agents-for-osint": helper,
+         "osint-ctf-team-roles": four}
 
 
 async def main(only=()):

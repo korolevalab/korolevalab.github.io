@@ -1,0 +1,222 @@
+---
+title: "How to find out who is behind a website"
+search: "How to find out who is behind a website"
+summary: "The FBI tied 32 websites to one campaign. An exercise in redoing a part of it with free public registers, and in telling a real tie from a coincidence."
+topic: "OSINT"
+date: "2027-01-01"
+sources:
+  - "The case: United States District Court, Eastern District of Pennsylvania, <i>United States of America v. Certain Domains</i>, 24-mj-1395, <a href=\"https://www.justice.gov/d9/2024-09/doppelganger_affidavit_9.4.24.pdf\">affidavit in support of seizure warrant</a>, 4 September 2024 (PDF, 277 pages). US Department of Justice, <a href=\"https://www.justice.gov/legalpolicies\">public domain</a>. Our pictures are pieces of pages 1, 41 and 59. The yellow marks are ours, the black bar was there."
+  - "Registrations: the registries' RDAP servers, <a href=\"https://data.iana.org/rdap/dns.json\">listed</a> by IANA, asked on 1 January 2027. What the events mean: <a href=\"https://www.rfc-editor.org/rfc/rfc9083.html#section-10.2.3\">RFC 9083</a>, section 10.2.3. The end of WHOIS: <a href=\"https://www.icann.org/en/announcements/details/icann-update-launching-rdap-sunsetting-whois-27-01-2025-en\">ICANN</a>, 27 January 2025"
+  - "Certificates: <a href=\"https://crt.sh/\">crt.sh</a>, which Sectigo runs. Two pictures are pieces of its pages, without some columns and repeated rows. What the logs are: <a href=\"https://certificate.transparency.dev/howctworks/\">Certificate Transparency</a>. Our sample: half a minute of Cloudflare's log <a href=\"https://ct.cloudflare.com/logs/nimbus2027/ct/v1/get-sth\">Nimbus2027</a>, 30 December 2026"
+  - "Name servers of .se: the <a href=\"https://internetstiftelsen.se/en/zone-data/\">zone file</a> of the Swedish Internet Foundation, 1 January 2027, CC BY 4.0, counted by us. How Cloudflare hands them out: <a href=\"https://developers.cloudflare.com/dns/nameservers/nameserver-options/\">its documentation</a>"
+  - "New names in the second quarter of 2023: <a href=\"https://www.sttinfo.fi/tiedote/70017080/dnibcom-reports-internet-has-3566-million-domain-name-registrations-at-the-end-of-the-second-quarter-of-2023?publisherId=58763726\">Verisign's report</a>"
+  - "The two newspapers: Czech Arbitration Court, <a href=\"https://udrp.adr.eu/decisions/detail?id=64b1307e8aa1b86c2906d7c5\">CAC-UDRP-105536</a>, 14 July 2023, and <a href=\"https://udrp.adr.eu/decisions/detail?id=649ae809ba567b00940e82bd\">CAC-UDRP-105446</a>, 25 June 2023"
+  - "The second assignment: the four files, read on 1 January 2027, and the <a href=\"https://raw.githubusercontent.com/InteractiveAdvertisingBureau/Supply-Chain-Validation/main/ads.txt%20v1.1.md\">rules for such files</a> by IAB Tech Lab. <a href=\"https://www.1xl.co.uk/\">1XL</a> about itself. Owners: <a href=\"https://find-and-update.company-information.service.gov.uk/company/00141748/persons-with-significant-control\">Express Newspapers</a> at Companies House, the foot of the <a href=\"https://www.irishnews.com/\">Irish News</a> page, and <a href=\"https://pressgazette.co.uk/the-wire/media-jobs-uk-news/belfast-news-letter-editor-ben-lowry-made-redundant/\">Press Gazette</a> for the News Letter"
+---
+
+import Shot from '../../components/place/Shot.astro';
+import Table from '../../components/Table.astro';
+import Lives from '../../components/domain/Lives.astro';
+import Evening from '../../components/domain/Evening.astro';
+import d from '../../generated/domain.json';
+import { longDate, shortDate } from '../../lib/dates';
+
+{/* The times, the counts and the pictures come from python/domain.py. The state of the names is that of 1 January 2027. */}
+
+export const n = (v) => v.toLocaleString('en-GB');
+export const mute = (name) => name.replace('.', '[.]');
+export const moment = (s) => `${longDate(s.slice(0, 10))}, ${s.slice(11)}`;
+export const brief = (s) => `${shortDate(s.slice(0, 10))} ${s.slice(0, 4)}`;
+export const shop = (s) => s.replace(/[,.]? (Inc\.|LLC|SAS).*$/, '').replace('.com', '').replace('NameCheap', 'Namecheap');
+export const nine = [...d.nine].sort((a, b) => a.on.localeCompare(b.on));
+
+In September 2024 the United States went to court against 32 domain names. The papers call the defendant "Certain Domains".
+
+<Shot name="caption" from="domain" first alt="The top of a court paper: United States of America versus Certain Domains, filed under seal, affidavit in support of seizure warrant. The first paragraph speaks of the seizure of 32 internet domains used by the Russian government for influence campaigns referred to as Doppelganger.">The first page of the affidavit, cut. The agent's name was blacked out already.</Shot>
+
+Some of these names were one ending away from a real newspaper, like tagesspiegel[.]co. Others belonged to papers that had never existed. In 277 pages, exhibits included, an FBI agent swears that they all served one campaign, run for the Russian government and known as Doppelganger.
+
+The agent had things you'll never get: the sellers' customer files, the payments, the addresses from which somebody had logged in. You have a few public registers that cost nothing. They go further than one would think, and in two places they disagree with the affidavit.
+
+The square brackets are there so that nobody clicks by accident. Leave them in, and don't open these sites. You won't need to.
+
+## What a website leaves behind
+
+To put up a website you have to tell several companies about it, and some of them keep public books. For every trace ask two things: where it's written, and how many strangers share it. We counted where we could.
+
+<Table head={['Trace', 'Where to read it', 'How many share it']} rows={[
+  ['Registration', 'The registry of the ending, by RDAP', `In the second quarter of 2023 about 10.2 million .com and .net names were new`],
+  ['Name servers, which tell browsers where a site is', 'RDAP, or <a href="https://dns.google/">dns.google</a>', `One pair serves ${n(d.zone.most[1])} of the ${n(d.zone.names)} names under .se`],
+  ['Certificates, which make the https work', '<a href="https://crt.sh/">crt.sh</a>', `Of ${n(d.log.all)} log entries, ${n(d.log.one)} were for a single site. One held ${d.log.shared[0].names} sites, another ${d.log.shared[1].names}`],
+  ['Advertising and analytics numbers', 'The page source, and the file /ads.txt', 'An agency puts its number on the sites of all its customers'],
+  ['Legal notice', 'The foot of the page', 'Nobody, if it’s true. Anybody can write one'],
+  ['Copied pages', 'A search for a whole sentence', 'It shows who was copied, and that’s often an innocent party'],
+]} />
+
+Name servers show how much it depends. A pair that answers for a quarter of Sweden ties nobody to anybody. Cloudflare, though, gives each customer a pair out of a large stock, and of the {n(d.zone.pairs)} pairs we found under .se, {n(d.zone.alone)} had a single name there. That's worth a second look, if you remember that we counted one country only.
+
+## How to read a registration
+
+Every ending has one registry, which keeps the list, and many registrars, which are the shops. The registry answers questions by RDAP, the successor of WHOIS. Put the name behind `https://rdap.org/domain/` and you get a page made for machines. Somewhere in it you'll find this:
+
+```
+name          artichoc[.]io
+registration  2023-06-29T14:34:14Z
+registrar     NameCheap, Inc.
+```
+
+"Registration" is the moment when the name was entered, in UTC. "Transfer" means that it went from one shop to another. Don't expect an owner. None of the records in this exercise names one, and for private people that is as it should be.
+
+## How to read a certificate
+
+A certificate is a small file in which a firm vouches that a site is the one it says it is. New ones go into public logs, and nothing can be taken out of these logs again. They are the diary of a site whose owner would rather not keep one.
+
+<Shot name="entry" from="domain" alt="An entry of a certificate. Above, two logs, Google and Cloudflare, each with the time 29 June 2023, 14:47:48 UTC. Below, the issuer Sectigo, valid from 29 June 2023 to 28 June 2024, and two names, artichoc.io and www.artichoc.io.">The certificate of the same site at crt.sh: when the logs got it, who issued it, from when to when it's valid, and for which names. Cut by us.</Shot>
+
+The registry has artichoc[.]io from 14:34:14. The logs have its certificate at 14:47:48, less than a quarter of an hour later. Paragraph 133 of the affidavit explains the hurry. That day a customer paid $52.86 for the name together with a month of hosting.
+
+One trap: Let's Encrypt, which gives certificates away, dates them an hour back. Such a certificate can look older than the name it was made for.
+
+## Where to stop
+
+Ask only what the registers tell everybody, and ask slowly. crt.sh is free and often overloaded. Wait a little and try again.
+
+Don't log in anywhere, don't test a server for open doors, don't write to the people behind the site, and don't buy old registration data. If the trail ends at a private person, write "a private holder" and go home. Old copies of a page, for instance in the <a href="https://web.archive.org/">Wayback Machine</a>, are another source, which we haven't used here.
+
+## What you have
+
+Nine names from the list of 32, in alphabetical order:
+
+grenzezank[.]com, holylandherald[.]com, lemonde[.]ltd, levinaigre[.]net, lexomnium[.]com, pravda-ua[.]com, rbk[.]media, sueddeutsche[.]co, tagesspiegel[.]co
+
+For registrations use `https://rdap.org/domain/` and the name. It doesn't know .co, so take `https://rdap.registry.co/co/domain/` for the last two. For certificates use `https://crt.sh/?q=` and the name. A click on a number there opens the entry, with the time to the second.
+
+The [affidavit](https://www.justice.gov/d9/2024-09/doppelganger_affidavit_9.4.24.pdf) is for the last step. Don't look earlier, it would spoil the evening.
+
+## Your assignment
+
+Take two hours and hand in one page.
+
+1. Make a table of the nine: registered when, to the second, sold by whom, transferred or not, name servers.
+2. One trace is shared by all nine. Whose is it?
+3. Which names were bought together? Say how often that would happen by chance.
+4. One name has certificates that are older than its registration. What happened to it, and do its old certificates tie it to another name?
+5. One of the nine was no longer in the campaign's hands by the end of summer 2023. Which one, and which public document settles it?
+6. Now read paragraphs 85 to 90 and 124 to 128 of the affidavit. Which of your ties does it confirm, and with what? Does it say anything that the registers don't?
+
+<div class="hints">
+<details><summary>A hint for question 3</summary><p>Sort your table by time. Then work out how many new names appear in an average second, and remember that you started with nine names and not with ten million.</p></details>
+<details><summary>A hint for question 4</summary><p>A name is rented, usually by the year. For the second half, write down the time of day at which certificates from Let's Encrypt begin, and compare it between the names.</p></details>
+<details><summary>A hint for question 5</summary><p>Look for a name whose certificates stop for a year. When somebody takes your name, you can go to an arbitrator, and the decisions are published.</p></details>
+</div>
+
+<div class="halt"><b>Stop here and write your page</b><p>What follows is our solution, with the wrong turn we took. It works better if you have taken your own first.</p></div>
+
+## The dates, and the trace they all share
+
+The registries' answers of 1 January 2027, oldest registration first.
+
+<Table head={['Name', 'Registered (UTC)', 'Sold by']} rows={nine.map((r) => [mute(r.name), moment(r.on), shop(r.by)])} />
+
+Only lemonde[.]ltd has a transfer, on {longDate(d.nine.find((r) => r.moved).moved.slice(0, 10))}. We'll come to it.
+
+All nine use the name servers ns1 and ns2.fbi.seized.gov, and all nine got a new certificate on 4 September 2024. It's the strongest tie in the whole exercise, and the FBI made it. It tells you who holds the names now.
+
+For the list of 32 it doesn't even do that any more. {d.all.fbi} still point to the FBI, {d.all.free} are free for anyone to buy, and {d.all.elsewhere.length} have gone elsewhere. One of those was registered afresh in September 2025. Somebody who works from the old list could accuse a stranger.
+
+<Lives>Registrations from the registries' RDAP servers, certificates from crt.sh. After the seizure the certificates are the FBI's.</Lives>
+
+## Names that were bought together
+
+Three pairs stand out.
+
+<Table head={['Pair', 'Apart', 'What the affidavit has']} rows={[
+  [`${mute(d.pairs[0][1])} and ${mute(d.pairs[0][2])}`, '1 second', 'One customer account (85), one card (87)'],
+  [`${mute(d.pairs[1][1])} and ${mute(d.pairs[1][2])}`, '3 seconds', 'One account, one payment of $45.28 (128)'],
+  [`${mute(d.pairs[2][1])} and ${mute(d.pairs[2][2])}`, '16 minutes 58 seconds', 'Two accounts, one server (127)'],
+]} />
+
+A second isn't as private as it sounds. In spring 2023 about {d.per_second} new .com and .net names appeared in every one of them. Look for partners by the clock alone, and within three seconds you'll find about four strangers.
+
+We had our nine names already, though, and that changes the sum. Scatter nine names over a year at random, and two of them fall within three seconds of each other about once in {n(d.odds[0])} tries. Within 17 minutes it happens once in {n(d.odds[1])}. For the third pair we'd have written "likely" and no more.
+
+The affidavit does better there. The two names were sold to two customers, with different invented names and addresses, who came to the shop through the same server.
+
+<Shot name="server" from="domain" alt="Paragraph 127 of the affidavit. Marked in yellow: accessed Namecheap from the same server at approximately the same time.">Paragraph 127, cut and marked by us. "EasyWP" is the hosting.</Shot>
+
+## A name older than its registration
+
+pravda-ua[.]com was registered on 1 May 2024, says the registry. Its first certificate is from 12 February 2023. Most likely the name was rented for a year, wasn't renewed, and was registered again in May, we don't know by whom.
+
+The old certificates belong to the first time. They last three months, a program renews them every two, and the program has its habits.
+
+<Evening>Let's Encrypt certificates from crt.sh. Left out are the first ones, made when the sites were set up, and those with an asterisk, which have a timetable of their own. Times as printed, an hour earlier than the real ones.</Evening>
+
+All {d.renewals} renewals began between 20:10 and 20:13, and {d.four} of them within the same four seconds. The names were registered months apart.
+
+It could be a popular program that always runs at that time. So we looked at one log for half a minute, on 30 December 2026. About {d.log.second} certificates from Let's Encrypt carried each second, and 20:10:34 had {d.log.at34}. One shared second is worth nothing, then, and there was no crowd at ours. But we can't measure 2023. It's likely that one machine looked after all three names, and we'd leave it at likely. A tenth name from the list, fox-news[.]in, kept the same time.
+
+## The name that had gone home
+
+Here we were wrong first. The registry says that lemonde[.]ltd was registered on 28 December 2022 and that its registrar is Nameshield. That's the French firm where the real lemonde.fr is registered too. So we wrote down that the newspaper had bought the name itself, as a precaution. It was a lovely finding.
+
+Then we looked at the certificates. The first is dated 17:55 on that same day, and the next three keep the time of rbk[.]media, almost to the second. Only then did we read the RDAP answer properly and see the second event, a transfer on 1 August 2023.
+
+<Shot name="list" from="domain" alt="A list of certificates for lemonde.ltd with the start dates marked: 25 April 2023 twice, 23 June 2023 twice, then 4 September 2024 twice and 2 November 2024. Between June 2023 and September 2024 there is nothing.">The certificates of lemonde[.]ltd at crt.sh, newest on top. The renewal due in August 2023 never came. Cut and marked by us.</Shot>
+
+Disputes about names go to arbitrators, who publish what they decide. The procedure is called UDRP, and a search for that word and the name brings up [case 105536](https://udrp.adr.eu/decisions/detail?id=64b1307e8aa1b86c2906d7c5) at the Czech Arbitration Court. Le Monde complained on 15 June 2023. On 14 July the arbitrator ordered the name to be handed over. Eighteen days later it moved to Nameshield, which had represented the paper.
+
+So when the FBI seized lemonde[.]ltd in September 2024, the name had most likely been the newspaper's for a year.
+
+## Two places where the affidavit is off
+
+The affidavit tells it differently. In paragraphs 89 and 90 the campaign's own customer moves five names to other shops.
+
+<Shot name="transfer" from="domain" alt="The end of paragraph 90 of the affidavit. Marked in yellow: On December 28, 2022, lemonde.ltd was transferred to Nameshield SAS.">Paragraph 90. Cut and marked by us.</Shot>
+
+Here are its five dates of transfer, next to what the registries have.
+
+<Table head={['Name', 'Affidavit', 'Registered', 'Transferred']} rows={d.moved.map((m) => [mute(m.name), brief(m.affidavit), brief(m.on), m.moved ? brief(m.moved) : 'Never'])} />
+
+All five are dates of registration, one with the wrong year. Somebody probably took the wrong line of a public lookup, and it matters a little. Two of the names had been won by French papers in arbitration; [Le Parisien](https://udrp.adr.eu/decisions/detail?id=649ae809ba567b00940e82bd) had its case in the same summer. The other three have certificates from before, so they had lapsed and been registered again, by whom we can't say.
+
+The second place is paragraph 87. It says the names at GoDaddy were bought between 4:22 in the morning and 6:08 in the evening, Moscow time. Six of them still have the registration from that time. The earliest and the latest are at {d.hours.utc[0]} and {d.hours.utc[1]} UTC. In Moscow that's {d.hours.moscow[0]} in the morning and {d.hours.moscow[1]} at night. The minutes fit and the hours don't. GoDaddy sits in Arizona, seven hours behind UTC. Add Moscow's three hours to Arizona time by mistake, and you get exactly {d.hours.sum[0]} and {d.hours.sum[1]}. That's only our guess.
+
+None of this acquits the campaign. The case rests on customer files, payments and internal papers that we can't see. We haven't found anybody else who noticed these two things either, so check them yourself before you repeat them.
+
+## The page we would hand in
+
+> **Established.** All nine names point to the FBI. Two pairs were registered one and three seconds apart. An arbitrator awarded lemonde[.]ltd to Le Monde on 14 July 2023, and it changed its registrar on 1 August. The transfer dates in the affidavit are the registries' registration dates.
+>
+> **Likely.** Each of the two pairs was bought by one customer, as the affidavit confirms. holylandherald[.]com and levinaigre[.]net belong together. One machine renewed the certificates of lemonde[.]ltd, rbk[.]media and pravda-ua[.]com in 2023.
+>
+> **Unknown.** Who registered pravda-ua[.]com in May 2024. Whether sueddeutsche[.]co had gone to the real newspaper, as paragraph 86 supposes: the registry shows no transfer. From registers alone we can't say who ran any of this, or from which country.
+>
+> **What would change our mind.** A common program from 2023 that renews certificates at that minute. A record from GoDaddy with other times.
+
+## Mark your page
+
+This scale is ours, there is no official one. It has 100 points.
+
+<Table head={['Points', 'For what']} rows={[
+  ['15', 'All nine registrations right, to the second and in UTC'],
+  ['15', 'You saw that the trace shared by all nine is the FBI’s'],
+  ['15', 'Two pairs found, with a word about chance'],
+  ['10', 'The third pair found and called no more than likely'],
+  ['15', 'pravda-ua[.]com registered twice, and the common timetable'],
+  ['15', 'lemonde[.]ltd, with the arbitrator’s decision'],
+  ['10', 'Transfer dates in the affidavit checked against the registry'],
+  ['5', 'Nobody named without need, and no site opened'],
+]} />
+
+## A second assignment, fifteen minutes
+
+Two pairs of rival newspapers: the Daily Mirror and the Daily Express in London, the News Letter and The Irish News in Belfast. In each pair the two sites share advertising numbers, but only one pair has a common owner. Which?
+
+Read the file that says who may sell a site's advertising: [mirror.co.uk/ads.txt](https://www.mirror.co.uk/ads.txt), [express.co.uk/ads.txt](https://www.express.co.uk/ads.txt), [newsletter.co.uk/ads.txt](https://www.newsletter.co.uk/ads.txt) and [irishnews.com/ads.txt](https://www.irishnews.com/ads.txt). Every line has a seller, an account number, and DIRECT if the publisher is meant to control the account itself. Then check the owners somewhere else.
+
+<div class="hints">
+<details><summary>The answer, for when you have yours</summary><p>The Mirror and the Express. Their files are the same to the last letter, {d.ads.london.lines[0]} lines of sellers, and both say OWNERDOMAIN=reachplc.com. Companies House agrees: Express Newspapers is controlled by a company of the Reach group.</p><p>The Belfast papers share {d.ads.belfast.same} lines, {d.ads.belfast.direct} of them marked DIRECT. Both files name 1xl.co.uk as MANAGERDOMAIN. 1XL sells advertising for dozens of regional publishers, and the shared numbers are the agency's. The Irish News belongs to The Irish News Ltd, the News Letter to Iconic Media.</p><p>The trap is the News Letter's file, which names 1xl.co.uk as the owner too. Such a file is filled in by whoever looks after the advertising. Look for the owner in a register of companies.</p></details>
+</div>
+
+If the trail leads from the site to a company, the next step is [finding out who owns it](/blog/how-to-find-out-who-owns-a-company/).

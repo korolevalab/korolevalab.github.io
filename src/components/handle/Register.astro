@@ -1,0 +1,16 @@
+---
+/** Two entries of the public register behind Bluesky, with everything left out that isn't a name or a time. The entries come from python/handle.py. */
+import d from '../../generated/handle.json';
+---
+<figure>
+  <div class="frame" role="group" aria-label="Two entries of the register">
+    {d.register.slice(0, 2).map(([when, name]) => <p>"alsoKnownAs": ["<b>{name}</b>"]<br />"createdAt": "<b>{when}</b>"</p>)}
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<style>
+  .frame { display: grid; gap: 14px; }
+  .prose .frame p, p { margin: 0; font: 500 clamp(10.5px, 2.9vw, 16px)/1.8 "JetBrains Mono", monospace; letter-spacing: -.02em; color: var(--muted); }
+  p + p { padding-top: 14px; border-top: 1px solid var(--line); }
+  b { padding: 2px 4px; border-radius: 4px; background: var(--pale); color: var(--ink); font-weight: 600; }
+</style>

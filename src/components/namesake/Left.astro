@@ -1,0 +1,40 @@
+---
+/** How many living James Cooks each further fact leaves, as dots on a scale on which every line is ten times the one before. The numbers come from python/namesake.py. */
+import d from '../../generated/namesake.json';
+const c = d.cooks;
+const say = (v: number) => (v >= 1000 ? (Math.round(v / 100) * 100).toLocaleString('en-GB') : v >= 10 ? String(Math.round(v)) : v >= 1 ? String(Math.round(v)) : v.toFixed(1));
+const rows: [string, number][] = [
+  ['James Cook', c.all],
+  ['and a man', c.men],
+  [`and born in ${c.year}`, c.in_year],
+  ['and in one month of that year', c.in_month],
+  ['and on one day of that month', c.on_day],
+];
+const low = -1, high = 4;
+const at = (v: number) => (100 * (Math.log10(v) - low)) / (high - low);
+const ticks = [0.1, 1, 10, 100, 1000, 10000];
+---
+<figure>
+  <div class="frame">
+    <p class="fig-title">How many people each fact leaves</p>
+    <p class="fig-sub">Expected number of James Cooks living in the United States in 2020. Each line is ten times the one before.</p>
+    <div class="left" role="img" aria-label={rows.map(([t, v]) => `${t}: about ${say(v)}`).join('; ')}>
+      {rows.map(([text, v]) => <div><span>{text}</span><i title={`${text}: about ${say(v)}`}>{ticks.map((t) => <u class:list={[t === 1 && 'one']} style={`left:${at(t)}%`}></u>)}<s style={`width:${at(v)}%`}></s><b style={`left:${at(v)}%`}><em>{say(v)}</em></b></i></div>)}
+      <div class="axis" aria-hidden="true"><span></span><i>{ticks.map((t) => <small style={`left:${at(t)}%`}>{t.toLocaleString('en-GB')}</small>)}</i></div>
+    </div>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<style>
+  .left { margin-top: 18px; font: 500 15px/1.3 Manrope, sans-serif; color: var(--ink); }
+  .left > div { display: grid; grid-template-columns: 218px minmax(0, 1fr); align-items: center; }
+  .left i { position: relative; height: 46px; margin-right: 42px; font-style: normal; }
+  .left u { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--line); }
+  .left u.one { border-left-color: var(--muted); }
+  .left s { position: absolute; left: 0; top: 22px; border-top: 2px solid var(--lilac); }
+  .left b { position: absolute; top: 23px; width: 14px; height: 14px; border: 2px solid #fff; border-radius: 50%; background: var(--violet); transform: translate(-50%, -50%); }
+  .left em { position: absolute; left: 18px; top: 50%; padding: 1px 4px; background: #fff; font: 600 16px/1.2 Manrope, sans-serif; white-space: nowrap; transform: translateY(-50%); }
+  .left .axis i { grid-column: 2; height: 22px; }
+  .left small { position: absolute; top: 5px; font-size: 13px; color: var(--muted); transform: translateX(-50%); }
+  @media (max-width: 600px) { .left > div { grid-template-columns: minmax(0, 1fr); } .left i { height: 34px; margin: 0 34px 8px 8px; } .left s { top: 16px; } .left b { top: 17px; } .left .axis span { display: none; } .left .axis i { grid-column: 1; } .left small { font-size: 11.5px; } }
+</style>

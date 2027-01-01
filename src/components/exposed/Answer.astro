@@ -1,0 +1,28 @@
+---
+/** The text records of a domain as the DNS gives them, one to a line, with the company that each code belongs to. The lines come from python/exposed.py, which cuts the codes short. */
+import d from '../../generated/exposed.json';
+interface Props { title: string; sub: string }
+const { title, sub } = Astro.props;
+const lines = (d.text as [string, string | null][]).map(([text, who]) => {
+  const cut = who === 'mail' ? text.indexOf('csod') : 0, end = who === 'mail' ? cut + 4 : Math.max(text.indexOf('='), 0);
+  return { before: text.slice(0, cut), name: text.slice(cut, who ? end : cut), after: text.slice(who ? end : cut), who: who === 'mail' ? 'Who may send letters' : who ?? 'Doesn’t say', none: !who };
+});
+---
+<figure>
+  <div class="frame">
+    <p class="fig-title">{title}</p>
+    <p class="fig-sub">{sub}</p>
+    <ul class="txtlines">{lines.map((l) => <li class:list={[l.none && 'mute']}><code>{l.before}{l.name && <mark>{l.name}</mark>}{l.after}</code><span>{l.who}</span></li>)}</ul>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<style>
+  .txtlines { list-style: none; margin: 0; padding: 0; }
+  .txtlines li { display: grid; grid-template-columns: minmax(0, 1fr) 170px; gap: 18px; align-items: baseline; margin: 0; padding: 9px 0; border-top: 1px solid var(--line); }
+  .txtlines li::before { content: none; }
+  .txtlines code { padding: 0; background: none; font-size: 14.5px; line-height: 1.5; color: var(--ink); overflow-wrap: anywhere; white-space: normal; }
+  .txtlines mark { padding: 1px 2px; border-radius: 3px; background: #e2d6f6; color: inherit; }
+  .txtlines span { font: 600 14.5px/1.5 Manrope, sans-serif; color: var(--ink); }
+  .txtlines .mute span { font-weight: 500; color: var(--muted); }
+  @media (max-width: 600px) { .txtlines li { grid-template-columns: minmax(0, 1fr); gap: 2px; } .txtlines code { font-size: 13.5px; } .txtlines span { font-size: 13.5px; } }
+</style>

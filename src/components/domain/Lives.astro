@@ -1,0 +1,65 @@
+---
+/** Nine domain names as rows on one scale of time: a tick for every certificate, a dot for the registration that is valid today, a ring for a change of holder, and a line on the day of the seizure. The dates come from python/domain.py. */
+import d from '../../generated/domain.json';
+import { longDate } from '../../lib/dates';
+const time = (s: string) => new Date(`${s.slice(0, 10)}T00:00:00Z`).getTime();
+const from = time('2022-08-01'), to = time('2025-06-01');
+const place = (s: string) => (100 * (time(s) - from)) / (to - from);
+const rows = [...d.nine].sort((a, b) => a.on.localeCompare(b.on));
+const seized = '2024-09-04';
+const long = (s: string) => longDate(s.slice(0, 10));
+const told = (r: (typeof rows)[number]) => `Registered on ${long(r.on)}, ${r.moved ? `transferred on ${long(r.moved)}, ` : ''}${r.certs.length} certificates, the first from ${long(r.certs[0])}`;
+---
+<figure>
+  <div class="frame">
+    <p class="fig-title">Nine names, their certificates and their registration</p>
+    <p class="fig-sub">August 2022 to May 2025. The long line is 4 September 2024, the day of the seizure.</p>
+    <ul class="lives">
+      {rows.map((r) => <li>
+        <span class="who">{r.name.replace('.', '[.]')}</span>
+        <i class="track" role="img" aria-label={told(r)}>
+          {r.certs.map((c) => <i class="cert" style={`left:${place(c)}%`} title={`Certificate from ${long(c)}`}></i>)}
+          <i class="born" style={`left:${place(r.on)}%`} title={`Registered on ${long(r.on)}`}></i>
+          {r.moved && <i class="handed" style={`left:${place(r.moved)}%`} title={`Transferred on ${long(r.moved)}`}></i>}
+        </i>
+      </li>)}
+      <li class="seized" aria-hidden="true"><span class="who"></span><i class="track"><i style={`left:${place(seized)}%`}></i></i></li>
+    </ul>
+    <div class="years" aria-hidden="true">{[2023, 2024, 2025].map((y) => <span style={`left:${place(`${y}-01-01`)}%`}>{y}</span>)}</div>
+    <p class="signs"><span><i class="born"></i>Registration</span><span><i class="cert"></i>Certificate</span><span><i class="handed"></i>Transfer</span></p>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<style>
+  .lives { position: relative; list-style: none; margin: 16px 0 0; padding: 0; }
+  .lives li { display: grid; grid-template-columns: 178px 1fr; align-items: center; margin: 0; padding: 0; font: 500 14px/34px Manrope, sans-serif; color: var(--ink); }
+  .lives li::before { content: none; }
+  .track { position: relative; display: block; height: 34px; }
+  .track::before { content: ''; position: absolute; left: 0; right: 0; top: 17px; border-top: 1px solid var(--line); }
+  .track > i { position: absolute; }
+  .track .cert { top: 9px; width: 2px; height: 16px; margin-left: -1px; border-radius: 1px; background: #8d869a; }
+  .track .born, .track .handed { top: 10px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; box-shadow: 0 0 0 2px #fff; }
+  .born { background: var(--violet); }
+  .handed { border: 3px solid var(--ink); background: #fff; }
+  .lives .seized { position: absolute; inset: 0; pointer-events: none; }
+  .seized .track { height: 100%; }
+  .seized .track::before { content: none; }
+  .seized .track > i { top: 0; bottom: 0; border-left: 1.5px solid var(--ink); }
+  .years { position: relative; height: 20px; margin: 4px 0 0 178px; font: 500 13px/20px Manrope, sans-serif; color: var(--muted); }
+  .years span { position: absolute; }
+  .years span::before { content: ''; position: absolute; left: 0; top: -4px; height: 5px; border-left: 1px solid var(--muted); }
+  .signs { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 14px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+  .signs i { display: inline-block; margin-right: 8px; }
+  .signs .born, .signs .handed { width: 12px; height: 12px; border-radius: 50%; vertical-align: -1.5px; }
+  .signs .cert { width: 2px; height: 14px; background: #8d869a; vertical-align: -2px; }
+  @media (max-width: 600px) {
+    .lives li { grid-template-columns: 1fr; font-size: 13px; line-height: 20px; padding-top: 6px; }
+    .track { height: 26px; }
+    .track::before { top: 13px; }
+    .track .cert { top: 6px; height: 14px; }
+    .track .born, .track .handed { top: 6px; }
+    .lives .seized { padding: 0; }
+    .seized .who { display: none; }
+    .years { margin-left: 0; }
+  }
+</style>

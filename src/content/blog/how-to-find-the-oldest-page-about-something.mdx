@@ -1,0 +1,207 @@
+---
+title: "How to find the oldest page about something"
+search: "How to find the oldest page about something"
+summary: "A tax investigator found the first mention of Silk Road with a date filter. An OSINT exercise in following one sentence back to the second it appeared."
+topic: "OSINT"
+date: "2027-01-01"
+sources:
+  - "United States v. Ulbricht: the <a href=\"https://gwern.net/doc/darknet-market/2013-ulbricht-complaint.pdf\">criminal complaint of 2013</a>, pages 24 to 27, and the <a href=\"https://freeross.org/wp-content/uploads/2018/02/Day_7-2015_Jan-26_Trial_1226-1313.pdf\">transcript of 26 January 2015</a>, pages 1251 to 1266. Court documents, cut by us. The pardon is on the <a href=\"https://www.justice.gov/pardon/clemency-grants-president-donald-j-trump-2025-present\">list of the Department of Justice</a>."
+  - "Google on <a href=\"https://support.google.com/websearch/answer/2466433\">search operators</a>, on <a href=\"https://developers.google.com/search/docs/appearance/publication-dates\">the dates of pages</a>, on <a href=\"https://blog.google/products/search/how-were-improving-search-results-when-you-use-quotes/\">quotation marks</a>, on <a href=\"https://developers.google.com/search/docs/monitor-debug/search-operators/all-search-site\">site:</a> and on <a href=\"https://support.google.com/groups/answer/11036538\">Usenet</a>. The operators of <a href=\"https://duckduckgo.com/duckduckgo-help-pages/results/syntax\">DuckDuckGo</a> and <a href=\"https://yandex.com/support/search/en/query-language/search-operators\">Yandex</a>"
+  - "Geoffrey Nunberg, <a href=\"https://languagelog.ldc.upenn.edu/nll/?p=1701\">Google Books: A Metadata Train Wreck</a>, 2009"
+  - "Congressional Record, Senate, <a href=\"https://www.govinfo.gov/content/pkg/CREC-2017-01-23/pdf/CREC-2017-01-23-senate.pdf\">23 January 2017</a>, page S381. The questionnaire is in <a href=\"https://www.govinfo.gov/content/pkg/CHRG-115shrg24744/pdf/CHRG-115shrg24744.pdf\">Senate Hearing 115-72</a>, pages 52 to 66. The medal is in <a href=\"https://www.govinfo.gov/content/pkg/CFR-2008-title32-vol3/pdf/CFR-2008-title32-vol3-sec578-27.pdf\">32 CFR 578.27</a>. Documents of the United States government, public domain, cut by us"
+  - "The portrait. Central Intelligence Agency, public domain, Wikimedia Commons: <a href=\"https://commons.wikimedia.org/wiki/File:Mike_Pompeo_official_CIA_portrait.jpg\">Mike Pompeo official CIA portrait</a>, cut by us"
+  - "Wikipedia, <a href=\"https://en.wikipedia.org/w/index.php?title=Mike_Pompeo&amp;action=history\">history of the page Mike Pompeo</a>, all versions up to the end of April 2018, and the <a href=\"https://pageviews.wmcloud.org/?project=en.wikipedia.org&amp;platform=all-access&amp;agent=user&amp;start=2016-11-01&amp;end=2018-04-30&amp;pages=Mike_Pompeo\">visits to it</a>. The text in the picture is under <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+  - "On the mistake: <a href=\"https://fortune.com/2018/04/21/mike-pompeo-gulf-war-record/\">Fortune</a> and <a href=\"https://outsidethebeltway.com/mike-pompeo-didnt-serve-in-gulf-war-or-claim-otherwise/\">Outside the Beltway</a>, April 2018, and Wikipedia's newsletter, <a href=\"https://en.wikipedia.org/wiki/Wikipedia:Wikipedia_Signpost/2018-04-26/In_the_media\">The Signpost</a>, which sums up the article in Quartz"
+  - "DIVER OSINT CTF 2026, the task <a href=\"https://github.com/diver-osint-ctf/writeups/tree/main/diver2026/company/cooking\">cooking</a> with its solution, in Japanese. The <a href=\"https://www.houjin-bangou.nta.go.jp/en/\">company numbers of the National Tax Agency of Japan</a>"
+---
+
+import Life from '../../components/oldest/Life.astro';
+import Shot from '../../components/place/Shot.astro';
+import Views from '../../components/signals/Views.astro';
+import Table from '../../components/Table.astro';
+import d from '../../generated/oldest.json';
+
+{/* The pictures, the counts of versions and visits and the dates come from python/oldest.py. */}
+
+export const million = (v) => (v / 1e6).toFixed(1);
+
+In the spring of 2013 an investigator of the American tax authority was put on a case that wasn't about tax. For two years people had been buying drugs on a site called Silk Road. It could only be reached through Tor, a network that hides where a site is and who visits it. Nobody knew who ran it.
+
+He thought about the first customers. A hidden shop has no passers-by. Somebody must have told people about it, and must have done so on the ordinary internet. Later he explained to a jury how he had gone looking.
+
+<Shot name="trial" from="oldest" first alt="Typed questions and answers from a trial, with numbered lines. The witness says he was looking for the first mention of the Silk Road website and used Google searches with a limited date range.">From the [transcript of 26 January 2015](https://freeross.org/wp-content/uploads/2018/02/Day_7-2015_Jan-26_Trial_1226-1313.pdf), page 1253.</Shot>
+
+He set the last day to 31 January 2011, because Silk Road was thought to have opened in February. Google gave him a forum about Bitcoin, where somebody had quoted a message by a user called altoid. The message mentioned a blog with instructions. So he searched for the address of the blog, and found a second message, two days older, on a forum about mushrooms. They weren't the kind you put in soup.
+
+<Shot name="complaint" from="oldest" alt="A typed paragraph with the number 34. It says that the earliest publicity was a posting of 27 January 2011 on shroomery.org by a user called altoid, and quotes the posting, which names a blog, silkroad420.wordpress.com.">From the [criminal complaint of 2013](https://gwern.net/doc/darknet-market/2013-ulbricht-complaint.pdf), page 24.</Shot>
+
+Altoid never wrote there again. But that October the same name put a [job advert](https://bitcointalk.org/index.php?topic=47811.0) on the Bitcoin forum and asked for replies to an e-mail address. The address consisted of a first name and a surname, and they were Ross Ulbricht's. In 2015 he was sentenced to life in prison. In January 2025 he was pardoned.
+
+The advert is still online. Almost two years after it was posted, somebody wrote underneath, "how did we miss this?"
+
+## What a date in a search engine means
+
+Most of us type a few words and read what comes first. That's usually a good page, and a good page has often been written from older ones. The investigator asked for the earliest one. He used the exact name, a second term to keep out the real Silk Road with its camels, and an end date.
+
+All of this is still in Google's [help pages](https://support.google.com/websearch/answer/2466433), and the second column is their account of it. We sent Google no automated searches, so we haven't tested it. You can try each line in a minute.
+
+<Table head={['What you type', 'What you get', 'How it can fool you']} rows={[
+  ['<code>"anonymous market online"</code>', 'Exactly these words in this order', 'They <a href="https://blog.google/products/search/how-were-improving-search-results-when-you-use-quotes/">may be in the address</a> or in a description that you don’t see on the page'],
+  ['<code>site:shroomery.org</code>', 'Pages of one site', 'Google <a href="https://developers.google.com/search/docs/monitor-debug/search-operators/all-search-site">doesn’t promise</a> to show all the pages it knows'],
+  ['<code>before:2011-02-01</code>, <code>after:2010-12-31</code>', 'Pages last updated before or after a day', 'The day is <a href="https://developers.google.com/search/docs/appearance/publication-dates">Google’s best estimate</a>. An old page that was changed last week may count as new'],
+  ['<code>-camel</code>', 'Pages without this word', 'The page you want may have a camel in the margin'],
+]} />
+
+DuckDuckGo's [list of operators](https://duckduckgo.com/duckduckgo-help-pages/results/syntax) has nothing for dates. Yandex has [its own](https://yandex.com/support/search/en/query-language/search-operators), written like `date:<20110201`.
+
+Use these to find candidates. The date that goes into your notes should come from the place where the page lives.
+
+## Places that keep their own dates
+
+<Table head={['Where', 'What it remembers', 'How it can fool you']} rows={[
+  ['A forum', 'The time of each message', 'A deleted message is gone, though an answer may still quote it. That’s how altoid was found'],
+  ['<a href="https://hn.algolia.com/">Hacker News</a>, where programmers talk', 'The second of each message', 'When we searched for Silk Road, the camels came first'],
+  ['Google Books', 'The year of the book', 'In 2009 a linguist looked for the word internet in books from before 1950 and <a href="https://languagelog.ldc.upenn.edu/nll/?p=1701">got 527</a>'],
+  ['Wikipedia', 'Every version of every page, to the second', 'The words may be older somewhere else'],
+  ['GitHub, where programmers keep their code', 'Every change', 'The author’s computer sets the date. The oldest change we found with the word bitcoin says 1 January 1970'],
+  ['Usenet, in <a href="https://support.google.com/groups/answer/11036538">Google Groups</a>', 'Messages from before 22 February 2024', 'We haven’t tested it'],
+  ['The <a href="https://web.archive.org/">Wayback Machine</a>', 'The day it saved a copy', 'The page may be years older than its first copy'],
+]} />
+
+None of them can show you a page that has vanished without a trace. That's why we write "the oldest that we found", and next to it where we looked.
+
+## What you have
+
+On 23 January 2017 the United States Senate discussed whether Mike Pompeo, a congressman from Kansas, should become director of the CIA. Marco Rubio, a senator for Florida, spoke in his favour. What he said is in the [Congressional Record](https://www.govinfo.gov/content/pkg/CREC-2017-01-23/pdf/CREC-2017-01-23-senate.pdf), on page S381.
+
+<Views from="oldest" columns={2} items={[
+  { name: 'record', title: 'The sentence', text: 'In the middle of the picture, on the Gulf War', alt: 'A printed column of text. One paragraph begins: Congressman Pompeo served our country in the gulf war, and since 2011 he has served the country in Congress.' },
+  { name: 'portrait', title: 'The man', text: 'Mike Pompeo, in his official portrait', alt: 'A man in a dark suit with a red tie in front of two flags' },
+]}>Both are in the public domain, and we cut both.</Views>
+
+The Gulf War is the one of 1991, over Kuwait. By the spring of 2018 the Los Angeles Times and the Wall Street Journal had written it too.
+
+If you search for this, you'll soon meet a headline that says where the sentence came from. Go ahead and read it. Then treat it like any other claim, because it leaves something out.
+
+## Your assignment
+
+Write one page that a stranger can check.
+
+1. Was he in that war? Use an official document that is older than the speech.
+2. What is the oldest page that says so? Give the exact time, and a link to the page as it was then.
+3. Show that there is nothing older in the same place. Say how many versions you, or a tool, went through.
+4. Follow the sentence to the end of April 2018. When was it there, and when wasn't it?
+5. Name two later texts that may have been copied from it, and say what would prove it.
+
+The sentence was probably written by a private person. You need the time and the words. Leave the person alone.
+
+Stop after ninety minutes. If you are stuck for twenty, open one hint.
+
+<div class="hints">
+<details><summary>First hint, on the war</summary><p>Before the Senate votes on a director of the CIA, he fills in a long form, with every job he has had and every medal. The form is printed with the hearing. Look on <a href="https://www.govinfo.gov/">govinfo.gov</a> for the hearing of 12 January 2017.</p></details>
+<details><summary>Second hint, on the place</summary><p>A man you have never heard of is going to run the CIA. Which page do you open? Everyone else opened it too, and it has kept all its versions.</p></details>
+<details><summary>Third hint, on the many versions</summary><p>At the top of the page's history there is a link called "Find addition/removal". It leads to <a href="https://wikiblame.toolforge.org/wikiblame.php">WikiBlame</a>. You give it a few words and a day, and it opens the version in the middle, then the middle of the half that is left, and so on.</p></details>
+<details><summary>Fourth hint, on what came after</summary><p>A tool that keeps halving jumps over a great deal. Open a version from the summer of 2017 and look for the sentence.</p></details>
+</div>
+
+<div class="halt"><b>Stop here and write your page</b><p>Below are the form, the time and the part that the headline left out.</p></div>
+
+## What the official papers say
+
+Pompeo signed the form for the Senate on 16 December 2016, five weeks before the speech.
+
+<Shot name="form" from="oldest" alt="Two pieces of a poorly scanned form. Above, three posts in the army: Fort Carson in Colorado 1990 to 1991, a course in Kentucky 1989 to 1990, and Bindlach in Germany 1986 to 1989. Below, a list of seven awards.">Two pieces of pages 54 and 55 of [the printed hearing](https://www.govinfo.gov/content/pkg/CHRG-115shrg24744/pdf/CHRG-115shrg24744.pdf). The scan is as bad in the original.</Shot>
+
+In 1990 and 1991 he was with his squadron at Fort Carson, in Colorado. Everyone who served in the war zone got [a medal for it](https://www.govinfo.gov/content/pkg/CFR-2008-title32-vol3/pdf/CFR-2008-title32-vol3-sec578-27.pdf), the Southwest Asia Service Medal, and his list of seven awards doesn't have it.
+
+That's a strong sign, and in April 2018 [the CIA confirmed it](https://fortune.com/2018/04/21/mike-pompeo-gulf-war-record/). He had been in the army during the war and hadn't been sent there. As far as [one blogger](https://outsidethebeltway.com/mike-pompeo-didnt-serve-in-gulf-war-or-claim-otherwise/) could find out, and we found nothing else, he had never said that he was.
+
+The form went to the Senate's intelligence committee. Rubio was a member.
+
+## The oldest page that says it
+
+We began with a search for his name and the war, and set the end to November 2016. Our search engine, which isn't Google, took no notice and gave us mostly pages from 2018 and later, about the mistake. Among them was the headline you'll have met too. Quartz, a news site, had traced the sentence to an edit on Wikipedia in December 2016.
+
+Quartz doesn't let programs read its article, so we only had a summary. We went to the page's history and gave WikiBlame the words "Gulf War" and the day 10 April 2018. It needed seven comparisons and seventeen seconds.
+
+<Shot name="edit" from="oldest" alt="A comparison of two versions on Wikipedia, dated 23:58, 1 December 2016. Two blocks are marked as new: the heading Military Service, and a paragraph that ends with the words: He served his last tour in the Gulf War.">What was new in the [version of 1 December 2016](https://en.wikipedia.org/w/index.php?title=Mike_Pompeo&diff=prev&oldid=752564048), 23:58:45 UTC. Text from Wikipedia, CC BY-SA 4.0. We left out the parts that hadn't changed.</Shot>
+
+Everything up to the last sentence is, word for word, his official biography as a congressman, which the same blogger quotes. The last sentence isn't in it. A visitor without an account had added both together, without a source, two weeks after Pompeo was chosen for the CIA.
+
+In the following weeks the page was tidied, as it always is. Somebody wrote "according to his official biography" in front of the passage. Somebody else put a magazine article behind it as a footnote. By then the sentence looked quite respectable. We couldn't open the article. In April 2018 an editor marked the footnote as useless and wrote, "not in source, prob bogus".
+
+## Looking for something older
+
+WikiBlame doesn't read everything, so we did. The page had 1,346 versions between August 2010 and the end of April 2018, and {d.before} of them are older than the sentence. We searched them all for Gulf War, Desert Storm and Persian Gulf, and found nothing.
+
+The Congressional Record had three older pages with both his name and the war. We opened them, and they were about other things. The pages about him in German, French, Italian and Russian said nothing of the kind on that day either.
+
+We got no further with newspapers. The archives we tried turn programs away. So this is the oldest that we found, and a local paper may still prove us wrong.
+
+## What became of the sentence
+
+The summary we had read went straight from December 2016 to April 2018, as if the sentence had been there all the time. We had the versions on the table anyway, so we checked each of them for the sentence.
+
+<Life>Visits by people, all devices. Numbers: Wikimedia. The strip is from our reading of all versions. Two gaps of less than two hours are left out.</Life>
+
+On 8 May 2017 it was taken out, and it stayed out for {d.gap} days. Then, on 1 December 2017, another visitor without an account put a shorter one in.
+
+Three and a half months later Pompeo was chosen as Secretary of State, and the page was opened {d.busiest[1].toLocaleString('en-GB')} times in one day. The first correction came on 20 April 2018.
+
+The Signpost, Wikipedia's own newsletter, wrote of 850,000 views. We count {million(d.with)} million with the sentence on the page, and another {(d.without / 1000).toFixed(0)},000 without it. We don't know how they counted.
+
+## Who may have copied it
+
+The speech came {d.to_senate} days after the edit, and the sentence was on the page that day. In April 2018 a [letter from members of the House](https://fortune.com/2018/04/21/mike-pompeo-gulf-war-record/) praised his service in the Gulf War, and it was on the page then too. So both are possible. We have no proof for either.
+
+The gap is a good test. If you find the claim in a text from the summer of 2017, its author can't have just read it there.
+
+## The page we would hand in
+
+> **Mike Pompeo and the Gulf War**
+>
+> The Congressional Record of 23 January 2017 says that he served in the Gulf War. He didn't. The oldest page we found that says so is the version of his Wikipedia page of 1 December 2016, 23:58:45 UTC.
+>
+> **Established.** The time and the words of the edit. None of the {d.before} earlier versions has them. The sentence was on the page until 8 May 2017, and again from 1 December 2017 to April 2018. His own form puts him in Colorado in 1990 and 1991, and the CIA has said that he wasn't sent to the war.
+>
+> **Likely.** That the later texts go back to this page, directly or through one another.
+>
+> **Unknown.** Where the visitor got it from. Whether the senator's office, or anyone else, read it there.
+>
+> **What would change our mind.** A newspaper, a programme or a web page with the same claim from before 1 December 2016.
+
+## Mark your page
+
+This scale is ours, there is no official one. It has 100 points.
+
+<Table head={['Points', 'For what']} rows={[
+  ['15', 'The war is settled with a document that is older than the speech'],
+  ['20', 'You have the edit, with its time and a link to it'],
+  ['20', 'You can say how many older versions there are and how they were searched'],
+  ['20', 'You found the gap. Half if you have only one end of it'],
+  ['10', 'Two later texts, marked as possible copies'],
+  ['10', 'A list of the places where you looked and found nothing'],
+  ['5', 'Nothing about the person who wrote it'],
+]} />
+
+## A second assignment, fifteen minutes
+
+Look at the complaint again. When was the market first mentioned on Hacker News? The [search there](https://hn.algolia.com/) can sort by date and keep to a period. Give the day and a link.
+
+<div class="hints">
+<details>
+<summary>The answer, for when you have yours</summary>
+<p>If you search for Silk Road and sort by date, you get an old trade route, a plan for a "digital Silk Road", and then two comments about the market, both from 29 April 2011.</p>
+<p>In the complaint altoid names a blog, silkroad420. Search for that, and there is one result: <a href="https://news.ycombinator.com/item?id=2236696">a post of 18 February 2011</a>, seventy days earlier. Its title speaks of a black market with Bitcoin and Tor and leaves out the name. It got five points. The investigator had done the same, from the name to the blog and from there to the older message.</p>
+</details>
+</div>
+
+If you have another fifteen minutes, here is one from a competition, [DIVER 2026](https://github.com/diver-osint-ctf/writeups/tree/main/diver2026/company/cooking). In December 2025 Boris Johnson, the former British prime minister, was in Japan on a private trip and learned to make sushi at a cooking school. Find the twelve-digit registration number of the company behind the school. 384 of 865 teams did.
+
+<div class="hints">
+<details>
+<summary>How we did it</summary>
+<p>Our first two searches, one in Japanese and one with the word Tokyo, gave nothing. We had guessed the city. With Kyoto added we got a post by the school itself, written four months after the visit. The company's name is at the foot of its page.</p>
+<p>The <a href="https://www.houjin-bangou.nta.go.jp/en/">tax agency's register</a> has two companies at that address with almost the same name. The right one has the number 5130001026308. That's thirteen digits, because the first is a check digit. Without it you have the answer, 130001026308, and the official solution has the same.</p>
+</details>
+</div>

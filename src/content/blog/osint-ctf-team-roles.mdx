@@ -1,0 +1,281 @@
+---
+title: "How a small team splits the work in an OSINT competition"
+search: "OSINT CTF team roles and strategy"
+summary: "Who leads, who searches and who checks, which tasks to take first, and a plan on one page. With five real competition tasks to try it on and our own log."
+topic: "OSINT"
+date: "2027-01-01"
+sources:
+  - "How teams work: <a href=\"https://hacksouth.africa/ctf/tracelabs/\">Hack South</a>, 2020; <a href=\"https://osintme.com/index.php/2021/11/14/a-noobs-guide-to-trace-labs-search-party-ctf/\">a guide for first-timers</a>, 2021; <a href=\"https://danconn.substack.com/p/tracelabs-defcon-30-ctf\">a judge</a> at DEF CON 30; <a href=\"https://github.com/C3n7ral051nt4g3ncy/TraceLabs-Flag-Categories-Guide\">the list of points</a>. Trace Labs' own pages refuse programs, so we haven't seen them."
+  - "Write-ups from DIVER, in Japanese, with answers: <a href=\"https://zenn.dev/kn1cht/articles/diver-osint-ctf-2024-kakitsubata\">KAKITSUBATA</a>, first in 2024; <a href=\"https://zenn.dev/heuristics/articles/6f9a53aa885c73\">a guest of pinja</a>, eighth in 2024; <a href=\"https://zenn.dev/siruma/articles/cfc81effa957ea\">a member of the third team</a> of 2025"
+  - "DIVER OSINT CTF 2024: <a href=\"https://github.com/diver-osint-ctf/writeups/tree/main/diver2024\">tasks, points and solutions</a>, <a href=\"https://ctftime.org/event/2365\">final table</a>, <a href=\"https://diverctf.org/about_flags.html\">wrong answers</a>, <a href=\"https://diverctf.org/players_guide.html\">ties</a>. CTFd on <a href=\"https://docs.ctfd.io/docs/custom-challenges/dynamic-value\">prices that fall</a>"
+  - "New York: calls to 311 in <a href=\"https://data.cityofnewyork.us/d/sqcr-6mww\">2004</a> and <a href=\"https://data.cityofnewyork.us/d/sxmw-f24h\">2005</a>, NYC Open Data. Aerial photo: © City of New York, <a href=\"https://maps.nyc.gov/tiles/\">CC BY 4.0</a>"
+  - "Penglai: contains modified Copernicus Sentinel data 2020, 2021, 2022 and 2024. <a href=\"https://news.ifeng.com/c/7ztXcam1BVn\">Press report</a> and <a href=\"https://www.yantai.gov.cn/attach/0/e26981c1b0a04a03bf3453ac84a988d6.pdf\">report for the permit</a>, 2020, in Chinese"
+  - "Taipei: photo by Solomon203, <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\">CC BY-SA 3.0</a>, Wikimedia Commons: <a href=\"https://commons.wikimedia.org/wiki/File:Dospara_Taipei_Guanghua_Store_20101005.jpg\">Dospara Taipei Guanghua Store</a>. Our cut version is under the same licence. <a href=\"https://www.techpowerup.com/131635/matose-wins-gigabyte-go-oc-2010\">TechPowerUp</a> on the contest of 2010"
+  - "Texas: orbit data from <a href=\"https://satchecker.cps.iau.org/\">SatChecker</a>. Aerial pictures: USGS, The National Map, public domain. © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>, ODbL."
+  - "Niigata: <a href=\"https://helicopters.leonardo.com/en/aw169-demo-tour-in-japan\">Leonardo</a> on the tour of its helicopter. Recorded flights: <a href=\"https://github.com/adsblol/globe_history_2023\">adsb.lol</a>, ODbL"
+---
+
+import Clock from '../../components/four/Clock.astro';
+import Prices from '../../components/four/Prices.astro';
+import Track from '../../components/four/Track.astro';
+import Shot from '../../components/place/Shot.astro';
+import Views from '../../components/signals/Views.astro';
+import Table from '../../components/Table.astro';
+import d from '../../generated/four.json';
+
+{/* The points, the places in the table, the times of the session, the complaints, the orbit and the pictures come from python/four.py. */}
+
+export const n = (v) => v.toLocaleString('en-GB');
+export const s = d.session;
+export const b = d.bands;
+export const task = (name, folder) => `<a href="https://github.com/diver-osint-ctf/writeups/tree/main/diver2024/${folder}/${name}">${name}</a>`;
+export const pays = (name) => d.tasks.find((t) => t.name === name);
+
+Hack South, a group from South Africa, sent two teams to its first competition of this kind. They came 43rd and 57th. At the next one its team came 31st, then 7th, and in October 2020 it came 3rd.
+
+They had practised, of course. But [their report](https://hacksouth.africa/ctf/tracelabs/) says that the biggest change was to understand how the points are given.
+
+These events are run by Trace Labs. Volunteers look for public traces of people who are really missing. A judge reads each find, and the accepted ones go to the police. We write only about points and teams. The cases belong inside the event.
+
+A former winner keeps [a list of what a find is worth](https://github.com/C3n7ral051nt4g3ncy/TraceLabs-Flag-Categories-Guide). Here is a part of it, as of June 2026:
+
+<Table head={['What you found out about the missing person', 'Points']} num={[1]} rows={[
+  ['A friend', '10'],
+  ['A place of work', '50'],
+  ['The day on which they were last seen', '250'],
+  ['Something that happened after that day', '1,000'],
+  ['Where they are, or were in the last 24 hours', '5,000'],
+]} />
+
+Five hundred friends are worth as much as one place. One photo may also count under several headings. Hack South learned to hand in each find at the highest level it could reach.
+
+## Read the points before the first search
+
+Other competitions have prices that move. DIVER is a Japanese OSINT competition of 24 hours for teams of up to six. In 2024 a task began at 500 points and became cheaper each time another team solved it. The lower price held [for everybody](https://docs.ctfd.io/docs/custom-challenges/dynamic-value), also for those who had been first.
+
+<Prices>Violet: the five tasks that you'll work on below. The line is our reconstruction of the rule, and it gives the exact points of all {d.tasks.length} tasks.</Prices>
+
+A task that ten teams solved paid {pays('public_service').points} points, and one that forty solved paid {pays('championships').points}. The hard one is hardly worth more, and it can take a whole day.
+
+We put the tasks into four groups and looked up in [the final table](https://ctftime.org/event/2365) where a team would have ended with the easiest group, with the next one added, and so on.
+
+<Table head={['Solved by', 'Tasks', 'Paid, on average', 'All solved up to here', 'Place']} num={[1, 2, 3, 4]} rows={b.map((g) => [g.to > 200 ? 'over 100 teams' : `${g.from} to ${g.to} teams`, String(g.tasks), String(g.points), n(g.have), String(g.place)])} />
+
+Half of the {d.teams} teams ended with fewer than 370 points. The ten easiest tasks and the welcome question would have made {b[0].place}th place. Seven more lead to place {b[1].place}, and one real team did end with exactly {n(b[1].have)} points. So the first hours belong to the easy and the middle tasks. The ten hardest decide who wins among teams that have done the rest.
+
+The table knows no minutes, because we found none published. It also knows the end, which you won't. At the start every price is 500. Look again after an hour or two. Whatever has become cheap has been solved by others, so it can be done. Labels help less. Two tasks were marked as easy, and two teams solved each.
+
+There is no hurry to send an answer. The earlier one counts [only in a tie](https://diverctf.org/players_guide.html).
+
+## Who does what
+
+There are four parts for four people. Two people can take two each.
+
+<Table head={['Part', 'Does', 'Leaves alone']} rows={[
+  ['One leads', 'Gives out the tasks, watches the clock, says when to drop and swap, sends the answers', 'Long searches'],
+  ['Two collect', 'Work on one task each and write down every name and address that goes by', 'Sending'],
+  ['One checks', 'Tries to break each answer: a second source, another name, the format that was asked for', 'New tasks, while an answer waits'],
+]} />
+
+[A guide from 2021](https://osintme.com/index.php/2021/11/14/a-noobs-guide-to-trace-labs-search-party-ctf/) also wants a leader who hands in the finds and hardly has time for any search. The winners of DIVER 2024 mention no leader in [their report](https://zenn.dev/kn1cht/articles/diver-osint-ctf-2024-kakitsubata). They were five and solved everything. (It has all the answers, so keep it for later.)
+
+One person sends because wrong answers are counted for the whole team. By the organisers' [present rules](https://diverctf.org/about_flags.html) the first three for a task are free, and after each further one the task is shut for 15 minutes. Some tasks take only a fixed number of tries.
+
+## A plan on one page
+
+Fill this in before anybody has seen a task. On the right is our version for two hours.
+
+<Table head={['To agree', 'Our entry']} rows={[
+  ['What is forbidden', 'We read the rules aloud. No contact with anybody, no trying of passwords'],
+  ['What pays', 'Does the price fall, are wrong answers free, what settles a tie'],
+  ['Who', 'Lead, two collectors, checker. One open voice channel, one log for all'],
+  ['When we drop', 'After 15 minutes without a new fact'],
+  ['When we swap', 'After an hour, everybody'],
+  ['How we send', 'The lead sends what the checker has seen. Ten minutes before the end everything is in'],
+  ['The ranking', 'Nobody looks, or at least nobody says anything'],
+]} />
+
+The last line is a rule at Hack South. The first one matters more. The winner with the list of points was once thrown out with the whole team, because a new member had broken a rule without knowing it.
+
+The 15 minutes are our own number. Take another, as long as it stands there before the start. Afterwards everybody is just about to find it.
+
+## A log that the next person can use
+
+Write one line for each find, as it happens. It has the time, the task, what you found, the address, how sure you are, and what you would do next.
+
+Searches that gave nothing go in as well, or somebody will do them again. So does every name and every spelling that you come across, even if you don't believe in it.
+
+One of the winners of 2024 had left a half-finished thought in the shared notes, and a teammate began from there and solved the task. On another one a member was stuck after a wrong answer, and a second took over and found the right one.
+
+[A judge at Trace Labs](https://danconn.substack.com/p/tracelabs-defcon-30-ctf) says that whoever judges may see a single find and nothing of what came before. A line has to make sense without the others.
+
+## When to drop a task and when to swap
+
+At Hack South people swap cases after about two hours of six. In another team at DIVER 2024 somebody had gone through the branches of a restaurant and found nothing. [A teammate](https://zenn.dev/heuristics/articles/6f9a53aa885c73) noticed that the search had left out the closed ones. [A member of the third team of 2025](https://zenn.dev/siruma/articles/cfc81effa957ea) writes about holding on to one hard group for too long at the start.
+
+It also goes wrong the other way. The winners of 2024 had one answer on the first evening. Only three tries were allowed, so the whole team went on collecting evidence, down to the opening days of a bakery. An hour before the end they sent it, and it was right.
+
+## What you have
+
+Five tasks from DIVER 2024. The solution stands on the same page under the heading 解法. Stop before it, or let somebody who isn't playing copy out the questions.
+
+<Table head={['Task', 'What is asked', 'Points', 'Teams']} num={[2, 3]} rows={[
+  [task('public_service', 'geo'), 'What did a man complain about at the crossing in the photo, one November twenty years ago?', 'public_service'],
+  [task('construction', 'geo'), 'What is the new facility at 37.669, 120.691 called, in the local language?', 'construction'],
+  [task('satellite', 'military'), 'Which military airfield was nearest to a satellite at a given second, and how high was it?', 'satellite'],
+  [task('italy', 'transportation'), 'Whose Italian helicopter flew over a university in Japan, at what second and how high?', 'italy'],
+  [task('championships', 'geo'), 'Who won the contest that was advertised at the place in the photo in October 2010?', 'championships'],
+].map(([link, what, name]) => [link, what, String(pays(name).points), String(pays(name).solved)])} />
+
+For italy you need a website that plays back old flights. The usual one refuses programs, so we couldn't see whether it still shows that day. If it doesn't, leave italy out.
+
+## Your assignment
+
+You have two hours, with up to four people. If you play alone, swap with yourself, and see whether your own log is good enough.
+
+1. Fill in the plan. Nobody opens a task before it's finished.
+2. Read all five questions. Write down your chance at each, in tenths, and how long it'll take.
+3. Put the tasks in order with the help of the points, and say why in one sentence.
+4. Start the clock and the log.
+5. After an hour everybody takes over somebody else's task. Ask nothing that you can read in the log.
+6. Hand in the plan, the log and a page with your answers, each with its source and your doubts.
+
+Then open the solutions and look at your guesses again.
+
+<div class="hints">
+<details>
+<summary>Hint for public_service and construction</summary>
+
+Read everything in the photo, also in the corners. Then ask whether the city publishes its complaints. For the building, search in the language of the country and list the names you meet.
+
+</details>
+<details>
+<summary>Hint for satellite and italy</summary>
+
+Both need old measurements from an archive. If one archive wants an account, look for another that keeps the same data.
+
+</details>
+</div>
+
+<div class="halt">
+<b>Stop here and write your page</b>
+<p>Below are all five answers and our own log.</p>
+</div>
+
+## Our session, by the clock
+
+We have to say who played. It was one AI program with a search engine and a command line, without a browser or teammates. Its minutes tell you nothing about yours. The detours and the mistakes are real, and the log was written while they happened.
+
+<Clock>From 00:46:41 to 00:55:18. We opened the solutions afterwards.</Clock>
+
+That makes {n(s.got)} of {n(s.of)} points. Before the first search we had given public_service seven chances in ten, construction six, and the other three four each.
+
+### public_service
+
+The road in the photo has 111th St written on it, and the signs say 46 Av and Citi Field Parking. That's Queens, in New York. (A file name in the organisers' folder had given us the city already.)
+
+New Yorkers call 311 when something in the street is broken, and the city publishes the calls. The table for 2004 has {n(d.newyork.calls2004)} rows. For this crossing and that November there is one, of the 15th: Street Light Out.
+
+<Shot name="corner" from="four" bar="100 m" share={d.corner} alt="A crossing from above, marked with a white ring. To the left are rows of small houses, to the right a big car park and a park with a white building. A railway runs across the picture.">111th Street and 46th Avenue in April 2004, seven months before somebody reported the lamp. Photo: © City of New York, CC BY 4.0, cut, with our ring.</Shot>
+
+### construction
+
+OpenStreetMap has a building site without a name there, near Penglai in China. An aerial picture showed a short runway.
+
+<Views from="four" columns={4} items={[
+  { name: 'field-2020', title: '1 May 2020', alt: 'Brown and green fields, two villages and a road.' },
+  { name: 'field-2021', title: '5 June 2021', alt: 'The same place. A long strip and a wide patch of bare orange earth cross the fields.' },
+  { name: 'field-2022', title: '25 September 2022', alt: 'The same place. A narrow pale runway lies on the strip.' },
+  { name: 'field-2024', title: '12 May 2024', alt: 'The same place. The runway is white, and beside it are a white apron and buildings.' },
+]}>Each square is 1,300 metres wide. Contains modified Copernicus Sentinel data 2020, 2021, 2022 and 2024.</Views>
+
+At 00:49:13 we searched for 蓬莱 通用机场, Penglai and general aviation airport. Thirteen seconds later a press report had a name for it, 蓬莱救助机场, Penglai rescue airport. We found no second source for it and wrote it down as our answer.
+
+The organisers want 蓬莱通用机场. We had typed the right name ourselves and then preferred the one from the press.
+
+[The report for the permit](https://www.yantai.gov.cn/attach/0/e26981c1b0a04a03bf3453ac84a988d6.pdf) explains both. The new airport replaces an older one and is mainly for rescue at sea. Perhaps the organisers would have accepted our name, but we count it as lost. With three free tries we could have sent both.
+
+### championships
+
+The sign in the photo belongs to the Guanghua market in Taipei, where computers are sold. Among a hundred photos of the place on Wikimedia Commons one is from October 2010, and it shows a shop nearby.
+
+Eight searches for video games gave nothing. One for overclocking, which means running a computer faster than its maker allows, gave two world finals in Taipei in September 2010. We wrote down Matose, who won the one by GIGABYTE, without having seen any advertisement. It was right. The organisers found theirs in street pictures of that year.
+
+Such a guess is worth sending when wrong answers are free, as long as the log calls it one.
+
+### italy
+
+The first search had the owner, Alidaunia. The time and the height have to come from recorded radio signals of the aircraft. The usual sites turn programs away, so we took a day of open recordings, {n(54471)} aircraft in 1.9 GB. None of the Italian ones was over Japan. Such recordings [have holes](/gotha/courses/strange-aircraft-on-flightradar24/).
+
+An owner alone pays nothing. The organisers also want 13:45:46 and 1,600 feet, which they read from a replay in the browser.
+
+The download took two minutes, and meanwhile we worked on the next task. It was the only teamwork of the evening.
+
+### satellite
+
+The question names one set of orbit data, by the second. Space-Track, the usual archive, wants an account. SatChecker, run by a centre of the International Astronomical Union, keeps the same lines and wants none.
+
+<Track>The satellite over Texas on 7 June 2024, a dot for each second. Picture: USGS, The National Map.</Track>
+
+At 05:01:07 it was {d.orbit.high} kilometres above western Texas. Goodfellow Air Force Base is {Math.round(d.orbit.far)} kilometres from the point below it, and the next airfield of the military about 130.
+
+<Views from="four" columns={2} items={[
+  { name: 'runways', title: 'Goodfellow from above', text: 'Crosses on a runway mean that it is closed. Somebody has also built on it.', alt: 'Two old runways that cross each other in dry grass. One has white crosses painted on it and a building standing across its lower part.' },
+  { name: 'shop', title: 'Taipei, 5 October 2010', text: 'The right month and the wrong shop.', alt: 'A dark shop front with the sign Dospara, computer shop, in English, Japanese and Chinese. A blue car is parked in front.' },
+]}>Left: USGS, The National Map. Right: Solomon203, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), cut.</Views>
+
+An airfield where nobody can land made us hesitate. We wrote the doubt beside the answer, and the answer was right.
+
+### What we would change
+
+Two tasks that paid nothing took {s.lost} of our {s.all} seconds. And we took the task that forty teams had solved third, when it should have been first.
+
+A checker would have asked how many names we had seen for the airport, and that question was worth 496 points.
+
+## The page we would hand in
+
+> **Five tasks, three answers, one guess among them**
+>
+> **Established.** public_service: Street Light Out, complaint number 1219841, the only one for that crossing and month. satellite: Goodfellow Air Force Base, {d.orbit.high} kilometres.
+>
+> **Likely.** construction: the new airport near Penglai. Two names, 蓬莱救助机场 in the press and 蓬莱通用机场 in our own search. Send both.
+>
+> **Unknown.** championships: Matose, a guess without a picture. italy: Alidaunia, without the second and the height. Next, a site that plays back 27 October 2023 over Niigata.
+>
+> **What would change our mind.** A photo of the market from October 2010 with another contest on it.
+
+We wrote this page after the solutions were open. In the log construction has one name only.
+
+## Mark your page
+
+This scale is ours, there is no official one. Few of its 100 points are for answers.
+
+<Table head={['Points', 'For what']} rows={[
+  ['15', 'The plan was finished before the first task was opened'],
+  ['10', 'Each task has a guess, in tenths and in minutes'],
+  ['10', 'The order follows from the points and the guesses'],
+  ['20', 'Finds are in the log with a time, an address and a next step'],
+  ['10', 'So are searches without a result, and all the names you met'],
+  ['10', 'Nothing went on past your limit without a new fact'],
+  ['10', 'After the swap nobody had to ask'],
+  ['15', 'Three for each right answer'],
+]} />
+
+## A second assignment, twenty minutes
+
+For two people. If you're alone, take a timer and leave a day between the halves.
+
+The city's [table for 2005](https://data.cityofnewyork.us/d/sxmw-f24h) has the same crossing. The first person has ten minutes. In May 2005 somebody complained about a noise at 111 Street and 46 Avenue. What was it, and on which day? Keep a log.
+
+Then the first person leaves the room. The second has the log and another ten minutes. How many such complaints did the whole city get in 2005, and on which day did most of them come?
+
+<div class="hints">
+<details>
+<summary>The answer, for when you have yours</summary>
+
+It was an ice cream truck, on 1 May 2005. New York had {n(d.newyork.cream.all)} of these complaints that year. Two days share the top with {d.newyork.cream.top} each, Sunday 10 April and 30 May, which was Memorial Day.
+
+The second person can only be quick if the log has the address of the table, the name of the column and the exact words in it, Noise, Ice Cream Truck (NR4). If the second person had to ask you something, write down what it was.
+
+</details>
+</div>

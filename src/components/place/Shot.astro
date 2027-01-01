@@ -1,10 +1,10 @@
 ---
-/** One wide picture with a line of text under it, from src/assets/place or, with `from`, from src/assets/pad, src/assets/ridge or src/assets/clue. `bar` is the length on the scale and `share` how much of the width it takes. */
+/** One wide picture with a line of text under it, from src/assets/place or, with `from`, from another folder of src/assets. `bar` is the length on the scale and `share` how much of the width it takes. */
 import type { ImageMetadata } from 'astro';
 import { Picture } from 'astro:assets';
-interface Props { name: string; alt: string; bar?: string; share?: number; first?: boolean; from?: 'place' | 'pad' | 'ridge' | 'clue' }
+interface Props { name: string; alt: string; bar?: string; share?: number; first?: boolean; from?: string }
 const { name, alt, bar, share = 10, first = false, from = 'place' } = Astro.props;
-const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/{place,pad,ridge,clue}/*.webp', { eager: true });
+const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/*/*.webp', { eager: true });
 ---
 <figure class="shipview">
   <span class="view"><Picture src={files[`../../assets/${from}/${name}.webp`].default} alt={alt} formats={['avif']} fallbackFormat="webp" widths={[480, 760, 1140, 1500]} sizes="(max-width: 1000px) calc(100vw - 40px), 760px" quality={78} loading={first ? 'eager' : 'lazy'} fetchpriority={first ? 'high' : 'auto'} />{bar && <i style={`width:${share}%`}>{bar}</i>}</span>

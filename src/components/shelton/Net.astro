@@ -1,0 +1,36 @@
+---
+/** A small network: companies as boxes, ties as numbered lines, solid when a document proves what stands beside the line and dashed when something else could explain it.
+    Places are percentages of the drawing. The numbers on the lines stand in the table under the figure, each with its source. */
+interface Box { at: [x: number, y: number]; name: string; text?: string; kind?: 'company' | 'other' }
+interface Line { a: number; b: number; no: number; weak?: boolean; at?: number }
+interface Props { boxes: Box[]; lines: Line[]; label: string; tall?: number }
+const { boxes, lines, label, tall = 420 } = Astro.props;
+const on = (l: Line) => { const [p, q] = [boxes[l.a].at, boxes[l.b].at], t = l.at ?? .5; return `left:${p[0] + t * (q[0] - p[0])}%;top:${p[1] + t * (q[1] - p[1])}%`; };
+---
+<figure>
+  <div class="frame">
+    <div class="net" style={`height:${tall}px`} role="img" aria-label={label}>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{lines.map((l) => <path class:list={[l.weak && 'weak']} d={`M${boxes[l.a].at.join(' ')} L${boxes[l.b].at.join(' ')}`} vector-effect="non-scaling-stroke" />)}</svg>
+      {boxes.map((b) => <div class:list={['box', b.kind]} style={`left:${b.at[0]}%;top:${b.at[1]}%`}><b>{b.name}</b>{b.text && <span>{b.text}</span>}</div>)}
+      {lines.map((l) => <i class:list={[l.weak && 'weak']} style={on(l)}>{l.no}</i>)}
+    </div>
+    <p class="legend"><span><svg viewBox="0 0 30 4" aria-hidden="true"><path d="M0 2H30" /></svg>A document proves it</span><span><svg viewBox="0 0 30 4" aria-hidden="true"><path class="weak" d="M0 2H30" /></svg>Something else could explain it</span></p>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<style>
+  .net { position: relative; font: 500 13px/1.3 Manrope, sans-serif; }
+  .net > svg { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; overflow: visible; }
+  path { fill: none; stroke: var(--ink); stroke-width: 1.3; }
+  path.weak { stroke: #8d869a; stroke-dasharray: 5 5; }
+  .box { position: absolute; width: 33%; max-width: 190px; padding: 9px 10px; border: 1px solid var(--ink); border-radius: 6px; background: #fff; text-align: center; color: var(--muted); transform: translate(-50%, -50%); }
+  .box b { display: block; font-size: 14px; font-weight: 600; color: var(--ink); }
+  .box span { display: block; }
+  .box.other { border-color: var(--line); background: var(--tint); }
+  .net > i { position: absolute; display: grid; place-items: center; width: 22px; height: 22px; border: 1px solid var(--ink); border-radius: 50%; background: #fff; font: 600 12px/1 Manrope, sans-serif; font-style: normal; color: var(--ink); transform: translate(-50%, -50%); }
+  .net > i.weak { border: 1px dashed #8d869a; color: var(--muted); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 26px; margin: 18px 0 0; font: 500 13px/1.4 Manrope, sans-serif; color: var(--muted); }
+  .legend span { display: flex; align-items: center; gap: 9px; }
+  .legend svg { width: 30px; height: 4px; margin: 0; }
+  @media (max-width: 600px) { .net { font-size: 12px; } .box { padding: 7px 6px; } .box b { font-size: 12.5px; } }
+</style>

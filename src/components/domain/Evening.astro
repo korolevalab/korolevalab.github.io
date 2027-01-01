@@ -1,0 +1,49 @@
+---
+/** At which second of the evening the certificates of three names were renewed: a dot for each, in a heap where they fall together. The times come from python/domain.py. */
+import d from '../../generated/domain.json';
+import { longDate } from '../../lib/dates';
+type Hit = [string, string, number];
+const names = ['lemonde.ltd', 'rbk.media', 'pravda-ua.com'] as const;
+const LAST = 180, APART = 5.6;
+/** Dots that would touch are put on top of each other. */
+const heap = (hits: Hit[]) => {
+  const tops: number[] = [];
+  return [...hits].sort((a, b) => a[2] - b[2]).map(([on, at, s]) => {
+    let level = tops.findIndex((t) => s - t >= APART);
+    if (level < 0) level = tops.length;
+    tops[level] = s;
+    return { on, at, s, level };
+  });
+};
+const rows = names.map((name) => { const dots = heap(d.evening[name] as Hit[]); return { name, dots, told: d.evening[name].map(([on, at]) => `${longDate(on as string)} at ${at}`).join(', '), high: Math.max(...dots.map((x) => x.level)) + 1 }; });
+---
+<figure>
+  <div class="frame">
+    <p class="fig-title">{d.renewals} renewals, always within the same three minutes</p>
+    <p class="fig-sub">Start of each renewed certificate on the clock, February 2023 to August 2024. One dot, one day.</p>
+    <ul class="evenings">
+      {rows.map((r) => <li>
+        <span class="who">{r.name.replace('.', '[.]')}</span>
+        <i class="span" style={`--high:${r.high}`} role="img" aria-label={r.told}>{r.dots.map((x) => <i style={`left:${(100 * x.s) / LAST}%;--level:${x.level}`} title={`${longDate(x.on)}, ${x.at} UTC`}></i>)}</i>
+      </li>)}
+    </ul>
+    <div class="clock" aria-hidden="true">{[0, 60, 120, 180].map((s) => <span style={`left:${(100 * s) / LAST}%`}>20:{10 + s / 60}</span>)}</div>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<style>
+  .evenings { --dot: 13px; list-style: none; margin: 18px 0 0; padding: 0; }
+  .evenings li { display: grid; grid-template-columns: 140px 1fr; align-items: end; margin: 0 0 14px; padding: 0; font: 500 14px/20px Manrope, sans-serif; color: var(--ink); }
+  .evenings li::before { content: none; }
+  .span { position: relative; display: block; height: calc(var(--high) * (var(--dot) + 1px) + 4px); border-bottom: 1px solid #c9c4d2; }
+  .span i { position: absolute; bottom: calc(3px + var(--level) * (var(--dot) + 1px)); width: var(--dot); height: var(--dot); margin-left: calc(var(--dot) / -2); border-radius: 50%; background: var(--violet); }
+  .clock { position: relative; height: 20px; margin: -6px 0 0 140px; font: 500 13px/20px Manrope, sans-serif; color: var(--muted); }
+  .clock span { position: absolute; transform: translateX(-50%); }
+  .clock span:first-child { transform: none; }
+  .clock span:last-child { transform: translateX(-100%); }
+  @media (max-width: 600px) {
+    .evenings { --dot: 9px; }
+    .evenings li { grid-template-columns: 1fr; }
+    .clock { margin-left: 0; font-size: 12px; }
+  }
+</style>

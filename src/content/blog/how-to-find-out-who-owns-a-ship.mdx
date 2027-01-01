@@ -1,0 +1,250 @@
+---
+title: "How to find out who owns a ship and who lent the money"
+search: "How to find out who owns a ship"
+summary: "A tanker has had five names and one number. An exercise in following the number to a British company, and to whoever held the ship as security for a debt."
+topic: "OSINT"
+date: "2027-01-01"
+sources:
+  - "The boarding and what followed: Préfecture maritime de la Méditerranée, releases of <a href=\"https://www.premar-mediterranee.gouv.fr/communiques-presse/controle-de-pavillon-sur-un-petrolier-en-mer-mediterranee\">23 January</a>, <a href=\"https://www.premar-mediterranee.gouv.fr/communiques-presse/arrivee-au-mouillage-du-petrolier-cargo-grinch-dans-le-golfe-de-fos\">26 January</a> and <a href=\"https://www.premar-mediterranee.gouv.fr/communiques-presse/fin-de-l-immobilisation-du-petrolier-cargo-grinch-dans-le-golfe-de-fos\">17 February 2026</a>, and <a href=\"https://www.premar-mediterranee.gouv.fr/uploads/mediterranee/arretes/caeed7359643c1b51beb22e81ad2270c.pdf\">order no. 014/2026</a>. The minister on the sum: <a href=\"https://theins.press/en/news/289490\">The Insider</a>, 17 February 2026, after Reuters. The flag and the stern: <a href=\"https://www.meretmarine.com/fr/marine-marchande/le-petrolier-grinch-arrive-en-rade-de-fos-apres-son-interception-par-la-marine-nationale\">Mer et Marine</a>, 26 January 2026."
+  - "Companies House: the charges of <a href=\"https://find-and-update.company-information.service.gov.uk/company/09925326/charges\">09925326</a>, <a href=\"https://find-and-update.company-information.service.gov.uk/company/12010458/charges\">12010458</a>, <a href=\"https://find-and-update.company-information.service.gov.uk/company/00609032/charges\">00609032</a> and <a href=\"https://find-and-update.company-information.service.gov.uk/company/09839927/charges\">09839927</a>, read on 31 December 2026. We cut pieces out of these pages and marked words in them. The rules: <a href=\"https://www.gov.uk/government/publications/register-particulars-of-a-charge-mr01/how-to-complete-paper-form-mr01\">how to complete form MR01</a>, Companies House on <a href=\"https://companieshouse.blog.gov.uk/2018/10/10/mortgage-charges-save-time-file-online/\">late charges and paid ones</a>, the <a href=\"https://assets.publishing.service.gov.uk/media/69bab1422f28cf1b45bbe54a/MR04_v3.0.pdf\">form for a paid charge</a>, the Insolvency Service on <a href=\"https://www.gov.uk/guidance/technical-guidance-for-official-receivers/40-sundry-assets\">ships and their 64 shares</a>."
+  - "The number: <a href=\"https://www.imo.org/en/OurWork/MSAS/Pages/IMO-identification-number-scheme.aspx\">International Maritime Organization</a>. The check digit: <a href=\"https://en.wikipedia.org/wiki/IMO_number\">Wikipedia</a>."
+  - "Names, flags and owners: <a href=\"https://www.vesselfinder.com/vessels/details/9288851\">VesselFinder</a>, <a href=\"https://shipsio.com/public/ships/118982\">ShipsIO</a> and the Ukrainian portal <a href=\"https://war-sanctions.gur.gov.ua/en/transport/shadow-fleet/502\">War and Sanctions</a>. The lists: <a href=\"https://ofac.treasury.gov/recent-actions/20250110\">OFAC</a>, 10 January 2025; <a href=\"https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202500395\">Regulation (EU) 2025/395</a>; the <a href=\"https://www.gov.uk/government/publications/the-uk-sanctions-list\">UK Sanctions List</a>, entry RUS2792."
+  - "The task and another route to its answer: SE4L, <a href=\"https://se4l.dev/articles/maltego-community-ctf-2026\">Maltego Community CTF 2026</a>, 28 February 2026. The fund: its <a href=\"https://www.sec.gov/Archives/edgar/data/1652180/000091957416015673/xslFormDX01/primary_doc.xml\">notice to the SEC</a>, 2016, and a <a href=\"https://www.prnewswire.com/news-releases/northern-shipping-fund-management-llc-announces-final-closing-of-northern-shipping-fund-iv-lp-301235821.html\">release of its manager</a>, 2021."
+  - "The cruise ship: Saga plc, <a href=\"https://www.corporate.saga.co.uk/media/nsjnkqek/saga_ar26_260505.pdf\">annual report 2026</a>, page 176."
+  - "The photos, both from Wikimedia Commons and both cut: kees torn, <a href=\"https://commons.wikimedia.org/wiki/File:Calandkanaal_Europoort_(39447942044).jpg\">Calandkanaal Europoort</a>, 8 February 2018, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; Pjotr Mahhonin, <a href=\"https://commons.wikimedia.org/wiki/File:Spirit_of_Discovery_Stern_Port_of_Tallinn_27_May_2023.jpg\">Spirit of Discovery</a>, 27 May 2023, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>. Our versions are under the same licences. Satellite pictures: contains modified Copernicus Sentinel data 2026, processed by us."
+---
+
+import Shot from '../../components/place/Shot.astro';
+import Views from '../../components/signals/Views.astro';
+import Table from '../../components/Table.astro';
+import Years from '../../components/hull/Years.astro';
+import d from '../../generated/hull.json';
+
+{/* The pictures, the charges with their dates and the lengths measured from space come from python/hull.py. */}
+
+On 22 January 2026 the French navy stopped a tanker in the Alboran Sea, between Spain and Morocco. She had come from Murmansk, her name was Grinch, and she was suspected of flying a flag she had no right to. A team went on board and read her papers. The papers made it worse.
+
+The ship was escorted to an anchorage near Marseille. Before she got there, the maritime prefect signed an order that kept everybody else 500 metres away from her.
+
+<Shot name="order" from="hull" first alt="Article 1 of a French order. From 24 January 2026 navigation, anchoring, diving and bathing are forbidden within 500 metres of the ship referenced IMO 9288851. The number is marked.">Order no. 014/2026 of the maritime prefect of the Mediterranean, 23 January 2026. It forbids sailing, anchoring, diving and bathing around the ship. We marked her number.</Shot>
+
+Read it again and look for the name. It isn't there, and it isn't anywhere else in the order's three pages. The ship "referenced IMO 9288851" is the one to keep away from.
+
+The prefect had a point. Here is the same ship eight years earlier.
+
+<Shot name="rotterdam" from="hull" alt="A large blue and white tanker seen from behind at a jetty, with the name HS Tosca on the stern. A small barge lies beside her, cranes stand on the far bank.">Europoort, Rotterdam, 8 February 2018. Photo: kees torn, CC BY-SA 2.0, cut.</Shot>
+
+<Shot name="stern" from="hull" alt="The blue stern of a tanker with three lines of white letters: HS Tosca, Valletta, IMO 9288851.">The middle of the same photo.</Shot>
+
+The first line is her name, the second her home port, then Valletta on Malta. By 2026 both had changed, more than once. The small third line was still true.
+
+## What an IMO number is
+
+It's a number of seven digits that a ship gets once and keeps until she is scrapped. The International Maritime Organization, the UN's agency for shipping, made it compulsory for larger ships in 1996. A new owner, a new name or a new flag doesn't change it.
+
+The last digit checks the others. Multiply the first six by 7, 6, 5, 4, 3 and 2 and add up. For this ship that gives {d.check}, which ends in 1, and so does her number. If yours doesn't fit, you have a typing mistake, or a more interesting problem.
+
+So search by number. A name brings you every ship that ever had it.
+
+<Table head={['Where', 'What it gives', 'How it can fool you']} rows={[
+  ['<a href="https://www.vesselfinder.com/vessels">VesselFinder</a>, free page of a ship', 'Earlier names and flags, by month', 'It says that the owner changed, but not to whom'],
+  ['<a href="https://shipsio.com/">ShipsIO</a>, free page', 'Shipyard, earlier names, owners', 'The owner may be the group, while the ship belongs to a small company inside it. It can be years out of date'],
+  ['<a href="https://www.equasis.org/">Equasis</a>, paid for by public money', 'Companies around a ship', 'It’s free but wants an account, so we did without'],
+  ['Sanctions lists: <a href="https://sanctionssearch.ofac.treas.gov/">US</a>, <a href="https://www.sanctionsmap.eu/">EU</a>, <a href="https://www.gov.uk/government/publications/the-uk-sanctions-list">UK</a>', 'The name and number, sometimes the owner', 'The name is the one she had when she was listed'],
+  ['<a href="https://war-sanctions.gur.gov.ua/en/transport/shadow-fleet">War and Sanctions</a>, Ukraine', 'Earlier names and flags, managers', 'One side of a war keeps it'],
+]} />
+
+"Owner" has several meanings too. The registered owner is the company in the ship's papers, and often it owns one ship and nothing else. Behind it there may be a group. Somebody else again may run the ship day by day, and that is the manager.
+
+## How to read a charge
+
+Whoever lends money for a ship would like to have the ship if the money doesn't come back. This right over somebody's property is called a charge. A mortgage is one kind.
+
+If the borrower is a British company, the charge goes into the public register at Companies House within 21 days. A late one doesn't count against a liquidator or other creditors. Lenders tend to remember.
+
+<Shot name="ferry" from="hull" alt="A page of Companies House for charge 0060 9032 0003: created 4 May 2023, delivered 10 May 2023, outstanding. Person entitled: Barclays Bank PLC trading as Barclaycard Payments, which is marked. Description: 64 of 64 shares in the ship Pride of Hull, registered at Nassau.">A charge over a North Sea ferry. Companies House, P&amp;O Ferries Pride of Hull Limited. We marked one line.</Shot>
+
+<Table head={['On the page', 'What it means']} rows={[
+  ['Created, delivered', 'The day it was agreed, and the day the register got it'],
+  ['Outstanding', 'Nobody has reported the debt as paid. Nobody has to'],
+  ['Satisfied', 'It was reported as paid. The date is the day of the report, and the form doesn’t ask when the money came'],
+  ['Persons entitled', 'Who holds the right. Usually a company'],
+  ['Brief description', 'The ship, land or patent, if one is charged. British registers count a ship as 64 shares, so 64/64 is all of her'],
+  ['Fixed charge', 'Over a certain thing'],
+  ['Floating charge', 'Over whatever the company happens to have'],
+  ['Negative pledge', 'The company has promised not to give anybody else an equal or better right'],
+]} />
+
+The holder here is the part of Barclays that handles card payments for shops. At the same time a seamen's pension fund held two more charges on this company. Neither need have lent a penny for the ferry. So write "held a charge over the ship" until some document says "loan".
+
+## What you have
+
+- The number, IMO 9288851, and the photo from Rotterdam.
+- The places in the first table, and the sanctions lists as files that you can search.
+- [Companies House](https://find-and-update.company-information.service.gov.uk/), free and without an account. Our article on [finding out who owns a company](/blog/how-to-find-out-who-owns-a-company/) shows the way round it.
+- One fact: under one of her earlier names this ship belonged to a British company.
+
+The papers behind each charge are scans, and on the evening we worked none of them would open. Everything below was done with the web pages alone. If the scans open for you, you'll know more than we did.
+
+## Your assignment
+
+Take two hours and hand in one page that a stranger can check.
+
+1. List the ship's names and flags since 2018, with the month of each change and where you read it.
+2. Find the British company that owned her. Give its number, and the line that ties it to this ship and to no other of the same name.
+3. Say who held a charge over her, when it was created and when it was reported as satisfied.
+4. Say whether your answers cover the whole time she was in British hands. If there's a gap, give its dates.
+5. Find the sanctions lists she is on, the name used in each and the day. Set those days beside the ones in 3.
+6. Say what she's called today and whose flag she flies.
+7. Mark every line as established, likely or unknown.
+
+The registers will show you directors as well. Your page doesn't need them.
+
+<div class="hints">
+<details>
+<summary>I have the names, but no company</summary>
+
+Look for a database that names an owner next to each name. If you get a large group, remember that groups like to give each ship a company of her own.
+
+</details>
+<details>
+<summary>The group has far too many charges</summary>
+
+Leave its own file alone. Look for small companies that begin with the group's initials. The advanced search at Companies House takes a part of a name together with a part of an address.
+
+</details>
+<details>
+<summary>I have a company. Am I done?</summary>
+
+Compare the day it was founded with the month in which the ship got her name.
+
+</details>
+<details>
+<summary>Most of the charges don't mention a ship</summary>
+
+That's so, and it means something. Open each one, and note which do. Then read what the form asks for in that field.
+
+</details>
+</div>
+
+<div class="halt"><b>Stop here and write your page</b><p>Our own solution comes next, with the places where we went wrong. It's worth more to you once you have something to compare it with.</p></div>
+
+## The names and the lists
+
+VesselFinder gave us the names within a minute. HS Tosca became Carlton in December 2018, under the flag of the Marshall Islands. In July 2022 she was Carl, of Liberia. Gabon followed in March 2024 and Barbados in September. From April 2025 she was Grinch, and her flag was that of the Comoros. A [press photo](https://www.meretmarine.com/fr/marine-marchande/le-petrolier-grinch-arrive-en-rade-de-fos-apres-son-interception-par-la-marine-nationale) has their capital, Moroni, on the stern.
+
+The lists are less tidy.
+
+<Table head={['List', 'Since', 'Name on it', 'Flag on it']} rows={[
+  ['United States', '10 January 2025', 'Carl', 'Barbados'],
+  ['European Union', '25 February 2025', 'Carl', ''],
+  ['United Kingdom', '21 July 2025', 'Grinch', 'Comoros'],
+  ['Ukrainian portal', 'updated 5 June 2026', 'Transformer', 'Russia'],
+]} />
+
+We searched the American file for Grinch and the British one for Carl, and found nothing in either. Neither entry mentions an earlier name. The number is in both.
+
+## Restaurants, golf and the right company
+
+Then we typed Tosca into Companies House and got Italian restaurants. Carlton brought golf, vets and care homes.
+
+ShipsIO helped. Beside the name Carlton it has an owner, Union Maritime Ltd, which is a London group. Its file holds 138 charges. We had a script read the descriptions, and none of them names the Carlton.
+
+So we guessed. If the group shortens itself to UML and gives each ship a company, there might be a UML Carlton. There was: UML Carlton Limited, number 12010458, with six charges.
+
+<Shot name="second" from="hull" alt="A page of Companies House for charge 1201 0458 0006: created 19 June 2020, delivered 23 June 2020, satisfied on 1 July 2022. Person entitled: Eurobank S.A. Description: tanker vessel Carlton with IMO number 9288851, registered in the ownership of UML Carlton Limited.">The last charge of UML Carlton Limited. We marked the holder and the owner.</Shot>
+
+One sentence has the name, the number and the owner. The holder is Eurobank, a Greek bank. The charge was created on 19 June 2020 and reported as satisfied on 1 July 2022. We were rather pleased with ourselves.
+
+## Somebody else's route
+
+UML Carlton was founded on 22 May 2019. The ship had been called Carlton since December 2018. For the five months in between she must have belonged to somebody else.
+
+We didn't find out who. We gave up and looked. The question comes from a contest, the Maltego Community CTF of February 2026, and SE4L, who came second, have [published how they solved it](https://se4l.dev/articles/maltego-community-ctf-2026). The organisers' answer was UML Dorset Ltd and Northern Shipping Fund III LP. We had neither.
+
+<Shot name="first" from="hull" alt="A page of Companies House for charge 0992 5326 0004: created 21 December 2018, delivered 8 January 2019, satisfied on 2 March 2019. Person entitled: Northern Shipping Fund III LLP. Description: ship subject to a charge, M.T. Carlton, registered under the Marshall Islands flag with official number 8244.">Charge 4 of UML Dorset Limited, number 09925326. We marked the holder and the ship.</Shot>
+
+There is no IMO number here, but the official number, 8244, is the same as in Eurobank's charge. So it's the same ship.
+
+Afterwards we tried to get there without help. The advanced search finds 94 companies with UML in the name and Wembley, where the group has its office, in the address. Of these, 23 existed in December 2018. A script opened their charges. Exactly one of the 23 has a charge that names the Carlton, and it's UML Dorset.
+
+So the contest's answer is right for December 2018. By 2 March 2019 Northern's charges were satisfied, and by June 2020 the ship had another British owner and another holder. If you found Eurobank and nobody else, you have the later half of the story, as we did.
+
+## The third holder
+
+Between Northern and Eurobank comes Tara Shipping LLC. UML Dorset gave it three charges on 12 February 2019, and UML Carlton gave it three more on 7 November 2019. None of the six names a ship.
+
+The guidance for the form says that a charged ship goes into the description. So perhaps the ship wasn't charged, because she wasn't the company's to charge. Tara may have owned her and let the British companies run her. That's a guess, and VesselFinder speaks against it, with a change of owner in December 2018, one in June 2020 and none in between.
+
+We found nothing on who is behind Tara.
+
+<Years>Names and flags by month from VesselFinder, charges from Companies House, from the day of creation to the day they were reported as satisfied. The flag of the Comoros is the one the French navy doubted.</Years>
+
+Now put two dates beside each other. Eurobank's charges were reported as satisfied on 1 July 2022, and in that month the ship became Carl. The first of the sanctions lists came two and a half years later. Nothing we read says that the British companies or the holders of the charges did anything wrong, and a page that puts them next to the word "sanctions" should say that as well.
+
+## What became of her
+
+The French releases say that she reached the Gulf of Fos on 24 January and was free to go after 16 February. A satellite passes there every few days.
+
+<Views from="hull" columns={3} items={[
+  { name: 'fos-1', title: '26 January 2026', text: `A red deck, about ${d.fos['fos-1'].length} metres long, and a small white ship close by.`, alt: 'Green sea from above with a long red ship at the bottom and a small white one to the right of it.' },
+  { name: 'fos-2', title: '17 February 2026', text: `About ${d.fos['fos-2'].length} metres, and alone.`, alt: 'The same piece of sea. The red ship lies a little further north and points another way.' },
+  { name: 'fos-3', title: '20 February 2026', text: 'Nobody there.', alt: 'The same piece of sea with small white waves and no ship.' },
+]} bar="300 m" share={20}>Sentinel-2, each square 1,500 metres wide. Contains modified Copernicus Sentinel data 2026.</Views>
+
+The Grinch is 250 metres long, and in the photo of 2018 the pipes on her deck are red. The dates fit as well. You can't read a name from space, and another tanker of about that size lay a kilometre away on the first day. So this is likely, and no more.
+
+On 16 February a court in Marseille convicted the company that owned her, which the release doesn't name, for failing to prove the ship's nationality. It had pleaded guilty, and it paid. The release gives no sum. The foreign minister spoke of several million euros.
+
+The company promised to find a new flag. Since May 2026 VesselFinder and the Ukrainian portal have had her as Transformer, of Russia. The number is still 9288851.
+
+## The page we would hand in
+
+> **Question.** Which British company owned the ship with the number IMO 9288851, and who held her as security?
+>
+> **Established.** UML Carlton Limited (12010458) is named as owner in a charge of 19 June 2020 to Eurobank S.A., satisfied on 1 July 2022. UML Dorset Limited (09925326) charged the same ship, official number 8244, to Northern Shipping Fund III on 21 December 2018, satisfied on 2 March 2019. The US, the EU and the UK listed her in 2025, as Carl and as Grinch.
+>
+> **Likely.** UML Dorset owned her when it gave that charge: the page names the ship and not the owner. Both holders had lent money. One is a bank and the other a fund that finances ships, and the contest's organisers call it the lender.
+>
+> **Unknown.** Who owned her from March 2019 to June 2020, and what Tara Shipping LLC secured with its six charges. How much was lent. Who owns her today.
+>
+> **What would change our mind.** The scans behind the charges, or an extract from the ship register of the Marshall Islands.
+
+The fund told the American SEC that it is a limited partnership, Northern Shipping Fund III LP. Companies House spells it three ways in four charges, twice as an LLP. Copy such names as they stand and say which one you think is right.
+
+## Mark your page
+
+This scale is ours, there is no official one. It has 100 points.
+
+<Table head={['Points', 'For what']} rows={[
+  ['15', 'Four names since 2018 after HS Tosca, each with a month and a source'],
+  ['20', 'A British company with its number, tied to this ship by the IMO or official number'],
+  ['20', 'The second British company, or the gap with its dates'],
+  ['15', 'Holders of the charges, with the day of creation and the day of satisfaction'],
+  ['10', '"Held a charge" kept apart from "lent the money"'],
+  ['10', 'The lists with their names and days, and no hint against companies that had left by then'],
+  ['10', 'Tara, or the charges without a ship, under unknown'],
+]} />
+
+Take off 20 if you name a private person.
+
+## A second assignment, twenty minutes
+
+<Shot name="tallinn" from="hull" alt="The dark blue stern of a cruise ship in a harbour, with the name Spirit of Discovery and the home port London.">Tallinn, 27 May 2023. Photo: Pjotr Mahhonin, CC BY-SA 4.0, cut.</Shot>
+
+Her number isn't to be seen here. Find it, and the company that owns her. Then open the first charge over her, and say whether its holder is the one who lent the money.
+
+<div class="hints">
+<details>
+<summary>The answer, for when you have yours</summary>
+
+She is IMO 9802683, and she belongs to Saga Cruises V Limited, number 09839927. It has nine charges, all outstanding.
+
+<Shot name="cruise" from="hull" alt="A page of Companies House for charge 0983 9927 0001: created 24 June 2019, outstanding. Person entitled: HSBC Corporate Trustee Company (UK) Limited. Description: all 64 of 64 shares in the motor vessel Spirit of Discovery, IMO number 9802683.">The first charge of Saga Cruises V Limited. We marked the holder and the shares.</Shot>
+
+The holder is a trustee. It keeps the security on behalf of others, and the page doesn't say who they are. Saga's annual report has the loan, £245 million over twelve years, secured on the ship and backed by an export credit guarantee. We didn't find the lenders' names in it. So "HSBC lent the money" would be wrong, or at least unproven.
+
+Of the later charges three went to HSBC UK Bank in January 2024 and three to an insurer, Liberty Mutual, in October 2025.
+
+</details>
+</div>

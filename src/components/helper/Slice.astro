@@ -1,0 +1,40 @@
+---
+/** A slice of six metres through the laser scans of one place, drawn to scale: every dot is a measured point. One year as a wide picture, several as small ones beside each other. The points come from python/helper.py. */
+import d from '../../generated/helper.json';
+interface Props { years: number[]; title: string; sub: string }
+const { years, title, sub } = Astro.props;
+const one = years.length === 1, half = one ? 20 : 14, low = 153, high = one ? 172 : 181;
+const shown = years.map((year) => d.scans.find((s) => s.year === year)!);
+const path = (s: (typeof shown)[number]) => s.slice.filter(([a]) => Math.abs(a) <= half).map(([a, z]) => `M${(a + half).toFixed(1)} ${(high - z).toFixed(1)}h0`).join('');
+const up = (z: number) => `top:${(100 * (high - z)) / (high - low)}%`;
+---
+<figure>
+  <div class="frame">
+    <p class="fig-title">{title}</p>
+    <p class="fig-sub">{sub}</p>
+    <div class:list={['cuts', one && 'single']}>{shown.map((s) => <div>
+      <div class="cutplane" style={`aspect-ratio:${2 * half}/${high - low}`} role="img" aria-label={s.inside ? `${s.year}: the points form a round dome that reaches ${s.top} metres, with lower ground beside it.` : `${s.year}: flat ground on the left and on the right, and a gap without any points in the middle.`}>
+        {[160, 170, 180].filter((z) => z < high).map((z, i, all) => <span style={up(z)}>{z}{i === all.length - 1 && ' m'}</span>)}
+        <svg viewBox={`0 0 ${2 * half} ${high - low}`} preserveAspectRatio="none" aria-hidden="true"><path d={path(s)} vector-effect="non-scaling-stroke" /></svg>
+        {one && <i style={`width:${500 / half}%`}>10 m</i>}
+        {one && <em>nothing measured here</em>}
+      </div>
+      {!one && <p><b>{s.year}</b> {s.inside ? `highest point ${s.top}` : 'no points on the dome'}</p>}
+    </div>)}</div>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<style>
+  .cuts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 16px; margin-top: 18px; }
+  .cuts.single { display: block; }
+  .cutplane { position: relative; border-bottom: 1px solid var(--line); overflow: hidden; }
+  .cutplane svg { position: absolute; inset: 0; width: 100%; height: 100% !important; }
+  .cutplane path { fill: none; stroke: var(--violet); stroke-width: 4px; stroke-linecap: round; }
+  .single path { stroke-width: 6px; }
+  .cutplane span { position: absolute; left: 0; right: 0; border-top: 1px solid var(--line); font: 500 12px/16px Manrope, sans-serif; color: var(--muted); }
+  .cutplane i { position: absolute; right: 0; top: 34%; border-bottom: 2px solid var(--ink); font: 600 12px/18px Manrope, sans-serif; text-align: center; color: var(--ink); }
+  .cutplane em { position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%); width: 36%; font: 500 14px/1.3 Manrope, sans-serif; text-align: center; color: var(--muted); }
+  .cuts p { margin: 8px 0 0; font: 500 14px/1.4 Manrope, sans-serif; color: var(--text); }
+  .cuts p b { display: block; color: var(--ink); }
+  @media (max-width: 600px) { .cuts { grid-template-columns: repeat(2, 1fr); } .cutplane path { stroke-width: 3px; } .single path { stroke-width: 4px; } }
+</style>

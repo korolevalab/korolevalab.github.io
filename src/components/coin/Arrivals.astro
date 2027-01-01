@@ -1,0 +1,63 @@
+---
+/** What reached the address on the afternoon of 15 July 2020, block by block: how many payments and how much. Blocks less than 100 seconds apart are one bar. Times in New York. The counts come from python/coin.py, the times of the tweets from the report of the New York Department of Financial Services. */
+import d from '../../generated/coin.json';
+const from = Date.UTC(2020, 6, 15, 18), to = Date.UTC(2020, 6, 16, 0); // 2 to 8 pm in New York
+const at = (t: number) => (100 * (t - from)) / (to - from);
+const clock = (h: number, m: number) => at(Date.UTC(2020, 6, 15, h + 4, m));
+const bars: { t: number; payments: number; btc: number }[] = [];
+for (const [, time, payments, btc] of d.blocks as [number, string, number, number, number][]) {
+  const t = Date.parse(time), last = bars.at(-1);
+  if (t >= to || !payments) continue;
+  if (last && t - last.t < 1e5) { last.payments += payments; last.btc += btc; } else bars.push({ t, payments, btc });
+}
+const most = Math.max(...bars.map((b) => b.payments)), richest = Math.max(...bars.map((b) => b.btc));
+const hour = (t: number) => new Date(t).toLocaleTimeString('en-GB', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit', hour12: true });
+const marks = [{ x: clock(15, 18), text: 'Binance' }, { x: clock(15, 26), w: clock(16, 12) - clock(15, 26), text: 'Ten more from the trade' }, { x: clock(16, 17), w: clock(18, 5) - clock(16, 17), text: 'Musk, Gates, Apple and others' }];
+const panels = [
+  { title: 'Payments', high: most, get: (b: typeof bars[0]) => b.payments, show: (v: number) => String(v), tag: 30 },
+  { title: 'Bitcoin', high: richest, get: (b: typeof bars[0]) => b.btc, show: (v: number) => v.toFixed(1), tag: 1 },
+];
+---
+<figure>
+  <div class="frame">
+    <p class="fig-title">What came in on the afternoon of 15 July 2020</p>
+    <p class="fig-sub">By block, New York time. Above: whose accounts were tweeting.</p>
+    <div class="tweets" aria-hidden="true">{marks.map((m) => <span style={`left:${m.x}%;${m.w ? `width:${m.w}%` : ''}`} class:list={[!m.w && 'dot']}><i></i><em>{m.text}</em></span>)}</div>
+    {panels.map((p) => <div class="heap" role="img" aria-label={`${p.title}: ${bars.filter((b) => p.get(b) >= p.tag).map((b) => `${hour(b.t)} ${p.show(p.get(b))}`).join(', ')}.`}>
+      <b>{p.title}</b>
+      {marks.map((m) => <u style={`left:${m.x}%;width:${m.w ?? .25}%`}></u>)}
+      {bars.map((b) => <i style={`left:${at(b.t)}%;height:${(100 * p.get(b)) / p.high}%`} title={`${hour(b.t)}: ${b.payments} payments, ${b.btc.toFixed(4)} bitcoin`}>{p.get(b) >= p.tag && <span>{p.show(p.get(b))}</span>}</i>)}
+    </div>)}
+    <div class="ticks" aria-hidden="true">{[2, 3, 4, 5, 6, 7, 8].map((h) => <span style={`left:${clock(h + 12, 0)}%`}>{h}<small> pm</small></span>)}</div>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<style>
+  .tweets { position: relative; height: 76px; font: 600 13.5px/1.25 Manrope, sans-serif; color: var(--ink); }
+  .tweets span { position: absolute; bottom: 0; }
+  .tweets i { display: block; height: 6px; border-radius: 3px; background: #b08be6; }
+  .tweets em { position: absolute; left: 0; bottom: 12px; font-style: normal; white-space: nowrap; }
+  .tweets .dot { width: 6px; margin-left: -3px; }
+  .tweets .dot em { left: auto; right: 0; }
+  .tweets span:nth-child(2) em { bottom: 34px; }
+  .tweets span:nth-child(2)::before { content: ''; position: absolute; left: 50%; bottom: 8px; height: 24px; border-left: 1px solid #b08be6; }
+  .heap { position: relative; height: 150px; margin-top: 2px; padding-top: 26px; border-bottom: 1px solid #c9c4d2; box-sizing: content-box; }
+  .heap + .heap { margin-top: 14px; }
+  .heap b { position: absolute; left: 0; top: 30px; z-index: 1; font: 600 14px/1 Manrope, sans-serif; color: var(--muted); }
+  .heap u { position: absolute; top: 0; bottom: 0; background: #f5f1fb; }
+  .heap > i { position: absolute; bottom: 0; width: 6px; margin-left: -3px; max-height: calc(100% - 26px); border-radius: 2px 2px 0 0; background: var(--violet); }
+  .heap > i span { position: absolute; left: 50%; bottom: calc(100% + 5px); transform: translateX(-50%); font: 600 13px/1 Manrope, sans-serif; font-style: normal; color: var(--ink); }
+  .ticks { position: relative; height: 24px; margin-top: 8px; font: 500 13.5px/1.3 Manrope, sans-serif; color: var(--muted); }
+  .ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+  .ticks span:first-child { transform: none; }
+  .ticks span:last-child { transform: translateX(-100%); }
+  .ticks small { font-size: inherit; }
+  @media (max-width: 600px) {
+    .tweets { font-size: 11.5px; }
+    .heap { height: 120px; }
+    .heap > i { width: 4px; margin-left: -2px; }
+    .heap > i span { font-size: 11.5px; }
+    .ticks { font-size: 12.5px; }
+    .ticks small { display: none; }
+  }
+</style>

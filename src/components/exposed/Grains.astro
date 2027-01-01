@@ -1,0 +1,31 @@
+---
+/** One square for every name under census.gov in the certificate logs: on the official list, with a word for a trial, or neither; full if it has a valid certificate. Only counts are kept, in src/generated/exposed.json from python/exposed.py. */
+import d from '../../generated/exposed.json';
+interface Props { title: string; sub: string }
+const { title, sub } = Astro.props;
+const names = { o: 'On the official list of websites', t: 'With a word such as test, stage or dev', r: 'Everything else' } as const;
+type Kind = keyof typeof names;
+const kinds = d.kinds as [Kind, boolean, number][];
+const count = (k: Kind) => kinds.filter(([x]) => x === k).reduce((a, [, , n]) => a + n, 0);
+const say = (Object.keys(names) as Kind[]).map((k) => `${names[k]}: ${count(k)}, ${kinds.find(([x, a]) => x === k && a)![2]} of them with a valid certificate of their own`).join('. ');
+---
+<figure>
+  <div class="frame">
+    <p class="fig-title">{title}</p>
+    <p class="fig-sub">{sub}</p>
+    <div class="grainbox" role="img" aria-label={say}>{kinds.flatMap(([k, alive, n]) => Array.from({ length: n }, () => <i class:list={[`g-${k}`, !alive && 'g-old']} title={`${names[k]}, ${alive ? 'valid certificate' : 'no valid certificate of its own'}`}></i>))}</div>
+    <p class="grainkey">{(Object.keys(names) as Kind[]).map((k) => <span><i class={`g-${k}`}></i>{names[k]}, {count(k)}</span>)}<span><i class="g-r g-old"></i>Empty: no valid certificate of its own</span></p>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<style>
+  .grainbox { display: grid; grid-template-columns: repeat(33, minmax(0, 1fr)); gap: 5px; margin-top: 20px; }
+  .grainbox i, .grainkey i { display: block; aspect-ratio: 1; border-radius: 3px; box-sizing: border-box; border: 2px solid var(--c); background: var(--c); }
+  .g-o { --c: var(--violet); }
+  .g-t { --c: #c98a1f; }
+  .g-r { --c: #8f889b; }
+  .grainbox .g-old, .grainkey .g-old { background: none; border-width: 1.5px; }
+  .grainkey { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 20px 0 4px; font: 500 14.5px/1.4 Manrope, sans-serif; color: var(--text); }
+  .grainkey i { display: inline-block; width: 13px; height: 13px; margin-right: 8px; vertical-align: -1.5px; }
+  @media (max-width: 600px) { .grainbox { grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 4px; } .grainkey { font-size: 13.5px; } .grainbox .g-old { border-width: 1px; } }
+</style>

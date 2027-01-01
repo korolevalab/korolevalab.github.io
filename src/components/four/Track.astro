@@ -1,0 +1,25 @@
+---
+/** The way of a satellite over western Texas, second by second, and the base nearest to it. Picture and positions come from python/four.py. */
+import { Picture } from 'astro:assets';
+import texas from '../../assets/four/texas.webp';
+import d from '../../generated/four.json';
+const o = d.orbit;
+const spot = ([x, y]: number[]) => `left:${x}%;top:${y}%`;
+const seconds = o.way.map((p, i) => ({ p, s: i + 4 })).filter(({ p }) => p[1] > 1 && p[1] < 99 && p[0] > 0);
+---
+<figure class="houses">
+  <div>
+    <Picture src={texas} alt="Dry land from above, with a town, a dark lake and a chessboard of fields to the right. A line with a dot for every second runs from the top to the bottom, and a thin line goes from one dot to a place beside the town." formats={['avif']} fallbackFormat="webp" widths={[480, 760, 1140, 1640]} sizes="(max-width: 1000px) calc(100vw - 40px), 760px" quality={74} loading="lazy" />
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path class="road" d={`M${o.ends[0].join(' ')} L${o.ends[1].join(' ')}`} vector-effect="non-scaling-stroke" />
+      <path d={`M${o.at.join(' ')} L${o.base.join(' ')}`} vector-effect="non-scaling-stroke" />
+    </svg>
+    {seconds.map(({ p, s }) => <span class:list={['dot', s !== 7 && 'first']} style={spot(p)}></span>)}
+    <span class="dot" style={spot(o.base)}></span>
+    <em style={`left:${o.at[0] - 1.5}%;top:${o.at[1]}%;transform:translate(-100%,-50%)`}>05:01:07</em>
+    <em style={`left:${o.base[0] + 1.6}%;top:${o.base[1] - 1.6}%`}>Goodfellow</em>
+    <em style={`left:${(o.at[0] + o.base[0]) / 2}%;top:${(o.at[1] + o.base[1]) / 2 + 3}%;transform:translateX(-50%)`}>{Math.round(o.far)} km</em>
+    <span class="scale" style={`width:${o.bar}%`}>10 km</span>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>

@@ -1,0 +1,259 @@
+---
+title: "How to find accounts by username, and what their numbers tell you"
+search: "How to find accounts by username"
+summary: "An admirer of the US President, thirteen accounts called nasa, and the clock in a post's number. An OSINT exercise on what ties two accounts together."
+topic: "OSINT"
+date: "2027-01-01"
+sources:
+  - "The Tennessee accounts. US Department of Justice, Special Counsel, <i>Report On The Investigation Into Russian Interference In The 2016 Presidential Election</i>, <a href=\"https://www.justice.gov/storage/report_volume1.pdf\">volume I</a>, March 2019, pages 22 and 34, public domain, and the <a href=\"https://www.justice.gov/archives/sco/file/1035477/dl\">indictment of the Internet Research Agency</a>, 16 February 2018, page 15. <a href=\"https://www.buzzfeednews.com/article/kevincollier/twitter-was-warned-repeatedly-about-this-fake-account-run\">BuzzFeed News</a>, 18 October 2017. <a href=\"https://thinkprogress.org/trump-retweet-a-fake-twitter-account-149f3f9c1360/\">ThinkProgress</a> and <a href=\"https://dfrlab.org/2017/10/20/from-troll-farm-to-trump/\">DFRLab</a>, October 2017. <a href=\"https://www.nbcnews.com/tech/social-media/trump-other-politicians-celebs-shared-boosted-russian-troll-tweets-n817036\">NBC News</a>"
+  - "Their posts, with the numbers: <a href=\"https://github.com/fivethirtyeight/russian-troll-tweets\">FiveThirtyEight</a>, from data collected by Darren Linvill and Patrick Warren of Clemson University"
+  - "The President's posts with their times: The American Presidency Project, UC Santa Barbara, <a href=\"https://www.presidency.ucsb.edu/documents/tweets-september-20-2017\">20 September 2017</a> and <a href=\"https://www.presidency.ucsb.edu/documents/tweets-august-30-2019\">30 August 2019</a>"
+  - "How the numbers are made: <a href=\"https://github.com/twitter-archive/snowflake/tree/scala_28\">Twitter</a> (2010), <a href=\"https://docs.x.com/resources/fundamentals/x-ids\">X</a>, <a href=\"https://docs.discord.com/developers/reference#snowflakes\">Discord</a>, <a href=\"https://github.com/mastodon/mastodon/blob/main/lib/mastodon/snowflake.rb\">Mastodon</a>, and Bluesky on <a href=\"https://atproto.com/specs/tid\">its keys</a> on <a href=\"https://atproto.com/specs/record-key\">how far to trust them</a> and on <a href=\"https://atproto.com/specs/handle\">web addresses as names</a>. For TikTok we found no official word, only our own comparison."
+  - "The days on which accounts were opened: <a href=\"https://www.wikidata.org/\">Wikidata</a>, CC0, at the turn of the year 2026 to 2027"
+  - "The search programs: <a href=\"https://github.com/WebBreacher/WhatsMyName\">WhatsMyName</a>, the last list, of 9 November 2026, CC BY-SA 4.0, and <a href=\"https://github.com/sherlock-project/sherlock\">Sherlock</a>, the list of 26 December 2026. <a href=\"https://www.nasa.gov/social-media/\">NASA</a> on its own accounts"
+  - "The engineer: <a href=\"https://github.com/diver-osint-ctf/writeups/tree/main/swimmer2026/tgt_debeyohiru/debeyohiru_01_social\">debeyohiru_01_social</a>, a task of the SWIMMER OSINT CTF 2026 with its solution, and the <a href=\"https://github.com/diver-osint-ctf/writeups\">rules of the organisers</a> for making tasks, in Japanese. The <a href=\"https://web.plc.directory/spec/v0.1/did-plc\">register of names</a> behind Bluesky"
+  - "The photo of the launch pad: US National Geospatial-Intelligence Agency, public domain, <a href=\"https://commons.wikimedia.org/wiki/File:2019-08-29_Safir_launch_failure.jpg\">Wikimedia Commons</a>"
+---
+
+import Dots from '../../components/handle/Dots.astro';
+import Parts from '../../components/handle/Parts.astro';
+import Register from '../../components/handle/Register.astro';
+import Shot from '../../components/place/Shot.astro';
+import Table from '../../components/Table.astro';
+import d from '../../generated/handle.json';
+
+{/* The times, the counts and the pictures come from python/handle.py. */}
+
+export const n = (v) => v.toLocaleString('en-GB');
+export const t = d.tools;
+export const row = (k) => t.rows.map((r) => String(r[k]));
+
+In September 2017 an account called @10_gop wrote to the President of the United States: "We love you, Mr. President!" He answered, "So nice, thank you!"
+
+GOP is what Americans call the Republican Party, and TEN stood for Tennessee. It looked like an admirer from there. Eighteen months later the Special Counsel's report said who it was.
+
+<Shot name="report" from="handle" first alt="A paragraph of a printed report. On September 19, 2017, President Trump's personal account responded to a tweet from the IRA-controlled account @10_gop, the backup account of @TEN_GOP, which had already been deactivated by Twitter. The tweet read: We love you, Mr. President!">From page 34 of the report on Russian interference in the 2016 election, volume I. Public domain, cut. IRA is the Internet Research Agency, a company in St Petersburg whose staff posed as Americans.</Shot>
+
+The first account, @TEN_GOP, had called itself the unofficial Twitter of Tennessee Republicans, and more than 100,000 people followed it. The real party had 13,400 followers. It took the party three complaints and eleven months to get the other one closed.
+
+Nobody quite agrees on the day of the answer. The report says 19 September, and in a footnote 7:33 in the evening. The researchers of [DFRLab](https://dfrlab.org/2017/10/20/from-troll-farm-to-trump/) say 20 September. You can settle it without asking anybody, because the answer has a number, 910331061409902592, and there is a clock in it.
+
+## The clock in a post's number
+
+Twitter has to give out a great many numbers from many machines at once, and no two may be the same. So since November 2010 each one has been put together from the time, the machine and a counter. They called it Snowflake. X still does it, and others have copied it.
+
+Accounts get such numbers too. This is the one of @10_gop, from a [list of the agency's posts](https://github.com/fivethirtyeight/russian-troll-tweets) that FiveThirtyEight published.
+
+<Parts>Our drawing. The machine and the counter are of no use to us.</Parts>
+
+The time comes to 7 September 2017, 19:25:23, in Greenwich. The first post came twenty-seven minutes later: "We're baaaaack. What did we miss?" @TEN_GOP had written its last one on 24 August. So the admirer was twelve days old when the President thanked it.
+
+You can work this out in any browser on a computer. Open an empty tab, press F12, choose Console, paste these lines and press Enter.
+
+```
+new Date(Number(
+  (905874659358453760n >> 22n)
+  + 1288834974657n))
+```
+
+The line in the middle cuts off the last 22 bits. The one after it adds the start, 4 November 2010, in thousandths of a second since 1970. Leave the small n after each number, or the browser will round it.
+
+Put the number of the President's answer in, and you get 20 September, 02:33:32 in Greenwich. The [American Presidency Project](https://www.presidency.ucsb.edu/documents/tweets-september-20-2017) has the same second. In Washington it was still the 19th, half past ten in the evening. So both days are right, and the report's 7:33 fits only a clock on the Pacific coast. (Its footnote also quotes the wrong message. What it prints is a Facebook post from the picture beside it.)
+
+Other networks cut their numbers in other places. We compared them wherever we could find a second source for the time.
+
+<Table head={['Network', 'What goes into the brackets, with your number for N', 'What we compared']} rows={[
+  ['X', '<code>(N &gt;&gt; 22n) + 1288834974657n</code>', `${n(d.posts.all)} posts of the Tennessee accounts. All of them in the right minute`],
+  ['Discord', '<code>(N &gt;&gt; 22n) + 1420070400000n</code>', 'Only the example in Discord’s own documentation. It fits'],
+  ['Mastodon', '<code>N &gt;&gt; 16n</code>', `${d.networks.mastodon.all} posts by Mastodon and the European Commission. Never more than 0.03 seconds off`],
+  ['TikTok', '<code>(N &gt;&gt; 32n) * 1000n</code>', 'Three videos by the White House. The number is 11 to 14 seconds earlier than the time on the page'],
+]} />
+
+For accounts on X we took those of organisations whose first day is known.
+
+<Dots>The days come from Wikidata. In {n(d.opened.same)} cases the number gives the same day, and in {d.opened.near} the day beside it. Of the other {d.opened.far}, one of them outside the picture, half have the first of a month as their day, which looks like a guess.</Dots>
+
+The oldest account in this picture is from February 2016. Before that X gave accounts short numbers that simply went up. There's no clock in them, but they have neighbours. @TEN_GOP was number 4224729994, and its first backup, @ELEVEN_GOP, was 4218156466. In the same data both lie between accounts that were opened on 17 and 19 November 2015. The backup was as old as the account that it was kept for.
+
+One thing the number doesn't know is when the photo in a post was taken.
+
+## How often a username search is wrong
+
+Programs like [Sherlock](https://github.com/sherlock-project/sherlock) take a name and ask hundreds of sites whether they have a page for it. What comes back is a status, 200 for "here you are" and 404 for "not found", and a page that the program may or may not read.
+
+Sherlock goes by the status alone at {t.sherlock_status} of its {t.sherlock} sites. A well-known list, [WhatsMyName](https://github.com/WebBreacher/WhatsMyName), also looks for a phrase on the page, because {t.one_status} of its {t.sites} sites send the same status whether the account exists or not. Its maintainer closed the project in November 2026 and warns that the list will now get worse.
+
+We drew 150 sites from that list. We had left out dating, adult sites, health, politics and money beforehand, and {t.skipped} of the 150 don't want programs or didn't say. Half of the others were asked for {t.made}, a name of random letters and digits. The other half were asked for nasa. Each site got one question.
+
+<Table head={['', 'The made-up name', 'nasa']} num={[1, 2]} rows={[
+  ['Sites asked', ...row(0)],
+  ['The status said yes', ...row(1)],
+  ['The status and the phrase said yes', ...row(2)],
+  ['No usable answer', ...row(4)],
+]} />
+
+By the status, seven sites have an account that can't exist. With the phrase there were none, but at twenty sites we learned nothing at all.
+
+The other column is worse. Thirteen accounts called nasa do exist, and on none of the thirteen pages did we find a word about the space agency. Short names are taken everywhere.
+
+If you want the agency's accounts, start with the agency.
+
+<Shot name="nasa" from="handle" alt="The beginning of a table headed NASA. Flickr: NASA HQ Photo. Giphy: @nasa. Pinterest: @nasa. Reddit: u/nasa. Snapchat: @nasa. Soundcloud: NASA. Spotify: nasaspotify.">The beginning of the list on [nasa.gov](https://www.nasa.gov/social-media/). Public domain. At Spotify even NASA isn't nasa.</Shot>
+
+## What ties two accounts together
+
+<Table head={['What you see', 'What it is worth', 'How it can fool you']} rows={[
+  ['Both accounts point to each other', 'Usually enough', 'One of them may have been stolen or sold'],
+  ['Only one points to the other', 'It is a claim', 'Anybody can write that'],
+  ['"I have just put this on the other site", and the times fit', 'A lot, if it happens more than once', 'Admirers and programs repost too'],
+  ['The same picture in both', 'A lot, if one account had it before everybody else or has more of it', 'Pictures get copied. The numbers of the posts tell you who was first'],
+  ['A web address as the name, on Bluesky', 'Enough. Only whoever runs the site can set it, and ec.europa.eu really is the European Commission', 'An address that looks like another one'],
+  ['The same name or the same portrait', 'Next to nothing', 'Thirteen times nasa'],
+]} />
+
+On 4 July 2017 Twitter blocked @TEN_GOP for a while, and @ELEVEN_GOP wrote that it was the backup. Anybody could have written that. The next day @TEN_GOP was back and asked its followers to follow @ELEVEN_GOP "in case anything happens to this account". Now both had said it.
+
+@10_gop came too late for this. By then the first account was gone for good and couldn't confirm anything. From outside we would have called the tie likely. The Special Counsel had other means.
+
+This is also where we stop. If somebody keeps two names apart, and neither account points to the other, write "unknown" and leave it at that.
+
+## What you have
+
+One username, `debeyohiru`.
+
+It belongs to a software engineer who is looking for a job and, as far as we can tell, doesn't exist. He comes from a task of SWIMMER OSINT CTF, a Japanese competition for beginners. The [organisers' rules](https://github.com/diver-osint-ctf/writeups) allow only invented people, or events that were widely in the news. His accounts are real. In January 2026 the question went to 872 teams, and 429 solved it.
+
+He is said to have used this name since January 2026, and another one before. Under the old name he still has an account at [note](https://note.com/), a Japanese site for essays.
+
+Everything is in Japanese, and the translation in your browser will do. You only look. Don't follow, like, write or sign in. If somebody else turns up under the same name, leave them alone.
+
+## Your assignment
+
+Write one page that a stranger can check.
+
+1. Before you search, write down what would convince you that two accounts belong to the same hand.
+2. Look for `debeyohiru` on at least ten sites, with a program or by hand. Sort the answers into his, not his, and no real answer.
+3. What was he called before? Give the address of the old account at note.
+4. When did he change the name? Give the second, if you can.
+5. Find at least two ties between the old name and the new one that don't rest on the name itself.
+6. Take one of his posts and work out from its address alone when he wrote it.
+
+Mark each claim as established, likely or unknown. Stop after ninety minutes, wherever you are. If you are stuck for twenty, open one hint.
+
+<div class="hints">
+<details><summary>First hint, on the site</summary><p>He is on Bluesky. You can read his posts there without an account.</p></details>
+<details><summary>Second hint, on the old name</summary><p>Read everything that he wrote in the second half of December 2025. Look at the pictures too, right up to their edges.</p></details>
+<details>
+<summary>Third hint, on the second</summary>
+
+On Bluesky a name is only a label. Behind it every account has a fixed number that begins with `did:plc:`, and a public register keeps every name that the account has had. [Ask for his number](https://public.api.bsky.app/xrpc/com.atproto.identity.resolveHandle?handle=debeyohiru.bsky.social), then open `https://plc.directory/`, followed by the number and `/log/audit`.
+
+</details>
+<details>
+<summary>Fourth hint, on the address of a post</summary>
+
+Bluesky writes the time with letters and digits. They are the thirteen signs at the end of the address. Put them in the place of KEY:
+
+```
+new Date(Number(([...'KEY'].reduce((n, c) => n * 32n
+  + BigInt('234567abcdefghijklmnopqrstuvwxyz'.indexOf(c)), 0n)
+  >> 10n) / 1000n))
+```
+
+</details>
+</div>
+
+<div class="halt"><b>Stop here and write your page</b><p>Below are the old name, the second and the ties.</p></div>
+
+## Three sites said yes
+
+We tried thirteen addresses by hand. Eight sites said no, among them GitHub. LinkedIn and connpass wouldn't talk to a program. Three said yes.
+
+Notion says yes to everybody. We asked it for {t.made}, and it was just as pleased.
+
+At note there is a debeyohiru, and the account is empty. The organisers write in their solution that there was none when they looked. Somebody has taken the name since. We don't know who it was, and by the name alone we would have handed in a stranger.
+
+The third was Bluesky, with 22 posts by an engineer who eats badly and spends the end of the year alone.
+
+## A new name for the new year
+
+On 31 December 2025 he wrote that it hadn't been much of a year, and that he might begin the next one under another name, perhaps only on Bluesky. The key in the address of this post is 3mbbljxdixs23, and that comes to 09:48:11 in Greenwich.
+
+<Register>The first two of three entries in the [register](https://plc.directory/did:plc:wgxr2fnwbyylu2bj3cx3lrfm/log/audit), shortened by us. The third keeps the name. The Z means Greenwich time.</Register>
+
+Half a minute after the post he was debeyohiru.
+
+There is a furaigo5 at note, with one essay, about pictures made by AI. So far that was only a name again. We went back to his posts and looked for ties.
+
+<Table head={['Greenwich time', 'Where', 'What happened']} rows={[
+  ['14 December, 14:59:14', 'note', 'furaigo5 publishes the essay'],
+  ['14 December, 15:02:34', 'Bluesky', 'He says that he has just put something on note'],
+  ['26 December, 15:23:38', 'Bluesky', 'He shows a screenshot of the essay. The address line of the browser says note.com/furaigo5'],
+  ['31 December, 09:48:43', 'The register', 'furaigo5 becomes debeyohiru'],
+]} />
+
+Three minutes and twenty seconds lie between the essay and the post.
+
+We have to admit that we had scrolled past the screenshot. We found the name in the register and looked at the pictures only afterwards. The [organisers' solution](https://github.com/diver-osint-ctf/writeups/tree/main/swimmer2026/tgt_debeyohiru/debeyohiru_01_social) goes by the picture and doesn't mention the register. Both end at furaigo5.
+
+A word on the two clocks. On Bluesky the key is made by the program of whoever is posting, and the [rules](https://atproto.com/specs/record-key) say that you shouldn't trust it. Here the server had the post two seconds later, so we do. The register uses its own clock.
+
+It also keeps old names for good, even after an account has been closed. If you ever want to get rid of a name on Bluesky, open a new account instead.
+
+## The page we would hand in
+
+> **debeyohiru was furaigo5**
+>
+> The Bluesky account debeyohiru.bsky.social was called furaigo5.bsky.social until 31 December 2025, 09:48:43 Greenwich time. In Japan that was 18:48:43. The old account at note is note.com/furaigo5.
+>
+> **Established.** The two names on Bluesky belong to one account, because the register has both under the same number. The account at note belongs to the same hand. The essay and the post about it are three minutes apart, and his screenshot shows its address.
+>
+> **Likely.** He changed the name only on Bluesky. He had announced it that way, and the account at note still has the old one.
+>
+> **Unknown.** Who opened the empty debeyohiru at note, and when.
+>
+> **What would change our mind.** A sign that the screenshot and the three minutes belong to somebody else's essay.
+
+## Mark your page
+
+This scale is ours, there is no official one. It has 100 points.
+
+<Table head={['Points', 'For what']} rows={[
+  ['5', 'You wrote down what would convince you before the first search'],
+  ['20', 'The old name and the address at note'],
+  ['15', 'You threw out the empty account at note and gave the reason'],
+  ['20', 'Two ties that don’t rest on the name'],
+  ['15', 'The second of the change. The right day gets five'],
+  ['15', 'The time of a post from its address, compared with the time on the page'],
+  ['10', 'Established, likely and unknown are kept apart'],
+]} />
+
+Then try your own oldest username. It's the one case in which you know the truth, and you'll see how often the program is wrong about you.
+
+## A second assignment, fifteen minutes
+
+Here are four numbers. When was each one given out? For each, find something else that confirms the day. One of them is damaged. Which one, and how can you tell?
+
+<Table head={['', 'Number', 'What it belongs to']} rows={[
+  ['A', '1167493371973255170', 'A post on X by Donald Trump, President at the time, with the photo below'],
+  ['B', '7540412027907362062', 'A video of the White House on TikTok'],
+  ['C', '112444733147411609', 'The account of the European Commission on its own Mastodon server'],
+  ['D', '906000000000000000', 'The account of @10_gop on X, from the first column of the list we used above'],
+]} />
+
+<Shot name="tweet" from="pad" alt="A round launch pad in a desert, seen from above and from one side. Part of it is burnt black. Labels point at damaged vehicles and a damaged tower.">The photo in post A. US National Geospatial-Intelligence Agency, public domain.</Shot>
+
+<div class="hints">
+<details>
+<summary>The answer, for when you have yours</summary>
+
+A is from 30 August 2019, 17:44:45 in Greenwich, and the [American Presidency Project](https://www.presidency.ucsb.edu/documents/tweets-august-30-2019) agrees to the second. When the photo was taken is [another question](/gotha/courses/how-to-find-when-a-photo-was-taken/).
+
+B is from 19 August 2025, 21:29:45. TikTok's own page says eleven seconds later, and the papers wrote about the new account that day.
+
+C is from 15 May 2024, 10:54:24. The profile says that the account was opened on 15 May 2024.
+
+D comes to 8 September 2017, 03:43:27. By then @10_gop had been posting for nearly eight hours, and no account can write before it exists. Somebody has rounded the number, probably a spreadsheet. The whole one is 905874659358453760, and you had it further up. If a long number ends in a row of zeros, look for another copy, and keep such numbers as text.
+
+</details>
+</div>

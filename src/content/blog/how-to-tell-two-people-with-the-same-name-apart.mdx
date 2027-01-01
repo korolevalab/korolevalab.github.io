@@ -1,0 +1,235 @@
+---
+title: "How to tell two people with the same name apart"
+search: "How to tell people with the same name apart"
+summary: "Five papers from the 1760s and 1770s carry the name James Cook. An OSINT exercise in finding out how many people are behind one name."
+topic: "OSINT"
+date: "2027-01-01"
+sources:
+  - "Supreme Court of the United States, <a href=\"https://www.supremecourt.gov/opinions/20pdf/20-297_4g25.pdf\">TransUnion LLC v. Ramirez</a>, 25 June 2021. Court of Appeals for the Ninth Circuit, <a href=\"https://cdn.ca9.uscourts.gov/datastore/opinions/2020/02/27/17-17244.pdf\">the same case</a>, 27 February 2020. Both are works of the US government and in the public domain."
+  - "Names: US Census Bureau, <a href=\"https://www.census.gov/topics/population/genealogy/data/2020_names.html\">first names and last names in the 2020 Census</a>, and the <a href=\"https://www.census.gov/library/stories/2021/04/2020-census-data-release.html\">population in 2020</a>. Births by year and life tables of the Social Security Administration, from the R package <a href=\"https://cran.r-project.org/package=babynames\">babynames</a>, CC0. Corrections for first names and surnames that go together: <a href=\"https://github.com/fivethirtyeight/data/tree/master/most-common-name\">FiveThirtyEight</a>, after Lee Hartman."
+  - "The voters: Goel and others, <a href=\"https://www.5harad.com/papers/1p1v.pdf\">One Person, One Vote</a>, American Political Science Review, 2020"
+  - "The charts, all in the public domain and cut by us, from Wikimedia Commons: <a href=\"https://commons.wikimedia.org/wiki/File:A_Draught_of_the_harbour_of_Hallifax_-_J._Cook_-_btv1b53089743f.jpg\">Hallifax</a> and <a href=\"https://commons.wikimedia.org/wiki/File:A_draught_of_Port_Royal_Harbour_in_South_Carolina,_with_the_marks_for_going_in..._-_James_Cook_;_Emml._Bowen_sculpt._-_btv1b53089953m.jpg\">Port Royal</a>, scans by the Bibliothèque nationale de France; <a href=\"https://commons.wikimedia.org/wiki/File:Nautical_Chart_Belle_Isle_Cook_1766_nla.obj-231254777.jpg\">Bellisle</a>, National Library of Australia; <a href=\"https://commons.wikimedia.org/wiki/File:A_map_of_the_province_of_South_Carolina_with_all_the_rivers,_creeks,_bays,_inletts,_islands,_inland_navigation,_soundings,_time_of_high_water_on_the_sea_coast,_roads,_marshes,_ferrys,_bridges,_swamps,_LOC_74692124.jpg\">South Carolina</a>, Library of Congress"
+  - "The pamphlet of 1769: <a href=\"https://www.gutenberg.org/ebooks/74378\">Remarks on a Passage from the River Balise</a>, Project Gutenberg. Matthew Restall, <a href=\"https://journals.gmu.edu/whc/article/view/4596\">Cook's Passage: An English Spy in the Yucatan</a>, World History Connected, 2013"
+  - "The three men: John Robson, <a href=\"https://www.captaincooksociety.com/cooks-life/people/too-many-cooks-the-three-james-cooks\">Too Many Cooks</a>, Captain Cook Society. He names Jeannette Black's article in The Map Collector, 1986, as further reading. Arthur Kitson, <a href=\"https://www.gutenberg.org/ebooks/10842\">The Life of Captain James Cook</a>, Project Gutenberg. Library of Congress Name Authority File: <a href=\"https://id.loc.gov/authorities/names/n2014076337.html\">active 1762-1775</a>, <a href=\"https://id.loc.gov/authorities/names/nr91026648.html\">Lieutenant</a>, <a href=\"https://id.loc.gov/authorities/names/n78091496.html\">1728-1779</a>. David Rumsey Map Collection on the <a href=\"https://www.davidrumsey.com/maps4112.html\">map of South Carolina</a>. Mississippi Department of Archives and History on the <a href=\"https://da.mdah.ms.gov/mapindex/index.php?view=52\">chart of West Florida</a>"
+  - "The two portraits, public domain, cut by us, Wikimedia Commons: <a href=\"https://commons.wikimedia.org/wiki/File:Sat%C5%8D_Tadashi.jpg\">from the magazine Taiyō</a>, 1899, and <a href=\"https://commons.wikimedia.org/wiki/File:Sato_Masashi.jpg\">from the handbook of the House of Representatives</a>, 1928. The lives: Japanese Wikipedia, <a href=\"https://ja.wikipedia.org/wiki/%E4%BD%90%E8%97%A4%E6%AD%A3\">佐藤正</a>"
+---
+
+import Shot from '../../components/place/Shot.astro';
+import Views from '../../components/signals/Views.astro';
+import Table from '../../components/Table.astro';
+import Left from '../../components/namesake/Left.astro';
+import large from '../../assets/namesake/carolina-large.webp';
+import d from '../../generated/namesake.json';
+
+{/* The numbers about names and the pictures come from python/namesake.py. */}
+
+export const c = d.cooks;
+export const few = ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+
+In February 2011 a man in California was buying a car. He had chosen the colour and agreed on the price, and then the dealer ran the credit check. After that the salesman wouldn't sell it to him. The customer, he said, was on a terrorist list. In the end his wife bought the car in her own name.
+
+He wasn't on it. The credit bureau, TransUnion, had a service that compared customers with the list of OFAC, an office of the US Treasury. That list holds terrorists, drug traffickers and others whom Americans mustn't do business with. This is how it was done.
+
+<Shot name="judgment" from="namesake" first alt="A paragraph of a judgment. If the consumer's first and last name matched those of an individual on the list, TransUnion would place an alert on the credit report. One sentence is marked: TransUnion did not compare any data other than first and last names. It goes on that the product generated many false positives, and that thousands of law-abiding Americans share a first and last name with somebody on the list.">From the judgment of the US Supreme Court in TransUnion v. Ramirez, 25 June 2021. Marked by us.</Shot>
+
+His credit report named the two men on the list whom he was supposed to match, with their dates of birth. Both were years older than he was. His own year of birth stood in the same report.
+
+There were 8,185 people in the case. An appeals court wrote that the company had produced thousands of false alarms and ["not a single known actual match"](https://cdn.ca9.uscourts.gov/datastore/opinions/2020/02/27/17-17244.pdf).
+
+Most searches for a person start as that program did, with a name. You will take the next step by hand, with five old papers and the name James Cook.
+
+## What each fact is good for
+
+Some facts bring two records together, and others keep them apart. Few are good at both.
+
+<Table head={['Fact', 'What it does', 'How it can fool you']} rows={[
+  ['Name', 'Finds the candidates', 'Other spellings, other alphabets, people who go by their second name'],
+  ['Date of birth', 'Leaves very few. Two different dates separate two people', 'Namesakes share one more often than you would think, and people mistype'],
+  ['Place', 'Leaves few in a village and many in a city', 'A father and a son of the same name'],
+  ['Job', 'Less than you would hope', 'You will see below'],
+  ['Photo', 'Shows that two pages mean the same face', 'Somebody may have put the wrong face to the name'],
+  ['A number', 'In a passport or a register it\'s given only once, so it joins', 'One wrong digit'],
+  ['A day and a place', 'Separate. Nobody is in two places at once', 'The day may be wrong'],
+]} />
+
+We call a link strong if it would hardly fit a second person. It is medium if a handful would fit, and weak if hundreds would. We join two records for one strong link, or for two medium ones that don't come from the same source. Weak ones tell us where to look next, however many there are. And one firm contradiction undoes the join.
+
+## How many people could this be
+
+You can put a number on a name. In April 2026 the US Census Bureau published the first names and the surnames of the 2020 census. Of 100,000 people {c.per_james} are called James and {c.per_cook} are called Cook. Multiply the two shares with a population of 331 million, and you expect about {(Math.round(c.all / 100) * 100).toLocaleString('en-GB')} people called James Cook.
+
+<Left>Our calculation from the census and from births and life tables of the Social Security Administration. {c.year} is the year with the most living James Cooks.</Left>
+
+"A man" removes almost nobody. The year of birth does most of the work. In a town of 100,000 people you would expect one James Cook.
+
+The last line is not zero. Over all ages, about one James Cook in {few[Math.round(c.one_in)]} has the same full date of birth as another. In the American election of 2012 about three million pairs of voting records [agreed in first name, last name and date of birth](https://www.5harad.com/papers/1p1v.pdf). The researchers estimate that 97 in 100 of them came from two different people.
+
+All this assumes that first names and surnames have nothing to do with each other, and they do. When FiveThirtyEight made the same calculation, it [corrected James Wilson](https://github.com/fivethirtyeight/data/tree/master/most-common-name) up by 41 percent and James Garcia down by 84. So say "about three thousand", and ask whether your answer would survive if it were five thousand.
+
+## Keep the files apart
+
+Open one sheet for each paper, and don't open any for a person yet. On it goes what this paper says and nothing you know from elsewhere. When you join two sheets, write the link on the join, so that somebody can undo it.
+
+Sometimes nothing decides. Then write that.
+
+> Two records carry this name. They agree on the town and the trade, which would fit about forty people. Nothing we found joins them and nothing separates them. We treat them as two.
+
+## What you have
+
+Five papers. The first four are cut to the part with the title.
+
+<Shot name="halifax" from="namesake" alt="An engraved title in a black frame: A Draught of the Harbour of Hallifax and the adjacent coast in Nova Scotia. Survey'd by order of Commodore Spry, by James Cook, when Master of his Majesty's Ship the Mars. Humbly dedicated to Henry Ellis, late Governor of Nova Scotia. Below the frame: Emanl Bowen sculpt. On the right: Published by the Author according to Act of Parliament, December 1766.">**1.** A chart of Halifax harbour in Nova Scotia.</Shot>
+
+<Shot name="bellisle" from="namesake" alt="An engraved title in an oval between two figures in fur: A Chart of the Straights of Bellisle with part of the coast of Newfoundland and Labradore, from actual surveys taken by order of Commodore Pallisser, Governor of Newfoundland, by James Cook, Surveyor, 1766. Below: Published by permission of the Lords Commissioners of the Admiralty by James Cook, and sold with a book of directions by Mount and Page on Tower Hill, London. Larken sculpt.">**2.** A chart of the strait between Newfoundland and Labrador.</Shot>
+
+<Shot name="royal" from="namesake" alt="An engraved title in a black frame: A Draught of Port Royal Harbour in South Carolina, with the marks for going in. Most humbly inscribed to the publick by their humble servant James Cook. Approved of by Mr Joiner, 20 years a pilot of that place. Emanl Bowen sculpt. On the left: Published by the Author according to Act of Parliament, December 1766.">**3.** A chart of Port Royal harbour.</Shot>
+
+<Shot name="carolina" from="namesake" alt="An engraved title among trees and rocks: A Map of the Province of South Carolina with all the rivers, creeks, bays, inlets, islands, inland navigation. Humbly inscribed to the Speaker and the members of the Commons House of Assembly of the Province by their most obedient and faithful servant, Jams Cook.">**4.** A map of South Carolina, published in July 1773. You will need <a href={large.src}>the whole sheet</a> too.</Shot>
+
+**5.** A [pamphlet](https://www.gutenberg.org/ebooks/74378), printed in London in 1769. The title page says: Remarks on a Passage from the River Balise, in the Bay of Honduras, to Merida, by Lieutenant Cook. It adds that Sir William Burnaby, an admiral in Jamaica, had ordered the journey, and that it took place in February and March 1765.
+
+The famous James Cook, the one who sailed round the world, is among them. To see where he was on a given day, use [his life by Arthur Kitson](https://www.gutenberg.org/ebooks/10842), which is free.
+
+## Your assignment
+
+Write one page that a stranger can check.
+
+1. Make five sheets. Note what each paper says about its James Cook: the name as it is printed, his rank, his ship, who gave the order, where and when.
+2. Which sheets can you join? Name the link and call it strong, medium or weak.
+3. Try to break your joins. Look for a day on which one man would have had to be in two places.
+4. How many men are there at least, and which sheets does each of them get?
+5. One sheet can't be joined to any other with these papers alone. Write the sentence about it that you would put in a report.
+6. Wikimedia Commons has a category called [James Cook (maps relating to)](https://commons.wikimedia.org/wiki/Category:James_Cook_(maps_relating_to)). It's meant for the famous one. Which files in it aren't his?
+
+Mark each statement as established, likely or unknown, and stop after two hours. If you are stuck for twenty minutes, open one hint.
+
+<div class="hints">
+<details><summary>First hint, on the joins</summary><p>Somebody has to pay for a chart and somebody has to engrave it. "Sculpt" after a name means that this man cut the plate. Compare the small print on all four.</p></details>
+<details><summary>Second hint, on the map of South Carolina</summary><p>Open the whole sheet and look into its corners. Read what is written on the islands.</p></details>
+<details><summary>Third hint, on the famous one</summary><p>In Kitson's book look up the spring of 1762 and March 1765.</p></details>
+<details><summary>Fourth hint, on the number</summary><p>Libraries had this problem long before you. Search the <a href="https://id.loc.gov/authorities/names.html">name file of the Library of Congress</a> for "Cook, James" and read the notes. Kitson also has a few paragraphs under the heading "The Mercury Cook".</p></details>
+</div>
+
+<div class="halt"><b>Stop here and write your page</b><p>Below are the joins, the number and the files.</p></div>
+
+## What the papers say by themselves
+
+In the upper right corner of the Carolina map there's a small chart of Port Royal harbour. Here is a piece of paper 3, and under it the same piece from that corner.
+
+<Shot name="families-1766" from="namesake" alt="Part of an engraved chart: Saint Helena Island with the words Thirty Families on this Island and one Church, Produce Indico. South of it a strip of land marked Quite Barren, and to the left the Hunting Islands.">Paper 3, published in December 1766.</Shot>
+
+<Shot name="families-1773" from="namesake" alt="The same islands in a coarser hand, with green edges. Again: Thirty Families on this Island and one Church, Produce Indico, and Quite Barren.">Paper 4, published in July 1773.</Shot>
+
+The small one has the same thirty families and one church, the same indigo, and the same strip of land that is "Quite Barren". A map maker might copy a stranger's chart. That the stranger should have his own name as well is hard to believe, so we call this link strong.
+
+Papers 1 and 3 were both published by their author in December 1766, and both were engraved by Emanuel Bowen. That's a medium link, and by our own rule one isn't enough, so we left it open. Paper 2 is from the same year, and everybody around it is different. Another commodore gave the order, the Admiralty gave its permission, Mount and Page sold it, and Larken engraved it.
+
+This makes four heaps: 3 with 4, and the other three alone.
+
+## Nobody is in two places
+
+Paper 2 belongs to the famous one, who surveyed Newfoundland for Commodore Palliser. We looked for days on which he couldn't have been the others. The columns use the answer from further down.
+
+<Table head={['When', 'The explorer', 'The man of papers 1, 3 and 4', 'The lieutenant']} rows={[
+  ['23 April 1762', 'In Halifax with his ship', 'Goes aboard the Mars at Plymouth, in England', 'In the Gosport, we don\'t know where'],
+  ['21 December 1762', 'Gets married at Barking, near London', 'In Halifax with the Mars, until April', 'We don\'t know'],
+  ['February and March 1765', 'In England. He sails for Newfoundland on 25 March', 'Has sailed to Jamaica in another ship, the Alarm', 'Between Belize and Mérida'],
+  ['August 1765', 'In Newfoundland', 'Before a court martial. He is dismissed in January', 'We don\'t know'],
+  ['July 1800', 'Dead for 21 years', 'Not heard of since 1776', 'In the Navy List for the last time'],
+]} />
+
+The first line settles paper 1. One James Cook went aboard the Mars at Plymouth while the other was in Halifax with his ship, surveying the harbour. So the explorer did chart Halifax, which makes it all the easier to give him paper 1. By December they had changed sides of the ocean.
+
+The explorer wasn't in Yucatan either. But look how well paper 5 seems to fit him. It was printed in 1769, and by then he really was a lieutenant. He had become one in May 1768, three years after the journey.
+
+Then the hard one. Could the lieutenant be the man from the Mars? They have the same name, the same navy and both had been sent to Jamaica. From the papers alone we couldn't tell, and "not settled" is the right answer to question 5. The Navy's own books decide it. The lieutenant's commission is from 1 April 1760, and two years later the other man is still a master, the officer who looks after a ship's navigation and its charts.
+
+So there were three. All three served in the Royal Navy, all three were masters at some point, all three drew charts, and all three were at Halifax in 1762, the man from the Mars a few weeks after the other two. Every weak link you could wish for is there.
+
+The Navy had noticed. On 26 May 1768, when the explorer was given the Endeavour, a clerk wrote him down as "Mr. James Cook (2nd)". The first one, Kitson says, was the lieutenant.
+
+We didn't discover the three men. John Robson of the Captain Cook Society has [a page about them](https://www.captaincooksociety.com/cooks-life/people/too-many-cooks-the-three-james-cooks), and the dates in the table come from him, from Kitson and from the Library of Congress. What we tried was how far the papers go. With Kitson's book they take you to two men for certain.
+
+## Where we went wrong
+
+There is another chart from December 1766, of West Florida. At first we gave it to the lieutenant, since he had served in Jamaica and Florida isn't far. Then we read who had published and engraved it. It was the author himself, and Bowen, as with papers 1 and 3. A place and a year had been enough to convince us.
+
+After that we fell for a signature. The British Museum had a letter by the lieutenant among those of the explorer, and Kitson says how to tell them apart: the lieutenant signs Jas, the explorer usually Jams. That was of use until we looked at paper 4 again. It's signed Jams.
+
+## Who still mixes them up
+
+The Library of Congress keeps three files.
+
+<Table head={['The name in the file', 'What we call him', 'What the file adds']} rows={[
+  ['Cook, James, 1728-1779', 'The explorer', ''],
+  ['Cook, James, active 1762-1775', 'The man from the Mars', 'Do not confuse with the Captain, "who was an exact contemporary"'],
+  ['Cook, James, Lieutenant', 'The lieutenant', 'Known from his pamphlet'],
+]} />
+
+The file of the second man also gives us the link we were missing. It says that he was master of the Mars and later a provincial surveyor in South Carolina, so paper 1 goes with 3 and 4. If you don't know when somebody lived, do as the library does and write down the years in which he was active.
+
+On 31 December 2026 the category on Wikimedia Commons had {d.category.files} files, and {few[d.category.not_his]} of them weren't the explorer's. Three are charts of Port Royal, and five are the map of South Carolina or pieces of it. It's an easy mistake.
+
+## The page we would hand in
+
+> **Five papers by James Cook**
+>
+> **Established.** At least two men. Paper 2 is by the explorer. Papers 1 and 5 aren't, because he was in Halifax when the master of the Mars went aboard at Plymouth, and in England when the lieutenant was in Yucatan.
+>
+> **Likely.** Papers 3 and 4 are by one man, because one chart stands on both. Paper 1 is his too, and for that we rely on the Library of Congress. The lieutenant is a third man, and for him we rely on what others found in the Navy's books.
+>
+> **Unknown.** What became of the man from the Mars after 1776.
+>
+> **What would change our mind.** A second map maker called James Cook in South Carolina, or a list of the crew of the Mars without him in 1762.
+
+## Mark your page
+
+This scale is ours, there is no official one. It has 100 points.
+
+<Table head={['Points', 'For what']} rows={[
+  ['15', 'Five sheets, with nothing on them that the paper doesn\'t say'],
+  ['20', 'You joined 3 and 4 by the small chart in the corner'],
+  ['10', 'You joined 1 and 3 by the publisher, the month and the engraver, and didn\'t call it strong'],
+  ['20', 'A day that separates the explorer from paper 1, and another for paper 5. Ten points each'],
+  ['15', 'Three men, or two for certain and a third one left open'],
+  ['10', 'Your sentence about paper 5 says what agrees and what is missing'],
+  ['10', 'All eight files in the category. Five points for the map of South Carolina alone'],
+]} />
+
+If the files are still there when you read this, the category has a discussion page.
+
+## A second assignment, fifteen minutes
+
+Both of these men are called 佐藤正. The picture on the left was printed in a magazine in February 1899, and the one on the right in a handbook of the Japanese parliament in 1928.
+
+<Views from="namesake" columns={2} items={[
+  { name: 'sato-1899', title: '佐藤正', text: 'February 1899', alt: 'A man with cropped hair, a long full beard and a uniform jacket with braid and medals' },
+  { name: 'sato-1928', title: '佐藤正', text: '1928', alt: 'A man with a round face, a small moustache, a white collar and a dark suit' },
+]}>Photos: public domain, cut. The sources are at the end.</Views>
+
+Japanese names are written in characters, and many characters can be read aloud in more than one way. The Japanese Wikipedia has [a page for this name](https://ja.wikipedia.org/wiki/%E4%BD%90%E8%97%A4%E6%AD%A3). The translation in your browser will do.
+
+1. Are they one man or two?
+2. How does each of them read his name?
+3. An old book mentions "Major General 佐藤正, from Miyagi". Which of the two is it?
+
+<div class="hints">
+<details>
+<summary>The answer, for when you have yours</summary>
+
+They are two. The first was 49 in 1899, and the second was 43 or 44 in 1928. One man would have grown younger.
+
+And the general in the book is neither of them. The page lists thirteen men of that name, and two of them were major generals.
+
+<Table head={['', 'Reads his name', 'Born', 'What he was']} rows={[
+  ['1899', 'Satō Tadashi', '1849 in Hiroshima', 'Major general, then mayor of Hiroshima'],
+  ['1928', 'Satō Masashi', '1884 in Sendai, in Miyagi', 'Member of parliament'],
+  ['The book', 'Satō Tadashi', '1881 in Miyagi', 'Major general'],
+]} />
+
+Go down the columns. The reading fits two of them, Miyagi fits two, and so does the rank. Only the year of birth has three different answers. Rank and place together leave one man, and that's the third one.
+
+The characters alone don't tell you how a name is read. If you write it in our letters, say where you have the reading from.
+
+</details>
+</div>

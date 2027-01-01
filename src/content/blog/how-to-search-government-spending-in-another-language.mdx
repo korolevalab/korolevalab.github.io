@@ -1,0 +1,234 @@
+---
+title: "How to find a government payment in a language you do not read"
+search: "How to search government spending data"
+summary: "A mayor in Brazil, a food company and a card payment that 13 teams found. An OSINT exercise with open data in Portuguese, and with what the money was for."
+topic: "OSINT"
+date: "2027-01-01"
+sources:
+  - "The question. DIVER OSINT CTF 2025, the task <a href=\"https://github.com/diver-osint-ctf/writeups/tree/main/diver2025/company/expense\">expense</a> with its solution and the number of solves, in Japanese and English. The number of teams from <a href=\"https://ctftime.org/event/2751\">CTFtime</a>"
+  - "The payments. Portal da Transparência, Controladoria-Geral da União: <a href=\"https://portaldatransparencia.gov.br/download-de-dados/cpdc\">Cartão de Pagamento da Defesa Civil</a>, statements of January and February 2025, fetched on 31 December 2026"
+  - "The rules of the card. <a href=\"https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/solicitacao-de-recursos-1/ManualdoCPDCAtualizacaomaiode2021.pdf\">Manual Cartão de Pagamento Defesa Civil</a>, ministry of regional development and Banco do Brasil, 2021. We show a piece of page 14 as evidence"
+  - "The purchase. National register of public contracts, PNCP: the <a href=\"https://pncp.gov.br/api/consulta/v1/orgaos/05193073000160/compras/2024/30\">tender</a>, its <a href=\"https://pncp.gov.br/api/pncp/v1/orgaos/05193073000160/compras/2024/30/itens?pagina=1&amp;tamanhoPagina=100\">items</a> and the <a href=\"https://pncp.gov.br/api/pncp/v1/orgaos/05193073000160/contratos/2025/65\">contract</a>. We show two pieces of the signed contract as evidence. The full file has home addresses in it, so we don't link to it"
+  - "Notes of the ministry, in Portuguese: <a href=\"https://www.gov.br/mdr/pt-br/noticias/no-para-sao-miguel-do-guama-obtem-reconhecimento-de-situacao-de-emergencia-devido-a-estiagem\">24 December 2024</a>, <a href=\"https://www.gov.br/mdr/pt-br/noticias/midr-autoriza-repasse-de-r-7-5-milhoes-para-cidades-afetadas-por-desastres\">2 January 2025</a>, <a href=\"https://www.gov.br/mdr/pt-br/noticias/midr-repassa-r-40-7-milhoes-para-acoes-de-defesa-civil-em-cinco-estados-da-amazonia-legal\">20 September 2024</a> and <a href=\"https://www.gov.br/mdr/pt-br/noticias/midr-autoriza-o-repasse-de-r-36-milhoes-para-as-cinco-regioes-do-pais\">31 October 2024</a>. The note of June 2024 in two copies, at <a href=\"https://portalconvenios.com/situacao-de-emergencia-especialista-esclarece-criterios-da-mp-1-221-para-agilizar-contratacoes/\">Portal Convênios</a> and <a href=\"https://hermesdeluna.com.br/midr-reconhece-situacao-de-emergencia-em-5-cidades-da-pb/\">Hermes de Luna</a>"
+  - "Budget words: the <a href=\"https://www.congressonacional.leg.br/legislacao-e-publicacoes/glossario-orcamentario/-/orcamentario/termo/empenho\">glossary of the Brazilian Congress</a> and a <a href=\"https://www.gov.br/compras/pt-br/agente-publico/orientacoes-no-combate-a-covid-19/midias/suprimento-de-fundos.pdf\">government leaflet on suprimento de fundos</a>"
+  - "Rain: <a href=\"https://power.larc.nasa.gov/\">NASA POWER</a>. Exchange rate of 17 January 2025: Banco Central do Brasil. Inhabitants: IBGE, census of 2022. Brickworks: the <a href=\"https://saomigueldoguama.pa.gov.br/wp-content/uploads/2021/07/relatorio-diagnostico.pdf\">town's own report on its risks</a>"
+  - "Satellite picture: Sentinel-2, 18 July 2024. Contains modified Copernicus Sentinel data 2024, processed by us"
+  - "The pelican. Papers of the municipality of Mykonos in the Greek register <a href=\"https://diavgeia.gov.gr/\">Diavgeia</a>, 2023 and 2026, read on 31 December 2026"
+---
+
+import Chart from '../../components/cartao/Chart.astro';
+import Shot from '../../components/place/Shot.astro';
+import Table from '../../components/Table.astro';
+import d from '../../generated/cartao.json';
+
+{/* The payment, the contract, the rain, the pelican and the pictures come from python/cartao.py. */}
+
+export const n = (v) => v.toLocaleString('en-GB');
+export const money = (v) => v.toLocaleString('en-GB', { minimumFractionDigits: 2 });
+export const p = d.payment;
+export const c = d.contract;
+export const g = d.pelican;
+
+São Miguel do Guamá is a town of about 53,000 people in the north of Brazil. It lies on a bend of the river Guamá, 150 kilometres from the city of Belém, and it makes bricks.
+
+<Shot name="town" from="cartao" first bar="2 km" share={18.2} alt="A satellite picture. A town with red roofs and a grid of streets lies north of a brown river that winds through dark green forest. Around it are fields, clay pits and ponds.">São Miguel do Guamá on 18 July 2024. The patches of bare red earth on the west side are probably brickworks. Sentinel-2, contains modified Copernicus Sentinel data.</Shot>
+
+In June 2025 the teams at DIVER, a Japanese OSINT competition, were asked [how much its mayor had paid](https://github.com/diver-osint-ctf/writeups/tree/main/diver2025/company/expense) a food company by credit card that January. [CTFtime](https://ctftime.org/event/2751) lists 668 teams, and 13 found the sum. (The solution is on the same page as the question, so leave that page closed for now.)
+
+It wasn't hidden. The Brazilian government publishes it, in a table that anybody can download without an account. The table is in Portuguese, and neither the word for mayor nor the word for credit card is in it.
+
+You are going to find the payment. Then comes the harder half, which wasn't part of the competition. You will find out what it was for.
+
+## Find out what they call it
+
+A translator turns your question into good Portuguese. Officials write official Portuguese, and the search engine only finds what somebody wrote.
+
+Wikipedia is a quick way to the right word. Open the English article on the thing and switch the language. Mayor turns into Prefeito, and in Greek into Δήμαρχος. Do this for every noun in your question.
+
+The second way is an official page on the subject. Copy the words from its menu, its buttons and the heads of its columns, because the data uses the same ones. The Brazilian Congress even keeps [a glossary of budget terms](https://www.congressonacional.leg.br/legislacao-e-publicacoes/glossario-orcamentario/-/orcamentario/termo/empenho), some of them with their English names.
+
+Translated one by one, the words of an office often make no sense.
+
+<Table head={['In the accounts', 'Word by word', 'What it is']} rows={[
+  ['Portador', 'Bearer', 'The person whose name is on the card'],
+  ['Favorecido', 'Favoured one', 'Whoever was paid'],
+  ['Extrato', 'Extract', 'The monthly statement of the card'],
+  ['Empenho', 'Pledge', 'Money set aside for one purchase before it is spent'],
+  ['Suprimento de fundos', 'Supply of funds', 'An advance to an official, for things that can’t wait for a tender'],
+]} />
+
+A bearer who supplies funds to a favoured one sounds like the first day of a trial. It's a receipt.
+
+If a whole phrase comes out as nonsense, take it to pieces. Look up each word. Then put the whole phrase in quotation marks and search government sites only, in Brazil with `site:gov.br`. With luck there is a page of questions and answers, written for officials who didn't understand it either.
+
+## Know which paper you are holding
+
+One purchase leaves several papers behind, and each has its own sum.
+
+<Table head={['Paper', 'In Brazil', 'What its sum tells you']} rows={[
+  ['Tender', 'Licitação, pregão', 'What the office thought it might cost'],
+  ['Contract', 'Contrato', 'What was agreed'],
+  ['Commitment', 'Empenho', 'What was set aside'],
+  ['Payment', 'Pagamento', 'What left the account'],
+]} />
+
+So with every figure, write down which paper it comes from. You will meet three different sums for one purchase further on.
+
+## What you have
+
+- The question, as it was asked: the sum that the mayor of São Miguel do Guamá paid to a food company by credit card in January 2025.
+- The [Portal da Transparência](https://portaldatransparencia.gov.br/), where the federal government shows what it spends. It has a search form with filters, and [a page with files](https://portaldatransparencia.gov.br/download-de-dados), one for each month. You don't have to sign in. It may want you to solve a small puzzle to prove that you are a person.
+- The [PNCP](https://www.gov.br/pncp/pt-br), the national register of public tenders and contracts.
+- The news pages of the ministries, at gov.br.
+
+Names in the files are in capitals and have no accents. Search for GUAMA.
+
+## Your assignment
+
+Write one page that a stranger can check.
+
+1. Find the official Portuguese words for the card, for the person who holds it and for whoever is paid. Write down where you found each.
+2. How much was paid, and on which day? Give the filters or the row of the file, so that somebody else gets there too.
+3. What kind of card is it, whose money is on it, and what may be bought with it?
+4. What did the town buy? Find the paper behind the payment.
+5. Write down two explanations, a scandal and a dull one. Under each, write what you would have to find if it were true. Then look for it.
+
+You will come across the names of a mayor and of a company. Use them for searching and leave them out of your page. Don't write to anybody.
+
+Stop after two hours, wherever you are. If you are stuck for twenty minutes, open one hint.
+
+<div class="hints">
+<details><summary>First hint, on the word</summary><p>The Portuguese Wikipedia has no better word for a payment card than the obvious one, Cartão de pagamento. The portal uses it too, and has a section with that name.</p></details>
+<details><summary>Second hint, on the card</summary><p>The portal has files for three kinds of payment card. Two of them belong to federal offices. Ask yourself which of the three a small town could ever get its hands on.</p></details>
+<details><summary>Third hint, on the month</summary><p>Each file holds the statement of one month. Look at the days of the purchases in the file for January.</p></details>
+<details><summary>Fourth hint, on the purchase</summary><p>In the register of contracts you can look for everything that a town has signed. This one has the tax number 05.193.073/0001-60. Start with the first days of January 2025, and read what the contract says it is for.</p></details>
+</div>
+
+<div class="halt"><b>Stop here and write your page</b><p>Below are the sum, the card and what it bought.</p></div>
+
+## How we found the row
+
+We began with a web search in Portuguese for the town, the mayor, the card and the food. It found nothing.
+
+Then we went to the page with the files. There are three kinds of card. One is for small expenses of federal offices and one is for their air tickets. The third belongs to Defesa Civil, civil defence, the people who come after a flood. A mayor isn't a federal official, so we took the third.
+
+The file for January has {p.rows['202501']} rows, and the town isn't among them. All of its purchases were made in November and December. The statement comes after the shopping. The one for February has {p.rows['202502']} rows, and {p.months['202502']['01/2025']} of those payments were made in January. One is ours.
+
+<Table head={['Column', 'In the file', 'What it says']} rows={[
+  ['Executor despesa', 'SAO MIGUEL DO GUAMA / PA', 'The town did the spending'],
+  ['Nome portador', 'We leave it out', 'The mayor’s name is on the card'],
+  ['Nome favorecido', '… DISTRIBUIDORA DE ALIMENTOS LTDA', 'A food wholesaler was paid'],
+  ['Data transação', p.day, '17 January 2025'],
+  ['Valor transação', '1593081,94', `${money(p.value)} reais, about ${n(Math.round(p.dollars / 1000) * 1000)} US dollars`],
+  ['Transação', p.kind, 'A purchase, and A/V is probably à vista, paid at once. We found nobody who explains APRES'],
+  ['Nome unidade gestora', p.unit, 'The national secretariat for civil defence, with a typing mistake'],
+  ['Número convênio', p.transfer, 'The number of the transfer that the money came from'],
+]} />
+
+The organisers took another way. They got the mayor's name from the town's website, typed it into the portal's search form under Portador, and set the dates to January. Both ways lead to the same row. Theirs is shorter, and ours works without the name.
+
+After a few dozen files for older years the portal stopped our program and asked for a human being. We left it alone.
+
+## What kind of card it is
+
+The ministry has [a manual for this card](https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/solicitacao-de-recursos-1/ManualdoCPDCAtualizacaomaiode2021.pdf), with questions and answers at the back. The second question is ours.
+
+<Shot name="manual" from="cartao" alt="Two questions in blue with answers in black. 2. O Cartão é de crédito ou de débito? Somente Débito. 3. Quando se abre a conta o Cartão já vem com algum valor? Não. Todas as contas são abertas com saldo e limite de cartão zerados.">"Is the card credit or debit? Debit only." Then: does it come with money on it? No, every account starts at zero. From page 14 of the manual, cut.</Shot>
+
+After a disaster the federal government opens an account for the town and puts in money for a plan that it has approved. The card is the only way to spend it. Nobody can draw cash or pay in instalments, and it may not be used for prevention or for rebuilding. A town's legal representative is its mayor, so the mayor's name goes to the bank.
+
+So the town paid, by debit card, with federal money. "The mayor paid by credit card" sounds rather different.
+
+## Is it a lot?
+
+<Chart which="payments" title="Most payments with this card are far smaller" sub="Payments with the civil defence card in two monthly statements, by size in reais. Each column covers sums a third larger than the one before.">{n(p.all - p.left_out)} payments from the statements of January and February 2025. {p.left_out} more were below 100 reais or were money paid back. Source: Portal da Transparência.</Chart>
+
+It is. Among the {p.all} payments in the two files it's the tenth largest, and half of them are below {n(Math.round(p.median / 100) * 100)} reais. The largest, {(p.largest / 1e6).toFixed(1)} million, went from a state to a waste company.
+
+## What the money bought
+
+On 3 January, two weeks before the payment, the town had signed a contract with the same company. It's in the national register, and it says what it is for.
+
+<Shot name="purpose" from="cartao" alt="A clause of a contract in capital letters, in Portuguese. It lists cestas básicas, kit limpeza, kit higiene pessoal and kit dormitório for families affected by chuvas intensas in the town.">The first clause of the contract. We cut it out of a page that also has private addresses on it.</Shot>
+
+Here you need the pieces again. Cestas básicas are "basic baskets", a family's staple food for a month. Kit limpeza is for cleaning and higiene pessoal for washing. A "dormitory kit" is a blanket, a sheet, a pillow and a pillowcase. All this is for families hit by chuvas intensas, heavy rain.
+
+<Table head={['What was ordered', 'How many', 'Reais']} num={[1, 2]} rows={Object.entries(c.groups).map(([name, sum]) => [name, name === 'Food' ? '12 kinds' : n(c.count[name]), money(sum)]).concat([['<b>Together</b>', '', `<b>${money(c.agreed)}</b>`]])} />
+
+<Shot name="items" from="cartao" alt="Five lines of a list in typewriter letters: colchões, cobertor de solteiro, fronha de travesseiro, lençol de solteiro and travesseiro, with quantities of 1,108 and 987, unit prices and totals.">Mattresses at 415 reais, blankets, pillowcases, sheets and pillows, from the second page of the same contract.</Shot>
+
+Less than half of it is food. The food company also sold {n(c.count.Mattresses)} mattresses.
+
+The quantities fit together. There are {c.count['Cleaning kits']} cleaning kits and exactly four times as many hygiene kits, which looks like one bucket for a household and one toothbrush for each person in it. All the food divides evenly into {n(c.basket)} baskets with 3 kilos of sugar, 8 of rice, 4 of beans and 5 tins of sardines.
+
+Now the three sums. In the tender the town had expected to pay {money(c.expected)}. That figure is swollen by sugar at {money(c.sugar[0])} reais a kilo, which we take for a typing mistake, as the contract has it at {c.sugar[1]}. The contract is for {money(c.agreed)}. The card paid {money(p.value)}.
+
+The last two differ by {money(p.missing)} reais, and we don't know why. The contract calls its own sum an estimate and says that only what is delivered gets paid. We tried to leave out one kit after another and never hit the difference.
+
+## Our first explanation was wrong
+
+On 24 December 2024 the ministry [recognised an emergency](https://www.gov.br/mdr/pt-br/noticias/no-para-sao-miguel-do-guama-obtem-reconhecimento-de-situacao-de-emergencia-devido-a-estiagem) in the town because of a drought. On 2 January it [granted the town money](https://www.gov.br/mdr/pt-br/noticias/midr-autoriza-repasse-de-r-7-5-milhoes-para-cidades-afetadas-por-desastres). On the 17th the town paid. We had three official dates in the right order and were pleased with ourselves.
+
+It doesn't hold. The grant was 767,856 reais, less than half of the payment. The tender had been published on 29 November, before the drought was recognised. And the contract speaks of rain.
+
+<Chart which="rain" title="2024 had a very wet March and hardly any rain from September to November" sub="Rain in São Miguel do Guamá, millimetres a month.">The figures come from a weather model, and local showers can be missing from it. Source: NASA POWER.</Chart>
+
+There had been an earlier emergency. In June 2024 the ministry recognised sixteen towns, and São Miguel do Guamá was there for heavy rain. We couldn't find the ministry's own page any more, only copies of its note, [at one site](https://portalconvenios.com/situacao-de-emergencia-especialista-esclarece-criterios-da-mp-1-221-para-agilizar-contratacoes/) and [at another](https://hermesdeluna.com.br/midr-reconhece-situacao-de-emergencia-em-5-cidades-da-pb/). They say what the towns may ask for: food baskets, water, and kits for cleaning, hygiene and bedding. It's the same list as in the contract.
+
+The number of the transfer, {p.transfer}, points the same way. For some other towns the ministry had named the day and a sum that turns up in the card file to the last cent.
+
+<Table head={['Transfer', 'For', 'Granted', 'Reais']} num={[3]} rows={[[`<b>${p.transfer}</b>`, '<b>São Miguel do Guamá</b>', 'We found no note', ''], ...Object.entries(p.transfers).map(([number, [, place, day, sum]]) => [number, place, day, money(sum)])]} />
+
+The numbers seem to be given out in order. If they are, the money was granted before 20 September 2024, and it can't be the grant of January.
+
+## The page we would hand in
+
+> **A card payment by São Miguel do Guamá, January 2025**
+>
+> On 17 January 2025 the town paid {money(p.value)} reais to a food wholesaler. It used the debit card that the federal government gives to towns after a disaster. Two weeks earlier it had ordered food, mattresses, bedding, soap and cleaning things from the same company, for families hit by heavy rain.
+>
+> **Established.** The sum, the day, the kind of card and who was paid, from the federal card file, and the organisers have the same sum. The contract, its purpose and its 35 items, from the national register. Two emergencies in the town in 2024, one for drought and one for rain, though for the rain we only have copies of the note.
+>
+> **Likely.** The payment was for this contract, and the money was granted for the rain and before 20 September 2024. No paper that we saw says either in so many words.
+>
+> **Unknown.** When the money was granted, and how much. Why the payment was {money(p.missing)} reais below the contract. Whether everything arrived, and who got it. Why families who were hit by rain in the first half of 2024 had to wait until January.
+>
+> **What would change our mind.** A grant with the number {p.transfer} for some other purpose, or delivery notes that don't fit the payment.
+
+None of this proves that all was well. The last two unknowns are fair questions, and a reporter in the town could ask them.
+
+## Mark your page
+
+This scale is ours, there is no official one. It has 100 points.
+
+<Table head={['Points', 'For what']} rows={[
+  ['15', 'You have the official words, and for each the place where you found it'],
+  ['20', 'The sum and the day, with the filters or the row that lead there'],
+  ['15', 'A debit card, federal money, and only for the days after a disaster'],
+  ['20', 'You found the contract and say what was ordered. The food alone gets ten'],
+  ['15', 'Two explanations, and for each what you looked for and whether it was there'],
+  ['10', 'You noticed that contract and payment differ, and you say that you don’t know why'],
+  ['5', 'No names, and established, likely and unknown are kept apart'],
+]} />
+
+## A second assignment, twenty minutes
+
+The Greek island of Mykonos has a pelican, and the municipality buys its food. How much did it pay for that in 2023?
+
+Greek public offices put their decisions into a register called [Diavgeia](https://diavgeia.gov.gr/), which means clarity. You don't need an account.
+
+<div class="hints">
+<details><summary>A hint on searching</summary><p>Wikipedia gives you Πελεκάνος for the pelican and Δήμος for a municipality. Use the advanced search, choose the municipality (Δήμος Μυκόνου), put the pelican into the subject and set the dates yourself. Without dates the register’s open data only reaches back about half a year, and it takes about half a year at a time. Expect the form to do the same.</p></details>
+<details>
+<summary>The answer, for when you have yours</summary>
+
+{money(g.sum)} euros, in six payments. One was of {money(g.payments[0])} and five were of {money(g.payments[1])}.
+
+There are ten papers from 2023 about the pelican, and the other sums are easy to mistake for the answer. In January and in September the municipality set money aside, {money(g.committed[0])} and {money(g.committed[1])} euros. In November it gave a shop the order for the coming year, for {money(g.award[0])}. Only the papers called Οριστικοποίηση πληρωμής, "finalisation of payment", show money that left.
+
+The first payment, in February, was for invoices from October and December 2022.
+
+Now look at the heading in the budget. It's Λοιπές δαπάνες δημοσίων σχέσεων. Take it to pieces and you get remaining, expenses, public, relations. The pelican is filed under other public relations.
+
+</details>
+</div>

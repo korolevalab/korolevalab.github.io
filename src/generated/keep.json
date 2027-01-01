@@ -1,0 +1,157 @@
+{
+ "opinion": {
+  "sha": "ab159114713b9c17344a1bb6034e0519669866e88e674872db1dc3c13dcc1c7c",
+  "bytes": 181126,
+  "at": "2027-01-01 02:00:38",
+  "copy": "7eb7eceb2dec08b6fdc09a30c8a490692d95bfc36f60c49a6c75490954308416",
+  "copy_bytes": 264039,
+  "copy_at": "2027-01-01 02:00:40",
+  "same_words": true
+ },
+ "page": {
+  "sha": "7ea73b9fc6fb5fed4c18fe44cc9c344408ab528729945e4e723ccf9db0fb29c4",
+  "bytes": 72838,
+  "at": "2027-01-01 02:00:48",
+  "changed": "2894da518b1eecbb5953a8eded94ae20c4b764d0e0fbe8463e39e6aa539a6ee4",
+  "flipped": 118,
+  "bits": [
+   "0111111010100111001110111001111111000110111110110101111111101101010011000001100011111110010001001100110010011100001101000100010000001000101010110101001010000111001010011001010001011110010011100111001000111100110011111001110110110000111110110010100111000100",
+   "0010100010010100110110100101000110001011000111101110110010111011010110010101001110101000111011011110110110010100101011100010000011000100101101110110010011010000111000001111101111101000010001100011111000111001111001101010101001010011100110100110111011100100"
+  ]
+ },
+ "later": {
+  "sha": "b668424652e664e82650c307024351a054fab218c5f3b3787c149ea4ddf40f4b",
+  "at": "2027-01-01 02:06:36",
+  "same_words": true
+ },
+ "notes": [
+  {
+   "at": "2026-06-29 11:39:41",
+   "note": "Updated HTML document to include missing information (point 11.6)"
+  },
+  {
+   "at": "2025-10-13 10:30:03",
+   "note": "Updated the document: Ministerial Code"
+  },
+  {
+   "at": "2024-11-06 14:00:06",
+   "note": "Updated with the latest version of the Ministerial Code"
+  },
+  {
+   "at": "2022-12-22 14:05:14",
+   "note": "Updated 22 December 2022"
+  },
+  {
+   "at": "2022-05-27 13:02:43",
+   "note": "Ministerial Code updated to reflect changes announced on 27 May 2022."
+  },
+  {
+   "at": "2019-08-23 16:00:01",
+   "note": "Ministerial code updated"
+  },
+  {
+   "at": "2018-01-09 14:06:20",
+   "note": "Updated ministerial code added."
+  },
+  {
+   "at": "2016-12-21 15:17:25",
+   "note": "Updated the Ministerial Code."
+  },
+  {
+   "at": "2015-10-15 12:00:09",
+   "note": "Updated the Ministerial Code."
+  },
+  {
+   "at": "2010-09-20 00:00:00",
+   "note": "First published."
+  }
+ ],
+ "editions": {
+  "2010": {
+   "text": "The Ministerial Code should be read alongside the Coalition agreement and the background of the overarching duty on Ministers to comply with the law including international law and treaty obligations and to uphold the administration of justice and to protect the integrity of public life.",
+   "sha": "7a52ab768e7b452b191bb1184a169248d33ec5e5b84a751eed423f991360b69d",
+   "kept": "2020-07-01 14:47:20",
+   "made": "2010-05-21 13:09:27"
+  },
+  "2015": {
+   "text": "The Ministerial Code should be read against the background of the overarching duty on Ministers to comply with the law and to protect the integrity of public life.",
+   "sha": "2e6217e46a696d0657cca48838bafabea0e238f0fe9af74b484a313052e4c193",
+   "kept": "2020-07-01 14:47:06",
+   "made": "2015-10-14 18:50:33"
+  },
+  "2016": {
+   "text": "The Ministerial Code should be read against the background of the overarching duty on Ministers to comply with the law and to protect the integrity of public life.",
+   "sha": "14a2db36be6e3ac4bed3c19894f0b33491f5c8b7134ca97c09b0c34738fbea63",
+   "kept": "2020-07-01 14:47:26",
+   "made": "2016-12-21 12:35:47"
+  },
+  "2018": {
+   "text": "The Ministerial Code should be read against the background of the overarching duty on Ministers to comply with the law and to protect the integrity of public life.",
+   "sha": "ad3381c1e1cda54547706461dc5b3e313067b6eb91e23bde6662ae0a3b02f9ff",
+   "kept": "2020-07-01 14:47:54",
+   "made": "2018-01-09 12:12:17"
+  },
+  "2022": {
+   "text": "The Ministerial Code should be read against the background of the overarching duty on Ministers to comply with the law and to protect the integrity of public life.",
+   "sha": "671ea5cd478c3384aa48e60f7c408c0f7a5ddac277f1df1903560e7c041d8c9d",
+   "kept": "2022-06-02 09:15:24",
+   "made": "2022-05-27 12:47:34"
+  },
+  "2024": {
+   "text": "The Ministerial Code should be read against the background of the overarching duty on ministers to comply with the law, including international law and treaty obligations, and to protect the integrity of public life.",
+   "sha": "be69e4be4f6fbb906bc24c32d9ec5aa946438b424c44e3f12c8100a2664509c9",
+   "kept": "2024-11-07 22:23:40",
+   "made": "2024-11-05 15:48:40"
+  },
+  "2025": {
+   "text": "The Ministerial Code should be read against the background of the overarching duty on ministers to comply with the law, including international law and treaty obligations, and to protect the integrity of public life.",
+   "sha": "bd981b2c8c3c83b81f4d2bf24be40b35c29103c99225e880b9a40f583783512f",
+   "kept": "2025-12-29 18:15:34",
+   "made": "2025-10-10 11:57:06"
+  }
+ },
+ "gone": [
+  "including international law and treaty obligations and to uphold the administration of justice"
+ ],
+ "came": [
+  "including international law and treaty obligations"
+ ],
+ "pdf": {
+  "sha": "bd981b2c8c3c83b81f4d2bf24be40b35c29103c99225e880b9a40f583783512f",
+  "bytes": 466122,
+  "at": "2027-01-01 02:00:49",
+  "address": "https://assets.publishing.service.gov.uk/media/68ecd9eaf159f887526bbd3c/The_Ministerial_Code.pdf",
+  "arrived": "2025-10-13 11:52:26",
+  "born": "2025-10-13 11:52:26",
+  "made": "2025-10-10 11:57:06",
+  "changed": "2025-10-13 10:16:23"
+ },
+ "first": {
+  "born": "2025-10-10 15:19:21",
+  "listed": true,
+  "kb": 429,
+  "now_kb": 455
+ },
+ "old": {
+  "October 2015": {
+   "status": 410,
+   "leads": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/1079310/Ministerial_Code.pdf",
+   "sha": null
+  },
+  "December 2022": {
+   "status": 200,
+   "leads": "https://assets.publishing.service.gov.uk/media/68ecd9eaf159f887526bbd3c/The_Ministerial_Code.pdf",
+   "sha": "bd981b2c8c3c83b81f4d2bf24be40b35c29103c99225e880b9a40f583783512f"
+  },
+  "November 2024": {
+   "status": 200,
+   "leads": "https://assets.publishing.service.gov.uk/media/68ecd9eaf159f887526bbd3c/The_Ministerial_Code.pdf",
+   "sha": "bd981b2c8c3c83b81f4d2bf24be40b35c29103c99225e880b9a40f583783512f"
+  },
+  "October 2025, first": {
+   "status": 200,
+   "leads": "https://assets.publishing.service.gov.uk/media/68ecd9eaf159f887526bbd3c/The_Ministerial_Code.pdf",
+   "sha": "bd981b2c8c3c83b81f4d2bf24be40b35c29103c99225e880b9a40f583783512f"
+  }
+ }
+}

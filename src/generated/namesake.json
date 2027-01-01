@@ -1,0 +1,21 @@
+{
+ "cooks": {
+  "james": 2996421,
+  "cook": 290386,
+  "per_james": 992,
+  "per_cook": 97,
+  "ssa": 3135117,
+  "all": 3195,
+  "men": 3190,
+  "year": 1957,
+  "in_year": 69,
+  "in_month": 5.8,
+  "on_day": 0.19,
+  "town": 0.96,
+  "one_in": 8.6
+ },
+ "category": {
+  "files": 114,
+  "not_his": 8
+ }
+}

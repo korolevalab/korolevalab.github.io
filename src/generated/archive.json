@@ -1,0 +1,80 @@
+{
+ "places": {
+  "bligh": {
+   "number": 3819,
+   "scan": 679,
+   "title": "1790. Eerste boek: Batavia, eerste deel 1790",
+   "scans": 906,
+   "url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/3819/file/NL-HaNA_1.04.02_3819_0679"
+  },
+  "booked": {
+   "number": 3822,
+   "scan": 357,
+   "title": "1790. Vierde boek: Batavia, vierde deel 1790",
+   "scans": 450,
+   "url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/3822/file/NL-HaNA_1.04.02_3822_0357"
+  },
+  "wages": {
+   "number": 13275,
+   "scan": 341,
+   "title": "Diamant: Grootboek, 1788 - 1789 1788 - 1789",
+   "scans": 820,
+   "url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/13275/file/NL-HaNA_1.04.02_13275_0341"
+  },
+  "cape": {
+   "number": 10686,
+   "scan": 547,
+   "title": "1790 juli 15",
+   "scans": 686,
+   "url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/10686/file/NL-HaNA_1.04.02_10686_0547"
+  },
+  "three": {
+   "number": 3822,
+   "scan": 349,
+   "title": "1790. Vierde boek: Batavia, vierde deel 1790",
+   "scans": 450,
+   "url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/3822/file/NL-HaNA_1.04.02_3822_0349"
+  },
+  "timor": {
+   "number": 8307,
+   "scan": 14,
+   "title": "1789 mei 30 - sep. 30",
+   "scans": 318,
+   "url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/8307/file/NL-HaNA_1.04.02_8307_0014"
+  },
+  "java": {
+   "number": 3862,
+   "scan": 269,
+   "title": "1790. Vierenveertigste boek: Batavia's ingekomen brievenboek, deel VIII: Java's Oostkust, Bantam 1790",
+   "scans": 784,
+   "url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/3862/file/NL-HaNA_1.04.02_3862_0269"
+  },
+  "cape1788": {
+   "number": 10676,
+   "scan": 726,
+   "title": "1788 feb. 27 - mei 31",
+   "scans": 746,
+   "url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/10676/file/NL-HaNA_1.04.02_10676_0726"
+  },
+  "makassar": {
+   "number": 3905,
+   "scan": 196,
+   "title": "1791. Eenenveertigste boek: Batavia's ingekomen brievenboek, deel V: Makassar 1791",
+   "scans": 603,
+   "url": "https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/3905/file/NL-HaNA_1.04.02_3905_0196"
+  }
+ },
+ "men": 14,
+ "found": [
+  "Bligh",
+  "Linkletter",
+  "Hall",
+  "Cole",
+  "Ledward"
+ ],
+ "hits": 1,
+ "wage": [
+  59,
+  8
+ ]
+}

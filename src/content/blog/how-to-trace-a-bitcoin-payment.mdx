@@ -1,0 +1,244 @@
+---
+title: "How to trace a Bitcoin payment"
+search: "How to trace a Bitcoin payment"
+summary: "Famous Twitter accounts promised to double your bitcoin. Count what came in, follow what went out, and find where a public ledger stops helping you."
+topic: "OSINT"
+date: "2027-01-01"
+sources:
+  - "The payments: the Bitcoin blockchain, read through the open interfaces of <a href=\"https://mempool.space/docs/api/rest\">mempool.space</a> and <a href=\"https://github.com/Blockstream/esplora/blob/master/API.md\">blockstream.info</a> on 1 January 2027. Both gave the same answers."
+  - "The address, the sums and the chat: affidavit for a criminal complaint, US District Court, Northern District of California, July 2020, <a href=\"https://www.justice.gov/usao-ndca/press-release/file/1300126/dl\">PDF</a>, public domain"
+  - "The phone calls, the times of the tweets and the blocked payments: New York State Department of Financial Services, Twitter Investigation Report, October 2020, pages 6 to 11 of the PDF. We link to its <a href=\"https://www.dfs.ny.gov/reports_and_publications/press_releases/pr202010141\">press release</a>."
+  - "Elliptic, a company that traces payments, on <a href=\"https://www.elliptic.co/our-thinking/insights-from-elliptic-twitterhack-and-bitcoin-money-laundering\">the first day</a>, <a href=\"https://www.elliptic.co/insights/elliptic-identifies-likely-use-of-wasabi-wallet-service-to-launder-twitterhack-bitcoins/\">the 2.89 bitcoin</a>, <a href=\"https://www.elliptic.co/our-thinking/what-does-the-twitterhack-mean-for-crypto-aml\">the mixers</a> and <a href=\"https://www.elliptic.co/insights/us-authorities-seize-darkside/\">the ransom of 2021</a>"
+  - "Rules of thumb: Satoshi Nakamoto, <a href=\"https://bitcoin.org/bitcoin.pdf\">Bitcoin: A Peer-to-Peer Electronic Cash System</a>, section 10; Meiklejohn and others, <a href=\"https://cseweb.ucsd.edu/~smeiklejohn/files/imc13.pdf\">A Fistful of Bitcoins</a>, 2013, section 4. The time of a block: <a href=\"https://developer.bitcoin.org/reference/block_chain.html\">Bitcoin developer reference</a>"
+  - "Mixers: Wu and others, <a href=\"https://arxiv.org/abs/2010.16274\">Towards Understanding and Demystifying Bitcoin Mixing Services</a>, 2020. The end of ChipMixer: <a href=\"https://www.ice.gov/news/releases/hsi-arizona-investigation-leads-takedown-cryptocurrency-mixer-processed-over-3\">Homeland Security Investigations</a>, 15 March 2023. Peel chains: <a href=\"https://www.justice.gov/opa/press-release/file/1470186/dl\">statement of facts</a>, February 2022, footnote 16"
+  - "The ransom: affidavit for a seizure warrant, case 3:21-mj-70945-LB, 7 June 2021, <a href=\"https://www.justice.gov/opa/press-release/file/1402056/dl\">PDF</a>, public domain"
+---
+
+import Arrivals from '../../components/coin/Arrivals.astro';
+import Flows from '../../components/coin/Flows.astro';
+import Shot from '../../components/place/Shot.astro';
+import Table from '../../components/Table.astro';
+import d from '../../generated/coin.json';
+
+{/* The counts, the sums, the trail and the pictures come from python/coin.py. */}
+
+export const n = (v, most = 8) => v.toLocaleString('en-GB', { maximumFractionDigits: most });
+export const c = d.count;
+export const spot = (p) => `https://mempool.space/tx/${p.id}`;
+
+On the afternoon of 15 July 2020 Elon Musk, Bill Gates and Apple felt generous. Each of them wrote on Twitter that you could send bitcoin to a certain address and get back twice as much.
+
+None of them had written it. Somebody had rung up people at Twitter, claimed to be from the IT department, and got their passwords. Here is the address, as a court paper has it.
+
+<Shot name="address" from="coin" first alt="Paragraph 16 of a court paper. It says that the actors used the hacked accounts to post messages telling people to send cryptocurrency to the bitcoin address bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh, and promised double in return.">From the affidavit of a special agent, US District Court, Northern District of California, July 2020.</Shot>
+
+Three people were charged. We are interested in the address. Bitcoin's books, the blockchain, are public, and every payment that ever reached it is still there, to eight decimal places. You can look it all up, free and without an account. You won't find a name.
+
+## How to read one payment
+
+An address doesn't hold a balance, as a bank account does. It holds coins, each of the size in which it arrived, and a coin can only be spent whole. If you have one of 1.24 and want to pay 1, you put in the 1.24 and send the rest back to yourself, usually to a fresh address. The rest is called change.
+
+This is one of the payments that left our address.
+
+<Flows which="small" title="Four coins in, two out" sub="A payment in block 639,414. Sizes in bitcoin, and a wider band is more money.">The black bar is the payment. Change is violet, if our guess is right.</Flows>
+
+Four coins go in, the inputs, and two come out, the outputs. Together the two are {n(d.small.fee)} short. That's the fee. Whoever adds the payment to the books keeps it.
+
+The books are written in blocks, about six an hour, and every block has a number, its height. A payment has no time of its own, only the time of its block, and that is what the computer that made the block said it was. So write down the height. It's the same in every time zone.
+
+## Which addresses belong to the same owner
+
+The books don't say. But nobody can spend a coin without signing for it with the key to its address, a long secret number, and that gives us a few rules of thumb. Each of them fails now and then.
+
+<Table head={['Sign', 'What it probably means', 'When it’s wrong']} rows={[
+  ['Spent together', 'Coins from several addresses go into one payment. They have one owner, who signed for them all', 'Strangers signed one payment together, which is called CoinJoin. Look for many outputs of the same size'],
+  ['One round sum', 'One round and one odd sum come out. The odd one is change', 'The payment was round in dollars'],
+  ['Spent again', 'The odd one is soon spent together with more coins from the first address. It was change', 'As in the first row'],
+  ['Many outputs', 'One or two coins go in, twenty or more come out. A company is paying its customers', 'You see the company, and not which customer asked for it'],
+  ['A busy address', 'It has thousands of payments, so it’s an exchange, a shop or another service', 'What comes out again is other people’s money'],
+]} />
+
+The first rule is as old as Bitcoin. Its inventor wrote that such payments "necessarily reveal" a common owner. CoinJoin isn't in his paper.
+
+An address isn't a person. Write "whoever holds the key to this address", and put a name there only when somebody who knows it has said so, such as an exchange or a court.
+
+## What you have
+
+- The address, at [mempool.space](https://mempool.space/address/bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh) and at [blockstream.info](https://blockstream.info/address/bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh). Such sites are called explorers. Use both, and see if they agree. People still send it small sums, and on 1 January 2027 it had 1,192 payments. Stay within 15 and 16 July 2020, UTC.
+- The <a href={spot(d.test)}>very first payment</a> that came in, and the eleven that went out in those two days, by block: {d.payouts.map((p, i) => <>{i > 0 && ', '}<a href={spot(p)}>{n(p.block)}</a></>)}.
+- The [court paper](https://www.justice.gov/usao-ndca/press-release/file/1300126/dl), 21 pages. It names one of the three people. You don't need the name.
+- The times of the tweets, from a report by New York's financial regulator. The first one that led to the address came from Binance's account at about 3:18 in the afternoon. New York was four hours behind UTC.
+
+And this is paragraph 25 of the court paper. The agent calls our address *0wlh, after its last four characters.
+
+<Shot name="count" from="coin" alt="Paragraph 25. Between 15 and 16 July 2020 the wallet had sent or received 426 transfers. Approximately 415 came in, totalling approximately 12.86 bitcoin, worth 117,457.58 dollars at a rate of 9,133.56 dollars. Eleven went out, 99.74 percent of the bitcoin deposited, or 12.83 bitcoin, worth 117,183.57 dollars, leaving a remaining balance of 274.01 dollars.">From the same affidavit, page 12.</Shot>
+
+## Your assignment
+
+Write one page that a stranger can check, with the number of a block beside every statement. You need no wallet, and you don't pay anybody.
+
+1. Check paragraph 25. How much came in, in how many payments, and how much went out? One sum in the paragraph isn't in the books. Which one, and how did it get there?
+2. Take the first payment out. Which output is the change? Find something better than "it isn't round".
+3. Five of the eleven payments out go to the same address. How much did it get? The address is somewhere in the court paper too. What do the paper and the books prove together?
+4. The very first payment came in before Binance's tweet. Where had that money been three quarters of an hour earlier?
+5. In block 639,445 exactly 3 bitcoin go out. Follow them, and wherever they are split, take the larger part. In which block do you lose them, and why there?
+6. Sort what you have into what the books prove, what is likely, and what only an exchange could tell you.
+
+Stop after two hours. If you are stuck for twenty minutes, open one hint.
+
+<div class="hints">
+<details>
+<summary>First hint, on the counting</summary>
+
+These sites show 25 payments at a time, the newest first. This program begins with the last payment out on 16 July and goes back to the start. It takes half a minute.
+
+```
+import json, time
+from urllib.request import Request, urlopen
+
+site = "https://blockstream.info/api"
+address = "bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh"
+last = "e24e11c0ddbbd74947b01f784a688a7dd5fefe257a38736004bafe38c1e2a97f"
+
+def ask(path):
+    time.sleep(1)
+    page = Request(site + path, headers={"User-Agent": "a-reader"})
+    return json.load(urlopen(page))
+
+pays = [ask(f"/tx/{last}")]
+while True:
+    page = ask(f"/address/{address}/txs/chain/{pays[-1]['txid']}")
+    pays += page
+    if len(page) < 25:
+        break
+
+ours = lambda o: o.get("scriptpubkey_address") == address
+came = [[o["value"] for o in p["vout"] if ours(o)] for p in pays]
+print("payments", sum(map(bool, came)), "coins", sum(map(len, came)))
+print("bitcoin", sum(map(sum, came)) / 1e8)
+```
+
+If you don't write programs, take the sums from paragraph 25 and begin with the second question. For the balance, look at the fees.
+
+</details>
+<details><summary>Second hint, on the change</summary><p>Click on both outputs and see what became of them. With which other coins were they spent?</p></details>
+<details><summary>Third hint, on the address</summary><p>You can search the PDF for its first five characters.</p></details>
+<details><summary>Fourth hint, on the first payment</summary><p>Every input is the output of an older payment. Click on it, and look at who signed that one.</p></details>
+<details><summary>Fifth hint, on the 3 bitcoin</summary><p>Count how many coins come out of each payment, and how many of them have the same size.</p></details>
+</div>
+
+<div class="halt"><b>Stop here and write your page</b><p>Below are the count, the second address and the places where we lost the money.</p></div>
+
+## What came in
+
+<Arrivals>Two blocks came within a minute at 5:02, and we drew them as one bar. The regulator has Binance's tweet at 3:18 in its text and 3:13 in its timeline. We used the first.</Arrivals>
+
+We counted {c.came} payments in. The court paper says about 415, so for a while we thought we had lost fifty of them. Then we counted coins. In {c.twice} payments the address gets more than one, in block {n(d.many.block)} even {['five', 'six', 'seven'][d.many.times - 5]} at once, and that makes {c.parts}. Probably an exchange had collected the orders of several customers. So nobody can read from the books how many people paid.
+
+At 4:17 the famous accounts began. A block came at 4:21, and after that, by chance, none for forty minutes. What people sent meanwhile is in the tall bar at 5:02.
+
+One coin is more than a third of the whole. It was {n(d.largest.btc, 2)} bitcoin, at 5:43, and according to Elliptic, a company that traces such payments, it came from an exchange in Japan. Half of the coins were worth less than twenty dollars.
+
+<Table head={['Up to 16 July', 'Court paper', 'Books']} num={[1, 2]} rows={[
+  ['Payments in', 'about 415', String(c.came)],
+  ['Coins in', 'not mentioned', String(c.parts)],
+  ['Bitcoin in', '12.86', n(c.in, 4)],
+  ['Payments out', '11', String(c.went)],
+  ['Bitcoin out', '12.83', n(c.out - c.fees, 4)],
+  ['Fees', 'not mentioned', n(c.fees, 4)],
+  ['Left', '$274.01', `$${c.left_dollars}`],
+]} />
+
+The $274.01 isn't there. It is 12.86 less 12.83, both already rounded, times the day's rate, and most of that had gone in fees. It changes nothing in the case, but do your sums before you round.
+
+Four companies told the regulator that they had stopped 6,031 payments to addresses like this one, worth about $1.35 million. A payment that was stopped is in nobody's books but the company's.
+
+## The change
+
+<Flows which="change" title="The odd coin comes back" sub="The first payment out, and the one in which its smaller coin was spent.">Our coin of {n(d.change)} bitcoin is violet in both.</Flows>
+
+One bitcoin went out, and {n(d.change)} went to a new address. By the rule that's the change. Half an hour later the same coin was spent together with {d.second.ins.length - 1} coins from our address. Whoever signed for those could also sign for this one, and that's much better than a guess about round sums.
+
+Two later payments don't look round at all. Both sent off 0.54343906. At that night's price it's three dollars short of five thousand.
+
+## The second address
+
+Five of the payments send round sums to one address: 1, 1, 2, 1 and 0.8 bitcoin. That's {d.chat.btc} in all, or {Math.round(d.chat.share)} percent of what had come in. The address begins with 1Ai52, and it's on page 13 of the court paper.
+
+<Shot name="chat" from="coin" alt="Paragraph 28. Somebody in a chat sends a picture of an internal tool of Twitter, the other answers with the word damn and I'm in, and the first one immediately gives a Bitcoin address, 1Ai52Uw6usjhpcDrwSmkUvjuqLpcznUuyF, for payment. The nicknames are covered.">From the same affidavit. We covered the nicknames.</Shot>
+
+That day somebody was selling access to Twitter accounts in a chat, and wanted the money sent there. We found no sentence in the paper that says the money from the tweets went to the same place. The books say it five times.
+
+Then the very first payment. It's {n(d.test.btc)} bitcoin, less than two dollars, in block {n(d.test.block)} at 3:04. We had put it down as a customer in a hurry. One click back, the coin it was paid from had come out of a payment at 2:20, and among those who signed that one was the address from the chat. It looks as if somebody tried the new address out before telling the world about it.
+
+## Where we lost it
+
+The 3 bitcoin were split again and again, and each time a smaller piece went its own way. The Justice Department calls this a peel chain. After nine payments {n(d.trail.at(-1).outs[0], 4)} were left. In the tenth, in block {n(d.mixer.block)} on 3 August, they went in with {d.mixer.ins.length - 1} other coins, and {d.mixer.equal} coins of exactly {d.mixer.size} came out.
+
+<Flows which="ends" title="Three places where the trail ends" sub="Violet on the left is our coin. Violet on the right are the coins that could be ours.">In the third picture everything becomes one coin, and it's the company's.</Flows>
+
+The tenth payment looks like the work of a mixer, a service that takes coins from many people and gives back coins of a few fixed sizes. No one outside can say which of the thirty is ours. Elliptic wrote on 31 July 2020 that more than half of the money had gone to a mixer called ChipMixer or to Wasabi, a wallet for CoinJoin. American and German police closed ChipMixer in March 2023.
+
+We found the other one by going on from the chat address. In block {n(d.joint.block)} a coin of {n(d.joint.ours)} bitcoin goes into a payment that {d.joint.from} addresses signed together, and {d.joint.equal} coins of {n(d.joint.size)} come out. Elliptic had reported the same 2.89 that day.
+
+Not all of it is lost there. One coin that comes out is {n(d.joint.back, 2)}, and no other coin that went in was big enough for it. It's our 2.89 less seven times 0.1056 and a small fee. So about 0.74 has vanished in the crowd, and the rest is still on the trail.
+
+Another piece of 0.81 ended in block {n(d.sweep.block)}, in a payment that emptied {d.sweep.from} addresses into one. That's how it looks when a company, probably an exchange, collects what its customers have paid in. The company knows whose the 0.81 were. Our own program didn't understand that and went on. By the time we looked, it was following 5,000 bitcoin that had nothing to do with us.
+
+## What only the exchange knows
+
+The name in the court paper didn't come from the books. The agent asked two exchanges, Coinbase and Binance, about accounts that had dealt with the addresses of a middleman in the chat. Both had a picture of the same driving licence.
+
+An agent may ask that, and you can't. What you can do is hand over a question that takes the exchange a minute: this block, this amount, this hour, whose was it?
+
+## The page we would hand in
+
+> **The address in the tweets of 15 July 2020, from block 639,402 to block 639,559**
+>
+> **Established.** {c.came} payments brought {n(c.in, 4)} bitcoin. Eleven took {n(c.out, 4)} out, {n(c.fees, 4)} of it as fees. Five of the eleven, in blocks 639,413, 639,414 and 639,420, sent 5.8 bitcoin to the address on page 13 of the court paper. The coin behind the very first payment came out of a payment that this address had signed. Two explorers agree on all of this.
+>
+> **Likely.** The keys to both addresses were in the same hands. The smaller coin from block 639,413 is change. The 3 bitcoin from block 639,445 went into a mixer in block 642,118.
+>
+> **Unknown.** How many people paid, and who they are. Where the money went after the mixer.
+>
+> **Only an exchange can tell.** Whose 0.81 bitcoin went into block 639,881.
+>
+> **What would change our mind.** A sign that strangers signed the first payments together, such as many outputs of one size. None of the eleven has more than two.
+
+## Mark your page
+
+This scale is ours, there is no official one. It has 100 points.
+
+<Table head={['Points', 'For what']} rows={[
+  ['15', 'What came in and what went out, and you say whether you counted payments or coins'],
+  ['10', 'The $274.01, and how it came about'],
+  ['15', 'The change, proved by where it was spent'],
+  ['20', 'The address from the chat, with its 5.8 bitcoin'],
+  ['10', 'The first payment, one step back'],
+  ['15', 'Block 642,118 and the thirty equal coins. A different block with a good reason gets ten'],
+  ['10', 'No person is named, and no address is called a person'],
+  ['5', 'There is a block beside every statement'],
+]} />
+
+## A second assignment, twenty minutes
+
+In May 2021 Colonial Pipeline, which brings fuel to the American east coast, paid 75 bitcoin to people who had locked its computers. A month later the FBI took most of it back. In its affidavit somebody crossed out the first twelve characters of every address and left the amounts as they were.
+
+<Shot name="ransom" from="coin" alt="Paragraphs 31 to 34 of an affidavit. 74.99998307 and 0.00001693 bitcoin are sent together to two addresses, 11.24962019 to one and 63.74998561 to the other. On 9 May 63.74998561 is sent in one transaction, 0.04976631 back to the same address and 63.7 to another. An explorer identified 23 other addresses in one wallet. A black bar. The private key is in the possession of the FBI.">From the affidavit of 7 June 2021, paragraphs 31 to 34. The black bar is theirs.</Shot>
+
+1. What did the payments in paragraphs 31 and 32 cost in fees?
+2. Which output in paragraph 32 is the change, and how do you know?
+3. In what shares was the ransom split in paragraph 31?
+4. Which statements in 33 and 34 can't come from the books alone?
+
+<div class="hints">
+<details>
+<summary>The answer, for when you have yours</summary>
+
+1. What goes in less what comes out: 0.0003942 and 0.0002193 bitcoin. We looked both up, in blocks 682,606 and 682,787, and they agree.
+2. The 0.04976631, because it goes back to the address it came from. That is the easiest kind of change there is.
+3. 85 and 15 percent. [Elliptic](https://www.elliptic.co/insights/us-authorities-seize-darkside/) explains it as the share of those who broke in and the share of those who had written the program. The affidavit only has the amounts.
+4. That 23 more addresses belong to the same wallet is an explorer's guess, by rules like the ones above. That the FBI has the key, only the FBI can know. How it got the key may be under the black bar, or it may not.
+
+</details>
+</div>

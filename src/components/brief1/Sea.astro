@@ -1,0 +1,21 @@
+---
+/** The sea east of the Bahamas with the ship and three places given for the middle of one storm at the same hour. The numbers come from python/brief1.py. */
+import { Picture } from 'astro:assets';
+import sea from '../../assets/brief1/sea.webp';
+import d from '../../generated/brief1.json';
+const b = d.bridge;
+const spot = ([x, y]: number[]) => `left:${x}%;top:${y}%`;
+const line = (p: number[], q: number[]) => `M${p[0]} ${p[1]} L${q[0]} ${q[1]}`;
+---
+<figure class="houses">
+  <div>
+    <Picture src={sea} alt="Dark sea with a few small green islands on the left and at the bottom. Three numbered points and a ring lie in the open water, and a line joins points 1 and 2." formats={['avif']} fallbackFormat="webp" widths={[480, 760, 1140, 1520]} sizes="(max-width: 1000px) calc(100vw - 40px), 760px" quality={80} loading="lazy" />
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d={line(b.older, b.newer)} vector-effect="non-scaling-stroke" /></svg>
+    {[b.older, b.newer, b.later].map((p, i) => <span class="no" style={spot(p)}>{i + 1}</span>)}
+    <em style={`left:${(b.older[0] + b.newer[0]) / 2 + 2}%;top:${(b.older[1] + b.newer[1]) / 2 - 3}%`}>{b.apart} km</em>
+    <span class="dot first" style={spot(b.ship)}></span>
+    <em style={`right:${100 - b.ship[0] + 2.4}%;top:${b.ship[1] - 1.6}%`}>The ship</em>
+    <span class="scale" style={`width:${b.bar}%`}>50 km</span>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>

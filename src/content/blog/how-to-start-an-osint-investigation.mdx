@@ -1,0 +1,217 @@
+---
+title: "How to start an OSINT investigation: read the brief for what it leaves out"
+search: "How to start an OSINT investigation"
+summary: "Turn a worry into a question that has an end, list what the brief leaves out, and keep a log. With a real public contract to practise on."
+topic: "OSINT"
+date: "2027-01-01"
+sources:
+  - 'National Transportation Safety Board, <em>Sinking of US Cargo Vessel SS El Faro</em>, accident report MAR-17/01 (2017), <a href="https://www.ntsb.gov/investigations/AccidentReports/Reports/MAR1701.pdf">ntsb.gov</a>'
+  - 'National Hurricane Center, advisories <a href="https://www.nhc.noaa.gov/archive/2015/al11/al112015.fstadv.012.shtml">12</a> and <a href="https://www.nhc.noaa.gov/archive/2015/al11/al112015.fstadv.014.shtml">14</a> on Joaquin (2015), <a href="https://www.nhc.noaa.gov/data/tcr/AL112015_Joaquin.pdf">report</a> (2016)'
+  - 'Presidential Commission on the Challenger accident, <em>Report</em>, volume 1, chapter 6 (1986), <a href="https://www.nasa.gov/history/rogersrep/v1ch6.htm">nasa.gov</a>'
+  - 'British government, <em>Response</em> on Iraqi weapons of mass destruction, Cm 6118 (2004), <a href="https://assets.publishing.service.gov.uk/media/5a7c0938e5274a7202e19262/6118.pdf">gov.uk</a>'
+  - 'Write-up of the winners, Trace Labs Search Party, October 2026, <a href="https://github.com/ludwigv1/security-writeups/blob/main/osint/2026-10-search-party-1st-place.md">github.com</a>'
+  - 'Official Journal of the EU, notices <a href="https://ted.europa.eu/en/notice/-/detail/575971-2018">575971-2018</a>, <a href="https://ted.europa.eu/en/notice/-/detail/575963-2018">575963-2018</a> and <a href="https://ted.europa.eu/en/notice/-/detail/575967-2018">575967-2018</a>'
+  - 'Companies House, company <a href="https://find-and-update.company-information.service.gov.uk/company/10709921/filing-history">10709921</a> and company <a href="https://find-and-update.company-information.service.gov.uk/company/03846791">03846791</a>'
+  - 'KentOnline, <a href="https://www.kentonline.co.uk/thanet/news/a-new-ferry-service-from-133398/">9 October 2017</a>, <a href="https://www.kentonline.co.uk/thanet/news/freight-ferry-services-to-begin-this-year-188220/">17 August 2018</a> and <a href="https://www.kentonline.co.uk/thanet/news/firm-handed-13-8m-for-no-deal-brexit-ferry-service-196148/">31 December 2018</a>; Ferry Shipping News, <a href="https://ferryshippingnews.com/category/2017-newsletter-week-41/">week 41 of 2017</a>'
+  - 'FRS, <a href="https://www.frs.world/news/a-new-ship-for-the-route-motril-tangier-med">news of 17 May 2016</a>; Dover Ferry Photos, <a href="https://www.doverferryphotosforums.co.uk/mv-nord-pas-de-calais-past-and-present/">MV Nord Pas-de-Calais, past and present</a>; Getlink, <a href="https://echanges.dila.gouv.fr/OPENDATA/AMF/BWR/2019/02/FCBWR115774_20190221.pdf">results for 2018</a>; DFDS, <a href="https://ml.globenewswire.com/Resource/Download/c20bbdf2-d68c-4560-a984-26a1e9d37293">report for the first quarter of 2018</a>'
+  - 'National Audit Office, <em>The award of contracts for additional freight capacity on ferry services</em> (2019), <a href="https://www.nao.org.uk/wp-content/uploads/2019/02/The-award-of-contracts-for-additional-freight-capacity-on-ferry-services.pdf">nao.org.uk</a>'
+  - 'House of Commons, debates of <a href="https://hansard.parliament.uk/commons/2019-01-08/debates/EE5D1384-F1B4-456B-951D-6BF09C194EF9/SeaborneFreight">8 January</a> and <a href="https://hansard.parliament.uk/commons/2019-02-11/debates/403DA215-7490-46AB-ACA1-0B8D95BA5147/SeaborneFreight">11 February 2019</a>; Department for Transport, <a href="https://www.gov.uk/government/publications/arklow-shipping-letter">letter from Arklow Shipping</a>'
+  - 'Pictures: NASA GIBS (MODIS on Aqua, 1 October 2015, and Blue Marble); figure 7 of the Challenger report; Lieven Smits, <a href="https://commons.wikimedia.org/wiki/File:Port_of_Ramsgate_aerial.jpg">Port of Ramsgate</a>, 2011, CC BY-SA 4.0; Tohma, <a href="https://commons.wikimedia.org/wiki/File:MyFerryLink-F%C3%A4hre_Nord_Pas-de-Calais.jpg">Nord Pas-de-Calais</a>, 2014, CC BY-SA 4.0; Wolfgang Fricke, <a href="https://commons.wikimedia.org/wiki/File:Al_Andalus_Express_IMO_8512152_P_Santa_Cruz_de_Tenerife_06-12-2024_(1).jpg">Al Andalus Express</a>, 2024, CC BY 3.0. All cut'
+---
+import Shot from '../../components/place/Shot.astro';
+import Sea from '../../components/brief1/Sea.astro';
+import Table from '../../components/Table.astro';
+import d from '../../generated/brief1.json';
+
+{/* The pictures, the distances and the lines from the three notices come from python/brief1.py. */}
+export const n = d.notices;
+export const near = (km) => Math.round(km / 5) * 5;
+export const money = (x) => `${x.money === 'EUR' ? '€' : '£'}${x.value.toLocaleString('en-GB')}`;
+
+At three minutes past five in the morning of 1 October 2015, the captain of the cargo ship El Faro told his chief mate that he was getting conflicting reports about where the centre of Hurricane Joaquin was. The ship was on her way from Florida to Puerto Rico with 33 people on board.
+
+<Shot first from="brief1" name="storm" alt="A hurricane from space. A wide white disc of cloud with a small dark eye covers the sea, and thin bands of cloud turn around it." >Hurricane Joaquin over the Bahamas on 1 October 2015, seen by NASA's Aqua satellite.</Shot>
+
+He had two reports, one from the weather program that the officers preferred and one that had come in as plain text from a satellite terminal. They put the middle of the hurricane {d.bridge.apart} kilometres apart. By the first the ship was getting away from it, by the second she was heading into it.
+
+Both were made from the forecasts of the same office, the National Hurricane Center. They disagreed because they weren't equally old. The text had arrived a quarter of an hour before. The file for the program had been waiting since the evening, and what it said about the storm was almost twelve hours old.
+
+<Sea>The middle of the storm at five in the morning, ship's time. 1: by the file in the weather program. 2: by the text message. 3: where the Hurricane Center put it a year later, between two points of its table. The fresh message was about {near(d.bridge.missed.newer)} kilometres out, and the old file about {near(d.bridge.missed.older)}. We measured this from its bulletins and a figure in the accident report. Background: NASA.</Sea>
+
+El Faro sank that morning, and nobody on board survived. The investigators found many causes, and old weather was one of them. On the recording from the bridge they found no sign that anyone had noticed the difference in age.
+
+Each report said where the storm was, and left it to the reader to ask when. So before you look for anything, write down what your own papers don't tell you.
+
+## What a brief leaves out
+
+A brief is whatever you start from: an e-mail from a client, a task in a competition, a worried message from your sister about a landlord. Whoever wrote it knows things that aren't in it, and may not have noticed. Four questions find most of them.
+
+<Table head={['Ask the brief', 'A case where nobody did, or not in time']} rows={[
+  ['When was this true?', 'The weather file on El Faro.'],
+  ['In what units?', 'The same ship. Her distress message said 23.28 north and meant 23 degrees and 28 minutes. A Coast Guard program read a decimal, and her last known position came out 23 nautical miles wrong. By the report it made no difference to the outcome.'],
+  ['Out of how many?', 'The evening before the last flight of the Space Shuttle Challenger in 1986.'],
+  ['Of what, exactly?', 'The British dossier on Iraq of 2002, with weapons ready in 45 minutes. The intelligence didn\'t say which system the 45 minutes were about. The members of parliament who looked into it found that the dossier left room for guessing.'],
+]} />
+
+The shuttle's managers were discussing whether cold damaged the rubber rings that sealed the boosters. They compared the flights that had come back with damage, and found it in the cold and in the warm. The flights without damage weren't in the comparison.
+
+<Shot from="brief1" name="flights" alt="A chart with the temperature of the joint from 50 to 80 degrees Fahrenheit and the number of incidents from 0 to 3. Seven points lie above the zero line between 53 and 75 degrees. A row of points on the zero line, marked as flights with no incidents, begins at 66 degrees." >The chart that the commission drew afterwards. Without the row at the bottom you see no pattern. With it, all four flights at 63 °F or colder had damage, and three incidents came from twenty flights at 66 °F or warmer. Figure 7 of the report, cut.</Shot>
+
+The team that won the Trace Labs Search Party in October 2026 [describes the same habit](https://github.com/ludwigv1/security-writeups/blob/main/osint/2026-10-search-party-1st-place.md). That competition looks for real missing people, so we won't repeat anything about the case. They wrote down what their brief did not list, and by their own account every finding that the judges accepted came from there.
+
+## Turn the worry into a question that has an end
+
+"Is this company all right?" can keep you busy until you retire. A question has an end when the answer is a name, a number, a date or a place, and you can say which document would settle it. "Nobody has said so in public" is an answer too, if you can show where you looked.
+
+<Table head={['The worry', 'A question with an end']} rows={[
+  ['Is this company all right?', 'Which company takes the money, and has it filed the accounts that were due?'],
+  ['Is this photo real?', 'Was it online before the day it is supposed to show?'],
+]} />
+
+Then write two more lines, before you search: what would count as an answer, and what wouldn't, however good it looks at eleven in the evening. People are generous with evidence once they have a theory, and that includes us.
+
+## Keep a log, with the dead ends in it
+
+One row for each search: the question, where you looked, what you found, **the date of the document**, and what it changes. A search that finds nothing gets a row as well, and saves the next person an hour.
+
+## What you have
+
+A real brief. On 28 December 2018 the Official Journal of the European Union, where public buyers announce their contracts, carried {n.day.toLocaleString('en-GB')} notices. Three came from the British Department for Transport. Britain was going to leave the EU on 29 March 2019, perhaps without an agreement, and the department was buying space on ferries in case Dover got stuck.
+
+- [Notice 575971-2018](https://ted.europa.eu/en/notice/-/detail/575971-2018). This is your brief.
+- [Notice 575963-2018](https://ted.europa.eu/en/notice/-/detail/575963-2018) and [notice 575967-2018](https://ted.europa.eu/en/notice/-/detail/575967-2018). Its two sisters, from the same office on the same day.
+- Anything public that is dated **31 December 2018 or earlier**.
+
+So it is New Year's Eve 2018, and you don't know how it ends. If you remember the news, don't use it. The notices carry names and telephone numbers. Leave them alone, the people aren't the subject.
+
+## Your assignment
+
+Take an hour and a half, and hand in one page.
+
+1. Write down ten things that the brief says. Then ten that it doesn't.
+2. Look for the same gaps in the two sister notices. Mark the ones that all three have in common.
+3. Choose one gap and turn it into a question that has an end.
+4. Before you search, write what would count as an answer and what wouldn't.
+5. Answer it from documents dated up to 31 December 2018. Keep the log, with at least two dead ends.
+6. Finish with four headings: Established, Likely, Unknown, What would change our mind. A stranger must be able to check every line from your links.
+
+<div class="hints">
+<details><summary>I have ten facts and no gaps</summary><p>Imagine that it's your job to stand on the quay on 29 March and make this work. What do you need to know by then, and who would have to tell you?</p></details>
+<details><summary>I have thirty gaps and can't choose</summary><p>Some are in all three notices, because the form has no box for them. Try to close each of those for all three companies, two minutes each. See whose stays open.</p></details>
+<details><summary>I can't find out where the service will run</summary><p>The notice gives codes for the place of performance. They belong to a list of European regions called NUTS. Then try the local newspapers.</p></details>
+<details><summary>I found two companies with the same name</summary><p>The notice gives the number of the company. A name can be used again after a company is gone, and the number can't.</p></details>
+</div>
+
+<div class="halt"><b>Stop here and write your page</b><p>Below are our gaps, our question, and how the story ended.</p></div>
+
+## What the notice says, and what it doesn't
+
+<Table head={['It says', 'It doesn\'t say']} rows={[
+  [`The contract is worth ${money(n.seaborne)}`, 'What is paid if nothing sails, and when'],
+  ['It went to Seaborne Freight (UK) Ltd, number 10709921', 'Whether this company has ever run a ferry'],
+  ['Ferries between England and Belgium', 'Which ports. There are only codes, for East Kent and for the district of Ostend'],
+  ['"Additional freight capacity"', 'How many lorries, how many sailings a day'],
+  ['"To be operational by 29.3.2019"', 'What has to happen before that, and who checks'],
+  ['One tender was received', 'How many companies were asked'],
+  ['Price counted for 80%, quality for 20%', 'What the quality was judged on'],
+  ['It was extremely urgent', 'Since when that was known'],
+  ['The contract can be extended', 'For how long'],
+  ['It is a contract for ferries', 'Which ships'],
+]} />
+
+The last one is easy to miss, because the notice sounds so sure of itself. Neither "ship" nor "vessel" is in any of the three texts.
+
+<Table head={['', 'Our brief', 'Sister one', 'Sister two']} rows={[
+  ['Company', 'Seaborne Freight', 'Brittany Ferries', 'DFDS'],
+  ['Value', money(n.seaborne), money(n.brittany), money(n.dfds)],
+  ['To be running by', '29 March 2019', '29 March 2019', '29 March 2019'],
+  ['Names a ship', 'No', 'No', 'No'],
+  ['Small or medium company', 'Yes', 'No', 'No'],
+]} />
+
+So the missing ship proves nothing by itself. But for two of the three you can close the gap while the kettle boils: DFDS reported 64 ships in the spring of 2018, and Brittany Ferries was already sailing from three English ports. For the third it stays open, and the only hint in the notice is a tick in a box.
+
+## Our question, and what would count
+
+**Which ship will sail for Seaborne Freight, and where is she on 31 December 2018?**
+
+What would count: a ship with a name and an IMO number, the number that stays with a hull for life whatever is painted on it, connected with this company in a document from before the end of 2018. What would not count: a photo of a ferry on a website, an empty harbour in December, or the youth of the company.
+
+## Where it led
+
+**The company.** Founded in April 2017, says the register. Its accounts to 30 April 2018 were filed on 24 December, two days after the contract was signed and on the day the notice was sent off.
+
+**The port.** In October 2017 KentOnline reported a plan for a ferry from Ostend to Ramsgate, to start in March 2018 with three ships. Ostend had made a basic agreement. Ramsgate had signed nothing, and had had no ferry since 2013. By August 2018 the start had moved to the end of the year, and the council in Ramsgate still hadn't agreed to anything.
+
+<Shot from="brief1" name="port" alt="A small harbour with two long breakwaters from the air, a town on white cliffs beside it, and the open sea around." >The port of Ramsgate in April 2011, when ferries to Ostend still ran. Photo: Lieven Smits, CC BY-SA 4.0, cut.</Shot>
+
+**The ship.** One trade newsletter, Ferry Shipping News, had a name in October 2017. One of the three was to be the former Nord Pas-de-Calais, a freight ferry from the Calais to Dover route. By then she was called Al Andalus Express, belonged to the FRS group and lay at anchor near Cadiz. Her IMO number is 8512152.
+
+<Shot from="brief1" name="ship" alt="Two photos of the same long freight ferry from the side. Above she is white and blue with the word MyFerryLink, below white, green and red with another name on the bow." >One ship, two names. Above, Nord Pas-de-Calais at Calais in 2014. Below, Al Andalus Express at Tenerife in 2024. Compare the bridge, the lifeboat and the two funnels. Photos: Tohma, CC BY-SA 4.0, and Wolfgang Fricke, CC BY 3.0, both cut.</Shot>
+
+Where was she by the end of 2018? Dover Ferry Photos, a site kept by enthusiasts, follows her month by month. In March 2018 she went to Las Palmas on a charter to the Spanish company Naviera Armas. In July this was extended, and on 3 December Armas was listed as her manager. The next entry has her still running between Las Palmas and Fuerteventura. It is from February 2019, which breaks our own rule, so we use it only as a check.
+
+So on New Year's Eve the only ship we could find a name for was most likely working in the Canary Islands for somebody else.
+
+## The dead ends
+
+- **An older company with the same name.** The register also has a Seaborne Freight Limited that was dissolved in 2011. Another number, so another company.
+- **The accounts.** The register has them, seven pages, but turned our program away. We haven't read them.
+- **A joke that was too good.** Wikipedia gives the operator of the Channel Tunnel as the ship's owner, which would have been lovely. But the tunnel company's own results record the sale of its three ferries in 2017, and the trade press names FRS.
+- **The other two ships.** No name from before the end of the year.
+
+## What came out later
+
+On 7 January 2019 the department said that the company owned no ships and meant to charter them. A letter that it published in February shows who was going to pay.
+
+<Shot from="brief1" name="letter" alt="A paragraph of a typed letter. It says that Arklow Shipping intends to provide equity finance for the purchase of both vessels and an equity stake within Seaborne." >From the letter of an Irish shipping company, 18 January 2019. Count what it leaves out: "intends", "both vessels", no names. One paragraph, quoted from the copy that the department published on gov.uk.</Shot>
+
+On 9 February the contract was ended, after the Irish company had withdrawn. The Transport Secretary told the House of Commons that no money had been spent on it, and that the department had known from the award on that ships still had to be found.
+
+The National Audit Office printed the rest. Before signing, the department had listed the risks: no ships under contract yet, and no binding agreement with either port. Nine operators had been approached and three had made offers. And the date in the notice didn't fit this company, whose contract gave it until 26 April. The department knew all this when it wrote the brief.
+
+We knew how this ended before we began, which is why we set ourselves the limit of 31 December. Distrust us a little all the same.
+
+If you chose another question, compare with this:
+
+<Table head={['Question', 'By 31 December 2018', 'Later']} rows={[
+  ['Had both ports agreed?', 'Ostend in principle, Ramsgate not', 'No binding contract with either when the department signed'],
+  ['Had the company run a ferry before?', 'No, says KentOnline on 31 December', 'No'],
+  ['What is paid if nothing sails?', 'We found nothing public', 'Nothing, said the department'],
+]} />
+
+## The page we would hand in
+
+> **Established.** On 22 December 2018 the Department for Transport signed a contract worth {money(n.seaborne)} with Seaborne Freight (UK) Ltd for ferries between England and Belgium from 29 March 2019. The notice names no ship and no port.
+>
+> **Likely.** The route is Ramsgate to Ostend. The only ship that we found connected with the plan, Al Andalus Express (IMO 8512152), is on charter to another company in the Canary Islands. This rests on one newsletter and one enthusiasts' site.
+>
+> **Unknown.** Which ships will sail, who pays for them, and whether either port has signed.
+>
+> **What would change our mind.** A charter or a sale that puts a named ship at the company's disposal before 29 March, or a harbour agreement with a date on it.
+
+## Mark your page
+
+This scale is ours, there is no official one.
+
+<Table head={['Points', 'For what']} rows={[
+  ['20', 'Ten things said and ten not said. Each gap is something that somebody could have filled in'],
+  ['15', 'You noticed which gaps all three notices share, and where they differ'],
+  ['20', 'Your question ends in a name, a number, a date, a place or a documented "nobody has said"'],
+  ['15', 'What would count and what wouldn\'t was written before the search'],
+  ['15', 'Every document has its date, and the answer rests on none later than 31 December 2018'],
+  ['10', 'At least two dead ends, and you can say what each rules out'],
+  ['5', 'Under Unknown there is something that you would have liked to know'],
+]} />
+
+If you wrote "the company is a fraud", take off twenty. Nothing in the notice says so, and nothing in our log does.
+
+## A second assignment, fifteen minutes
+
+Take a company that you are about to pay, join or rent from. Use only what it has published and the public register of its country, and leave the people there out of it. Write down ten things its website says and ten it doesn't. Turn one gap into a question with an end, and answer it. If you can't choose, ask which company takes the money, and whether it has filed the accounts that were due.
+
+<div class="hints">
+<details><summary>How it went for us</summary><p>We took Trainline, which sells railway tickets. Its <a href="https://www.thetrainline.com/terms">terms</a>, last updated on 15 April 2026, say that your payment is processed by Trainline.com Limited, company number 03846791. The <a href="https://find-and-update.company-information.service.gov.uk/company/03846791">register</a> has that number as an active company, with accounts to 28 February 2026 filed on 9 July, well in time. A boring answer, which is what you want from a company you pay.</p><p>The gap was somewhere else. Section 1 of the terms puts the company at 1 Stonecutter Street in London, and section 6.1 at 120 Holborn. By the register it moved from the second to the first on 9 April 2026, six days before the terms were updated. Somebody forgot a paragraph. Harmless, and the weather file all over again.</p></details>
+</div>
+
+If the gap is who stands behind the company, we have a [separate guide to finding its owner](/blog/how-to-find-out-who-owns-a-company/).

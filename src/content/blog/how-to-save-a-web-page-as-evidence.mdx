@@ -1,0 +1,262 @@
+---
+title: "How to save a web page so that it still counts next year"
+search: "How to save a web page as evidence"
+summary: "An American court threw out a printed web page because nobody could vouch for it. An OSINT exercise in saving pages, hashing them and finding what changed."
+topic: "OSINT"
+date: "2027-01-01"
+sources:
+  - "Weinhoffer v. Davie Shoring, No. 20-30568, US Court of Appeals for the Fifth Circuit, 20 January 2022, public domain: <a href=\"https://www.ca5.uscourts.gov/Opinions/pub/20/20-30568-CV0.pdf\">the court's own copy</a> and the one at <a href=\"https://www.govinfo.gov/content/pkg/USCOURTS-ca5-20-30568/pdf/USCOURTS-ca5-20-30568-0.pdf\">govinfo.gov</a>"
+  - "OHCHR and the Human Rights Center at UC Berkeley. <i>Berkeley Protocol on Digital Open Source Investigations</i>, paragraphs 153 to 175. <a href=\"https://humanrights.berkeley.edu/wp-content/uploads/archive/2024/02/Berkeley-Protocol.pdf\">humanrights.berkeley.edu, PDF</a>"
+  - "Cabinet Office. <i>Ministerial Code</i>, Crown copyright, <a href=\"https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/\">Open Government Licence v3.0</a>: <a href=\"https://www.gov.uk/government/publications/ministerial-code\">the page on GOV.UK</a> and <a href=\"https://www.gov.uk/api/content/government/publications/ministerial-code\">the same page for programs</a>, with times to the second"
+  - "The editions of <a href=\"https://www.civilservant.org.uk/library/2010_Ministerial_Code.pdf\">2010</a>, <a href=\"https://www.civilservant.org.uk/library/2015_Ministerial_Code.pdf\">2015</a>, <a href=\"https://www.civilservant.org.uk/library/2016_ministerial_code.pdf\">2016</a>, <a href=\"https://www.civilservant.org.uk/library/2018_ministerial_code.pdf\">2018</a>, <a href=\"https://www.civilservant.org.uk/library/2022-Ministerial_Code.pdf\">May 2022</a>, <a href=\"https://www.civilservant.org.uk/library/2024-Ministerial_Code.pdf\">2024</a> and <a href=\"https://www.civilservant.org.uk/library/2025-Ministerial_Code.pdf\">2025</a> in the library of civilservant.org.uk. For 2018 and 2019: <a href=\"https://www.judiciary.uk/wp-content/uploads/2022/07/FDA-v-Prime-Minister-judgment-061221.pdf\">FDA v Prime Minister</a>, [2021] EWHC 3279 (Admin)"
+  - "GovDiff on the changes of <a href=\"https://govukdiff.njk.onl/update/2025-10-13T10:30:00+01:00/www.gov.uk/government/publications/ministerial-code\">13 October 2025</a> and <a href=\"https://govukdiff.njk.onl/update/2026-06-29T11:39:00+01:00/www.gov.uk/government/publications/ministerial-code\">29 June 2026</a>, Open Government Licence v3.0"
+  - "House of Lords, <a href=\"https://questions-statements.parliament.uk/written-questions/detail/2015-10-26/HL2991\">question HL2991</a>, answered on 9 November 2015, read in <a href=\"https://questions-statements-api.parliament.uk/api/writtenquestions/questions/2015-10-26/HL2991\">the version for programs</a>. House of Commons, <a href=\"https://questions-statements.parliament.uk/written-statements/detail/2024-11-06/hcws198\">written statement HCWS198</a>, 6 November 2024, read in <a href=\"https://questions-statements-api.parliament.uk/api/writtenstatements/statements/2024-11-06/HCWS198\">the same</a>. Legal Cheek, <a href=\"https://www.legalcheek.com/2015/10/why-lawyers-are-so-angry-about-the-change-to-the-ministerial-code/\">26 October 2015</a>"
+  - "GOV.UK for its own staff: <a href=\"https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/writing-guidelines/change-notes/\">how to write change notes</a>, and <a href=\"https://docs.publishing.service.gov.uk/repos/whitehall/assets.html\">what happens to a file that is replaced</a>. MongoDB on <a href=\"https://www.mongodb.com/docs/manual/reference/bson-types/\">the time inside an ObjectId</a>"
+---
+
+import Bits from '../../components/keep/Bits.astro';
+import Shot from '../../components/place/Shot.astro';
+import Table from '../../components/Table.astro';
+import d from '../../generated/keep.json';
+import { longDate } from '../../lib/dates';
+
+{/* The hashes, the times, the sentence in each edition and the pictures come from python/keep.py. */}
+
+export const day = (t) => longDate(t.slice(0, 10));
+export const hour = (t) => t.slice(11);
+export const wrap = (text) => `<span style="overflow-wrap:anywhere">${text}</span>`;
+export const lib = (file, text) => `<a href="https://www.civilservant.org.uk/library/${file}">${text}</a>`;
+
+An American auction house once sold a large housing module that had belonged to a bankrupt offshore company. The winning bid was 177,500 dollars. Then the thing turned out to be hard to get out of storage, and the buyer didn't pay.
+
+The seller wanted the whole sum. The buyer said he had read the terms on the website before he bid, and that they limited the damage to 20 percent, which makes 35,500. So 142,000 dollars hung on a web page.
+
+By then the auction was gone from the auction house's site. Its office manager went looking, found the terms on the site of another company and printed them. The buyer's lawyer added a copy from the Wayback Machine, the big public archive of old web pages. The first judge was happy with both.
+
+On 20 January 2022 the court of appeals [threw both out](https://www.ca5.uscourts.gov/Opinions/pub/20/20-30568-CV0.pdf) and sent the case back.
+
+<Shot name="opinion" from="keep" first alt="A paragraph of a printed judgment. Two passages are marked in yellow: there was no testimony to authenticate the archived webpage, and a private internet archive falls short of being a source whose accuracy cannot reasonably be questioned.">From page 8 of the judgment. The marking is ours.</Shot>
+
+Nobody had shown that the page was forged. But nobody who spoke in court knew at first hand where it came from. The office manager could only confirm that this was what she had found on the internet. Other American courts have accepted pages from the archive when somebody who knew how it works came and vouched for it.
+
+We couldn't find out how the case ended, and this is one court in one country. But an editor or a client may ask you next year how you know that the page said so.
+
+## What to save, and when
+
+Save the page at the moment you find it, before you read on.
+
+The human rights office of the United Nations and the University of California in Berkeley have written [rules for investigators](https://humanrights.berkeley.edu/wp-content/uploads/archive/2024/02/Berkeley-Protocol.pdf) whose findings may end up in court. The least they ask for is the address, the source code of the page and a picture of the whole of it. The table adds three more things.
+
+<Table head={['What', 'How', 'Why']} rows={[
+  ['The address', 'Copy the whole line from the browser', 'Somebody else can go there and look'],
+  ['The time', 'In UTC, from a clock that sets itself', 'The page may say something else tomorrow'],
+  ['A picture of the whole page', 'In Firefox, right-click, Take Screenshot, Save full page. In Chrome, open the developer tools and then the command menu, and type "screenshot"', 'It shows what a visitor saw'],
+  ['The code and the files', 'Save page as. Then every PDF and every photo on it, one by one', 'They hold what a picture doesn’t show'],
+  ['A copy in other hands', 'Ask the <a href="https://web.archive.org/save">Wayback Machine</a> to save the page', 'You aren’t the only witness'],
+  ['The hash', 'One command, see below', 'You can show that you haven’t changed the file since'],
+]} />
+
+## What a hash is
+
+A hash is a number that a program works out from a file. The usual recipe is called SHA-256, and it gives 64 characters whatever the size of the file. On a Mac, type `shasum -a 256` and a space into the Terminal, drag the file in and press Return. Linux has `sha256sum`, and Windows has `Get-FileHash` in PowerShell.
+
+Here is a page of GOV.UK as we saved it. Below it is the same file after we had turned one capital letter into a small one.
+
+<pre><code>{d.page.sha}{'\n'}{d.page.changed}</code></pre>
+
+<Bits>To the computer a hash is 256 ones and zeros. The dark ones, {d.page.flipped} of them, turned over because of one letter.</Bits>
+
+Write the hash down on the same day, in a place where you can't change it unnoticed. An email to a colleague will do. From then on anybody can check that the file you show is the file you had.
+
+That doesn't tell them whether the page was genuine. If you save a forgery, you get a perfectly good hash of a forgery.
+
+We saved that page again six minutes later and got another hash, although not one word had changed. Like many pages it carries random numbers in its code. So a stranger won't get your hash for a web page. For a PDF they should, as long as it's the same file.
+
+The judgment above exists in two official copies, one at the court and one at [govinfo.gov](https://www.govinfo.gov/content/pkg/USCOURTS-ca5-20-30568/pdf/USCOURTS-ca5-20-30568-0.pdf). The words are the same and the hashes aren't, because the government's printing office puts its signature into the file.
+
+## A log with ten fields
+
+Trace Labs runs a competition in which teams look for real missing people. A member of the team that, by [its own account](https://github.com/ludwigv1/security-writeups), won in October 2026 has published [the way they work](https://github.com/ludwigv1/security-writeups/blob/main/osint/search-party-workflow.md). Everything they find gets a row with ten fields. This is ours for the judgment.
+
+<Table head={['Field', 'Our entry']} rows={[
+  ['Number', 'court-001'],
+  ['Address', wrap('https://www.ca5.uscourts.gov/Opinions/pub/20/20-30568-CV0.pdf')],
+  ['Copy in other hands', wrap('govinfo.gov, USCOURTS-ca5-20-30568')],
+  ['Date of the content', '2022-01-20, printed on it'],
+  ['Date of the capture', `${d.opinion.at} UTC`],
+  ['Picture', 'opinion.webp, page 8'],
+  ['SHA-256', wrap(d.opinion.sha)],
+  ['Fact, inference or assumption', 'Fact'],
+  ['What it’s for', 'The case at the top of this article'],
+  ['A second, independent source', 'None. The other copy comes from the same court'],
+]} />
+
+## What you have
+
+British ministers have a rule book, the Ministerial Code. It says which gifts they may keep and what happens if they mislead Parliament. It has [a page on GOV.UK](https://www.gov.uk/government/publications/ministerial-code).
+
+<Shot name="front" from="keep" alt="The page of the Ministerial Code on GOV.UK: from the Cabinet Office, published 20 September 2010, last updated 29 June 2026. Below are two documents, one as a web page and one as a PDF of 455 KB and 38 pages.">The page as we saved it, without its top and bottom. Crown copyright, Open Government Licence v3.0.</Shot>
+
+"See all updates" opens the history of the page. This is the whole of it.
+
+<Table head={['Date', 'What GOV.UK says has changed']} rows={d.notes.map((n) => [day(n.at), n.note])} />
+
+GOV.UK has [rules for such notes](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/writing-guidelines/change-notes/). One is "Do not say the page has been updated without saying what has changed". One of the bad examples is "Guidance updated."
+
+You also have these:
+
+- Older editions in the library of civilservant.org.uk, a private website about the civil service: [May 2010](https://www.civilservant.org.uk/library/2010_Ministerial_Code.pdf), [October 2015](https://www.civilservant.org.uk/library/2015_Ministerial_Code.pdf), [December 2016](https://www.civilservant.org.uk/library/2016_ministerial_code.pdf), [January 2018](https://www.civilservant.org.uk/library/2018_ministerial_code.pdf), [May 2022](https://www.civilservant.org.uk/library/2022-Ministerial_Code.pdf), [November 2024](https://www.civilservant.org.uk/library/2024-Ministerial_Code.pdf) and [October 2025](https://www.civilservant.org.uk/library/2025-Ministerial_Code.pdf).
+- GovDiff, a private service that saves pages of GOV.UK when an update is announced. It has been saving [this one](https://govukdiff.njk.onl/update/2022-05-27T13:02:00+01:00/www.gov.uk/government/publications/ministerial-code) since May 2022.
+- The [UK Government Web Archive](https://webarchive.nationalarchives.gov.uk/) and the Wayback Machine. We worked with programs, which the first asks to stay out, and used neither. By hand you may.
+
+## Your assignment
+
+Write one page that a stranger can check.
+
+1. Save the page on GOV.UK and its PDF as they are today, and give each a row with the ten fields.
+2. In the first chapter there's a sentence that begins "The Ministerial Code should be read". Follow it through the editions. Which of the duties that it names went, and on which day? Which came back, and when? Which never did?
+3. On the morning of 13 October 2025 a new edition was published. Is the PDF that is on the page today the same file that was published then? Show it with times.
+4. Open [this address](https://assets.publishing.service.gov.uk/media/63a4628bd3bf7f37654767f2/Ministerial_Code.pdf), which Wikipedia gave as a reference for the code of December 2022. What are you reading?
+5. For every old copy that you use, say who kept it and how far you trust it.
+
+Mark each claim as established, likely or unknown. Stop after 90 minutes. If you are stuck for twenty, open one hint.
+
+<div class="hints">
+<details><summary>First hint, on the sentence</summary><p>It’s in point 1.2 of the oldest editions, in 1.3 of some later ones and in 1.6 now. Each edition has the month on its cover. For the day you need the history of the page.</p></details>
+<details><summary>Second hint, on the PDF</summary><p>On GovDiff, compare how the page looked on 13 October 2025 with how it looked on 29 June 2026. Look at the size of the PDF, and at the address that its link leads to.</p></details>
+<details>
+<summary>Third hint, on the time of a file</summary>
+
+A server will often tell you when it got a file. Put the address of the PDF after this command:
+
+```
+curl -I
+```
+
+The address knows it too. GOV.UK gives each file a long number. Its first eight characters are the second in which it was made, counted from 1970, in hexadecimal. The PDF of November 2024 had the number 672b46f5f03408fa7966d1d4. On a Mac you can ask for the time like this, and get 6 November 2024, 10:37:41 UTC:
+
+```
+date -u -r $((16#672b46f5))
+```
+
+</details>
+<details><summary>Fourth hint, on trust</summary><p>You can’t test the library’s copy of 2015, because the original is gone. You can test a copy whose original is still there.</p></details>
+</div>
+
+<div class="halt"><b>Stop here and write your page</b><p>Our answers are below.</p></div>
+
+## What happened to the sentence
+
+A legal news site had [linked to the new code](https://www.legalcheek.com/2015/10/why-lawyers-are-so-angry-about-the-change-to-the-ministerial-code/) in October 2015, so we know what the government had named the finished text: <span style={{ overflowWrap: 'anywhere' }}>Final_draft_ministerial_code_No_AMENDS_14_Oct.pdf</span>. The server still recognises the name and sends you on to a later file, and that one has been deleted.
+
+The article is from Monday, 26 October, and says that the code had come out "last Thursday". That would be the 22nd. The history of the page has the 15th, also a Thursday. And the article gives the old sentence without the coalition agreement in it. So we went to the library.
+
+<Shot name="code-2010" from="keep" alt="Point 1.2 of the code: The Ministerial Code should be read alongside the Coalition agreement and the background of the overarching duty on Ministers to comply with the law. Then, marked in yellow: including international law and treaty obligations and to uphold the administration of justice. It goes on: and to protect the integrity of public life.">**May 2010.** We marked the words that went.</Shot>
+
+<Shot name="code-2015" from="keep" alt="Point 1.2 of the code: The Ministerial Code should be read against the background of the overarching duty on Ministers to comply with the law and to protect the integrity of public life.">**October 2015.**</Shot>
+
+<Shot name="code-2024" from="keep" alt="Point 1.6 of the code: The Ministerial Code should be read against the background of the overarching duty on ministers to comply with the law. Then, marked in yellow: including international law and treaty obligations. It goes on: and to protect the integrity of public life.">**November 2024.** We marked the words that came back. All three: Crown copyright, Open Government Licence v3.0, cut.</Shot>
+
+<Table head={['Edition', 'International law', 'Administration of justice', 'Where we read it']} rows={[
+  ['May 2010', 'Yes', 'Yes', lib('2010_Ministerial_Code.pdf', 'The library')],
+  ['15 October 2015', 'No', 'No', lib('2015_Ministerial_Code.pdf', 'The library')],
+  ['2016, 2018, May 2022', 'No', 'No', 'The library'],
+  ['23 August 2019', 'No', 'No', '<a href="https://www.judiciary.uk/wp-content/uploads/2022/07/FDA-v-Prime-Minister-judgment-061221.pdf">A judgment</a> that quotes it'],
+  ['22 December 2022', 'No, it seems', 'Unknown', 'Not seen, see below'],
+  ['6 November 2024', 'Yes', 'No', lib('2024-Ministerial_Code.pdf', 'The library')],
+  ['13 October 2025', 'Yes', 'No', 'GOV.UK'],
+]} />
+
+On 15 October 2015 the sentence lost thirteen words about duties. Six of them came back on 6 November 2024, after nine years. The seven about the administration of justice are still missing. The coalition agreement went too, but by then there was [no coalition](https://www.gov.uk/government/history/past-prime-ministers/david-cameron) any more.
+
+We never saw the edition of December 2022. But on 6 November 2024 a minister [told Parliament](https://questions-statements.parliament.uk/written-statements/detail/2024-11-06/hcws198) that the new code "reinserts an explicit reference to international law and treaty obligations", so it can't have been there just before. The other seven words aren't mentioned.
+
+For 2015 the history says "Updated the Ministerial Code." It was noticed all the same. Eleven days later the government was asked about it in the House of Lords, and its answer was that the obligations of ministers "remain unchanged". In 2018 the Court of Appeal found that the meaning was still the same, according to paragraph 26 of [a later judgment](https://www.judiciary.uk/wp-content/uploads/2022/07/FDA-v-Prime-Minister-judgment-061221.pdf).
+
+## Is it the same PDF
+
+GovDiff saved the page on 13 October 2025 at 10:30:29 in the morning, 26 seconds after it was published. The PDF had {d.first.kb} KB then. Now it has {d.first.now_kb}, and another address.
+
+<Shot name="witness" from="keep" alt="Two pieces of a page with a lilac head. It compares 13 October 2025, 09:30:29, with 29 June 2026, 10:39:48. Below, under Ministerial Code (PDF), the number 429 is struck out in red and 455 stands beside it in green, KB, 38 pages.">GovDiff on the two states of the page, in UTC. We left out what lies between the two pieces. Open Government Licence v3.0.</Shot>
+
+We asked the server when it had got the file:
+
+```
+last-modified: Mon, 13 Oct 2025 10:52:26 GMT
+```
+
+The number in the address, 68ecd9ea…, gives the same second. GovDiff also kept the address of the first file, 68e915e9…, which is three days older. In London time it looks like this.
+
+<Table head={['London time', 'What happened', 'How we know']} rows={[
+  [`10 October 2025, ${hour(d.first.born)}`, 'The first file reaches GOV.UK', 'Its address'],
+  [`13 October, ${hour(d.pdf.changed)}`, 'Somebody changes the PDF for the last time', 'The second file says so itself'],
+  ['10:30:03', 'The new edition is published', 'GOV.UK, in <a href="https://www.gov.uk/api/content/government/publications/ministerial-code">the version for programs</a>'],
+  ['10:30:29', `The page has the first file, ${d.first.kb} KB`, 'GovDiff'],
+  [hour(d.pdf.arrived), 'The second file reaches GOV.UK', 'The server, and its address'],
+  [`29 December, ${hour(d.editions['2025'].kept)}`, 'The library has the second file', 'The library’s server, and the hash'],
+]} />
+
+So the PDF on the page isn't the one that was published that morning. It arrived 82 minutes later, and the history doesn't mention it. We don't know when visitors first got it. It was 29 December at the latest, because by then the library had a copy with the same hash.
+
+Nor do we know what was different. It has the same number of pages and 26 KB more. If somebody had corrected a typo, the rules wouldn't have asked for a note.
+
+The first file can't be had from GOV.UK any more. Its address takes you to the second one, and that's [how the system is built](https://docs.publishing.service.gov.uk/repos/whitehall/assets.html). An old link leads to the newest version, which most visitors will like. The address for December 2022 does the same. Whoever follows that footnote in Wikipedia reads the code of October 2025, and the only hint is the month on the cover.
+
+If you saved the PDF before 11:52 on that Monday, you know something that we don't.
+
+## How far to trust the library
+
+We tested it where we could. The official file of October 2025 still exists, and both copies give the same hash:
+
+<pre><code>{d.pdf.sha}</code></pre>
+
+For 2015 there's nothing left to compare with, and we found nobody who had written down the hash. Three things speak for the copy. The file says that it was made on 14 October 2015 at 18:50, the evening before publication, and the official name has the same date in it. The article of 26 October quotes the new sentence in the same words. And the later judgment describes the same change.
+
+## The page we would hand in
+
+> **The Ministerial Code on GOV.UK, saved on 1 January 2027 at {d.page.at.slice(11, 16)} UTC**
+>
+> **Established.** The edition of 15 October 2015 dropped thirteen words, "including international law and treaty obligations and to uphold the administration of justice". On 6 November 2024 the first six came back. The PDF that is on the page now reached GOV.UK on 13 October 2025 at 11:52:26, 82 minutes after the edition had been published with another file.
+>
+> **Likely.** The library's copies of 2010 and 2015 are the files that were published. The one copy we could test was exact.
+>
+> **Unknown.** What was changed in the PDF, by whom, and in which minute visitors first got the new one. The wording of December 2022, apart from what the minister said.
+>
+> **What would change our mind.** Another copy of the code of October 2015 with a different text, or the first PDF of 13 October 2025 from somebody who can say when they saved it.
+
+## Mark your page
+
+This scale is ours, there is no official one.
+
+<Table head={['Points', 'For what']} rows={[
+  ['15', 'You saved the page and the PDF before you did anything else, with the time in UTC and a hash'],
+  ['10', 'All ten fields are filled in, or you say why one is empty'],
+  ['15', 'International law and the administration of justice went on 15 October 2015'],
+  ['15', 'International law came back on 6 November 2024'],
+  ['10', 'The administration of justice didn’t'],
+  ['15', 'The PDF is a second file, and it arrived at 10:52:26 UTC, 11:52:26 in London. If you only have the two sizes, seven'],
+  ['5', 'The address for December 2022 opens the code of October 2025'],
+  ['10', 'For each old copy you say who kept it and how far you trust it'],
+  ['5', 'Established, likely and unknown are kept apart'],
+]} />
+
+## A second assignment, fifteen minutes
+
+Suppose it's April 2026. Somebody sends you a picture of the web version of the Ministerial Code, with the address, the time and a hash, all in order. Chapter 11, on life after office, ends with point 11.5. "So a former minister can publish his memoirs and needn't show them to anybody," they write.
+
+The picture is genuine. Are they right? You need nothing but the page on GOV.UK.
+
+<div class="hints">
+<details>
+<summary>The answer, for when you have yours</summary>
+
+They aren't. Point 11.6 says that former ministers have to send the draft of their memoirs to the Cabinet Secretary in good time before publication. It's in the PDF, on page 34.
+
+The web version had lost it. The history says so, on 29 June 2026: "Updated HTML document to include missing information (point 11.6)". It's the one note in ten that says what changed, and where.
+
+In November 2024 the same rule was point 11.1. In October 2025 it moved to the end of the chapter, and it probably fell off the web version then. We haven't seen the page without it, so this is likely and no more. GovDiff should have both versions, in a part of its site that is closed to programs.
+
+So save every file on a page, and compare them.
+
+</details>
+</div>

@@ -1,0 +1,12 @@
+---
+/** The 256 bits of a hash, 32 in a row. The dark ones turned over when one letter of the file was changed. The bits come from python/keep.py. */
+import d from '../../generated/keep.json';
+const [one, two] = d.page.bits;
+const cells = [...one].map((bit, i) => ({ x: (i % 32) * 24, y: Math.floor(i / 32) * 24, turned: bit !== two[i] }));
+---
+<figure class="bits">
+  <svg viewBox="0 0 764 188" role="img" aria-label={`A grid of 256 small squares. ${d.page.flipped} of them are dark and lie scattered over the whole grid.`}>
+    {cells.map(({ x, y, turned }) => <rect x={x} y={y} width="20" height="20" rx="4" fill={turned ? 'var(--violet)' : 'var(--lilac)'} opacity={turned ? 1 : .45} />)}
+  </svg>
+  <figcaption><slot /></figcaption>
+</figure>

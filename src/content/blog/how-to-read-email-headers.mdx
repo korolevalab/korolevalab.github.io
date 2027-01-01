@@ -1,0 +1,261 @@
+---
+title: "How to read the header of an email"
+search: "How to read email headers"
+summary: "In April 2025 a scam arrived with a valid signature from Google. An OSINT exercise in reading an email header: who wrote which line, and where the letter lay."
+topic: "OSINT"
+date: "2027-01-01"
+sources:
+  - "The Google alert of April 2025: <a href=\"https://easydmarc.com/blog/google-spoofed-via-dkim-replay-attack-a-technical-breakdown/\">EasyDMARC</a> with the stations of the letter, <a href=\"https://www.bleepingcomputer.com/news/security/phishers-abuse-google-oauth-to-spoof-google-in-dkim-replay-attack/\">BleepingComputer</a> on Google's two answers, <a href=\"https://tr.tradingview.com/news/cointelegraph:401780c9f094b:0-ens-founder-warns-of-google-spoof-that-tricks-users-with-a-fake-subpoena/\">Cointelegraph</a> with the developer's account and Google's statement. Google's key from DNS, asked for on 1 January 2027."
+  - "The postcard of 1930: public domain, scan on Wikimedia Commons, <a href=\"https://commons.wikimedia.org/wiki/File:USSR_1930_Zeppelin_390A.jpg\">USSR 1930 Zeppelin 390A</a>"
+  - "Letters from the public <a href=\"https://mailarchive.ietf.org/\">mail archive of the IETF</a>: <a href=\"https://mailarchive.ietf.org/arch/msg/ietf-announce/TnhqEOvOXNnWDphv9uzf7i_TMhk/\">RFC 9989</a>, 19 May 2026; <a href=\"https://mailarchive.ietf.org/arch/msg/ietf-announce/p6vZCpNXO9UWzQnFvnB91wBKxc8/\">Nomcom Chair 2025/2026</a>, 14 April 2025; <a href=\"https://mailarchive.ietf.org/arch/msg/ietf-announce/heROyts0bMoC3RwNN-fdnCnUHYc/\">RFC 3845</a>, 17 August 2004. We covered a name and marked two lines on the picture of the page. The counts come from 38 lists of April 2025 and from the announcement list between April 2004 and March 2005."
+  - "The standards: <a href=\"https://www.rfc-editor.org/rfc/rfc5321.html#section-4.4\">RFC 5321</a> on Received lines, <a href=\"https://www.rfc-editor.org/rfc/rfc7208.html\">RFC 7208</a> on SPF, <a href=\"https://www.rfc-editor.org/rfc/rfc6376.html\">RFC 6376</a> on DKIM, <a href=\"https://www.rfc-editor.org/rfc/rfc9989.html\">RFC 9989</a> on DMARC, <a href=\"https://www.rfc-editor.org/rfc/rfc8601.html#section-5\">RFC 8601</a> on the results in the header, and the <a href=\"https://datatracker.ietf.org/doc/draft-ietf-dkim-dkim2-spec/\">draft of DKIM2</a>"
+  - "The programs: <a href=\"https://pypi.org/project/dkimpy/\">dkimpy</a>, which we used to check the signatures, the <a href=\"https://gitlab.com/mailman/mailman/-/raw/master/src/mailman/config/schema.cfg\">settings</a> and the <a href=\"https://gitlab.com/mailman/mailman/-/raw/master/src/mailman/runners/archive.py\">code</a> of Mailman on dates, and SpamAssassin's own words for its notes on <a href=\"https://github.com/apache/spamassassin/blob/trunk/rules/25_spf.cf\">SPF</a> and <a href=\"https://github.com/apache/spamassassin/blob/trunk/rules/25_dkim.cf\">DKIM</a>"
+---
+
+import Drift from '../../components/header/Drift.astro';
+import Night from '../../components/header/Night.astro';
+import Route from '../../components/header/Route.astro';
+import Written from '../../components/header/Written.astro';
+import Shot from '../../components/place/Shot.astro';
+import Table from '../../components/Table.astro';
+import d from '../../generated/header.json';
+
+{/* The times, the checks of the signature, the other letters of that night and the clock of 2004 come from python/header.py. */}
+
+export const says = (ok) => (ok ? 'valid' : 'fails');
+
+In April 2025 somebody at EasyDMARC, a company that checks email for a living, was called by a shaken friend. The friend had a letter from Google. It said that Google had been served with a subpoena, a legal order, for everything in his account, and there was a link to the case.
+
+The sender's address was Google's. So was the digital signature, and it was valid. A few days later a software developer got such a letter too, and Gmail had put it in one conversation with his real security alerts.
+
+Google really had written it. You get such an alert when a new app is let into your account, and the alert names the app. The thieves had let an app of their own into an account of their own, and had put their story where the name of the app goes. Then they passed Google's alert on to other people, without touching a letter of it.
+
+<Table head={['In the letter', 'It said', 'Who put it there']} rows={[
+  ['The sender', 'accounts.google.com', 'Google'],
+  ['The signature', 'accounts.google.com', 'Google'],
+  ['The recipient', 'me@ a domain made up to sound like Google’s servers', 'Google'],
+  ['Handed in by', 'fwd-04-1.fwd.privateemail.com', 'The server that received it'],
+]} />
+
+Google first answered that everything was working as intended. Then it thought again and [told Cointelegraph](https://tr.tradingview.com/news/cointelegraph:401780c9f094b:0-ens-founder-warns-of-google-spoof-that-tricks-users-with-a-fake-subpoena/) that it was closing the way by which text of any length got into the alert. The key behind the signature has been withdrawn since. We asked for it on 1 January 2027 and got an empty one.
+
+Still, the fourth line had been there from the first day, for anyone who opened the header.
+
+## Who writes which line
+
+<Shot name="card" from="header" first alt="A brown Soviet postcard with a large blue stamp of an airship, a red and a green one. Two round Moscow postmarks with an airship lie over the stamps. A smaller postmark of Friedrichshafen stands upside down in the middle, and the address is typed at the lower right.">Public domain, scan from Wikimedia Commons, made smaller.</Shot>
+
+This card flew from Moscow to Lake Constance in an airship. The sender typed the address. The postmarks are the work of two post offices, and each gives its name and a date: Moscow on 10 September 1930, Friedrichshafen on the 11th, between eleven and twelve.
+
+An email has both as well, in a block of text that your mail program hides from you. That's the header. The sender fills in the lower part and can write anything there. Each server that takes the letter over puts a line on top, which begins with the word Received, and [mustn't change the lines below it](https://www.rfc-editor.org/rfc/rfc5321.html#section-4.4).
+
+<Written>The [letter that announced RFC 9989](https://mailarchive.ietf.org/arch/msg/ietf-announce/TnhqEOvOXNnWDphv9uzf7i_TMhk/), the newest standard against false senders. We left out some lines.</Written>
+
+So read it from the bottom up. This letter was written, stamped by its own server and taken in by the next one within a second. The -0700 says that these clocks run seven hours behind UTC, or world time. Other servers write in other zones, and you have to bring all of them to UTC before you compare anything.
+
+A liar can add Received lines of his own, but only below the first honest server. Begin at the top, with the server of your own mail provider, and go down as long as you know who is writing.
+
+The letter has two senders, by the way. You see the one after From. The one after Return-Path stood on the envelope, and there it's a machine.
+
+## What the three checks tell you
+
+<Table head={['Check', 'What it asks', 'What it leaves open']} rows={[
+  ['SPF', 'May this server hand in letters for the domain in the Return-Path?', 'You seldom see that domain, and it needn’t be the one after From'],
+  ['DKIM', 'Did the domain after d= sign this text, and is it unchanged?', 'For whom the letter was, and how it got to you'],
+  ['DMARC', 'Does one of those two domains belong to the one after From?', 'Whether the letter is honest'],
+]} />
+
+In April 2025 the forwarder was allowed to send for himself, so SPF passed. The signature was Google's, so DKIM passed. DMARC wants only one of the two to fit the sender, and the signature did. All three were right. Nobody had asked them whether the letter was meant for this man.
+
+The DKIM standard described the trick [in 2011](https://www.rfc-editor.org/rfc/rfc6376.html#section-8.6). The one for DMARC says that a pass "[does not guarantee](https://www.rfc-editor.org/rfc/rfc9989.html#section-1)" that a letter is safe. A [new kind of signature](https://datatracker.ietf.org/doc/draft-ietf-dkim-dkim2-spec/), which also names the recipient, is being worked on.
+
+The results are written into the header too, after Authentication-Results, and a sender can write such a line himself. Believe the one from your own provider.
+
+## How to see it in your own mail
+
+<Table head={['Program', 'Where to click']} rows={[
+  ['Gmail in a browser', '<a href="https://support.google.com/mail/answer/29436">Open the letter, More beside Reply, Show original</a>'],
+  ['Outlook, new or in a browser', '<a href="https://support.microsoft.com/en-us/outlook/view-internet-message-headers-in-outlook">More actions, View, View message details</a>'],
+  ['Outlook, classic', 'Double-click the letter, File, Properties, and look for the box Internet headers'],
+  ['Apple Mail', '<a href="https://support.apple.com/guide/mail/show-detailed-email-headers-mlhlp1089/16.0/mac/15.0">View, Message, All Headers</a>'],
+]} />
+
+In Gmail the small arrow below the sender's name is [enough for a first look](https://support.google.com/mail/answer/180707). It says who mailed the letter and who signed it.
+
+## What you have
+
+<Shot name="page" from="header" alt="The top of a page in a mail archive. The title is Nomcom Chair 2025/2026, the sender's name is covered, the address ends in isoc.org, and the time is Tuesday, 15 April 2025, 02:13 UTC. Below are the first lines of the letter.">The letter in the archive of the IETF. We covered the sender's name.</Shot>
+
+The Internet Society sent this letter to two lists of the IETF, where the standards of the internet are written. The lists are public, with the headers. Here is [its page](https://mailarchive.ietf.org/arch/msg/ietf-announce/p6vZCpNXO9UWzQnFvnB91wBKxc8/), where you click on Show header, and here is [the whole letter as a file](https://mailarchive.ietf.org/arch/msg/ietf-announce/p6vZCpNXO9UWzQnFvnB91wBKxc8/download/). This is a short version:
+
+```
+Received: from localhost by mail2.ietf.org;
+    Mon, 14 Apr 2025 19:13:54 -0700
+X-Spam-Status: No, tests=[DKIM_VALID_AU, SPF_NONE, …]
+Authentication-Results: mail2.ietf.org; dkim=pass header.d=isoc.org
+Received: from mail2.ietf.org by localhost (amavisd-new);
+    Mon, 14 Apr 2025 19:13:53 -0700
+Received: from CH5PR02CU005.outbound.protection.outlook.com
+    [40.107.200.73] by mail2.ietf.org;
+    Mon, 14 Apr 2025 19:09:30 -0700
+ARC-Authentication-Results: mx.microsoft.com;
+    spf=pass; dmarc=pass; dkim=pass
+DKIM-Signature: d=isoc.org; s=selector2; h=From:Date:Subject:…
+Received: from MN2PR06MB5439 by SJ0PR06MB8928 (prod.outlook.com);
+    Mon, 14 Apr 2025 16:14:29 +0000
+Received: from MN2PR06MB5439 by MN2PR06MB5439 (prod.outlook.com);
+    Mon, 14 Apr 2025 16:14:28 +0000
+authentication-results: dkim=none (message not signed); dmarc=none
+```
+
+You will need the whole one. The people in the letter don't matter here, so please leave them alone.
+
+## Your assignment
+
+Write one page that a stranger can check.
+
+1. Say for every line above who wrote it.
+2. Put all the times on one clock, UTC. When was the letter written, and when did it go out to the list?
+3. It lay still twice, for hours. Where was it each time, and what was it waiting for?
+4. Four lines report on the checks, and they disagree. Which one would you go by?
+5. Check the signature yourself. Save the file as letter.eml. If you have Python, `pip install dkimpy` gives you a small program, and `dkimverify < letter.eml` does the rest. Explain what it says. Is the letter genuine?
+6. Open one letter in your own mailbox. Who handed it in, who signed it, and is either of them the one you see after From? Don't paste that header into other people's websites, your address is in it.
+
+Mark each claim as established, likely or unknown. Nothing has to be sent to anybody.
+
+Stop after two hours, wherever you are. If you are stuck for twenty minutes, open one hint.
+
+<div class="hints">
+<details><summary>First hint, on the times</summary><p>Add seven hours to everything that ends in -0700. In the short version above, all three of those times move into the next day.</p></details>
+<details><summary>Second hint, on the second wait</summary><p>The program that runs the list is called Mailman. Its lines begin with X-Mailman. One says which rule the letter ran into, and another when somebody let it through.</p></details>
+<details><summary>Third hint, on the first wait</summary><p>One letter can't tell you whose fault it was. Others came to the same server that night. Look in the lists <a href="https://mailarchive.ietf.org/arch/browse/anima/">anima</a>, <a href="https://mailarchive.ietf.org/arch/browse/tls/">tls</a> and <a href="https://mailarchive.ietf.org/arch/browse/quic/">quic</a> for letters that arrived at about 02:15 UTC on 15 April 2025, and see who handed them in.</p></details>
+<details><summary>Fourth hint, on the signature</summary><p>After h= the signature names the lines that it covers. Compare them with <a href="https://mailarchive.ietf.org/arch/msg/ietf/biWEr0DTvGoDL3T20IZZXFX5VyI/">the same letter in the other list</a>.</p></details>
+<details>
+<summary>In case the key has gone</summary>
+
+The program asks DNS, the internet's directory, for the public key of isoc.org. If there is none by the time you read this, take the one we got on 1 January 2027:
+
+<pre><code>{`import dkim
+key = (b"${d.key.replace(/(.{58})/g, '$1"\n  b"')}")
+letter = open("letter.eml", "rb").read()
+print(dkim.verify(letter, dnsfunc=lambda *a, **k: key))`}</code></pre>
+
+</details>
+</div>
+
+<div class="halt"><b>Stop here and write your page</b><p>Below are both waits and the check of the signature.</p></div>
+
+## The stations on one clock
+
+<Route>The strip shows who had the letter. Times from its header.</Route>
+
+If you compared 16:14 with 19:09 as they stand, you got three hours. It was nearly ten, and by then it was the next day.
+
+The second wait is the easy one. The list takes letters from members only, and the sender wasn't one. The header says so: `X-Mailman-Rule-Hits: nonmember-moderation`. Somebody let it through at 8:31 in the morning, by the server's clock.
+
+## The first wait
+
+Perhaps the server of the IETF was down. To find out, we took the letters of April 2025 from {d.april.lists} lists and looked at who else had come in.
+
+<Night>Letters to {d.april.lists} lists of the IETF. One from Microsoft, which came through at 00:47 on the 14th, isn't drawn.</Night>
+
+It wasn't down. From midnight on the 14th until {d.night.last} the next night it took in {d.night.others} letters from Google, Cisco and others, and the slowest needed four minutes. Microsoft got one through at 00:47. Its next twelve waited for eight to nineteen hours, and then all of them arrived within ten minutes.
+
+Our first count made some of these waits much shorter. Microsoft had moved the letters from one of its servers to another while they waited, and we had counted from the last of them.
+
+Is it Microsoft's fault, then? One letter from Comcast was stuck that night as well, and it got through four hours after the rest. Something had closed the way between some large senders and this one server. Received lines can't tell you on which side. We looked for a notice from either and found none.
+
+## Checking the signature
+
+The program says `signature verification failed`, although the IETF's server had written `dkim=pass` on the day. So something was changed afterwards. The signature covers the lines From, Date, Subject and a few more, and at the very bottom of the header there are two dates.
+
+<Shot name="dates" from="header" alt="The end of the header on the archive's page. Two lines are marked: Date, Tuesday 15 April 2025 02:13:55, and X-Original-Date, Monday 14 April 2025 16:14:28.">The end of the header in the archive. We marked the two lines.</Shot>
+
+As it comes, Mailman [replaces the date](https://gitlab.com/mailman/mailman/-/raw/master/src/mailman/config/schema.cfg) of a letter that is more than a day old when it's archived. It keeps the first one under another name, and it only does that in the archive's copy. Ours was only 23 hours old and lost its date all the same.
+
+That comes from the trap of our first hint. Mailman [takes the present time](https://gitlab.com/mailman/mailman/-/raw/master/src/mailman/runners/archive.py) in UTC and the date of the letter in the server's own zone, and on this server that makes every letter look seven hours older. The {d.april.letters.toLocaleString('en-GB')} letters of that month agree. The oldest that kept its date was {d.april.oldest} hours old, and the youngest of the {d.april.redated} that lost it was {d.april.youngest}.
+
+We deleted the new Date line and gave X-Original-Date its old name back. Then we changed other things, one at a time.
+
+<Table head={['What we did', 'The signature']} rows={[
+  ['Took the letter as it lies in the archive', says(d.tests.archived)],
+  ['Took the same letter from the other list', says(d.tests.twin)],
+  ['Put the first date back', `<b>${says(d.tests.date)}</b>`],
+  ['Then made one small letter in the text a capital', says(d.tests.text)],
+  ['Then did the same in the subject', says(d.tests.subject)],
+  ['Then added one more station, as a forwarder would', says(d.tests.station)],
+  ['Then changed a time in a Received line', says(d.tests.time)],
+  ['Then changed the recipient after To', says(d.tests.to)],
+]} />
+
+The letter is genuine, then, and nobody has touched its text. Look at the last three rows, though. The signature doesn't protect the stations, and in this letter it doesn't even protect the line that says for whom it was. DKIM isn't made to cover the way a letter takes. That's how Google's alert could be passed on with a valid one.
+
+## Which report counts
+
+<Table head={['The line', 'Who wrote it', 'What it’s worth']} rows={[
+  ['dkim=none, dmarc=none', 'Microsoft, before it signed the letter', 'Nothing, it came too early'],
+  ['spf=pass, dmarc=pass, dkim=pass', 'Microsoft, about its own customer', 'It’s the sender’s side speaking'],
+  ['dkim=pass for isoc.org', 'The server of the IETF, on arrival', '<b>This one counts</b>'],
+  ['DKIM_VALID_AU, SPF_NONE', 'The spam filter of the IETF', 'It counts too, and says the same about the signature'],
+]} />
+
+One small puzzle is left. SPF_NONE means that isoc.org has no rule about its servers, and Microsoft writes that the letter follows the rule. We couldn't find out why.
+
+## The page we would hand in
+
+> **The letter "Nomcom Chair 2025/2026"**
+>
+> **Established.** It was signed for isoc.org, and its sender, date, subject and text are as they were signed. It reached the IETF on 15 April 2025 at 02:09:30 UTC and was let through to the list at 15:31:00.
+>
+> **Likely.** It was written on 14 April at 16:14:28 UTC. Only Microsoft's clock says so, but eleven more letters from there were late in the same way. The list's own program changed the date in the archive.
+>
+> **Unknown.** What held up the letters from Microsoft until 02:09. Why the two servers disagree about SPF. Who sat at the keyboard: the signature speaks for the domain and for nobody in person.
+>
+> **What would change our mind.** A third copy with a valid signature and another date.
+
+## Mark your page
+
+This scale is ours, there is no official one. It has 100 points.
+
+<Table head={['Points', 'For what']} rows={[
+  ['15', 'Every line has a writer'],
+  ['20', 'All times are in UTC, and the two waits are right to the minute'],
+  ['10', 'You know what the second wait was for'],
+  ['15', 'For the first wait you looked at other letters, or you wrote "unknown"'],
+  ['10', 'You go by the report of the IETF’s server, and you say why'],
+  ['20', 'You found the line that breaks the signature'],
+  ['10', 'You did the same with a letter of your own'],
+]} />
+
+## A second assignment, fifteen minutes
+
+On 17 August 2004 the same list announced RFC 3845. These are its stations, in the order of [the header](https://mailarchive.ietf.org/arch/msg/ietf-announce/heROyts0bMoC3RwNN-fdnCnUHYc/).
+
+<Table head={['', 'From', 'Taken by', 'Its clock']} rows={[
+  ['7', 'ietf-mx', 'ietf.org', '20:23:16 -0400'],
+  ['6', 'megatron', 'ietf-mx', '20:29:37 -0400'],
+  ['5', 'megatron', 'megatron', '20:20:26 -0400'],
+  ['4', 'ietf.org', 'megatron', '20:19:47 -0400'],
+  ['3', 'ietf-mx', 'ietf.org', '20:19:46 -0400'],
+  ['2', 'boreas', 'ietf-mx', '20:26:06 -0400'],
+  ['1', 'adma', 'boreas', '17:18:23 -0700'],
+]} />
+
+One of these clocks is wrong. Which one, by how much, and when did the letter really pass it?
+
+<div class="hints">
+<details>
+<summary>The answer, for when you have yours</summary>
+
+It's ietf-mx. The letter leaves it at 20:26:06 and arrives at 20:19:46. Later it comes through once more, and again it arrives about six minutes and twenty seconds before it left. Boreas in California, ietf.org and megatron agree with one another. So the clock was at least 6 minutes and 20 seconds fast, and the letter passed it for the first time between 00:18:23 and 00:19:46 UTC on 18 August.
+
+All the letters of that list went through the same machine, so we could watch its clock for a year.
+
+<Drift>From the announcement list of the IETF. The neighbour is ietf.org.</Drift>
+
+In July it began to gain about {Math.round(d.clock.a_day)} seconds a day. Somebody put it right three times, and it ran away again each time. In February 2005 it was nearly 24 minutes ahead.
+
+If a letter seems to arrive before it was sent, look at the clocks first.
+
+</details>
+</div>

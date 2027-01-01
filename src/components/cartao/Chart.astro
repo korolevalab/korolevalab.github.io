@@ -1,0 +1,67 @@
+---
+/** `payments`: how large the card payments of two monthly statements are, with one of them marked. `rain`: the rain of 2024 in the town, by month, against the usual. The numbers come from python/cartao.py. */
+import d from '../../generated/cartao.json';
+interface Props { which: 'payments' | 'rain'; title: string; sub: string }
+const { which, title, sub } = Astro.props;
+const { payment: p, rain: r } = d;
+const n = (v: number) => v.toLocaleString('en-GB');
+const from = (i: number) => 10 ** ((p.first + i) / p.step);
+const near = (v: number) => n(Number(v.toPrecision(2)));
+const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const most = Math.max(...p.heaps), wettest = Math.max(...r.year, ...r.mean);
+const ticks = [100, 1000, 10000, 100000, 1000000].map((v) => ({ v, at: (100 * (Math.log10(v) * p.step - p.first)) / p.heaps.length }));
+const say = which === 'payments'
+  ? `Columns for ${n(p.all - p.left_out)} payments by size, from 100 reais to ${near(p.largest)}. Most lie between 1,000 and 300,000. One column far to the right, near 1.6 million, is marked.`
+  : `Twelve columns. ${months.map((m, i) => `${m} ${r.year[i]} millimetres, usually ${r.mean[i]}`).join('. ')}.`;
+---
+<figure>
+  <div class="frame">
+    <p class="fig-title">{title}</p>
+    <p class="fig-sub">{sub}</p>
+    {which === 'payments' ? (
+      <div class="plot" role="img" aria-label={say}>
+        {p.heaps.map((count, i) => <span title={`R$ ${near(from(i))} to ${near(from(i + 1))}: ${count} payment${count === 1 ? '' : 's'}`}><i class:list={[i === p.ours && 'on']} style={`height:${(100 * count) / most}%`}>{count === most && <b>{count}</b>}</i></span>)}
+        <em style={`right:${100 - (100 * (p.ours + .5)) / p.heaps.length}%`}>R$ 1.59 million</em>
+        <u style={`left:${(100 * (p.ours + .5)) / p.heaps.length}%`}></u>
+      </div>
+      <div class="scale">{ticks.map(({ v, at }) => <span style={`left:${at}%`}>{v === 1000000 ? '1 million' : n(v)}</span>)}</div>
+    ) : (
+      <div class="plot rain" role="img" aria-label={say}>
+        {r.year.map((v, i) => <span title={`${months[i]}: ${v} mm in 2024, usually ${r.mean[i]} mm`}><i class="on" style={`height:${(100 * v) / wettest}%`}>{[2, 10].includes(i) && <b>{v}</b>}</i><s style={`bottom:${(100 * r.mean[i]) / wettest}%`}></s></span>)}
+      </div>
+      <div class="scale months">{months.map((m) => <span>{m[0]}<small>{m.slice(1, 3)}</small></span>)}</div>
+      <p class="legendline"><span><i></i>2024</span><span><s></s>Mean of 1991 to 2020</span></p>
+    )}
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<style>
+  .plot { position: relative; display: flex; align-items: flex-end; gap: 2px; height: 230px; margin-top: 34px; border-bottom: 1px solid #c9c4d2; }
+  .plot > span { position: relative; flex: 1; min-width: 0; height: 100%; display: flex; align-items: flex-end; justify-content: center; }
+  .plot > span > i { position: relative; width: 100%; max-width: 24px; border-radius: 4px 4px 0 0; background: #cfc9d8; }
+  .plot > span > i.on { background: var(--violet); }
+  .plot > span:hover > i { opacity: .8; }
+  .plot b { position: absolute; left: 50%; bottom: calc(100% + 5px); transform: translateX(-50%); font: 600 13.5px/1 Manrope, sans-serif; color: var(--ink); }
+  .plot em { position: absolute; bottom: 132px; margin-right: -8px; font: 600 15px/1.2 Manrope, sans-serif; color: var(--ink); white-space: nowrap; }
+  .plot u { position: absolute; bottom: 14px; width: 1px; height: 112px; background: var(--muted); }
+  .rain { gap: 6px; }
+  .rain s { position: absolute; left: 50%; width: 100%; max-width: 34px; height: 2px; transform: translate(-50%, 1px); background: var(--ink); box-shadow: 0 0 0 1.5px #fff; }
+  .scale { position: relative; height: 24px; margin-top: 8px; font: 500 13.5px/1.3 Manrope, sans-serif; color: var(--muted); }
+  .scale > span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+  .scale > span:first-child { transform: none; }
+  .months { display: flex; gap: 6px; }
+  .months > span, .months > span:first-child { position: static; flex: 1; min-width: 0; text-align: center; transform: none; }
+  .months small { font-size: inherit; }
+  .legendline { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 14px 0 4px; font-size: 13.5px; line-height: 1.4; color: var(--muted); }
+  .legendline i, .legendline s { display: inline-block; margin-right: 8px; }
+  .legendline i { width: 11px; height: 11px; border-radius: 3px; background: var(--violet); vertical-align: -1px; }
+  .legendline s { width: 20px; height: 2px; background: var(--ink); vertical-align: 4px; }
+  @media (max-width: 600px) {
+    .plot { height: 180px; }
+    .plot em { bottom: 110px; }
+    .plot u { height: 90px; }
+    .rain, .months { gap: 3px; }
+    .scale { font-size: 12px; }
+    .months small { display: none; }
+  }
+</style>

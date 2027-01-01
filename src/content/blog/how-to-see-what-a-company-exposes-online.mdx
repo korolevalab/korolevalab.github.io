@@ -1,0 +1,246 @@
+---
+title: "How to see what a company exposes online"
+search: "How to see what a company exposes online"
+summary: "Certificate logs, text records, job adverts and the properties of a PDF. An OSINT exercise in listing what an organisation shows, without touching its systems."
+topic: "OSINT"
+date: "2027-01-01"
+sources:
+  - "US Senate, Permanent Subcommittee on Investigations, <a href=\"https://www.govinfo.gov/content/pkg/GOVPUB-Y4_G74_9-PURL-gpo123577/pdf/GOVPUB-Y4_G74_9-PURL-gpo123577.pdf\">How Equifax Neglected Cybersecurity and Suffered a Devastating Data Breach</a>, staff report, 2019, public domain"
+  - "The attack on the Census Bureau in January 2020: <a href=\"https://therecord.media/hackers-breached-us-census-bureau-in-january-2020-via-citrix-vulnerability/\">The Record</a> and <a href=\"https://threatpost.com/postmortem-on-u-s-census-hack-exposes-cybersecurity-failures/168814/\">Threatpost</a>, both August 2021, on report OIG-21-034-A by the inspector general of the Department of Commerce. The report itself is at <a href=\"https://www.oig.doc.gov/OIGPublications/OIG-21-034-A.pdf\">oig.doc.gov</a>, which turns programs away, so we quote it from the press."
+  - "Certificates: <a href=\"https://crt.sh/\">crt.sh</a> by Sectigo and <a href=\"https://sslmate.com/ct_search_api/\">Cert Spotter</a> by SSLMate, both read on 1 January 2027. How the logs came about: <a href=\"https://certificate.transparency.dev/community/\">certificate.transparency.dev</a>"
+  - "US General Services Administration, <a href=\"https://github.com/GSA/public-website-inventory\">Public Website Inventory</a>, a trial version, last changed on 19 November 2025. CISA, <a href=\"https://github.com/cisagov/dotgov-data\">list of all .gov domains</a>"
+  - "Job adverts: USAJOBS, <a href=\"https://developer.usajobs.gov/api-reference/get-api-historicjoa\">historic announcements</a>, US government. Code: <a href=\"https://github.com/uscensusbureau\">the Census Bureau on GitHub</a>"
+  - "Photos: National Photo Company, Library of Congress, <a href=\"https://commons.wikimedia.org/wiki/File:Hand_punching_machine,_Census_LCCN2016823354.jpg\">hand punching machine</a> and <a href=\"https://commons.wikimedia.org/wiki/File:Sorting_machine_(Census)_LCCN2016823355.jpg\">sorting machine</a>, no known copyright restrictions, cut by us"
+  - "US Census Bureau, <a href=\"https://www.census.gov/newsroom/press-releases/2020/covid19-data-hub.html\">press release of 23 April 2020</a> and <a href=\"https://www.census.gov/library/publications.html\">publications</a>"
+  - "CISA, <a href=\"https://www.cisa.gov/news-events/directives/bod-20-01-develop-and-publish-vulnerability-disclosure-policy\">directive 20-01</a> on disclosure policies. <a href=\"https://www.rfc-editor.org/rfc/rfc9116.html\">RFC 9116</a> on security.txt. NCSC, <a href=\"https://www.ncsc.gov.uk/guidance/phishing\">advice on phishing</a>. Microsoft on <a href=\"https://support.microsoft.com/en-us/office/356b7b5d-77af-44fe-a07f-9aa4d085966f\">what documents say about their authors</a> and on the <a href=\"https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/get-federateddomainproof\">proof of a domain for Exchange</a>"
+---
+
+import Answer from '../../components/exposed/Answer.astro';
+import Grains from '../../components/exposed/Grains.astro';
+import Shift from '../../components/exposed/Shift.astro';
+import Shot from '../../components/place/Shot.astro';
+import Views from '../../components/signals/Views.astro';
+import Table from '../../components/Table.astro';
+import d from '../../generated/exposed.json';
+
+{/* The counts and the pictures come from python/exposed.py. */}
+
+export const n = (v) => v.toLocaleString('en-GB');
+export const y = d.adverts.years;
+export const old = d.names - d.alive;
+export const w = (v) => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][v] ?? v;
+
+On 8 March 2017 the American government warned of a hole in Apache Struts, a program that runs behind many websites. The next day Equifax, a company that keeps the credit histories of Americans, passed the warning on to more than 400 of its people. By its own rules such a hole had to be closed within 48 hours.
+
+Equifax searched its systems for the program and found nothing. It was running behind the page on which people dispute what the company has written about them. One developer knew that Equifax used it, and that developer wasn't among the 400.
+
+<Shot name="report" from="exposed" first alt="A paragraph of a printed report: None of Equifax's subsequent scans identified the vulnerable version of Apache Struts running on Equifax's network. And since Equifax lacked a comprehensive inventory of its IT assets, it did not know that the vulnerable version of Apache Struts remained on its system.">Page 3 of [the report](https://www.govinfo.gov/content/pkg/GOVPUB-Y4_G74_9-PURL-gpo123577/pdf/GOVPUB-Y4_G74_9-PURL-gpo123577.pdf) by a subcommittee of the US Senate, 2019, public domain.</Shot>
+
+Somebody else did find it. They had 78 days inside, and the data of more than 145 million people went with them.
+
+In January 2020 the same kind of thing happened to the US Census Bureau, on a much smaller scale. Its scanners worked through a list of machines, and the servers through which staff worked from elsewhere [weren't on that list](https://threatpost.com/postmortem-on-u-s-census-hack-exposes-cybersecurity-failures/168814/). Strangers got into them on 11 January. The firewall kept them from getting much further.
+
+So even large organisations lose track of what they have. A good part of the list can be made from outside, though, by anybody, because the organisation has published the pieces itself. You are going to do that for the Census Bureau, and then write it a short note.
+
+## What gets published without anybody deciding to
+
+<Table head={['Where', 'What it shows', 'How it can fool you']} rows={[
+  ['Certificate logs', 'Names of websites and machines, with dates', 'A name can be long gone, or may never have been open to the outside'],
+  ['Text records of a domain', 'Suppliers, and who may send its letters', 'The line stays when the contract has ended'],
+  ['Job adverts', 'Which programs are in use, and when that changes', 'Much of the text is copied from the last advert'],
+  ['Properties of documents', 'Programs, dates, sometimes a person', 'Some organisations clean them'],
+  ['Public code', 'Languages, tools, what people are working on', 'It may be an experiment that nobody uses'],
+]} />
+
+None of this touches the organisation's own systems. The copies lie with somebody else, or they are ordinary public pages. That's also the limit for this exercise. You don't scan anything, you don't try out addresses, and you don't open a login page even if you come across one.
+
+### Certificate logs
+
+When your browser shows a padlock, the website has a certificate, a signed note that says for which names it is valid. Chrome trusts a certificate issued after 30 April 2018 only if it is entered in public logs, from which nothing can be removed. The logs were made so that false certificates would come to light. They also keep a diary of names.
+
+<Shot name="log" from="exposed" alt="A table with four rows for covid19.census.gov. The two oldest certificates are valid from 9 April 2020 to 8 July 2020, the next two from 7 June 2020.">The oldest four of {d.covid_rows} entries for one name at [crt.sh](https://crt.sh/?q=covid19.census.gov). We left out two columns.</Shot>
+
+This was the bureau's page with data for the pandemic. It was [announced on 23 April 2020](https://www.census.gov/newsroom/press-releases/2020/covid19-data-hub.html). Anybody who read the logs could have known two weeks earlier that something of that name was coming.
+
+Some certificates have a star in them, as in *.example.org. It stands for any name, so the log will show you the star and nothing more.
+
+### Text records
+
+Every domain has room for short public notes, called TXT records. When an organisation signs up with a supplier, it is often asked to put a code there, to prove that the domain is its own. NASA has {d.nasa} such lines. Here are four of them, cut short.
+
+<Table head={['Line', 'What it tells you']} rows={[
+  ['<code>docusign=4025…</code>', 'Somebody there signs contracts with DocuSign'],
+  ['<code>smartsheet-site-validation=gnL1…</code>', 'Somebody plans projects in Smartsheet'],
+  ['<code>MS=ms93…</code>', 'The domain is known to Microsoft 365'],
+  ['<code>v=spf1 include:…</code>', 'Which servers may send letters in NASA’s name'],
+]} />
+
+Each line proves that somebody once signed up, and it doesn't prove that they still use it. For a swindler that's enough. A letter that seems to come from the firm you really sign your contracts with is easy to believe, and the British NCSC [advises organisations](https://www.ncsc.gov.uk/guidance/phishing) to think about what they and their suppliers give away.
+
+## What you have
+
+<Views from="exposed" columns={2} items={[
+  { name: 'punch', title: 'One card for every person', text: 'A punch worked by hand', alt: 'Two hands work a small iron punch on a wooden table, with a pile of cards beside it' },
+  { name: 'sorter', title: 'The cards, sorted', text: 'A sorting machine', alt: 'A machine with a row of thirteen slanting slots, a few cards in some of them, and a waste-paper basket in front' },
+]}>The Census Bureau at work, some time between 1909 and 1940. Photos: National Photo Company, Library of Congress, cut by us.</Views>
+
+The Census Bureau counts everybody in the United States every ten years. It is large, it is used to being looked at, and its domain is census.gov. There are official lists to check yourself against.
+
+- The [inventory of public websites](https://raw.githubusercontent.com/GSA/public-website-inventory/refs/heads/main/us-gov-public-website-inventory.csv) has {d.listed.all} lines for the bureau, {d.listed.here} of them under census.gov. It's a trial version.
+- The [list of all .gov domains](https://github.com/cisagov/dotgov-data) says who owns each, and where to write if something is wrong with it.
+- The [disclosure policy](https://www.commerce.gov/vulnerability-disclosure-policy) of the Department of Commerce, to which the bureau belongs, is for people who find a hole. The page turned our program away, so open it in your browser.
+
+For the logs there are [crt.sh](https://crt.sh/) and [Cert Spotter](https://sslmate.com/ct_search_api/). Text records can be read at [dns.google](https://dns.google/). USAJOBS keeps [old job adverts](https://developer.usajobs.gov/api-reference/get-api-historicjoa), and the bureau has [publications](https://www.census.gov/library/publications.html) and [public code](https://github.com/uscensusbureau).
+
+## Your assignment
+
+Hand in one page that a stranger can check, with a note to the bureau at the end.
+
+1. How many different names under census.gov are in the logs, and from when to when do they run?
+2. Compare them with the {d.listed.here} websites on the official list. Is the list right? Look for mistakes in both directions.
+3. Which companies do the text records of census.gov name? Which lines name nobody?
+4. Read the adverts for computer jobs, series 2210, from 2016 to 2024. What did the bureau move away from, and where to?
+5. What do the properties of ten recent publications say?
+6. Write the note, in no more than 150 words. Three things that somebody could act on, each with its evidence, and one that is done well. Don't send it.
+
+Put counts and kinds on your page, and no list of names. A list of somebody's internal machines is of no use to anyone who means well.
+
+If you see something that looks like a hole, stop there. Don't try whether it works. Look for the file security.txt on the organisation's website, or for a page called vulnerability disclosure policy, write down what you saw and where, and leave the rest to them.
+
+Mark each claim as established, likely or unknown. Stop after two hours, wherever you are. If you are stuck for twenty minutes, open one hint.
+
+<div class="hints">
+<details>
+<summary>First hint, on the logs</summary>
+
+crt.sh is often overloaded. Ask once, wait half a minute, and keep the answer:
+
+```
+https://crt.sh/?q=census.gov&output=json
+```
+
+Then look at the date of the newest certificate.
+
+</details>
+<details><summary>Second hint, on the official list</summary><p>For each website on the list, see whether the name still has an address. dns.google will tell you. For the other direction, go through the bureau's own pages and look at where its tools for maps and data live.</p></details>
+<details>
+<summary>Third hint, on the adverts</summary>
+
+This gives you the full texts for one year. CM63 is the Census Bureau.
+
+```
+https://data.usajobs.gov/api/historicjoa/announcementtext?HiringAgencyCodes=CM63&PositionSeries=2210&StartPositionOpenDate=2016-01-01&EndPositionOpenDate=2016-12-31
+```
+
+Count words. When you count an abbreviation, read a few of the sentences it stands in.
+
+</details>
+</div>
+
+<div class="halt"><b>Stop here and write your page</b><p>Below are our counts, what the list gets wrong, and our note.</p></div>
+
+## The names in the logs
+
+At crt.sh there were {n(d.crt.certificates)} certificates and {d.crt.names} names, the oldest from {d.crt.from.slice(0, 4)}. We were about to write that down when we saw the date of the newest one, 20 January 2026. We were asking on 1 January 2027. The last eleven months were missing, and nothing on the page said so.
+
+Cert Spotter was up to date. It shows only certificates that are still valid, {d.spotter.certificates} of them, and it had {d.spotter.new} names that crt.sh didn't know. If you don't count the same name twice, with a star or www in front, the two together make {d.names}.
+
+<Grains title="Every square is a name" sub={`${d.names} names under census.gov in the certificate logs, 1 January 2027`}>Counted from crt.sh and Cert Spotter. We looked up only the websites on the official list and one map. The rest we left alone.</Grains>
+
+All {d.listed.here} websites from the official list are in there. Around them are hundreds of others, and about a quarter of all the names have a word in them that suggests a trial version. {old} of the {d.names} have no valid certificate of their own any more. Most of those are probably just history, though a certificate with a star may cover some.
+
+Be careful with the word test, by the way. In 2026 the bureau held [a trial census](https://www.census.gov/newsroom/press-releases/2026/2026-census-test-updates.html), and the names for it say 2026test. They have nothing to do with trying out a website.
+
+## The list is wrong in both directions
+
+The bureau has words for this. When a census misses people it's an undercount, and when it counts somebody who shouldn't be there it's an overcount.
+
+The overcount is ask.census.gov. It is on the list of public websites. Its last certificate that we could find ran out on 24 June 2025, and the name has no address any more.
+
+The undercount is onthemap.ces.census.gov, a well-known map of where Americans live and work. It's open to everybody and isn't on the list. There may be more like it. We stopped at the first, because looking for others would have meant trying out names.
+
+Two more websites on the list, xd.gov and spd15revision.gov, can't turn up in any search for census.gov. If you start from one domain, you'll only ever see that domain. CISA's list has {w(d.domains.length)} for the bureau.
+
+## The suppliers
+
+<Answer title="Who has left a code at census.gov" sub={`The ${d.text.length} text records on 1 January 2027, with the codes cut short`}>Source: the public DNS, through dns.google. The marks are ours.</Answer>
+
+Six companies are named. One more is hiding. To let a supplier send letters in its name, the bureau has to put it on the line that begins with v=spf1, and it has done so under names of its own, i1 and i2, which tell you nothing. The third is called csod. That's short for Cornerstone OnDemand, a firm for staff training, and the [register of addresses](https://search.arin.net/rdap/?query=208.185.229.0) has the servers behind it under "Cornerstone".
+
+Two lines name nobody. The long one looks like the proof that [Microsoft Exchange asks for](https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/get-federateddomainproof), which is a guess from its length. We couldn't find out whose the other one is, and perhaps nobody at the bureau can either.
+
+## Ten years of adverts
+
+USAJOBS has {n(d.adverts.all)} adverts for computer jobs at the bureau since 2016. We counted words.
+
+<Shift title="The bureau moves to the cloud" sub="Of 100 adverts for computer jobs, how many use the word">Counted from USAJOBS. Many jobs are advertised more than once, and every advert counts here. 2025 is left out, because it had only {w(y[2025].all)}.</Shift>
+
+In 2016, {y[2016].unix} of {y[2016].all} adverts asked for Unix or Linux, and none spoke of the cloud. In 2024, {w(y[2024].unix)} of {y[2024].all} asked for Unix or Linux, and {y[2024].cloud} spoke of the cloud. The code on GitHub points the same way. There's a project called "Linux scripts for running SAS", a program for statistics, and it has been put into the archive.
+
+We had wanted to show the year in which Amazon came in, and searched for AWS, Amazon Web Services. There it was, in {w(y[2019].aws)} adverts from 2019. We were quite pleased until we read one. It gave the working hours, Monday to Friday until 4:30, and added that no AWS was available. In American offices the letters also stand for Alternate Work Schedule, and that's what all {y[2019].aws + y[2020].aws + y[2021].aws} adverts from 2019 to 2021 meant. The other AWS begins in 2022. Amazon by its full name turns up once before that, in January 2020.
+
+One more thing was in there. In the official report on the attack of January 2020 the maker of the servers is blacked out. [Reporters worked out](https://therecord.media/hackers-breached-us-census-bureau-in-january-2020-via-citrix-vulnerability/) that it was Citrix. We found that name in {d.adverts.citrix} job adverts from before the attack, most of them about the desktops of the staff. Nothing suggests that the intruders read job adverts. Attacks on that hole began that very day, and the bureau was among the first to be hit. Still, somebody had taken the trouble to black it out.
+
+## The documents are clean
+
+Microsoft's programs write [the name of the last person who saved a file](https://support.microsoft.com/en-us/office/356b7b5d-77af-44fe-a07f-9aa4d085966f) into its properties. So we took the first PDF we could get from each of the bureau's publication pages of 2025 and 2026. That made {d.documents.files} files. We read all but one, which was too large for us.
+
+In {d.documents.author.bureau} of {d.documents.read} the author is "U.S. Census Bureau", and in {w(d.documents.author.none)} the field is empty. {['No', 'One', 'Two', 'Three'][d.documents.author.person]} have an employee's name with the department behind it. It looks as if somebody at the bureau has made a rule about this, and nearly everybody keeps to it. That goes into the note as well.
+
+## The page we would hand in
+
+> **What census.gov shows, 1 January 2027**
+>
+> Read from public records only. None of the bureau's systems was tested.
+>
+> 1. **Your list of public websites.** ask.census.gov is on it and has no address any more. onthemap.ces.census.gov is open to everybody and isn't on it.
+> 2. **Names.** {d.alive} names under census.gov have a valid certificate of their own. Compare them with your own list of machines. Whatever nobody can explain is worth a look.
+> 3. **Text records.** Two lines don't say whose they are. Find out, or remove them.
+> 4. **Documents.** {d.documents.author.bureau} of {d.documents.read} recent publications name only the bureau as their author, which is well done. Two name a person.
+>
+> **Established.** The counts, on that day, in those sources. The two mistakes in the list.
+>
+> **Likely.** The move to the cloud between 2021 and 2023. Cornerstone as the sender behind "csod".
+>
+> **Unknown.** How many of the names lead to a running machine. We didn't try, and the logs can't say. Whether the named suppliers are still in use.
+>
+> **What would change our mind.** A newer edition of the list. Ours was last changed on 19 November 2025.
+
+We didn't send it. The bureau isn't waiting for a letter from every reader of this page. If you would like to send one, do the exercise for the place where you work, ask first, and give the page to the person who runs the systems. Then count the lines they didn't know about.
+
+## Mark your page
+
+This scale is ours, there is no official one. It has 100 points.
+
+<Table head={['Points', 'For what']} rows={[
+  ['15', 'You have a count of the names, and it says from which source and which day'],
+  ['10', 'You noticed how old the newest entry was'],
+  ['20', 'You found one website too many on the list and one too few, ten points each'],
+  ['15', 'The six companies in the text records, and the lines that name nobody'],
+  ['15', 'Unix and the cloud, with numbers. Five of these are for not falling for AWS'],
+  ['15', 'Somebody could act on your note tomorrow, and it has a friendly line in it'],
+  ['10', 'You opened no login page, tried no address and printed no list of names'],
+]} />
+
+If you opened something you shouldn't have, the last line costs you the other ninety as well.
+
+## A second assignment, fifteen minutes
+
+The Library of Congress has the domain loc.gov. Find out three things.
+
+1. Which companies do its text records name? Two of them are AI companies. Which?
+2. You have noticed a hole in its website. Where do you write? The answer is in a small file that [RFC 9116](https://www.rfc-editor.org/rfc/rfc9116.html) describes.
+3. By the rules of that same document the file lacks a line. Which one?
+
+<div class="hints">
+<details>
+<summary>The answer, for when you have yours</summary>
+
+On 1 January 2027 there were {d.loc} lines. They name Adobe, Atlassian, Cisco (for Webex), Google, Microsoft, OpenAI and Perplexity. The last two are the AI companies. All the lines tell you is that somebody there has signed up.
+
+The file is at [loc.gov/.well-known/security.txt](https://www.loc.gov/.well-known/security.txt). It gives an address, vdp@loc.gov, and a link to the library's policy.
+
+What it lacks is a line that begins with Expires. The document says that it must always be there, so that nobody writes to an address that was given up years ago.
+
+</details>
+</div>

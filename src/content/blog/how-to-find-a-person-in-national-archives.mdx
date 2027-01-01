@@ -1,0 +1,251 @@
+---
+title: "How to find a person in national archives when the index doesn't know the name"
+search: "How to find a person in national archives"
+summary: "The Bounty's surgeon left Batavia in 1789 and was never heard of again. An OSINT exercise that starts in London's archive and is settled in The Hague's."
+topic: "OSINT"
+date: "2027-01-01"
+sources:
+  - "William Bligh, A Voyage to the South Sea, 1792, <a href=\"https://www.gutenberg.org/ebooks/15411\">Project Gutenberg</a>"
+  - "The muster book of the Bounty: The National Archives (TNA), <a href=\"https://discovery.nationalarchives.gov.uk/details/r/C4375042\">ADM 36/10744</a>. We haven't seen it. The entry is quoted as printed by the <a href=\"https://library.puc.edu/pitcairn/bounty/crew3.shtml\">Pitcairn Islands Study Center</a>, text by Sven Wahlroos"
+  - "The Dutch papers: Nationaal Archief, Den Haag, Verenigde Oost-Indische Compagnie (VOC), <a href=\"https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02\">1.04.02</a>, inventory numbers 3819, 3822, 3862, 3905, 8307, 10676, 10686 and 13275. The scans are in the <a href=\"https://www.nationaalarchief.nl/en/node/44203\">public domain</a>; we cut them"
+  - "The machine readings of those scans come from the <a href=\"https://globalise.huygens.knaw.nl/\">GLOBALISE</a> project, searched through <a href=\"https://www.openarchieven.nl/transcripties/\">Open Archives</a>"
+  - "The voyage: Dutch-Asiatic Shipping, Huygens Institute, <a href=\"https://resources.huygens.knaw.nl/das/detailVoyage/99052\">number 8269.2</a>. The captain: <a href=\"https://www.openarchieven.nl/ghn:3d39424c-b141-41f1-99f9-c153aff4e664\">index of the Company's crews</a>"
+  - "The print: Robert Dodd, 1790, State Library of New South Wales, public domain, <a href=\"https://commons.wikimedia.org/wiki/File:Mutiny_HMS_Bounty.jpg\">Wikimedia Commons</a>, without its margins"
+  - "How archives arrange and count: <a href=\"https://www.archives.gov/research/guide-fed-records/index-numeric/concept.html\">US National Archives</a> on record groups; The National Archives on <a href=\"https://www.nationalarchives.gov.uk/help-with-your-research/discovery-help/citing-records-national-archives/\">citing records</a>, <a href=\"https://www.nationalarchives.gov.uk/help-with-your-research/record-copying/\">copies</a> and the <a href=\"https://www.nationalarchives.gov.uk/readers\">share that is online</a>; the Nationaal Archief on <a href=\"https://data.overheid.nl/en/dataset/nationaal-archief-scans-van-archieven\">its scans</a>"
+---
+
+import Shot from '../../components/place/Shot.astro';
+import Views from '../../components/signals/Views.astro';
+import Table from '../../components/Table.astro';
+import d from '../../generated/archive.json';
+
+{/* The pictures, the references and the count of names come from python/archive.py. */}
+
+export const p = d.places;
+
+On 28 April 1789 part of the Bounty's crew put their commander and eighteen others into an open boat in the Pacific and sailed away. William Bligh brought the boat to the Dutch colony on Timor in June, with one man dead. From there the party went on to Batavia, today's Jakarta, and was sent home on Dutch ships, a few men at a time.
+
+Three years later he published the story. His last paragraph counts the men. Some had died, twelve were back in Britain, and one was neither: "and Mr. Ledward the surgeon who has not yet been heard of."
+
+<Shot name="launch" first from="archive" alt="A hand-coloured print: the stern of a ship with the name Bounty, men on its deck with two small trees in tubs, and below it a crowded open boat in which a man in a shirt raises his arm.">The boat is cast off. Ledward is in it somewhere. Print by Robert Dodd, October 1790. State Library of New South Wales, public domain.</Shot>
+
+Thomas Ledward is also in the ship's muster, the book in which the Navy noted who was on board and until when he had to be paid. It's at The National Archives in Kew, London. Beside his name somebody wrote:
+
+> 17th Nov., 1789. Embarked on board the Rotterdam Welfare. Q. What became of him?
+
+The Q. stands for query. No answer is printed with it, and the Navy was a poor place to ask. Dutch ships were in Dutch books, and those are in The Hague.
+
+## How a national archive is arranged
+
+A library puts the books on one subject together. An archive keeps papers together by the office that made them, in the order in which the office had them. Archivists call this [provenance](https://www.archives.gov/research/guide-fed-records/index-numeric/concept.html). So there is no shelf for the Bounty and none for Thomas Ledward. There is one for the Admiralty and one for the Dutch East India Company.
+
+The first question is who had a reason to write him down.
+
+<Table head={["Who had a reason", "What they kept", "You find it by", "Where"]} rows={[
+  ["The Navy, which owed him wages", "Musters and pay books", "Ship", "Kew, ADM 36 and ADM 35"],
+  ["The court that proved wills", "Copies of the wills", "Name", "Kew, PROB 11"],
+  ["The Company that shipped him home", "Letters, passenger lists, pay ledgers", "Year and ship", "The Hague, 1.04.02"],
+  ["A port on the way", "Lists of the ships that called", "Date", "The Hague, 1.04.02, letters from the Cape"],
+]} />
+
+Only one of the four is found by a name. So a name typed into a catalogue often finds nothing. We asked Kew's catalogue for "Ledward" between 1780 and 1800 and got two papers. One is a lawsuit, the other a bill of costs from about 1798 for the prosecution of a Thomas Ledward in Lancashire, and nothing in it mentions a ship or a surgeon.
+
+The muster is in the same catalogue, as "Ship: BOUNTY Type: Armed vessel, 1787 Aug - 1790 Oct", one of three ships in one volume. The entry describes the volume and not the names inside.
+
+## From a name to a file
+
+1. Swap the name for something that an office would file under: a ship, a regiment, a court, a parish, a year.
+2. Find the series, which is the run of papers of one kind. The archive's research guides do this by occupation. Kew's guide to [naval ratings](https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/royal-navy-ratings-before-1853/) says at once that before 1853 you need the name of a ship.
+3. Find the volume by its year, and look at the year after as well. The Company's volumes that we use here are labelled 1790 and hold lists from October 1789.
+4. Go through the volume. Some have been read by a computer, and then you can search the text.
+
+Here is the whole way once, for Bligh. He went home on a Dutch ship, so the Company had a reason to write him down. In The Hague its letters from Batavia are a series of their own. A search for "Bligh" in the machine readings of 1789 and 1790 gives 25 pages, and the second is this one.
+
+<Shot name="bligh" from="archive" alt="A page in brown ink in a slanted, decorated hand. A heading of two lines, the word Passagiers, and an entry of four lines that begins with the name William Bligh.">"With the packet boat De Vlijt there leave for the Netherlands as passengers: William Bligh, lieutenant at sea in the service of His Great British Majesty, with his secretary and a servant." Batavia, 13 October 1789. Nationaal Archief, 1.04.02, <a href={p.bligh.url}>3819, scan 679</a>, public domain, cut.</Shot>
+
+## How to write a reference that somebody else can use
+
+Nationaal Archief, Den Haag, Verenigde Oost-Indische Compagnie (VOC), 1.04.02, inventory number 3819, scan 679. Whoever has this line can order the same page.
+
+<Table head={["Part", "In The Hague", "In Kew"]} rows={[
+  ["The house", "Nationaal Archief, Den Haag", "The National Archives (TNA)"],
+  ["The office", "1.04.02, the East India Company", "ADM, the Admiralty"],
+  ["The series", "Only in the description", "36, ships' musters"],
+  ["The volume", "3819", "10744"],
+  ["The page", "scan 679", "p or f and a number"],
+]} />
+
+Kew wants a reference [exactly as in the catalogue](https://www.nationalarchives.gov.uk/help-with-your-research/discovery-help/citing-records-national-archives/): ADM 36/10744, then a comma and the page. In Washington the office is a numbered record group, 29 for the Census Bureau. Say which number you mean, too. Bligh's page is scan 679 and has 285 written on it.
+
+Add the web address, but don't send it alone. Addresses change more often than the number on a volume.
+
+## What is online and what isn't
+
+Kew says that [over 5 percent](https://www.nationalarchives.gov.uk/readers) of its records have been digitised. The Hague had [35 million scans](https://data.overheid.nl/en/dataset/nationaal-archief-scans-van-archieven) in 2022, and says that [a tenth of the state's papers](https://www.nationaalarchief.nl/archiveren/digitaliseren) will take it fifteen years.
+
+The Bounty's muster isn't online. Kew will look into a volume for you for [£9.92](https://www.nationalarchives.gov.uk/help-with-your-research/record-copying/), copies not included. We didn't order it and use the entry as others have printed it. The Dutch volumes are online in full and free, and nobody asks you to sign in.
+
+## Old spellings, and a computer that reads them
+
+Fourteen men of the Bounty are named in the Company's passenger lists. We searched the machine readings of those lists for each of them, in the spelling of Bligh's own book. It finds {d.found.length} of the {d.men}. Here are some of the others.
+
+<Table head={["Bligh's book", "The clerk in Batavia", "The computer"]} rows={[
+  ["Thomas Hayward", "Thomas Haijward", "Thomas Haijward"],
+  ["John Hallet", "John Halles", "John Halles"],
+  ["Lawrence Lebogue", "Laurens Lebogue", "Laurens Lebogne"],
+  ["George Simpson", "George Simsons", "George Simsons"],
+  ["Robert Lamb", "John Lambs", "John Lambs"],
+  ["William Peckover", "Pekover", "Pekover"],
+]} />
+
+The clerk seems to have written what he heard, and gave Robert Lamb a new first name. The computer then confused an n with a u. The ship had no better luck.
+
+<Views columns={4} from="archive" items={[
+  { name: "cape1788", title: "The Cape, 1788", text: "The Bounty", alt: "Large brown handwriting: the Bounty" },
+  { name: "timor", title: "Timor, August 1789", text: "de Bountij", alt: "Small neat handwriting with the words genaemd de Bountij" },
+  { name: "java", title: "Java, September 1789", text: "The Bountij, read by the computer as Bonutij", alt: "Pale handwriting with the words genaamd The Bountij" },
+  { name: "makassar", title: "Makassar, book of 1791", text: "The Bounthij", alt: "Brown handwriting with the words schip The Bounthij" },
+]}>One ship and four Dutch clerks. Nationaal Archief, 1.04.02, <a href={p.cape1788.url}>10676</a>, <a href={p.timor.url}>8307</a>, <a href={p.java.url}>3862</a> and <a href={p.makassar.url}>3905</a>, public domain, cut.</Views>
+
+- Search for the ship as well as for the man. In Open Archives a star stands for any letters, so `bount*` finds three of these four.
+- To these clerks ij and y were the same letter. The hook over the u tells it from an n.
+- 7ber, 8ber, 9ber and 10ber are September, October, November and December, after the Latin numbers.
+- "Deezer" means of this month and "jongstleden" the last one. Count from the date at the foot of the paper.
+
+## What you have
+
+- The question in the muster, as quoted above. The [page that prints it](https://library.puc.edu/pitcairn/bounty/crew3.shtml) goes on with an opinion, so leave it for the end.
+- [Kew's catalogue](https://discovery.nationalarchives.gov.uk/).
+- The [Dutch-Asiatic Shipping](https://resources.huygens.knaw.nl/das/search) database, with more than 8,000 voyages.
+- The [machine readings at Open Archives](https://www.openarchieven.nl/transcripties/), 27 million pages of old papers and newspapers, the Company's among them. Every result leads to the scan.
+- The [index of people who sailed for the Company](https://www.nationaalarchief.nl/onderzoeken/index/nt00444), 1699 to 1794, which you can also search at [Open Archives](https://www.openarchieven.nl/).
+
+Everything is free. A translation program knows enough Dutch for this.
+
+## Your assignment
+
+Answer the question in the muster. You have two hours.
+
+1. Find out what the ship was really called, and whose ship she was.
+2. Find a paper of 1789 that names Ledward. Copy what it calls him, whether his passage was paid, and every date in the entry.
+3. Find out on which day the ship left Batavia, from as many sources as you can. Write down every date, also if they disagree.
+4. Find out what happened to her. For each source say whether it's a paper of the time or a later summary.
+5. Note the searches that found nothing, with the spelling you used.
+6. Write one page: the answer in two sentences, how sure you are, and a reference for every paper.
+
+Give the page to somebody who knows nothing about the Bounty. They should be able to open each scan without asking you.
+
+<div class="hints">
+<details><summary>First hint, on the ship</summary><p>The Navy translated the name. Put "welfare" back into Dutch and look at the ships that left Batavia in November 1789.</p></details>
+<details><summary>Second hint, on the list</summary><p>Search the machine readings for the surname alone and set the years to 1785 to 1795. If you have no luck with the man, try the ship he came from.</p></details>
+<details><summary>Third hint, on the end</summary><p>Passengers leave few traces in a company's books. The captain was paid by the month, so somebody had to decide on which day his wages stopped.</p></details>
+</div>
+
+<div class="halt"><b>Stop here and write your page</b><p>Below is what we found, scan by scan.</p></div>
+
+## The ship and the list
+
+"Welfare" is welvaren. The shipping database has one Rotterdams Welvaren leaving Batavia in November 1789, for the Company's office in Enkhuizen, under Captain Willem Jakob Kudde. So she was the Company's, and the papers are in 1.04.02.
+
+That she was Ledward's ship, and that she was probably lost, isn't our discovery. The page that prints the muster entry says both. It gives no Dutch paper for it, so we went to look for some.
+
+The project that made the readings, GLOBALISE, had closed its site over the holidays. Open Archives has a copy. We searched for "ledward" between 1785 and 1795 and got one page out of all of them.
+
+<Shot name="booked" from="archive" alt="Six lines in brown ink. The first begins with a large decorated M and the name Ledward, and the third has the words The Bountij.">"Mr Ledward, doctor of the English ship The Bountij, seized by its own crew, by decision of Their Honours of 2 October last; passage and board paid, order dated 29 October 1789." Nationaal Archief, 1.04.02, <a href={p.booked.url}>3822, scan 357</a>, public domain, cut.</Shot>
+
+It's the list of officers and passengers of the Rotterdams Welvaren, signed in Batavia on 11 November 1789. His name is spelled correctly. Most of his shipmates were less lucky.
+
+On [the next page](https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/3822/file/NL-HaNA_1.04.02_3822_0358) is a family with five children and two people whom they held as slaves, Mentor van Mandhaar and Mauwar van Bengale. Their fares had been paid there and back. There is no question beside their names.
+
+## Booked is not the same as on board
+
+Another list in the same volume made us careful. [It has Thomas Hall](https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/3822/file/NL-HaNA_1.04.02_3822_0073), one of the Bounty's cooks, leaving with the ship Rosenburg. The list is dated 26 October 1789. Bligh's book says that Hall died in Batavia on 10 October.
+
+The lists follow a decision of 2 October, and nobody took the dead man off. So a list shows who was booked. For Ledward there is a second witness, and that's the muster in Kew: embarked on 17 November. It takes both archives to put him on board.
+
+## Four papers and four dates
+
+<Table head={["Left Batavia", "Who says so", "What kind of source"]} rows={[
+  ["16 November", "The captain's wages end here", `The Company's ledger, <a href="${p.wages.url}">13275, scan 341</a>`],
+  ["17 November", "Ledward goes on board", "The Bounty's muster, ADM 36/10744, as printed"],
+  ["18 November", "The ship sails", "The shipping database, made in our time"],
+  ["19 November", "Another ship leaves in her company", `A list from the Cape, <a href="${p.cape.url}">10686, scan 547</a>`],
+]} />
+
+These can all be right. A ship takes on people and then waits for wind.
+
+The last of them is also the last trace of her. At the Cape a clerk wrote down what every ship that came in had to tell.
+
+<Shot name="cape" from="archive" alt="Crowded handwriting in the columns of a ruled table. Two notes of several lines have the name Rotterdams Welvaren in them.">"In company with the ship Rotterdams Welvaren from Batavia and the ship De Negotie out of Sunda Strait": the note beside De Resolutie, which left Batavia on 19 November and came in on 3 February. In the row below, De Castor reports that the Rotterdams Welvaren was to follow first. 1.04.02, <a href={p.cape.url}>10686, scan 547</a>, public domain, cut.</Shot>
+
+## What became of the ship
+
+The database says: "Sailing to the Cape the ROTTERDAMS WELVAREN was wrecked." It counts 101 seafarers, 26 of them Chinese, and no passengers. The index of crews says of Captain Kudde that his service ended because the ship perished.
+
+Both are summaries, and the index names its source: 1.04.02, number 13275, folio 123. That's the pay ledger of the Diamant, the ship in which he had come out to Batavia.
+
+<Shot name="wages" from="archive" alt="A page of a ledger with eight lines of handwriting, several crossed-out figures with others written above them, and a sum at the right.">The captain's last wages. The third line from the bottom has "na alle apparentie verongelukt". Nationaal Archief, 1.04.02, <a href={p.wages.url}>13275, scan 341</a>, public domain, cut.</Shot>
+
+He gets 27 days at 66 guilders a month, {d.wage[0]} guilders and {d.wage[1]} stuivers. According to the muster roll, the clerk writes, he left Batavia with the Rotterdams Welvaren "and with her to all appearance perished". A date in December is crossed out and 16 November put above it. The directors had decided on 16 November 1792, three years to the day, that he was to be paid until then.
+
+So the clerk was less certain than the index that quotes his page. She hadn't arrived, and that seems to be all he had.
+
+One newspaper agrees with him. In May 1793 the [Rotterdamse Courant](https://resolver.kb.nl/resolve?urn=ddd:010731077:mpeg21:p002) called up the creditors of one of her officers. The ship, it says, had "according to reports" been lost between Batavia and the Cape.
+
+## What we tried without result
+
+- The Lancashire bill of 1798. Nothing in the catalogue ties it to the surgeon. We didn't order it.
+- His will. Kew has wills of other men of the Bounty, and none of Thomas Ledward under that spelling.
+- The shipping database, asked by a script with the wrong name for a field. It didn't complain and gave us every voyage it has.
+- A later life. One biographer thought that he may have sailed with Vancouver on the Discovery in 1791. The page with the muster calls that a mix-up with a carpenter's mate named Laithwood. We haven't checked it.
+
+## The page we would hand in
+
+> **What became of Thomas Ledward, surgeon of the Bounty?**
+>
+> He went on board the Dutch ship Rotterdams Welvaren at Batavia in November 1789. She never reached the Cape, and he most likely died with her.
+>
+> **Established.** The Company booked him on her, passage and board paid (1.04.02, 3822, scan 357). She left between 16 and 19 November. In 1792 her owners settled the captain's wages on the assumption that she was lost (1.04.02, 13275, scan 341).
+>
+> **Likely.** He was on board when she sailed. The muster has him embark on 17 November (TNA, ADM 36/10744), and we know it only in print.
+>
+> **Unknown.** Where, when and why the ship was lost. We found no wreck and no survivor.
+>
+> **What would change our mind.** Any paper after November 1789 that names him and his trade, or a muster roll of the ship without him.
+
+## Mark your page
+
+This scale is ours, there is no official one. It has 100 points.
+
+<Table head={["Points", "For what"]} rows={[
+  ["10", "The ship has her Dutch name and her owner"],
+  ["20", "You have the passenger list, with archive, volume and scan"],
+  ["15", "You say what the list calls him, that the passage was paid, and when"],
+  ["15", "You have at least two days of departure and didn't hide that they differ"],
+  ["20", "You went from the database or the index to the ledger, and kept its doubt"],
+  ["10", "You say what isn't known, and that a list shows a booking"],
+  ["10", "Your empty searches are on the page, with the spelling"],
+]} />
+
+## A second assignment, fifteen minutes
+
+Three more men of the Bounty went home on the Company's ship Zeeland. Here they are, cut from [two](https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/3822/file/NL-HaNA_1.04.02_3822_0349) [pages](https://www.nationaalarchief.nl/onderzoeken/archief/1.04.02/invnr/3822/file/NL-HaNA_1.04.02_3822_0350) of a list dated 21 November 1789.
+
+<Shot name="three" from="archive" alt="Two cuts from a handwritten list, one below the other. The upper one has three lines, the lower one seven lines and the date 29 8br 1789.">Nationaal Archief, 1.04.02, 3822, scans 349 and 350, public domain. The two cuts are put one below the other.</Shot>
+
+Who are they in Bligh's list of the men in the boat? Whose passage was paid, and who worked for his food? The list says that the decision was made "den 2 deeser". Which date is that?
+
+<div class="hints">
+<details>
+<summary>The answer, for when you have yours</summary>
+
+Mr Freijer, schipper, is John Fryer, the master. Mr Purcel, timmerman, is William Purcell, the carpenter. Robbert Ginkler is Robert Tinkler. Bligh calls him "a boy", the clerk a sailor, and there is no Ginkler in his book. The computer read the G correctly. It was the clerk who got it wrong.
+
+The passage of Fryer and Purcell was paid, as it says at the top of the second page. Tinkler did ship's work for his food.
+
+Read literally, the decision is of 2 November. But the order to pay is dated 29 October and can't be older than the decision. The other lists have 2 October. The clerk copied "of this month" from a paper written in October, and by then it was the wrong month.
+
+The Zeeland sailed on 24 November and reached the Netherlands on 26 June 1790, says the [shipping database](https://resources.huygens.knaw.nl/das/detailVoyage/99053).
+
+</details>
+</div>

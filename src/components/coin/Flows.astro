@@ -1,0 +1,87 @@
+---
+/** Real payments, drawn: what goes in on the left, what comes out on the right, as wide as the amounts are. `which`: small is one payment with four inputs, change is the payment whose change was spent again and the one that spent it, ends is where the trail is lost. The amounts come from python/coin.py. */
+import d from '../../generated/coin.json';
+interface Props { which: 'small' | 'change' | 'ends'; title: string; sub: string }
+const { which, title, sub } = Astro.props;
+type Pay = { ins: number[]; outs: number[]; fee: number; block: number };
+interface One { pay: Pay; left?: string[]; right?: string[]; in?: (v: number) => boolean; out?: (v: number) => boolean; name?: string; text?: string; say: string }
+const n = (v: number) => v.toLocaleString('en-GB', { maximumFractionDigits: 8 });
+const same = (size: number) => (v: number) => Math.abs(v - size) < 1e-9;
+const H = 260;
+const all: Record<string, One[]> = {
+  small: [{ pay: d.small, left: d.small.ins.map(n), right: d.small.outs.map(n), out: same(.240033), say: `${d.small.ins.map(n).join(', ')} go in. ${d.small.outs.map(n).join(' and ')} come out.` }],
+  change: [
+    { pay: d.first, name: `Block ${d.first.block.toLocaleString('en-GB')}, 5:02 pm`, text: `${d.first.ins.length} coins go in`, right: d.first.outs.map(n), out: same(d.change), say: `${d.first.ins.length} coins go in, ${d.first.outs.map(n).join(' and ')} come out.` },
+    { pay: d.second, name: `Block ${d.second.block.toLocaleString('en-GB')}, 5:29 pm`, text: `${d.second.ins.length} coins go in`, left: d.second.ins.map((v) => (same(d.change)(v) ? n(v) : '')), right: d.second.outs.map(n), in: same(d.change), say: `${d.second.ins.length} coins go in, and one of them is ${n(d.change)}.` },
+  ],
+  ends: [
+    { pay: d.joint, name: 'A joint payment', text: `Block ${d.joint.block.toLocaleString('en-GB')}. ${d.joint.ins.length} in, ${d.joint.outs.length} out, ${d.joint.equal} of them the same`, in: same(d.joint.ours), out: same(d.joint.size), say: '' },
+    { pay: d.mixer, name: 'A mixer', text: `Block ${d.mixer.block.toLocaleString('en-GB')}. ${d.mixer.ins.length} in, ${d.mixer.outs.length} out, ${d.mixer.equal} of them the same`, in: (v) => Math.abs(v - d.trail.at(-1)!.outs[0]) < 1e-9, out: same(d.mixer.size), say: '' },
+    { pay: d.sweep, name: 'A company', text: `Block ${d.sweep.block.toLocaleString('en-GB')}. ${d.sweep.ins.length} in from ${d.sweep.from} addresses, one out`, in: (v) => Math.abs(v - .80777675) < 1e-9, say: '' },
+  ],
+};
+/** Bars with gaps at the edge, and without gaps in the middle, where everything melts into one payment. */
+const side = (amounts: number[], flip: boolean) => {
+  const sum = amounts.reduce((a, b) => a + b, 0), gap = Math.min(10, 46 / amounts.length), room = H - gap * (amounts.length - 1);
+  let y = 0, m = H * .2;
+  return amounts.map((v) => {
+    const h = (room * v) / sum, k = (H * .6 * v) / sum, a = y, b = m;
+    y += h + gap; m += k;
+    const [x, c, z] = flip ? [388, 312, 216] : [12, 88, 184];
+    return { v, at: (100 * (a + h / 2)) / H, bar: `M${flip ? 388 : 0} ${a}h12v${Math.max(h, .8)}h-12z`, band: `M${x} ${a}C${c} ${a} ${c} ${b} ${z} ${b}V${b + Math.max(k, .5)}C${c} ${b + Math.max(k, .5)} ${c} ${a + Math.max(h, .8)} ${x} ${a + Math.max(h, .8)}Z` };
+  });
+};
+---
+<figure>
+  <div class="frame">
+    <p class="fig-title">{title}</p>
+    <p class="fig-sub">{sub}</p>
+    <div class:list={['flowrow', which]}>
+      {all[which].map((one) => {
+        const left = side(one.pay.ins, false), right = side(one.pay.outs, true);
+        const order = (hot?: (v: number) => boolean) => (a: { v: number }, b: { v: number }) => Number(!!hot?.(a.v)) - Number(!!hot?.(b.v));
+        return <div class="flowone">
+          {one.name && <p><b>{one.name}</b>{one.text && <span>{one.text}</span>}</p>}
+          <div class="flowbox" role="img" aria-label={one.say || `${one.name}. ${one.text}.`}>
+            {one.left && <div class="flowtext">{left.map((s, i) => one.left![i] && <span class:list={[one.in?.(s.v) && 'hot']} style={`top:${s.at}%`}>{one.left![i]}</span>)}</div>}
+            <svg viewBox={`0 0 400 ${H}`} preserveAspectRatio="none" aria-hidden="true">
+              {[...left].sort(order(one.in)).map((s) => <><path class:list={['band', one.in?.(s.v) && 'hot']} d={s.band} /><path class:list={['bar', one.in?.(s.v) && 'hot']} d={s.bar} /></>)}
+              {[...right].sort(order(one.out)).map((s) => <><path class:list={['band', one.out?.(s.v) && 'hot']} d={s.band} /><path class:list={['bar', one.out?.(s.v) && 'hot']} d={s.bar} /></>)}
+              <rect x="184" y={H * .2} width="32" height={H * .6} />
+            </svg>
+            {one.right && <div class="flowtext">{right.map((s, i) => one.right![i] && <span class:list={[one.out?.(s.v) && 'hot']} style={`top:${s.at}%`}>{one.right![i]}</span>)}</div>}
+          </div>
+          {which !== 'ends' && <p class="flowfee">Fee {n(one.pay.fee)}</p>}
+        </div>;
+      })}
+    </div>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<style>
+  .flowrow { display: grid; gap: 26px 34px; margin-top: 22px; }
+  .flowone p { margin: 0 0 12px; font: 500 14px/1.4 Manrope, sans-serif; color: var(--muted); }
+  .flowone p b { display: block; font-weight: 600; font-size: 15px; color: var(--ink); }
+  .flowbox { display: flex; gap: 12px; height: 230px; }
+  .flowbox svg { flex: 1; min-width: 0; width: 0; height: 100% !important; overflow: visible; }
+  .flowtext { position: relative; flex: 0 0 92px; font: 600 14px/1 Manrope, sans-serif; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .flowtext span { position: absolute; transform: translateY(-50%); }
+  .flowtext:first-child span { right: 0; }
+  .flowtext .hot { color: var(--violet); }
+  .band { fill: #e9e6ee; }
+  .bar { fill: #aaa3b8; }
+  .band.hot { fill: #cdb9ec; }
+  .bar.hot { fill: var(--violet); }
+  rect { fill: var(--ink); }
+  .flowone .flowfee { margin: 10px 0 0; text-align: center; }
+  .change .flowbox { height: 190px; }
+  .ends { grid-template-columns: repeat(3, 1fr); }
+  .ends .flowone { display: flex; flex-direction: column; justify-content: space-between; }
+  .ends .flowbox { height: 240px; }
+  @media (max-width: 600px) {
+    .flowbox { gap: 8px; height: 200px; }
+    .flowtext { flex-basis: 76px; font-size: 12.5px; }
+    .ends { grid-template-columns: 1fr; }
+    .ends .flowbox { height: 170px; }
+  }
+</style>

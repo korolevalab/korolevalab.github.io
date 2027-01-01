@@ -1,0 +1,46 @@
+---
+/** A satellite picture with thin lines over it: the villages south of Sverdlovsk (`south`), the way of the aircraft over the Pacific (`route`), or Korea and the Yellow Sea with the places it could have been bound for (`sea`). Pictures and numbers come from python/rivals.py. */
+import { Picture } from 'astro:assets';
+import villages from '../../assets/rivals/villages.webp';
+import route from '../../assets/rivals/route.webp';
+import sea from '../../assets/rivals/sea.webp';
+import d from '../../generated/rivals.json';
+interface Props { which: 'south' | 'route' | 'sea'; alt: string }
+const { which, alt } = Astro.props;
+type P = number[];
+const line = (points: P[]) => points.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ');
+const spot = ([x, y]: P) => `left:${x}%;top:${y}%`;
+/** A name next to its dot, moved in pixels, so that it keeps clear of the lines on a phone as well. */
+const beside = (p: P, x: string, y: string) => `${spot(p)};transform:translate(${x},${y})`;
+const over = 'calc(-100% - 9px)', right = '12px', left = 'calc(-100% - 12px)', level = '-50%';
+const { south, route: r, sea: s } = d;
+const view = {
+  south: { src: villages, strong: [[south.lab, south.end]], thin: [], dots: [south.lab], numbers: south.villages.map((v) => v.at), names: [['The army laboratory', beside(south.lab, '-8px', 'calc(-100% - 14px)')]], bar: ['10 km', south.bar] },
+  route: {
+    src: route,
+    strong: [r.stops.slice(0, 2).map((p) => p.at), r.stops.slice(1, 3).map((p) => p.at), r.stops.slice(2, 4).map((p) => p.at), [r.stops[3].at, ...r.bends, r.stops[4].at]],
+    thin: [], dots: r.stops.map((p) => p.at), numbers: [],
+    names: r.stops.map((p, i) => [p.name, beside(p.at, [left, '-78%', '-50%', '-50%', '-50%'][i], [level, '14px', '9px', '9px', over][i])]), bar: undefined,
+  },
+  sea: {
+    src: sea, strong: [s.path], thin: Object.values(s.goals).map((g) => [s.here, g.at]), dots: [s.here, s.gate], numbers: [],
+    names: [...Object.entries(s.goals).map(([n, g]) => [`${n}, ${g.km} km`, n === 'Beijing' ? beside(g.at, '-20%', over) : n === 'Osan' ? beside(g.at, '-80%', '10px') : beside(g.at, right, level)]), ['08:36', beside(s.here, '-50%', over)], ['AGAVO', beside(s.gate, left, level)]],
+    bar: ['200 km', s.bar],
+  },
+}[which] as { src: ImageMetadata; strong: P[][]; thin: P[][]; dots: P[]; numbers: P[]; names: string[][]; bar?: [string, number] };
+---
+<figure class="houses">
+  <div>
+    <Picture src={view.src} alt={alt} formats={['avif']} fallbackFormat="webp" widths={[480, 760, 1140, 1600]} sizes="(max-width: 1000px) calc(100vw - 40px), 760px" quality={78} loading={which === 'south' ? 'eager' : 'lazy'} />
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      {view.thin.map((p) => <path d={line(p)} vector-effect="non-scaling-stroke" stroke-dasharray="5 5" />)}
+      {view.strong.map((p) => ['shade', 'road'].map((c) => <path class={c} d={line(p)} vector-effect="non-scaling-stroke" />))}
+    </svg>
+    {view.dots.map((p) => <span class="dot" style={spot(p)}></span>)}
+    {which === 'sea' && Object.values(s.goals).map((g) => <span class="dot first" style={spot(g.at)}></span>)}
+    {view.numbers.map((p, i) => <span class="no" style={spot(p)}>{i + 1}</span>)}
+    {view.names.map(([n, where]) => <em style={where}>{n}</em>)}
+    {view.bar && <span class="scale" style={`width:${view.bar[1]}%`}>{view.bar[0]}</span>}
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>

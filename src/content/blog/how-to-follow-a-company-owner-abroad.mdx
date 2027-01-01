@@ -1,0 +1,279 @@
+---
+title: "How to follow a company's owner from one country to the next"
+search: "How to find the owner of a foreign company"
+summary: "The British register says that nobody controls a chip factory near Manchester. An exercise in finding out who does, when the next register is closed to you."
+topic: "OSINT"
+date: "2027-01-01"
+sources:
+  - "Companies House, Nexperia UK Ltd.: <a href=\"https://find-and-update.company-information.service.gov.uk/company/05814335/persons-with-significant-control\">people with significant control</a> and <a href=\"https://find-and-update.company-information.service.gov.uk/company/05814335/filing-history\">filing history</a>, read on 31 December 2026. We cut pieces out of these pages and marked some of the words. Companies House <a href=\"https://www.gov.uk/government/publications/companies-house-accreditation-to-information-fair-traders-scheme/public-task-copyright-and-crown-copyright\">sets no conditions</a> on how the register is used. The rules: Department for Business and Trade, <a href=\"https://assets.publishing.service.gov.uk/media/691c9c97e39a085bda43ef2b/register-of-people-with-significant-control-guidance-for-registered-unregistered-companies.pdf\">guidance on the register</a>, sections 2.2 and 6.4"
+  - "Enterprise Chamber of the Amsterdam Court of Appeal, decision of 7, 8 and 13 October 2025, ECLI:NL:GHAMS:2025:2752, in Dutch, read in the <a href=\"https://wetten-overheid.nl/rechtspraak/ECLI:NL:GHAMS:2025:2752\">copy at wetten-overheid.nl</a>. What came later: Squire Patton Boggs, <a href=\"https://www.squirepattonboggs.com/insights/publications/new-dutch-court-orders-in-the-nexperia-dispute/\">New Dutch court orders in the Nexperia dispute</a>, November 2026. Supreme Court of the Netherlands, <a href=\"https://www.hogeraad.nl/actueel/nieuwsoverzicht/2026/juni/advies-ag-hoge-raad-vijf-uitspraken-ondernemingskamer-nexperia-stand/\">news of 12 June 2026</a>, in Dutch"
+  - "Wingtech Technology, annual reports for <a href=\"https://pdf.dfcfw.com/pdf/H2_AN202504251662372279_1.pdf\">2024</a> and <a href=\"https://pdf.dfcfw.com/pdf/H2_AN202604291821778358_1.pdf\">2025</a> and the <a href=\"https://pdf.dfcfw.com/pdf/H2_AN202610231830847291_1.pdf\">report for the third quarter of 2026</a>, in Chinese, as copies kept by Eastmoney. The rights in them stay with the company."
+  - "Companies Registry of Hong Kong: <a href=\"https://data.gov.hk/en-data/dataset/hk-cr-crdata-list-addr/resource/1214e348-7069-440e-8144-6483fc944090\">open data on live local companies</a> and <a href=\"https://www.cr.gov.hk/en/services/fees.htm\">fees</a>. The Dutch trade register: <a href=\"https://www.kvk.nl/en/about-the-business-register/download-kvk-product-tariffs-2026/\">prices for 2026</a> and <a href=\"https://www.kvk.nl/producten-bestellen/wat-staat-er-op-een-uittreksel/\">what an extract shows</a>"
+  - "GLEIF, <a href=\"https://search.gleif.org/\">LEI index</a>, CC0, edition of 31 December 2026, and its <a href=\"https://www.gleif.org/lei-data/gleif-data-quality-management/downloads/2021-07-20_reporting-exceptions-format-v2-1.xsd\">definitions of the reasons</a> for a missing parent. The exchange rate: <a href=\"https://data.ecb.europa.eu/data/datasets/EXR/EXR.D.GBP.EUR.SP00.A\">European Central Bank</a>"
+  - "European Commission, case M.8125, <a href=\"https://ec.europa.eu/competition/mergers/cases/decisions/m8125_93_3.pdf\">decision of 12 October 2016</a>. The shortage of 2025: <a href=\"https://finance.yahoo.com/news/crisis-chipmaker-nexperia-sent-automakers-184824100.html\">Associated Press</a>, 8 November 2025"
+  - "The other registers: Czechia, <a href=\"https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=695120&typ=PLATNY\">IKEA Purchasing Services</a> and <a href=\"https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=691673&typ=PLATNY\">IKEA Česká republika</a>; Latvia, <a href=\"https://data.gov.lv/dati/lv/dataset/members\">file of members</a>, CC0; Poland, <a href=\"https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000012413?rejestr=P&format=json\">Circle K Polska</a>; Norway, <a href=\"https://data.brreg.no/enhetsregisteret/api/enheter/995532921\">Circle K AS</a> and its <a href=\"https://data.brreg.no/regnskapsregisteret/regnskap/aarsregnskap/kopi/995532921/2026\">accounts to 30 April 2026</a>"
+  - "Photos from Wikimedia Commons, all cut, our versions under the same licences. Raimond Spekking, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>: <a href=\"https://commons.wikimedia.org/wiki/File:Philips_HD8823_-_board_2-3924.jpg\">board of a Philips HD8823</a>. Michielverbeek, CC BY-SA 4.0: <a href=\"https://commons.wikimedia.org/wiki/File:Nijmegen,_kantoorpand_52_aan_het_Jonkerbosplein_foto8_2016-04-20_09.09.jpg\">Jonkerbosplein 52 in Nijmegen</a>. Baycrest, <a href=\"https://creativecommons.org/licenses/by-sa/2.5/\">CC BY-SA 2.5</a>: <a href=\"https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E7%92%B0%E5%BB%A3%E5%A0%B4.JPG\">Central Plaza in Hong Kong</a>"
+---
+
+import Shot from '../../components/place/Shot.astro';
+import Views from '../../components/signals/Views.astro';
+import Table from '../../components/Table.astro';
+import d from '../../generated/abroad.json';
+import { longDate } from '../../lib/dates';
+
+{/* The pictures, the capital, the shares and the counts come from python/abroad.py. */}
+
+export const big = (n) => n.toLocaleString('en-GB');
+
+This is the button board of a Philips coffee machine. The black chip on the left, marked U2, was made by a company called Nexperia.
+
+<Shot name="board" from="abroad" first alt="A long green circuit board with small push buttons. White letters beside them say espresso, coffee, aroma, calc clean, no water and no beans. Four black chips sit between the buttons.">The board behind the buttons of a Philips HD8823. Photo: Raimond Spekking, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), cut.</Shot>
+
+Nexperia makes simple parts, switches and logic chips, and a car needs a great many of them. In the autumn of 2025 they stopped arriving, and [Honda halted a factory in Mexico](https://finance.yahoo.com/news/crisis-chipmaker-nexperia-sent-automakers-184824100.html).
+
+Some of the chips begin their life at Hazel Grove, south of Manchester. The company there is Nexperia UK Ltd., and the British register keeps a page on the people who control it. On 31 December 2026 the current part of that page was one sentence long.
+
+<Shot name="nobody" from="abroad" alt="A register entry headed Statement, active: The company knows or has reasonable cause to believe that there is no registrable person or registrable relevant legal entity in relation to the company.">Companies House, people with significant control of company 05814335. Marked by us.</Shot>
+
+So nobody controls a company whose group can stop a car factory an ocean away.
+
+Of course somebody does, and newspapers print the name often enough. But put it in a file, and you'll be asked how you know. You need the papers in between: who holds whom, in which country, under which number, and since when.
+
+## Which register to open first
+
+Begin with the company you can touch, the one that signs your contract or runs the site. Then go where you can read most for least, which is often not where the head office is.
+
+A register knows only the companies of its own country. When the owner sits abroad, it writes down what it was told, each in its own way. These five are free.
+
+<Table head={['Register', 'What it writes', 'What is missing']} rows={[
+  ['United Kingdom', 'Whoever controls more than 25%', 'Most foreign companies. They count only with shares traded in Britain, the EEA or on certain markets in Switzerland, the US, Japan and Israel'],
+  ['<a href="https://or.justice.cz/">Czechia</a>', 'Name, address, country, share and first day', 'Sometimes the foreign number. We saw one owner with it and one without'],
+  ['<a href="https://data.gov.lv/dati/lv/dataset/members">Latvia</a>', 'Name, number of shares and first day', `The country and the number. Of ${big(d.latvia.foreign)} foreign entries not one has a number`],
+  ['<a href="https://prs.ms.gov.pl/krs">Poland</a>', 'Name and share', 'The country. In the extract we opened, the number was ten zeros'],
+  ['<a href="https://data.brreg.no/enhetsregisteret/api/dokumentasjon/en/index.html">Norway</a>', 'Nothing in the entry itself', 'The owner. But copies of the annual accounts are free, and their notes can name the parent'],
+]} />
+
+<Shot name="czech" from="abroad" alt="An entry in Czech: the shareholder IKEA Supply AG in Pratteln, Switzerland, with the registration number CHE-106.816.182, shareholder since 30 August 2016, share 100 percent.">The Czech register on IKEA Purchasing Services (Czech Republic): one shareholder, in Switzerland, with its Swiss number. Marked by us.</Shot>
+
+With a number like this one the next step takes a minute. With a bare name you need something else that agrees, such as an address, a date or the capital.
+
+Who shows the people behind a company, and to whom, is in [our table of ownership registers](/blog/beneficial-ownership-register-by-country/). How one group looks in four registers is in [another article](/blog/how-to-find-out-who-owns-a-company/).
+
+## What to do when the next register is closed
+
+It may want money, or an account, or it may have no owners in it at all. Then look for the same fact in another document.
+
+<Table head={['Document', 'Reads', 'Look for']} rows={[
+  ['Annual report of a listed parent', 'from the top down', 'The list of subsidiaries, with country, capital and percentage'],
+  ['Accounts of a subsidiary', 'from below', 'The note that names the parent and the one at the very top'],
+  ['Court or merger decision', 'either way', 'The paragraph on who owns whom, near the beginning'],
+  ['<a href="https://search.gleif.org/">LEI index</a>', 'from below', 'The parent, or the reason why none is given'],
+  ['Name search of the closed register', 'one company', 'The number, the first day, and the name in the other alphabet'],
+]} />
+
+The LEI index is a free, worldwide list of companies with an identity code of 20 characters. The name search is often free even where the documents cost money.
+
+Work from both ends. Go up from the factory and down from the listed company until you meet in one company. The chain holds if the two sides agree on a name and on one more thing.
+
+And write down the day each document speaks of. An annual report usually means 31 December. A chain put together from papers of three different years may never have existed on any one day.
+
+## What you have
+
+- The name Nexperia UK Ltd., the number 05814335 and [its page in the register](https://find-and-update.company-information.service.gov.uk/company/05814335).
+- Registers, court decisions and annual reports. None of it needs an account or a payment.
+- A translation program. Some of the documents aren't in English. Quote the original words next to yours.
+
+## Your assignment
+
+Take two hours and hand in one page.
+
+1. What did the British page say about the owner before it said "nobody"? Give the days on which the changes were filed.
+2. Which parent does the LEI index give for Nexperia UK Ltd.? Would you rely on it?
+3. Name every company you can prove between the factory and a firm on a stock exchange, each with its country and number.
+4. For each step give the document and the page or paragraph. Did it come from the register of that company's own country?
+5. Who is the largest shareholder of the listed firm, with what percentage, and on which day?
+6. Who could vote with the shares on 31 December 2026?
+
+If a private person turns up on the way, write down the role and leave out the name.
+
+<div class="hints">
+<details>
+<summary>The British page leads nowhere</summary>
+
+The head office isn't in Britain. Its country publishes decisions of its courts under a number that begins with ECLI. Look for one from October 2025.
+
+</details>
+<details>
+<summary>A company has one name here and another there</summary>
+
+One of the registers on the way sells its documents, but its list of names is open data. It gives names in two scripts.
+
+</details>
+<details>
+<summary>The newest annual report doesn't know the factory</summary>
+
+Open the one before it. Then go back to the newest and read how the group changed during the year.
+
+</details>
+</div>
+
+<div class="halt"><b>Stop here and write your page</b><p>What follows is our own way to the top, with the answers.</p></div>
+
+## What the British page used to say
+
+Below the sentence about nobody are two entries that have ceased. One is China Jianyin Investment Ltd, in Beijing. This is the other.
+
+<Shot name="state" from="abroad" alt="A register entry: The State Council of the People's Republic of China, ceased, with an address in Beijing. Notified on 18 January 2017, ceased on 18 January 2017.">The same page of the register, further down. Marked by us.</Shot>
+
+The State Council is the government of China. By this entry it held 75% or more of a company in Stockport, and stopped on the day it began.
+
+The [filing history](https://find-and-update.company-information.service.gov.uk/company/05814335/filing-history?page=2) shows how that came about.
+
+<Shot name="forms" from="abroad" alt="Four lines of a filing history. On 1 June 2018 the State Council is taken out and China Jianyin Investment is put in. On 11 December 2019 China Jianyin Investment is taken out and a statement is filed. All changes are dated 18 January 2017.">Four forms of 2018 and 2019, all about the same day in January 2017. Other lines left out, dates marked by us.</Shot>
+
+On {longDate('2018-06-01')} the company replaced the State Council with China Jianyin. On {longDate('2019-12-11')} it replaced China Jianyin with nobody. Both times it dated the change back to January 2017, so the page now reads as if nobody had been there all along.
+
+A [decision of the European Commission](https://ec.europa.eu/competition/mergers/cases/decisions/m8125_93_3.pdf) helps with the Chinese names. In 2016 it let a Beijing investment firm, JAC, buy the business from NXP, the former chip division of Philips. JAC's parent, it says, was a sovereign wealth fund of the Chinese state. How China Jianyin fits in between we didn't look up.
+
+Is an empty page allowed? It can be. A foreign parent without shares on one of the right exchanges can't be entered. The company then has to [look further up for somebody with a majority](https://assets.publishing.service.gov.uk/media/691c9c97e39a085bda43ef2b/register-of-people-with-significant-control-guidance-for-registered-unregistered-companies.pdf), and if there is nobody, it has to say so. From outside we can't tell whether the sentence is right.
+
+The accounts might have named the parent. The PDFs we tried that day led to an unrelated page of gov.uk, so we haven't read them.
+
+## Three sister companies, three reasons
+
+The LEI index names no parent for Nexperia UK either. It does give a reason, so we looked up the two Dutch companies with the same name.
+
+<Table head={['Company', 'Its own number', 'Why there is no parent, as the company declared it']} rows={[
+  ['Nexperia UK Ltd.', '05814335', 'No person is known to control it'],
+  ['Nexperia B.V., Nijmegen', '66264111', 'The parent does not consent to have an LEI'],
+  ['Nexperia Holding B.V., Nijmegen', '67423264', 'Its owners don’t have to prepare consolidated accounts'],
+]} />
+
+One group, one owner, three reasons. The second is also out of date. The parent of Nexperia B.V. is Nexperia Holding, and that has had an LEI since {longDate(d.holding_lei_since)}. We came to doubt the third one later, when we met Nexperia Holding in somebody's consolidated accounts.
+
+We kept only the two numbers.
+
+## A court had read the next register for us
+
+The Dutch trade register sells an extract [for €2.95](https://www.kvk.nl/en/about-the-business-register/download-kvk-product-tariffs-2026/). It prints the shareholder [only if there is exactly one](https://www.kvk.nl/producten-bestellen/wat-staat-er-op-een-uittreksel/). We didn't buy it, because there was something better.
+
+In October 2025 a quarrel inside Nexperia came before the Enterprise Chamber in Amsterdam, a court for just such quarrels. Its decision begins with the facts. Paragraph 2.3 says that Nexperia Holding is the sole shareholder of Nexperia B.V. Then comes this.
+
+<Shot name="court" from="abroad" alt="Paragraph 2.5 of a decision in Dutch. Marked are the words that Yuching is the sole shareholder of Nexperia Holding and that all shares in Yuching are held indirectly by Wingtech. One sentence is blacked out.">Paragraph 2.5 of <a href="https://wetten-overheid.nl/rechtspraak/ECLI:NL:GHAMS:2025:2752">ECLI:NL:GHAMS:2025:2752</a>. The court had already removed the name of the chief executive. We marked two passages and blacked out a sentence about the family.</Shot>
+
+In English: Yuching, a legal entity under the law of Hong Kong, is the sole shareholder of Nexperia Holding. All shares in Yuching are held indirectly by Wingtech, which is listed in Shanghai. Two borders in one paragraph, and free.
+
+The court's own site refused our program, so we read a copy. For your file, look up the ECLI number at rechtspraak.nl and quote that.
+
+## The same company in two alphabets
+
+For Hong Kong we had a name and no number. The Companies Registry sells its documents, and the annual return, which lists the shareholders, [costs from HK$18](https://www.cr.gov.hk/en/services/fees.htm) without an account. Its [list of live companies](https://data.gov.hk/en-data/dataset/hk-cr-crdata-list-addr/resource/1214e348-7069-440e-8144-6483fc944090) is open data. We asked it for names that begin with Yuching.
+
+<Table head={['Field', 'What the registry says']} rows={[
+  ['Name in English', 'YUCHING HOLDING LIMITED'],
+  ['Name in Chinese', d.hongkong.name],
+  ['Number', d.hongkong.number],
+  ['Incorporated', longDate(d.hongkong.since)],
+  ['Address', 'Room 6706, Central Plaza, 18 Harbour Road, Wan Chai'],
+]} />
+
+There is no owner in it. But now we had the name in Chinese, and the next document uses no other in its tables.
+
+<Views from="abroad" columns={2} items={[
+  { name: 'nijmegen', title: 'Jonkerbosplein 52, Nijmegen', text: 'Registered address of the two Dutch companies. Photo: Michielverbeek, CC BY-SA 4.0, cut.', alt: 'A dark office tower with a slight bend in its middle, covered in small windows, under a blue sky.' },
+  { name: 'hongkong', title: 'Central Plaza, Hong Kong', text: 'Registered address of Yuching, room 6706. Photo: Baycrest, CC BY-SA 2.5, cut.', alt: 'A very tall office tower with a pointed golden top, above other towers and a hazy harbour city.' },
+]} />
+
+## The annual report that had lost the factory
+
+Wingtech Technology publishes its reports in Chinese. We opened the newest, for 2025, and went to the list of subsidiaries.
+
+<Shot name="list-2025" from="abroad" alt="Five rows of a table in Chinese. Marked is the row of Yuching's Chinese name, Hong Kong, with a capital of 2,082 million US dollars and 100 percent.">Wingtech, annual report for 2025, page 309. The marked row is Yuching: Hong Kong, capital of US$2,082 million, 100% held indirectly.</Shot>
+
+Yuching is there. Nexperia Holding, Nexperia B.V. and the British company aren't. Had we stopped here, our chain would have ended in Hong Kong.
+
+The report for 2024 has them all.
+
+<Shot name="list-2024" from="abroad" alt="Six rows of a table in Chinese with Nexperia companies in several countries. Marked are Nexperia Holding B.V. and Nexperia UK Ltd. with a capital of 5,910.0003 times ten thousand pounds.">Annual report for 2024, page 325. The marked rows are Nexperia Holding and Nexperia UK. 万 means ten thousand, so the British capital is £{big(d.capital.chinese)}.</Shot>
+
+A name can belong to two companies, so we compared the capital. The British register has £{big(d.capital.pounds)} and €{big(d.capital.euros)}. Take the pounds away from Wingtech's figure, and exactly £{big(d.capital.rest)} is left for the euros.
+
+That makes {d.capital.rate} pounds to the euro. By the rates of the [European Central Bank](https://data.ecb.europa.eu/data/datasets/EXR/EXR.D.GBP.EUR.SP00.A) a euro was last that cheap in August 2007, when the British company was a year old. We take it for the same company.
+
+Why did it vanish from the newer list? Page 306 says that Wingtech has for the time being lost the voting rights of 99 shares in Nexperia Holding. It kept one. It still claims the economic rights of all 100.
+
+## The owner and the one who votes
+
+The court had done that. In October 2025 it suspended the chief executive and placed the shares in Nexperia Holding, all but one, with an administrator, who holds the votes while the case goes on.
+
+It was still going on at the end of 2026. In February the court [ordered an inquiry and kept its measures](https://www.squirepattonboggs.com/insights/publications/new-dutch-court-orders-in-the-nexperia-dispute/). In November it ordered Wingtech and Yuching to withdraw claims they had brought in China.
+
+Yuching had appealed to the Dutch Supreme Court. In June an advocate general [advised it to let the measures stand](https://www.hogeraad.nl/actueel/nieuwsoverzicht/2026/juni/advies-ag-hoge-raad-vijf-uitspraken-ondernemingskamer-nexperia-stand/), and the same law firm expected rulings in the second half of December. We found none by the end of the year, in the press or among the news on the court's own site. Look there before you quote us.
+
+On 30 September 2026 the largest shareholder of Wingtech was a holding company of its founder, [with {d.top.firm}%](https://pdf.dfcfw.com/pdf/H2_AN202610231830847291_1.pdf). The founder held another {d.top.founder}% directly and is the actual controller, as the report puts it, with {d.top.both}% between the two. The Dutch court, a year earlier, put the part of national and regional governments in China and funds linked to them at 30%.
+
+## The chain, with a paper for each step
+
+<Table head={['Company', 'Number', 'Held by', 'Proved by']} rows={[
+  ['Nexperia UK Ltd.', 'UK, 05814335', 'Wingtech, indirectly, 100%', 'Report 2024, p. 325, and the capital'],
+  ['Nexperia B.V.', 'Netherlands, 66264111', 'Nexperia Holding, 100%', 'Court, 2.3'],
+  ['Nexperia Holding B.V.', 'Netherlands, 67423264', 'Yuching. All shares but one are with an administrator', 'Court, 1.2 and 2.5'],
+  ['Yuching Holding Ltd.', `Hong Kong, ${d.hongkong.number}`, 'Wingtech, indirectly, 100%', 'Court, 2.5. Report 2025, p. 309'],
+  ['Wingtech Technology', 'Shanghai, 600745', `Its founder’s holding company, ${d.top.firm}%, and many others`, 'Report Q3 2026, p. 5'],
+]} />
+
+No step was proved by the register of the company's own country. The British one says nobody, and the Dutch one and the one in Hong Kong wanted money.
+
+## The page we would hand in
+
+> **Nexperia UK Ltd., 05814335, on 31 December 2026**
+>
+> **Established.** The British register names no controller. Until 1 June 2018 it named the State Council of China, then China Jianyin Investment, and since 11 December 2019 nobody. At the end of 2024 the company belonged, indirectly and wholly, to Wingtech Technology, Shanghai 600745. Nexperia B.V. belongs to Nexperia Holding B.V., and that to Yuching Holding Limited in Hong Kong, a subsidiary of Wingtech. Since October 2025 an administrator appointed by a Dutch court has held all shares in Nexperia Holding but one.
+>
+> **Likely.** The administrator could still vote with them on 31 December 2026. The Supreme Court was due to rule in December, and we found no ruling. Nexperia UK is held through the Dutch companies, as the court counts a factory in Manchester among theirs.
+>
+> **Unknown.** Which company is the direct shareholder of Nexperia UK. Which companies stand between Yuching and Wingtech. Who reported the State Council in the first place, and why.
+>
+> **What would change our mind.** The British accounts, a Dutch extract or an annual return from Hong Kong with another name in it. A decision of the Dutch Supreme Court.
+
+## Mark your page
+
+This scale is ours, there is no official one. It has 100 points.
+
+<Table head={['Points', 'For what']} rows={[
+  ['10', 'Both former owners on the British page'],
+  ['10', '1 June 2018 and 11 December 2019. The day in January 2017 gets three'],
+  ['5', 'The LEI index names no parent, and why that proves little'],
+  ['20', 'Both Dutch companies, Yuching and Wingtech, each with its number. Five each'],
+  ['15', 'A document for every step, with page or paragraph'],
+  ['10', 'Yuching’s two names tied together by something other than a guess'],
+  ['10', 'Why the factory is missing from the report for 2025'],
+  ['10', 'The largest shareholder of Wingtech, with percentage and day'],
+  ['10', 'The owner and the one who votes, kept apart'],
+]} />
+
+## A second assignment, twenty-five minutes
+
+A petrol company has its office at Duntes iela 6 in Riga. Its name is SIA Circle K Latvia and its number 40003064094. In the Latvian file of members it has one shareholder, a foreign entity called {d.latvia.holder}, with {big(d.latvia.shares)} shares of one euro each since {longDate(d.latvia.since)}. No country, no number.
+
+1. In which country is {d.latvia.holder} registered, and under which number?
+2. Who holds it, by way of which country, and who is at the top?
+3. Find the company in Riga again, this time from above.
+
+<div class="hints">
+<details>
+<summary>The answer, for when you have yours</summary>
+
+1. Norway, number [995 532 921](https://data.brreg.no/enhetsregisteret/api/enheter/995532921). AS is the usual ending of a Norwegian company with shares. Until 2016 it was called Statoil Fuel & Retail.
+2. The register gives [a copy of its accounts](https://data.brreg.no/regnskapsregisteret/regnskap/aarsregnskap/kopi/995532921/2026) for nothing, 155 scanned pages. The answer is on page 139.
+
+<Shot name="norway" from="abroad" alt="The first paragraph of note 1 to the accounts of Circle K AS. Marked is the sentence that Alimentation Couche-Tard Inc. is the ultimate parent company and owns 100 percent through Couche-Tard Luxembourg.">Circle K AS, accounts for the year to 30 April 2026, note 1. Marked by us.</Shot>
+
+Above it is a company in Luxembourg, and at the top Alimentation Couche-Tard Inc. in Québec, which is listed in Toronto.
+
+3. Page 146 of the same file lists the subsidiaries, and SIA Circle K Latvia is among them with 100%.
+
+Pages 12 to 134 are the whole annual report of the Canadian parent. The Polish register has the same {d.latvia.holder} as a shareholder too. That's where we met the ten zeros.
+
+</details>
+</div>

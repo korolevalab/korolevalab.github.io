@@ -1,0 +1,47 @@
+---
+/** The stations of the letter on one clock, and a strip that shows who had it for how long. The times come from python/header.py. */
+import d from '../../generated/header.json';
+const s = d.stations, g = d.gaps, total = g.reduce((a, b) => a + b, 0);
+const clock = (t: string) => t.slice(11), day = (t: string) => `${Number(t.slice(8, 10))} April`;
+const wait = (n: number) => { const h = Math.floor(n / 3600), m = Math.floor((n % 3600) / 60); return h ? `${h} h ${m} min` : m ? `${m} min ${n % 60} s` : `${n} s`; };
+const filter = g[2] + g[3] + g[4];
+const strip = [{ name: 'Microsoft', n: g[0] + g[1], tone: 'deep' }, { name: '', n: filter, tone: 'dark' }, { name: 'The list', n: g[5], tone: 'light' }];
+const rows = [
+  { t: s[0], who: 'Written', note: 'Date, as the sender’s program put it', next: wait(g[0]) },
+  { t: s[1], who: 'Microsoft, second server', note: 'The Internet Society’s mail is kept there', next: wait(g[1]), long: true },
+  { t: s[2], who: 'The IETF’s server', note: 'Written there as 14 April, 19:09:30 -0700', next: wait(g[2]) },
+  { t: s[3], who: 'Out of the spam filter', note: 'On the same machine', next: wait(g[3] + g[4]) },
+  { t: s[5], who: 'The list', note: 'Held, because the sender is not a member', next: wait(g[5]), long: true },
+  { t: s[6], who: 'Let through by a person', note: 'X-Mailman-Approved-At', next: '' },
+];
+---
+<figure>
+  <div class="frame">
+    <p class="fig-title">{wait(total)} from the sender to the list</p>
+    <p class="fig-sub">All times in UTC.</p>
+    <div class="held" aria-hidden="true">{strip.map((x) => <i class={x.tone} style={`width:${(100 * x.n) / total}%`}>{x.name && <span>{x.name}, {wait(x.n)}</span>}</i>)}</div>
+    <ol>{rows.map((r) => <li>
+      <span class="when"><b>{clock(r.t)}</b><span>{day(r.t)}</span></span>
+      <span class="what"><b>{r.who}</b><span>{r.note}</span></span>
+      <span class:list={['gap', r.long && 'long']}>{r.next && <><span class="sr">then </span>{r.next}</>}</span>
+    </li>)}</ol>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<style>
+  .held { display: flex; height: 44px; margin: 14px 0 10px; border-radius: 6px; overflow: hidden; }
+  .held i { display: block; padding: 0 12px; overflow: hidden; font: 600 14px/44px Manrope, sans-serif; white-space: nowrap; color: #fff; }
+  .held i.dark { padding: 0; min-width: 4px; background: var(--ink); }
+  .held i.deep { background: var(--violet); }
+  .held i.light { background: var(--lilac); color: var(--ink); }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li { display: grid; grid-template-columns: 92px 1fr auto; gap: 16px; margin: 0; padding: 11px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.4; }
+  li:first-child { border-top: 0; }
+  li::before { content: none; }
+  li b { display: block; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .when span, .what span { color: var(--muted); }
+  .gap { align-self: end; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .gap.long { font-weight: 700; color: var(--violet); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  @media (max-width: 600px) { li { grid-template-columns: 74px 1fr auto; gap: 10px; font-size: 13.5px; } .held i { padding: 0 8px; font-size: 12px; } .held i.dark { min-width: 3px; } }
+</style>

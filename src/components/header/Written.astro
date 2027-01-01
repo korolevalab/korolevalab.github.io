@@ -1,0 +1,31 @@
+---
+/** A short header in the order in which it stands, cut into blocks by who wrote them. The letter announced RFC 9989 on 19 May 2026 and lies in the public archive of the IETF. */
+const blocks = [
+  { who: 'The server that took it in', when: 'last', tone: 'end', lines: ['Return-Path: <wwwrun@rfcpa.rfc-editor.org>', 'Received: from rfcpa.rfc-editor.org [167.172.21.234] by mail2.ietf.org; Tue, 19 May 2026 22:24:27 -0700'] },
+  { who: 'The first server', when: 'second', tone: 'way', lines: ['Received: by rfcpa.rfc-editor.org; Tue, 19 May 2026 22:24:27 -0700'] },
+  { who: 'The sender', when: 'first', tone: 'own', lines: ['To: ietf-announce@ietf.org, rfc-dist@rfc-editor.org', 'Subject: RFC 9989 on Domain-Based Message Authentication, Reporting, and Conformance (DMARC)', 'From: rfc-editor@rfc-editor.org', 'Date: Tue, 19 May 2026 22:24:27 -0700'] },
+];
+const bold = (s: string) => { const i = s.indexOf(':'); return [s.slice(0, i + 1), s.slice(i + 1)]; };
+---
+<figure>
+  <div class="sheet">
+    {blocks.map(({ who, when, tone, lines }) => <div class:list={['hand', tone]}>
+      <p><b>{who}</b><span>wrote {when}</span></p>
+      <div>{lines.map((l) => <code><b>{bold(l)[0]}</b>{bold(l)[1]}</code>)}</div>
+    </div>)}
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<style>
+  .sheet { display: grid; gap: 10px; }
+  .hand { display: grid; grid-template-columns: 190px 1fr; gap: 18px; padding: 16px 18px; border-left: 6px solid var(--violet); border-radius: 4px 10px 10px 4px; background: var(--tint); }
+  .hand.way { border-color: #b08be6; }
+  .hand.own { border-color: #a29cae; }
+  .hand p { margin: 0; font-size: 15px; line-height: 1.4; }
+  .hand p b { display: block; color: var(--ink); }
+  .hand p span { color: var(--muted); }
+  .hand code { display: block; padding: 0; background: none; color: var(--ink); font: 13.5px/1.55 "JetBrains Mono", monospace; overflow-wrap: anywhere; }
+  .hand code + code { margin-top: 6px; }
+  .hand code b { font-weight: 700; }
+  @media (max-width: 600px) { .hand { grid-template-columns: 1fr; gap: 8px; padding: 14px; } .hand p span { margin-left: 0; } .hand code { font-size: 12.5px; } }
+</style>

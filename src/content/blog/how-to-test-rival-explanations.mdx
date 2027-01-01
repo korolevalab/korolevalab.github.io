@@ -1,0 +1,257 @@
+---
+title: "How to test one explanation against another"
+search: "Analysis of competing hypotheses, an example"
+summary: "An American military transport flies from Japan towards China, and a message calls it proof of a secret deal. An OSINT exercise in ruling explanations out."
+topic: "OSINT"
+date: "2027-01-01"
+sources:
+  - "The outbreak of 1979. Meselson and others, <a href=\"https://pubmed.ncbi.nlm.nih.gov/7973702/\">The Sverdlovsk anthrax outbreak of 1979</a>, Science, 1994, the abstract. <a href=\"https://www.pbs.org/wgbh/pages/frontline/shows/plague/sverdlovsk\">PBS Frontline</a>. Rabinowitz and others on the animals, <a href=\"https://wwwnc.cdc.gov/eid/article/12/4/05-1120_article\">Emerging Infectious Diseases</a>, 2006. The names of the six villages are from <a href=\"https://en.wikipedia.org/wiki/Sverdlovsk_anthrax_leak\">Wikipedia</a>, their places from <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>, © OpenStreetMap contributors, ODbL."
+  - "The method. Richards J. Heuer, <a href=\"https://www.cia.gov/resources/csi/static/Psychology-of-Intelligence-Analysis.pdf\">Psychology of Intelligence Analysis</a>, CIA, 1999, chapter 8. The tests: <a href=\"https://www.cambridge.org/core/journals/judgment-and-decision-making/article/boosting-intelligence-analysts-judgment-accuracy-what-works-what-fails/1530E9DAE8F42B2E8FC2B5FE374DB50F\">Mandel, Karvetski and Dhami</a>, 2018, <a href=\"https://strathprints.strath.ac.uk/69049/\">Dhami, Belton and Mandel</a>, 2019, and <a href=\"https://www.cambridge.org/core/product/9ED40E4658EE77914D2C7A265154B59A/core-reader\">Karvetski and Mandel</a>, 2020"
+  - "DIVER OSINT CTF 2026, the task <a href=\"https://github.com/diver-osint-ctf/writeups/tree/main/diver2026/disinfo/rch\">rch</a> with its solution, in Japanese and English"
+  - "The flights. <a href=\"https://github.com/adsblol/globe_history_2026\">adsb.lol</a>, the days 30 April and 1 May 2026, ODbL. Airports from <a href=\"https://ourairports.com/data/\">OurAirports</a>, public domain. The <a href=\"https://aim.koca.go.kr/eaipPub/Package/2025-05-01/html/eAIP/KR-ENR-3.1-en-GB.html\">Korean aeronautical publication</a>, ENR 3.1, route G597"
+  - "Beijing. Sing Tao on <a href=\"https://www.stheadline.com/realtime-china/3568779/\">number 55140</a>, in Chinese. <a href=\"https://www.khan.co.kr/en/article/202605071544027\">Kyunghyang Shinmun</a> on the cars. <a href=\"https://www.thedefensenews.com/US-C-17-Military-Transport-Aircraft-Lands-in-Beijing-Ahead-of-Trumps-May-Visit/\">The Defense News</a>, which gives flight 4599 to 08-8204. <a href=\"https://www.pbs.org/newshour/politics/after-delay-due-to-iran-war-trump-will-travel-to-beijing-for-rescheduled-china-trip-in-may\">PBS News</a> on the announcement of 25 March. Pool reports of <a href=\"https://www.presidency.ucsb.edu/documents/pool-reports-may-13-2026\">13 May</a> and <a href=\"https://www.presidency.ucsb.edu/documents/pool-reports-may-15-2026\">15 May 2026</a>, American Presidency Project"
+  - "Earlier flights. US General Accounting Office, <a href=\"https://www.govinfo.gov/content/pkg/GAOREPORTS-NSIAD-99-164/html/GAOREPORTS-NSIAD-99-164.htm\">Presidential Travel</a>, 1999, public domain. The <a href=\"https://obamawhitehouse.archives.gov/blog/2014/11/10/president-obama-heads-beijing-marking-his-sixth-trip-asia-president\">White House</a> on 10 November 2014. <a href=\"https://www.twz.com/22456/usaf-c-17-brings-remains-of-american-troops-to-osan-air-base-from-north-korea\">TWZ</a> on the flight to Wonsan. <a href=\"https://www.euronews.com/2018/09/18/kim-embraces-moon-amid-pomp-start-3rd-korean-summit-n910511\">Euronews</a> on the way to Pyongyang"
+  - "Photos from Wikimedia Commons. Jonathan Payne, <a href=\"https://creativecommons.org/licenses/by/2.0/\">CC BY 2.0</a>: <a href=\"https://commons.wikimedia.org/wiki/File:05-5140_C17_USAF_MARCH_(49399652822).jpg\">05-5140</a>. N509FZ, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>: <a href=\"https://commons.wikimedia.org/wiki/File:Quartets_unloading@PEK_(20141108130757).JPG\">Quartets unloading</a> and <a href=\"https://commons.wikimedia.org/wiki/File:06-6159@PEK_(20260503184823).jpg\">06-6159</a>, both cut by us. Our versions are under the same licence."
+  - "Satellite pictures: modified Copernicus Sentinel data 2026; NASA, Blue Marble and the night pictures of VIIRS on NOAA-20, from GIBS. Coast: Natural Earth, public domain. The lights: <a href=\"https://science.nasa.gov/earth/earth-observatory/something-fishy-in-the-atlantic-night\">NASA Earth Observatory</a>, 2013"
+---
+
+import Way from '../../components/rivals/Way.astro';
+import Shot from '../../components/place/Shot.astro';
+import Views from '../../components/signals/Views.astro';
+import Table from '../../components/Table.astro';
+import d from '../../generated/rivals.json';
+
+{/* The maps, the distances, the callsigns and the night pictures come from python/rivals.py. */}
+
+export const a = d.tracks['05-5140'];
+export const b = d.tracks['08-8204'];
+export const s = d.sea;
+
+On 2 April 1979 something happened in Sverdlovsk, a city in the Urals. Four days later the first person died of anthrax. Within six weeks at least 64 were dead.
+
+The Soviet government said that they had eaten bad meat. It was a good explanation. Sheep and cows catch anthrax from the soil, and people catch it from them. In the villages south of the city animals had in fact died of it. Some influential American scientists found the story believable.
+
+The American government had another one. There was an army laboratory in the city, and something had got out.
+
+They argued for thirteen years. Then, in 1992, a team of Western scientists was let in, and they worked out where the sick had been on that day. Most had lived or worked in a narrow strip that ran from the laboratory to the southern edge of the city. The animals had died further on.
+
+<Way which="south" alt="A satellite picture of a city on the left and of fields and forest to the right of it. A line runs from a point in the city to the right edge, and six numbered villages lie on it or close beside it.">{d.south.villages.map((v, i) => `${i + 1}. ${v.name}, ${v.km} km`).join('. ')}. Sentinel-2, 27 July 2026, contains modified Copernicus Sentinel data. We turned the picture, and north is at the upper left. The line is ours.</Way>
+
+We looked up the six villages on the map. The last one is {d.south.far} kilometres from the laboratory, and none of them is more than {d.south.off} kilometres away from one straight line. The wind had blown along it shortly before the outbreak.
+
+Bad meat goes to shops and kitchens all over a city. It has no reason to follow the wind.
+
+## What analysis of competing hypotheses is
+
+Nearly everything that was known in 1979 fitted both stories, so each side could go on collecting facts for its own. The wind fitted only one.
+
+Richards Heuer, who worked at the CIA for 28 years, made a procedure out of this. He called it analysis of competing hypotheses, or ACH. A hypothesis here is any explanation that could be true. [His book](https://www.cia.gov/resources/csi/static/Psychology-of-Intelligence-Analysis.pdf) is free, and you want chapter 8. He has eight steps, and we get by with five.
+
+1. Write down all the explanations you can think of, including those you don't like. Do it before you look for evidence.
+2. For each one, write down what would rule it out.
+3. Make a table, with the explanations across the top and the evidence down the side. Go through it row by row. Does this fact fit, does it speak against, or does it say nothing?
+4. Strike out the rows that fit every explanation.
+5. Count the marks against. The explanation with the fewest goes first, even if another one has more facts on its side.
+
+<Table head={['Sverdlovsk, 1979', 'Bad meat', 'The laboratory']} rows={[
+  ['People had anthrax', 'Fits', 'Fits'],
+  ['So did sheep and cows', 'Fits', 'Fits'],
+  ['The sick had been in one narrow strip', 'Against', 'Fits'],
+  ['The strip and the villages lie along the wind', 'Against', 'Fits'],
+]} />
+
+You can cross out the first two rows.
+
+## Does it work
+
+Heuer calls his method proven. Others have tested it since, and the results are mixed.
+
+In one test fifty intelligence analysts were split at random. Some used the method, and the others did as they liked. Those with the method were better at saying which information was useful, and their answers were a little less accurate. They had been trained in it, and still they skipped some of the steps. A second test, with 227 people, found no advantage at all.
+
+So we wouldn't trust a table to do the thinking. We make one because it forces us to write down the explanations we don't believe, and because somebody else can then look at it and say which row is wrong.
+
+## What you have
+
+In July 2026 the teams at DIVER, a Japanese OSINT competition, were shown a [picture of a flight](https://github.com/diver-osint-ctf/writeups/blob/main/diver2026/disinfo/rch/public/rch.png) from the website Flightradar24. With it came a message from somebody who was very sure. Here was the proof that an American military aircraft was secretly carrying goods to North Korea or China, and that these countries only pretend to be enemies.
+
+The organisers said that this was wrong, and asked what the aircraft was presumed to be carrying and what for. Every team had one attempt. Of 865 teams, 124 solved it.
+
+<Table head={['In the picture', '', 'What it means']} rows={[
+  ['Flight', 'RCH4599', 'RCH stands for Reach, the callsign of the US Air Force’s transport command'],
+  ['Aircraft', 'Boeing C-17A, 05-5140', 'A transport with four engines that can carry a tank'],
+  ['1 May 2026', 'Wrightstown 03:16, Camp Springs 03:55', 'McGuire and Andrews, two air bases on the east coast'],
+  ['1 May 2026', 'Camp Springs 06:42, Anchorage 10:07', 'From Andrews to Elmendorf, an air base in Alaska'],
+  ['1 May 2026', 'Anchorage 13:11', 'No destination'],
+  ['The moment shown', '08:36 UTC, 32,100 feet', 'Over the Yellow Sea, flying towards 269 degrees, which is west'],
+]} />
+
+<Shot name="aircraft" from="rivals" alt="A large grey transport aircraft with four engines and a tall tail stands on a wet airfield. The tail has the word March and the number 55140, and 5140 is written under the cockpit window.">This very aircraft at Prestwick in Scotland, in 2020. Photo: Jonathan Payne, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), made smaller.</Shot>
+
+<Way which="route" alt="The northern Pacific from above, with Asia on the left and North America on the right. A line runs from the American east coast to Alaska, on to northern Japan, across Korea and a little way out over the Yellow Sea.">The stops in the table and the line in the picture, drawn by us over NASA’s Blue Marble. In northern Japan the line comes down to a low height, and it starts again there.</Way>
+
+Don't laugh at the message too soon. On 27 July 2018 an American C-17 [did bring something out of North Korea](https://www.twz.com/22456/usaf-c-17-brings-remains-of-american-troops-to-osan-air-base-from-north-korea). It had flown to Wonsan to fetch the remains of soldiers who had died in the Korean War. So that explanation goes on the list with the others.
+
+## Your assignment
+
+Write one page that a stranger can check.
+
+1. Before you search for anything, write down four explanations for this flight. The message is one of them, and at least one should be dull.
+2. Next to each, write a fact that would rule it out and where you could find that fact.
+3. Now search, and fill in the table.
+4. Strike out the rows that fit all four.
+5. Say in one sentence what the aircraft was carrying and what for. Mark which part of the sentence you know and which you presume.
+
+Everything you need is public, so there's no need to write to anybody. Stop after ninety minutes, wherever you are. If you are stuck for twenty, open one hint.
+
+<div class="hints">
+<details><summary>First hint, on the clock</summary><p>The times in the table are local ones, and the moment in the picture is in UTC. Work out on which day the aircraft was over the Yellow Sea.</p></details>
+<details>
+<summary>Second hint, on the place</summary>
+
+Measure the position on the map, with a few cities to give you the scale. Then look at what lies around it, and ask whether an aircraft at 32,100 feet can be about to land there. Every country also publishes the routes through its sky. [Korea's are here](https://aim.koca.go.kr/eaipPub/Package/2025-05-01/html/eAIP/KR-ENR-3.1-en-GB.html).
+
+</details>
+<details><summary>Third hint, on the number</summary><p>On the tail the number is written 55140. People stand at the fence of nearly every large airport and photograph whatever lands. Search for the number together with the month, and in more than one language.</p></details>
+<details><summary>Fourth hint, on the stop</summary><p>The aircraft spent about three hours at Andrews. Look up who usually flies from there, and where that person was later in the month.</p></details>
+</div>
+
+<div class="halt"><b>Stop here and write your page</b><p>Below is what the aircraft was carrying, as far as anybody outside can know.</p></div>
+
+## We had the answer too early
+
+We did it in the wrong order. We saw "May 2026" and "Andrews", remembered that the American President had been in Beijing that month, and put his visit into the very first search. The first page of results agreed with us.
+
+That's the mistake the method is meant to prevent. Our list of four came second, and we spent the rest of the time trying to break our own explanation.
+
+1. A delivery to North Korea.
+2. A secret delivery to China.
+3. Supplies for the American bases in South Korea.
+4. Something for the President's visit to Beijing.
+
+## Where the aircraft was
+
+With ten cities on the map for scale, the aircraft comes out at {s.lat} N, {s.lon} E, give or take {d.doubt} kilometres.
+
+<Way which="sea" alt="Korea and the Yellow Sea from above. A line crosses South Korea from the right and ends over the sea at a point called AGAVO. Dashed lines run from the aircraft to Pyongyang, Osan and Beijing.">Our measurements over NASA’s Blue Marble. AGAVO is where the Korean routes to the west end.</Way>
+
+Osan, the American air base in South Korea, lay {s.goals.Osan.km} kilometres behind it, and the aircraft was still at 32,100 feet. Nobody passes an airport at that height in order to land there. That speaks against the third explanation.
+
+Pyongyang was {s.goals.Pyongyang.km} kilometres away to the north, and the aircraft was flying west. The line in the picture ends {s.to_gate} kilometres from AGAVO, the point where the route for westbound aircraft leaves Korean airspace. For a while that was enough for us to strike out the first explanation as well. But in 2018 the South Korean president [flew from Seoul to Pyongyang](https://www.euronews.com/2018/09/18/kim-embraces-moon-amid-pomp-start-3rd-korean-summit-n910511) by going out over this same sea first and then turning in. So we put it back, and looked for the place where the aircraft had landed.
+
+## Where it landed
+
+On 4 May the Hong Kong paper Sing Tao [wrote about a photo](https://www.stheadline.com/realtime-china/3568779/) from Beijing Capital airport. It showed an American C-17 with the number 55140, and next to it a jet of Iran's Mahan Air, which got people talking. The Iranian jet had come in on 2 May.
+
+Does the day fit? Our first try said no. We had taken the times in the table for UTC, and then the aircraft needed nineteen hours for a flight of about eight.
+
+The network adsb.lol keeps an [open archive](https://github.com/adsblol/globe_history_2026) of aircraft positions, and there we found the same aircraft near McGuire at {a.first} UTC, already at 8,000 feet. The table has it taking off at 03:16. So the table is in local time. The aircraft left Alaska at 21:11 UTC on 1 May and was over the Yellow Sea on 2 May, at 16:36 in Beijing.
+
+[A news site](https://www.thedefensenews.com/US-C-17-Military-Transport-Aircraft-Lands-in-Beijing-Ahead-of-Trumps-May-Visit/) gave flight 4599 to another C-17, number 08-8204. That would have sunk us, so we looked up both in the archive.
+
+<Table head={['Aircraft', 'Day', 'Callsign', 'Out of sight around Andrews']} rows={[
+  ['08-8204', '30 April 2026', b.callsign[0], `${b.down} to ${b.up} UTC`],
+  ['05-5140', '1 May 2026', a.callsign[0], `${a.down} to ${a.up} UTC`],
+]} />
+
+So 4599 was our aircraft, and the news site had given its flight number to the one that came a day earlier.
+
+## Who the cargo was for
+
+Two explanations are left, and both end in Beijing. They differ in who was waiting for the cargo.
+
+Both aircraft had stopped at Andrews for three hours or more. That is where the President's own aircraft is based. His visit to Beijing on 14 and 15 May had been [announced on 25 March](https://www.pbs.org/newshour/politics/after-delay-due-to-iran-war-trump-will-travel-to-beijing-for-rescheduled-china-trip-in-may).
+
+Then we looked at earlier visits. In 1999 the auditors of the American Congress added up what it had cost to bring President Clinton to China the year before.
+
+<Shot name="audit" from="rivals" alt="A paragraph of a printed report. It says that the Air Force flew 36 airlift missions to move vehicles and other equipment to China at a cost of about 10.3 million dollars.">From page 16 of the audit GAO/NSIAD-99-164, 1999, public domain.</Shot>
+
+That is 36 missions for one visit. In 2014 somebody photographed four C-17s side by side at Beijing airport, two days before President Obama arrived.
+
+<Shot name="tails" from="rivals" alt="The tails of four grey transport aircraft in a row, with the names Charleston, McGuire, Dover and Dover. Behind them are a red tail and a terminal. People, a tanker lorry and cars stand below.">Beijing, 8 November 2014. Photo: N509FZ, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), cut.</Shot>
+
+The same photographer was there again in May 2026.
+
+<Shot name="landing" from="rivals" alt="A large grey transport aircraft with its wheels down, in low sunlight against a blue sky. Under the cockpit window is the number 6159.">Another C-17 comes in from Misawa in northern Japan to land at Beijing, 3 May 2026. Photo: N509FZ, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), cut.</Shot>
+
+On 6 May two black SUVs with American government number plates [were seen on a motorway](https://www.khan.co.kr/en/article/202605071544027) in Beijing. And on 15 May a reporter who travelled with the President [watched him walk](https://www.presidency.ucsb.edu/documents/pool-reports-may-15-2026) from the Beast to his aircraft. The Beast is his armoured limousine.
+
+## The table
+
+<Table head={['What we found', 'North Korea', 'China, in secret', 'Bases in South Korea', 'The visit']} rows={[
+  ['<s>It’s a military transport</s>', 'Fits', 'Fits', 'Fits', 'Fits'],
+  ['<s>It flew west from Japan</s>', 'Fits', 'Fits', 'Fits', 'Fits'],
+  ['It passed Osan at 32,100 feet', 'Fits', 'Fits', 'Against', 'Fits'],
+  ['55140 was parked in Beijing', 'Against', 'Fits', 'Against', 'Fits'],
+  ['It sent out its callsign, and anybody could watch', 'Against', 'Against', 'Fits', 'Fits'],
+  ['It stopped at Andrews, like the C-17 of the day before', 'Says nothing', 'Says nothing', 'Says nothing', 'Fits'],
+  ['Cargo aircraft came for the visits of 1998 and 2014', 'Says nothing', 'Says nothing', 'Says nothing', 'Fits'],
+  ['The limousine was in Beijing on 15 May', 'Says nothing', 'Says nothing', 'Says nothing', 'Fits'],
+  ['<b>Marks against</b>', '<b>2</b>', '<b>1</b>', '<b>2</b>', '<b>0</b>'],
+]} />
+
+The two rows that we struck out are everything the message had to offer.
+
+The second explanation has only one mark against it, so it deserves another look. One extra crate among the President's cars would look exactly like this from outside, and we can't rule it out. Heuer keeps such explanations apart from the disproved ones and calls them unproven. All we can say is that we know of no fact that speaks for it.
+
+## The page we would hand in
+
+> **Flight RCH4599, 1 and 2 May 2026**
+>
+> The aircraft was carrying vehicles for the American President's motorcade, probably with his armoured limousine among them, to Beijing for his visit of 13 to 15 May 2026.
+>
+> **Established.** The aircraft and its stops in America. Its position over the Yellow Sea at 08:36 UTC on 2 May. That it was in Beijing by 4 May. The visit, and that the limousine was there.
+>
+> **Likely.** That vehicles were the main cargo. This rests on what such flights carried before, and on the cars that turned up in Beijing within days.
+>
+> **Unknown.** What was in this one aircraft. At least four C-17s had come by 4 May and more came later, and the limousine could have been in any of them. We found no photo of the unloading.
+>
+> **What would change our mind.** Such a photo, with something else in it.
+
+The [official solution](https://github.com/diver-osint-ctf/writeups/tree/main/diver2026/disinfo/rch) says the President's state car, for the summit. It goes straight from the date to the visit and from the visit to the car, and finds both tail numbers in the South China Morning Post. That's how we had begun too, and this time the first idea was right.
+
+## Mark your page
+
+This scale is ours, there is no official one. It has 100 points.
+
+<Table head={['Points', 'For what']} rows={[
+  ['20', 'Four explanations, written down before the first search. If you wrote them afterwards, as we did, ten'],
+  ['15', 'Each of them has a fact that would rule it out'],
+  ['15', 'You have the position, and the reason why the aircraft wasn’t landing in South Korea'],
+  ['15', 'You found 55140 in Beijing, and you have the right day'],
+  ['10', 'The rows that fit everything are struck out'],
+  ['15', 'The visit and the vehicles'],
+  ['10', 'You say that nobody outside has seen the cargo'],
+]} />
+
+## A second assignment, fifteen minutes
+
+These are three nights in 2026 over one piece of the South Atlantic. We drew in the coast. Argentina is on the left and the Falkland Islands are at the bottom.
+
+<Views from="rivals" bar="250 km" share={19.5} items={[
+  { name: 'night-1', title: '17 February', alt: 'A dark sea with a thin coastline on the left. Several bright patches lie far out at sea' },
+  { name: 'night-2', title: '19 March', alt: 'The same sea. A long bright line of lights runs from top to bottom far off the coast, and another patch lies north of the islands' },
+  { name: 'night-3', title: '11 September', alt: 'The same sea, all dark. Only a few towns on the coast are lit' },
+]}>NASA, VIIRS on the satellite NOAA-20. Each picture is {d.night.wide.toLocaleString('en-GB')} kilometres across.</Views>
+
+Here are three explanations. Oil platforms are burning off gas. A navy is on exercise. Fishing boats are working with lamps.
+
+For each, write down what you would expect to see on another night. Then look at other nights, and other years, in [NASA Worldview](https://worldview.earthdata.nasa.gov/?v=-76,-54,-48,-36&l=VIIRS_NOAA20_DayNightBand_At_Sensor_Radiance,Coastlines_15m&t=2026-03-19). Nights without a Moon are the clearest.
+
+<div class="hints">
+<details>
+<summary>The answer, for when you have yours</summary>
+
+A platform stays where it is. These lights had moved between February and March, and by September they were gone.
+
+An exercise could do that. But we looked at 29 March 2025 and there they were again, and on 21 October 2025 the sea was dark. So it looks like a season, and an exercise doesn't have one.
+
+Then we measured how far out the long line lies. Most of it is between {d.night.line[0]} and {d.night.line[2]} kilometres from the mainland. A country has the sole right to fish up to 200 nautical miles from its coast, and that is 370 kilometres.
+
+<Shot name="limit" from="rivals" bar="200 km" share={d.night.bar} alt="The lights of 19 March with two thin curves drawn in. The long line of lights follows one of the curves, and the patch in the south lies inside the other one.">19 March 2026. The curves are 200 nautical miles from the mainland and from the Falklands, drawn by us. Argentina claims the islands too, and the legal lines differ from ours. Picture: NASA.</Shot>
+
+Gas and warships don't care about that line. Fishing boats do, and they wait right outside it. They are after squid, which come up to the light. NASA [described them in 2013](https://science.nasa.gov/earth/earth-observatory/something-fishy-in-the-atlantic-night).
+
+The patch in the south lies inside the limit of the Falklands. According to NASA about a hundred boats a year get a permit to fish for squid here, and these may be some of them. We didn't check.
+
+</details>
+</div>

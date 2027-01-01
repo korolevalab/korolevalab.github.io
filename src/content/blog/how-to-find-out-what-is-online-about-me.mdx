@@ -1,0 +1,274 @@
+---
+title: "How to find out what the internet knows about you"
+search: "How to find out what is online about me"
+summary: "An OSINT exercise on one person, yourself. Search for an hour, sort the finds into me, a namesake and not sure, and get three of them corrected or removed."
+topic: "OSINT"
+date: "2027-01-01"
+sources:
+  - "The phone records: Malte Spitz, <a href=\"https://docs.google.com/spreadsheets/d/0An0YnoiCbFHGdGp3WnJkbE4xWTdDTVV0ZDlQeWZmSXc/edit\">the table he published</a>, his <a href=\"https://www.ted.com/talks/malte_spitz_your_phone_company_is_watching\">talk at TED</a> in 2012, and the <a href=\"https://www.eff.org/node/81907\">Electronic Frontier Foundation</a> on his request."
+  - "Louis Armstrong in the US National Archives: <a href=\"https://catalog.archives.gov/id/596218\">the draft card of 1918</a>, with <a href=\"https://www.archives.gov/atlanta/wwi-draft/armstrong.html\">larger pictures</a> and <a href=\"https://docsteach.org/document/wwi-draft-card-louis-armstrong/\">the note on its mistakes</a>, public domain; <a href=\"https://1950census.archives.gov/search/?name=Louis%20Armstrong&amp;state=NY&amp;county=Queens\">the census of 1950</a>, Queens, district 41-805, sheet 15; <a href=\"https://catalog.archives.gov/id/6948729\">the poster</a>; <a href=\"https://catalog.archives.gov/id/113515303\">the soldier</a>; <a href=\"https://catalog.archives.gov/id/6656294\">the trucks</a>, photo by CPL Samuel Kilpatrick, US Army; <a href=\"https://catalog.archives.gov/id/75316022\">the landmark form of 1976</a>. None of the pictures is restricted, says the archive. All cut by us."
+  - "His birthday: <a href=\"https://www.louisarmstronghouse.org/faq/when-is-louis-armstrongs-birthday\">Louis Armstrong House Museum</a>, and its <a href=\"https://www.louisarmstronghouse.org/biography/\">biography</a>"
+  - "The photo of the second assignment: Jim.henderson, <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0</a>, Wikimedia Commons: <a href=\"https://commons.wikimedia.org/wiki/File:Armstrong_Museum_34-56_107_St_Corona_jeh.jpg\">the original</a>. Cut and made smaller. Aerial photo: USGS, The National Map, public domain. Position of the house: © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors, ODbL."
+  - "Photos and their notes: Apple on <a href=\"https://support.apple.com/guide/personal-safety/manage-location-metadata-in-photos-ips0d7a5df82/web\">location in photos</a> and on <a href=\"https://support.apple.com/guide/preview/see-where-a-photo-was-taken-prvw19865/mac\">Preview</a>, <a href=\"https://www.windowscentral.com/software-apps/windows-11/how-to-edit-image-metadata-on-windows-11\">Windows Central</a> on the same in Windows, <a href=\"https://commons.wikimedia.org/wiki/Commons:Exif\">Wikimedia Commons</a>"
+  - "Passwords: Have I Been Pwned, <a href=\"https://haveibeenpwned.com/API/v3\">how the search works</a> and <a href=\"https://haveibeenpwned.com/FAQs\">questions and answers</a>"
+  - "Your rights in the EU: <a href=\"https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng\">General Data Protection Regulation</a>, articles 2, 12, 15, 16, 17 and 21, recitals 18 and 27. Court of Justice, <a href=\"https://curia.europa.eu/jcms/upload/docs/application/pdf/2014-05/cp140070en.pdf\">press release on case C-131/12</a>, 2014"
+  - "Google: <a href=\"https://support.google.com/websearch/answer/12719076?hl=en\">Results about you</a>, <a href=\"https://support.google.com/legal/answer/10769224?hl=en\">the right to be forgotten</a>"
+  - "California: <a href=\"https://privacy.ca.gov/drop/about-drop-and-the-delete-act/\">DROP and the Delete Act</a>, <a href=\"https://privacy.ca.gov/2026/07/drop-data-broker-deletions-how-do-they-work/\">how the deletions work</a>, <a href=\"https://cppa.ca.gov/data_broker_registry/\">the register of data brokers</a>, as of 30 December 2026. Britain: <a href=\"https://www.gov.uk/guidance/removing-your-home-address-from-the-companies-house-register\">Companies House on home addresses</a>"
+  - "On usernames: <a href=\"https://github.com/ludwigv1/security-writeups/blob/main/osint/search-party-workflow.md\">the workflow of a volunteer</a> who helps to look for missing people"
+---
+
+import Days from '../../components/myself/Days.astro';
+import Shot from '../../components/place/Shot.astro';
+import Views from '../../components/signals/Views.astro';
+import Table from '../../components/Table.astro';
+import door from '../../assets/myself/door.jpg?url';
+import d from '../../generated/myself.json';
+
+{/* The dots, the counts, the password and the notes of the photo come from python/myself.py. */}
+
+export const n = (x) => x.toLocaleString('en-GB');
+
+In 2009 Malte Spitz, a politician of the German Greens, asked his phone company for everything it had stored about him. He asked again. By his own account he got "blah blah" answers, so he went to court, and in the end a brown envelope arrived with a CD in it.
+
+There were {n(d.phone.lines)} lines on it, for {d.phone.days} days. A line stands for a call, a message or a data connection, and most of them say where the mast stood that the phone was talking to. He put the table on the web for everybody to look at.
+
+We drew the calls and the messages that he sent out himself.
+
+<Days>Data: Malte Spitz, 31 August 2009 to 27 February 2010. The table has almost nothing for some days in November, and no outgoing calls after 12 February. We don't know why.</Days>
+
+There's no column for when he goes to bed. You can see it anyway. Of {n(d.phone.own)} calls and messages, {d.phone.night} fall between two and seven in the morning, and ten of those belong to a single night in October.
+
+The masts would also tell us where he slept. He says so himself, and we didn't work it out.
+
+What the web has on you is less tidy. It lies about in small pieces, and each of them looked harmless when somebody put it there. In this exercise you collect them.
+
+## Who has something on you
+
+<Table head={['Where', 'What', 'Who can take it down']} rows={[
+  ['Your own traces', 'Old profiles, forum posts, reviews, photos', 'You, if you still get in'],
+  ['Other people’s pages', 'Club results, staff lists, school newsletters', 'Whoever runs the page'],
+  ['Public registers', 'Companies, land, courts, professions', 'Hardly anybody. Some details can be hidden'],
+  ['Data brokers', 'Address, age, interests, movements', 'Each broker, when you ask'],
+  ['Leaks', 'Email addresses, passwords', 'Nobody. You can change the password'],
+  ['Companies you deal with', 'A great deal, and none of it on the web', 'They have to show it to you, in the EU'],
+]} />
+
+A data broker sells facts about people it has never dealt with. California makes them register, and at the end of December 2026 there were {d.brokers.all} on [its list](https://cppa.ca.gov/data_broker_registry/). {d.brokers.place} of them say that they collect precise locations, {d.brokers.children} that they collect data on minors, and {d.brokers.washington} that they sold or passed on data to the federal government in the past year.
+
+## Is that really you?
+
+If you search for your name, you get everybody who has it. So each find needs a second fact, one that fits you and hardly anybody else.
+
+<Table head={['What matches', 'What it is worth']} rows={[
+  ['The name', 'Nothing yet, even if it’s a rare one'],
+  ['Name and town, or name and trade', 'Weak. With two of these it gets interesting'],
+  ['An old username', 'Medium if you made it up, weak if it’s an ordinary word'],
+  ['Your email address or phone number', 'Strong'],
+  ['An account that still lets you in', 'As strong as it gets'],
+]} />
+
+The grades are ours. A volunteer who helps to look for missing people puts it this way: ["A matching username is not proof"](https://github.com/ludwigv1/security-writeups/blob/main/osint/search-party-workflow.md).
+
+Then make three piles: me, a namesake, not sure.
+
+## What your photos say
+
+A camera writes notes into the file: the time, the model, and often the coordinates. They are called EXIF data. Apple [warns](https://support.apple.com/guide/personal-safety/manage-location-metadata-in-photos-ips0d7a5df82/web) that people you share a photo with may be able to see where it was taken.
+
+We took a photo with coordinates in it, made it smaller, cut out a piece and saved it as a PNG, with the tool that comes with a Mac. All three copies still knew where the camera had stood.
+
+Websites and messengers differ. We found a clear official word only from Wikimedia Commons, which keeps the notes and [shows them under the picture](https://commons.wikimedia.org/wiki/Commons:Exif). For the ones you use, send yourself a photo, save what arrives, and look.
+
+## Check a password without telling anybody
+
+Have I Been Pwned collects what was stolen in break-ins, and it can tell you whether your password is in there. You'd think that you have to send them the password, which would be a remarkable thing to do. In fact you send a small piece of something else.
+
+We tried it with the word "password". First your own browser turns it into a fingerprint of forty characters:
+
+<p><code>{d.password.sent} {d.password.hash.slice(5)}</code></p>
+
+Only the first five are sent. Back come all the stolen passwords whose fingerprints begin with {d.password.sent}, {n(d.password.back)} of them, and your browser looks through the list at home. The site never learns which one you were after. This is called k-anonymity, which means that you are hidden in a crowd of k.
+
+Ours had been seen {n(d.password.seen)} times.
+
+The [page for passwords](https://haveibeenpwned.com/Passwords) does all this for you. If one of yours turns up, change it everywhere. The [search by email address](https://haveibeenpwned.com/) names the break-ins. Some are so embarrassing that the site won't show them to just anybody, and you first have to confirm that the address is yours.
+
+## One person, and that is you
+
+Please don't do this to anybody else. With yourself you can check every find, because you remember the flat, the job and the silly username. With a flatmate, a date or an applicant you'd be guessing, and if you guess wrong, a stranger pays for it. If you guess right, you hold an address, a face and a daily routine in one place, and that's all that somebody needs who wants to wait at a door. The GDPR, the data protection law of the EU, makes an exception only for what is purely personal, and we wouldn't like to argue that a file on your flatmate is.
+
+The same goes for your own page. When you're done, it will be the best file on you that exists. Keep it on paper or locked away, and leave out your relatives.
+
+## How to get something corrected or removed
+
+<Table head={['What you found', 'What you can do', 'Good to know']} rows={[
+  ['Your own old account', 'Log in and delete it', 'If the password is gone, you need the old mailbox'],
+  ['A page by somebody else, in the EU', 'Ask for erasure (<a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng">GDPR</a>, Article 17) or correction (Article 16)', 'Free. They have a month to answer, and may take two more. There are exceptions, for journalism among others'],
+  ['Your phone number, address or email in Google', '<a href="https://support.google.com/websearch/answer/12719076?hl=en">Results about you</a>', 'The page itself stays. Not in every country, and you have to tell Google what to look for'],
+  ['An old story under your name, in Europe', 'Google’s <a href="https://support.google.com/legal/answer/10769224?hl=en">right to be forgotten</a>', 'It only disappears from searches for your name'],
+  ['Nothing, but a company must know a lot', 'Ask for a copy (Article 15)', 'Free, a month. They also have to say where they got it'],
+  ['Data brokers, if you live in California', '<a href="https://privacy.ca.gov/drop/">DROP</a>, one request to all of them', 'Free. They have had to work through the requests since 1 August 2026'],
+  ['Your home address at Companies House', '<a href="https://www.gov.uk/guidance/removing-your-home-address-from-the-companies-house-register">Form SR01</a>', '£34 for each document. Copies that others have made stay where they are'],
+]} />
+
+Google's form goes back to [a ruling of 2014](https://curia.europa.eu/jcms/upload/docs/application/pdf/2014-05/cp140070en.pdf). In 1998 a Spanish newspaper had printed two notices about a man's debts. It could keep them, and Google could still be made to stop finding them under his name.
+
+## What you have
+
+Your name, and the ways in which others get it wrong. The oldest username that you can remember. Your email addresses, the dead ones too. A private browser window, in which you aren't signed in to anything.
+
+## Your assignment
+
+1. Before you search, write down in five lines what you think a stranger will find.
+2. Search for one hour. Take the name in quotation marks, then with a town, then with a trade, then misspelt. Go on with the usernames, the addresses and the pictures. Note the address of every find, and the time.
+3. Put each find on one of the three piles, and write down the fact that decided it.
+4. Go through the pile "me" and mark what is true, wrong or out of date. Count.
+5. Name two finds that say more together than each of them alone.
+6. Check your email addresses and one old password at Have I Been Pwned.
+7. Pick three finds and have them removed or corrected. Write down whom you asked, on which day, and when they have to answer.
+
+Hand in a page with one line for each find: what it says, where it was, how sure you are that it's you, and what you did about it. Somebody who doesn't know you should be able to follow the reasons.
+
+Stop after two hours. The answers will take a few weeks.
+
+<div class="hints">
+<details><summary>First hint, if you find almost nothing</summary><p>Try the name that you had at school, and the clubs, courses and races of those years. Results are often in PDF files. Add filetype:pdf to the search.</p></details>
+<details><summary>Second hint, if you find far too much</summary><p>Somebody famous has your name. Take away the words that belong to them, with a minus in front: -actor, -football.</p></details>
+<details><summary>Third hint, if you can’t tell whether it’s you</summary><p>Look for a year, a town or a colleague in the same entry. If there’s none, it goes on the third pile. It may stay there.</p></details>
+</div>
+
+<div class="halt"><b>Stop here and write your page</b><p>Only you can mark your answers. Below we do the same with somebody whose page we may show.</p></div>
+
+## Our turn, with Louis Armstrong
+
+We took Louis Armstrong, the trumpeter, who died in 1971, and looked him up in the open files of the US National Archives.
+
+His name gives {n(d.archive.all)} results. We sorted the first {d.archive.first} by title and description.
+
+<Views from="myself" items={[
+  { name: 'poster', title: `Him: ${d.archive.him}`, text: 'A poster for Beirut, 1959', alt: 'A drawn head on an orange ground, seen from the front, with a trumpet at its lips' },
+  { name: 'soldier', title: `Other men: ${d.archive.others}`, text: 'A farmer from Alabama who joined the army in 1863', alt: 'A printed army form filled in by hand, with the name Louis Armstrong, age 36, occupation farmer' },
+  { name: 'trucks', title: `An airport: ${d.archive.airport}`, text: 'Army trucks in New Orleans, 2005', alt: 'A long row of green army trucks, parked close together' },
+]}>US National Archives, 6948729, 113515303 and 6656294, all cut. The airport of New Orleans has his name.</Views>
+
+The other {d.archive.unclear} went on the third pile. One is a state dinner for the German chancellor in 1980, nine years after his death. One is called "447594 - 483453". The entries don't say what they have to do with him.
+
+So we turned to two papers for which a clerk had sat down and asked.
+
+## The card of 1918
+
+<Shot name="card" from="myself" alt="The front and back of a yellowed registration card with red print, filled in by hand. The name is Lewis Armstrong, the occupation musician. At the lower edge somebody has written Louis Armstrong.">His registration for the draft, New Orleans, 12 September 1918. US National Archives, 596218, public domain.</Shot>
+
+It gives an address, a mother called Mary, a trade, musician, and the wrong name.
+
+<Views from="myself" items={[
+  { name: 'name', title: 'The clerk', text: 'Lewis', alt: 'The handwritten word Lewis above the printed words First name' },
+  { name: 'signature', title: 'The lower edge', text: 'Louis, in another hand', alt: 'The handwritten words Louis Arm, in thinner ink, at the edge of the card' },
+  { name: 'year', title: 'The year of birth', text: '1900, and the 9 covers another figure', alt: 'The handwritten year 1900. The second figure is thick and has been written over' },
+]}>Cut and enlarged.</Views>
+
+We think the Louis at the bottom is his own, but we had nothing to compare it with.
+
+## The census of 1950
+
+<Shot name="census" from="myself" alt="Two handwritten lines of a census sheet, cut into three pieces. They read: 3456, Armstrong, Louis, head, 49, married, Louisiana, trumpeter, theatrical. Below him: Lucielle, wife, 36, New York.">Queens, New York, 13 April 1950, lines 28 and 29. We put three pieces of them below each other and cut off the neighbours. US National Archives.</Shot>
+
+Thirty-two years on he lives at number 3456 in 107th Street, and under "occupation" it says trumpeter. His wife Lucille has become Lucielle.
+
+The National Archives first had a program read the handwriting, and the program read "{d.census.machine}". Volunteers have since added the right name. So search for yourself misspelt, too.
+
+## What was wrong
+
+<Table head={['The paper says', 'Is it true?']} rows={[
+  ['First name Lewis', 'No, Louis'],
+  ['Born on 4 July 1900', 'No, on 4 August 1901'],
+  ['18 years old in September 1918', 'No, 17'],
+  ['Musician', 'Yes'],
+  ['Lives at 1233 Perdido Street', 'We couldn’t check it'],
+  ['49 years old in April 1950', 'No, 48'],
+  ['Wife Lucielle', 'No, Lucille'],
+  ['Trumpeter', 'Yes'],
+  ['Lives at 3456, 107th Street', 'Yes. The house is his museum now'],
+]} />
+
+Five out of nine are wrong, in two government papers. Three of the five are one mistake, the birthday. In 1976 it was still in the form that made his house a national landmark.
+
+As far as we can tell nobody had lied. According to [his museum](https://www.louisarmstronghouse.org/faq/when-is-louis-armstrongs-birthday), Armstrong himself believed in the Fourth of July. In the 1980s a researcher, Tad Jones, found the entry of his baptism in a church in New Orleans. By then Armstrong had been dead for more than ten years. We haven't seen the entry ourselves.
+
+So have a look at your own papers before you call a find wrong.
+
+The archive hasn't touched the card. It put a note beside it that says what's wrong with it. The GDPR has this too. If data on you are incomplete, you can have a "supplementary statement" added. Ask for that where they won't delete.
+
+## The page we would hand in
+
+> **Louis Armstrong in the open files of the US National Archives**
+>
+> Seen in December 2026. {n(d.archive.all)} results for the name, {d.archive.first} sorted: {d.archive.him} him, {d.archive.others} other men, {d.archive.airport} an airport, {d.archive.unclear} not sure.
+>
+> **Established.** The census line is him: the address is his museum today, and the trade and the wife fit. The card is him: the archive says so, and the city, the trade and the mother fit. Five of nine facts in the two papers are wrong.
+>
+> **Likely.** He was born on 4 August 1901. He signed the card himself.
+>
+> **Unknown.** What the {d.archive.unclear} entries have to do with him. Which figure is under the 9.
+>
+> **What we did about it.** Nothing. The GDPR doesn't cover the dead, and the archive has already put its note beside the card.
+>
+> **What would change our mind.** A photo of the entry in the church register with another date, or a signature of his from 1918 that looks different.
+
+We sent no requests to anybody, so we can't tell you how well the forms work.
+
+## Mark your page
+
+This scale is ours, there is no official one. It has 100 points.
+
+<Table head={['Points', 'For what']} rows={[
+  ['25', 'Every find is on one of the three piles, with the fact that decided it'],
+  ['15', 'There is something on the pile "not sure", or you can say for each find why you are sure'],
+  ['10', 'You have found a namesake, or a misspelt you'],
+  ['10', 'Every find has its address and the time at which you saw it'],
+  ['10', 'You have counted what is wrong or out of date, and checked one of these against a paper'],
+  ['10', 'You have named two finds that say more together'],
+  ['10', 'Three requests are out, with names and dates'],
+  ['10', 'There is nobody on the page but you'],
+]} />
+
+## A second assignment, fifteen minutes
+
+Somebody has photographed a house and put the picture online.
+
+<Shot name="door" from="myself" alt="A brick house with a flat roof, seen from the street across a corner. Over the glass doors of a low building on the left there is writing in metal letters. A folding board stands on the pavement, and trees hang into the picture.">Photo: Jim.henderson, CC0. We cut a strip off the right-hand side and made it smaller.</Shot>
+
+Take <a href={door} download="door.jpg">this file</a>, because in this one we left the notes of the camera. On a Mac open it in Preview and choose Tools, then Show Location Info. In Windows click on it with the right button and choose Properties, then Details.
+
+1. Where did the camera stand, and when was the picture taken?
+2. Has anybody worked on the file since?
+3. Find one thing in the picture that agrees with the notes, or one that doesn't.
+4. Whose house is it? You've seen the number on this page.
+
+<div class="hints">
+<details>
+<summary>The answer, for when you have yours</summary>
+
+<Table head={['The notes', 'What they say']} rows={[
+  ['Camera', 'Nikon Coolpix P6000'],
+  ['Its clock', '10 July 2011, 13:50:18'],
+  ['Time from the satellites', '17:49:36 UTC, or 13:49:36 in New York'],
+  ['Position', `${d.photo.lat} north, ${-d.photo.lon} west`],
+  ['Last change', '21 November 2011, with Windows Photo Gallery'],
+]} />
+
+So the clock of the camera was {d.photo.ahead} seconds fast. The position is in 107th Street in Queens, about {d.photo.off} metres from the middle of the house.
+
+<Views from="myself" columns={2} items={[
+  { name: 'above', title: 'From above', text: 'The round mark is the camera, the square one the house', alt: 'Roofs and trees from above. A white line runs from a round mark under the trees to a square mark on a flat roof' },
+  { name: 'sides', title: 'In the picture', text: 'The front is in the shade, the side has sunlight on it', alt: 'The corner of the brick house. The wall on the right is evenly dark, and on the left there are bright patches of sun' },
+]}>Aerial photo: USGS, 80 metres across. Photo: Jim.henderson, CC0, cut.</Views>
+
+The front looks almost due east. On that day the Sun left it at about ten to one, and it left the side of the house at about twenty past four. At ten to two the front has to be dark and the side bright, and so they are. Notes can be forged, which is why we looked at the Sun as well.
+
+Over the garage it says "Thirty four Fifty-six". That's the number in the census of 1950, and the house is the Louis Armstrong House Museum.
+
+This one was put online on purpose. Now open the last picture that you took of your own front door.
+
+</details>
+</div>

@@ -1,0 +1,119 @@
+{
+ "bridge": {
+  "older": [
+   55.21,
+   19.12
+  ],
+  "newer": [
+   66.67,
+   52.94
+  ],
+  "later": [
+   75.0,
+   58.82
+  ],
+  "ship": [
+   60.21,
+   48.29
+  ],
+  "missed": {
+   "older": 89,
+   "newer": 23
+  },
+  "apart": 70,
+  "near": 18,
+  "bar": 20.4,
+  "places": [
+   [
+    23.975,
+    -73.975
+   ],
+   [
+    23.4,
+    -73.7
+   ],
+   [
+    23.3,
+    -73.5
+   ],
+   [
+    23.479,
+    -73.855
+   ]
+  ]
+ },
+ "notices": {
+  "day": 1402,
+  "office": 3,
+  "seaborne": {
+   "value": 13820252.0,
+   "money": "GBP",
+   "signed": "2018-12-22",
+   "tenders": 1,
+   "small": true,
+   "areas": [
+    "UK",
+    "UKJ44",
+    "BE255",
+    "UKI"
+   ],
+   "words": 365,
+   "says": {
+    "vessel": 0,
+    "\\bships?\\b": 0,
+    "Ramsgate": 0,
+    "Ostend": 0,
+    "29.3.2019": 3
+   }
+  },
+  "brittany": {
+   "value": 46624500.0,
+   "money": "GBP",
+   "signed": "2018-12-21",
+   "tenders": 1,
+   "small": false,
+   "areas": [
+    "UK",
+    "UKK21",
+    "UKJ31",
+    "UKK41",
+    "FRD11",
+    "FRD12",
+    "FRD22",
+    "FRH02",
+    "FRH02"
+   ],
+   "words": 370,
+   "says": {
+    "vessel": 0,
+    "\\bships?\\b": 0,
+    "Ramsgate": 0,
+    "Ostend": 0,
+    "29.3.2019": 3
+   }
+  },
+  "dfds": {
+   "value": 47293532.0,
+   "money": "EUR",
+   "signed": "2018-12-22",
+   "tenders": 1,
+   "small": false,
+   "areas": [
+    "UK",
+    "UKE13",
+    "UKH14",
+    "NL33",
+    "DE932",
+    "DK01"
+   ],
+   "words": 356,
+   "says": {
+    "vessel": 0,
+    "\\bships?\\b": 0,
+    "Ramsgate": 0,
+    "Ostend": 0,
+    "29.3.2019": 3
+   }
+  }
+ }
+}

@@ -1,0 +1,35 @@
+---
+/** Letters to the IETF in one night: a bar from writing to arrival for each one that was late, and a stroke for each that came at once. The numbers come from python/header.py. */
+import d from '../../generated/header.json';
+const n = d.night;
+const marks = [0, 6, 12, 18, 24, 30].map((h) => [`${String(h % 24).padStart(2, '0')}:00`, (100 * h) / n.hours] as const);
+---
+<figure>
+  <div class="frame">
+    <p class="fig-title">Letters on their way to one server, 14 and 15 April 2025</p>
+    <p class="fig-sub">A bar runs from the first station to the arrival. Times in UTC.</p>
+    <div class="board" role="img" aria-label={`${n.bars.length} late letters. All but one came through Microsoft and arrived between ${n.open} and ${n.last}. ${n.others} letters from others arrived during the same time without delay.`}>
+      {marks.map(([, x]) => <s style={`left:${x}%`}></s>)}
+      <b>Came at once: {n.others} letters from Google, Cisco and others</b>
+      <div class="ticks">{n.dots.map((x) => <i style={`left:${x}%`}></i>)}</div>
+      <b>Came late</b>
+      {n.bars.map(([a, b, , who]) => <div class="late"><i class:list={[who !== 'Microsoft' && 'else', a === n.ours && 'ours']} style={`left:${a}%;width:${Number(b) - Number(a)}%`}>{a === n.ours ? 'our letter' : who !== 'Microsoft' ? who : ''}</i></div>)}
+    </div>
+    <div class="hoursline" aria-hidden="true">{marks.map(([t, x]) => <span style={`left:${x}%`}>{t}</span>)}</div>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<style>
+  .board { position: relative; padding: 10px 0 8px; }
+  .board s { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--line); }
+  .board b { position: relative; display: inline-block; margin: 2px 0 4px; padding-right: 8px; background: #fff; font: 600 14px/1.5 Manrope, sans-serif; color: var(--ink); }
+  .ticks { position: relative; height: 24px; margin-bottom: 12px; }
+  .ticks i { position: absolute; top: 0; height: 24px; border-left: 2px solid #8d869a; }
+  .late { position: relative; height: 19px; }
+  .late i { position: absolute; top: 2px; height: 15px; padding-left: 8px; border-radius: 3px; background: #b08be6; font: 600 11.5px/15px Manrope, sans-serif; color: #fff; white-space: nowrap; }
+  .late i.ours { background: var(--violet); }
+  .late i.else { background: #6a6476; }
+  .hoursline { position: relative; height: 22px; border-top: 1px solid var(--line); font: 500 13px/24px Manrope, sans-serif; color: var(--muted); }
+  .hoursline span { position: absolute; }
+  @media (max-width: 600px) { .hoursline { font-size: 11px; } .board b { font-size: 13px; } .ticks i { border-left-width: 1.5px; } }
+</style>

@@ -1,0 +1,44 @@
+---
+/** Six companies in three pairs: a point for every day on which one of them filed something, and a line where both companies of a pair did it on the same day. The days come from python/shelton.py. */
+import d from '../../generated/shelton.json';
+import { longDate } from '../../lib/dates';
+const from = Date.UTC(2018, 0, 1), to = Date.UTC(2027, 0, 1);
+const place = (s: string) => (100 * (Date.parse(`${s}T00:00:00Z`) - from)) / (to - from);
+const late = (days: string[]) => days.filter((x) => x >= '2018');
+const filed = d.filed as Record<string, string[]>;
+const pairs = [
+  { names: ['Simple Food', 'Farm Fresh'], numbers: ['11256401', '11265254'], both: d.food },
+  { names: ['Quality Imports', 'Wiseman Press'], numbers: ['11476734', '11477266'], both: d.press },
+  { names: ['Permanent', 'Fosse'], numbers: ['05922774', '05925693'], both: late(d.issuers) },
+];
+---
+<figure>
+  <div class="frame">
+    <p class="fig-title">Days on which something was filed for a company</p>
+    <p class="fig-sub">Joined by a line: both companies of a pair, on the same day.</p>
+    {pairs.map(({ names, numbers, both }) => <div class="duo" role="img" aria-label={`${names.join(' and ')}: ${both.length === 1 ? 'one day' : `${both.length} days`} in common, ${both.map(longDate).join(', ')}.`}>
+      <b>{names[0]}</b>
+      <div class="days">
+        {numbers.map((n, i) => late(filed[n]).map((x) => <i class:list={[both.includes(x) && 'on', i && 'low']} style={`left:${place(x)}%`} title={`${names[i]}, ${longDate(x)}`}></i>))}
+        {both.map((x) => <s style={`left:${place(x)}%`}></s>)}
+      </div>
+      <b>{names[1]}</b>
+      <em>{both.length === 1 ? '1 day' : `${both.length} days`}</em>
+    </div>)}
+    <div class="axis" aria-hidden="true">{[2018, 2020, 2022, 2024, 2026].map((y) => <span style={`left:${place(`${y}-01-01`)}%`}>{y}</span>)}</div>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<style>
+  .duo { position: relative; padding: 16px 0 14px; border-top: 1px solid var(--line); font: 600 14px/1.3 Manrope, sans-serif; }
+  .duo b { display: block; font-weight: 600; color: var(--ink); }
+  .duo em { position: absolute; right: 0; top: 16px; font-style: normal; color: var(--violet); }
+  .days { position: relative; height: 46px; margin: 7px 0; }
+  .days i { position: absolute; top: 2px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: #b3adbf; }
+  .days i.low { top: auto; bottom: 2px; }
+  .days i.on { z-index: 1; background: var(--violet); }
+  .days s { position: absolute; top: 6px; bottom: 6px; border-left: 1.5px solid var(--violet); transform: translateX(-50%); }
+  .axis { position: relative; height: 22px; border-top: 1px solid var(--line); font: 500 13px/20px Manrope, sans-serif; color: var(--muted); }
+  .axis span { position: absolute; padding-top: 4px; }
+  @media (max-width: 600px) { .days i { width: 7px; height: 7px; margin-left: -3.5px; } .duo { font-size: 13px; } }
+</style>

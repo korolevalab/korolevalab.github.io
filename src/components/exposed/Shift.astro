@@ -1,0 +1,41 @@
+---
+/** How many of 100 job adverts of a year say "cloud" and how many say Unix or Linux, as two lines. 2025 is left out, it has five adverts. The counts come from python/exposed.py. */
+import d from '../../generated/exposed.json';
+interface Props { title: string; sub: string }
+const { title, sub } = Astro.props;
+const all = Object.entries(d.adverts.years).map(([y, v]) => ({ y: +y, ...v })), top = 50;
+const use = all.filter((v) => v.all > 20), first = all[0].y, last = all[all.length - 1].y;
+const x = (y: number) => (100 * (y - first)) / (last - first), h = (v: { all: number }, n: number) => 100 - (100 * ((100 * n) / v.all)) / top;
+const way = (k: 'cloud' | 'unix') => use.map((v, i) => `${!i ? 'M' : 'L'}${x(v.y)} ${h(v, v[k])}`).join('');
+---
+<figure>
+  <div class="frame">
+    <p class="fig-title">{title}</p>
+    <p class="fig-sub">{sub}</p>
+    <div class="adplot" role="img" aria-label={use.map((v) => `${v.y}: cloud ${v.cloud}, Unix or Linux ${v.unix} of ${v.all}`).join('. ')}>
+      {[0, 20, 40].map((v) => <span class="adrow" style={`top:${100 - (100 * v) / top}%`}>{v}</span>)}
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="ad-unix" d={way('unix')} vector-effect="non-scaling-stroke" /><path class="ad-cloud" d={way('cloud')} vector-effect="non-scaling-stroke" /></svg>
+      {(['unix', 'cloud'] as const).flatMap((k) => use.map((v) => <i class={`ad-${k}`} style={`left:${x(v.y)}%;top:${h(v, v[k])}%`} title={`${v.y}: ${v[k]} of ${v.all} adverts`}></i>))}
+      <b style={`left:${x(2017) + 1}%;top:${h(use[1], use[1].unix)}%;transform:translate(0,-30px)`}>Unix or Linux</b>
+      <b style={`left:${x(2022)}%;top:${h(use[6], use[6].cloud)}%;transform:translate(calc(-100% - 14px),-60%)`}>Cloud</b>
+    </div>
+    <div class="adyears" aria-hidden="true">{all.map((v) => <span style={`left:${x(v.y)}%`}>{v.y % 2 ? '' : v.y}</span>)}</div>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<style>
+  .adplot { position: relative; height: 260px; margin: 26px 16px 0 34px; border-bottom: 1px solid var(--muted); }
+  .adplot svg { position: absolute; inset: 0; width: 100%; height: 100% !important; overflow: visible; }
+  .adplot path { fill: none; stroke-width: 2.5px; stroke-linejoin: round; }
+  .adplot path.ad-cloud { stroke: var(--violet); }
+  .adplot path.ad-unix { stroke: #8f889b; }
+  .adplot i { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; box-shadow: 0 0 0 2px #fff; }
+  .adplot i::after { content: ''; position: absolute; inset: -10px; }
+  .adplot i.ad-cloud { background: var(--violet); }
+  .adplot i.ad-unix { background: #8f889b; }
+  .adplot b { position: absolute; font: 600 15px/1.2 Manrope, sans-serif; color: var(--ink); white-space: nowrap; }
+  .adrow { position: absolute; left: 0; right: 0; border-top: 1px solid var(--line); font: 500 13px/1 Manrope, sans-serif; color: var(--muted); text-indent: -32px; }
+  .adyears { position: relative; height: 22px; margin: 9px 16px 0 34px; font: 500 13.5px/1.3 Manrope, sans-serif; color: var(--muted); }
+  .adyears span { position: absolute; transform: translateX(-50%); }
+  @media (max-width: 600px) { .adplot { height: 200px; margin-left: 26px; } .adyears { margin-left: 26px; font-size: 12.5px; } .adrow { text-indent: -24px; } .adplot b { font-size: 13.5px; } }
+</style>
