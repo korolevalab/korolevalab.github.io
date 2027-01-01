@@ -1,0 +1,47 @@
+---
+/** Every period of 199 trading days since November 2024: how far the share went and how far the fund did. One dot is one period. */
+import d from '../../generated/double.json';
+const q = d.periods, left = -80, right = 80, low = -100, high = 20, X = (v: number) => (100 * (v - left)) / (right - left), Y = (v: number) => (100 * (high - v)) / (high - low), own = q.points[q.case];
+const say = (v: number) => `${v < 0 ? '−' : v > 0 ? '+' : ''}${Math.abs(v)}%`;
+---
+<figure>
+  <div class="frame">
+    <p class="fig-title">In {q.count} periods of the same length the fund never did better than the share</p>
+    <p class="fig-sub">Change over {q.length} trading days, November 2024 to December 2026. One dot is one period.</p>
+    <div class="cloudy" role="img" aria-label={`The share moved between −75 and +61 percent. The fund lost money in every one of ${q.count} periods. In ${q.below_twice} it did worse than twice the share, in the others the share had fallen far, and the fund lost less than twice as much.`}>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        {[-100, -50].map((v) => <path class="cl-rule" d={`M0 ${Y(v).toFixed(2)}H100`} />)}
+        <path class="cl-zero" d={`M0 ${Y(0).toFixed(2)}H100`} /><path class="cl-zero" d={`M${X(0)} 0V100`} />
+        <path class="cl-twice" d={`M${X(-50)} ${Y(-100)}L${X(10)} ${Y(20)}`} /><path class="cl-same" d={`M${X(-80)} ${Y(-80).toFixed(2)}L${X(20)} ${Y(20)}`} />
+      </svg>
+      {q.points.map(([a, b]) => <i style={`left:${X(a).toFixed(1)}%;top:${Y(b).toFixed(1)}%`}></i>)}
+      <u style={`left:${X(own[0]).toFixed(2)}%;top:${Y(own[1]).toFixed(2)}%`}></u>
+      <b class="cl-own" style={`left:${X(own[0]).toFixed(2)}%;top:${Y(own[1]).toFixed(2)}%`}>Our period</b>
+      <b class="cl-two" style={`right:${100 - X(2)}%;top:${Y(14)}%`}>Twice the share</b><b class="cl-one" style={`right:${100 - X(-26)}%;top:${Y(-20)}%`}>Like the share</b>
+      {[-100, -50, 0].map((v) => <em class="cl-y" style={`top:${Y(v).toFixed(2)}%`}>{say(v)}</em>)}{[-50, 0, 50].map((v) => <em class="cl-x" style={`left:${X(v)}%`}>{say(v)}</em>)}
+      <em class="cl-name">Fund</em><em class="cl-foot">Share</em>
+    </div>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<style>
+  .cloudy { position: relative; height: 400px; margin: 8px 8px 34px 50px; font: 600 13.5px/1.25 Manrope, sans-serif; }
+  .cloudy svg { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; }
+  .cloudy path { fill: none; vector-effect: non-scaling-stroke; }
+  .cl-rule { stroke: #eeebf2; }
+  .cl-zero { stroke: #c9c4d2; }
+  .cl-twice { stroke: var(--ink); stroke-dasharray: 5 4; stroke-width: 1.4; }
+  .cl-same { stroke: #a8a2b3; stroke-width: 1.4; }
+  .cloudy i { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: var(--violet); opacity: .32; }
+  .cloudy u { position: absolute; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border: 2px solid #fff; border-radius: 50%; background: var(--ink); }
+  .cloudy b { position: absolute; white-space: nowrap; font-weight: 700; color: var(--ink); text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 4px #fff; }
+  .cl-own { margin: 8px 0 0 10px; }
+  .cloudy .cl-two, .cloudy .cl-one { transform: translateY(-50%); }
+  .cloudy .cl-one { color: #6a6476; }
+  .cloudy em { position: absolute; font-style: normal; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .cl-y { right: calc(100% + 8px); transform: translateY(-50%); }
+  .cl-x { top: calc(100% + 8px); transform: translateX(-50%); }
+  .cloudy .cl-name { right: calc(100% + 8px); top: 0; font-weight: 700; }
+  .cloudy .cl-foot { right: 0; bottom: 6px; font-weight: 700; }
+  @media (max-width: 600px) { .cloudy { height: 340px; margin-left: 42px; font-size: 12.5px; } .cloudy i { width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; } }
+</style>

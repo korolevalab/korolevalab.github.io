@@ -1,0 +1,137 @@
+---
+/** The instrument of the post on futures: one contract on an account, what its step and the whole of it are worth, and what an ordinary day, the worst day and any price you choose do to the money. Its first state comes from the server. */
+import d from '../../generated/barrel.json';
+import { ld } from '../../lib/site';
+import { april, dollars, exact, plot, quote, say, scale, step, times, worst, type Contract, type State } from './sums';
+const keep = ({ key, name, size, unit, step, price, step_worth, worth, ordinary, worst, best }: Contract) => ({ key, name, size, unit, step, price, step_worth, worth, ordinary, worst, best });
+const all = [...d.contracts, d.april.mini].map((c) => keep(c as Contract)), c = all.find((x) => x.key === 'cl')!;
+const s: State = { side: 'bought', count: 1, account: d.account, price: c.price }; s.price = worst(c, s);
+const [lo, hi] = scale(c, s.side), said = say(c, s);
+---
+<figure class="purse" data-purse>
+  <div class="purse-in">
+    <p class="purse-title">Put a contract on an account</p>
+    <div class="purse-pick" role="group" aria-label="Contract">{all.map((x) => <button type="button" data-pick={x.key} aria-pressed={x === c ? 'true' : 'false'}><b>{x.name}</b><span>{dollars(x.worth)}</span></button>)}</div>
+    <div class="purse-set">
+      <div class="purse-side" role="group" aria-label="Side"><button type="button" data-side="bought" aria-pressed="true">Bought</button><button type="button" data-side="sold" aria-pressed="false">Sold</button></div>
+      <label>Contracts<input inputmode="numeric" value="1" data-in="count" /></label>
+      <label>Account, $<input inputmode="decimal" value={d.account.toLocaleString('en-US')} data-in="account" /></label>
+    </div>
+    <dl class="purse-sum">
+      <div><dt>One step, <span data-step>{step(c)}</span></dt><dd data-stepworth>{exact(c.step_worth)}</dd></div>
+      <div><dt>The whole contract</dt><dd data-worth>{dollars(c.worth)}</dd></div>
+      <div><dt>Account, times over</dt><dd data-times>{times(c.worth / s.account)}</dd></div>
+    </dl>
+    <p class="purse-say" role="status"><b data-first>{said[0]}</b> <span data-rest>{said[1]}</span></p>
+    <div class="purse-plot" data-plot set:html={plot(c, s)} />
+    <input type="range" min="0" max="2000" value={Math.round((2000 * (s.price - lo)) / (hi - lo))} aria-label="Price" aria-valuetext={quote(c, s.price)} data-slide />
+    <div class="purse-go" role="group" aria-label="Set the price">
+      <button type="button" data-go="ordinary">Ordinary day</button><button type="button" data-go="worst">Worst day</button><button type="button" data-go="gone">Account gone</button><button type="button" data-go="april">{quote(c, april(c)!)}</button><button type="button" data-go="start">No change</button>
+      <label>Price<input inputmode="text" value={s.price.toFixed(2)} data-in="price" /></label>
+    </div>
+    <noscript><p class="purse-note">The controls need JavaScript. What you see is one contract of crude oil after the worst day of 2026.</p></noscript>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<script is:inline type="application/json" data-purse-list set:html={ld(all)} />
+
+<script>
+  import { april, digits, dollars, exact, gone, ordinary, plot, quote, say, scale, step, times, worst, type Contract, type Side, type State } from './sums';
+  const box = document.querySelector<HTMLElement>('[data-purse]')!, list = JSON.parse(document.querySelector('[data-purse-list]')!.textContent!) as Contract[];
+  const at = <T extends HTMLElement>(name: string) => box.querySelector<T>(`[data-${name}]`)!, all = (name: string) => [...box.querySelectorAll<HTMLButtonElement>(`[data-${name}]`)];
+  const field = (name: string) => box.querySelector<HTMLInputElement>(`[data-in="${name}"]`)!, slide = at<HTMLInputElement>('slide');
+  let c = list.find((x) => x.key === 'cl')!;
+  const s: State = { side: 'bought', count: 1, account: 10000, price: 0 }; s.price = worst(c, s);
+  const write = (name: string, text: string) => { const e = at(name); if (e.textContent !== text) e.textContent = text; };
+  const inside = (v: number) => { const [lo, hi] = scale(c, s.side); return v >= lo && v <= hi; };
+  const places: Record<string, () => number | undefined> = { ordinary: () => ordinary(c, s), worst: () => worst(c, s), gone: () => gone(c, s), april: () => april(c), start: () => c.price };
+
+  function show() {
+    const [lo, hi] = scale(c, s.side), [first, rest] = say(c, s);
+    for (const b of all('pick')) b.setAttribute('aria-pressed', String(b.dataset.pick === c.key));
+    for (const b of all('side')) b.setAttribute('aria-pressed', String(b.dataset.side === s.side));
+    for (const b of all('go')) { const v = places[b.dataset.go!](); b.hidden = v === undefined; b.disabled = v !== undefined && !inside(v); }
+    write('step', step(c)); write('stepworth', exact(c.step_worth * s.count)); write('worth', dollars(c.worth * s.count)); write('times', times((c.worth * s.count) / s.account));
+    write('first', first); write('rest', rest); at('plot').innerHTML = plot(c, s);
+    slide.value = String(Math.round((2000 * (s.price - lo)) / (hi - lo))); slide.setAttribute('aria-valuetext', quote(c, s.price));
+    for (const [name, text] of [['count', String(s.count)], ['account', s.account.toLocaleString('en-US')], ['price', s.price.toFixed(digits(c))]]) { const input = field(name); if (document.activeElement !== input) input.value = text; }
+  }
+  /** Prices move in whole steps, inside the scale. */
+  const put = (v: number) => { const [lo, hi] = scale(c, s.side); s.price = Math.round(Math.max(lo, Math.min(hi, v)) / c.step) * c.step; show(); };
+  all('pick').forEach((b) => b.addEventListener('click', () => { c = list.find((x) => x.key === b.dataset.pick)!; s.price = c.key === 'mini' ? c.price : worst(c, s); show(); }));
+  all('side').forEach((b) => b.addEventListener('click', () => { s.side = b.dataset.side as Side; s.price = worst(c, s); show(); }));
+  all('go').forEach((b) => b.addEventListener('click', () => { s.price = places[b.dataset.go!]()!; show(); }));
+  slide.addEventListener('input', () => { const [lo, hi] = scale(c, s.side); put(lo + (Number(slide.value) / 2000) * (hi - lo)); });
+  const read: Record<string, (x: number) => void> = { count: (x) => { if (x >= 1) s.count = Math.min(1000, Math.round(x)); show(); }, account: (x) => { if (x > 0) s.account = Math.round(x); show(); }, price: put };
+  for (const [name, take] of Object.entries(read)) {
+    field(name).addEventListener('input', () => { const text = field(name).value.replace(/\u2212/g, '-').replace(/[$,\s]/g, ''), x = Number(text); if (text && Number.isFinite(x)) take(x); });
+    field(name).addEventListener('blur', show);
+  }
+  show();
+</script>
+
+<style>
+  .purse { margin: 2em 0; }
+  .purse-in { border: 1px solid var(--line); border-radius: 10px; padding: 24px 24px 20px; font: 500 15px/1.45 Manrope, sans-serif; }
+  .purse p { margin: 0; }
+  .purse .purse-title { font: 600 19px/1.35 Manrope, sans-serif; letter-spacing: -.015em; color: var(--ink); }
+  .purse button { min-height: 44px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--text); font: inherit; cursor: pointer; }
+  .purse button:hover:not(:disabled) { border-color: var(--violet); }
+  .purse button:disabled { opacity: .45; cursor: default; }
+  .purse button[hidden] { display: none; }
+  .purse button[aria-pressed='true'] { border-color: var(--violet); background: var(--pale); box-shadow: inset 0 0 0 1px var(--violet); color: var(--ink); }
+  .purse-pick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
+  .purse-pick button { padding: 9px 12px; text-align: left; }
+  .purse-pick button:last-child { grid-column: span 2; }
+  .purse-pick b { display: block; font-weight: 700; color: var(--ink); line-height: 1.3; }
+  .purse-pick span { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .purse-set { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; align-items: end; margin-top: 14px; }
+  .purse-side { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .purse-side button { font-weight: 600; }
+  .purse label { font-size: 14px; line-height: 1.35; color: var(--text); }
+  .purse input:not([type='range']) { display: block; box-sizing: border-box; width: 100%; height: 44px; margin-top: 6px; padding: 0 12px; border: 1px solid #b8b3c1; border-radius: 6px; background: #fff; color: var(--ink); font: 600 16px/1 Manrope, sans-serif; font-variant-numeric: tabular-nums; }
+  .purse-sum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0 0; padding: 14px 16px; border-radius: 8px; background: var(--tint); }
+  .purse-sum dt { font-size: 14px; color: var(--muted); }
+  .purse-sum dd { margin: 2px 0 0; font-weight: 700; font-size: 17px; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .purse .purse-say { min-height: 3em; margin-top: 20px; font-size: 17px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+  .purse-say b { font-weight: 700; color: var(--ink); }
+  .purse-plot { margin: 14px 12px 0; }
+  .purse-plot :global(.lanes) { position: relative; padding-bottom: 6px; }
+  .purse-plot :global(.lane p) { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; position: relative; z-index: 1; font-size: 14px; color: var(--muted); }
+  .purse-plot :global(.lane p > *) { padding: 0 3px; margin: 0 -3px; background: #fff; }
+  .purse-plot :global(.lane b) { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .purse-plot :global(.rail) { position: relative; height: 16px; margin: 4px 0 12px; background: var(--tint); }
+  .purse-plot :global(.rail i) { position: absolute; top: 0; bottom: 0; min-width: 2px; }
+  .purse-plot :global(.calm), .purse-plot :global(.wild) { background: var(--lilac); }
+  .purse-plot :global(.mine) { background: var(--violet); }
+  .purse-plot :global(.past) { background: var(--stop); }
+  .purse-plot :global(.lanes > u) { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px solid #8a8496; }
+  .purse-plot :global(.lanes > .gone), .purse-plot :global(.purse-last u) { border-left: 2px dashed var(--stop); }
+  .purse-plot :global(.feet) { position: relative; height: 20px; font-size: 13.5px; line-height: 20px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .purse-plot :global(.feet span) { position: absolute; width: 90px; left: clamp(-10px, calc(var(--p) - 45px), calc(100% - 80px)); text-align: center; }
+  .purse-plot :global(.purse-last) { margin-top: 4px; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .purse-plot :global(.purse-last u) { display: inline-block; height: 13px; margin-right: 8px; vertical-align: -2px; }
+  .purse input[type='range'] { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 4px 0 0; background: transparent; cursor: ew-resize; }
+  .purse input[type='range']::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--lilac); }
+  .purse input[type='range']::-moz-range-track { height: 4px; border-radius: 2px; background: var(--lilac); }
+  .purse input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; box-sizing: border-box; width: 24px; height: 24px; margin-top: -10px; border: 3px solid #fff; border-radius: 50%; background: var(--violet); box-shadow: 0 0 0 1px var(--violet); }
+  .purse input[type='range']::-moz-range-thumb { box-sizing: border-box; width: 24px; height: 24px; border: 3px solid #fff; border-radius: 50%; background: var(--violet); box-shadow: 0 0 0 1px var(--violet); }
+  .purse-go { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+  .purse-go button { padding: 0 13px; font-weight: 600; color: var(--violet); font-variant-numeric: tabular-nums; }
+  .purse-go label { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+  .purse .purse-go input { width: 112px; margin: 0; }
+  .purse .purse-note { margin-top: 12px; font-size: 14px; color: var(--muted); }
+  @media (max-width: 700px) {
+    .purse-in { padding: 16px 12px 14px; }
+    .purse-pick { grid-template-columns: 1fr 1fr; }
+    .purse-set { grid-template-columns: 1fr 1fr; }
+    .purse-side { grid-column: 1 / -1; }
+    .purse-sum { grid-template-columns: 1fr; gap: 6px; }
+    .purse-sum div { display: flex; justify-content: space-between; gap: 12px; }
+    .purse-sum dd { margin: 0; }
+    .purse .purse-say { min-height: 6em; }
+    .purse-go { display: grid; grid-template-columns: 1fr 1fr; }
+    .purse-go label { grid-column: 1 / -1; margin: 0; }
+    .purse .purse-go input { flex: 1; width: auto; }
+  }
+</style>

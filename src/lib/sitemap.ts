@@ -11,11 +11,12 @@ import { programOf, URL_, type Program } from './site';
 
 /** Dated pages carry their own date; the rest go without one, since a build date would say nothing about them. */
 export async function sitemap(program?: Program) {
-  const all = await posts(), course = await lessons(), dated = (p: (typeof all)[number]): [string, string] => [of(p), p.data.updated ?? p.data.date];
+  const all = await posts(), dated = (p: (typeof all)[number]): [string, string] => [of(p), p.data.updated ?? p.data.date];
   const help = (await Promise.all(PROGRAMS.map(async (program) => { const list = await topics(program); return [[`/${program}/docs/`, list.map((t) => t.data.updated).sort().at(-1)], ...list.map((t) => [address(program, t), t.data.updated])] as [string, string][]; }))).flat();
+  const courses = (await Promise.all(PROGRAMS.map(async (program) => { const list = (await lessons(program)).map(dated); return list.length ? [[`/${program}/courses/`, list.map((x) => x[1]).sort().at(-1)], ...list] as [string, string][] : []; }))).flat();
   const pages: [path: string, date?: string][] = [
     ['/'], ['/gotha/'], ['/gotha/sources/'], [HUB], ...industries('en').map((p): [string] => [p.path]), ['/luft/'], ['/luft/tested-setups/', '2026-12-25'], ...help,
-    ['/gotha/courses/', course.map((x) => dated(x)[1]).sort().at(-1)], ...course.map(dated),
+    ...courses,
     ['/blog/', all[0]?.data.updated ?? all[0]?.data.date], ...all.map(dated),
     ['/calendar/', S.asOf], ...SCHEDULES.map((s): [string, string] => [`/calendar/${s.slug}/`, S.asOf]),
     ['/releases/'], ['/about/'], ['/contact/'], ['/sign-in/'], ['/jobs/'], ...(await jobs()).map((j): [string, string] => [`/jobs/${j.id}/`, j.data.posted]), ['/press/'], ['/legal/'], ...(await documents()).map((x): [string, string] => [`/${x.id}/`, x.data.updated]),

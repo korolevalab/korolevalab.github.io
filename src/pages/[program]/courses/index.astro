@@ -1,25 +1,29 @@
 ---
-/** The course in OSINT, which belongs to Gotha. */
+/** The course of a program: OSINT for Gotha, trading for Luft. */
 import PageHead from '../../../components/PageHead.astro';
 import Base from '../../../layouts/Base.astro';
 import { address, minutes } from '../../../lib/blog';
-import { lessons, OSINT as c } from '../../../lib/courses';
-import { HELP } from '../../../lib/help';
+import { COURSES, lessons } from '../../../lib/courses';
+import { HELP, PROGRAMS, type Program } from '../../../lib/help';
 import { breadcrumbs, ORG } from '../../../lib/schema';
 import { URL_ } from '../../../lib/site';
 
-const list = await lessons(), url = `${URL_}/gotha/courses/`, [guide, guideName] = HELP.gotha.guide;
+export async function getStaticPaths() {
+  return (await Promise.all(PROGRAMS.map(async (program) => ((await lessons(program)).length ? [{ params: { program } }] : [])))).flat();
+}
+const program = Astro.params.program as Program, c = COURSES[program], { name, guide: [guide, guideName] } = HELP[program];
+const list = await lessons(program), url = `${URL_}/${program}/courses/`;
 const course = {
   '@context': 'https://schema.org', '@type': 'Course', '@id': `${url}#course`, name: c.search, url, description: c.description, inLanguage: 'en', provider: ORG, publisher: ORG,
   hasPart: list.map((l) => ({ '@type': 'LearningResource', name: l.data.title, url: URL_ + address(l) })),
 };
 ---
-<Base title={`${c.search} · Koroleva Lab`} description={c.description} card="osint" ld={[course, breadcrumbs([['Gotha', '/gotha/'], ['Courses', '/gotha/courses/']])]}>
-  <PageHead title={c.title} lead={c.lead} crumbs={[['/gotha/', 'Gotha']]}>
+<Base title={`${c.search} · Koroleva Lab`} description={c.description} card={c.card} ld={[course, breadcrumbs([[name, `/${program}/`], ['Courses', `/${program}/courses/`]])]}>
+  <PageHead title={c.title} lead={c.lead} crumbs={[[`/${program}/`, name]]}>
     <div class="row"><a class="btn" href={address(list[0])}>Start with the first lesson</a></div>
   </PageHead>
   <div class="wrap"><div class="list" style="padding:28px 0 104px">
     {list.map((l, i) => <a class="post" href={address(l)}><span>Lesson {i + 1}<br />{minutes(l.body)} minutes to read</span><div><h2>{l.data.title}</h2><p>{l.data.summary}</p></div></a>)}
-    <a class="post" href={guide}><span>Guide</span><div><h2>{guideName}</h2><p>One investigation from the first name to the report, with pictures.</p></div></a>
+    <a class="post" href={guide}><span>Guide</span><div><h2>{guideName}</h2><p>{c.guide}</p></div></a>
   </div></div>
 </Base>

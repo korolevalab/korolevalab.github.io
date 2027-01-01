@@ -1,0 +1,193 @@
+---
+/** The instrument of the post on sizing a prop firm's evaluation: 1,000 traders, a loss limit, a size and an offer. Its first state comes from the server. The numbers are checked against python/evaluation.py. */
+import data from '../../generated/evaluation-candles.json';
+import { ld } from '../../lib/site';
+import { chart, lives, money, open, sums, wall, type Kind, type Offer, type Who } from './accounts';
+const t = open(data), offer: Offer = { kind: 'close', goal: 3000, days: 0, fee: 49, monthly: true, passing: 149 }, size = 10, all = lives(t, 1, 'small', size, offer), r = sums(all, offer), coin = sums(lives(t, 1, 'coin', size, offer), offer), paths = wall(all, 50);
+const kinds: [Kind, string, string][] = [['static', 'It never moves', '$2,000 below the start'], ['close', 'It follows your days', 'moves up in the evening'], ['intraday', 'It follows open profit', 'moves up at once']];
+const traders: [Who, string, string][] = [['coin', 'A coin', 'buys or sells by chance'], ['half', 'Earns $5', 'for each $100 at risk'], ['small', 'Earns $10', 'for each $100 at risk']];
+const fates = [['paid', 'got a first payout', r.payouts], ['pass', 'passed, never paid', r.passed - r.payouts], ['idle', 'ran out of time', r.open], ['gone', 'broke the limit', r.broke]] as const;
+---
+<figure class="trial" data-trial>
+  <div class="trial-in">
+    <p class="trial-title">Send 1,000 traders into the same evaluation</p>
+    <p class="trial-lab">The loss limit</p>
+    <div class="trial-row" role="group" aria-label="The loss limit">{kinds.map(([k, name, text]) => <button type="button" data-kind={k} aria-pressed={k === offer.kind ? 'true' : 'false'}><b>{name}</b><span>{text}</span></button>)}</div>
+    <p class="trial-lab">The traders, all 1,000 alike</p>
+    <div class="trial-row" role="group" aria-label="The traders">{traders.map(([k, name, text]) => <button type="button" data-who={k} aria-pressed={k === 'small' ? 'true' : 'false'}><b>{name}</b><span>{text}</span></button>)}</div>
+    <div class="trial-size"><p class="trial-lab" id="trial-size">Micro contracts in every trade</p><div role="group" aria-labelledby="trial-size">{Array.from({ length: 10 }, (_, i) => <button type="button" data-size={i + 1} aria-pressed={i + 1 === size ? 'true' : 'false'}>{i + 1}</button>)}</div></div>
+    <div class="trial-fields">
+      <label>Fee, $<input inputmode="decimal" value={offer.fee} data-in="fee" /></label>
+      <label>The fee is paid<select data-in="monthly"><option value="1" selected>every month</option><option value="0">once</option></select></label>
+      <label>On passing, $<input inputmode="decimal" value={offer.passing} data-in="passing" /></label>
+      <label>Profit to earn, $<input inputmode="decimal" value={offer.goal} data-in="goal" /></label>
+      <label>Days allowed<select data-in="days"><option value="0" selected>no deadline</option><option value="30">30</option><option value="60">60</option><option value="90">90</option></select></label>
+    </div>
+    <p class="trial-say" role="status"><b data-passed>{r.passed} of 1,000 pass.</b> <span data-sentence>A coin with the same size: {coin.passed}.</span></p>
+    <div class="trial-wall" data-wall role="img" aria-label="Every square is one trader, sorted by what became of them. The counts are below."><svg viewBox="0 0 500 200" aria-hidden="true">{fates.map(([name], k) => <path class={name} d={paths[k]} />)}</svg></div>
+    <ul class="trial-fates">{fates.map(([name, text, count], k) => <li><i class={name}></i><b data-fate={k}>{count}</b> <span>{text}</span></li>)}</ul>
+    <dl class="trial-sum">
+      <div><dt>Fees for one pass</dt><dd data-feepass>{money(r.feePass!)}</dd></div>
+      <div><dt>Fees for one first payout</dt><dd data-feepayout>{money(r.feePayout!)}</dd></div>
+      <div><dt>Average first payout</dt><dd data-first>{money(r.first!)}</dd></div>
+      <div><dt>Half the passes take</dt><dd data-half>up to {r.half} trading days</dd></div>
+    </dl>
+    <div class="trial-note"><button type="button" data-keep>Write this row down</button><button type="button" data-clear hidden>Clear the rows</button>
+      <div class="trial-rows" data-rows hidden tabindex="0" role="region" aria-label="Your rows"><table><thead><tr><th>Limit</th><th>Trader</th><th>Size</th><th>Pass</th><th>Fees a pass</th><th>a payout</th></tr></thead><tbody data-body></tbody></table></div>
+    </div>
+    <div class="trial-one"><button type="button" data-step="-1" aria-label="The trader before"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" /></svg></button><p><b data-name>Trader 1</b><span data-fateof>&nbsp;</span></p><button type="button" data-step="1" aria-label="The next trader"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" /></svg></button></div>
+    <div class="trial-chart" data-chart set:html={chart(t, 1, 'small', size, offer, 700, 300).svg} />
+    <p class="trial-read">Profit or loss after every trade, by trading day. Thin strokes show how far the open trades went, and the dark line is the loss limit.</p>
+    <div class="trial-again"><button type="button" data-new>Send 1,000 new ones</button><button type="button" data-back hidden>Back to the first 1,000</button><span data-seed>Draw 1</span></div>
+    <noscript><p class="trial-read">The controls need JavaScript. What you see is the first 1,000 traders with {size} contracts.</p></noscript>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<script is:inline type="application/json" data-trial-tape set:html={ld(data)} />
+
+<script>
+  import { ACCOUNTS, chart, lives, money, open, order, sums, wall, type Data, type Kind, type Life, type Offer, type Who } from './accounts';
+  const box = document.querySelector<HTMLElement>('[data-trial]')!, t = open(JSON.parse(document.querySelector('[data-trial-tape]')!.textContent!) as Data);
+  const at = <T extends HTMLElement>(name: string) => box.querySelector<T>(`[data-${name}]`)!, all = (name: string) => [...box.querySelectorAll<HTMLElement>(`[data-${name}]`)];
+  const field = (name: string) => box.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-in="${name}"]`)!, view = at('chart'), field1000 = at('wall');
+  const s = { who: 'small' as Who, size: 10, draw: 1, one: 0 }, o: Offer = { kind: 'close', goal: 3000, days: 0, fee: 49, monthly: true, passing: 149 };
+  const kept = new Map<string, Life[]>();
+  /** Fees change the bill and never what happens in an account, so they are not part of the key. */
+  const send = (who: Who) => { const key = [s.draw, who, s.size, o.kind, o.goal, o.days].join(); if (!kept.has(key)) { if (kept.size > 120) kept.clear(); kept.set(key, lives(t, s.draw, who, s.size, o)); } return kept.get(key)!; };
+  const say = (e: Element, text: string) => { if (e.textContent !== text) e.textContent = text; };
+  const days = (n: number) => `${n} ${n === 1 ? 'day' : 'days'}`;
+  const short: Record<Kind, string> = { static: 'never moves', close: 'days', intraday: 'open profit' }, people: Record<Who, string> = { coin: 'coin', half: '$5', small: '$10' };
+
+  const across = () => (field1000.clientWidth < 560 ? 40 : 50);
+
+  function show() {
+    const now = send(s.who), r = sums(now, o), columns = across(), paths = wall(now, columns);
+    for (const b of all('kind')) b.setAttribute('aria-pressed', String(b.dataset.kind === o.kind));
+    for (const b of all('who')) b.setAttribute('aria-pressed', String(b.dataset.who === s.who));
+    for (const b of all('size')) b.setAttribute('aria-pressed', String(Number(b.dataset.size) === s.size));
+    say(at('passed'), `${r.passed} of 1,000 pass.`);
+    say(at('sentence'), s.who === 'coin' ? 'They know nothing about the market.' : `A coin with the same size: ${sums(send('coin'), o).passed}.`);
+    const picture = field1000.firstElementChild!; picture.setAttribute('viewBox', `0 0 ${10 * columns} ${(10 * ACCOUNTS) / columns}`);
+    [...picture.children].forEach((p, k) => p.setAttribute('d', paths[k]));
+    [r.payouts, r.passed - r.payouts, r.open, r.broke].forEach((v, k) => say(all('fate')[k], String(v)));
+    say(at('feepass'), r.feePass === null ? 'nobody passed' : money(r.feePass));
+    say(at('feepayout'), r.feePayout === null ? 'nobody was paid' : money(r.feePayout));
+    say(at('first'), r.first === null ? 'none' : money(r.first));
+    say(at('half'), r.half === null ? 'nobody passed' : `up to ${r.half} trading days`);
+    say(at('seed'), `Draw ${s.draw}`); at('back').hidden = s.draw === 1;
+    person();
+  }
+  function person() {
+    const x = send(s.who)[s.one], w = Math.max(280, view.clientWidth), got = chart(t, (s.draw - 1) * ACCOUNTS + s.one + 1, s.who, s.size, o, w, w < 560 ? 250 : 300);
+    view.innerHTML = got.svg;
+    say(at('name'), `Trader ${(s.one + 1).toLocaleString('en-US')}`);
+    say(at('fateof'), got.near ? `had the money on day ${got.near}, too much of it from one day, then ${x.fate ? `broke the limit on day ${x.when}` : 'ran out of time'}` : x.fate < 0 ? `broke the limit on day ${x.when}` : !x.fate ? `no pass and no break in ${days(x.when)}` : x.paid ? `passed on day ${x.when}, first payout of ${money(Math.round(x.paid / 100))} after ${days(x.day)} more` : `passed on day ${x.when}, then got no payout`);
+  }
+  all('kind').forEach((b) => b.addEventListener('click', () => { o.kind = b.dataset.kind as Kind; show(); }));
+  all('who').forEach((b) => b.addEventListener('click', () => { s.who = b.dataset.who as Who; show(); }));
+  all('size').forEach((b) => b.addEventListener('click', () => { s.size = Number(b.dataset.size); show(); }));
+  all('step').forEach((b) => b.addEventListener('click', () => { s.one = (s.one + Number(b.dataset.step) + ACCOUNTS) % ACCOUNTS; person(); }));
+  field1000.addEventListener('click', (event) => {
+    const r = field1000.firstElementChild!.getBoundingClientRect(), columns = across(), rows = ACCOUNTS / columns;
+    const k = Math.min(rows - 1, Math.max(0, Math.floor(((event.clientY - r.top) / r.height) * rows))) * columns + Math.min(columns - 1, Math.max(0, Math.floor(((event.clientX - r.left) / r.width) * columns)));
+    s.one = order(send(s.who))[k].n; person();
+  });
+  at('new').addEventListener('click', () => { s.draw += 1; show(); });
+  at('back').addEventListener('click', () => { s.draw = 1; show(); at('new').focus(); });
+  at('keep').addEventListener('click', () => {
+    const r = sums(send(s.who), o), row = document.createElement('tr');
+    for (const text of [short[o.kind], people[s.who], String(s.size), String(r.passed), r.feePass === null ? '·' : money(r.feePass), r.feePayout === null ? '·' : money(r.feePayout)]) row.append(Object.assign(document.createElement('td'), { textContent: text }));
+    at('body').append(row); at('rows').hidden = at('clear').hidden = false; at('rows').scrollTop = at('rows').scrollHeight;
+  });
+  at('clear').addEventListener('click', () => { at('body').replaceChildren(); at('rows').hidden = at('clear').hidden = true; at('keep').focus(); });
+  const limits: Record<'fee' | 'passing' | 'goal', [number, number]> = { fee: [0, 5000], passing: [0, 5000], goal: [500, 10000] };
+  for (const [name, [low, high]] of Object.entries(limits) as ['fee' | 'passing' | 'goal', [number, number]][]) {
+    const input = field(name);
+    input.addEventListener('input', () => { const text = input.value.replace(/[$,\s]/g, ''), x = Number(text); if (text && Number.isFinite(x) && x >= low && x <= high) { o[name] = Math.round(100 * x) / 100; show(); } });
+    input.addEventListener('blur', () => { input.value = String(o[name]); });
+  }
+  field('monthly').addEventListener('change', () => { o.monthly = field('monthly').value === '1'; show(); });
+  field('days').addEventListener('change', () => { o.days = Number(field('days').value); show(); });
+  let width = 0;
+  new ResizeObserver(() => { if (view.clientWidth !== width) { width = view.clientWidth; show(); } }).observe(view);
+</script>
+
+<style>
+  .trial { margin: 2em 0; }
+  .trial-in { border: 1px solid var(--line); border-radius: 10px; padding: 24px 24px 18px; font: 500 15px/1.45 Manrope, sans-serif; }
+  .trial p { margin: 0; }
+  .trial .trial-title { font: 600 19px/1.35 Manrope, sans-serif; letter-spacing: -.015em; color: var(--ink); }
+  .trial .trial-lab { margin-top: 16px; font-size: 14px; color: var(--muted); }
+  .trial button { min-height: 44px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--text); font: inherit; cursor: pointer; }
+  .trial button:hover { border-color: var(--violet); }
+  .trial button[aria-pressed='true'] { border-color: var(--violet); background: var(--pale); box-shadow: inset 0 0 0 1px var(--violet); }
+  .trial-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
+  .trial-row button { padding: 9px 12px; text-align: left; }
+  .trial-row b { display: block; font-weight: 700; color: var(--ink); line-height: 1.3; }
+  .trial-row span { font-size: 14px; color: var(--muted); }
+  .trial-size div { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; margin-top: 6px; }
+  .trial-size button { padding: 0; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .trial-fields { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 18px; align-items: end; }
+  .trial-fields label { font-size: 14px; line-height: 1.35; color: var(--text); }
+  .trial-fields input, .trial-fields select { display: block; box-sizing: border-box; width: 100%; height: 44px; margin-top: 6px; padding: 0 10px; border: 1px solid #b8b3c1; border-radius: 6px; background: #fff; color: var(--ink); font: 600 16px/1 Manrope, sans-serif; font-variant-numeric: tabular-nums; }
+  .trial-fields select { padding: 0 4px; font-size: 15px; }
+  .trial .trial-say { margin-top: 20px; font-size: 17px; }
+  .trial-say b { margin-right: 4px; font-size: 24px; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .trial-wall { margin-top: 10px; cursor: pointer; }
+  .trial-wall svg { display: block; width: 100%; height: auto; }
+  .trial .paid { fill: var(--violet); background: var(--violet); }
+  .trial .pass { fill: var(--lilac); background: var(--lilac); }
+  .trial .idle { fill: #8d8699; background: #8d8699; }
+  .trial .gone { fill: #e0dce6; background: #e0dce6; }
+  .trial-fates { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 10px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--muted); }
+  .trial-fates li { margin: 0; }
+  .trial-fates i { display: inline-block; width: 12px; height: 12px; margin-right: 7px; border-radius: 2px; vertical-align: -1px; }
+  .trial-fates b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .trial-sum { display: grid; grid-template-columns: 1fr 1.35fr 1.15fr 1.15fr; gap: 12px; margin: 18px 0 0; padding: 14px 16px; border-radius: 8px; background: var(--tint); }
+  .trial-sum dt { font-size: 14px; line-height: 1.35; color: var(--muted); }
+  .trial-sum dd { margin: 2px 0 0; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .trial-note { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .trial-note button, .trial-again button { padding: 0 16px; font-weight: 600; color: var(--violet); border-color: var(--violet); }
+  .trial [hidden] { display: none; }
+  .trial-rows { flex: 1 1 100%; max-height: 300px; overflow: auto; }
+  .trial-rows table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .trial-rows th { padding: 6px 8px 6px 0; text-align: left; font-weight: 500; color: var(--muted); border-bottom: 1px solid var(--line); }
+  .trial-rows :global(td) { padding: 6px 8px 6px 0; border-bottom: 1px solid #eeebf2; color: var(--ink); }
+  .trial-one { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 22px; }
+  .trial-one p { text-align: center; }
+  .trial-one b { color: var(--ink); }
+  .trial-one span { display: block; font-size: 14px; color: var(--muted); }
+  .trial-one button { flex: none; width: 44px; padding: 0; }
+  .trial-one svg { display: block; width: 16px; height: 16px; margin: 0 auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .trial-chart { margin-top: 8px; overflow: hidden; }
+  .trial-chart :global(svg) { display: block; width: 100%; height: auto; font: 500 12.5px/1 Manrope, sans-serif; }
+  .trial-chart :global(text) { fill: var(--muted); font-variant-numeric: tabular-nums; }
+  .trial-chart :global(.mid) { text-anchor: middle; }
+  .trial-chart :global(.end) { text-anchor: end; }
+  .trial-chart :global(.rule) { stroke: #eeebf2; }
+  .trial-chart :global(.goal) { stroke: var(--violet); stroke-dasharray: 4 4; }
+  .trial-chart :global(.reach) { stroke: #c9bfe0; stroke-width: 1.5; }
+  .trial-chart :global(.floor) { fill: none; stroke: var(--ink); stroke-width: 2; }
+  .trial-chart :global(.line) { fill: none; stroke: var(--violet); stroke-width: 2; stroke-linejoin: round; }
+  .trial-chart :global(.dead) { stroke: var(--stop); stroke-width: 3; stroke-linecap: round; }
+  .trial-chart :global(.alive) { fill: var(--violet); stroke: #fff; stroke-width: 1.5; }
+  .trial .trial-read { margin-top: 8px; font-size: 14px; color: var(--muted); }
+  .trial-again { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 16px; }
+  .trial-again span { color: var(--muted); font-variant-numeric: tabular-nums; }
+  @media (max-width: 700px) {
+    .trial-in { padding: 16px 12px 14px; }
+    .trial-row { gap: 6px; }
+    .trial-row button { padding: 8px 5px 8px 8px; vertical-align: top; }
+    .trial-row b { font-size: 13.5px; }
+    .trial-row span { display: block; font-size: 13px; line-height: 1.3; }
+    .trial-size div { grid-template-columns: repeat(5, 1fr); }
+    .trial-fields { grid-template-columns: 1fr 1fr; }
+    .trial .trial-say { min-height: 3.6em; }
+    .trial-fates { display: grid; grid-template-columns: 1fr; }
+    .trial-sum { grid-template-columns: 1fr; gap: 8px; }
+    .trial-sum div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; }
+    .trial-sum dd { margin: 0; text-align: right; }
+    .trial-rows table { font-size: 13px; }
+    .trial-note button, .trial-again button { flex: 1 1 100%; }
+  }
+</style>

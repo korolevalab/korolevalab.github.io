@@ -1,0 +1,197 @@
+---
+title: "Why tomorrow's news is not enough to make money"
+search: "Trading with tomorrow's news"
+summary: "118 people saw the front page a day early and could trade on it. About half of them lost money. An exercise in the size of a bet."
+topic: "Trading"
+date: "2027-01-01"
+sources:
+  - "The experiment: Victor Haghani, James White and Jerry Bell, <a href=\"https://elmwealth.com/crystal-ball/\"><i>When a Crystal Ball Isn’t Enough to Make You Rich</i></a>, Elm Wealth, September 2024"
+  - "Jobs: first releases in the <a href=\"https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/employ\">real-time data of the Philadelphia Fed</a>. Prices and unemployment: <a href=\"https://www.bls.gov/developers/\">Bureau of Labor Statistics</a>. Dates: schedules of the Office of Management and Budget"
+  - "Federal Reserve: <a href=\"https://www.federalreserve.gov/monetarypolicy/openmarket.htm\">changes of its rate</a> and <a href=\"https://www.federalreserve.gov/monetarypolicy/files/monetary20200315a1.pdf\">the statement of 15 March 2020</a>, public domain. The fall of the next day: <a href=\"https://www.thinkadvisor.com/2020/03/16/stocks-take-biggest-dive-since-1987-with-virus-upending-economy/\">Bloomberg, at ThinkAdvisor</a>"
+  - "Bonds: ten-year <a href=\"https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve\">par yields of the US Treasury</a>. Shares on the twelve days: Associated Press, linked under each day"
+  - "Shares since 2008: the whole American market in <a href=\"https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html\">Kenneth French’s data library</a>, up to 30 October 2026. Estimates of inflation: <a href=\"https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting\">inflation nowcasting of the Federal Reserve Bank of Cleveland</a>."
+---
+
+import Figure from '../../components/Figure.astro';
+import Pages from '../../components/frontpage/Pages.astro';
+import Sizes from '../../components/frontpage/Sizes.astro';
+import Twelve from '../../components/frontpage/Twelve.astro';
+import Whiskers from '../../components/frontpage/Whiskers.astro';
+import Shot from '../../components/place/Shot.astro';
+import Table from '../../components/Table.astro';
+import d from '../../generated/frontpage.json';
+
+{/* Every number computed for this post comes from python/frontpage.py. */}
+
+export const L = d.large, F = L.forecast, I = L.inflation;
+export const cash = (x) => (x ? `$${x.toLocaleString('en-GB')}` : 'nothing');
+export const pct = (x) => `${x < 0 ? '−' : x > 0 ? '+' : ''}${Math.abs(x).toFixed(2)}%`;
+export const ARROW = { 1: '↑ ', 0: '', '-1': '↓ ' };
+export const short = (day) => new Date(`${day}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+export const by = (size) => L.rounds.find((r) => r.size === size);
+export const both = d.ours[2];
+export const WHAT = { jobs: 'Jobs', prices: 'Inflation', fed: 'The Fed' };
+
+In November 2023, 118 young people were given something Wall Street would pay a great deal for. It was the front page of the Wall Street Journal, 36 hours before its readers had it. They had been trained in finance, and most of them were studying for an MBA or a similar degree. Each got $50 and could bet it on American shares and government bonds, with up to fifty times that amount in each.
+
+There were fifteen real front pages, one from every year between 2008 and 2022. At the end 45 percent of them had less than $50, and one in six had nothing. The average player took home $51.62.
+
+So the news alone wasn't enough, for two reasons. It told them less about the price than they thought: only 51.5 percent of their bets had the right direction. And they bet too much. Elm Wealth, the firm behind the experiment, worked out that the very same guesses with moderate bets would have gained 10 percent on average instead of 3, and nobody would have gone bust.
+
+<Figure title="On ten of the fifteen pages most players got the shares wrong" sub="Percent of the players who bet on shares and had the right direction, one bar for each page, the lowest first">
+<Pages slot="chart" />
+From the table in Elm Wealth’s paper. We left out the dates, because you are going to play these pages too. On bonds the players were right 56 percent of the time.
+</Figure>
+
+Five people who trade such news for a living played too. They were right in 63 percent of their bets, left out about a third of their chances, and all gained.
+
+## What you need to know first
+
+You can bet on a fall as well as on a rise. You sell first and buy back later, which is called selling short.
+
+Bonds are quoted by their yield, and **when the yield goes up, the price goes down**. A note pays a fixed sum. If new ones pay more, nobody wants the old one at the old price. We turned yields into prices like this: a ten-year note is worth 100 today at a yield of 4 percent. Tomorrow the yield is 4.1, and the same note is worth 99.19.
+
+This is a rule of thumb for what news does, shortened from Elm Wealth's paper.
+
+<Table head={['The news', 'Shares', 'Bonds']} rows={[
+  ['The economy is stronger', 'up', 'down'],
+  ['Inflation is higher', 'down', 'down'],
+  ['The Fed makes borrowing cheaper', 'up', 'up'],
+]} />
+
+The third line had its hardest day on a Monday in March 2020. On the Sunday the Federal Reserve, America's central bank, had cut its rate to almost nothing.
+
+<Shot name="sunday" from="frontpage" alt="Statement of the Federal Reserve for release at 5 p.m. on March 15, 2020. Marked is the sentence: In light of these developments, the Committee decided to lower the target range for the federal funds rate to 0 to 1/4 percent.">From the Fed’s statement of 15 March 2020. We marked the sentence.</Shot>
+
+On Monday shares fell by 12 percent, the worst day since 1987. Everybody had understood the cut, and also why the Fed was working on a Sunday.
+
+**The size of a bet** needs a measure. We take the usual day, which is how far the market moved on average, up or down, over the sixty days before. A bet of 5 percent means that a usual day against you costs 5 percent of your account. A day three times as wild costs 15. On {L.twice} of 100 news days since 2008 shares moved more than twice their usual day, and on {L.thrice} more than three times.
+
+## Twelve days of 2026
+
+On {d.pool} trading days of 2026 the jobs report, the inflation report or a decision of the Fed came out. A computer shuffled them, and these are the first twelve. You buy or sell at the close of the day before, and you are out again at the close of the day itself.
+
+<Twelve>News in our own words, from the Bureau of Labor Statistics and the Federal Reserve. Shares are the S&P 500 in the reports of the Associated Press, the bond is worked out from the Treasury’s yield. The usual day of shares is the whole American market’s, in November and December from the sixty days up to 30 October. No costs.</Twelve>
+
+## What you have
+
+- The twelve days above, the rule of thumb and a sheet of paper. No looking up of dates.
+- [Elm Wealth's own game](https://crystal-ball.elmwealth.com/) with the fifteen front pages. It's free and asks for an email address and where you live. Choose fifteen days, and play alone. The days are the same every time, so you have **one** honest attempt.
+
+## Your assignment
+
+Write one page that a stranger can check. You have ninety minutes.
+
+1. Play round one above, as you like. Write down your numbers.
+2. Play round two. Before every bet say how sure you are. Both bets together may cost at most a tenth of the account on a usual day.
+3. Compare the rounds: how often you were right, your average bet, your last sum, and what the same answers would have made at 2 percent each.
+4. Now the fifteen front pages. For each, write down the line of news you bet on, the direction, how sure you are, and only then the size. Hold at most six times your money in shares and eight times in bonds.
+5. Sort your bets into those you were sure of and the rest. Were you right more often in the first group?
+6. Finish with two sentences: what the news was worth to you, and what your sizes were worth.
+
+<div class="hints">
+<details><summary>First hint, if you can't tell which way</summary><p>Ask one question: is this better or worse than last time? Then look at the table. "Neither" is an answer too, and it means no bet.</p></details>
+<details><summary>Second hint, if the account is empty after two days</summary><p>Read the line under your bets. It says how much money in shares and bonds such a bet really is.</p></details>
+<details><summary>Third hint, on the sorting</summary><p>A dozen bets are few. Somebody who tosses a coin for twelve bets has eight or more right in one try out of five.</p></details>
+</div>
+
+<div class="halt"><b>Stop here and write your page</b><p>Below is what the markets did on the twelve days, and what the rule of thumb made of them and of 480 reports since 2008.</p></div>
+
+## Our own twelve days
+
+We knew how 2026 had gone, and our own guesses would prove nothing. So we let a rule play. It compares the number with the one before, looks at the table of news, and always bets the same size. Same number, no bet. We had written it down before we loaded a single price. That it would be only twelve days, we decided later.
+
+<Table head={['2026', 'What we knew', 'Shares', 'Bond']} num={[2, 3]} rows={d.days.map((x) => [`<a href="${x.report}">${short(x.day)}</a>`, x.title, ARROW[x.rule[0]] + pct(x.s), ARROW[x.rule[1]] + pct(x.b)])} />
+
+The arrows are the rule's bets. It made {both.bets} and had {both.right} right. But look at 5 June. Employers had added 172,000 jobs after 179,000, so the rule saw a weaker economy and bet on a fall. Shares did fall, by 2.6 percent. The trouble is that 172,000 was about double what forecasters had expected, and people were afraid the Fed would now raise its rate. The rule's best bet was a misunderstanding.
+
+This is what the same {both.bets} answers made of $10,000.
+
+<Table head={['Each bet', 'Round one', 'Round two', 'Both in a row']} num={[1, 2, 3]} rows={['2', '10', '50'].map((s) => [`${s}%`, ...d.ours.map((o) => cash(o.ends[s]))])} />
+
+At 50 percent the rule is bankrupt on its first day. On 9 December the Fed raised its rate, and the bond went up by twice its usual day. If you only hear about the second round, you have met a genius.
+
+## And 480 reports since 2008
+
+Twelve days are far too few to judge a rule, so we took every jobs report, every inflation report and every change of the Fed's rate from January 2008 to October 2026. That's {L.both.bets} bets. The rule was right in {L.both.right} of them, or {Math.round(L.both.share)} percent. A coin does as well or better about once in twenty tries, and a little more often than that, because shares and bonds of one day are not two separate tosses.
+
+<Figure title="Nearly nineteen years, and hardly better than a coin" sub="How often the rule had the right direction. The line is the range in which the true share lies 95 times in 100">
+<Whiskers slot="chart" rows={[...['jobs', 'prices', 'fed', 'all'].flatMap((k) => ['s', 'b'].map((m) => [m === 's' ? (WHAT[k] ?? 'Together') : '', m === 's' ? 'shares' : 'bond', L.alone[m][k], k === 'all']))]} />
+January 2008 to October 2026. Shares from Kenneth French’s library, bonds from the Treasury. Nine pieces of news are missing because the exchange was closed, that Sunday in March 2020 among them.
+</Figure>
+
+On the days when the Fed changed its rate, the rule was wrong more often than right. Perhaps that's because people had been talking about the change for weeks, and it was in the price already.
+
+So we gave the rule what everybody else had, a forecast. In a first try with a commercial calendar it looked a little better, but the terms of that calendar don't let us show it, and for jobs we found no other. For inflation the Cleveland Fed publishes an estimate every working day, and we compared each report since September 2013 with that of the evening before. That gave {F.s.guess.right} right of {F.s.guess.bets} on shares and {F.b.guess.right} of {F.b.guess.bets} on bonds, so it hardly helped.
+
+Then we looked at the years. We hadn't planned that, so it's a question and no result yet.
+
+<Figure title="Inflation above the estimate: the same news, two answers" sub="How often shares fell when inflation was higher than estimated, and rose when it was lower">
+<Whiskers slot="chart" rows={[['To 2021', 'shares', I.guess[0]], ['Since 2022', 'shares', I.guess[1], true]]} />
+Estimates of the Cleveland Fed, September 2013 to October 2026. We chose 2022 after seeing the numbers.
+</Figure>
+
+Until 2021 the rule of thumb had it backwards. Our guess is that inflation was low then, and a little more of it looked healthy. Since 2022 it has looked like a higher rate from the Fed. The front page is the same in both cases.
+
+## What the size made of it
+
+<Figure title="The same answers, six sizes of bet" sub="We took every ten news days in a row since 2008, and the rule’s answers. Of 100 such runs, how many ended with less money">
+<Sizes slot="chart" />
+Same sources, before costs. The {by(2).rounds} runs overlap, so they are not {by(2).rounds} separate proofs.
+</Figure>
+
+With 2 percent for each bet nobody was ruined. With 50 percent it happened in {by(50).broke} runs of 100. Nobody had become more stupid in between.
+
+We also let the rule play all {L.played} days on which it had a bet, one after the other. A tenth for each bet sounds careful, and it was the limit we had planned for round two. It turned $10,000 into {cash(by(10).all)}. Two days had cost more than eight usual days each, so anything above 12 percent would have emptied the account in an afternoon. That's why round two now counts both bets together.
+
+With smaller bets the rule ended above $10,000. It was also right about as often as a lucky coin, and we have taken no costs off. We wouldn't give it a cent.
+
+## The page we would hand in
+
+> **What tomorrow's news is worth: {L.days} reports since 2008 and twelve days of 2026**
+>
+> **How often we were right.** {both.right} of {both.bets} bets on the twelve days, {L.both.right} of {L.both.bets} on the long list. We believe the second number. On 5 June the rule was right for the wrong reason.
+>
+> **What the size did.** On the twelve days, bets of 2 percent turned $10,000 into {cash(both.ends['2'])}. Bets of 50 percent lost it all on the first day.
+>
+> **What it costs.** The sums are before costs. If a usual day may cost a tenth of the account, you hold shares for about eighteen times what you own, and nobody lends you that for free.
+>
+> **What we don't know.** Whether 53 percent is more than luck, and whether shares will go on fearing inflation as they have since 2022.
+>
+> **What we would do differently.** Set the number of days first, and find forecasts for jobs. Our rule isn't innocent either. The paper we took it from had tried it out on days of the same years.
+
+## Mark your page
+
+This scale is ours, there is no official one. 100 points.
+
+<Table head={['Points', 'For what']} rows={[
+  ['15', 'Both rounds, with hits, average bet and last sum'],
+  ['15', 'Beside them, the same answers at 2 percent'],
+  ['15', 'You wrote down how sure you were before you saw the day, every time'],
+  ['15', 'The sure bets against the others, and how few they are'],
+  ['15', 'Fifteen front pages, with the line of news behind each bet'],
+  ['15', 'What the news was worth and what the sizes were worth are kept apart'],
+  ['10', 'A day on which you were right for the wrong reason'],
+]} />
+
+## A second assignment, twenty minutes
+
+It is the evening of 9 December 2026, and you know what comes tomorrow. Consumer prices fell by 0.1 percent in November. Over twelve months they rose by 3.7 percent, as in September, and without food and energy by 2.9, after 2.6. The usual day is 0.56 percent for shares and 0.35 for the bond.
+
+1. Write down a direction and a size for both, and how sure you are.
+2. Look up the ten-year yield of 9 and 10 December [at the Treasury](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202612), and work out what the bond did. In a spreadsheet, from 4 to 4.1 percent, it's `=PV(4.1%/2, 20, -4/2, -100) - 100`.
+3. Take the close of the S&P 500 from the reports of [9 December](https://wtop.com/news/2026/12/how-major-us-stock-indexes-fared-wednesday-12-9-2026/) and [10 December](https://wtop.com/news/2026/12/how-major-us-stock-indexes-fared-thursday-12-10-2026/). How many usual days was that?
+4. Which bet on rising shares would have cost half the account that day, and which one all of it?
+
+<div class="hints">
+<details>
+<summary>The answer, for when you have yours</summary>
+
+2. From 4.92 to 4.93 percent, so the bond lost 0.08 percent. Less than a quarter of a usual day.
+3. From 7,258.07 to 7,046.57, which is 2.91 percent down, or 5.2 usual days.
+4. 9.6 percent for half of it, and 19.2 for all.
+
+Prices had fallen in the month, which sounds like good news. The Associated Press put the fall of shares down to inflation that is still too high. The bond, which ought to care most about inflation, hardly moved.
+
+</details>
+</div>

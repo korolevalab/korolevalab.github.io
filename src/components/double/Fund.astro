@@ -1,0 +1,173 @@
+---
+/** The instrument of the post on leveraged funds: made-up days of a size that the reader sets, or recorded days of a share beside the real fund. Its first state comes from the server. The numbers are checked against python/double.py. */
+import data from '../../generated/double-prices.json';
+import { ld } from '../../lib/site';
+import { home, madeUp, marks, open, percent, picture, rule, swing, went } from './fund';
+const size = 5, n = 200, x = madeUp(size / 100, n, 0, 1), f = home(x, 2), last = f[n], dates = open(data), a = data.before, b = data.case[0];
+const svg = picture([{ values: x, name: 'The share', kind: 'share' }, { values: f, name: 'The 2x fund', kind: 'real' }], marks(null, n + 1, false), 700, 300);
+const times: [number, string][] = [[2, '2x'], [3, '3x'], [-1, '−1x'], [-2, '−2x']];
+---
+<figure class="doubler" data-doubler>
+  <div class="dblr-in">
+    <p class="dblr-title">Build a fund out of daily moves</p>
+    <div class="dblr-two" role="group" aria-label="Whose days"><button type="button" data-mode="made" aria-pressed="true"><b>Made-up days</b><span>You choose how wild they are</span></button><button type="button" data-mode="real" aria-pressed="false"><b>Recorded days</b><span>November 2024 to December 2026</span></button></div>
+
+    <div data-part="made">
+      <div class="dblr-fields">
+        <label>Size of a usual day, %<input inputmode="decimal" value={size} data-in="size" /></label>
+        <label>Trading days<input inputmode="numeric" value={n} data-in="days" /></label>
+        <label>The share ends at, %<input inputmode="text" value="0" data-in="end" /></label>
+      </div>
+      <input type="range" min="0" max="100" value={size * 10} aria-label="Size of a usual day" aria-valuetext={`${size}%`} data-slide="size" />
+      <div class="dblr-four" role="group" aria-label="What the fund makes of each day">{times.map(([t, text]) => <button type="button" data-times={t} aria-pressed={t === 2 ? 'true' : 'false'}><b>{text}</b></button>)}</div>
+    </div>
+
+    <div data-part="real" hidden>
+      <div class="dblr-six" role="group" aria-label="Share and fund">{data.pairs.map((p, k) => <button type="button" data-pair={k} aria-pressed={k === 0 ? 'true' : 'false'}><b>{p.name}</b><span>{p.fund}, {p.times < 0 ? '−' : ''}{Math.abs(p.times)}x</span></button>)}</div>
+      <div class="dblr-fields">
+        <label>From the close of<input type="date" value={a} min={dates[0]} max={dates[dates.length - 1]} data-in="from" /></label>
+        <label>To the close of<input type="date" value={b} min={dates[0]} max={dates[dates.length - 1]} data-in="to" /></label>
+        <label>Home-made cost, % a year<input inputmode="decimal" value="0" data-in="cost" /></label>
+      </div>
+      <input type="range" min="0" max="100" value="50" aria-label="Move the whole period" data-slide="move" />
+      <p class="dblr-note">The slider moves the whole period and keeps its length.</p>
+    </div>
+
+    <p class="dblr-say" role="status" aria-live="polite" data-say><b>The fund {went(last - 1)}.</b> The share {went(x[n] - 1)}, after {n} trading days of about {size}% each.</p>
+    <div class="dblr-chart" data-chart set:html={svg} />
+    <dl class="dblr-sum">
+      <div><dt data-name="share">The share</dt><dd data-out="share">{percent(x[n] - 1)}</dd></div>
+      <div><dt data-name="twice">Twice that</dt><dd data-out="twice">{percent(2 * (x[n] - 1))}</dd></div>
+      <div><dt data-name="home">The fund, day by day</dt><dd data-out="home">{percent(last - 1)}</dd></div>
+      <div><dt>A usual day</dt><dd data-out="swing">{percent(swing(x), 2).slice(1)}</dd></div>
+      <div><dt>The rule of thumb</dt><dd data-out="rule">{percent(rule(x, 2) - 1)}</dd></div>
+      <div><dt data-name="sixth">$10,000 became</dt><dd data-out="sixth">${Math.round(10000 * last).toLocaleString('en-US')}</dd></div>
+    </dl>
+    <div class="dblr-do"><button type="button" data-new>Draw other days</button><button type="button" data-first hidden>Back to the first draw</button><button type="button" data-copy hidden>Copy these days for a spreadsheet</button><span data-seed>Draw 1</span></div>
+    <noscript><p class="dblr-note">The controls need JavaScript. What you see is a share that moves about {size}% a day for {n} days and ends where it began.</p></noscript>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<script is:inline type="application/json" data-doubler-prices set:html={ld(data)} />
+
+<script>
+  import { date, dollars, home, madeUp, marks, open, percent, picture, rule, stamp, swing, went, type Data, type Line } from './fund';
+  const box = document.querySelector<HTMLElement>('[data-doubler]')!, data = JSON.parse(document.querySelector('[data-doubler-prices]')!.textContent!) as Data, dates = open(data), ends = dates.map(stamp);
+  const at = <T extends HTMLElement>(name: string) => box.querySelector<T>(`[data-${name}]`)!, all = (name: string) => [...box.querySelectorAll<HTMLElement>(`[data-${name}]`)];
+  const field = (name: string) => box.querySelector<HTMLInputElement>(`[data-in="${name}"]`)!, chart = at('chart'), fixed = data.case.map((d) => dates.indexOf(d));
+  const first = dates.indexOf(data.before);
+  const s = { mode: 'made', size: 5, days: 200, end: 0, times: 2, seed: 1, pair: 0, from: first, to: fixed[0], cost: 0 };
+  const say = (e: Element, text: string) => { if (e.textContent !== text) e.textContent = text; };
+
+  function show() {
+    const made = s.mode === 'made', p = data.pairs[s.pair], times = made ? s.times : p.times, w = Math.max(280, chart.clientWidth), small = w < 560;
+    const x = made ? madeUp(s.size / 100, s.days, s.end / 100, s.seed) : data.prices[p.share].slice(s.from, s.to + 1), n = x.length - 1, moved = x[n] / x[0] - 1;
+    const f = home(x, times, made ? 0 : s.cost / 100, ends.slice(s.from, s.to + 1)), label = `${times < 0 ? '−' : ''}${Math.abs(times)}x`;
+    const lines: Line[] = [{ values: x.map((v) => v / x[0]), name: made ? 'The share' : p.name.replace(' 500 fund', ' 500'), kind: 'share' }, { values: f, name: made ? `The ${label} fund` : 'Home-made', kind: made ? 'real' : 'home' }];
+    let real = 0;
+    if (!made) { const u = data.prices[p.fund].slice(s.from, s.to + 1); real = u[n] / u[0] - 1; lines.push({ values: u.map((v) => v / u[0]), name: p.fund, kind: 'real' }); }
+    for (const e of all('part')) e.hidden = e.dataset.part !== s.mode;
+    for (const e of all('mode')) e.setAttribute('aria-pressed', String(e.dataset.mode === s.mode));
+    for (const e of all('times')) e.setAttribute('aria-pressed', String(Number(e.dataset.times) === s.times));
+    for (const e of all('pair')) e.setAttribute('aria-pressed', String(Number(e.dataset.pair) === s.pair));
+    const line = made ? [`The fund ${went(f[n] - 1)}.`, ` The share ${went(moved)}, after ${n} trading days of about ${s.size}% each.`]
+      : [`${p.fund} ${went(real)}.`, ` ${p.name} ${went(moved)}, from ${date(dates[s.from])} to ${date(dates[s.to])}, ${n} trading days.`];
+    const words = at('say'); if (words.textContent !== line.join('')) { const b = document.createElement('b'); b.textContent = line[0]; words.replaceChildren(b, line[1]); }
+    const name = (key: string, text: string) => say(at(`name="${key}"`), text), put = (key: string, text: string) => say(at(`out="${key}"`), text);
+    name('twice', { '2': 'Twice that', '3': 'Three times that', '-1': 'The opposite', '-2': 'Twice the opposite' }[String(times)]!);
+    name('home', made ? 'The fund, day by day' : 'The home-made fund'); name('sixth', made ? '$10,000 became' : `The real fund, ${p.fund}`);
+    put('share', percent(moved)); put('twice', percent(times * moved)); put('home', percent(f[n] - 1)); put('swing', percent(swing(x), 2).replace('+', '')); put('rule', percent(rule(x, times) - 1)); put('sixth', made ? dollars(10000 * f[n]) : percent(real));
+    chart.innerHTML = picture(lines, marks(made ? null : dates.slice(s.from, s.to + 1), n + 1, small), w, small ? 270 : 300);
+    at('new').hidden = !made; at('first').hidden = made ? s.seed === 1 : s.from === fixed[0] && s.to === fixed[1]; at('copy').hidden = made; at('seed').hidden = !made;
+    say(at('first'), made ? 'Back to the first draw' : '15 December 2025 to 1 October 2026'); say(at('seed'), `Draw ${s.seed}`);
+    const values: Record<string, string> = { size: String(s.size), days: String(s.days), end: String(s.end), from: dates[s.from], to: dates[s.to], cost: String(s.cost) };
+    for (const [key, v] of Object.entries(values)) { const e = field(key); if (document.activeElement !== e) e.value = v; }
+    const one = at<HTMLInputElement>('slide="size"'), two = at<HTMLInputElement>('slide="move"');
+    one.value = String(Math.round(10 * s.size)); one.setAttribute('aria-valuetext', `${s.size}%`);
+    two.max = String(dates.length - 1 - (s.to - s.from)); two.value = String(s.from); two.setAttribute('aria-valuetext', `${date(dates[s.from])} to ${date(dates[s.to])}`);
+  }
+
+  const click = (name: string, go: (e: HTMLElement) => void) => all(name).forEach((e) => e.addEventListener('click', () => { go(e); show(); }));
+  click('mode', (e) => { s.mode = e.dataset.mode!; }); click('times', (e) => { s.times = Number(e.dataset.times); }); click('pair', (e) => { s.pair = Number(e.dataset.pair); });
+  click('new', () => { s.seed += 1; }); click('first', () => { if (s.mode === 'made') s.seed = 1; else [s.from, s.to] = fixed; });
+  at('slide="size"').addEventListener('input', (e) => { s.size = Math.max(.1, Number((e.target as HTMLInputElement).value) / 10); show(); });
+  at('slide="move"').addEventListener('input', (e) => { const long = s.to - s.from; s.from = Number((e.target as HTMLInputElement).value); s.to = s.from + long; show(); });
+  const read = (name: string) => { const text = field(name).value.replace(/[%$\s]/g, '').replace('−', '-').replace(',', '.'); return text === '' ? NaN : Number(text); };
+  const take: Record<string, (x: number) => void> = { size: (x) => { if (x > 0) s.size = Math.min(15, x); }, days: (x) => { if (x >= 2) s.days = Math.min(1000, Math.round(x)); }, end: (x) => { if (x > -100) s.end = Math.min(1000, x); }, cost: (x) => { s.cost = Math.max(-100, Math.min(200, x)); } };
+  for (const [name, go] of Object.entries(take)) { field(name).addEventListener('input', () => { const x = read(name); if (Number.isFinite(x)) { go(x); show(); } }); field(name).addEventListener('blur', show); }
+  /** The last trading day on or before a date. */
+  const nearest = (iso: string) => { let k = dates.length - 1; while (k > 0 && dates[k] > iso) k--; return k; };
+  for (const name of ['from', 'to'] as const) {
+    const e = field(name);
+    e.addEventListener('change', () => { if (!/^20\d\d-/.test(e.value)) return; s[name] = nearest(e.value); if (s.to < s.from) [s.from, s.to] = [s.to, s.from]; if (s.to - s.from < 2) { if (s.from + 2 < dates.length) s.to = s.from + 2; else s.from = s.to - 2; } show(); });
+    e.addEventListener('blur', show);
+  }
+  at('copy').addEventListener('click', async () => {
+    const p = data.pairs[s.pair], rows = [['Date', p.share, p.fund].join('\t')];
+    for (let k = s.from; k <= s.to; k++) rows.push([dates[k], data.prices[p.share][k], data.prices[p.fund][k]].join('\t'));
+    try { await navigator.clipboard.writeText(rows.join('\n')); say(at('copy'), 'Copied, paste it into cell A1'); } catch { say(at('copy'), 'The browser did not allow copying'); }
+    setTimeout(() => say(at('copy'), 'Copy these days for a spreadsheet'), 4000);
+  });
+  new ResizeObserver(show).observe(chart);
+</script>
+
+<style>
+  .doubler { margin: 2em 0; }
+  .dblr-in { border: 1px solid var(--line); border-radius: 10px; padding: 24px 24px 18px; font: 500 15px/1.45 Manrope, sans-serif; color: var(--text); }
+  .doubler p { margin: 0; }
+  .doubler [hidden] { display: none !important; }
+  .doubler .dblr-title { font: 600 19px/1.35 Manrope, sans-serif; letter-spacing: -.015em; color: var(--ink); }
+  .dblr-two, .dblr-six, .dblr-four { display: grid; gap: 8px; margin-top: 14px; }
+  .dblr-two { grid-template-columns: 1fr 1fr; }
+  .dblr-six { grid-template-columns: repeat(3, 1fr); }
+  .dblr-four { grid-template-columns: repeat(4, 1fr); margin-top: 6px; }
+  .doubler button { min-height: 44px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+  .doubler button:hover { border-color: var(--violet); }
+  .doubler button b { display: block; font-weight: 700; line-height: 1.3; color: var(--ink); }
+  .doubler button span { display: block; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .doubler button[aria-pressed='true'] { border-color: var(--violet); background: var(--pale); box-shadow: inset 0 0 0 1px var(--violet); }
+  .dblr-four button { text-align: center; }
+  .dblr-fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; align-items: end; }
+  .dblr-fields label { font-size: 14px; line-height: 1.35; }
+  .dblr-fields input { display: block; box-sizing: border-box; width: 100%; height: 44px; margin-top: 6px; padding: 0 12px; border: 1px solid #b8b3c1; border-radius: 6px; background: #fff; color: var(--ink); font: 600 16px/1 Manrope, sans-serif; font-variant-numeric: tabular-nums; -webkit-appearance: none; appearance: none; text-align: left; }
+  .doubler input[type='range'] { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 6px 0 0; background: transparent; cursor: ew-resize; }
+  .doubler input[type='range']::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--lilac); }
+  .doubler input[type='range']::-moz-range-track { height: 4px; border-radius: 2px; background: var(--lilac); }
+  .doubler input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; box-sizing: border-box; width: 24px; height: 24px; margin-top: -10px; border: 3px solid #fff; border-radius: 50%; background: var(--violet); box-shadow: 0 0 0 1px var(--violet); }
+  .doubler input[type='range']::-moz-range-thumb { box-sizing: border-box; width: 24px; height: 24px; border: 3px solid #fff; border-radius: 50%; background: var(--violet); box-shadow: 0 0 0 1px var(--violet); }
+  .doubler .dblr-note { margin-top: -4px; font-size: 14px; color: var(--muted); }
+  .doubler .dblr-say { margin-top: 18px; font-size: 16px; line-height: 1.5; }
+  .dblr-say :global(b) { display: block; font-size: 23px; line-height: 1.3; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .dblr-chart { margin-top: 10px; overflow: hidden; }
+  .dblr-chart :global(svg) { display: block; width: 100%; height: auto; margin: 0; font: 500 12.5px/1 Manrope, sans-serif; }
+  .dblr-chart :global(text) { fill: var(--muted); font-variant-numeric: tabular-nums; }
+  .dblr-chart :global(.db-mid) { text-anchor: middle; }
+  .dblr-chart :global(.db-end) { text-anchor: end; }
+  .dblr-chart :global(path) { fill: none; stroke-linejoin: round; }
+  .dblr-chart :global(.db-rule) { stroke: #eeebf2; }
+  .dblr-chart :global(.db-base) { stroke: #c9c4d2; }
+  .dblr-chart :global(path.db-share) { stroke: #a8a2b3; stroke-width: 1.8; }
+  .dblr-chart :global(path.db-home) { stroke: var(--violet); stroke-width: 1.8; stroke-dasharray: 4 4; }
+  .dblr-chart :global(path.db-real) { stroke: var(--violet); stroke-width: 2.2; }
+  .dblr-chart :global(text.db-tag) { font-weight: 700; fill: var(--violet); }
+  .dblr-chart :global(text.db-tag.db-share) { fill: #6a6476; }
+  .dblr-sum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0 0; padding: 14px 16px; border-radius: 8px; background: var(--tint); }
+  .dblr-sum dt { font-size: 14px; color: var(--muted); }
+  .dblr-sum dd { margin: 2px 0 0; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .dblr-do { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 16px; }
+  .doubler .dblr-do button { padding: 0 16px; font-weight: 600; color: var(--violet); border-color: var(--violet); text-align: center; }
+  .dblr-do span { color: var(--muted); font-variant-numeric: tabular-nums; }
+  @media (max-width: 700px) {
+    .dblr-in { padding: 16px 12px 14px; }
+    .dblr-six { grid-template-columns: 1fr 1fr; }
+    .dblr-fields { gap: 10px 8px; }
+    .dblr-fields input { padding: 0 8px; }
+    .dblr-fields:has([type='date']) { grid-template-columns: 1fr 1fr; }
+    .dblr-fields:has([type='date']) label:last-child { grid-column: 1 / -1; }
+    .doubler .dblr-say { min-height: 5em; }
+    .dblr-sum { grid-template-columns: 1fr; gap: 6px; padding: 12px; }
+    .dblr-sum div { display: flex; justify-content: space-between; gap: 12px; }
+    .dblr-sum dd { margin: 0; text-align: right; }
+    .dblr-do button { flex: 1 1 100%; }
+  }
+</style>

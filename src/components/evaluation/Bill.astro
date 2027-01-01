@@ -1,0 +1,42 @@
+---
+/** Fees for one pass and for one first payout by the number of contracts, first draw, trader with the advantage, limit that follows the days. */
+import d from '../../generated/evaluation.json';
+const sizes = Array.from({ length: 10 }, (_, i) => String(i + 1)) as (keyof typeof d.draw.small.close)[], rows = sizes.map((m) => d.draw.small.close[m]), most = 1200;
+const pass = rows.map((r) => r.fee_pass), paid = rows.map((r) => r.fee_payout), low = (v: number[]) => v.indexOf(Math.min(...v));
+function draw(w: number, h: number) {
+  const left = 54, right = 14, top = 10, foot = 40, X = (i: number) => +(left + 8 + (i * (w - left - right - 16)) / 9).toFixed(1), Y = (v: number) => +(top + ((most - v) * (h - top - foot)) / most).toFixed(1);
+  let s = '';
+  for (let v = 0; v <= most; v += 300) s += `<path class="rule" d="M${left} ${Y(v)}H${w - right}"/><text class="end" x="${left - 7}" y="${Y(v) + 4}">$${v.toLocaleString('en-US')}</text>`;
+  sizes.forEach((m, i) => { s += `<text class="mid" x="${X(i)}" y="${h - 22}">${m}</text>`; });
+  s += `<text class="mid" x="${(X(0) + X(9)) / 2}" y="${h - 3}">micro contracts in every trade</text>`;
+  for (const [v, c] of [[pass, 'some'], [paid, 'main']] as [number[], string][]) s += `<path class="ln ${c}" d="M${v.map((y, i) => `${X(i)} ${Y(y)}`).join('L')}"/>${v.map((y, i) => `<circle class="pt ${c}" cx="${X(i)}" cy="${Y(y)}" r="${i === low(v) ? 6 : 3.5}"/>`).join('')}`;
+  const a = low(pass), b = low(paid);
+  s += `<text class="k" x="${X(a)}" y="${Y(pass[a]) + 24}" text-anchor="middle">$${pass[a]}</text><text class="k vio" x="${X(b) + 4}" y="${Y(paid[b]) + 21}">$${paid[b]}</text>`;
+  s += `<text class="k" x="${X(9) + 4}" y="${Y(pass[9]) + 24}" text-anchor="end">for one pass</text><text class="k vio" x="${X(8) - (w < 500 ? 6 : 10)}" y="${Y(paid[8]) - 8}" text-anchor="end">for one first payout</text>`;
+  return s;
+}
+---
+<figure>
+  <div class="frame">
+    <p class="fig-title">The cheapest pass and the cheapest payout need different sizes</p>
+    <p class="fig-sub">Fees of all attempts for each pass and for each first payout, when the limit follows the days</p>
+    <div class="billof" role="img" aria-label={`Fees for one pass with 1 to 10 contracts: ${pass.join(', ')} dollars. Fees for one first payout: ${paid.join(', ')} dollars.`}><svg class="wide" viewBox="0 0 700 340" aria-hidden="true" set:html={draw(700, 340)} /><svg class="slim" viewBox="0 0 340 340" aria-hidden="true" set:html={draw(340, 340)} /></div>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<style>
+  .billof { margin-top: 0; }
+  .billof svg { display: block; width: 100%; height: auto; font: 500 13px/1 Manrope, sans-serif; }
+  .billof .slim { display: none; }
+  .billof :global(text) { fill: var(--muted); font-variant-numeric: tabular-nums; }
+  .billof :global(.k) { fill: var(--ink); font-weight: 600; }
+  .billof :global(.k.vio) { fill: var(--violet); }
+  .billof :global(.mid) { text-anchor: middle; }
+  .billof :global(.end) { text-anchor: end; }
+  .billof :global(.rule) { stroke: #eeebf2; }
+  .billof :global(.ln) { fill: none; stroke: #8d8699; stroke-width: 2; }
+  .billof :global(.pt) { fill: #8d8699; stroke: #fff; stroke-width: 1; }
+  .billof :global(.ln.main) { stroke: var(--violet); stroke-width: 3; }
+  .billof :global(.pt.main) { fill: var(--violet); }
+  @media (max-width: 600px) { .billof .wide { display: none; } .billof .slim { display: block; } .billof svg { font-size: 12.5px; } }
+</style>

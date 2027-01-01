@@ -1,0 +1,33 @@
+---
+/** The distance that one trade in four reaches, for entries in the first hour of trading and in the hour after lunch, in percent of the price. */
+import d from '../../generated/stop.json';
+const most = 1.75, rows = Object.values(d.markets).map((m) => ({ name: m.name, open: m.when.open, quiet: m.when.quiet }));
+---
+<figure>
+  <div class="frame">
+    <p class="fig-title">In the first hour the stop has to be further away, in all four</p>
+    <p class="fig-sub">Distance that one trade in four reaches within an hour, in percent of the price, by the time of the entry in New York</p>
+    <div class="twoh" role="img" aria-label={rows.map((r) => `${r.name}: ${r.quiet.percent}% between 1 and 2, ${r.open.percent}% between 9:30 and 10:30`).join('; ')}>
+      {rows.map((r, i) => <div><b>{r.name}</b><p><i style={`left:${(100 * r.quiet.percent) / most}%;width:${(100 * (r.open.percent - r.quiet.percent)) / most}%`}></i><u style={`left:${(100 * r.quiet.percent) / most}%`}></u><u class="loud" style={`left:${(100 * r.open.percent) / most}%`}></u>
+        <em class="left" style={`right:${100 - (100 * r.quiet.percent) / most}%`}>{i === 0 && <small>1 to 2</small>}{r.quiet.percent.toFixed(2)}%</em><em style={`left:${(100 * r.open.percent) / most}%`}>{r.open.percent.toFixed(2)}%{i === 0 && <small>9:30 to 10:30</small>}</em></p></div>)}
+      <div class="ruler" aria-hidden="true"><b></b><p>{[0, .5, 1, 1.5].map((v) => <span style={`left:${(100 * v) / most}%`}>{v}%</span>)}</p></div>
+    </div>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<style>
+  .twoh { margin-top: 18px; font: 600 14px/1.25 Manrope, sans-serif; }
+  .twoh > div { display: grid; grid-template-columns: 110px 1fr; align-items: center; }
+  .twoh > div > b { font-weight: 700; color: var(--ink); }
+  .twoh p { position: relative; height: 54px; margin: 0 70px 0 62px; border-bottom: 1px solid #eeebf2; }
+  .twoh p i { position: absolute; top: 25px; height: 4px; background: var(--lilac); }
+  .twoh u { position: absolute; top: 20px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #a39cb0; }
+  .twoh u.loud { background: var(--violet); }
+  .twoh em { position: absolute; top: 18px; padding-left: 13px; font-style: normal; white-space: nowrap; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .twoh em.left { padding: 0 13px 0 0; }
+  .twoh small { position: absolute; top: -18px; left: 13px; font-size: 12.5px; font-weight: 500; color: var(--muted); }
+  .twoh em.left small { left: auto; right: 13px; }
+  .twoh > .ruler p { height: 24px; border: 0; font-weight: 500; font-size: 13.5px; color: var(--muted); }
+  .ruler span { position: absolute; top: 8px; transform: translateX(-50%); }
+  @media (max-width: 600px) { .twoh { font-size: 13px; } .twoh > div:first-child p { margin-top: 12px; } .twoh > div { grid-template-columns: 1fr; } .twoh > div > b { margin-top: 10px; } .twoh p { height: 42px; margin: 0 58px 0 52px; } .twoh p i { top: 21px; } .twoh u { top: 16px; } .twoh em { top: 14px; } .twoh small { top: -15px; } }
+</style>

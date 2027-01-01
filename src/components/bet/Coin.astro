@@ -1,0 +1,270 @@
+---
+/** A coin that falls on heads 60 times in 100, $25 and 100 tosses. The reader chooses the bet; the page draws the account, what 5, 10, 20 and 40 percent would have made of the same tosses, and at the end where that leaves the reader among the 61 people of the experiment and among 1,000 simulated players.
+    The tosses are the browser's own random numbers, or those of `mulberry32` with the number of a run, which python/bet.py has too. */
+import d from '../../generated/bet.json';
+const SHARES = [5, 10, 20, 40];
+const TICKS: [number, string][] = [[.01, '1c'], [.1, '10c'], [1, '$1'], [5, '$5'], [25, '$25'], [100, '$100'], [1e3, '$1,000'], [1e4, '$10,000'], [1e5, '$100,000'], [1e6, '$1m'], [1e7, '$10m'], [1e8, '$100m'], [1e9, '$1bn']];
+/** How the 61 ended, read off exhibit 1 of the paper. */
+const ENDED: [number, string][] = [[17, 'under $2'], [3, '$2 to $25'], [19, '$25 to $100'], [9, '$100 to $200'], [13, '$200 or more']];
+const run = d.run as Record<string, number>;
+---
+<figure class="flip" data-flip id="coin">
+  <div class="frame">
+    <p class="fig-title">Twenty-five dollars and 100 tosses</p>
+    <p class="fig-sub" data-f="sub">The coin falls on heads 60 times in 100. There is no ceiling. In the experiment it was $250.</p>
+    <dl class="flip-now">
+      <div><dt>You have</dt><dd data-f="money">$25.00</dd></div>
+      <div><dt>Tosses</dt><dd><span data-f="count">0</span> of 100</dd></div>
+      <div><dt>Heads</dt><dd data-f="heads">0</dd></div>
+      <div><dt>Below your best</dt><dd data-f="fall">0%</dd></div>
+    </dl>
+    <div class="flip-plot" role="img" aria-label="Your account after every toss, beside the accounts of players who always bet 5, 10, 20 or 40 percent on heads" data-f="plot">
+      {TICKS.map(([v, text]) => <span class="flip-tick" data-tick={v} hidden={![5, 25, 100].includes(v)} style={`top:${100 - 100 * Math.log(v / 4) / Math.log(125 / 4)}%`}><i></i><em>{text}</em></span>)}
+      <div class="flip-area"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{SHARES.map((s) => <polyline class="other" data-line={s} points="" />)}<polyline class="own" data-line="own" points="" /></svg>
+        <b class="flip-dot" data-f="dot" style={`left:0;top:${100 - 100 * Math.log(25 / 4) / Math.log(125 / 4)}%`}></b>
+        {SHARES.map((s) => <span class="flip-name" data-name={s} hidden>{s}%</span>)}<span class="flip-name own" data-name="own" hidden>You</span></div>
+    </div>
+    <noscript><p class="flip-none">The coin needs JavaScript. This is what one run of 100 tosses, {d.run.heads} of them heads, made of $25 for somebody who always bet the same share on heads: {SHARES.map((s, i) => `${i ? (i === 3 ? ' and ' : ', ') : ''}with ${s} percent $${Math.round(run[String(s / 100)])}`)}.</p></noscript>
+    <form class="flip-form" data-f="form" autocomplete="off">
+      <fieldset><legend>Bet on</legend><div class="flip-seg"><button type="button" data-side="1" aria-pressed="true">Heads</button><button type="button" data-side="0" aria-pressed="false">Tails</button></div></fieldset>
+      <fieldset><legend>The coin</legend><div class="flip-seg"><button type="button" data-coin="known" aria-pressed="true">60 in 100</button><button type="button" data-coin="hidden" aria-pressed="false">Hidden</button></div></fieldset>
+      <fieldset class="flip-wide"><legend>Your bet, each time</legend>
+        <div class="flip-size"><label><span class="flip-read">Size of the bet</span><input inputmode="decimal" value="20" data-f="bet" /></label><div class="flip-seg"><button type="button" data-unit="share" aria-pressed="true">% of it</button><button type="button" data-unit="amount" aria-pressed="false">dollars</button></div></div>
+        <div class="flip-quick">{[...SHARES, 100].map((s) => <button type="button" data-quick={s} aria-pressed={s === 20 ? 'true' : 'false'}>{s === 100 ? 'All of it' : `${s}%`}</button>)}</div>
+      </fieldset>
+      <div class="flip-go"><button type="submit" class="flip-main" data-go="1">Toss</button><button type="button" data-go="10">Toss 10 times</button><button type="button" data-go="100">Toss the rest</button></div>
+    </form>
+    <div class="flip-last"><span>Last ten</span>{Array.from({ length: 10 }, () => <i data-last></i>)}<small>full is heads</small></div>
+    <p class="flip-say" aria-live="polite" data-f="say">Choose a bet and toss. The grey lines will show what 5, 10, 20 and 40 percent make of the same tosses.</p>
+    <div class="flip-end" data-f="end" hidden>
+      <p class="flip-h">What the same tosses made of $25</p>
+      <dl class="flip-same"><div class="own"><dt>You</dt><dd data-same="own"></dd></div>{SHARES.map((s) => <div><dt>{s}%</dt><dd data-same={s}></dd></div>)}</dl>
+      <p class="flip-h">Among the 61 people of the experiment</p>
+      <div class="flip-61" aria-hidden="true">{ENDED.map(([n, text], i) => <span style={`flex:${n}`} data-ended={i}><b>{n}</b><small>{text}</small></span>)}</div>
+      <p data-f="sixty"></p>
+      <p class="flip-h">Among 1,000 players who bet like you</p>
+      <p data-f="thousand"></p>
+    </div>
+    <div class="flip-again"><button type="button" data-f="same" aria-disabled="true">Same tosses again</button><button type="button" data-f="new" aria-disabled="true">New tosses</button><label>Run number <input inputmode="numeric" maxlength="6" data-f="seed" /></label><button type="button" data-f="seeded">Start this run</button></div>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<noscript><style is:inline>.flip-form, .flip-last, .flip-again, .flip-say { display: none !important; }</style></noscript>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-flip]')!;
+  const at = <T extends HTMLElement>(name: string) => root.querySelector<T>(`[data-f="${name}"]`)!;
+  const all = <T extends Element>(name: string) => [...root.querySelectorAll<T>(`[data-${name}]`)];
+  const START = 25, N = 100, SHARES = [5, 10, 20, 40], ENDED = [17, 3, 19, 9, 13], EDGES = [2, 25, 100, 200], COINS = [.6, .55, .52];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /** The same seed gives the same numbers as in python/bet.py. */
+  function mulberry32(a: number) {
+    return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  const chance = () => crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296;
+  const cash = (x: number) => (x >= 1e6 ? `$${(x / 1e6).toLocaleString('en-GB', { maximumFractionDigits: 1 })}m` : x >= 1000 ? `$${Math.round(x).toLocaleString('en-GB')}` : `$${x.toFixed(2)}`);
+  const many = (n: number) => (n === 1000 ? 'all' : String(n || 'none'));
+  const times = (n: number) => (n === 1 ? 'once' : n === 2 ? 'twice' : `${n} times`);
+
+  let coin: 'known' | 'hidden' = 'known', side = 1, unit: 'share' | 'amount' = 'share', busy = false;
+  let odds = .6, draws: number[] = [], next = chance;
+  let money: number[], parts: number[], tails: number, done: number, seed = 0;
+  let crowd: Float64Array | undefined;
+
+  const heads = (i: number) => draws[i] < odds;
+  const input = at<HTMLInputElement>('bet');
+  const typed = () => Math.max(0, Number(input.value.replace(',', '.').replace(/[^\d.]/g, '')) || 0);
+  const other = (share: number, n: number) => { let x = START; for (let i = 0; i < n; i++) x *= heads(i) ? 1 + share / 100 : 1 - share / 100; return x; };
+  const line = (share: number) => { const out = [START]; for (let i = 0; i < done; i++) out.push(out[i] * (heads(i) ? 1 + share / 100 : 1 - share / 100)); return out; };
+
+  function begin(keep = false) {
+    if (!keep) { odds = coin === 'known' ? .6 : COINS[Math.floor(chance() * 3)]; draws = []; next = seed ? mulberry32(seed) : chance; }
+    money = [START]; parts = []; tails = 0; done = 0;
+    at('end').hidden = true; draw();
+  }
+  function toss() {
+    while (draws.length <= done) draws.push(next());
+    const have = money[done], want = unit === 'share' ? (have * Math.min(100, typed())) / 100 : typed(), bet = have < .01 ? 0 : Math.min(have, want);
+    const won = heads(done) === (side === 1);
+    if (bet > 0) { parts.push(bet / have); if (!side) tails += 1; }
+    done += 1; money[done] = won ? have + bet : have - bet;
+    return { bet, won };
+  }
+
+  /** Switched off for the eye and the screen reader, and still there for the keyboard. */
+  const off = (buttons: Element[], yes: boolean) => buttons.forEach((b) => b.setAttribute('aria-disabled', String(yes)));
+  const isOff = (b: Element) => b.getAttribute('aria-disabled') === 'true';
+
+  function draw() {
+    const lines = new Map<string, number[]>([...SHARES.map((s) => [String(s), line(s)] as [string, number[]]), ['own', money]]);
+    const every = [...lines.values()].flat().map((x) => Math.max(.01, x));
+    const low = Math.log(Math.min(5, ...every) / 1.25), high = Math.log(Math.max(100, ...every) * 1.25);
+    const y = (x: number) => 100 - (100 * (Math.log(Math.max(.01, x)) - low)) / (high - low);
+    for (const t of all<HTMLElement>('tick')) { const v = Number(t.dataset.tick), p = y(v); t.hidden = p < 0 || p > 100; t.style.top = `${p}%`; }
+    for (const l of all<SVGPolylineElement>('line')) l.setAttribute('points', lines.get(l.dataset.line!)!.map((x, i) => `${i},${y(x).toFixed(2)}`).join(' '));
+    at('dot').style.left = `${done}%`; at('dot').style.top = `${y(money[done])}%`;
+    const tall = at('plot').clientHeight || 280, names = all<HTMLElement>('name').map((e) => ({ e, p: (y(lines.get(e.dataset.name!)![done]) / 100) * tall })).sort((a, b) => a.p - b.p);
+    for (let i = 1; i < names.length; i++) names[i].p = Math.max(names[i].p, names[i - 1].p + 16);
+    for (let i = names.length - 1, end = tall - 4; i >= 0; i--, end -= 16) names[i].p = Math.min(names[i].p, end);
+    for (const { e, p } of names) { e.hidden = !done; e.style.left = `${done}%`; e.style.top = `${p}px`; }
+    const best = Math.max(...money);
+    at('money').textContent = cash(money[done]); at('count').textContent = String(done);
+    at('heads').textContent = String(draws.slice(0, done).filter((_, i) => heads(i)).length); at('fall').textContent = `${Math.round(100 * (1 - money[done] / best))}%`;
+    all<HTMLElement>('last').forEach((e, i) => { const k = done - 10 + i; e.className = k < 0 ? '' : heads(k) ? 'h' : 't'; });
+    const over = done >= N;
+    off(all('go'), busy || over);
+    off([at('same'), at('new')], busy || !done);
+    off(all('coin'), busy || (done > 0 && !over));
+  }
+
+  /** The heads that each of 1,000 players gets. They are the players of the article. */
+  function players() {
+    if (!crowd) { const source = mulberry32(1); crowd = Float64Array.from({ length: 1000 * N }, source); }
+    return Array.from({ length: 1000 }, (_, p) => { let n = 0; for (let i = 0; i < N; i++) if (crowd![p * N + i] < odds) n += 1; return n; });
+  }
+  function finish() {
+    const end = money[N], band = EDGES.filter((e) => end >= e).length, sum = (from: number, to: number) => ENDED.slice(from, to).reduce((a, b) => a + b, 0);
+    for (const e of all<HTMLElement>('same')) e.textContent = cash(e.dataset.same === 'own' ? end : other(Number(e.dataset.same), N));
+    all<HTMLElement>('ended').forEach((e, i) => e.classList.toggle('on', i === band));
+    const less = sum(0, band), more = sum(band + 1, 5);
+    at('sixty').textContent = [`17 of them went bust, which here means less than $2. So did you.`, `3 of them ended where you did, between $2 and $25. ${less} had less and ${more} had more.`, `19 of them ended where you did, between $25 and $100. ${less} had less and ${more} had more.`, `9 of them ended where you did, between $100 and $200. ${less} had less and ${more} had more.`, `13 of them got here too. They were stopped at $250.`][band] + (coin === 'hidden' && odds < .6 ? ' But their coin was better than yours.' : '');
+    const share = parts.length ? parts.reduce((a, b) => a + b, 0) / parts.length : 0, results = players().map((h) => START * (1 + share) ** h * (1 - share) ** (N - h)).sort((a, b) => a - b);
+    const under = results.filter((x) => x < end * (1 - 1e-9) - 1e-9).length, over = results.filter((x) => x > end * (1 + 1e-9) + 1e-9).length, shown = (100 * share).toFixed(100 * share < 10 && Math.abs(100 * share - Math.round(100 * share)) > .05 ? 1 : 0);
+    at('thousand').textContent = !parts.length ? 'You never bet, so there is nobody to compare you with.'
+      : `You bet ${shown}% of what you had${parts.every((p) => Math.abs(p - parts[0]) < 1e-9) ? '' : ', on average'}. Of 1,000 simulated players who put ${shown}% on heads every time, ${many(under)} ended with less than you and ${many(over)} with more.${tails ? ` You bet on tails ${times(tails)}, with the odds against you${tails > 1 ? ' each time' : ''}.` : ''}`;
+    at('end').hidden = false;
+    return coin === 'hidden' ? ` The coin was one that falls on heads ${Math.round(100 * odds)} times in 100.` : '';
+  }
+
+  function go(n: number) {
+    if (busy || done >= N) return;
+    const first = done, had = money[done]; let left = Math.min(n, N - done), last = { bet: 0, won: false };
+    if (!typed()) { at('say').textContent = 'Type a bet first.'; input.focus(); return; }
+    const say = () => {
+      busy = false; const broke = money[done] < .01; let text: string;
+      if (broke && done < N) { const when = money.findIndex((x) => x < .01); while (done < N) toss(); text = `It’s all gone, at toss ${when}. We tossed on without you, for the grey lines.`; }
+      else if (done - first === 1) text = last.bet ? `Toss ${done}: ${heads(done - 1) ? 'heads' : 'tails'}. You ${last.won ? 'won' : 'lost'} ${cash(last.bet)} and have ${cash(money[done])}.` : 'You have nothing left to bet.';
+      else { const up = draws.slice(first, done).filter((u) => u < odds).length; text = `${done - first} tosses, ${up} heads. You had ${cash(had)} and have ${cash(money[done])}.`; }
+      if (done >= N) text += ` That was the last toss.${finish()}`;
+      draw(); at('say').textContent = text;
+    };
+    busy = true;
+    if (still || left === 1) { while (left-- > 0 && money[done] >= .01) last = toss(); return say(); }
+    const wait = left > 10 ? 14 : 70;
+    const step = () => { last = toss(); left -= 1; draw(); if (left > 0 && money[done] >= .01) setTimeout(step, wait); else say(); };
+    step();
+  }
+
+  const press = (name: string, value: string) => all<HTMLButtonElement>(name).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[name] === value)));
+  const quick = () => press('quick', unit === 'share' ? String(typed()) : '');
+  at('form').addEventListener('submit', (event) => { event.preventDefault(); go(1); });
+  all<HTMLButtonElement>('go').forEach((b) => b.type === 'button' && b.addEventListener('click', () => go(Number(b.dataset.go))));
+  all<HTMLButtonElement>('side').forEach((b) => b.addEventListener('click', () => { side = Number(b.dataset.side); press('side', b.dataset.side!); }));
+  all<HTMLButtonElement>('unit').forEach((b) => b.addEventListener('click', () => {
+    const to = b.dataset.unit as typeof unit, have = money[done]; if (to === unit) return;
+    input.value = String(Math.round(100 * (to === 'amount' ? (have * Math.min(100, typed())) / 100 : have ? (100 * Math.min(have, typed())) / have : 0)) / 100);
+    unit = to; press('unit', to); quick();
+  }));
+  all<HTMLButtonElement>('quick').forEach((b) => b.addEventListener('click', () => { unit = 'share'; press('unit', 'share'); input.value = b.dataset.quick!; quick(); }));
+  input.addEventListener('input', quick);
+  all<HTMLButtonElement>('coin').forEach((b) => b.addEventListener('click', () => {
+    if (isOff(b)) return;
+    coin = b.dataset.coin as typeof coin; seed = 0; press('coin', coin); begin();
+    at('sub').textContent = coin === 'known' ? 'The coin falls on heads 60 times in 100. There is no ceiling. In the experiment it was $250.' : 'This coin falls on heads 60, 55 or 52 times in 100. Which one it was, you will be told at the end.';
+    at('say').textContent = 'A new run. Choose a bet and toss.';
+  }));
+  at('same').addEventListener('click', (event) => { if (isOff(event.currentTarget as Element)) return; begin(true); at('say').textContent = 'The same tosses in the same order, and you have $25 again. Try another bet.'; });
+  at('new').addEventListener('click', (event) => { if (isOff(event.currentTarget as Element)) return; seed = 0; begin(); at('say').textContent = 'New tosses, and you have $25 again.'; });
+  const numbered = () => { const n = parseInt(at<HTMLInputElement>('seed').value, 10); if (busy) return; if (!(n > 0)) { at('say').textContent = 'Type a number from 1 to 999999. The same number always gives the same tosses.'; return; } seed = n; begin(); at('say').textContent = `Run ${n}. You have $25 again, and the tosses are always the same ones.`; };
+  at('seeded').addEventListener('click', numbered);
+  at('seed').addEventListener('keydown', (event) => { if (event.key === 'Enter') { event.preventDefault(); numbered(); } });
+  addEventListener('resize', draw);
+  begin();
+</script>
+
+<style>
+  .flip button, .flip input { font: 600 15.5px/1.2 Manrope, sans-serif; color: var(--ink); }
+  .flip button { min-height: 44px; padding: 0 14px; border: 1px solid #c9c4d2; border-radius: 6px; background: #fff; cursor: pointer; }
+  .flip button:hover:not([aria-disabled=true]) { border-color: var(--ink); }
+  .flip button[aria-disabled=true] { color: #9b95a6; cursor: default; }
+  .flip button[aria-pressed=true] { border-color: var(--violet); background: var(--pale); color: var(--violet); }
+  .flip input { width: 84px; height: 44px; padding: 0 12px; border: 1px solid #c9c4d2; border-radius: 6px; background: #fff; font-variant-numeric: tabular-nums; }
+  .flip-now { display: grid; grid-template-columns: 1.3fr repeat(3, 1fr); gap: 8px 20px; margin: 0 0 18px; }
+  .flip-now dt { font-size: 14px; line-height: 1.3; color: var(--muted); }
+  .flip-now dd { margin: 3px 0 0; font: 600 18px/1.3 Manrope, sans-serif; letter-spacing: -.015em; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .flip-now div:first-child dd { color: var(--violet); font-weight: 700; }
+  .flip-plot { position: relative; height: 290px; border-bottom: 1px solid #c9c4d2; }
+  .flip-tick { position: absolute; left: 0; right: 0; height: 0; }
+  .flip-tick[hidden], .flip-name[hidden] { display: none; }
+  .flip-tick i { position: absolute; left: 62px; right: 0; border-top: 1px solid var(--line); }
+  .flip-tick[data-tick='25'] i { border-color: #b3adbf; }
+  .flip-tick em { position: absolute; left: 0; top: -.62em; font: 500 13px/1.25 Manrope, sans-serif; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .flip-area { position: absolute; left: 62px; right: 44px; top: 0; bottom: 0; }
+  .flip-area svg { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; overflow: visible; }
+  .flip polyline { fill: none; stroke: #b3adbf; stroke-width: 1.5px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .flip polyline.own { stroke: var(--violet); stroke-width: 2.75px; }
+  .flip-dot { position: absolute; width: 11px; height: 11px; margin: -5.5px; border-radius: 50%; background: var(--violet); box-shadow: 0 0 0 2px #fff; }
+  .flip-name { position: absolute; margin: -9px 0 0 9px; font: 600 13px/18px Manrope, sans-serif; color: var(--muted); white-space: nowrap; }
+  .flip-name.own { color: var(--violet); font-weight: 700; }
+  .flip-form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; margin-top: 22px; }
+  .flip fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .flip legend, .flip-h { margin: 0 0 7px; padding: 0; font: 600 14.5px/1.35 Manrope, sans-serif; color: var(--ink); }
+  .flip-wide, .flip-go { grid-column: 1 / -1; }
+  .flip-seg { display: flex; }
+  .flip-seg button { flex: 1; border-radius: 0; white-space: nowrap; }
+  .flip-seg button:first-child { border-radius: 6px 0 0 6px; }
+  .flip-seg button:last-child { margin-left: -1px; border-radius: 0 6px 6px 0; }
+  .flip-seg button[aria-pressed=true] { position: relative; z-index: 1; }
+  .flip-wide { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+  .flip-size { display: flex; gap: 8px; }
+  .flip-read { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .flip-quick, .flip-go, .flip-again { display: flex; flex-wrap: wrap; gap: 8px; }
+  .flip button.flip-main { min-width: 132px; border-color: var(--violet); background: var(--violet); color: #fff; }
+  .flip button.flip-main:hover:not([aria-disabled=true]) { background: var(--violet-dark); }
+  .flip button.flip-main[aria-disabled=true] { border-color: #c9c4d2; background: var(--tint); color: #9b95a6; }
+  .flip-last { display: flex; align-items: center; gap: 6px; margin-top: 18px; font-size: 14px; color: var(--muted); }
+  .flip-last span { margin-right: 6px; }
+  .flip-last small { margin-left: 6px; font-size: 13.5px; }
+  .flip-last i { width: 13px; height: 13px; border: 2px solid var(--line); border-radius: 50%; }
+  .flip-last i:global(.h) { border-color: var(--violet); background: var(--violet); }
+  .flip-last i:global(.t) { border-color: var(--violet); background: #fff; }
+  .flip p.flip-say { min-height: 3.1em; margin: 12px 0 0; font-size: 16px; line-height: 1.55; color: var(--ink); }
+  .flip p.flip-none { margin: 16px 0 0; font-size: 16px; }
+  .flip-end { margin-top: 6px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .flip-end[hidden] { display: none; }
+  .flip .flip-end p { margin: 0 0 20px; font-size: 16px; line-height: 1.55; }
+  .flip .flip-end p.flip-h { margin: 0 0 8px; font-size: 14.5px; }
+  .flip-same { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 0 0 22px; }
+  .flip-same dt { font-size: 14px; line-height: 1.3; color: var(--muted); }
+  .flip-same dd { margin: 2px 0 0; font: 600 16px/1.3 Manrope, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -.02em; color: var(--ink); }
+  .flip-same .own dt, .flip-same .own dd { color: var(--violet); }
+  .flip-61 { display: flex; gap: 2px; margin-bottom: 10px; }
+  .flip-61 span { min-width: 0; border-top: 12px solid #d9d4e2; padding-top: 6px; }
+  .flip-61 span:global(.on) { border-color: var(--violet); }
+  .flip-61 b { display: block; font: 600 14.5px/1.2 Manrope, sans-serif; color: var(--ink); }
+  .flip-61 small { display: block; font-size: 13px; line-height: 1.3; color: var(--muted); }
+  .flip-61 [data-ended='1'] small { display: none; }
+  .flip-again { align-items: center; margin-top: 18px; padding: 18px 0 8px; border-top: 1px solid var(--line); }
+  .flip-again label { margin-left: auto; font-size: 15px; color: var(--muted); }
+  .flip-again input { margin-left: 6px; }
+  @media (max-width: 600px) {
+    .flip-now { grid-template-columns: 1fr 1fr; gap: 12px 20px; }
+    .flip-plot { height: 250px; }
+    .flip-tick i, .flip-area { left: 54px; }
+    .flip-tick em { font-size: 12.5px; }
+    .flip-form { grid-template-columns: 1fr; }
+    .flip-size { flex: 1 1 100%; }
+    .flip-size .flip-seg { flex: 1; }
+    .flip-quick { flex: 1 1 100%; gap: 6px; }
+    .flip-quick button { flex: 1 1 auto; padding: 0 8px; white-space: nowrap; }
+    .flip-go button { flex: 1 1 40%; }
+    .flip-go .flip-main { flex: 1 1 100%; }
+    .flip-last { gap: 4px; }
+    .flip-same dd { font-size: 14px; letter-spacing: -.035em; }
+    .flip-61 small { font-size: 12px; hyphens: auto; }
+    .flip-again button { flex: 1 1 40%; padding: 0 6px; white-space: nowrap; }
+    .flip-again label { flex: 1 1 100%; order: 2; margin: 8px 0 0; }
+    .flip-again [data-f='seeded'] { order: 3; }
+  }
+</style>

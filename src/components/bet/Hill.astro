@@ -1,0 +1,62 @@
+---
+/** What the middle player has after 100 tosses, by the share bet each time, for coins that fall on heads 60, 55 and 52 times in 100. Numbers from python/bet.py. */
+import d from '../../generated/bet.json';
+const LOW = Math.log(4), HIGH = Math.log(260), WIDE = 45;
+const y = (v: number) => 100 - (100 * (Math.log(v) - LOW)) / (HIGH - LOW), x = (s: number) => (100 * s) / WIDE;
+const curve = d.curve as Record<string, number[]>;
+const lines = [{ key: '0.6', top: 20, tone: 'a' }, { key: '0.55', top: 10, tone: 'b' }, { key: '0.52', top: 4, tone: 'c' }].map((l) => {
+  const values = curve[l.key], points: string[] = [];
+  values.forEach((v, s) => { if (v >= 4) points.push(`${x(s).toFixed(2)},${y(v).toFixed(2)}`); else if (values[s - 1] >= 4) { const t = (Math.log(values[s - 1]) - LOW) / (Math.log(values[s - 1]) - Math.log(v)); points.push(`${x(s - 1 + t).toFixed(2)},100`); } });
+  return { ...l, points: points.join(' '), best: values[l.top], fifth: values[20] };
+});
+const TICKS = [5, 10, 25, 50, 100, 200];
+---
+<figure>
+  <div class="frame">
+    <p class="fig-title">A fifth is right for 60, earns nothing at 55 and loses most of it at 52</p>
+    <p class="fig-sub">What the middle player has after 100 tosses, having started with $25, by the share bet each time. The dots mark the best bet for each coin, and what a bet of 20% makes of it.</p>
+    <div class="hill" role="img" aria-label={lines.map((l) => `Coin of ${Math.round(100 * Number(l.key))} in 100: best bet ${l.top} percent, $${Math.round(l.best)}; a bet of 20 percent gives $${Math.round(l.fifth)}`).join('. ')}>
+      {TICKS.map((v) => <span class:list={['hill-tick', v === 25 && 'begun']} style={`top:${y(v)}%`}><em>${v}</em></span>)}
+      <div class="hill-area">
+        <u style={`left:${x(20)}%`}></u>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{lines.map((l) => <polyline class={l.tone} points={l.points} />)}</svg>
+        {lines.map((l) => <><i class={l.tone} style={`left:${x(l.top)}%;top:${y(l.best)}%`}></i>{l.top !== 20 && <i class={l.tone} style={`left:${x(20)}%;top:${y(l.fifth)}%`}></i>}</>)}
+        <b class="a" style={`left:${x(20)}%;top:${y(lines[0].best)}%`}>60 in 100: ${Math.round(lines[0].best)}</b>
+        <b class="b at" style={`left:${x(20)}%;top:${y(lines[1].fifth)}%`}>55 in 100: ${Math.round(lines[1].fifth)}</b>
+        <b class="c at" style={`left:${x(20)}%;top:${y(lines[2].fifth)}%`}>52 in 100: ${Math.round(lines[2].fifth)}</b>
+        <b class="b" style={`left:${x(10)}%;top:${y(lines[1].best)}%`}>${Math.round(lines[1].best)}</b>
+      </div>
+    </div>
+    <div class="hill-axis" aria-hidden="true">{[0, 10, 20, 30, 40].map((s) => <span style={`left:${x(s)}%`}>{s}%</span>)}</div>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<style>
+  .hill { position: relative; height: 330px; border-bottom: 1px solid #c9c4d2; }
+  .hill-tick { position: absolute; left: 0; right: 0; }
+  .hill-tick::after { content: ''; position: absolute; left: 44px; right: 0; top: 0; border-top: 1px solid var(--line); }
+  .hill-tick.begun::after { border-color: #a29bb0; }
+  .hill-tick em { position: absolute; left: 0; top: -.6em; font: 500 13px/1.2 Manrope, sans-serif; color: var(--muted); }
+  .hill-area { position: absolute; left: 44px; right: 0; top: 0; bottom: 0; }
+  .hill svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hill polyline { fill: none; stroke-width: 2.75px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .hill polyline.a { stroke: var(--violet); }
+  .hill polyline.b { stroke: #a583dd; }
+  .hill polyline.c { stroke: #8d8799; }
+  .hill-area u { position: absolute; top: 0; bottom: 0; border-left: 1.5px dashed #b3adbf; }
+  .hill-area i { position: absolute; width: 11px; height: 11px; margin: -5.5px; border-radius: 50%; box-shadow: 0 0 0 2px #fff; }
+  .hill-area i.a { background: var(--violet); }
+  .hill-area i.b { background: #a583dd; }
+  .hill-area i.c { background: #8d8799; }
+  .hill-area b { position: absolute; transform: translate(-50%, calc(-100% - 10px)); font: 700 15px/1.2 Manrope, sans-serif; white-space: nowrap; color: var(--violet); }
+  .hill-area b.b { color: #7a4fc0; }
+  .hill-area b.c { color: #5f5a6b; }
+  .hill-area b.at { transform: translate(12px, calc(-100% - 3px)); }
+  .hill-area b.c.at { transform: translate(calc(-100% - 12px), -40%); }
+  .hill-axis { position: relative; height: 24px; margin: 7px 0 0 44px; font: 500 13px/1.3 Manrope, sans-serif; color: var(--muted); }
+  .hill-axis span { position: absolute; transform: translateX(-50%); }
+  @media (max-width: 600px) {
+    .hill { height: 290px; }
+    .hill-area b { font-size: 14px; }
+  }
+</style>

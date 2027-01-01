@@ -1,0 +1,21 @@
+---
+/** Formulas for a spreadsheet: which sheet, which cells, what goes in. No ligatures, so that >= stays two signs. */
+interface Props { rows: [sheet: string, cells: string, formula: string][] }
+const { rows } = Astro.props;
+---
+<dl class="cellist">{rows.map(([sheet, cells, formula], i) => <div class:list={[rows[i - 1]?.[0] !== sheet && 'next']}><dt><b class={rows[i - 1]?.[0] === sheet ? 'again' : undefined}>{sheet}</b><span>{cells}</span></dt><dd><code set:html={formula.replace(/</g, '&lt;').replace(/([,*:])/g, '$1<wbr>')} /></dd></div>)}</dl>
+<style>
+  .cellist { margin: 1.5em 0; border-bottom: 1px solid var(--line); font-size: 16px; line-height: 1.45; }
+  .cellist > div { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 4px 16px; padding: 8px 0; }
+  .cellist > .next { border-top: 1px solid var(--line); }
+  .cellist dt { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 12px; }
+  .cellist b { color: var(--ink); }
+  .cellist .again { opacity: 0; }
+  .cellist dd { margin: 0; }
+  .cellist code { padding: 0; background: none; font-size: 14.5px; font-variant-ligatures: none; color: var(--ink); overflow-wrap: anywhere; }
+  @media (max-width: 760px) {
+    .cellist > div { grid-template-columns: minmax(0, 1fr); padding: 10px 0; }
+    .cellist .again { opacity: 1; font-weight: 500; color: var(--muted); }
+    .cellist code { font-size: 14px; }
+  }
+</style>

@@ -1,0 +1,52 @@
+---
+/** Two trading days of one share, five minutes at a time, as the span from low to high, with levels and marks. Labels are text over the drawing, so that they stay readable on a phone. */
+interface Props {
+  title: string; sub: string; alt: string; line: number[][]; days: [name: string, candles: number][];
+  /** A level from one candle to another, with its label at the `end` and above or below the line. */
+  levels: { at: number; from: number; to: number; text: string; end?: 'left' | 'right'; under?: boolean; strong?: boolean }[];
+  marks: { k: number; at: number; text: string; end?: 'left' | 'right'; under?: boolean; stop?: boolean }[]; step: number;
+}
+const { title, sub, alt, line, days, levels, marks, step } = Astro.props;
+const GAP = 7, all = days[0][1] + GAP + days[1][1], X = (k: number) => (100 * (k + .5 + (k >= days[0][1] ? GAP : 0))) / all;
+const low = Math.min(...line.map((r) => r[2])), high = Math.max(...line.map((r) => r[1])), room = (high - low) * .09, a = low - room, b = high + room, Y = (v: number) => (100 * (b - v)) / (b - a);
+const ticks: number[] = []; for (let v = Math.ceil(a / step) * step; v <= b; v += step) ticks.push(v);
+const place = (end = 'left', x: number) => (end === 'left' ? `left:${x.toFixed(2)}%` : `right:${(100 - x).toFixed(2)}%`);
+---
+<figure>
+  <div class="frame">
+    <p class="fig-title">{title}</p><p class="fig-sub">{sub}</p>
+    <div class="twoday" role="img" aria-label={alt}>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        {ticks.map((v) => <path class="rule" d={`M0 ${Y(v).toFixed(2)}H100`} />)}
+        {line.map((r, k) => <path class="span" d={`M${X(k).toFixed(2)} ${Y(r[1]).toFixed(2)}V${(Y(r[2]) + .25).toFixed(2)}`} />)}
+        {levels.map((l) => <path class:list={['level', l.strong && 'strong']} d={`M${(X(l.from) - .3).toFixed(2)} ${Y(l.at).toFixed(2)}H${(X(l.to) + .3).toFixed(2)}`} />)}
+      </svg>
+      {ticks.map((v) => <i class="tick" style={`top:${Y(v).toFixed(2)}%`}>${v}</i>)}
+      {levels.map((l) => <b class:list={['tag', l.under && 'under', l.strong && 'strong']} style={`${place(l.end, l.end === 'right' ? X(l.to) : X(l.from))};top:${Y(l.at).toFixed(2)}%`}>{l.text}</b>)}
+      {marks.map((m) => <><u class:list={[m.stop && 'stop']} style={`left:${X(m.k).toFixed(2)}%;top:${Y(m.at).toFixed(2)}%`}></u><b class:list={['tag', 'mark', m.under && 'under', m.stop && 'stop']} style={`${place(m.end, X(m.k))};top:${Y(m.at).toFixed(2)}%`}>{m.text}</b></>)}
+    </div>
+    <div class="twodays" aria-hidden="true">{days.map(([name, n]) => <span style={`width:${(100 * n) / all}%`}>{name}</span>)}</div>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<style>
+  .twoday { position: relative; height: 320px; margin: 14px 46px 0 0; font: 600 13.5px/1.25 Manrope, sans-serif; }
+  .twoday svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; margin: 0; }
+  .twoday path { fill: none; vector-effect: non-scaling-stroke; }
+  .twoday .rule { stroke: #eeebf2; }
+  .twoday .span { stroke: #9d96a9; stroke-width: 2.6; }
+  .twoday .level { stroke: var(--ink); stroke-width: 1.2; }
+  .twoday .level.strong { stroke: var(--violet); stroke-width: 2; }
+  .tick { position: absolute; left: calc(100% + 8px); transform: translateY(-50%); font-style: normal; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .tag { position: absolute; margin-top: -5px; transform: translateY(-100%); white-space: nowrap; font-weight: 600; color: var(--ink); text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff; }
+  .tag.under { margin-top: 5px; transform: none; }
+  .tag.strong { color: var(--violet); }
+  .tag.mark { margin-top: -10px; }
+  .tag.mark.under { margin-top: 10px; }
+  .tag.stop { color: var(--stop); }
+  .twoday u { position: absolute; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border: 2px solid #fff; border-radius: 50%; background: var(--ink); }
+  .twoday u.stop { background: var(--stop); }
+  .twodays { display: flex; justify-content: space-between; margin: 6px 46px 0 0; font: 500 13.5px/1.3 Manrope, sans-serif; color: var(--muted); }
+  .twodays span { border-top: 1px solid #c9c4d2; padding-top: 6px; }
+  @media (max-width: 600px) { .twoday { height: 280px; margin-right: 38px; font-size: 12.5px; } .twodays { margin-right: 38px; font-size: 12.5px; } .tick { left: calc(100% + 5px); } .twoday .span { stroke-width: 1.5; } }
+</style>

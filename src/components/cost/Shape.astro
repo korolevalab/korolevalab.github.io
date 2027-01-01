@@ -1,0 +1,41 @@
+---
+/** The spread of every minute of the day against the half hour after noon, on one exchange. The height is a logarithm. */
+import d from '../../generated/cost.json';
+const top = Math.log10(30), low = Math.log10(.7), y = (v: number) => (100 * (top - Math.log10(v))) / (top - low);
+/** The first five minutes one by one, then the middle of five, so that the line can be read. */
+const calm = (x: (number | null)[]) => x.map((v, i) => { if (i < 5 || i > 387) return v; const s = x.slice(Math.max(5, i - 3), Math.min(388, i + 4)).filter((n): n is number => n !== null).sort((a, b) => a - b); return s.length ? s[Math.floor(s.length / 2)] : null; });
+const path = (x: (number | null)[]) => calm(x).map((v, i) => (v === null ? '' : `${i},${y(v).toFixed(1)}`)).filter(Boolean).join(' ');
+const many = d.shape.at, marks: [number, string, string][] = [[1, `${many['571'].toFixed(0)} times`, 'one minute in'], [30, `${many['600'].toFixed(1)}`, '10:00'], [389, `${many['959'].toFixed(0)} times`, 'last minute']];
+const left = (m: number) => (100 * m) / 389;
+---
+<div class="arc" role="img" aria-label={`Spread against the half hour after noon. One minute after the opening ${marks[0][1]}, at 10:00 ${marks[1][1]} times, in the last minute ${marks[2][1]}.`}>
+  <div class="arc-plot">
+    {[1, 2, 5, 10, 20].map((v) => <span class="arc-rule" style={`top:${y(v)}%`}><em>{v === 1 ? 'Noon' : `${v} times`}</em></span>)}
+    <svg viewBox="0 0 389 100" preserveAspectRatio="none" aria-hidden="true"><polyline class="dim" points={path(d.shape.cheap)} /><polyline points={path(d.shape.minutes)} /></svg>
+    {marks.map(([m, , ], k) => <u style={`left:${left(m)}%;top:${y([many['571'], many['600'], many['959']][k])}%`}></u>)}
+    <b class="a" style={`top:${y(many['571'])}%`}>{marks[0][1]}<small>{marks[0][2]}</small></b>
+    <b class="c" style={`top:${y(many['959'])}%`}>{marks[2][1]}<small>{marks[2][2]}</small></b>
+    <b class="d" style={`top:${y(1)}%`}>AMC, stuck at one cent</b>
+  </div>
+  <div class="arc-axis" aria-hidden="true">{[[0, '9:30'], [150, 'Noon'], [270, '2 p.m.'], [389, '4 p.m.']].map(([m, t]) => <span style={`left:${left(m as number)}%`}>{t}</span>)}</div>
+</div>
+<style>
+  .arc { margin-top: 18px; font: 500 14px/1.3 Manrope, sans-serif; color: var(--muted); }
+  .arc-plot { position: relative; height: 300px; margin-left: 62px; }
+  .arc-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  polyline { fill: none; stroke: var(--violet); stroke-width: 2.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  polyline.dim { stroke: #a49eb0; stroke-width: 2; }
+  .arc-rule { position: absolute; left: 0; right: 0; border-top: 1px solid var(--line); }
+  .arc-rule em { position: absolute; right: 100%; top: -9px; margin-right: 8px; font-style: normal; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .arc u { position: absolute; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border: 2px solid #fff; border-radius: 50%; box-sizing: border-box; background: var(--violet-dark); }
+  .arc-plot b { position: absolute; font-size: 16px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+  .arc-plot b small { display: block; font-size: 14px; font-weight: 500; color: var(--text); }
+  .arc-plot b.a { left: 14px; margin-top: -12px; }
+  .arc-plot b.c { right: 14px; margin-top: -14px; text-align: right; }
+  .arc-plot b.d { left: 30%; margin-top: 14px; font-size: 14px; font-weight: 500; color: #6a6476; }
+  .arc-axis { position: relative; height: 26px; margin-left: 62px; }
+  .arc-axis span { position: absolute; top: 8px; transform: translateX(-50%); white-space: nowrap; }
+  .arc-axis span:first-child { transform: none; }
+  .arc-axis span:last-child { transform: translateX(-100%); }
+  @media (max-width: 560px) { .arc-plot { height: 260px; } .arc-plot b.d { left: 12%; } }
+</style>

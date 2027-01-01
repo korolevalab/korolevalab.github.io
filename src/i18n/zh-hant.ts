@@ -7,7 +7,7 @@ const zh: Words = {
     nav: [['/gotha/', 'Gotha'], ['/luft/', 'Luft'], ['/blog/', '部落格'], ['/about/', '關於我們']],
     own: {
       gotha: [['/gotha/demo/', '示範'], ['/gotha/industries/', '應用領域'], ['/gotha/sources/', '登記資料'], ['/gotha/docs/', '說明文件'], ['/gotha/courses/', '課程']],
-      luft: [['/luft/#try', '示範'], ['/luft/tested-setups/', '型態實測'], ['/luft/docs/', '說明文件']],
+      luft: [['/luft/#try', '示範'], ['/luft/tested-setups/', '型態實測'], ['/luft/docs/', '說明文件'], ['/luft/courses/', '課程']],
     },
     industries: [
       ['/gotha/industries/government/', '政府機關', '標案、補助、利益衝突'],
@@ -19,7 +19,7 @@ const zh: Words = {
     ],
     foot: [
       { label: '產品', title: '產品', links: [['/gotha/', 'Gotha'], ['/gotha/demo/', 'Gotha 示範'], ['/gotha/industries/', 'Gotha 應用領域'], ['/gotha/sources/', '各國登記資料'], ['/luft/', 'Luft'], ['/luft/tested-setups/', '32 種交易型態實測'], ['/luft/docs/', 'Luft 說明文件'], ['/gotha/docs/', 'Gotha 說明文件'], ['/releases/', '版本紀錄']] },
-      { label: '研究', title: '研究', links: [['/gotha/courses/', 'OSINT 課程'], ['/blog/', '部落格'], ['/calendar/', '2027 年經濟行事曆'], ['/research-standards/', '研究準則'], ['/feed.xml', 'RSS']] },
+      { label: '研究', title: '研究', links: [['/gotha/courses/', 'OSINT 課程'], ['/luft/courses/', '交易課程'], ['/blog/', '部落格'], ['/calendar/', '2027 年經濟行事曆'], ['/research-standards/', '研究準則'], ['/feed.xml', 'RSS']] },
       { label: '公司', title: '公司', links: [['/about/', '關於我們'], ['/contact/', '聯絡我們'], ['/jobs/', '職缺'], ['/press/', '媒體資料'], ['https://github.com/korolevalab', 'GitHub']] },
       { label: '信任與法律', title: '信任', links: [['/security/', '安全'], ['/responsible-use/', '負責任使用'], ['/privacy/', '隱私權'], ['/terms/', '使用條款'], ['/risk-disclosure/', '風險揭露'], ['/accessibility/', '無障礙']] },
     ],
@@ -63,7 +63,7 @@ const zh: Words = {
     map: '全部都在這裡',
     sites: [
       ['Gotha', '查一個人或一家公司：公司登記、法院、制裁名單與新聞媒體。', [['/gotha/', 'gotha.korolevalab.com'], ['/gotha/demo/', '示範'], ['/gotha/docs/', '說明文件'], ['/gotha/courses/', 'OSINT 課程']]],
-      ['Luft', '期貨的風控台：進場之前，先看雜訊能走多遠。', [['/luft/', 'luft.korolevalab.com'], ['/luft/#try', '示範'], ['/luft/docs/', '說明文件'], ['/luft/tested-setups/', '32 種交易型態實測']]],
+      ['Luft', '期貨的風控台：進場之前，先看雜訊能走多遠。', [['/luft/', 'luft.korolevalab.com'], ['/luft/#try', '示範'], ['/luft/docs/', '說明文件'], ['/luft/tested-setups/', '32 種交易型態實測'], ['/luft/courses/', '交易課程']]],
       ['Koroleva Lab', '盡職調查、交易風險，以及牽動市場的日子。', [['/blog/', '部落格'], ['/calendar/', '2027 年經濟行事曆'], ['/releases/', '版本紀錄'], ['/research-standards/', '研究準則']]],
     ],
     lab: '來自實驗室', blog: '部落格',
@@ -445,7 +445,7 @@ const zh: Words = {
   blog: {
     title: '盡職調查與交易風險部落格 · Koroleva Lab', h1: '實驗室筆記',
     lead: '我們在公開紀錄、市場風險與好得過頭的交易策略裡發現了什麼，附上來源與計算過程。',
-    topics: { 'Due diligence': '盡職調查', OSINT: 'OSINT', 'Trading risk': '交易風險', 'Testing strategies': '策略測試', Guides: '指南' },
+    topics: { 'Due diligence': '盡職調查', OSINT: 'OSINT', Trading: '交易', 'Trading risk': '交易風險', 'Testing strategies': '策略測試', Guides: '指南' },
     rss: '新文章也會出現在 <a class="more" href="/feed.xml">RSS</a>。',
     feed: 'Koroleva Lab 部落格', feedText: '談盡職調查、市場風險與交易策略測試的文章。',
     updated: '更新於 {date}', minutes: '閱讀時間 {n} 分鐘', onPage: '本頁內容', more: '更多文章', sources: '資料來源',

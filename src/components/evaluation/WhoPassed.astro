@@ -1,0 +1,27 @@
+---
+/** 1,000 buyers, 100 of them with an advantage, and what one pass says about them: one square for each who passes. */
+import d from '../../generated/evaluation.json';
+const rows = (['4', '1'] as const).map((m) => { const good = Math.round(d.draw.small.close[m].passed / 10), coin = Math.round((d.draw.coin.close[m].passed * 9) / 10); return { m, good, all: good + coin }; });
+---
+<figure>
+  <div class="frame">
+    <p class="fig-title">A pass with one contract says more than a pass with four</p>
+    <p class="fig-sub">Of 1,000 people who try once, 100 have the advantage and 900 flip a coin. One square is one who passes.</p>
+    {rows.map((r) => <div class="whop" role="img" aria-label={`With ${r.m} contracts ${r.all} pass, and ${r.good} of them have the advantage.`}>
+      <b>{r.m === '1' ? 'One contract' : 'Four contracts'}</b>
+      <div>{Array.from({ length: r.all }, (_, i) => <i class:list={[i < r.good && 'has']}></i>)}</div>
+      <p><em>{r.good}</em> of {r.all} have the advantage</p>
+    </div>)}
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<style>
+  .whop { margin-top: 20px; font: 500 15px/1.3 Manrope, sans-serif; }
+  .whop > b { font-weight: 700; color: var(--ink); }
+  .whop > div { display: grid; grid-template-columns: repeat(50, 1fr); gap: 2px; margin-top: 8px; }
+  .whop i { display: block; aspect-ratio: 1; border-radius: 1px; background: #d5d0dd; }
+  .whop i.has { background: var(--violet); }
+  .whop p { margin: 8px 0 0; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .whop em { font-style: normal; font-weight: 700; color: var(--violet); }
+  @media (max-width: 600px) { .whop > div { grid-template-columns: repeat(25, 1fr); } }
+</style>

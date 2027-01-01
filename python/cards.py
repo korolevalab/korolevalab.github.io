@@ -29,6 +29,7 @@ CARDS = {
     "calendar": ("Economic calendar 2027 with Fed and CPI dates", "Dates for 2027"),
     "jobs": ("There is a seat at the board", "Jobs"),
     "osint": ("Find the place, the hour and the aircraft", "Course in OSINT"),
+    "trading": ("Know the trade before you make it", "Course in trading"),
     "help-luft": ("Every screen, every number", "Luft Docs"),
     "help-gotha": ("From a name to a report", "Gotha Docs"),
     "industries": ("Six desks, one question", "Gotha, OSINT by industry"),

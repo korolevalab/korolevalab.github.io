@@ -1,0 +1,42 @@
+---
+/** The published prices of the SpaceX share in its first weeks against the price of the offer. Only single prices from the press, no line between them. */
+const from = Date.UTC(2026, 5, 10), to = Date.UTC(2026, 6, 18), low = 124, high = 183;
+const x = (m: number, d: number) => (100 * (Date.UTC(2026, m - 1, d) - from)) / (to - from), y = (v: number) => (100 * (high - v)) / (high - low);
+const points = [
+  { m: 6, d: 12, v: 176.52, text: 'high $176.52' }, { m: 6, d: 12, v: 160.95, text: 'close $160.95' }, { m: 6, d: 12, v: 150, text: 'first trade $150.00', main: true },
+  { m: 7, d: 15, v: 135.27, text: 'close $135.27', left: true, up: true }, { m: 7, d: 15, v: 132.28, text: 'low $132.28', left: true, down: true, main: true },
+];
+---
+<figure>
+  <div class="frame">
+    <p class="fig-title">A limit at $135 waited until 15 July</p>
+    <p class="fig-sub">Published prices of the SpaceX share on two days of 2026, in dollars</p>
+    <div class="of-box" role="img" aria-label="On 12 June 2026 the first trade was at 150 dollars, the high 176.52 and the close 160.95. On 15 July the low was 132.28 and the close 135.27. The price of the offer was 135 dollars.">
+      {[140, 160, 180].map((v) => <s style={`top:${y(v)}%`}><em>{v}</em></s>)}
+      <u style={`top:${y(135)}%`}><em>Offered at $135</em></u>
+      {points.map((p) => <i class:list={[p.main && 'main', p.left && 'left', p.up && 'up', p.down && 'down']} style={`left:${x(p.m, p.d)}%;top:${y(p.v)}%`}><em>{p.text}</em></i>)}
+    </div>
+    <div class="of-days" aria-hidden="true"><span style={`left:${x(6, 12)}%`}>12 June</span><span style={`left:${x(7, 15)}%`}>15 July</span></div>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<style>
+  .of-box { position: relative; height: 260px; margin-right: 34px; border-bottom: 1px solid #c9c4d2; font: 600 14px/1 Manrope, sans-serif; font-variant-numeric: tabular-nums; }
+  .of-box em { font-style: normal; white-space: nowrap; }
+  .of-box s { position: absolute; left: 0; right: 0; border-top: 1px solid #eeebf3; text-decoration: none; }
+  .of-box s em { position: absolute; left: calc(100% + 8px); top: -7px; font-weight: 500; font-size: 13px; color: var(--muted); }
+  .of-box u { position: absolute; left: 0; right: 0; border-top: 2px dashed var(--violet); text-decoration: none; }
+  .of-box u em { position: absolute; left: 0; top: 9px; color: var(--violet); }
+  .of-box i { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #a8a2b4; }
+  .of-box i em { position: absolute; left: 18px; top: -2px; color: var(--text); }
+  .of-box i.left em { left: auto; right: 18px; }
+  .of-box i.up em { top: -13px; }
+  .of-box i.down em { top: 9px; }
+  .of-box .main { width: 14px; height: 14px; margin: -7px 0 0 -7px; background: var(--ink); }
+  .of-box .main em { top: 0; color: var(--ink); }
+  .of-box .main.down em { top: 10px; }
+  .of-days { position: relative; height: 22px; margin: 8px 34px 0 0; font: 500 13.5px/1.3 Manrope, sans-serif; color: var(--muted); }
+  .of-days span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+  .of-days span:first-child { transform: translateX(-22%); }
+  @media (max-width: 600px) { .of-box { font-size: 13px; } }
+</style>

@@ -1,0 +1,122 @@
+---
+/** The calculator of the post on the cost of a trade: a round trip, what the price has to do to pay for it, and a year of the same. Its first state comes from the server. The numbers are checked against python/cost.py. */
+import d from '../../generated/cost.json';
+import { ld } from '../../lib/site';
+import { money, names, percent, plain, step, sum, type Part, type Trade } from './toll';
+const day = d.fills.NVDA[0], cheap = d.fills.AMC[0];
+/** The two small fees on a sale of American shares, as half of their share of the position, because the form asks for a fee per side. */
+const sale = (price: number) => Number(((100 * (20.6 / 1e6 + .000195 / price)) / 2).toPrecision(2));
+const base = { size: 1000, tick: .01, slip: 0, flat: 0, change: 0, nights: 0, night: .0157, trades: 200 };
+const sets: [name: string, from: string, points: boolean, trade: Trade][] = [
+  ['Nvidia by day', 'Average quoted spread when Robinhood customers sent market orders of $1,000 to $5,000, November 2026.', false, { ...base, price: day.mid, spread: day.quoted, fee: sale(day.mid) }],
+  ['Nvidia at night', 'About 8 cents at a price of $137, reported for the first night, 6 December 2026.', false, { ...base, price: 137, spread: .08, fee: sale(137) }],
+  ['AMC, a $3 share', 'The same report as for Nvidia. One cent is the smallest step there is, and here it is the spread.', false, { ...base, price: cheap.mid, spread: cheap.quoted, fee: sale(cheap.mid) }],
+  ['Ether in a pool', 'The fee is written into the pool on the Ethereum ledger. The cents are the network, at noon on five days of December 2026.', false, { ...base, price: d.ether.first, spread: 0, fee: .05, flat: Number((d.pool.noon.gas / 2).toFixed(3)) }],
+  ['Ether on Binance', 'The fee of a regular user on the price list of Binance, read on 1 January 2027, and the usual gap between a purchase and a sale there on five days of December 2026.', false, { ...base, price: d.ether.first, spread: d.binance.spread, fee: d.binance.fee }],
+  ['Ether, top fee', 'The highest fee on the price list of Kraken, for an order that is filled at once, read on 1 January 2027. The spread comes on top.', false, { ...base, price: d.ether.first, spread: 0, fee: .8 }],
+  ['Micro S&P future', 'One contract is $5 times the index, at 7,331.44 on 30 December 2026. The spread is one tick, which is the least there can be. $0.85 a side is one published price: $0.50 for the broker and $0.35 for the exchange.', true, { ...base, size: 36657, price: 7331.44, tick: .25, spread: .25, fee: 0, flat: .85, night: 0 }],
+  ['A weekly option', 'Average quoted spread of the weekly options that small investors pick, in a study of 2023. The price of $1 is ours.', false, { ...base, size: 500, price: 1, spread: .126, fee: 0, night: 0 }],
+];
+const now = sets[0][3], s = sum(now), order: Part[] = ['spread', 'slip', 'fee', 'change', 'nights'];
+const fields: [key: keyof Trade, label: string][] = [['size', 'Size of the order, $'], ['price', 'Price'], ['spread', 'Spread, bid to ask'], ['slip', 'Slippage, each side'], ['fee', 'Fee, each side, %'], ['change', 'Currency, each side, %'], ['nights', 'Nights held'], ['trades', 'Round trips a year']];
+const rare: [key: keyof Trade, label: string][] = [['tick', 'Smallest step of the price'], ['flat', 'Fixed fee, each side, $'], ['night', 'Cost of a night, %']];
+---
+<figure class="toll" data-toll>
+  <div class="toll-in">
+    <p class="toll-title">What has to happen before you are back at zero</p>
+    <div class="toll-sets" role="group" aria-label="Market">
+      {sets.map(([name, , , t], k) => <button type="button" data-preset={k} aria-pressed={k === 0 ? 'true' : 'false'}><b>{name}</b><span>{percent(sum(t).share)}</span></button>)}
+      <button type="button" data-preset="own" aria-pressed="false"><b>My own numbers</b><span data-own>{percent(s.share)}</span></button>
+    </div>
+    <p class="toll-from" data-from>{sets[0][1]}</p>
+    <div class="toll-out" role="status" aria-live="polite">
+      <p class="toll-big"><b data-cost>{money(s.cost)}</b> <span data-what>to buy and sell {money(now.size)} at once</span></p>
+      <p class="toll-must" data-must>The price has to move {percent(s.share)}, or {step(s.move, false)}, in your direction. That is {s.ticks} {s.ticks === 1 ? 'tick' : 'ticks'}.</p>
+      <p class="toll-year" data-year>{now.trades} of these in a year cost {money(s.year)}, which is {percent((100 * s.year) / now.size)} of one position.</p>
+    </div>
+    <div class="toll-stack" aria-hidden="true">{order.map((p) => <i data-slice={p} class={p} style={`flex-grow:${s.parts[p] / s.cost}`}></i>)}</div>
+    <ul class="toll-parts">{order.map((p) => <li data-part={p} class:list={[!s.parts[p] && 'none']}><i class={p} aria-hidden="true"></i>{names[p]} <b>{money(s.parts[p])}</b></li>)}</ul>
+    <div class="toll-form">{fields.map(([key, label]) => <label>{label}<input inputmode="decimal" autocomplete="off" value={plain(now[key])} data-in={key} /></label>)}</div>
+    <details class="toll-more"><summary>Three more numbers</summary><div class="toll-form">{rare.map(([key, label]) => <label>{label}<input inputmode="decimal" autocomplete="off" value={plain(now[key])} data-in={key} /></label>)}</div><p class="toll-from">0.0157% a night is 5.64% a year, one broker's rate for money lent to buy shares.</p></details>
+    <noscript><p class="toll-from">The form needs JavaScript. The percentages on the buttons are the round trips in these markets.</p></noscript>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<script is:inline type="application/json" data-toll-sets set:html={ld(sets)} />
+
+<script>
+  import { money, percent, plain, step, sum, type Part, type Trade } from './toll';
+  const box = document.querySelector<HTMLElement>('[data-toll]')!, sets = JSON.parse(document.querySelector('[data-toll-sets]')!.textContent!) as [string, string, boolean, Trade][];
+  const at = <T extends HTMLElement>(name: string) => box.querySelector<T>(`[data-${name}]`)!, inputs = [...box.querySelectorAll<HTMLInputElement>('[data-in]')], buttons = [...box.querySelectorAll<HTMLButtonElement>('[data-preset]')];
+  let now: Trade = { ...sets[0][3] }, points = false, chosen = '0';
+  const say = (e: Element, text: string) => { if (e.textContent !== text) e.textContent = text; };
+  function show() {
+    const s = sum(now);
+    for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.preset === chosen));
+    say(at('from'), chosen === 'own' ? 'Your numbers. They stay in this page and go nowhere.' : sets[Number(chosen)][1]);
+    say(at('own'), percent(s.share));
+    say(at('cost'), money(s.cost));
+    say(at('what'), now.nights ? `to buy ${money(now.size)}, hold for ${now.nights} ${now.nights === 1 ? 'night' : 'nights'} and sell` : `to buy and sell ${money(now.size)} at once`);
+    say(at('must'), s.cost ? `The price has to move ${percent(s.share)}, or ${step(s.move, points)}, in your direction. That is ${s.ticks.toLocaleString('en-GB')} ${s.ticks === 1 ? 'tick' : 'ticks'}.` : 'With no costs at all, any move in your direction is a gain.');
+    say(at('year'), `${now.trades.toLocaleString('en-GB')} of these in a year cost ${money(s.year)}, which is ${percent((100 * s.year) / now.size)} of one position.`);
+    for (const [p, v] of Object.entries(s.parts) as [Part, number][]) { at(`slice="${p}"`).style.flexGrow = String(s.cost ? v / s.cost : 0); const li = at(`part="${p}"`); li.classList.toggle('none', !v); say(li.querySelector('b')!, money(v)); }
+    for (const i of inputs) if (document.activeElement !== i) { i.value = plain(now[i.dataset.in as keyof Trade]); i.removeAttribute('aria-invalid'); }
+  }
+  for (const b of buttons) b.addEventListener('click', () => { chosen = b.dataset.preset!; if (chosen !== 'own') { now = { ...sets[Number(chosen)][3] }; points = sets[Number(chosen)][2]; } show(); });
+  for (const i of inputs) {
+    i.addEventListener('input', () => {
+      const key = i.dataset.in as keyof Trade, text = i.value.trim().replace(/[$%\s]/g, ''), x = Number(/^\d+,\d{1,2}$/.test(text) || /^0,\d+$/.test(text) ? text.replace(',', '.') : text.replace(/,/g, ''));
+      const fine = text !== '' && Number.isFinite(x) && (['size', 'price', 'tick'].includes(key) ? x > 0 : x >= 0);
+      i.setAttribute('aria-invalid', String(!fine));
+      if (fine) { now[key] = x; chosen = 'own'; show(); }
+    });
+    i.addEventListener('blur', show);
+  }
+</script>
+
+<style>
+  .toll { margin: 2em 0; }
+  .toll-in { border: 1px solid var(--line); border-radius: 10px; padding: 24px 24px 18px; font: 500 15px/1.45 Manrope, sans-serif; color: var(--text); }
+  .toll p { margin: 0; }
+  .toll .toll-title { font: 600 19px/1.35 Manrope, sans-serif; letter-spacing: -.015em; color: var(--ink); }
+  .toll-sets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+  .toll-sets button { min-height: 62px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+  .toll-sets button:hover { border-color: var(--violet); }
+  .toll-sets button[aria-pressed='true'] { border-color: var(--violet); background: var(--pale); color: var(--violet); box-shadow: inset 0 0 0 1px var(--violet); }
+  .toll-sets button[aria-pressed='true'] :is(b, span) { color: inherit; }
+  .toll-sets b { display: block; font-weight: 700; line-height: 1.3; color: var(--ink); }
+  .toll-sets span { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .toll .toll-from { margin-top: 10px; min-height: 2.9em; font-size: 14px; color: var(--muted); }
+  .toll-out { margin-top: 12px; padding: 16px 18px; border-radius: 8px; background: var(--tint); }
+  .toll-big b { margin-right: 4px; font-size: 32px; line-height: 1.15; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .toll .toll-must { margin-top: 6px; font-size: 17px; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .toll .toll-year { margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .toll-stack { display: flex; height: 14px; margin-top: 16px; border-radius: 4px; overflow: hidden; background: var(--line); }
+  .toll-stack i { display: block; flex: 0 1 0; min-width: 0; transition: flex-grow .25s ease; }
+  .toll .toll-parts { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 14px; }
+  .toll .toll-parts li { margin: 0; padding: 0; }
+  .toll .toll-parts li::before { content: none; }
+  .toll-parts i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; }
+  .toll-parts b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .toll-parts .none { color: #77717f; }
+  .toll-parts .none b { color: inherit; font-weight: 500; }
+  i.spread { background: var(--violet); }
+  i.slip { background: var(--lilac); }
+  i.fee { background: #2c1456; }
+  i.change { background: #8a8496; }
+  i.nights { background: #c4bfcd; }
+  .toll-form { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; align-items: end; }
+  .toll-form label { font-size: 14px; line-height: 1.35; }
+  .toll-form input { display: block; box-sizing: border-box; width: 100%; height: 44px; margin-top: 6px; padding: 0 12px; border: 1px solid #b8b3c1; border-radius: 6px; background: #fff; color: var(--ink); font: 600 16px/1 Manrope, sans-serif; font-variant-numeric: tabular-nums; }
+  .toll-form input[aria-invalid='true'] { border-color: var(--stop); box-shadow: 0 0 0 1px var(--stop); }
+  .toll-more { margin-top: 12px; }
+  .toll-more summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; color: var(--violet); }
+  .toll-more .toll-form { margin-top: 4px; }
+  @media (max-width: 640px) {
+    .toll-in { padding: 18px 16px 12px; }
+    .toll-sets, .toll-form { grid-template-columns: repeat(2, 1fr); }
+    .toll-sets button:last-child { grid-column: 1 / -1; }
+    .toll-big b { display: block; }
+  }
+  @media (prefers-reduced-motion: reduce) { .toll-stack i { transition: none; } }
+</style>

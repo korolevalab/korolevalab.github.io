@@ -1,0 +1,15 @@
+---
+import Article from '../../../components/Article.astro';
+import { slug } from '../../../lib/blog';
+import { lessons } from '../../../lib/courses';
+import { PROGRAMS } from '../../../lib/help';
+
+export async function getStaticPaths() {
+  return (await Promise.all(PROGRAMS.map(async (program) => {
+    const list = await lessons(program);
+    return list.map((lesson) => ({ params: { program, slug: slug(lesson.id) }, props: { lesson, others: list.filter((x) => x.id !== lesson.id) } }));
+  }))).flat();
+}
+const { lesson, others } = Astro.props;
+---
+<Article lang="en" post={lesson} others={others} />

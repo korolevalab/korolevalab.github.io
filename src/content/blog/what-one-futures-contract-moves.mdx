@@ -1,0 +1,233 @@
+---
+title: "What you own when you buy a future"
+search: "What one futures contract is worth"
+summary: "A barrel of oil once cost less than nothing. An exercise in reading a futures contract: what one step is worth, what a day can do, and what happens at the end."
+topic: "Trading"
+date: "2027-01-01"
+sources:
+  - "Commodity Futures Trading Commission. <a href=\"https://www.cftc.gov/PressRoom/PressReleases/8432-21\">Press release 8432-21</a> and <a href=\"https://www.cftc.gov/media/6421/enfinteractivebrokersorder092821/download\">order against Interactive Brokers</a>, 28 September 2021. <a href=\"https://www.cftc.gov/media/5296/InterimStaffReportNYMEX_WTICrudeOil/download\">Interim staff report</a> on oil futures on 20 April 2020, 23 November 2020. <a href=\"https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CFTCGlossary/index.htm\">Glossary</a>"
+  - "Congressional Research Service. <a href=\"https://www.congress.gov/crs_external_products/IN/PDF/IN11354/IN11354.1.pdf\">Insight IN11354</a> on the price of oil and the tanks at Cushing, 22 April 2020"
+  - "Sizes, steps and endings, from the exchange's own filings: <a href=\"https://www.cftc.gov/sites/default/files/filings/ptc/19/04/ptc041519cbotdcm001.pdf\">micro Nasdaq</a>, <a href=\"https://www.cftc.gov/filings/ptc/ptc1221239958.pdf\">gold</a> and <a href=\"https://www.cftc.gov/sites/default/files/stellent/groups/public/@rulesandproducts/documents/ifdocs/rul062013nymexandcomex003.pdf\">its delivery</a>, <a href=\"https://www.cftc.gov/sites/default/files/stellent/groups/public/@rulesandproducts/documents/ifdocs/rul092410xcomex001.pdf\">micro gold</a>, <a href=\"https://www.cftc.gov/filings/ptc/ptc09142625364.pdf\">micro crude oil</a>, yen (<a href=\"https://www.cftc.gov/sites/default/files/filings/ptc/19/08/ptc082019cmedcm001.pdf\">step</a> and <a href=\"https://www.cftc.gov/sites/default/files/stellent/groups/public/@rulesandproducts/documents/ifdocs/rul101509cme002.pdf\">delivery</a>). Crude oil and the mini contract: <a href=\"https://www.schwab.com/futures/crude-oil-futures\">Charles Schwab</a>. Sizes in use on 28 December 2026: the CFTC's <a href=\"https://www.cftc.gov/dea/futures/deacmxsf.htm\">weekly reports</a>"
+  - "Prices: daily candles of Yahoo Finance for <a href=\"https://finance.yahoo.com/quote/MNQ%3DF/history/\">the micro Nasdaq</a>, <a href=\"https://finance.yahoo.com/quote/GC%3DF/history/\">gold</a>, <a href=\"https://finance.yahoo.com/quote/CL%3DF/history/\">crude oil</a> and <a href=\"https://finance.yahoo.com/quote/6J%3DF/history/\">the yen</a>. All sums were computed for this post"
+  - "Deposits: one broker's list, <a href=\"https://ninjatrader.com/pricing/margins/\">as of 31 August 2026</a>"
+  - "Ministry of Finance, Japan. <a href=\"https://www.mof.go.jp/english/policy/international_policy/reference/feio/quarter/2026_3Qe.html\">Foreign exchange intervention, July to September 2026</a>"
+  - "Aerial photo of 6 May 2021: National Agriculture Imagery Program, US Department of Agriculture, through <a href=\"https://www.usgs.gov/programs/national-geospatial-program/national-map\">The National Map</a> of the US Geological Survey"
+---
+
+import Contract from '../../components/barrel/Contract.astro';
+import Monday from '../../components/barrel/Monday.astro';
+import OneDay from '../../components/barrel/OneDay.astro';
+import Twice from '../../components/barrel/Twice.astro';
+import Shot from '../../components/place/Shot.astro';
+import Figure from '../../components/Figure.astro';
+import Table from '../../components/Table.astro';
+import Eq from '../../components/Eq.astro';
+import d from '../../generated/barrel.json';
+
+{/* All numbers come from python/barrel.py. */}
+
+export const k = Object.fromEntries(d.contracts.map((x) => [x.key, x]));
+export const a = d.april;
+export const old = d.april.mini;
+export const j = d.july;
+export const usd = (v, digits = 0) => `${v < 0 ? '−\u2060' : ''}$${Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
+export const n = (v) => v.toLocaleString('en-US');
+export const pc = (v, digits = 2) => `${v < 0 ? '−\u2060' : ''}${Math.abs(v).toFixed(digits)}%`;
+export const px = (x, v = x.price) => (x.key === 'jpy' ? `$${v.toFixed(6)}` : x.key === 'mnq' ? n(v) : usd(v, 2));
+export const day = (s) => new Date(`${s}T12:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+export const share = (v) => pc((100 * v) / d.account, 1);
+
+On 20 April 2020, at eight minutes past two in the afternoon in New York, oil for delivery in May became cheaper than nothing. It had never happened since the contract was first listed in 1983.
+
+Some people whose contracts hung on this price couldn't see it. Their broker's system had no way to show anything below zero.
+
+<Shot name="order" from="barrel" first alt="A paragraph of a printed order. Marked are the words: negative prices were not displayed to customers and customers were unable to place orders with negative-priced limit orders to buy or sell.">"Negative prices were not displayed to customers": the CFTC's [order](https://www.cftc.gov/media/6421/enfinteractivebrokersorder092821/download) against Interactive Brokers, 28 September 2021, page 3.</Shot>
+
+Say you were one of them. On Friday you had bought one mini contract of oil at {usd(old.price, 2)}. It was for {old.size} barrels, so the whole of it was worth {usd(old.worth)}, and you had {usd(d.account)} in the account. You'd even thought about the worst case: with worthless oil you would still have {usd(old.at_zero)}.
+
+On Monday the contract was settled at {usd(old.end, 2)} a barrel. You had lost {usd(-old.end_usd)}, and you owed your broker {usd(-old.left)}.
+
+The regulator fined this broker $1.75 million. The broker also paid back more than $82.57 million to 272 customers who had been logged in that afternoon. They got the distance from zero to the end, which is {usd(old.below_zero)} for a contract like yours. The way down to zero was your own.
+
+So what had you bought? When you buy a future you don't own any oil. You've promised to take a fixed amount of it at a fixed time, for the price of today. Until then, the difference between your price and the market's is paid into your account every evening, or out of it.
+
+This exercise is about reading the promise before you make it.
+
+## Four things to read
+
+**The size.** One contract of crude oil is 1,000 barrels. You can't see that in the price, which is always for one barrel.
+
+**The step.** Prices move in steps of a fixed size. For crude oil it's one cent, and a cent on 1,000 barrels is $10.
+
+<Eq lines={['one step in dollars = size × step', 'whole contract = size × price']} />
+
+There's a check for both. Divide the price by the step, multiply by what a step is worth, and you should get the whole contract again.
+
+**The deposit.** Your broker will want some money before you start, and calls it margin. The [CFTC's glossary](https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CFTCGlossary/index.htm) says that it "is not partial payment on a purchase." It's there so that a bad day can be paid for, and you win and lose on the whole contract. Brokers change it when they like, so write the date beside it.
+
+**The end.** Every contract has a last day. Some are then settled in cash, which means that the last difference is paid and it's over. With others the buyer has to take the goods and pay for them, and in gold that can happen on any business day of the contract's last month. Most people sell before.
+
+One of our contracts is also upside down. The news tells you how many yen a dollar costs. The yen contract is for 12.5 million yen, and its price says how many dollars one yen costs. When the dollar gets stronger, this price falls.
+
+<Figure title="The yen contract is the news upside down" sub="Dollar and yen in 2026, last price of each week"><Twice slot="chart" />Yahoo Finance. The contract is the nearest one at each time.</Figure>
+
+## What you have
+
+You have an account of {usd(d.account)} and six contracts.
+
+<Table head={['Contract', 'Size', 'Step', 'At the end']} rows={[
+  ['Micro Nasdaq', '$2 times the index', '0.25 points', 'In cash, at the index on the morning of the third Friday'],
+  ['Gold', '100 ounces', '$0.10', 'Gold bars'],
+  ['Micro gold', '10 ounces', '$0.10', 'A paper for a tenth of a bar'],
+  ['Crude oil', '1,000 barrels', '$0.01', 'Oil, in Cushing, Oklahoma'],
+  ['Micro crude oil', '100 barrels', '$0.01', 'In cash, at the price of the large contract'],
+  ['Yen', '12,500,000 yen', '$0.0000005', 'Yen on a bank account, against dollars, on the third Wednesday'],
+]} />
+
+Their prices on 31 December, and what 2026 did to them:
+
+<Table head={['Contract', 'Price', 'Ordinary day', 'Worst fall', 'Worst rise']} num={[1, 2, 3, 4]} rows={d.contracts.map((x) => [x.name, px(x), pc(x.ordinary), pc(x.worst.percent), pc(x.best.percent)])} />
+
+The percentages are changes from one settlement to the next. That's the price the exchange fixes each day, and your account is reckoned with it. The ordinary day is the median: half of all days moved the price less, up or down. We left out the days on which the chart passes from one contract to the next, because nobody earned that change.
+
+The seventh contract is yours from Friday, 17 April 2020. It was for {old.size} barrels in steps of $0.025, and you bought at {usd(old.price, 2)}. It was settled in cash at the price of the large contract for May. In the year before, an ordinary day in oil had been {pc(old.ordinary)} and the worst fall {pc(old.worst.percent)}.
+
+Beside it stood the same contract for June. Its price on that Friday was {usd(a.june[0][1], 2)}.
+
+<Contract>Prices of 31 December 2026 and, for the mini contract, of 17 April 2020. Daily settlements from Yahoo Finance, without fees.</Contract>
+
+## Your assignment
+
+Write one page. Do the sums by hand and use the instrument to check them.
+
+1. For each of the six contracts, work out what one step is worth and what the whole contract is worth.
+2. How many times does it contain your account?
+3. You've bought one. What do an ordinary day and the worst day of 2026 do to the {usd(d.account)}, in dollars and in percent?
+4. At what price is the account gone?
+5. Write down how much of the account one day may take. Then decide which of the six you could hold, and for which it matters whether you bought or sold.
+6. Do the first four steps for the mini oil contract of 17 April 2020, and for the one for June beside it. Name the one line that would have warned you about Monday.
+7. Finish with a contract that interests you. Find its page at the exchange, and write down size, step, the deposit with its date, the last day, and the day on which you would be out.
+
+Stop after an hour and a half.
+
+<div class="hints">
+<details><summary>First hint, on the price at which the account is gone</summary><p>Divide the account by the size of the contract. The price may move that far against you.</p></details>
+<details><summary>Second hint, on step six</summary><p>Write the two contracts side by side, line under line, the words as well as the numbers. Look for a line in which they differ and that has no dollars in it.</p></details>
+</div>
+
+<div class="halt"><b>Stop here and write your page</b><p>Below are our sums, the line, and what we had expected and didn't find.</p></div>
+
+## Six contracts on one account
+
+<Table head={['Contract', 'One step', 'Whole contract', 'Times the account', 'Account gone at']} num={[1, 2, 3, 4]} rows={d.contracts.map((x) => [x.name, usd(x.step_worth, 2), usd(x.worth), x.times.toFixed(1), px(x, x.gone)])} />
+
+"Micro" tells you that there is a bigger one. It doesn't say that this one is small. When the exchange filed the micro Nasdaq in April 2019, the contract was worth {usd(d.traps.nasdaq_2019.worth)}. Now it's {usd(k.mnq.worth)}, because the index has grown and the two dollars haven't.
+
+<Figure title="One bad day can take more than there is" sub="What a buyer of one contract loses in a day, by the changes of 2026"><OneDay slot="chart" />Yahoo Finance, on the prices of 31 December 2026.</Figure>
+
+With one contract of gold, an ordinary day is {share(k.gc.ordinary_usd)} of the account. Three of those the wrong way and it's over.
+
+We had decided that one day may take a quarter of the account. That leaves two of the six: micro crude oil with {share(-k.mcl.worst_usd)}, and the yen with {share(-k.jpy.worst_usd)}. Micro gold would have taken {share(-k.mgc.worst_usd)}. If your limit was a half, it stays, and so does the micro Nasdaq with {share(-k.mnq.worst_usd)}.
+
+The yen surprised us. The whole contract is worth {usd(k.jpy.worth)}, more than twice the micro gold, and it's the quieter of the two. So the size alone doesn't tell you what a day can do.
+
+Your side matters too, and nowhere more than here. Whoever had bought yen lost at most {usd(-k.jpy.worst_usd)} in a day. Whoever had sold lost {usd(k.jpy.best_usd)}, more than two and a half times as much.
+
+The deposits tell you none of this. On one broker's list of 31 August 2026, {usd(d.account)} were enough for {k.mcl.allowed} contracts of micro crude oil. The worst day of the year would have cost them {usd(-k.mcl.allowed_usd)}.
+
+## The line
+
+On Friday, 17 April 2020, your mini contract looked fine.
+
+<Table head={['17 April 2020', 'May', 'June']} num={[1, 2]} rows={[
+  ['One step', usd(old.step_worth, 2), usd(old.step_worth, 2)],
+  ['Whole contract', usd(old.worth), usd(a.june_worth)],
+  ['Ordinary day', usd(old.ordinary_usd), usd(a.june_ordinary_usd)],
+  ['Worst day in a year', usd(old.worst_usd), usd(a.june_worst_usd)],
+  ['How it ends', 'Cash, on Monday', 'Cash, in May'],
+  ['What Monday did', usd(old.end_usd), usd(a.june_usd)],
+]} />
+
+Wherever the dollars differ, June looks like the more dangerous one. Then May lost twelve times as much.
+
+<Figure title="One barrel lost $55.90, the other $4.60" sub="Oil for May and for June, settlement of each day in April 2020, dollars a barrel"><Monday slot="chart" />Yahoo Finance and the CFTC's [staff report](https://www.cftc.gov/media/5296/InterimStaffReportNYMEX_WTICrudeOil/download). In between, on Monday, May was as low as {usd(a.low, 2)}.</Figure>
+
+The line is "How it ends." The worst day in a year couldn't warn you, because it's a percentage, and a price that falls by {pc(-old.worst.percent, 0)} is still a price.
+
+"In cash" had made it sound harmless, because nobody would bring you oil. But the cash was counted at the price of the large contract for May, and that one ended on Tuesday with real barrels in Cushing. Whoever still held that one on Monday had a day to sell it or find a tank.
+
+<Shot name="cushing" from="barrel" bar="1 km" share={d.photo.bar} alt="Aerial photo of a flat green landscape with several groups of large round white oil tanks, dozens in all, between roads and fields.">Some of the tanks at Cushing on 6 May 2021. Photo: National Agriculture Imagery Program, USDA, through the USGS.</Shot>
+
+There's room for about 76 million barrels there, and [reportedly](https://www.congress.gov/crs_external_products/IN/PDF/IN11354/IN11354.1.pdf) all of it was rented out. Somebody with oil on the way and no tank pays to be rid of it. By Tuesday evening May was back at {usd(a.may[a.may.length - 1][1], 2)}, and your contract had already ended.
+
+Two things were public on that Friday. The exchange had been telling its members since 3 April that it was preparing for prices below zero. And June cost {usd(a.gap, 2)} more than May, which is roughly what a month in a tank was worth by then.
+
+The broker drew the same conclusion. Afterwards it stopped customers from opening cash-settled contracts in their last five trading days.
+
+## What went wrong
+
+### We expected wild last days
+
+If the end is dangerous, the last two days of every oil contract should be rougher than the rest. We took all {d.last.contracts} contracts that ended since September 2000. An ordinary day at the end was {pc(d.last.late.median)}, and on all other days {pc(d.last.other.median)}.
+
+Moves of ten percent and more came on {d.last.late.big} of {d.last.late.days} last days and on {d.last.other.big} of {n(d.last.other.days)} others. That's about twice as often, but four of the {['', '', '', '', '', '', '', 'seven'][d.last.late.big]} were in March and April 2020. So the date on its own is a poor alarm. It tells you when to ask who has to take the goods, and whether they can.
+
+### Two prices that weren't ours
+
+Yahoo's gold chart shows {pc(d.traps.gold.chart)} for 30 January. On that day it passed from the contract for February to the one for April, which cost more. The February contract itself fell {pc(-d.traps.gold.true)}.
+
+Its yen chart ends the year at {usd(d.traps.yen.near, 6)}. That's the contract for January, which hardly anybody trades. The one for March, which everybody does, was at {usd(d.traps.yen.march, 6)}. That's {usd((d.traps.yen.march - d.traps.yen.near) * 12500000)} a contract, so write the month beside every price.
+
+## The page we would hand in
+
+> **Six contracts and {usd(d.account)}**
+>
+> One day may take a quarter of the account. By the worst day of 2026 we could hold one micro crude oil ({usd(k.mcl.worst_usd)}) or one yen contract ({usd(k.jpy.worst_usd)} if bought, {usd(-k.jpy.best_usd)} if sold). We couldn't hold micro gold ({usd(k.mgc.worst_usd)}), the micro Nasdaq ({usd(k.mnq.worst_usd)}), crude oil ({usd(k.cl.worst_usd)}) or gold ({usd(k.gc.worst_usd)}).
+>
+> **When we'd be out.** A week before the last day, and that includes the contracts that end in cash. In gold it's a week before the month of delivery begins. For the micro crude oil of February the last day is {day(d.ends.mcl)}, so we'd be out on 12 January.
+>
+> **April 2020.** The line is how it ends. The mini contract was paid in cash at the price of one that ended in barrels, one day before its last day.
+>
+> **What we don't know.** The worst day of next year. On 17 April 2020 the worst day of twelve months was {pc(old.worst.percent)}.
+>
+> **What we would do differently.** Write the month of the contract beside the first price we copy.
+
+## Mark your page
+
+This scale is ours, there is no official one. It has 100 points.
+
+<Table head={['Points', 'For what']} rows={[
+  ['20', 'Six steps and six whole contracts, and price ÷ step × value of the step gives the whole contract each time'],
+  ['15', 'Ordinary and worst day, in dollars and in percent of the account'],
+  ['10', 'Six prices at which the account is gone, and the one for micro crude oil is below zero'],
+  ['15', 'A limit for one day, written before the decision, and the yen is looked at from both sides'],
+  ['20', 'The line is "How it ends," with the reason why "in cash" was no protection'],
+  ['5', 'June stands beside May, line by line'],
+  ['15', 'A contract of your own from the page of the exchange, with a dated deposit and the day you would be out'],
+]} />
+
+## A second assignment, twenty minutes
+
+On 29 July 2026 somebody was sure that the dollar would fall against the yen. They opened the yen contract for August and sold one at {usd(j.before, 6)}.
+
+On the 30th Japan's finance ministry sold dollars and bought [7.98 trillion yen](https://www.mof.go.jp/english/policy/international_policy/reference/feio/quarter/2026_3Qe.html). The contract was settled at {usd(j.after, 6)}.
+
+1. How many yen did a dollar cost before and after?
+2. Were they right about the dollar?
+3. What did the day do to an account of {usd(d.account)}?
+4. If they had kept the contract to the end, what would they have had to do, and on which day?
+
+<div class="hints">
+<details>
+<summary>The answer, for when you have yours</summary>
+
+Divide 1 by the price. A dollar cost {j.yen_before.toFixed(2)} yen on the 29th and {j.yen_after.toFixed(2)} on the 30th. They were right, the dollar fell {pc(-j.dollar)} in a day.
+
+They had lost {usd(j.usd, 2)}, or {share(j.usd)} of the account. That's {j.steps} steps of {usd(k.jpy.step_worth, 2)}. The contract is for yen, so selling it is a bet that the yen falls. Somebody who expects the dollar to fall has to buy it.
+
+At the end a seller has to hand over what they sold. On {day(j.delivery)}, the third Wednesday, that would have been 12.5 million yen. For them they would have got {usd(j.sold_for)}, counting everything that was paid in and out on the way.
+
+To catch this before you press anything, say the order as a full sentence: "I promise to deliver 12.5 million yen in August."
+
+</details>
+</div>

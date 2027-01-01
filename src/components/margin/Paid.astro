@@ -1,0 +1,27 @@
+---
+/** What a buyer paid in funding, month by month, above a line, and what they got, below it. */
+interface Props { months: number[] }
+const { months } = Astro.props, names = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const up = Math.max(...months), down = -Math.min(...months, 0), all = up + down, zero = (100 * up) / all;
+---
+<div class="lqpay" role="img" aria-label={months.map((v, k) => `${names[k]} ${v < 0 ? 'minus ' : ''}${Math.abs(v).toFixed(2)} dollars`).join(', ')}>
+  <div class="lqpay-plot">
+    {months.map((v) => <div class="lqpay-month"><u class:list={[v < 0 && 'lqpay-got']} data-paid={v} style={v < 0 ? `top:${zero.toFixed(3)}%;height:${((100 * -v) / all).toFixed(3)}%` : `bottom:${(100 - zero).toFixed(3)}%;height:${((100 * v) / all).toFixed(3)}%`}></u><b class:list={[v < 0 && 'lqpay-under']} style={`top:${(v < 0 ? zero + (100 * -v) / all : zero - (100 * v) / all).toFixed(3)}%`}>{v < 0 ? '−' : ''}{Math.abs(v).toFixed(1)}</b></div>)}
+    <s style={`top:${zero.toFixed(3)}%`}></s>
+  </div>
+  <div class="lqpay-axis" aria-hidden="true">{names.map((n) => <span>{n[0]}<em>{n.slice(1)}</em></span>)}</div>
+</div>
+<style>
+  .lqpay { margin-top: 34px; font: 600 14px/1.25 Manrope, sans-serif; }
+  .lqpay-plot { position: relative; display: flex; height: 230px; }
+  .lqpay-month { position: relative; flex: 1; }
+  .lqpay-month u { position: absolute; left: 14%; right: 14%; background: var(--violet); }
+  .lqpay-month .lqpay-got { background: #b3acbf; }
+  .lqpay-month b { position: absolute; left: 0; right: 0; margin-top: -21px; text-align: center; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .lqpay-month .lqpay-under { margin-top: 4px; }
+  .lqpay-plot s { position: absolute; left: 0; right: 0; border-top: 1.5px solid #a8a2b3; margin-top: -.75px; }
+  .lqpay-axis { display: flex; margin-top: 30px; font-weight: 500; color: var(--muted); }
+  .lqpay-axis span { flex: 1; text-align: center; }
+  .lqpay-axis em { font-style: normal; }
+  @media (max-width: 600px) { .lqpay { font-size: 12.5px; } .lqpay-plot { height: 200px; } .lqpay-axis em { display: none; } .lqpay-month b { margin-top: -19px; } }
+</style>

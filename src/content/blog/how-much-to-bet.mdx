@@ -1,0 +1,241 @@
+---
+title: "How much to bet when you are right 60 times in 100"
+search: "How much to risk per trade"
+summary: "Sixty-one people got a coin that was on their side, and 17 went bust. Toss it yourself, find the best size of a bet, and carry it over to a trade with a stop."
+topic: "Trading"
+date: "2027-01-01"
+sources:
+  - "The experiment: Victor Haghani and Richard Dewey, <a href=\"https://arxiv.org/abs/1701.01427\">Rational Decision-Making Under Uncertainty: Observed Betting Patterns on a Biased Coin</a>, 2016, <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0</a>. The counts of people are read off its exhibit 1 and agree with its text."
+  - "The formula: J. L. Kelly, <a href=\"https://www.princeton.edu/~wbialek/rome/refs/kelly_56.pdf\">A New Interpretation of Information Rate</a>, Bell System Technical Journal, July 1956, pages 917 to 920. Betting less than it says: Leonard MacLean, Edward Thorp and William Ziemba, <a href=\"https://www.stat.berkeley.edu/~aldous/157/Papers/Good_Bad_Kelly.pdf\">Good and bad properties of the Kelly criterion</a>, 2010"
+  - "Coins that can't be loaded: Andrew Gelman and Deborah Nolan, <a href=\"https://www.stat.berkeley.edu/~nolan/Papers/dice.pdf\">You can load a die but you can't bias a coin</a>, 2002"
+  - "The S&amp;P 500 on 30 December 2026: Associated Press, by way of <a href=\"https://abcnews.com/Business/wireStory/major-us-stock-indexes-fared-wednesday-12302026-139269383\">ABC News</a>. The size of the futures contract: <a href=\"https://www.cftc.gov/sites/default/files/filings/ptc/19/04/ptc041519cbotdcm001.pdf\">filing of the exchange with the CFTC</a>, April 2019"
+  - "Filling many cells at once: help pages of <a href=\"https://support.google.com/docs/answer/181110\">Google</a> and <a href=\"https://support.microsoft.com/en-us/office/enter-data-manually-in-worksheet-cells-c798181d-d75a-41b1-92ad-6c0800f80038\">Microsoft</a>"
+  - "All other numbers were computed for this article. The 1,000 players come from one list of 100,000 tosses (generator mulberry32, seed 1)."
+---
+
+import Cells from '../../components/bet/Cells.astro';
+import Coin from '../../components/bet/Coin.astro';
+import Crowd from '../../components/bet/Crowd.astro';
+import Hill from '../../components/bet/Hill.astro';
+import People from '../../components/bet/People.astro';
+import Reach from '../../components/bet/Reach.astro';
+import Eq from '../../components/Eq.astro';
+import Shot from '../../components/place/Shot.astro';
+import Table from '../../components/Table.astro';
+import d from '../../generated/bet.json';
+
+{/* Every number computed for this post comes from python/bet.py. */}
+
+export const usd = (v, cents = v < 1000) => `$${v.toLocaleString('en-GB', { minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: cents ? 2 : 0 })}`;
+export const g = d.group;
+export const t = d.trade;
+export const m = d.measured;
+export const s = d.streak;
+export const whole = (v) => String(Math.round(v));
+
+Sixty-one people sat down at their computers, in groups of two to fifteen, and each of them was given $25. They were students of economics and finance and young people from the trade, 14 of them from two large fund managers. For half an hour they could bet on a coin, any amount they liked, on heads or on tails. Whatever they had at the end was paid out by cheque.
+
+The coin was a program, and it fell on heads 60 times in 100. Nobody kept that from them. It was in the instructions, in bold.
+
+<People>Counts from the paper by Victor Haghani and Richard Dewey, 2016. They call it bust when somebody ends with less than $2. The game stopped at $250, which the players learned only when they came near it.</People>
+
+The average payout was $91. There turn out to be many ways to lose your money with the odds on your side. Forty-one of the 61 bet on tails at some point, and 29 of them did it more than five times. Some thought it clever to bet more after every loss. And 18 bet everything they had on one toss.
+
+<Shot name="all-in" from="bet" alt="A paragraph of the paper. Of the 61 subjects, 18 subjects bet their entire bankroll on one flip, which increased the probability of ruin from close to 0 percent using Kelly to 40 percent if their all-in flip was on heads, or 60 percent if they bet it all on tails, which amazingly some of them did.">From page 3 of the paper, which its authors put in the public domain (CC0). We marked a line. Kelly is the man with the formula below.</Shot>
+
+So how much should you bet? On this coin, a fifth of what you have, each time. If you only believe that it's 60, and in trading you never know, take half of that or less. The rest of this page shows why, and what a share of your money means when there is a stop instead of a coin.
+
+## Toss it yourself
+
+Play once the way you feel like playing. Then press "Same tosses again" and bet the same share every time.
+
+<Coin>Your tosses come from the random numbers of your browser, and nothing is stored. With a number in the box you get the same tosses every time. In run {d.seed} there are {d.run.heads} heads, and always betting a fifth turns $25 into {usd(d.run['0.2'])}.</Coin>
+
+No mint could sell you this coin, by the way. You can load a die, but a coin that is tossed and caught in the hand [can't be biased](https://www.stat.berkeley.edu/~nolan/Papers/dice.pdf) to any useful degree.
+
+## What the formula says
+
+In July 1956 John Kelly of Bell Labs published a paper on what a noisy wire is worth. In it a gambler gets the results of baseball games over the wire before the bookmaker has them, and now and then one arrives wrong. How much should he bet?
+
+If he bets everything each time, he makes the most on average. He also, wrote Kelly, "would probably be broke". So Kelly looked for the share with which the money grows fastest in the long run. Where a win is as large as a loss, it's very short:
+
+<Eq lines={['share = win chance − loss chance', '0.60 − 0.40 = 0.20, a fifth']} />
+
+If your wins are larger than your losses, divide the second number by how many times larger they are. Somebody who is right 40 times in 100 and wins twice what they lose gets 0.40 − 0.60 / 2, which is a tenth.
+
+It's a share of what you have at that moment. After a loss you bet less, and after a win more.
+
+## From a coin to a trade
+
+On the coin you lose what you bet. In a trade you lose the way from your price to your stop. So your bet is what will be gone if the stop is hit, and the price of the whole position is another matter.
+
+Take an account of $10,000 and a bet of 1 percent, which is $100. On 30 December 2026 the S&P 500 closed at 7,331.44. Imagine a fund on that index whose share costs a tenth of it, {usd(t.price)}, and a stop 3 percent lower, at {usd(t.stop)}.
+
+<Eq lines={['shares = bet / distance to stop', `$100 / $${t.away} = ${t.exact.toFixed(1)}, so 4 shares`]} />
+
+Now buy the same index with MES, a micro futures contract on it. It pays $5 a point, and you can't buy half of one.
+
+<Table head={['Stop 3 percent below', 'Four shares', 'One MES']} num={[1, 2]} rows={[
+  ['What you hold', usd(t.cost, false), usd(t.worth)],
+  ['What you lose at the stop', usd(t.bet, false), usd(t.future_bet)],
+  ['Share of a $10,000 account', `${(t.bet / 100).toFixed(1)}%`, `${whole(t.future_share)}%`],
+  ['Account for which it would be 1%', usd(t.bet * 100), usd(t.account)],
+]} />
+
+It's the same index on the same day with the same stop, and one of the two is a bet of {whole(t.future_share)} percent. If your wins are as large as your losses, the formula wants you to be right more than 55 times in 100 for that.
+
+Add the fees to the distance. And if the market opens below your stop, you lose more than you had bet, which a coin never does to you.
+
+## What you have
+
+- A coin that falls on heads 60 times in 100, and $25.
+- A spreadsheet, such as Excel, Google Sheets or LibreOffice. Make four sheets with the names below. There is a row for each of 1,000 players and a column for each of 100 tosses.
+
+<Cells rows={[
+  ['Result', 'B1, the share you bet', '10%'],
+  ['Toss', 'B1 to CW1000', '=IF(RAND()<0.6,1,0)'],
+  ['Money', 'A1 to A1000', '25'],
+  ['Money', 'B1 to CW1000', '=A1*IF(Toss!B1=1,1+Result!$B$1,1-Result!$B$1)'],
+  ['Fall', 'A1 to A1000', '1'],
+  ['Fall', 'B1 to CW1000', '=MIN(1,A1*IF(Toss!B1=1,1+Result!$B$1,1-Result!$B$1))'],
+  ['Fall', 'CX1 to CX1000', '=1-MIN(B1:CW1)'],
+  ['Result', 'B2, the middle player', '=MEDIAN(Money!CW1:CW1000)'],
+  ['Result', 'B3, the worst tenth', '=PERCENTILE(Money!CW1:CW1000,0.1)'],
+  ['Result', 'B4, who ends below $25', '=COUNTIF(Money!CW1:CW1000,"<25")/1000'],
+  ['Result', 'B5, the deepest fall', '=MEDIAN(Fall!CX1:CX1000)'],
+  ['Result', 'B6, the average', '=AVERAGE(Money!CW1:CW1000)'],
+]} />
+
+The sheet Fall holds the account as a share of the best it has ever been. Its last column is the deepest fall on the way, which for many people is the day on which they stop. If your spreadsheet writes 0,6 and not 0.6, put semicolons where we have commas.
+
+## Your assignment
+
+Send 1,000 players through 100 tosses, and write one page about it that a stranger can check.
+
+1. Guess first. For bets of 10, 20 and 40 percent, write down what you think the player in the middle has at the end.
+2. Build the sheet. For each of the three bets note the middle player, the worst tenth, who ends with less than $25, the deepest fall and the average.
+3. The average and the middle player are far apart. Where does the average come from?
+4. With 40 percent, every toss brings you $8 on average for each $100 you have. Explain what happens to the middle player all the same. One win and one loss are enough.
+5. Now the coin is worse than you think. Keep betting 20 percent and change the 0.6 to 0.55 and then to 0.52. After that, look for the best bet for each of these two coins.
+6. Somebody tells you that a coin falls on heads 60 times in 100, and you can't check it. Write down your bet in one sentence, in dollars, for an account of $10,000.
+
+Stop after an hour and a half. If you are stuck for twenty minutes, open one hint.
+
+<div class="hints">
+<details><summary>First hint, on filling 100,000 cells</summary><p>Type B1:CW1000 into the small box to the left of the formula bar and press Enter, and the whole range is selected. Type the formula for B1 and press Ctrl and Enter together (Command and Enter in Google Sheets on a Mac, Alt and Enter in LibreOffice). A new Google sheet has only 26 columns, so add eighty before you start.</p></details>
+<details><summary>Second hint, on numbers that don't keep still</summary><p>RAND tosses again after everything you type. Copy the sheet Toss and paste it over itself as values only. Then all three bets meet the same tosses, and you compare the bets and not the luck.</p></details>
+<details><summary>Third hint, on the average</summary><p>Look at the ten richest players with 40 percent. =LARGE(Money!CW1:CW1000,1) gives the first of them.</p></details>
+<details><summary>Fourth hint, on a win and a loss</summary><p>Start with $100 and bet 40 percent. Win first and then lose. Then do it the other way round.</p></details>
+</div>
+
+<div class="halt"><b>Stop here and write your page</b><p>Below are our 1,000 players, and what became of the fifth.</p></div>
+
+## What a thousand players had at the end
+
+Our tosses come from a short program, so that they can be repeated, and all groups got the same ones. Of 100,000 tosses {d.heads.all.toLocaleString('en-GB')} fell on heads. Then we put the same tosses through the formulas above, in LibreOffice, and got the same results.
+
+<Table head={['Bet', 'Middle player', 'Worst tenth has less than', 'End below $25', 'Deepest fall', 'Average']} num={[1, 2, 3, 4, 5]} rows={['0.1', '0.2', '0.4'].map((k) => [`${100 * k}%`, usd(g[k].middle), usd(g[k].low), `${g[k].below.toFixed(1)}%`, `${whole(g[k].fall)}%`, usd(g[k].mean, false)])} />
+
+<Crowd>Our own computation, seed {d.seed}. Every step up the scale multiplies the money, so that cents and thousands fit into one picture.</Crowd>
+
+Your numbers will be a little different. The share of players who end below $25 can be worked out without any luck, and it's {d.exact['0.1'].below.toFixed(0)}, {d.exact['0.2'].below.toFixed(0)} and {d.exact['0.4'].below.toFixed(0)} in 100. With 1,000 players you should land within three points of that. The middle player jumps, because nobody can toss half a head. With a bet of 20 percent, 59 heads in 100 make $125, 60 make $187 and 61 make $281.
+
+We hadn't expected the column with the deepest fall. A fifth is the best bet there is, and the middle player who made it had at some point lost {whole(g['0.2'].fall)} percent of their best so far. With a tenth it was {whole(g['0.1'].fall)} percent, which isn't pleasant either.
+
+## Why 40 percent loses with a good coin
+
+You have $100 and bet 40 percent. You win and have $140. You lose 40 percent of that and have $84. The other way round it's $60 and then $84 again.
+
+A win and a loss never cancel out, and the gap grows quickly. With bets of 10 percent the pair costs you $1, with 20 percent $4, with 40 percent $16. The coin has to pay for that with its extra heads, three for every two tails. This is what five such tosses make of $100.
+
+<Table head={['Bet', 'After three wins', 'After two losses more']} num={[1, 2]} rows={[10, 20, 40].map((b) => [`${b}%`, usd(100 * (1 + b / 100) ** 3), usd(d.pair[String(b / 100)][1] * 4)])} />
+
+Do that twenty times and you have the middle player.
+
+Then where are the $8 a toss? With a few people. Ten of our 1,000 players with the 40 percent bet own {whole(g['0.4'].top10)} percent of all the money in the group. At first we took our average for a mistake. Worked out on paper it should be {usd(d.average40.all)}, and we had {usd(d.average40['1000'])}. But the largest fortunes are so rare that 1,000 players usually have none of them. With 100,000 players we got to {usd(d.average40['100000'])} and were still short.
+
+<Reach>Our own computation, seed {d.seed}. With 5 and 10 percent the average lies close to the middle player, so only the dot has a number.</Reach>
+
+## What the 61 could have had
+
+The authors write that 95 in 100 players who always bet between 10 and 20 percent would have reached the $250. We get the same with 300 tosses, which is about what fits into half an hour. But the 61 tossed only {(7253 / 61).toFixed(0)} times each on average. With that number and a bet of a fifth, {whole(d.ceiling['119']['0.2'])} in 100 get there. So the paper is a little hard on them, and 13 of 61 is still poor.
+
+## When the coin isn't 60
+
+<Hill>Our own computation, without chance. The player in the middle gets exactly as many heads as the odds promise.</Hill>
+
+You believe in 60 and bet a fifth. If the coin falls on heads 55 times in 100, you have the odds on your side a hundred times over, and the middle player ends with {usd(d.fifth['0.55'].middle)}. At 52 it's {usd(d.fifth['0.52'].middle)}. The best bets for these coins would have been 10 and 4 percent.
+
+You wouldn't notice in time either. A coin of 55 shows sixty heads or more in {whole(d.shows60['0.55'])} of 100 runs of a hundred tosses, and one of 52 still does so in {whole(d.shows60['0.52'])}. Set the coin above to "Hidden" and see whether you can tell them apart.
+
+A trader is in exactly this position, with nothing but a list of past trades. So we let our players find out for themselves. They watched 100 tosses, counted the heads, and bet on the next 100 what the formula gave for their count. Others did the same and bet half of it. Here are the middle players.
+
+<Table head={['Heads', 'Knows the odds', 'Bets what they counted', 'Bets half of that']} num={[1, 2, 3]} rows={['0.6', '0.55', '0.52'].map((k) => [`${Math.round(100 * k)} in 100`, usd(m[k].known.middle), usd(m[k].full.middle), usd(m[k].half.middle)])} />
+
+With a coin of 55 the one who trusted the count ended with the $25 they had begun with, and {whole(m['0.55'].full.below)} in 100 ended poorer. With half the bet it was {whole(m['0.55'].half.below)} in 100.
+
+Half the bet costs less than you'd think. If the coin really is 60, a tenth grows at {whole(d.half)} percent of the speed of a fifth, and the deepest fall is {whole(g['0.1'].fall)} percent instead of {whole(g['0.2'].fall)}. That's why many who use the formula bet [only a part of it](https://www.stat.berkeley.edu/~aldous/157/Papers/Good_Bad_Kelly.pdf), such as half or a quarter.
+
+Fees work like a worse coin. Say they eat a tenth of the distance to your stop. A win then brings 0.9 and a loss takes 1.1. With these a coin of 55 is worth nothing at all, and the best bet for 60 falls from 20 percent to {whole(d.costs.best60)}.
+
+## The page we would hand in
+
+> **A coin that falls on heads 60 times in 100, 1,000 players, 100 tosses, seed 1**
+>
+> **What we found.** The middle player turns $25 into {usd(Math.round(g['0.1'].middle), false)} with bets of 10 percent, into {usd(g['0.2'].middle, false)} with 20 and into {usd(g['0.4'].middle, false)} with 40. Below $25 end {g['0.1'].below.toFixed(1)}, {g['0.2'].below.toFixed(1)} and {g['0.4'].below.toFixed(1)} percent.
+>
+> **Why.** A win and a loss of 40 percent make $84 out of $100. Three heads for two tails don't quite make up for it.
+>
+> **Our bet.** On a coin that somebody says is 60, a tenth, $1,000 of $10,000. On a trade with nothing behind it but a list of our own trades, 1 percent, $100 lost at the stop. That is half the formula for somebody who is right 51 times in 100.
+>
+> **What it costs.** If the coin really is 60, a quarter of the growth.
+>
+> **What we don't know.** Whether the odds stay the same from one trade to the next. A coin's do. And whether a loss ends at the stop.
+>
+> **What would change our mind.** A longer list. After 100 trades the count can easily be ten points off, after 400 trades five.
+
+## Mark your page
+
+This scale is ours, there is no official one. It has 100 points.
+
+<Table head={['Points', 'For what']} rows={[
+  ['10', 'Your three guesses, written down before the first toss'],
+  ['20', 'The middle players: about $113, $187 and $20, or what one head more or less makes of it'],
+  ['15', 'Who ends below $25, within three points of 6, 18 and 54 in 100'],
+  ['10', 'The deepest fall: about half, four fifths and nearly everything'],
+  ['10', 'The average comes from a handful of players, and you have looked at them'],
+  ['15', 'The $84, and why the order makes no difference'],
+  ['10', 'With a fifth, a coin of 55 leaves you where you were. The best bets are 10 and 4 percent'],
+  ['10', 'A bet in dollars, smaller than the formula says, with a reason'],
+]} />
+
+## A second assignment, twenty minutes
+
+Ten losses in a row. Use the account of $10,000, and the fund from above at {usd(t.price)} with its stop at {usd(t.stop)}.
+
+1. What is left after ten losses in a row, if you bet 1, 2, 5 or 10 percent each time? What gain would bring you back to $10,000?
+2. How likely are ten losses in a row somewhere within 100 trades, for somebody who is right 60, 50 or 40 times in 100? Change the 0.6 in the sheet Toss, and add a sheet Row whose column A stays empty.
+3. Which bet loses no more than a fifth of the account in ten losses? How many shares of the fund is that?
+
+<Cells rows={[
+  ['Row', 'B1 to CW1000', '=IF(Toss!B1=1,0,A1+1)'],
+  ['Row', 'CX1 to CX1000', '=MAX(B1:CW1)'],
+  ['Result', 'B7, who had ten in a row', '=COUNTIF(Row!CX1:CX1000,">=10")/1000'],
+]} />
+
+<div class="hints">
+<details>
+<summary>The answer, for when you have yours</summary>
+
+<Table head={['Bet', 'Left after ten losses', 'Gain to get back']} num={[1, 2]} rows={['1', '2', '5', '10'].map((k) => [`${k}%`, usd(100 * s.left[k]), `${whole(s.back[k])}%`])} />
+
+The second question can be worked out without chance.
+
+<Table head={['Right', 'In 100 trades', 'In 500 trades']} num={[1, 2]} rows={['60', '50', '40'].map((k) => [`${k} in 100`, `${s.chance[k]['100'].toFixed(1)}%`, `${whole(s.chance[k]['500'])}%`])} />
+
+Being right 40 times in 100 is no disgrace if your wins are large. But one in five such people will see ten losses in a row in their first 100 trades, and it doesn't mean that the method has stopped working.
+
+A bet of {s.fifth.toFixed(1)} percent loses a fifth in ten losses. That's {usd(t.tenth, false)}, and divided by ${t.away} it's ten shares.
+
+</details>
+</div>

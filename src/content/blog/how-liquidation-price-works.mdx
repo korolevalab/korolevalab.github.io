@@ -1,0 +1,208 @@
+---
+title: "When the exchange closes your position for you"
+search: "How a liquidation price is calculated"
+summary: "On 10 October 2025 bitcoin fell by a sixth between midnight and 21:20. An exercise in finding the minute in which a trade with borrowed money is over."
+topic: "Trading"
+date: "2027-01-01"
+sources:
+  - "Prices, trades and funding rates: the files of <a href=\"https://data.binance.vision/?prefix=data/futures/um/daily/markPriceKlines/BTCUSDT/1m/\">Binance</a> for the contract BTCUSDT, 2025 and 2026. All sums were made for this post"
+  - "Rules of Binance: <a href=\"https://www.binance.com/en/support/announcement/detail/8e428625ebeb4cc7ae8678026846095c\">maintenance margin by size of the position</a>, in force since 19 August 2025; <a href=\"https://www.binance.com/en/support/faq/b3c689c1f50a44cabb3a84e663b81d93\">liquidation price</a>, updated on 31 December 2025; <a href=\"https://www.binance.com/en/support/faq/360033525271\">what happens in a liquidation</a>, updated on 16 November 2026; <a href=\"https://www.binance.com/en/support/faq/360033525071\">mark price</a>, updated on 4 December 2026; <a href=\"https://www.binance.com/en/support/faq/360033525031\">funding</a>, updated on 6 March 2026. Read on 1 January 2027"
+  - "Rules elsewhere: Hyperliquid on <a href=\"https://hyperliquid.gitbook.io/hyperliquid-docs/trading/liquidations\">liquidations</a> and <a href=\"https://hyperliquid.gitbook.io/hyperliquid-docs/trading/margin-tiers\">margin tiers</a>, read on 1 January 2027"
+  - "Commodity Futures Trading Commission. <a href=\"https://www.cftc.gov/media/4886/enfhdrglobaltradingcomplaint100120/download\">Complaint against the operators of BitMEX</a>, 1 October 2020, and <a href=\"https://www.cftc.gov/filings/documents/2026/orgdcmkexbtxperporder26601.pdf\">order on the contract BTCPERP</a>, May 2026"
+  - "The evening: <a href=\"https://www.presidency.ucsb.edu/documents/truth-social-posts-october-10-2025\">posts of the American president</a> with their times, The American Presidency Project. Binance, <a href=\"https://www.binance.com/en/support/announcement/detail/d9cb0d52d7c142a5be4f49732bd8760c\">statement of 12 October 2025</a>. <a href=\"https://www.theblock.co/news/markets/2025-10-12-binance-pays-283-million-in-compensation-following-fridays-depegs-covering-user-losses-374295\">The Block</a> on the repayments"
+  - "Tarun Chitra, <a href=\"https://arxiv.org/abs/2512.01112\">Autodeleveraging: Impossibilities and Optimization</a>, third version, February 2026"
+  - "The other two days: <a href=\"https://news.bitcoin.com/bitcoin-worst-trading-days-2026-quantum-panic-fed-fears-market-meltdowns\">Bitcoin.com News</a> on December 2026, <a href=\"https://fortune.com/2026/02/06/bitcoin-claws-back-above-70000-after-worst-day-since-ftx-crash/\">Fortune</a> on 6 February 2026"
+---
+
+import Exit from '../../components/margin/Exit.astro';
+import Lows from '../../components/margin/Lows.astro';
+import Often from '../../components/margin/Often.astro';
+import Paid from '../../components/margin/Paid.astro';
+import Whole from '../../components/margin/Whole.astro';
+import Eq from '../../components/Eq.astro';
+import Figure from '../../components/Figure.astro';
+import Shot from '../../components/place/Shot.astro';
+import Table from '../../components/Table.astro';
+import d from '../../generated/margin.json';
+
+{/* All numbers come from python/margin.py. */}
+
+export const c = d.case;
+export const t = c.traders;
+export const ten = t['10'].mark;
+export const five = t['5'].mark;
+export const s = d.tape;
+export const y = d.years;
+export const f = d.funding;
+export const up = d.rise;
+export const usd = (v, digits = 0) => `$${v.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
+export const n = (v) => v.toLocaleString('en-US');
+export const four = ['5', '10', '20', '50'];
+export const away = (x) => `${(100 * (1 - x.mark.price / c.open)).toFixed(1)}%`;
+export const at120 = (c.open - 120000) * d.size;
+export const stop = (x) => c.stops.find((r) => r.stop === x);
+
+Here are two people who don't exist. We call them Ten and Five. On 10 October 2025, at midnight UTC, each of them buys a tenth of a bitcoin at {usd(c.open)}, a position worth {usd(c.open * d.size)}. Ten puts in a tenth of that, {usd(ten.own, 2)}, and Five a fifth, {usd(five.own, 2)}. The exchange lets them trade as if they had the rest.
+
+The prices are real. At 14:57 the American president [threatened China with tariffs](https://www.presidency.ucsb.edu/documents/truth-social-posts-october-10-2025), and at 20:50 he announced one of 100 percent. By {c.low_time} bitcoin had lost a sixth since midnight.
+
+Ten's trade was over at {ten.time}. The exchange closed it, and nothing came back. Five was still in at the end of the day, with {usd(five.left, 2)} of the money left.
+
+<Whole title="Ten is out at 21:13, and Five is still in at midnight" sub="Bitcoin contract on Binance, mark price, 10 October 2025, UTC"
+  alt="The price stays near 121,500 dollars until three in the afternoon, slides to 117,000 by the evening and falls to 101,878 at 21:20. Ten's liquidation price at 109,861 is reached at 21:13, Five's at 97,654 never. At midnight the price is back at 112,722."
+  levels={[{ at: ten.price, to: 1273, text: `Ten, closed at ${usd(ten.price)}`, strong: true }, { at: five.price, to: 1440, text: `Five, would be closed at ${usd(five.price)}` }]}
+  over={{ at: ten.price, minute: 1273, text: ten.time }} low={{ at: c.mark_low, minute: 1280, text: `${usd(c.mark_low)} at ${c.mark_low_time}` }}>Five minutes at a time. Data: [Binance](https://data.binance.vision/).</Whole>
+
+In the minute that ended Ten's trade the price went {usd(c.ten.missed_by)} too far. A minute later it was above $112,000 again. At 21:16 it was back below Ten's exit, so a little more money in the trade would have bought three minutes.
+
+So when does an exchange close a trade? When your own money in it has shrunk to a small rest. On the two exchanges whose rules we looked up that is 0.4 and 1.25 percent of the position. At 0.4 percent a buyer with ten times leverage is out {away(t['10']).replace('%', ' percent')} below the entry. With three times it takes 33 percent, with a hundred 0.6.
+
+## Where the price comes from
+
+Take Ten. For every dollar that bitcoin falls, a tenth of a bitcoin loses ten cents. The exchange doesn't wait until the {usd(ten.own, 2)} are gone, because the next dollar would be somebody else's. It wants a rest to stay, the maintenance margin. On Binance that is [0.40 percent](https://www.binance.com/en/support/announcement/detail/8e428625ebeb4cc7ae8678026846095c) of a bitcoin position up to $300,000, here {usd(c.ten.kept, 2)}.
+
+So Ten can lose {usd(ten.own - c.ten.kept, 2)}. At ten cents a dollar that is a fall of {usd(c.open - ten.price)}, and it ends at {usd(ten.price)}. Every further dollar paid in would move the exit down by about ten. In one line:
+
+<Eq lines={['buyer: entry × (1 − 1 ÷ leverage) ÷ (1 − maintenance margin)', 'seller: entry × (1 + 1 ÷ leverage) ÷ (1 + maintenance margin)']} />
+
+The maintenance margin stands there as a part of one, 0.004 for 0.4 percent. A seller is somebody who bets on a fall and loses when the price rises, so everything is the other way round.
+
+Hyperliquid [keeps 1.25 percent](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/margin-tiers) for bitcoin, and both rates grow with the position. We tried our line on the [worked example of Binance](https://www.binance.com/en/support/faq/b3c689c1f50a44cabb3a84e663b81d93), an account with two positions. With the second one added in, it gives the same $26,316.89.
+
+With a fee of 0.05 percent each way Ten's price would have been {usd(c.with_fees.price)}, and the minute the same.
+
+What is left at that point usually goes too, as a fee or into a fund. Hyperliquid [gives it back](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/liquidations) if the market took the position.
+
+<Shot name="complaint" from="margin" alt="Lines of a court paper. If a customer's margin balance drops below the Maintenance Margin level, BitMEX takes over the customer's trading position, the position is liquidated, and the customer's maintenance margin is lost. If it can't be sold above the bankruptcy price, BitMEX uses its Insurance Fund or may close out positions of other traders, in an Auto-Deleveraging event.">From the [complaint](https://www.cftc.gov/media/4886/enfhdrglobaltradingcomplaint100120/download) of the American regulator CFTC against the operators of BitMEX, 1 October 2020, paragraph 42. We marked some words.</Shot>
+
+The last lines can hit winners. When nobody takes over the losing positions and the fund can't pay, the exchange closes trades on the winning side. On Hyperliquid that evening [$2.1 billion of positions](https://arxiv.org/abs/2512.01112) ended like this within 12 minutes.
+
+All this is isolated margin, where a trade can only lose what was put into it. With cross margin the whole account stands behind every trade. The exit is further away, it moves whenever another position wins or loses, and what you can lose is the account. That evening even deposits shrank. A token called USDe, meant to be worth a dollar, fell [below 66 cents](https://www.theblock.co/news/markets/2025-10-12-binance-pays-283-million-in-compensation-following-fridays-depegs-covering-user-losses-374295) on Binance, which later repaid customers who were closed out because of it.
+
+## Which price counts, and who pays whom
+
+A trading chart usually shows the last trade. The exchange [goes by the mark price](https://www.binance.com/en/support/faq/360033525271). On Binance that is the [middle one of three](https://www.binance.com/en/support/faq/360033525071): the last trade, and two values that follow the spot price on many exchanges. One wild trade doesn't move it far.
+
+Ten and Five hold a perpetual, a futures contract without a last day. Since it never ends, nothing pulls its price back to that of bitcoin, except that buyers and sellers pay each other.
+
+<Shot name="order" from="margin" alt="A paragraph of an official order. The BTCPERP Contract has an indefinite, or perpetual, term. To maintain price convergence it employs a periodic funding mechanism whereby long and short position holders exchange funding payments based on the difference between the contract's mark price and the underlying reference price.">From the [order](https://www.cftc.gov/filings/documents/2026/orgdcmkexbtxperporder26601.pdf) with which the CFTC approved a bitcoin perpetual for an American exchange in May 2026, page 2. We marked some words.</Shot>
+
+When the contract is dearer than bitcoin, the buyers usually pay the sellers. When it's cheaper, the sellers pay. On Binance that happens [three times a day](https://www.binance.com/en/support/faq/360033525031), and the payment is a share of the whole position, including the part that isn't yours.
+
+## What you have
+
+<Exit>Candles of one minute from Binance for the contract BTCUSDT, whose prices are in a token meant to be worth a dollar. Fees and funding are left out. For Ten they would have been about {usd(c.with_fees.fees + (c.funding[0] + c.funding[1]) / 100 * c.open * d.size)}.</Exit>
+
+The same minutes lie in [the files of Binance](https://data.binance.vision/?prefix=data/futures/um/daily/markPriceKlines/BTCUSDT/1m/) under `markPriceKlines` and `klines`, if you prefer a spreadsheet.
+
+## Your assignment
+
+Four buyers take a tenth of a bitcoin each at midnight on 10 October 2025, at {usd(c.open)}, with 5, 10, 20 and 50 times leverage. The maintenance margin is 0.4 percent. Write one page that somebody else can check. An hour should do.
+
+1. Work out the four liquidation prices by hand, in dollars and in percent below the entry.
+2. At $120,000 all four are still in. How much has each of them lost, in dollars and as a part of their own money?
+3. Only now look up the minute in which each trade is over, by the mark price and by the last trade.
+4. Do the same with six times. Which of the two answers holds on the exchange?
+5. Give Ten a stop that saves a third of the money. At what price does it have to stand, and when is it hit?
+6. Add up the [funding rates of 2026](https://data.binance.vision/?prefix=data/futures/um/monthly/fundingRate/BTCUSDT/), twelve small files. What did a buyer pay on $1,000 of position, and on $1,000 of own money at 5 and at 10 times?
+7. Plan a trade of your own. Write down the price at which you would be wrong, and only then choose the leverage.
+
+<div class="hints">
+<details><summary>First hint, if the formula won't come out</summary><p>Do it in dollars, as with Ten. Own money, less the maintenance margin, divided by the bitcoin in the trade is the distance. The maintenance margin is taken from the value at the end, so the first try is a few dollars off.</p></details>
+<details><summary>Second hint, on the funding files</summary><p>The third column is the rate, as a part of one. Add up all of them and multiply by 1,000. A minus means that the buyer was paid.</p></details>
+</div>
+
+<div class="halt"><b>Stop here and write your page</b><p>Below are our minutes, the stop, the year of funding and the day on which Five would have been out as well.</p></div>
+
+## Our four exits
+
+<Table head={['Leverage', 'Own money', 'Liquidation price', 'Below entry', 'By mark price', 'By last trade']} num={[1, 2, 3, 4, 5]} rows={four.map((k) => [`${k} times`, usd(t[k].mark.own, 2), usd(t[k].mark.price), away(t[k]), t[k].mark.time ?? 'still in', t[k].last.time ?? 'still in'])} />
+
+At $120,000 each of the four has lost {usd(at120, 2)}. That's {((100 * at120) / five.own).toFixed(1)} percent of Five's money and {((100 * at120) / t['50'].mark.own).toFixed(0)} percent of what the last one put in. A tenth of a bitcoin wins and loses the same in all four trades. Leverage decides how little of your money carries it, and with that how near the exit is.
+
+Little money in has one good side. Ten lost {usd(ten.own, 2)}, and Five was down {usd(five.own - five.left, 2)} at midnight. Had bitcoin gone on to {usd(five.price)}, Five would have lost twice as much as Ten.
+
+## With six times there are two answers
+
+<Figure title="The last trade went through the line, and the mark price didn't" sub="Lowest price of each minute on 10 October 2025, dollars, UTC"><Lows slot="chart" from={1276} to={1284} line={t['6'].mark.price} text={`Six times, ${usd(t['6'].mark.price)}`} top={111400} />Data: <a href="https://data.binance.vision/">Binance</a>. The red point is the minute in which the last trade was lower.</Figure>
+
+For eight seconds, from {s.six.from} to {s.six.to}, bitcoin changed hands below {usd(t['6'].mark.price)}. The mark price turned at {usd(c.mark_low)}. By the chart this trade is dead. On the exchange it lives, by {usd(c.mark_low - t['6'].mark.price)}.
+
+We tried every whole number from 2 to 50 at 144 moments of the day, {n(c.compare.trades)} trades. In {c.compare.only_last} of them only the last trade said that it was over. The reverse never happened that day. Where both ended a trade, nine times in ten they did it within two minutes of each other.
+
+## What a stop would have saved
+
+To keep a third of the money Ten may lose {usd((2 * ten.own) / 3, 2)}, so the stop has to stand at {usd(c.open - (2 * ten.own) / 3 / d.size)} or higher. At $113,500 it's hit at {stop(113500).time}, and {usd(stop(113500).left, 2)} are left. A stop at $111,000, just before the liquidation, saves {usd(stop(111000).left, 2)}. At ten times a fall of five percent takes half the money, wherever the exit is.
+
+On such an evening a stop could sell far below its price. We took all {(s.trades / 1e6).toFixed(1)} million trades of the day to measure by how much. At every ten dollars on the way down we put a stop for one bitcoin.
+
+Give each stop the very next sale in the file, and even the worst lost less than {s.naive.worst.toFixed(2)} percent. That's too good, because in those minutes two hundred sales can carry the same millisecond. They look like one order that eats its way down, and a stop gets its turn after it.
+
+Counted like that, a stop after 21:10 typically sold {s.at_once.median.toFixed(2)} percent below its price, and the worst of {n(s.evening)} sold {s.at_once.worst.toFixed(2)} percent below. With ten seconds of delay the worst was {s.ten_seconds.worst.toFixed(1)} percent, and two in three sold for more than their stop, because the price had jumped back.
+
+So the stop worked, in this contract and at this size. What the file can't show is whether your order would have got through. Binance [says itself](https://www.binance.com/en/support/announcement/detail/d9cb0d52d7c142a5be4f49732bd8760c) that money on its way between accounts was late that evening, and that some customers couldn't top up their margin in time.
+
+## Five times was not safe either
+
+Five survived that day. So we let the same trades begin at midnight on every day of 2025 and 2026.
+
+<Figure title="At fifty times, two days in five end the trade" sub={`Days of ${y.days} on which a position opened at midnight UTC is closed before the next midnight`}><Often slot="chart" days={y.days} rows={['5', '10', '20', '50', '100'].map((k) => [k, y.buyer[k], y.seller[k]])} />Mark price against the first price of the day, maintenance margin 0.4 percent. The files have no mark price for 29 June 2026. Data: <a href="https://data.binance.vision/">Binance</a>.</Figure>
+
+The one day for five times was 4 December 2026. Bitcoin [fell](https://news.bitcoin.com/bitcoin-worst-trading-days-2026-quantum-panic-fed-fears-market-meltdowns) by {Math.round(d.fall.fall)} percent from midnight, and Five's trade would have ended at {d.fall.buyer['5'].mark.time}. The case at the top of this page was the second worst day of the two years.
+
+## A year of funding
+
+<Figure title="In nine months of 2026 the buyer paid" sub="Funding on a position of $1,000, dollars a month. Grey months went to the buyer"><Paid slot="chart" months={f['2026'].months} />Sum of the rates of all {n(f['2026'].payments)} payments. Data: <a href="https://data.binance.vision/?prefix=data/futures/um/monthly/fundingRate/BTCUSDT/">Binance</a>.</Figure>
+
+On a position kept at $1,000 the buyer paid {usd(f['2026'].paid, 2)} in 2026, after {usd(f['2025'].paid, 2)} the year before. At five times $1,000 of own money hold a position of $5,000, and that's {usd(5 * f['2026'].paid, 2)}. At ten times it's {usd(10 * f['2026'].paid, 2)}, a third of the money.
+
+Neither would have lasted long enough to pay it. A buyer who began on 1 January 2026 at {usd(y.from_january.open)} was closed out on 31 January with ten times, and on 5 February with five.
+
+## The page we would hand in
+
+> **The exits.** Entry {usd(c.open)}, maintenance margin 0.4 percent. Liquidation prices {usd(five.price)}, {usd(ten.price)}, {usd(t['20'].mark.price)} and {usd(t['50'].mark.price)}. By the mark price 50 times ended at {t['50'].mark.time}, 20 times at {t['20'].mark.time} and 10 times at {ten.time}. Five times lasted until midnight.
+>
+> **Which price.** The mark price. With six times it was the difference between lost and {usd(t['6'].mark.left, 2)} left.
+>
+> **The stop.** Ten keeps a third with a stop at $113,500, hit at {stop(113500).time}. Sales after 21:10 went for up to {s.at_once.worst.toFixed(2)} percent less than the stop.
+>
+> **Funding in 2026.** {usd(f['2026'].paid, 2)} on $1,000 of position, {usd(5 * f['2026'].paid, 2)} and {usd(10 * f['2026'].paid, 2)} on $1,000 of own money. The buyers paid in {n(f['2026'].payments - f['2026'].received)} of {n(f['2026'].payments)} cases.
+>
+> **Our own trade.** We would be wrong 3 percent below the entry and want the liquidation at least twice as far away. That allows 15 times at most.
+>
+> **What we don't know.** Whether our orders would have got through that evening, and where the mark prices of other exchanges stood.
+
+## Mark your page
+
+This scale is ours, there is no official one. It has 100 points.
+
+<Table head={['Points', 'For what']} rows={[
+  ['20', 'Four liquidation prices within $10 of ours, with the distance in percent'],
+  ['10', 'The same loss in dollars for all four at $120,000, and four different shares of their money'],
+  ['20', 'The minutes by both prices, worked out after the prices and not before'],
+  ['10', 'Six times has two answers, and the page says which one holds and why'],
+  ['15', 'A stop with its price, its minute and what is left'],
+  ['15', 'The funding of a year, on the position and on own money, and who paid it'],
+  ['10', 'A trade of your own, with the price for being wrong written down before the leverage'],
+]} />
+
+## A second assignment, twenty minutes
+
+On no day of 2025 and 2026 did bitcoin rise further above its first price than on 6 February 2026. Somebody sells a tenth of a bitcoin that day at midnight, at {usd(up.open)} and with ten times leverage, and hopes for a fall.
+
+1. Work out the liquidation price by hand, then find the minute.
+2. With which whole number would the seller have lasted until midnight?
+3. At the same minute somebody else buys, with 25 times. They are right about the day. How does it end for them?
+
+<div class="hints">
+<details>
+<summary>The answer, for when you have yours</summary>
+
+The seller is out at {usd(up.seller['10'].mark.price)}, {((100 * up.seller['10'].mark.price) / up.open - 100).toFixed(1)} percent above the entry. The mark price got there at {up.seller['10'].mark.time}, the last trade a minute earlier.
+
+With six times the exit lies at {usd(up.seller['6'].mark.price)}, and the day's highest price was {usd(up.high)}. That seller has {usd(up.seller['6'].mark.left, 2)} of {usd(up.seller['6'].mark.own, 2)} left. With seven it's over at {up.seller['7'].mark.time}.
+
+The buyer with 25 times was out at {up.buyer['25'].mark.time}, thirteen minutes after the start. The price first fell below $60,000, and then it rose by {Math.round(up.rise)} percent without them. With 20 times they would have stayed in by {usd(up.mark_low - up.buyer['20'].mark.price)}, and only by the mark price.
+
+</details>
+</div>

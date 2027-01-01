@@ -7,7 +7,7 @@ const fr: Words = {
     nav: [['/gotha/', 'Gotha'], ['/luft/', 'Luft'], ['/blog/', 'Blog'], ['/about/', 'À propos']],
     own: {
       gotha: [['/gotha/demo/', 'Démo'], ['/gotha/industries/', 'Secteurs'], ['/gotha/sources/', 'Registres'], ['/gotha/docs/', 'Docs'], ['/gotha/courses/', 'Cours']],
-      luft: [['/luft/#try', 'Démo'], ['/luft/tested-setups/', 'Setups à l’épreuve'], ['/luft/docs/', 'Docs']],
+      luft: [['/luft/#try', 'Démo'], ['/luft/tested-setups/', 'Setups à l’épreuve'], ['/luft/docs/', 'Docs'], ['/luft/courses/', 'Cours']],
     },
     industries: [
       ['/gotha/industries/government/', 'Secteur public', 'Marchés publics, subventions, conflits d’intérêts'],
@@ -19,7 +19,7 @@ const fr: Words = {
     ],
     foot: [
       { label: 'Produits', title: 'Produits', links: [['/gotha/', 'Gotha'], ['/gotha/demo/', 'Démo de Gotha'], ['/gotha/industries/', 'Gotha par secteur'], ['/gotha/sources/', 'Registres par pays'], ['/luft/', 'Luft'], ['/luft/tested-setups/', '32 setups à l’épreuve'], ['/luft/docs/', 'Docs de Luft (en anglais)'], ['/gotha/docs/', 'Docs de Gotha (en anglais)'], ['/releases/', 'Versions']] },
-      { label: 'Recherche', title: 'Recherche', links: [['/gotha/courses/', 'Cours d’OSINT (en anglais)'], ['/blog/', 'Blog'], ['/calendar/', 'Calendrier économique 2027'], ['/research-standards/', 'Règles de recherche'], ['/feed.xml', 'Flux RSS']] },
+      { label: 'Recherche', title: 'Recherche', links: [['/gotha/courses/', 'Cours d’OSINT (en anglais)'], ['/luft/courses/', 'Cours de trading (en anglais)'], ['/blog/', 'Blog'], ['/calendar/', 'Calendrier économique 2027'], ['/research-standards/', 'Règles de recherche'], ['/feed.xml', 'Flux RSS']] },
       { label: 'Entreprise', title: 'Entreprise', links: [['/about/', 'À propos'], ['/contact/', 'Contact'], ['/jobs/', 'Emplois'], ['/press/', 'Presse'], ['https://github.com/korolevalab', 'GitHub']] },
       { label: 'Confiance et mentions légales', title: 'Confiance', links: [['/security/', 'Sécurité'], ['/responsible-use/', 'Usage responsable'], ['/privacy/', 'Confidentialité'], ['/terms/', 'Conditions d’utilisation'], ['/risk-disclosure/', 'Avertissement sur les risques'], ['/accessibility/', 'Accessibilité']] },
     ],
@@ -64,7 +64,7 @@ const fr: Words = {
     map: 'Tout au même endroit',
     sites: [
       ['Gotha', 'Enquêtez sur une personne ou une société\u00a0: registres, tribunaux, listes de sanctions et presse.', [['/gotha/', 'gotha.korolevalab.com'], ['/gotha/demo/', 'Démo (en anglais)'], ['/gotha/docs/', 'Docs (en anglais)'], ['/gotha/courses/', 'Cours d’OSINT (en anglais)']]],
-      ['Luft', 'Un desk de risque pour les futures\u00a0: voyez jusqu’où va le bruit avant d’entrer.', [['/luft/', 'luft.korolevalab.com'], ['/luft/#try', 'Démo'], ['/luft/docs/', 'Docs (en anglais)'], ['/luft/tested-setups/', '32 setups à l’épreuve']]],
+      ['Luft', 'Un desk de risque pour les futures\u00a0: voyez jusqu’où va le bruit avant d’entrer.', [['/luft/', 'luft.korolevalab.com'], ['/luft/#try', 'Démo'], ['/luft/docs/', 'Docs (en anglais)'], ['/luft/tested-setups/', '32 setups à l’épreuve'], ['/luft/courses/', 'Cours de trading (en anglais)']]],
       ['Koroleva Lab', 'Due diligence, risque de trading et dates qui font bouger les marchés.', [['/blog/', 'Blog'], ['/calendar/', 'Calendrier économique 2027'], ['/releases/', 'Versions'], ['/research-standards/', 'Règles de recherche']]],
     ],
     lab: 'Du labo', blog: 'Blog',
@@ -518,7 +518,7 @@ const fr: Words = {
   blog: {
     title: 'Blog\u00a0: due diligence et risque de trading · Koroleva Lab', h1: 'Notes du labo',
     lead: 'Ce que nous trouvons dans les documents publics, dans le risque de marché et dans les stratégies de trading trop belles pour être vraies, avec les sources et les calculs.',
-    topics: { 'Due diligence': 'Due diligence', OSINT: 'OSINT', 'Trading risk': 'Risque de trading', 'Testing strategies': 'Stratégies à l’épreuve', Guides: 'Guides' },
+    topics: { 'Due diligence': 'Due diligence', OSINT: 'OSINT', Trading: 'Trading', 'Trading risk': 'Risque de trading', 'Testing strategies': 'Stratégies à l’épreuve', Guides: 'Guides' },
     rss: 'Les nouveaux articles paraissent aussi dans le <a class="more" href="/feed.xml">flux RSS</a>.',
     feed: 'Blog de Koroleva Lab', feedText: 'Articles sur la due diligence, le risque de marché et le test de stratégies de trading.',
     updated: 'Mis à jour le {date}', minutes: '{n} minutes de lecture', onPage: 'Sur cette page', more: 'Autres articles', sources: 'Sources',

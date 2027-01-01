@@ -1,0 +1,236 @@
+---
+/** Twelve news days of 2026 in two rounds of six. The reader knows the news the evening before, chooses a direction and a size for shares and for a ten-year bond, and sees what the day did.
+    A bet of 5 percent loses 5 percent of the account when the market goes the wrong way by its usual day, the average move of the sixty days before. python/frontpage.py counts in the same way. */
+import d from '../../generated/frontpage.json';
+const SIZES = [1, 2, 5, 10, 20, 50], SURE = [50, 60, 70, 80, 90];
+const date = (day: string) => new Date(`${day}T12:00:00Z`).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const days = d.days.map((x) => ({ title: x.title, note: x.note, rows: x.rows, s: x.s, b: x.b, us: x.us, ub: x.ub, y: x.y, date: date(x.day), report: x.report }));
+const one = days[0];
+const MARKETS = [['s', 'Shares', 'S&P 500', one.us], ['b', 'Bond', 'Ten-year US Treasury', one.ub]] as const;
+---
+<figure class="eve" data-eve id="play">
+  <div class="frame">
+    <p class="fig-title">It is the evening before, and you know the news</p>
+    <p class="fig-sub">Twelve days of 2026, in two rounds of six. You begin each round with $10,000.</p>
+    <div class="eve-form eve-seg" role="group" aria-label="Round"><button type="button" data-round="1" aria-pressed="true">Round one, as you like</button><button type="button" data-round="2" aria-pressed="false">Round two, a tenth at most</button></div>
+    <dl class="eve-now" data-f="now">
+      <div><dt>Day</dt><dd><span data-f="count">1</span> of 6</dd></div>
+      <div><dt>You have</dt><dd data-f="money">$10,000</dd></div>
+      <div><dt>Right so far</dt><dd data-f="right">no bets yet</dd></div>
+    </dl>
+    <div data-f="game">
+      <div class="eve-news">
+        <p class="eve-h" data-f="title">{one.title}</p>
+        <table><thead><tr><td></td><th scope="col">Tomorrow</th><th scope="col">Last time</th></tr></thead>
+          <tbody>{[0, 1, 2].map((i) => <tr data-row hidden={!one.rows[i]}><th scope="row">{one.rows[i]?.[0]}</th><td>{one.rows[i]?.[1]}</td><td>{one.rows[i]?.[2]}</td></tr>)}</tbody></table>
+        <p data-f="note">{one.note}</p>
+      </div>
+      <form class="eve-form" data-f="form" autocomplete="off">
+        <div class="eve-two">{MARKETS.map(([m, name, what, usual]) => <fieldset data-market={m}>
+          <legend>{name}<small>{what}. Its usual day is <span data-usual>{usual.toFixed(2)}</span>%.</small></legend>
+          <div class="eve-seg" role="group" aria-label={`${name}, direction`}>{[['1', 'Up'], ['0', 'No bet'], ['-1', 'Down']].map(([v, text]) => <button type="button" data-side={v} aria-pressed="false">{text}</button>)}</div>
+          <p class="eve-q" id={`eve-size-${m}`}>A usual day against you costs</p>
+          <div class="eve-chips six" role="group" aria-labelledby={`eve-size-${m}`}>{SIZES.map((s) => <button type="button" data-size={s} aria-pressed="false">{s}%</button>)}</div>
+          <div data-sure-box hidden>
+            <p class="eve-q" id={`eve-sure-${m}`}>How sure are you?</p>
+            <div class="eve-chips" role="group" aria-labelledby={`eve-sure-${m}`}>{SURE.map((s) => <button type="button" data-sure={s} aria-pressed="false">{s}%</button>)}</div>
+          </div>
+          <p class="eve-was" data-was hidden><b></b><span></span></p>
+        </fieldset>)}</div>
+        <p class="eve-say" aria-live="polite" data-f="say">Choose up, down or no bet for both.</p>
+        <p class="eve-go"><button type="submit" class="eve-main" data-f="go" aria-disabled="true">Show the day</button><a data-f="report" href={one.report} hidden>The report of that day</a></p>
+      </form>
+    </div>
+    <div data-f="end" role="group" aria-label="The end of the round" tabindex="-1" hidden>
+      <dl class="eve-sum"><div><dt>Right</dt><dd data-f="e-right"></dd></div><div><dt>Your account</dt><dd data-f="e-money"></dd></div><div><dt>The same answers at 2% each</dt><dd data-f="e-small"></dd></div></dl>
+      <p data-f="e-text"></p>
+      <table class="eve-days"><thead><tr><th scope="col">Day</th><th scope="col">Shares</th><th scope="col">Bond</th><th scope="col">You had</th></tr></thead>
+        <tbody>{[0, 1, 2, 3, 4, 5].map(() => <tr data-day><th scope="row"></th><td></td><td></td><td></td></tr>)}</tbody></table>
+      <p class="eve-foot">An arrow is your bet, and the number beside it its size.</p>
+      <div data-f="both" hidden>
+        <p class="eve-h">Your two rounds, each played for the first time</p>
+        <table class="eve-days"><thead><tr><td></td><th scope="col">Round one</th><th scope="col">Round two</th></tr></thead>
+          <tbody>{['Right', 'Average bet', 'Your account', 'The same answers at 2%', 'How sure you were'].map((x) => <tr data-pair><th scope="row">{x}</th><td></td><td></td></tr>)}</tbody></table>
+      </div>
+      <p class="eve-form eve-go"><button type="button" class="eve-main" data-f="other">Go to round two</button><button type="button" data-f="again">Play this round again</button></p>
+      <p class="eve-foot">Nothing is saved. Write your numbers down before you leave the page.</p>
+    </div>
+    <noscript><p class="eve-foot">The buttons need JavaScript. Without it, the twelve days and what the markets did are in the table under “Our own twelve days”.</p></noscript>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<noscript><style is:inline>.eve-form { display: none !important; }</style></noscript>
+<script is:inline type="application/json" data-eve-days set:html={JSON.stringify(days).replace(/</g, '\\u003c')} />
+
+<script>
+  type Day = { title: string; note: string; rows: string[][]; s: number; b: number; us: number; ub: number; y: number[]; date: string; report: string };
+  type Market = 's' | 'b';
+  type Bet = { side?: number; size?: number; sure?: number };
+  type Result = { right: number; bets: number; money: number; small: number; size: number; sure: number };
+  const days = JSON.parse(document.querySelector('[data-eve-days]')!.textContent!) as Day[];
+  const root = document.querySelector<HTMLElement>('[data-eve]')!, MARKETS: Market[] = ['s', 'b'], START = 10000, CAP = 10, LENGTH = 6;
+  const at = <T extends HTMLElement>(name: string) => root.querySelector<T>(`[data-f="${name}"]`)!;
+  const box = (m: Market) => root.querySelector<HTMLElement>(`[data-market="${m}"]`)!;
+  const buttons = (e: HTMLElement, name: string) => [...e.querySelectorAll<HTMLButtonElement>(`[data-${name}]`)];
+  const cash = (x: number) => `$${Math.round(x).toLocaleString('en-GB')}`;
+  const pct = (x: number) => `${x < 0 ? '−' : x > 0 ? '+' : ''}${Math.abs(x).toFixed(2)}%`;
+  const off = (b: Element, yes: boolean) => b.setAttribute('aria-disabled', String(yes)), isOff = (b: Element) => b.getAttribute('aria-disabled') === 'true';
+  const name = { s: 'shares', b: 'the bond' };
+
+  let round = 1, i = 0, shown = false, money = START, small = START, bets: Record<Market, Bet> = { s: {}, b: {} };
+  let log: { bets: Record<Market, Bet>; money: number }[] = [];
+  const first: (Result | undefined)[] = [];
+  const day = (k = i) => days[(round - 1) * LENGTH + k];
+  const usual = (d: Day, m: Market) => (m === 's' ? d.us : d.ub);
+  const right = (d: Day, m: Market, b: Bet) => !!b.side && b.side * d[m] > 0;
+  /** What the day makes of one dollar: every bet wins or loses its size, times the number of usual days that the market moved. */
+  const makes = (d: Day, by: Record<Market, Bet>, size?: number) => Math.max(0, 1 + MARKETS.reduce((sum, m) => sum + (by[m].side ? (by[m].side! * (size ?? by[m].size!) * d[m]) / usual(d, m) / 100 : 0), 0));
+
+  function missing() {
+    const open = MARKETS.filter((m) => bets[m].side === undefined);
+    if (open.length) return open.length === 2 ? 'Choose up, down or no bet for both.' : `Now choose for ${name[open[0]]}.`;
+    for (const m of MARKETS) if (bets[m].side) { if (!bets[m].size) return `How much do you bet on ${name[m]}?`; if (round === 2 && !bets[m].sure) return `How sure are you about ${name[m]}? 50% is a guess.`; }
+    const sum = MARKETS.reduce((a, m) => a + (bets[m].side ? bets[m].size! : 0), 0);
+    return round === 2 && sum > CAP ? `Your two bets are ${sum}% together. This round stops at ${CAP}%.` : '';
+  }
+  function held() {
+    const own = MARKETS.filter((m) => bets[m].side), worth = (m: Market) => Math.round((money * bets[m].size!) / usual(day(), m) / 1000) * 1000;
+    if (!own.length) return 'No bet today. You can look at the day.';
+    const lose = own.reduce((a, m) => a + (money * bets[m].size!) / 100, 0);
+    return `For that you ${own.map((m) => `${bets[m].side! < 0 ? 'sell' : 'buy'} ${cash(worth(m))} of ${m === 's' ? 'shares' : 'the bond'}${bets[m].side! < 0 ? ' short' : ''}`).join(' and ')}. If ${own.length === 2 ? 'both go' : 'it goes'} against you by a usual day, you lose ${cash(lose)}.`;
+  }
+
+  function show() {
+    const d = day(), open = missing(), score = log.reduce((a, x, k) => { for (const m of MARKETS) if (x.bets[m].side && day(k)[m]) { a[1] += 1; if (right(day(k), m, x.bets[m])) a[0] += 1; } return a; }, [0, 0]);
+    at('count').textContent = String(i + 1); at('money').textContent = cash(money); at('right').textContent = score[1] ? `${score[0]} of ${score[1]}` : 'no bets yet';
+    at('title').textContent = d.title; at('note').textContent = d.note; at('note').hidden = !d.note;
+    root.querySelectorAll<HTMLTableRowElement>('[data-row]').forEach((r, k) => { r.hidden = !d.rows[k]; [...r.cells].forEach((c, j) => { c.textContent = d.rows[k]?.[j] ?? ''; }); });
+    for (const m of MARKETS) {
+      const e = box(m), b = bets[m], none = !b.side;
+      e.querySelector('[data-usual]')!.textContent = usual(d, m).toFixed(2);
+      e.querySelector<HTMLElement>('[data-sure-box]')!.hidden = round === 1;
+      for (const [key, value] of [['side', b.side], ['size', none ? undefined : b.size], ['sure', none ? undefined : b.sure]] as const) for (const x of buttons(e, key)) {
+        x.setAttribute('aria-pressed', String(value !== undefined && Number(x.dataset[key]) === value));
+        off(x, shown || (key !== 'side' && none) || (key === 'size' && round === 2 && Number(x.dataset.size) > CAP));
+      }
+      const was = e.querySelector<HTMLElement>('[data-was]')!, moved = `${pct(d[m])}${m === 'b' ? `, yield ${d.y[0].toFixed(2)} to ${d.y[1].toFixed(2)}%` : ''}`;
+      const word = !b.side || !d[m] ? '' : right(d, m, b) ? 'right' : 'wrong';
+      was.hidden = !shown; was.classList.toggle('right', shown && word === 'right'); was.classList.toggle('wrong', shown && word === 'wrong');
+      was.querySelector('b')!.textContent = shown ? moved : ''; was.querySelector('span')!.textContent = shown ? (word ? `You were ${word}.` : 'You had no bet.') : '';
+    }
+    at('go').textContent = !shown ? 'Show the day' : money <= 0 || i === LENGTH - 1 ? 'See the round' : 'Next day';
+    off(at('go'), !shown && !!open);
+    at<HTMLAnchorElement>('report').hidden = !shown; at<HTMLAnchorElement>('report').href = d.report;
+  }
+  /** On a phone the next piece of news is above the button that asks for it. */
+  const up = (e: HTMLElement) => { if (e.getBoundingClientRect().top < 0) e.scrollIntoView({ block: 'start' }); };
+  const say = (text: string) => { if (at('say').textContent !== text) at('say').textContent = text; };
+  const ask = () => { show(); say(missing() || held()); };
+
+  function begin(n: number) {
+    round = n; i = 0; shown = false; money = small = START; log = []; bets = { s: {}, b: {} };
+    at('game').hidden = at('now').hidden = false; at('end').hidden = true;
+    root.querySelectorAll<HTMLElement>('[data-round]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.round) === n)));
+    ask();
+  }
+  function look() {
+    const d = day(), had = money;
+    money *= makes(d, bets); small *= makes(d, bets, 2); shown = true;
+    log.push({ bets, money }); show();
+    const change = money - had;
+    say(`${d.date}. ${!bets.s.side && !bets.b.side ? `You still have ${cash(money)}.` : money <= 0 ? 'The account is empty, and the round is over.' : `You ${change < 0 ? 'lost' : 'won'} ${cash(Math.abs(change))} and have ${cash(money)}.`}`);
+  }
+  function next() {
+    if (money <= 0 || i === LENGTH - 1) return finish();
+    i += 1; shown = false; bets = { s: {}, b: {} }; ask(); up(at('now'));
+  }
+  function finish() {
+    const made = log.flatMap((x, k) => MARKETS.filter((m) => x.bets[m].side && day(k)[m]).map((m) => ({ ok: right(day(k), m, x.bets[m]), ...x.bets[m] })));
+    const mean = (f: (x: (typeof made)[number]) => number) => (made.length ? made.reduce((a, x) => a + f(x), 0) / made.length : 0);
+    const r: Result = { right: made.filter((x) => x.ok).length, bets: made.length, money, small, size: mean((x) => x.size!), sure: mean((x) => x.sure ?? 0) };
+    first[round] ??= r;
+    const of = (x: Result) => (x.bets ? `${x.right} of ${x.bets}` : 'no bets'), share = r.bets ? Math.round((100 * r.right) / r.bets) : 0;
+    at('e-right').textContent = of(r); at('e-money').textContent = cash(money); at('e-small').textContent = cash(small);
+    at('e-text').textContent = !r.bets ? 'You made no bet, and you have what you had.'
+      : `${money <= 0 ? `The account was empty after day ${log.length}. ` : ''}Your average bet was ${r.size.toFixed(1).replace('.0', '')}% of the account.${round === 2 ? ` You were ${Math.round(r.sure)}% sure on average, and right in ${share}%.` : ''}`;
+    root.querySelectorAll<HTMLTableRowElement>('[data-day]').forEach((row, k) => {
+      const x = log[k]; row.hidden = !x; if (!x) return;
+      const d = day(k), cell = (m: Market) => `${pct(d[m])}${x.bets[m].side ? ` ${x.bets[m].side! > 0 ? '↑' : '↓'}${x.bets[m].size}` : ''}`;
+      [d.date.replace(/^\w+,? /, '').replace(' 2026', ''), cell('s'), cell('b'), cash(x.money)].forEach((text, j) => { row.cells[j].textContent = text; });
+      MARKETS.forEach((m, j) => { row.cells[j + 1].className = x.bets[m].side && d[m] ? (right(d, m, x.bets[m]) ? 'right' : 'wrong') : ''; });
+    });
+    const [a, b] = [first[1], first[2]]; at('both').hidden = !(a && b);
+    if (a && b) { const line = (x: Result) => [of(x), x.bets ? `${x.size.toFixed(1).replace('.0', '')}%` : 'none', cash(x.money), cash(x.small), x.sure ? `${Math.round(x.sure)}%` : 'not asked'], [p, q] = [line(a), line(b)]; root.querySelectorAll<HTMLTableRowElement>('[data-pair]').forEach((row, k) => { row.cells[1].textContent = p[k]; row.cells[2].textContent = q[k]; }); }
+    at('other').textContent = round === 1 ? 'Go to round two' : 'Go to round one';
+    at('game').hidden = at('now').hidden = true; at('end').hidden = false;
+    at('end').focus({ preventScroll: true }); up(root);
+  }
+
+  for (const m of MARKETS) for (const key of ['side', 'size', 'sure'] as const) for (const x of buttons(box(m), key)) x.addEventListener('click', () => { if (isOff(x)) return; bets[m][key] = Number(x.dataset[key]); ask(); });
+  at('form').addEventListener('submit', (event) => { event.preventDefault(); if (shown) next(); else if (isOff(at('go'))) say(missing()); else look(); });
+  root.querySelectorAll<HTMLElement>('[data-round]').forEach((b) => b.addEventListener('click', () => begin(Number(b.dataset.round))));
+  at('other').addEventListener('click', () => { begin(round === 1 ? 2 : 1); root.querySelector<HTMLElement>(`[data-round="${round}"]`)!.focus({ preventScroll: true }); up(root); });
+  at('again').addEventListener('click', () => { begin(round); root.querySelector<HTMLElement>(`[data-round="${round}"]`)!.focus({ preventScroll: true }); up(root); });
+</script>
+
+<style>
+  .eve [hidden] { display: none !important; }
+  .eve, .eve-now { scroll-margin-top: 14px; }
+  .eve [tabindex]:focus { outline: none; }
+  .eve button { min-height: 44px; padding: 0 14px; border: 1px solid #c9c4d2; border-radius: 6px; background: #fff; color: var(--ink); font: 600 15.5px/1.2 Manrope, sans-serif; cursor: pointer; }
+  .eve button:hover:not([aria-disabled=true]) { border-color: var(--ink); }
+  .eve button[aria-disabled=true] { color: #9b95a6; cursor: default; }
+  .eve button[aria-pressed=true] { position: relative; z-index: 1; border-color: var(--violet); background: var(--pale); color: var(--violet); }
+  .eve .eve-main { padding: 0 22px; border-color: var(--violet); background: var(--violet); color: #fff; }
+  .eve .eve-main:hover:not([aria-disabled=true]) { border-color: var(--violet-dark); background: var(--violet-dark); }
+  .eve .eve-main[aria-disabled=true] { border-color: #c9c4d2; background: var(--tint); color: var(--muted); }
+  .eve-seg { display: flex; }
+  .eve-seg button { flex: 1; }
+  .eve-seg button + button { margin-left: -1px; }
+  .eve .eve-seg button { border-radius: 0; }
+  .eve .eve-seg button:first-child { border-radius: 6px 0 0 6px; }
+  .eve .eve-seg button:last-child { border-radius: 0 6px 6px 0; }
+  .eve-now, .eve-sum { display: grid; grid-template-columns: 90px 1fr 1fr; gap: 16px; margin: 20px 0; }
+  .eve-sum { grid-template-columns: 1fr 1fr 1.3fr; }
+  .eve dt { font-size: 14px; line-height: 1.4; color: var(--muted); }
+  .eve dd { margin: 2px 0 0; font: 700 21px/1.25 Manrope, sans-serif; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .eve-sum dd { font-size: 28px; color: var(--violet); }
+  .eve-news { padding: 20px 22px; border-radius: 8px; background: var(--tint); }
+  .eve .eve-h { margin: 0 0 10px; font: 700 21px/1.3 Manrope, sans-serif; letter-spacing: -.02em; color: var(--ink); }
+  .eve-news p:last-child { margin: 10px 0 0; font-size: 15px; }
+  .eve table { width: 100%; border-collapse: collapse; font-size: 15.5px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+  .eve :is(th, td) { padding: 7px 0 7px 14px; border-top: 1px solid var(--line); text-align: right; font-weight: 400; vertical-align: top; }
+  .eve :is(th, td):first-child { padding-left: 0; text-align: left; }
+  .eve thead :is(th, td) { padding-top: 0; border-top: 0; color: var(--muted); font-size: 14px; }
+  .eve-news tbody td:nth-child(2) { font-weight: 700; color: var(--ink); }
+  .eve-two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 22px; }
+  .eve fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .eve legend { margin-bottom: 10px; padding: 0; font-weight: 700; color: var(--ink); }
+  .eve legend small { display: block; font-size: 14px; line-height: 1.4; font-weight: 400; color: var(--muted); }
+  .eve .eve-q { margin: 12px 0 6px; font-size: 14px; color: var(--muted); }
+  .eve-chips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+  .eve-chips.six { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .eve .eve-chips button { padding: 0; font-size: 14.5px; }
+  .eve .eve-was { min-height: 46px; margin: 12px 0 0; font-size: 15px; line-height: 1.5; }
+  .eve .eve-was b { display: block; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .eve .right, .eve .eve-was.right b { color: var(--violet); }
+  .eve .wrong, .eve .eve-was.wrong b { color: var(--stop); }
+  .eve .eve-say { min-height: 52px; margin: 10px 0 12px; font-size: 16px; line-height: 1.6; color: var(--ink); }
+  .eve .eve-go { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin: 0 0 8px; }
+  .eve-go a { font-size: 15px; }
+  .eve-days { margin: 18px 0 8px; }
+  .eve .eve-foot { margin: 6px 0 16px; font-size: 14px; color: var(--muted); }
+  @media (max-width: 700px) {
+    .eve-two { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .eve-news { padding: 16px 14px; }
+    .eve .eve-was { min-height: 0; margin-top: 10px; }
+    .eve-now { grid-template-columns: auto auto auto; gap: 12px; }
+    .eve-sum { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .eve-sum > :last-child { grid-column: 1 / -1; }
+    .eve dd { font-size: 18px; }
+    .eve-sum dd { font-size: 24px; }
+    .eve button { padding: 0 8px; }
+    .eve table { font-size: 14px; }
+    .eve :is(th, td) { padding-left: 8px; }
+  }
+</style>

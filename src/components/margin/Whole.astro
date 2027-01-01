@@ -1,0 +1,48 @@
+---
+/** The day of the case by the mark price, five minutes a line, with the two liquidation prices and the minute in which one of them is reached. Labels are text over the drawing, so that they stay readable on a phone. */
+import data from '../../generated/margin-days.json';
+import { open, ticks } from './day';
+interface Props { title: string; sub: string; alt: string; levels: { at: number; to: number; text: string; strong?: boolean }[]; over: { at: number; minute: number; text: string }; low: { at: number; minute: number; text: string } }
+const { title, sub, alt, levels, over, low } = Astro.props;
+const d = open(data)[0], EACH = 5, spans = Array.from({ length: 1440 / EACH }, (_, k) => { const cut = [k * EACH, (k + 1) * EACH]; return [Math.max(...d.high.mark.slice(...cut)), Math.min(...d.low.mark.slice(...cut))]; });
+const a = Math.min(...levels.map((l) => l.at)) - 2600, b = Math.max(...spans.map((s) => s[0])) + 900, X = (m: number) => (100 * m) / 1440, Y = (v: number) => (100 * (b - v)) / (b - a), f = (v: number) => v.toFixed(2);
+---
+<figure>
+  <div class="frame">
+    <p class="fig-title">{title}</p><p class="fig-sub">{sub}</p>
+    <div class="lqday" role="img" aria-label={alt}>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        {ticks(a, b).map((v) => <path class="lqday-rule" d={`M0 ${f(Y(v))}H100`} />)}
+        {spans.map(([h, l], k) => <path class="lqday-span" data-high={h} data-low={l} d={`M${f(X(k * EACH + EACH / 2))} ${f(Y(h))}V${f(Math.max(Y(l), Y(h) + .3))}`} />)}
+        {levels.map((l) => <path class:list={['lqday-level', l.strong && 'lqday-strong']} d={`M0 ${f(Y(l.at))}H${f(X(l.to))}`} />)}
+      </svg>
+      {ticks(a, b).map((v) => <i style={`top:${f(Y(v))}%`}>${v.toLocaleString('en-US')}</i>)}
+      {levels.map((l) => <b class:list={['lqday-tag', l.strong && 'lqday-strong']} style={`top:${f(Y(l.at))}%`}>{l.text}</b>)}
+      <u style={`left:${f(X(over.minute + .5))}%;top:${f(Y(over.at))}%`}></u><b class="lqday-over" style={`right:${f(100 - X(over.minute))}%;top:${f(Y(over.at))}%`}>{over.text}</b>
+      <b class="lqday-low" style={`right:${f(100 - X(low.minute))}%;top:${f(Y(low.at))}%`}>{low.text}</b>
+    </div>
+    <div class="lqday-hours" aria-hidden="true">{[0, 6, 12, 18, 24].map((x) => <span style={`left:${f(X(x * 60))}%`}>{x}:00</span>)}</div>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<style>
+  .lqday { position: relative; height: 340px; margin: 14px 62px 0 0; font: 600 13.5px/1.25 Manrope, sans-serif; }
+  .lqday svg { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; overflow: visible; }
+  .lqday path { fill: none; vector-effect: non-scaling-stroke; }
+  .lqday-rule { stroke: #eeebf2; }
+  .lqday-span { stroke: #8d8699; stroke-width: 2.4; }
+  .lqday-level { stroke: var(--ink); stroke-width: 2; }
+  .lqday-level.lqday-strong { stroke: var(--violet); }
+  .lqday i { position: absolute; left: calc(100% + 8px); transform: translateY(-50%); font-style: normal; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .lqday b { position: absolute; white-space: nowrap; font-weight: 600; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff; }
+  .lqday-tag { left: 0; margin-top: 7px; color: var(--ink); }
+  .lqday-tag.lqday-strong { color: var(--violet); }
+  .lqday-over { margin: 7px 10px 0 0; color: var(--stop); }
+  .lqday-low { margin: -9px 10px 0 0; color: var(--muted); }
+  .lqday u { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border: 2px solid #fff; border-radius: 50%; background: var(--stop); }
+  .lqday-hours { position: relative; height: 24px; margin: 6px 62px 0 0; border-top: 1px solid #c9c4d2; font: 500 13.5px/1.3 Manrope, sans-serif; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .lqday-hours span { position: absolute; top: 5px; transform: translateX(-50%); }
+  .lqday-hours span:first-child { transform: none; }
+  .lqday-hours span:last-child { transform: translateX(-100%); }
+  @media (max-width: 600px) { .lqday { height: 300px; margin-right: 54px; font-size: 12.5px; } .lqday-hours { margin-right: 54px; font-size: 12.5px; } .lqday i { left: calc(100% + 5px); } .lqday-span { stroke-width: 1.3; } }
+</style>

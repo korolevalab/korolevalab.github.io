@@ -1,0 +1,23 @@
+---
+/** The fifteen front pages of Elm Wealth's experiment, by the share of players who chose the right direction for shares, the lowest first. No dates, because the game is still played. */
+import d from '../../generated/frontpage.json';
+const pages = d.elm.shares;
+---
+<div class="fifteen" role="img" aria-label={`Share of players who were right about shares, page by page: ${pages.join(', ')} percent`}>
+  <div class="fifteen-plot">
+    <p class="fifteen-half"><span>50%, a coin</span></p>
+    {pages.map((v) => <span class:list={['fifteen-bar', { over: v > 50 }]} style={`height:${v}%`}><b>{v}</b></span>)}
+  </div>
+  <p class="fifteen-axis"><span>Each bar is one front page</span><span>percent of the players</span></p>
+</div>
+<style>
+  .fifteen-plot { position: relative; display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 6px; align-items: end; height: 250px; border-bottom: 1px solid var(--ink); }
+  .fifteen-bar { position: relative; display: block; border-radius: 3px 3px 0 0; background: #c9c4d2; }
+  .fifteen-bar.over { background: var(--violet); }
+  .fifteen-bar b { position: absolute; left: -6px; right: -6px; top: 7px; text-align: center; font: 600 13.5px/1 Manrope, sans-serif; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .fifteen-bar.over b { color: #fff; }
+  :global(.prose) .fifteen-half { position: absolute; left: 0; right: 0; bottom: 50%; z-index: 1; margin: 0; border-bottom: 1px dashed var(--ink); font-size: 14px; line-height: 1.3; color: var(--ink); }
+  .fifteen-half span { position: absolute; left: 0; bottom: 5px; }
+  :global(.prose) .fifteen-axis { display: flex; justify-content: space-between; gap: 16px; margin: 9px 0 4px; font-size: 14px; color: var(--muted); }
+  @media (max-width: 700px) { .fifteen-plot { gap: 3px; height: 210px; } .fifteen-bar b { font-size: 12px; } }
+</style>

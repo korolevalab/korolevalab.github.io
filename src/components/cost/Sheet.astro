@@ -1,0 +1,58 @@
+---
+/** Twenty tosses and an empty sheet that already holds the sums. The file is made in the browser. */
+const count = Array.from({ length: 20 }, (_, i) => i + 1);
+---
+<figure class="slip" data-slip>
+  <div class="slip-in">
+    <p class="slip-title">Toss twenty coins and take the sheet</p>
+    <ol class="slip-row">{count.map((n) => <li data-toss={n}><small>{n}</small><b>?</b></li>)}</ol>
+    <p class="slip-say" role="status" data-say>Heads is a buy, tails a sale. Nothing has been tossed yet.</p>
+    <div class="slip-do"><button type="button" class="go" data-throw>Toss 20 coins</button><button type="button" data-file>Download the sheet, CSV</button><button type="button" data-copy>Copy it for a spreadsheet</button></div>
+    <noscript><p class="slip-say">The buttons need JavaScript. The columns are described below, so the sheet is quickly made by hand.</p></noscript>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+
+<script>
+  import { rows } from './rows';
+  const box = document.querySelector<HTMLElement>('[data-slip]')!, at = <T extends HTMLElement>(name: string) => box.querySelector<T>(`[data-${name}]`)!;
+  let tosses: number[] = [];
+  const say = (text: string) => { at('say').textContent = text; };
+  at('throw').addEventListener('click', () => {
+    tosses = [...crypto.getRandomValues(new Uint8Array(20))].map((x) => (x % 2 ? 1 : -1));
+    tosses.forEach((t, i) => { const li = at(`toss="${i + 1}"`); li.className = t > 0 ? 'buy' : 'sale'; li.querySelector('b')!.textContent = t > 0 ? 'Buy' : 'Sell'; });
+    const buys = tosses.filter((t) => t > 0).length;
+    say(`${buys} ${buys === 1 ? 'buy' : 'buys'} and ${20 - buys} ${buys === 19 ? 'sale' : 'sales'}. They are in the sheet now, so take it before you toss again.`);
+    at('throw').textContent = 'Toss again';
+  });
+  at('file').addEventListener('click', () => {
+    const quoted = rows(tosses).map((r) => r.map((c) => (/[",]/.test(c) ? `"${c.replace(/"/g, '""')}"` : c)).join(',')).join('\r\n');
+    const a = document.createElement('a'), url = URL.createObjectURL(new Blob([quoted + '\r\n'], { type: 'text/csv;charset=utf-8' }));
+    a.href = url; a.download = 'twenty-trades.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  at('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(rows(tosses).map((r) => r.join('\t')).join('\n')); say('Copied. Paste it into the first cell of an empty spreadsheet.'); } catch { say('The browser did not allow copying. Take the file instead.'); }
+  });
+</script>
+
+<style>
+  .slip { margin: 2em 0; }
+  .slip-in { border: 1px solid var(--line); border-radius: 10px; padding: 24px; font: 500 15px/1.45 Manrope, sans-serif; color: var(--text); }
+  .slip p { margin: 0; }
+  .slip .slip-title { font: 600 19px/1.35 Manrope, sans-serif; letter-spacing: -.015em; color: var(--ink); }
+  .slip .slip-row { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; margin: 16px 0 0; padding: 0; list-style: none; }
+  .slip .slip-row li { margin: 0; padding: 7px 4px 8px; border: 1px solid var(--line); border-radius: 8px; text-align: center; }
+  .slip .slip-row li::before { content: none; }
+  .slip-row small { display: block; font-size: 12.5px; line-height: 1.3; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .slip-row b { display: block; font-size: 15px; line-height: 1.3; color: var(--ink); }
+  .slip .slip-row li.buy { border-color: var(--violet); background: var(--violet); }
+  .slip-row li.buy b, .slip-row li.buy small { color: #fff; }
+  .slip .slip-row li.sale { border-color: var(--lilac); background: var(--pale); }
+  .slip .slip-say { margin-top: 12px; min-height: 2.9em; color: var(--text); }
+  .slip-do { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .slip-do button { min-height: 44px; padding: 0 16px; border: 1px solid var(--violet); border-radius: 8px; background: #fff; color: var(--violet); font: 600 15px/1.2 Manrope, sans-serif; cursor: pointer; }
+  .slip-do button.go { background: var(--violet); color: #fff; }
+  .slip-do button:hover { border-color: var(--violet-dark); }
+  .slip-do button.go:hover { background: var(--violet-dark); }
+  @media (max-width: 640px) { .slip-in { padding: 18px 16px; } .slip .slip-row { grid-template-columns: repeat(5, 1fr); } .slip-do button { width: 100%; } }
+</style>

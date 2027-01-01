@@ -1,0 +1,41 @@
+---
+/** How often a rule was right: a dot for what was counted, and a line for the range in which the true share lies 95 times in 100. The dashed line is a coin. */
+interface Hit { bets: number; right: number; share: number; low: number; high: number }
+interface Props { rows: [name: string, what: string, hit: Hit, strong?: boolean][] }
+const { rows } = Astro.props;
+const LOW = 20, HIGH = 100, x = (v: number) => (100 * (v - LOW)) / (HIGH - LOW);
+---
+<div class="guess">
+  {rows.map(([name, what, h, strong]) => <div class:list={['guess-row', { strong, first: name }]}>
+    <p><b>{name}</b><span>{what}</span></p>
+    <div class="guess-line" role="img" aria-label={`${name} ${what}: right in ${h.right} of ${h.bets}, ${h.share} percent, range ${h.low} to ${h.high}`}><i class="coin" style={`left:${x(50)}%`}></i><i class="range" style={`left:${x(h.low)}%;width:${x(h.high) - x(h.low)}%`}></i><i class="dot" style={`left:${x(h.share)}%`}></i></div>
+    <p class="guess-n">{Math.round(h.share)}%<small>{h.right} of {h.bets}</small></p>
+  </div>)}
+  <div class="guess-row guess-axis" aria-hidden="true"><p></p><div class="guess-line">{[25, 50, 75, 100].map((v) => <span class:list={[{ spare: v === 25 || v === 75 }]} style={`left:${x(v)}%`}>{v === 50 ? '50, a coin' : v}</span>)}</div><p class="guess-n">right</p></div>
+</div>
+<style>
+  .guess-row { display: grid; grid-template-columns: 218px minmax(0, 1fr) 92px; gap: 16px; align-items: center; }
+  .guess-row.first:not(:first-child) { border-top: 1px solid var(--line); }
+  :global(.prose) .guess-row p { margin: 0; padding: 7px 0; font-size: 15px; line-height: 1.35; }
+  .guess-row p b { display: inline-block; width: 96px; white-space: nowrap; color: var(--ink); }
+  .guess-line { position: relative; align-self: stretch; min-height: 34px; }
+  .guess-line i { position: absolute; }
+  .guess-line .coin { top: 0; bottom: 0; border-left: 1px dashed var(--ink); }
+  .guess-line .range { top: 50%; height: 4px; margin-top: -2px; border-radius: 2px; background: #c9c4d2; }
+  .guess-line .dot { top: 50%; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border-radius: 50%; background: #6a6476; }
+  .strong .range { background: var(--lilac); }
+  .strong .dot { background: var(--violet); }
+  :global(.prose) .guess-row .guess-n { text-align: right; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .guess-n small { display: block; font-weight: 400; font-size: 13.5px; color: var(--muted); }
+  :global(.prose) .guess-axis { border-top: 1px solid var(--ink); }
+  :global(.prose) .guess-axis .guess-n { font-weight: 400; font-size: 14px; color: var(--muted); }
+  .guess-axis span { position: absolute; top: 7px; transform: translateX(-50%); font-size: 14px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .guess-axis span:last-child { transform: translateX(-100%); }
+  @media (max-width: 700px) {
+    .guess-row { grid-template-columns: 84px minmax(0, 1fr) 62px; gap: 10px; }
+    .guess-row p b { display: block; width: auto; }
+    :global(.prose) .guess-row p { font-size: 14px; }
+    .guess-n small { font-size: 12px; }
+    .guess-axis .spare { display: none; }
+  }
+</style>

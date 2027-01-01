@@ -1,0 +1,34 @@
+---
+/** Spread by day and by night, in dollars for a round trip of $1,000, on a scale where every step is ten times the one before. */
+import d from '../../generated/cost.json';
+const low = Math.log10(.1), high = Math.log10(40), at = (x: number) => (100 * (Math.log10(x) - low)) / (high - low);
+const rows = d.nights.map(([name, day, night]) => ({ name: name as string, day: (day as number) / 10, night: (night as number) / 10 })), usd = (x: number) => `$${x.toFixed(2)}`;
+---
+<div class="dusk">
+  {rows.map((r) => <div class="dusk-row">
+    <p>{r.name}<span>{(r.night / r.day).toFixed(1)} times</span></p>
+    <div class="dusk-line"><i style={`left:${at(r.day)}%;width:${at(r.night) - at(r.day)}%`}></i><u class="day" style={`left:${at(r.day)}%`}></u><u class="night" style={`left:${at(r.night)}%`}></u><b class="day" style={`left:${at(r.day)}%`}>{usd(r.day)}</b><b class="night" style={`left:${at(r.night)}%`}>{usd(r.night)}</b></div>
+  </div>)}
+  <div class="dusk-axis" aria-hidden="true">{[.1, 1, 10].map((x) => <span style={`left:${at(x)}%`}>{x < 1 ? '10 cents' : `$${x}`}</span>)}</div>
+  <p class="dusk-key"><u class="day"></u>By day<u class="night"></u>At night</p>
+</div>
+<style>
+  .dusk { margin-top: 18px; font: 500 15px/1.4 Manrope, sans-serif; color: var(--text); }
+  .dusk p { margin: 0; }
+  .dusk-row { padding: 10px 0 6px; border-top: 1px solid var(--line); }
+  .dusk-row p { display: flex; justify-content: space-between; gap: 12px; }
+  .dusk-row p span { flex: none; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .dusk-line { position: relative; height: 46px; margin: 0 34px 0 22px; }
+  .dusk-line i { position: absolute; top: 12px; height: 2px; background: var(--lilac); }
+  .dusk u { display: inline-block; box-sizing: border-box; width: 14px; height: 14px; border-radius: 50%; text-decoration: none; }
+  .dusk u.day { border: 3px solid var(--violet); background: #fff; }
+  .dusk u.night { background: var(--violet-dark); }
+  .dusk-line u { position: absolute; top: 6px; margin-left: -7px; }
+  .dusk-line b { position: absolute; top: 24px; transform: translateX(-50%); font-size: 14px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .dusk-line b.day { transform: translateX(-72%); }
+  .dusk-line b.night { transform: translateX(-28%); }
+  .dusk-axis { position: relative; height: 30px; margin: 0 34px 0 22px; border-top: 1px solid #c9c4d2; font-size: 13.5px; color: var(--muted); }
+  .dusk-axis span { position: absolute; top: 6px; transform: translateX(-50%); white-space: nowrap; }
+  .dusk-key { display: flex; align-items: center; gap: 7px; font-size: 14px; }
+  .dusk-key u + u, .dusk-key u.night { margin-left: 12px; }
+</style>

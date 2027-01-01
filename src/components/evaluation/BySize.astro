@@ -1,0 +1,45 @@
+---
+/** Accounts of the first draw that pass, out of 1,000, by the number of contracts: the trader with the advantage under three limits, and the coin. */
+import d from '../../generated/evaluation.json';
+const sizes = Array.from({ length: 10 }, (_, i) => String(i + 1)) as (keyof typeof d.draw.small.close)[], get = (who: 'small' | 'coin', kind: 'static' | 'close' | 'intraday') => sizes.map((m) => d.draw[who][kind][m].passed);
+const lines = [{ name: 'never moves', v: get('small', 'static'), c: 'fixed' }, { name: 'follows the days', v: get('small', 'close'), c: 'main' }, { name: 'follows open profit', v: get('small', 'intraday'), c: 'tight' }, { name: 'a coin', v: get('coin', 'close'), c: 'coin' }];
+function draw(w: number, h: number) {
+  const left = 44, right = w < 500 ? 14 : 138, top = 10, foot = 40, X = (i: number) => +(left + 8 + (i * (w - left - right - 16)) / 9).toFixed(1), Y = (v: number) => +(top + ((1000 - v) * (h - top - foot)) / 1000).toFixed(1);
+  let s = '';
+  for (let v = 0; v <= 1000; v += 250) s += `<path class="rule" d="M${left} ${Y(v)}H${w - right}"/><text class="end" x="${left - 7}" y="${Y(v) + 4}">${v.toLocaleString('en-US')}</text>`;
+  sizes.forEach((m, i) => { s += `<text class="mid" x="${X(i)}" y="${h - 22}">${m}</text>`; });
+  s += `<text class="mid" x="${(X(0) + X(9)) / 2}" y="${h - 3}">micro contracts in every trade</text>`;
+  for (const l of lines) s += `<path class="ln ${l.c}" d="M${l.v.map((v, i) => `${X(i)} ${Y(v)}`).join('L')}"/>${l.v.map((v, i) => `<circle class="pt ${l.c}" cx="${X(i)}" cy="${Y(v)}" r="3.5"/>`).join('')}`;
+  const at = (x: number, y: number, text: string, c = '', more = '') => `<text class="k ${c}" x="${x}" y="${y}"${more}>${text}</text>`;
+  if (w >= 500) s += at(X(9) + 12, Y(lines[0].v[9]) + 4, `never moves`) + at(X(9) + 12, Y(lines[1].v[9]) + 4, 'follows the days', 'vio') + at(X(9) + 12, Y(lines[2].v[9]) - 1, 'follows open profit') + at(X(9) + 12, Y(lines[3].v[9]) + 15, 'a coin', 'mut');
+  else s += at(X(2) + 4, Y(lines[0].v[2]) - 12, 'never moves') + at(X(9) + 4, Y(lines[1].v[9]) + 17, 'the days', 'vio', ' text-anchor="end"') + at(X(4) - 2, Y(lines[2].v[3]) + 27, 'open profit', '', ' text-anchor="end"') + at(X(9) + 4, Y(lines[3].v[9]) + 22, 'a coin', 'mut', ' text-anchor="end"');
+  return s;
+}
+---
+<figure>
+  <div class="frame">
+    <p class="fig-title">One contract passes most often, whatever the limit does</p>
+    <p class="fig-sub">Passes among 1,000 traders who earn $10 for each $100 at risk, by the way their limit moves. In grey the coin.</p>
+    <div class="bysize" role="img" aria-label={lines.map((l) => `${l.name}: ${l.v.join(', ')}`).join('; ')}><svg class="wide" viewBox="0 0 700 360" aria-hidden="true" set:html={draw(700, 360)} /><svg class="slim" viewBox="0 0 340 360" aria-hidden="true" set:html={draw(340, 360)} /></div>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<style>
+  .bysize { margin-top: 0; }
+  .bysize svg { display: block; width: 100%; height: auto; font: 500 13px/1 Manrope, sans-serif; }
+  .bysize .slim { display: none; }
+  .bysize :global(text) { fill: var(--muted); font-variant-numeric: tabular-nums; }
+  .bysize :global(.k) { fill: var(--ink); font-weight: 600; }
+  .bysize :global(.k.vio) { fill: var(--violet); }
+  .bysize :global(.k.mut) { fill: var(--muted); }
+  .bysize :global(.mid) { text-anchor: middle; }
+  .bysize :global(.end) { text-anchor: end; }
+  .bysize :global(.rule) { stroke: #eeebf2; }
+  .bysize :global(.ln) { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+  .bysize :global(.pt) { fill: var(--ink); stroke: #fff; stroke-width: 1; }
+  .bysize :global(.ln.main) { stroke: var(--violet); stroke-width: 3; }
+  .bysize :global(.pt.main) { fill: var(--violet); }
+  .bysize :global(.ln.coin) { stroke: #a39cb0; stroke-width: 2; }
+  .bysize :global(.pt.coin) { fill: #a39cb0; }
+  @media (max-width: 600px) { .bysize .wide { display: none; } .bysize .slim { display: block; } .bysize svg { font-size: 12.5px; } }
+</style>

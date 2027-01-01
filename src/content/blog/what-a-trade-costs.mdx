@@ -1,0 +1,238 @@
+---
+title: "What a trade costs before the price moves"
+search: "What does a trade really cost?"
+summary: "American shares now trade 23 hours a day. An exercise in adding up spread, fees and slippage, at noon and at three in the morning."
+topic: "Trading"
+date: "2027-01-01"
+sources:
+  - "What customers paid: monthly reports on order execution, November 2026, <a href=\"https://public.s3.com/rule605/hood/HOOD202611.zip\">Robinhood by share</a>, and the short reports of <a href=\"https://public.s3.com/rule605/\">six other brokers</a>. The rule behind them: <a href=\"https://www.govinfo.gov/content/pkg/FR-2025-10-02/pdf/2025-19316.pdf\">Federal Register, 2 October 2025</a>"
+  - "Prices of 23 to 30 December 2026 and the shape of the day: recorded order book of the exchange IEX. Data provided for free by IEX. By accessing or using IEX Historical Data, you agree to the <a href=\"https://iextrading.com/iex-historical-data-terms/\">IEX Historical Data Terms of Use</a>."
+  - "Ether on Binance: <a href=\"https://data.binance.vision/?prefix=data/spot/daily/aggTrades/ETHUSDT/\">all trades of ETHUSDT</a>, 23 to 30 December 2026, and the <a href=\"https://www.binance.com/en/fee/trading\">price list</a>, read on 1 January 2027"
+  - "Ether in the pool: the Ethereum ledger, read at past blocks through a <a href=\"https://developers.cloudflare.com/web3/ethereum-gateway/\">public gateway</a>. The pool has the address <span style=\"word-break:break-all\">0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640</span>."
+  - "The first nights: Christine Idzelis, <a href=\"https://finance.yahoo.com/markets/stocks/articles/23-5-stock-trading-going-114600857.html\">MarketWatch</a>, 8 December 2026; <a href=\"https://massive.com/blog/inside-the-first-week-of-23-5-overnight-trading\">Massive</a>, 11 December 2026; <a href=\"https://www.wealthdaily.com/the-numbers-are-in-on-23-hour-trading/\">Wealth Daily</a> on the figures of Goldman Sachs"
+  - "Nights before that: Gregory Eaton, Andriy Shkilko and Ingrid Werner, <a href=\"https://www.aeaweb.org/conference/2026/program/paper/kRz7yE6Q\">Nocturnal Trading</a>, December 2025; staff of the SEC, <a href=\"https://www.sec.gov/files/2026_TM_Overnight_Trading_Roundtable_Memo_090926.pdf\">data for the roundtable on 24-hour trading</a>, September 2026"
+  - "Costs in the 1990s: Brad Barber and Terrance Odean, <a href=\"https://faculty.haas.berkeley.edu/odean/Papers%20current%20versions/Individual_Investor_Performance_Final.pdf\">Trading Is Hazardous to Your Wealth</a>, Journal of Finance, April 2000"
+  - "The futures contract: <a href=\"https://www.cftc.gov/filings/ptc/ptc041519cmedcm001.pdf\">filing of the exchange with the CFTC</a>, April 2019. Its fees: <a href=\"https://www.prorealtime.com/en/interactive-brokers/fees/futures\">broker</a> and <a href=\"https://investors.interactivebrokers.com/en/accounts/fees/CME.php\">exchange</a>. The option: Bryzgalova, Pavlova and Sikorskaya, <a href=\"https://lbsresearch.london.edu/id/eprint/2827\">Retail Trading in Options and the Rise of the Big Three Wholesalers</a>, 2023"
+  - "All other numbers were computed for this article. The tosses come from the generator mulberry32, seeds 1 to 1,000."
+---
+
+import Night from '../../components/cost/Night.astro';
+import Shape from '../../components/cost/Shape.astro';
+import Sheet from '../../components/cost/Sheet.astro';
+import Size from '../../components/cost/Size.astro';
+import Toll from '../../components/cost/Toll.astro';
+import Twenty from '../../components/cost/Twenty.astro';
+import Figure from '../../components/Figure.astro';
+import Shot from '../../components/place/Shot.astro';
+import Table from '../../components/Table.astro';
+import d from '../../generated/cost.json';
+
+{/* Every number computed for this post comes from python/cost.py. */}
+
+export const usd = (v) => `${v < -0.004 ? '−\u2060' : ''}$${Math.abs(v).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+export const big = d.toss[d.large];
+export const low = d.toss[d.cheap];
+export const eth = d.toss.ether;
+export const bin = d.toss.binance;
+export const bp = (x) => usd(x / 10);
+/** A round trip in the pool at noon, the network included, and on Binance, in dollars. */
+export const pool = (s) => (Number(s) * d.pool.noon[s]) / 1e4 + d.pool.noon.gas;
+export const there = (s) => (Number(s) * d.binance.sizes[s].all) / 1e4;
+
+On Sunday 6 December 2026, at nine in the evening New York time, American stock exchanges opened for their first night. The [first share of Nvidia](https://massive.com/blog/inside-the-first-week-of-23-5-overnight-trading) went for $137.00. Whoever bought one that night and sold it again at once lost [about 8 cents](https://longbridge.com/en/news/307934806). On the Friday before, in daylight, the same round trip had cost about 2.
+
+Nobody sent a bill. The 8 cents are the distance between the price at which you can buy and the price at which you can sell, and no statement has a line for it.
+
+So what does a trade cost? That distance, plus fees, plus what a large order adds, plus every night you hold, plus the change into dollars if your money is in something else. For $1,000 of Nvidia in daylight it comes to about 17 cents. For the same sum in a weekly option it is around $126. The price has to go that far your way before you have earned anything.
+
+## Five ways to pay
+
+**The spread.** A market shows two prices. You buy at the higher one, the ask, and sell at the lower one, the bid. The gap can't be smaller than the smallest step of the price, the tick. For American shares from a dollar upwards the tick is one cent. [Until 2001](https://www.govinfo.gov/content/pkg/GAOREPORTS-GAO-05-535/html/GAOREPORTS-GAO-05-535.htm) it was a sixteenth of a dollar. Half a cent for some shares has been [put off](https://www.govinfo.gov/content/pkg/FR-2026-06-15/html/2026-11997.htm) until November 2027. A cent is nothing at $160. At $3.17 it is 0.32%.
+
+**The fee.** Many brokers take nothing for American shares, and what remains is a levy on sales of [$20.60 per million dollars](https://www.finra.org/rules-guidance/notices/information-notice-20260317), 2 cents on $1,000. For coins it depends on the door. An order that is filled at once costs 0.80% on the first line of [Kraken's price list](https://www.kraken.com/pro/fees) and 0.10% on [that of Binance](https://www.binance.com/en/fee/trading). On $1,000 that makes $16 there and back, or $2.
+
+**Slippage.** The best price is good for a limited number of shares. A larger order takes those and moves on to worse prices.
+
+**The nights.** Money borrowed to buy shares costs 5.64% a year [at one broker](https://www.interactivebrokers.com/en/trading/margin-rates.php), 16 cents a night for $1,000. Perpetual contracts on coins charge funding instead, often from a base of [0.01% every eight hours](https://www.bybit.com/en/help-center/article/Introduction-to-Funding-Rate). That is 30 cents a day, and about $110 in a year.
+
+**The currency.** From an account in pounds or euros every purchase of an American share changes money, and every sale changes it back. Published fees go from [0.03%](https://www.interactivebrokers.ie/en/trading/us-stock-trading-costs-for-uk-and-eu.php) to [0.7%](https://www.ig.com/uk/help-and-support/investments-c4a66529/share-dealing-and-isas-58c5d97a/fees-and-charges-7aa72ae2/what-are-igs-currency-conversion-fees-for-share-dealing-78fe3522) each way. At 0.7% a round trip of $1,000 costs $14, about a hundred times the spread of Nvidia.
+
+For spread and slippage there is a public source that few people know. Since August 2026 every American broker with 100,000 customer accounts has to [publish each month](https://www.govinfo.gov/content/pkg/FR-2025-10-02/pdf/2025-19316.pdf) what its customers really paid, share by share and by size of the order.
+
+<Figure title="Large orders pay more for every $1,000" sub="Cost of a round trip per $1,000, market orders by size of the order, November 2026"><Size slot="chart" />Measured from the middle between bid and ask. Source: report of Robinhood under Rule 605, November 2026. In AMC only 10 orders were larger than $200,000.</Figure>
+
+Small orders do better than the quoted spread, because the trading firms that fill them give part of it back. The ten largest orders in AMC paid more than double the spread they saw.
+
+## What is known about the night
+
+<Figure title="At night the spread is two to eight times as wide" sub="Spread on a round trip of $1,000, by day and at night"><Night slot="chart" />Each step of the scale is ten times the one before. Sources: <a href="https://www.aeaweb.org/conference/2026/program/paper/kRz7yE6Q">Eaton, Shkilko and Werner</a> for early 2024, <a href="https://longbridge.com/en/news/307934806">Zhitong</a> for Nvidia, Goldman Sachs as <a href="https://www.wealthdaily.com/the-numbers-are-in-on-23-hour-trading/">reported in the press</a> for the two groups. We turned all of them into dollars.</Figure>
+
+It gets cheaper as the night goes on. For the 15 most traded names the data firm Massive [measured](https://massive.com/blog/inside-the-first-week-of-23-5-overnight-trading) 0.12% in the hour after nine and 0.09% at one in the morning.
+
+The regulator saw it coming. When it allowed the first exchange to stay open at night, it quoted what brokers have to tell their customers.
+
+<Shot name="warning" from="cost" alt="A paragraph of the order. SRO rules require firms to provide disclosures to customers that extended hours trading involves material trading risks, including the possibility of lower liquidity, high volatility, changing prices, unlinked markets, an exaggerated effect from news announcements, wider spreads.">From the order of the SEC on the exchange 24X, <a href="https://www.govinfo.gov/content/pkg/FR-2024-12-06/pdf/2024-28551.pdf">Federal Register of 6 December 2024</a>, page 97110. We marked two words.</Shot>
+
+And some things nobody has published yet, as far as we could find:
+
+- **Official figures on spreads at night.** The SEC's staff published [26 pages of data](https://www.sec.gov/files/2026_TM_Overnight_Trading_Roundtable_Memo_090926.pdf) in September. They count shares and dollars, and the word spread doesn't occur.
+- **What small orders really got.** The monthly reports only cover market orders that arrive between 9:30 and 4.
+- **A number for your share.** The published ones are averages of large groups, or Nvidia.
+
+Even the size of the first night, 184.8 million shares worth $2.3 billion on all exchanges together, comes from [the head of a competitor](https://finance.yahoo.com/markets/stocks/articles/23-5-stock-trading-going-114600857.html). By his count three private systems traded $5.6 billion that night.
+
+## What you have
+
+A calculator with eight markets in it, in which every number can be changed.
+
+<Toll>The buttons show the cost of one round trip as a share of the position. A tick is the smallest step of the price.</Toll>
+
+And a sheet for twenty trades, with the sums already in it.
+
+<Sheet>The tosses are your browser's random numbers, and nothing is stored or sent. If the file opens in a single column, use the copy button.</Sheet>
+
+For each trade you write down bid and ask at the start and at the end, and the two prices you got. The sheet works out the result from middle to middle, as if trading were free, and the one you really had.
+
+## Your assignment
+
+You need a practice account with any broker or exchange, and an hour, plus a look at the screen at four fixed times. Hand in one page.
+
+1. Choose a large share, a share under $5 and a coin. Write down why, before you have seen their spreads.
+2. Note bid and ask of all three at four moments of one day, New York time: at 3 in the morning, one minute after the opening at 9:30, at noon, and one minute before the close at 4.
+3. Work out what it costs to buy and sell $1,000 at once, each time in dollars, in percent and in ticks.
+4. Toss a coin twenty times. Heads buys $1,000 in the practice account, tails sells it. Close each trade after 25 minutes, whatever it did, and fill in the sheet.
+5. Compare the sum before costs with the sum after costs. The difference has to equal the costs you wrote down. If it doesn't, find the line that is wrong.
+6. Say how far each of the three usually goes in 25 minutes, and how much of that the costs take.
+
+<div class="hints">
+<details>
+<summary>I can only see one price</summary>
+
+That is the last trade. Look for "bid" and "ask", "buy" and "sell" or an order ticket, where both appear before you confirm. If there is only one price anywhere, you can't see what you pay, which belongs on your page.
+
+</details>
+<details>
+<summary>Do I have to get up at three?</summary>
+
+Three in the morning in New York is nine in the morning in Paris. In America the hour after nine in the evening will do, but note the time, because that hour is dearer.
+
+</details>
+<details>
+<summary>The check is not zero</summary>
+
+Usually a price stands on the wrong side. Who buys pays the ask and later gets the bid. Who sells first gets the bid and later pays the ask.
+
+</details>
+</div>
+
+<div class="halt"><b>Stop here and write your page</b><p>Below are our three markets and our twenty tosses.</p></div>
+
+## What we found
+
+### First we believed the wrong book
+
+We worked on recorded days, 23, 24, 28, 29 and 30 December 2026. The exchange IEX gives away its complete order book. For the small share we had a neat rule: of the {d.halfway.of.toLocaleString('en-GB')} American listings that aren't funds and were traded there on all five days, take the one in the middle of the list by turnover.
+
+On this book its spread at noon was {(d.halfway.noon_bp / 100).toFixed(1)}%. Even Tesla showed {(d.shape.noon_bp.TSLA / 100).toFixed(2)}%. The month before, customers of Robinhood saw {(d.fills.TSLA[0].quoted_bp / 100).toFixed(2)}% on average in Tesla, because their orders meet the best price of all exchanges, and IEX has [8.6% of the trading on exchanges](https://www.iex.io/news). One order book is one shop window.
+
+So we took the costs of shares from the monthly report, and kept IEX for the prices and the shape of the day. The report also gave us a better rule. The large share is the one with the most market orders in it, Nvidia with {(d.why.large / 1e6).toFixed(1)} million. The small one is the first on the same list that cost between $1 and $5 in November and on all five days: AMC, the cinemas, in place {d.why.rank}.
+
+The coin is ether, and we bought it at two places. One is a pool on the Ethereum ledger. A formula sets the price there, the fee is fixed at 0.05%, and every past moment can be looked up again.
+
+The other is Binance, which [gives away](https://data.binance.vision/) every trade with its time and the side that was in a hurry. Those files have no order book either, so we measured the gap between a purchase and a sale within a hundredth of a second. Usually it was {Math.round(100 * d.binance.spread)} cents on a coin of {usd(d.ether.first).slice(0, -3)}. The real spread is smaller, because the price can move in between.
+
+### The four moments
+
+<Figure title="One minute after the opening the spread is sixteen times the one at noon" sub="Average spread in each minute on the exchange IEX, noon to 12:30 = 1, middle of the 100 most traded shares"><Shape slot="chart" />Middle of the four full days between 23 and 30 December 2026. Each line of the scale is about twice the one below. Data provided for free by <a href="https://iextrading.com/iex-historical-data-terms/">IEX</a>.</Figure>
+
+This is one exchange in a quiet week, and others may fill up sooner. But ten minutes of patience bring the sixteen down to five, and half an hour to less than three. For AMC the hour hardly matters. Its spread stands at one cent nearly all day, and the rules don't allow less.
+
+In ether the hour matters as little. What counts is the place and the size of the order.
+
+<Table head={['In the pool, round trip of', '3 a.m.', '9:31 a.m.', 'Noon', '3:59 p.m.']} num={[1, 2, 3, 4]} rows={['1000', '10000', '100000'].map((s) => [`$${Number(s).toLocaleString('en-GB')}`, ...['night', 'first', 'noon', 'last'].map((k) => `${(d.pool[k][s] / 100).toFixed(2)}%`)])} />
+
+Average of the five days. In the first line nearly all of it is the fee, twice 0.05%. The network took another {Math.round(100 * d.pool.noon.gas)} cents at noon. A large order pushes the price away from itself, and the formula makes it pay for that.
+
+On Binance it's the other way round. The fee is twice as high, and there is plenty to buy. We looked at {d.binance.sizes['1000'].orders.toLocaleString('en-GB')} orders of about $1,000 and {d.binance.sizes['100000'].orders.toLocaleString('en-GB')} of about $100,000, and compared what each one paid with its own first price. Even the large ones slipped by only {(d.binance.sizes['100000'].extra / 100).toFixed(3)}%.
+
+<Table head={['Round trip, all in', 'Pool at noon', 'Binance']} num={[1, 2]} rows={['1000', '10000', '100000'].map((s) => [`$${Number(s).toLocaleString('en-GB')}`, usd(pool(s)), usd(there(s))])} />
+
+For a thousand dollars the pool costs about half as much. For a hundred thousand it's Binance. Somewhere between lies a size where they are equal, and it's worth knowing on which side of it you trade.
+
+### Twenty tosses
+
+Four trades a day, at 9:31, 10:30, 11:30 and 12:30, each held for 25 minutes, with the same tosses everywhere. For the shares we put the average spread of November around the recorded price, 2 cents for Nvidia and 1 cent for AMC. On Binance it was the gap of {Math.round(100 * d.binance.spread)} cents, and the fee.
+
+<Table head={['20 trades of $1,000', 'Before costs', 'Costs', 'After costs']} num={[1, 2, 3]} rows={[['Nvidia', big], ['AMC', low], ['Ether in the pool', eth], ['Ether on Binance', bin]].map(([n, x]) => [n, usd(x.total.before), usd(x.total.costs), usd(x.total.after)])} />
+
+Before and after differ by exactly the costs, in every line and in the sum, so the sheet is right. In AMC {low.total.won_before} trades were ahead before costs and {low.total.won_after} after them.
+
+Our luck was nothing special, and one row of tosses says little. So we tossed 1,000 rows for the same twenty moments. The luck was different each time, and the costs were the same to the cent. On Binance {Math.round(10 * bin.crowd.up_before)} rows were ahead before costs and {Math.round(10 * bin.crowd.up_after) === 2 ? 'two' : Math.round(10 * bin.crowd.up_after)} after them.
+
+<Figure title="Costs turn a fair coin into a losing one" sub="Rows of twenty tosses that end above zero, of 1,000"><Twenty slot="chart" />$1,000 a trade. Share prices: data provided for free by <a href="https://iextrading.com/iex-historical-data-terms/">IEX</a>. Ether: the Ethereum ledger and the trades of Binance.</Figure>
+
+In 25 minutes AMC moved {(low.move / 100).toFixed(2)}% on average, about {usd(low.move / 10)} on $1,000, and a round trip took {usd(low.total.costs / 20)} of it. That's half the usual move. In Nvidia it was {Math.round((100 * big.total.costs) / 20 / (big.move / 10))} percent, in ether {Math.round((100 * eth.total.costs) / 20 / (eth.move / 10))} in the pool and {Math.round((100 * bin.total.costs) / 20 / (bin.move / 10))} on Binance.
+
+<div class="hints">
+<details>
+<summary>All twenty trades in AMC</summary>
+
+<Table head={['', 'Toss', 'In', 'Out', 'Before', 'Costs', 'After']} num={[2, 3, 4, 5, 6]} rows={low.rows.map((r, i) => [String(i + 1), r.buy ? 'Buy' : 'Sell', usd(r.in), usd(r.out), usd(r.before), usd(r.spread + r.fees), usd(r.after)])} />
+
+Four a day from 23 December on, prices at the end of the minute. Data provided for free by IEX.
+
+</details>
+</div>
+
+With the fills that Robinhood's customers got in November our costs in AMC would have been about {usd((low.total.spread * d.fills.AMC[0].paid) / d.spread.AMC + low.total.fees)} instead of {usd(low.total.costs)}. We kept the quoted spread, because it's what you can see before you trade.
+
+### A year of it
+
+Four round trips a day for 250 days are 1,000. In AMC that costs {usd((1000 * low.total.costs) / 20)}, {((1000 * low.total.costs) / 20 / 1000).toFixed(1)} times the position, and in Nvidia {usd((1000 * big.total.costs) / 20)}. In ether the place alone makes the difference between {usd((1000 * eth.total.costs) / 20)} and {usd((1000 * bin.total.costs) / 20)}.
+
+It used to be worse. In the 1990s an average round trip took [about 4%](https://faculty.haas.berkeley.edu/odean/Papers%20current%20versions/Individual_Investor_Performance_Final.pdf). Of 66,465 households at one American broker, those who traded most earned 11.4% a year while the market returned 17.9%. The authors blame the costs and the number of trades.
+
+## The page we would hand in
+
+> **What it costs.** Buying and selling $1,000 at once: {usd(big.total.costs / 20)} in Nvidia (0.017%, 3 ticks), {usd(low.total.costs / 20)} in AMC (0.27%, 2 ticks), {usd(eth.total.costs / 20)} for ether in the pool ({(eth.total.costs / 20 / 10).toFixed(2)}%) and {usd(bin.total.costs / 20)} on Binance ({(bin.total.costs / 20 / 10).toFixed(2)}%). Ticks are rounded up, since a price can't move by less than one. Shares at the average quoted spread of November 2026, ether as recorded.
+>
+> **When.** One minute after the opening, spreads on IEX were about 16 times those at noon, in the last minute 5 times. AMC and ether cost much the same at any hour.
+>
+> **Twenty tosses.** Before costs {usd(big.total.before)} in Nvidia, {usd(low.total.before)} in AMC, {usd(eth.total.before)} in the pool and {usd(bin.total.before)} on Binance. After costs {usd(big.total.after)}, {usd(low.total.after)}, {usd(eth.total.after)} and {usd(bin.total.after)}. The differences equal the costs in the sheet.
+>
+> **What it means.** A method for 25-minute trades in AMC has to beat half the usual move before it earns a cent. In Nvidia the costs are a small part of it. In ether the place decides, and for small orders it's the pool.
+>
+> **What we don't know.** The spread in AMC at three in the morning. We found no published figure, and our data has no night. Nor can we put the four moments of the two shares into dollars, because the report is an average of the month.
+>
+> **What we would do differently.** Write down real quotes at each toss. Our share costs are a monthly average and hide the dear minutes, above all in the five trades at 9:31.
+
+## Mark your page
+
+This scale is ours, there is no official one.
+
+<Table head={['What to look for', 'Points']} num={[1]} rows={[
+  ['The three markets were chosen by a rule, written down before the spreads were seen', '10'],
+  ['Bid and ask for all three at the four moments, each with its minute', '20'],
+  ['The round trip in dollars, percent and ticks, without a slip', '15'],
+  ['Twenty trades in the sheet, none left out because it went badly', '15'],
+  ['Before minus after equals the costs, or the wrong line was found', '20'],
+  ['The costs are compared with the usual move in the same time', '10'],
+  ['It says where the quotes come from and what could not be seen', '10'],
+]} />
+
+## A second assignment
+
+Open the [folder with the monthly reports](https://public.s3.com/rule605/) and take the short files, ending in `.csv`, of two brokers for the same month. Compare market orders of $1,000 to $5,000, which have `M` as type and 1000 as size. `AvgEffctvSprdPct` is what was paid, as a fraction. Which one got the better prices for the companies of the S&P 500, and which for the others? And what does the report leave out?
+
+<div class="hints">
+<details>
+<summary>Our answer, for seven brokers in November 2026</summary>
+
+<Table head={['Round trip of $1,000', 'S&P 500 companies', 'All other shares']} num={[1, 2]} rows={Object.entries(d.brokers).sort((a, b) => a[1].other.paid_bp - b[1].other.paid_bp).map(([n, x]) => [n, bp(x.big.paid_bp), bp(x.other.paid_bp)])} />
+
+A minus means that the average order got a better price than the middle between bid and ask. In large companies the seven lie within 35 cents of each other, in the others within $2.
+
+Part of that isn't the broker's doing, because customers of one may buy other small shares than customers of the next. The report leaves out commissions, currency, interest and everything outside the day.
+
+</details>
+</div>

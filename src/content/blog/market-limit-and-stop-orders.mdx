@@ -1,0 +1,220 @@
+---
+title: "Market, limit and stop orders, and what each of them promises"
+search: "Market, limit and stop orders"
+summary: "SpaceX sold its shares for $135, and the first trade was at $150. An exercise in what four kinds of order would have done that day."
+topic: "Trading"
+date: "2027-01-01"
+sources:
+  - "Prices of 23 to 30 December 2026: trades on the exchange IEX, by the minute, New York time. Data provided for free by IEX. By accessing or using IEX Historical Data, you agree to the <a href=\"https://iextrading.com/iex-historical-data-terms/\">IEX Historical Data Terms of Use</a>. Its share of all trading: <a href=\"https://www.iex.io/news\">IEX</a>, third quarter of 2026"
+  - "The first day of SpaceX: <a href=\"https://www.cbsnews.com/news/spacex-stock-price-ipo-spcx-initial-public-offering/\">CBS News</a> and <a href=\"https://www.fortune.com/2026/06/12/spacex-ipo-trading-first-day-updates-elon-musk/\">Fortune</a>, 12 June 2026. The fall below the price of the offer: Reuters in the <a href=\"https://www.staradvertiser.com/2026/07/15/breaking-news/spacex-shares-slide-below-ipo-price-for-the-first-time/\">Star-Advertiser</a>, 15 July 2026"
+  - "What the orders mean: the US Securities and Exchange Commission's <a href=\"https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-15\">bulletin on stop and stop-limit orders</a>, FINRA <a href=\"https://www.finra.org/rules-guidance/rulebooks/finra-rules/5350\">Rule 5350</a> on stop orders and <a href=\"https://www.finra.org/rules-guidance/rulebooks/finra-rules/5131\">Rule 5131</a> with <a href=\"https://www.finra.org/rules-guidance/notices/12-24\">Notice 12-24</a> on new shares. The hours of a stop: <a href=\"https://www.schwab.com/learn/story/stop-orders-mastering-order-types\">Schwab</a>, as one broker's example"
+  - "The truce of 23 December: the <a href=\"https://x.com/SecScottBessent/status/2135840599979045340\">post of the treasury secretary</a>, whose number on X says 15:50:55 in New York, and <a href=\"https://kesq.com/money/cnn-business-consumer/2026/12/23/us-and-china-extend-trade-truce-by-another-six-months/\">CNN</a>"
+  - "The franc: <a href=\"https://www.snb.ch/en/publications/communication/press-releases/2015/pre_20150115\">Swiss National Bank</a>, 15 January 2015. The first minutes: Bank of England, <a href=\"https://www.bankofengland.co.uk/-/media/boe/files/working-paper/2018/judgement-day-algorithmic-trading-around-the-swiss-franc-cap-removal.pdf\">Staff Working Paper on the removal of the cap</a>, pages 9 and 10. The broker that stopped quoting: Commodity Futures Trading Commission, <a href=\"https://www.cftc.gov/idc/groups/public/%40lrenforcementactions/documents/legalpleading/enfforexcm081816.pdf\">complaint of 18 August 2016</a>, paragraph 10, public domain"
+  - "What clients got: <a href=\"https://www.fx-markets.com/foreign-exchange/2400581/ig-under-fire-from-clients-with-huge-negative-balances\">FX Markets</a>, 2015, and the UK Financial Ombudsman, <a href=\"https://www.financial-ombudsman.org.uk/files/150436/DRN5950407.pdf\">decision DRN5950407</a>"
+  - "Euro in francs, once a day: <a href=\"https://data.ecb.europa.eu/data/datasets/EXR/EXR.D.CHF.EUR.SP00.A\">ECB statistics</a>, read on 1 January 2027"
+---
+
+import Replay from '../../components/orders/Replay.astro';
+import Offer from '../../components/orders/Offer.astro';
+import Jump from '../../components/orders/Jump.astro';
+import Morning from '../../components/orders/Morning.astro';
+import Franc from '../../components/orders/Franc.astro';
+import Shot from '../../components/place/Shot.astro';
+import Table from '../../components/Table.astro';
+import d from '../../generated/orders.json';
+
+{/* Prices, fills and counts come from python/orders.py. The instrument uses the same rule in src/components/orders/replay.ts. */}
+
+export const usd = (cents) => `$${(cents / 100).toFixed(2)}`;
+export const mp = d.found.mp;
+export const hundred = (cents) => `$${Math.abs(cents - 3900)}`;
+
+On 11 June 2026 SpaceX sold its shares for $135 apiece. Whoever got none could try again the next day, on the exchange. The first trade came shortly after 11:46 in New York, and it was at $150.
+
+What could an order with the number 135 in it do for you that morning? That depends on one more word, and brokers offer four of them: market, limit, stop and stop-limit.
+
+## The four orders in one table
+
+No order promises you both a deal and a price. You choose which of the two you want to be sure of.
+
+<Table head={['Order', 'What you tell the broker', 'What it promises', 'What it leaves open']} rows={[
+  ['<b>Market</b>', 'Buy now, at whatever price there is', 'A deal, as long as somebody is selling', 'The price'],
+  ['<b>Limit</b>', 'Buy, and pay at most $135', 'That price or a better one', 'Whether there is a deal at all'],
+  ['<b>Stop</b>', 'Once it trades at $135 or higher, buy at whatever price there is', 'To wait for your level and then to act', 'The price, which can be far from your level'],
+  ['<b>Stop-limit</b>', 'Once it trades at $135 or higher, buy, and pay at most $136', 'To wait for your level, then that price or a better one', 'Whether there is a deal, just when you wanted one'],
+]} />
+
+For a sale, turn everything round. A limit to sell says "at least". A stop to sell lies below the price, and goes off when the share trades at your level or lower. That one is what people call a stop-loss.
+
+The stop is easily misread. Its level is a tripwire. It decides when your order is sent and has no say in the price. The American regulator, the SEC, puts it like this: "The stop price is not the guaranteed execution price for a stop order."
+
+Mostly you don't notice, because the next trade is a cent or two away. Sometimes there is a gap: one trade here, the next one somewhere else, and nothing in between.
+
+## Send an order into a day that is over
+
+Two shares on two days each, minute by minute, as they were traded on one American exchange. Choose a moment, send an order, and see what would have become of it.
+
+<Replay />
+
+The instrument fills orders by a fixed rule:
+
+- **Market:** the next trade.
+- **Limit:** at your limit or better. A price that only touches the limit doesn't count, because others may have stood in the queue before you.
+- **Stop:** at your level, if the price walked through it. If the next trade was already beyond it, at that trade. Beside it stands the worst price of the same minute.
+- **Stop-limit:** goes off like a stop, then waits like a limit.
+
+Play with SpaceX first. MP Materials belongs to the assignment, so leave it alone until your page is written.
+
+## What you have
+
+**SpaceX, 12 June 2026.** These prices were published:
+
+<Table head={['', 'Price']} num={[1]} rows={[['Price of the offer, the evening before', '$135.00'], ['First trade', '$150.00'], ['Highest price of the day', '$176.52'], ['Close', '$160.95']]} />
+
+The reports leave out the lowest price of the day. You may need it, and a newspaper can settle the question for you.
+
+**MP Materials, the night of 23 December 2026.** The company mines rare earths in California, and it does better when China is stingy with them. At 15:50 in New York the American treasury secretary wrote that the trade truce with China would run for another six months. In the next minute the share fell from {usd(d.minute[1])} to {usd(d.minute[4])}. It went as low as {usd(d.low23)} and ended the day at {usd(d.close23)}. The order of events is clear. That the one caused the other is only very likely.
+
+You hold 100 of these shares. It is night, and the exchange opens again at 9:30.
+
+## Your assignment
+
+Forty minutes, a sheet of paper and no broker.
+
+1. It is the morning of 12 June, before the first trade. Write down four orders to **buy** SpaceX with $135 as their price: a market order, which has none, a limit, a stop, and a stop-limit with both numbers at 135. Was each of them filled that day? At what price, and how far from $135?
+2. Explain in two sentences why a limit to buy at $135 isn't filled at $150, and in two more what a stop to buy at $135 is good for.
+3. Now MP Materials. You want to be out if the fall goes on. Write four orders to **sell** for the next morning: market, limit at $39, stop at $39, and a stop-limit that goes off at $39 and takes no less than $38.50. Write down what becomes of each if the share opens at $39.50 and slides slowly, and what if it opens at $37.
+4. Only now open MP Materials in the instrument, which is already set to that night, and let the day run. Note the four prices. On 100 shares, how many dollars is each away from the $3,900 you had in mind?
+
+Hand in one page with two tables that a stranger can check.
+
+<div class="hints">
+<details><summary>A hint for the limit</summary><p>Read the order aloud with the words "at most" in it. Then read it to somebody who wants $150.</p></details>
+<details><summary>A hint for the stop to buy</summary><p>It goes off when the share trades at your level <em>or higher</em>. Is $150 higher than $135?</p></details>
+<details><summary>A hint for the market order</summary><p>American brokers have rules about orders for a share that has never been traded. Look at FINRA's Rule 5131, paragraph (d)(4).</p></details>
+</div>
+
+<div class="halt"><b>Stop here and write your page</b><p>Below is what became of all eight orders, and of a few that were sent by real people on a worse day.</p></div>
+
+## SpaceX, our solution
+
+<Table head={['Order to buy', 'What became of it on 12 June', 'From $135']} num={[2]} rows={[
+  ['Market', 'Not accepted before the first trade. Otherwise $150.00', '$15.00 worse'],
+  ['Limit 135', 'Not filled', ''],
+  ['Stop 135', 'Went off with the first trade, $150.00 or worse', '$15.00 worse'],
+  ['Stop-limit 135, 135', 'Went off with the first trade, then waited. Not filled', ''],
+]} />
+
+**The limit** says "at most $135". A seller at $150 can't do anything with it, so it does what it was told, and waits.
+
+**The stop** is the nasty one. Type 135 into that field and you may believe that you asked for a price of 135. What you asked for is a purchase once the share costs 135 or more. The first trade was at 150, which is more, so the order went off at once and bought at the next price it met. A stop to buy belongs above the present price: for somebody who only wants the share once it has climbed to a level, or who has sold borrowed shares and must get out if it rises.
+
+**The market order** surprised us. We had planned to write that everybody who sent one before the opening paid $150. In the United States that order shouldn't have existed. Since 2011 brokers may not accept a market order to buy a new share before its first trade, and the reason given is days like this one: a first trade far above the price of the offer.
+
+That left the missing low. Had the share been under $135 for a moment on 12 June, the limit would have been filled after all. Reuters settles it: the share fell below the price of the offer for the first time on 15 July.
+
+<Offer>Prices: CBS News and Reuters. We have only these single prices, so there is no line between them. A limit that was still waiting on 15 July could buy at $135. Ask your broker how long it lets an order lie.</Offer>
+
+## MP Materials, our solution
+
+<Jump>Trades on IEX. Data provided for free by IEX. By accessing or using IEX Historical Data, you agree to the <a href="https://iextrading.com/iex-historical-data-terms/">IEX Historical Data Terms of Use</a>.</Jump>
+
+<Table head={['Order to sell', 'Filled', 'Price', '100 shares, against $3,900']} num={[2, 3]} rows={[
+  ['Market', '9:30', usd(mp.market[1]), `${hundred(mp.market[1])} less`],
+  ['Limit 39.00', '10:10', usd(mp.limit[1]), 'as planned'],
+  ['Stop 39.00', '9:30', usd(mp.stop[1]), `${hundred(mp.stop[1])} less`],
+  ['Stop-limit 39.00, 38.50', '9:59', usd(mp.stoplimit[1]), `${hundred(mp.stoplimit[1])} less`],
+]} />
+
+The last trade of the day was at {usd(d.close23)}, the first of the next at {usd(mp.stop[1])}. The stop went off at once and took what there was, $1.30 under its level.
+
+There had been trades in between. Fourteen minutes after the close five shares went at $38.78 on IEX, and before nine in the morning the price was under $38. But a stop usually sleeps outside the regular hours, 9:30 to 16:00. Schwab says so, for example. Look it up at your own broker.
+
+We had expected the stop-limit to fail. It went off at 9:30 as well, found the price below its $38.50 and lay there for 29 minutes, while the share went down to {usd(d.low24)}. Then the price came back, and it sold 80 cents better than the stop. At 9:45 its owner didn't know that yet, and held a falling share and an order that did nothing.
+
+The limit at $39 was filled for the same reason. At one o'clock, when the exchange closed for Christmas Eve, the share stood at {usd(d.close24)}, and whoever had forgotten to send anything had done best of all.
+
+And the two openings that didn't happen? At $39.50 with a slow slide, the market order and the limit sell at once at $39.50, because a limit to sell takes anything above its price. It is no protection. The stop and the stop-limit go off later, at about $39. At $37 the market order and the stop sell at $37, and the other two wait for a better price.
+
+We had picked a bad night on purpose: among everything with more than $50 million traded on IEX the day before, this was the largest fall of four nights. Among smaller shares there were worse ones. USA Rare Earth, which is after the same metals, opened 8.1 percent lower on the same morning. How rare is that? We counted {d.nights.count.toLocaleString('en-GB')} openings of shares and funds with more than $10 million. {d.nights.two} were at least two percent below the last price, {d.nights.five} at least five. Christmas week is a small and sleepy sample.
+
+## When nobody is there to buy
+
+A stop needs a buyer. On 15 January 2015 there was none, for a while.
+
+Since 2011 the Swiss National Bank had kept the euro above 1.20 francs, and people held euros with a stop just under that floor. At 9:30 London time the bank took the floor away. The Bank of England later went through the orders on a large trading system: for a few seconds in the minute of 9:31 nobody there offered to buy euros for francs at any price.
+
+One broker had a safety system against faulty prices. By a later complaint, it met a rate of 1.1659 and kept clients from getting out for nearly 45 minutes.
+
+<Shot name="complaint" from="orders" alt="Paragraph 10 of a court paper. Within seconds of the announcement the rate dropped to 1.1659, which triggered the broker's price and execution seatbelts and prevented clients from receiving quotes and exiting their positions. They were reset nearly forty-five minutes later, when the price had fallen as low as 1.0120.">From a complaint of the US Commodity Futures Trading Commission against a broker, 18 August 2016, pages 3 and 4.</Shot>
+
+What a stop got that morning depended on whose client you were.
+
+<Morning>FX Markets, 2015. One client had his stop 50 points under the floor. The prices of the other two brokers are his account.</Morning>
+
+Another firm confirmed to a customer that it had closed his position at 1.1860, and that evening changed the price to 0.9625. His account went from £41,789 to minus £739,141. The British ombudsman later gave him back the first price.
+
+## What recorded prices can't tell you
+
+Our instrument is kinder than a real morning.
+
+- **The order within a minute.** Set MP Materials to 15:51 on 23 December and sell with a stop at $43. The answer is "$43.00 (at worst $40.53)". There were {d.trades} trades on IEX in that minute, and our data keeps only the first, the last, the highest and the lowest.
+- **The queue.** Everybody's stop goes off at the same trade. The first gets the next price, the last gets what is left.
+- **The opening.** The big exchanges open with an auction at one price for all. We use the first trade on IEX, which carries about four percent of American share trading. Elsewhere you may have got a few cents more or less.
+- **SpaceX's first day by the minute.** We found no source that lets us print it, so that half rests on published prices.
+
+## The page we would hand in
+
+> **The question.** What do four orders with the same number in them do when the price jumps over that number?
+>
+> **SpaceX, buying at $135.** Market not accepted before the first trade. Stop $150.00 or worse. Limit and stop-limit not filled on 12 June, and not before 15 July.
+>
+> **MP Materials, selling at $39.** Market and stop {usd(mp.stop[1])}, $130 short of the plan on 100 shares. Stop-limit {usd(mp.stoplimit[1])}, after 29 minutes without protection. Limit $39.00, by luck.
+>
+> **What we don't know.** What a real order would have got in the opening auction, and how many stood before us in the queue.
+>
+> **What we would do differently.** Count the loss from a bad opening and not from the level of the stop. On that morning it was $130 more on 100 shares. If that is too much, hold fewer shares overnight. The type of order can't repair it.
+
+How far away to put the level is another question. We tested one popular answer in [our post on the ATR stop](/blog/atr-stop-loss-multiplier/).
+
+## Mark your page
+
+This scale is ours, there is no official one. It has 100 points.
+
+<Table head={['What is on your page', 'Points']} num={[1]} rows={[
+  ['All four SpaceX orders with their fate, two of them not filled', '20'],
+  ['The stop to buy went off at $150, and you say why', '15'],
+  ['You say that a market order wasn\'t accepted before the first trade, with the rule', '10'],
+  ['A source for the question whether the share was at $135 that day', '10'],
+  ['Written down before the run: what happens to the four sales at $39.50 and at $37', '15'],
+  ['The four prices of MP Materials, and the distance in dollars on 100 shares', '15'],
+  ['You say what a stop-limit does between going off and being filled', '10'],
+  ['One thing that the recorded prices can\'t tell', '5'],
+]} />
+
+Take off ten points if the words "guaranteed by the stop" appear anywhere.
+
+## A second assignment, twenty minutes
+
+On the evening of 14 January 2015 you hold 10,000 euros, bought at 1.2010 francs. You are careful, so you have an order to sell at 1.1950. These are the reference rates of the European Central Bank, one for each day:
+
+<Table head={['January 2015', 'Francs for a euro']} num={[1]} rows={d.franc.first.map(([t, v]) => [String(Number(t.slice(8))), v.toFixed(4)])} />
+
+1. Your order is a stop. By our rule, and with one price a day, where does it sell? How many francs do you lose, and how many had you planned to lose?
+2. Your order is a stop-limit that goes off at 1.1950 and takes no less than 1.1940. What do you have on 23 January?
+3. Open [the whole series](https://data.ecb.europa.eu/data/datasets/EXR/EXR.D.CHF.EUR.SP00.A) and find the first day on which the stop-limit is filled.
+
+<div class="hints">
+<details>
+<summary>Our answer</summary>
+
+The stop sells at the first rate under its level, 1.0280. The plan was to lose 60 francs, and the loss is 1,730.
+
+The stop-limit goes off on the same day and finds no price it may take. On 23 January you still have your euros, worth 0.9816 each, and you are 2,194 francs down. The first rate at or above 1.1940 comes on 18 April 2018, when the order sells at 1.1979. The loss is 31 francs, and it took three years and three months.
+
+<Franc>Source: ECB statistics.</Franc>
+
+With MP Materials the stop-limit was the better order, and here it left its owner in the position for 39 months. On the evening before, nobody can tell which of the two it will be. One rate a day also hides the morning: these rates are set in the early afternoon.
+
+</details>
+</div>

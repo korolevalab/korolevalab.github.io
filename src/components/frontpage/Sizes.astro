@@ -1,0 +1,31 @@
+---
+/** What the size of the bet makes of the same answers: every ten news days in a row, and how many of these runs ended with less money, and with none. */
+import d from '../../generated/frontpage.json';
+const rows = d.large.rounds;
+---
+<div class="stake">
+  <p class="stake-row stake-head" aria-hidden="true"><span>Each bet</span><span class="stake-key"><b>lost everything</b><em>lost some of it</em></span></p>
+  {rows.map((r) => <div class="stake-row" role="img" aria-label={`Bets of ${r.size} percent: ${r.lost} percent of the runs lost money, ${r.broke} percent lost everything`}>
+    <span class="stake-size">{r.size}%</span>
+    <div class="stake-line">{r.broke > 0 && <i class="gone" style={`width:${r.broke}%`}>{r.broke}%</i>}<i class="less" style={`width:${r.lost - r.broke}%`}>{r.lost - r.broke}%</i></div>
+  </div>)}
+  <p class="stake-row stake-foot" aria-hidden="true"><span></span><span class="stake-scale"><i>0</i><i>50</i><i>100% of runs</i></span></p>
+</div>
+<style>
+  .stake-row { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 12px; align-items: center; }
+  :global(.prose) .stake p.stake-row { margin: 0; font-size: 14.5px; line-height: 1.4; color: var(--muted); }
+  :global(.prose) .stake .stake-head { margin-bottom: 8px; }
+  .stake-key { display: flex; gap: 20px; }
+  .stake-key b { color: var(--stop); }
+  .stake-key em { font-style: normal; font-weight: 700; color: var(--muted); }
+  .stake-size { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .stake-line { display: flex; height: 32px; margin: 4px 0; background: var(--tint); }
+  .stake-line i { display: flex; align-items: center; padding-left: 9px; white-space: nowrap; font: 600 14px/1 Manrope, sans-serif; font-variant-numeric: tabular-nums; }
+  .stake-line .gone { background: var(--stop); color: #fff; }
+  .stake-line .less { background: #d3cfda; color: var(--ink); }
+  .stake-scale { position: relative; display: block; height: 22px; border-top: 1px solid var(--ink); }
+  .stake-scale i { position: absolute; top: 5px; left: 0; font-style: normal; white-space: nowrap; }
+  .stake-scale i:nth-child(2) { left: 50%; transform: translateX(-50%); }
+  .stake-scale i:last-child { left: auto; right: 0; }
+  @media (max-width: 700px) { .stake-row { grid-template-columns: 60px minmax(0, 1fr); gap: 8px; } .stake-head > :first-child { white-space: nowrap; } .stake-line i { padding-left: 5px; font-size: 13px; } }
+</style>

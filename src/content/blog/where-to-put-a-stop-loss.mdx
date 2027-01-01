@@ -1,0 +1,245 @@
+---
+title: "Where to put a stop loss so that noise misses it"
+search: "Where to put a stop loss"
+summary: "A stop can be hit although nothing has happened. An exercise in choosing its distance by the time you stay, and the size by the distance."
+topic: "Trading"
+date: "2027-01-01"
+sources:
+  - "The four markets: candles of five minutes from Yahoo Finance for <a href=\"https://finance.yahoo.com/quote/SPY/history/\">SPY</a>, <a href=\"https://finance.yahoo.com/quote/NVDA/history/\">Nvidia</a>, <a href=\"https://finance.yahoo.com/quote/GLD/history/\">GLD</a> and <a href=\"https://finance.yahoo.com/quote/IBIT/history/\">IBIT</a>, 2 November to 31 December 2026. Distances and sizes were computed for this post"
+  - "Anthropic, Micron and the count of broken lows: trades recorded by the exchange IEX on 23, 24, 28, 29 and 30 December 2026. Data provided for free by IEX. By accessing or using IEX Historical Data, you agree to the <a href=\"https://iextrading.com/iex-historical-data-terms/\">IEX Historical Data Terms of Use</a>."
+  - "Anthropic on the whole market: <a href=\"https://stockanalysis.com/stocks/ant/history/\">StockAnalysis</a>, which also has the <a href=\"https://stockanalysis.com/stocks/nvda/history/\">daily highs of Nvidia</a>. The indices on 30 December: <a href=\"https://abcnews.com/Business/wireStory/major-us-stock-indexes-fared-wednesday-12302026-139269383\">ABC News</a>"
+  - "Osler, C. L. (2001). <i>Currency Orders and Exchange-Rate Dynamics</i>. Federal Reserve Bank of New York, <a href=\"https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr125.pdf\">Staff Report 125</a>. And (2002). <i>Stop-Loss Orders and Price Cascades in Currency Markets</i>. <a href=\"https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr150.pdf\">Staff Report 150</a>"
+  - "Financial Conduct Authority. <i>Final Notice to HSBC Bank plc</i>, 11 November 2014, paragraphs 4.45 to 4.47. <a href=\"https://www.fca.org.uk/publication/final-notices/final-notice-hsbc.pdf\">fca.org.uk</a>"
+  - "Securities and Exchange Commission. <a href=\"https://public-inspection.federalregister.gov/2026-11997.pdf\">Release 34-105656</a>, 11 June 2026, on the smallest step of quoted prices. FINRA, <a href=\"https://www.finra.org/rules-guidance/notices/16-19\">Regulatory Notice 16-19</a>, on stop orders"
+  - "The Motley Fool on the fall of the memory shares, <a href=\"https://www.fool.com/investing/2026/12/29/why-micron-stock-keeps-falling/\">29 December 2026</a>"
+---
+
+import Bench from '../../components/stop/Bench.astro';
+import Days from '../../components/stop/Days.astro';
+import Quarter from '../../components/stop/Quarter.astro';
+import TwoDays from '../../components/stop/TwoDays.astro';
+import TwoHours from '../../components/stop/TwoHours.astro';
+import Shot from '../../components/place/Shot.astro';
+import Eq from '../../components/Eq.astro';
+import Table from '../../components/Table.astro';
+import d from '../../generated/stop.json';
+
+{/* All numbers come from python/stop.py. */}
+
+export const c = d.case;
+export const a = d.case.day;
+export const g = d.gap;
+export const m = d.markets;
+export const four = Object.values(d.markets);
+export const usd = (v, digits = 2) => `$${v.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
+export const n = (v) => v.toLocaleString('en-US');
+export const pc = (v) => `${v.toFixed(2)}%`;
+export const small = Math.floor(10 / ((m.SPY.when.any.percent * m.SPY.last) / 100 + d.cost));
+export const sizes = four.map((x) => x.when.any);
+export const least = Math.min(...sizes.map((x) => x.percent));
+export const most = Math.max(...sizes.map((x) => x.percent));
+
+On 30 December 2026 shares of Anthropic opened at {usd(a.open)}. Say you bought some there, meant to keep them until the evening, and wanted a stop. That's an order that sells for you once the price has fallen to a level you chose.
+
+Two levels offered themselves. One was $150, because it's round. The other was {usd(a.low_before)}, the lowest price of the day before. So you put your stop at {usd(a.stop)}, a little under both, and went to make coffee.
+
+At {a.first} the price fell through $150, and a minute later through {usd(a.low_before)}. At {a.lowest} it was {usd(a.low)}. By {a.again} it was back above $150, and the last trade below it was at {a.last}. The day ended at {usd(a.close)}.
+
+<TwoDays title="Through both levels and back" sub="Anthropic, 29 and 30 December 2026, dollars, five minutes at a time" step={4} line={a.line} days={[['29 December', 78], ['30 December', 78]]}
+  alt="The price falls during 29 December to a low of 149.50 dollars. On the 30th it opens at 152.85, drops to 147.76 shortly after half past ten and climbs back to 153.43 by the evening."
+  levels={[{ at: 150, from: 0, to: 155, text: '$150', strong: true }, { at: a.low_before, from: 61, to: 155, text: `Yesterday's low, ${usd(a.low_before)}`, under: true }]}
+  marks={[{ k: 91, at: a.low, text: `${a.lowest}, ${usd(a.low)}`, under: true, stop: true }]}>Trades on the exchange IEX. Every line runs from the lowest to the highest price of five minutes. On [the whole market](https://stockanalysis.com/stocks/ant/history/) the lows of the two days were $149.21 and $147.68.</TwoDays>
+
+You were right about the day, and you had been out since {a.out}.
+
+A stop has to be further away than the price wanders by itself while you are in the trade. How many shares you buy then follows from that distance.
+
+We picked this case by a rule. Among the twenty American shares and funds most traded on the exchange IEX from 23 to 30 December we looked for one that opened above a multiple of ten dollars and above the low of the day before, fell through both, and closed above both. There were {['', 'one', 'two', 'three', 'four'][c.found.length]}, and this one fell furthest.
+
+Yesterday's low alone is broken all the time. We checked {c.names} shares and funds, and the price went below it in {n(c.broke)} of {n(c.cases)} cases. In {c.back} of those it was back above by the evening.
+
+## Did somebody hunt the stops?
+
+Stops do gather at round numbers. In a paper for the New York Fed, Carol Osler went through 9,667 currency orders at a large bank. About 8.7 percent were at prices ending in two zeros, where an even spread would put one percent. Stops to sell tended to sit just below. In a second paper she found that prices move unusually fast once they get there, because each stop that goes off can set off the next.
+
+Some people have also been caught trying. In 2014 the British regulator fined HSBC £216 million over its currency trading. Its notice describes traders who tried to push the price to their clients' stops.
+
+<Shot name="notice" from="stop" alt="Paragraph 4.46 of a printed notice. It quotes traders in chat rooms, among others with the words: just about to slam some stops, and: nah love them, free money.">From the FCA's [notice to HSBC](https://www.fca.org.uk/publication/final-notices/final-notice-hsbc.pdf), 11 November 2014, paragraph 4.46.</Shot>
+
+Those traders could see their clients' orders. Whether anybody did something like it on 30 December we don't know, and a chart can't tell you. There is a duller explanation. Between 10:28 and 10:36 a fund on the S&P 500 fell from {usd(a.fund[0])} to {usd(a.fund[1])}. Nvidia and Microsoft fell in the same minutes.
+
+## How far away, and then how many
+
+Prices move all day without any news. That's the noise.
+
+So first decide how long you want to stay. Then find out how far the price usually goes against somebody who stays that long, and put the stop there. Work out the number of shares last, so that a hit stop costs what you have decided to lose.
+
+"Usually" needs a number. Ours is the distance that one random trade in four reaches. Somebody who buys or sells at a random moment knows nothing, so what hits their stop is noise. One in four is our choice. With one in ten you would be hit less often, and get fewer shares for the same money.
+
+For trades opened in Anthropic during the first hour of those days and held for one hour, that distance was {usd(a.hour.open)}. Your stop was {usd(a.open - a.stop)} away. That would do for an hour, and you wanted to stay for six and a half.
+
+The distance grows with time, but more slowly than time does. Our post on [ATR stops](/blog/atr-stop-loss-multiplier/) has a rule for that.
+
+The rest is one division.
+
+<Eq lines={['shares = loss ÷ (distance + cost)']} />
+
+The loss is what you accept to lose, and distance and cost are dollars for one share. If you have the distance in percent, take that percent of the price you pay. Always round down.
+
+## What you have
+
+Four markets: a fund on the S&P 500 (SPY), Nvidia, a gold fund (GLD) and a Bitcoin fund (IBIT). They come as candles of five minutes from 2 November to 31 December 2026, and each one has the first, highest, lowest and last price. That's {d.dates.length} trading days, two of them short. Some of the random entries are sales, by people who bet on a fall.
+
+Distances are in percent of the price here. Nvidia began November at {usd(m.NVDA.first)} and ended December at {usd(m.NVDA.last)}, so a dollar was less of a move on the first day than on the last.
+
+The prices come from Yahoo Finance, which keeps candles of this size for 60 days. If you want to do this for a longer time, save them while they are there.
+
+For costs we took two cents a share. One is the spread, the gap between the buying and the selling price, which [can't be quoted](https://public-inspection.federalregister.gov/2026-11997.pdf) in smaller steps than a cent. The other is for a stop that is filled a little late. If your broker charges more, change the field.
+
+<Bench>Candles of five minutes from Yahoo Finance, regular hours, 2 November to 31 December 2026. Dollars and sizes are counted at the close of the last candle, on 31 December.</Bench>
+
+## Your assignment
+
+Write one page that somebody else can check. Stay with the first draw until step six.
+
+1. Leave the time at 12 candles, which is an hour, and take both months. In each of the four markets find the widest stop that is still hit in at least 50 of the 200 trades. Write it down in percent and in dollars.
+2. You accept to lose $100, costs included. Work out the number of shares in each market by hand, and compare it with the instrument.
+3. Write down what each position is worth, and whether you could pay for it.
+4. Do the same for entries after the opening and after lunch.
+5. Go back to any hour and choose November only. Find the distance again, then switch to December without touching it. How many of the 200 trades are hit, and how many did you expect?
+6. Take one market and both months, and draw 200 new trades five times. How much does your distance change?
+7. Finish with one market that you trade yourself. How long do you stay, and how far does it go against you in that time? If you don't know, write down how you will find out.
+
+As a check, all four stops should cost about the same. Stop after an hour and a half.
+
+<div class="hints">
+<details><summary>First hint, on finding the distance</summary><p>Change the field for the distance by a few hundredths at a time and watch the count. Several trades can have the same distance, so you may not hit 50 exactly.</p></details>
+<details><summary>Second hint, on a market of your own</summary><p>If your trading program can save candles as a file, a spreadsheet does the rest. For a buyer, take the closing price, subtract the lowest price of the next twelve candles and divide by the closing price.</p></details>
+</div>
+
+<div class="halt"><b>Stop here and write your page</b><p>Below are the four distances, the four sizes and what we got wrong.</p></div>
+
+## Our four distances
+
+<Quarter>Yahoo Finance, November and December 2026, first draw. The last column holds everything beyond 2 percent.</Quarter>
+
+In percent of the price, Nvidia needs about {Math.round(m.NVDA.when.any.percent / m.SPY.when.any.percent)} times the room of the S&P 500 fund.
+
+<Table head={['Any hour', 'Distance', 'In dollars', 'Shares', 'Worth']} num={[1, 2, 3, 4]} rows={four.map((x) => [x.name, pc(x.when.any.percent), usd(x.when.any.distance), n(x.when.any.size), usd(x.when.any.worth, 0)])} />
+
+At the stop all four lose between {usd(Math.min(...sizes.map((x) => x.lost)))} and {usd(Math.max(...sizes.map((x) => x.lost)))}, and the positions run from {usd(Math.min(...sizes.map((x) => x.worth)), 0)} to {usd(Math.max(...sizes.map((x) => x.worth)), 0)}. Somebody who puts the same $10,000 into each would lose {usd(100 * least, 0)} in one market and {usd(100 * most, 0)} in another.
+
+The two cents are nothing on a share for {usd(m.SPY.last, 0)}. On {n(m.IBIT.when.any.size)} shares for {usd(m.IBIT.last, 0)} they come to {usd(m.IBIT.when.any.fees)}, about a twelfth of the loss.
+
+Most people can't pay {usd(m.SPY.when.any.worth, 0)} for the S&P 500 fund. Then the hundred dollars have to come down. With ten dollars you get {small} shares of it, worth {usd(small * m.SPY.last, 0)}, and the same stop. Don't move the stop closer to get more of them.
+
+## The same market at another hour
+
+<TwoHours>Yahoo Finance, November and December 2026. First draw of 200 trades in each of the two hours, held for one hour.</TwoHours>
+
+Whoever takes the distance for the whole day and trades the S&P 500 fund after the opening is stopped about {m.SPY.swap.open} times in a hundred. After lunch it's {m.SPY.swap.quiet}. In Nvidia it's {m.NVDA.swap.open} and {m.NVDA.swap.quiet}.
+
+<Table head={['Shares for $100', 'After the opening', 'After lunch']} num={[1, 2]} rows={four.map((x) => [x.name, n(x.when.open.size), n(x.when.quiet.size)])} />
+
+## What went wrong
+
+### We measured in a quiet week
+
+Our first version of this page used five days, from 23 to 30 December. They gave the S&P 500 fund {pc(m.SPY.christmas)} and Nvidia {pc(m.NVDA.christmas)}. All the trades there could have been in two months give {pc(m.SPY.hour.any)} and {pc(m.NVDA.hour.any)}. Nothing was wrong with the sum. It was Christmas.
+
+<Days>Yahoo Finance, all possible entries of each day. The dashed line is the distance of both months together. Violet days needed at least as much.</Days>
+
+The wildest day was 5 November, when the fund fell {Math.abs(m.SPY.wildest.change)} percent.
+
+### A month is too old
+
+Then we did step five. November's distance should have been hit 50 times in December.
+
+<Table head={['', "November's distance", 'Hit in December, of 200']} num={[1, 2]} rows={four.map((x) => [x.name, pc(x.month.nov), n(x.month.hits)])} />
+
+In the S&P 500, Nvidia and gold December was calmer, so the stop was further away than it had to be, and the position smaller. In the Bitcoin fund it was hit more often than planned.
+
+What helped was measuring again every evening. We took the distance from the last five days and used it on the next one, for all {m.SPY.last_5.days} trading days of December. It was hit {m.SPY.last_5.hits} times in a hundred in the S&P 500 fund, {m.NVDA.last_5.hits} in Nvidia, {m.GLD.last_5.hits} in gold and {m.IBIT.last_5.hits} in the Bitcoin fund. That's close to the 25 we wanted.
+
+It's true of the month and not of the day. In the S&P 500 fund the best day had {m.SPY.last_5.best} hits in a hundred and the worst {m.SPY.last_5.worst}.
+
+### A price that wasn't there
+
+At one in the afternoon on 10 November Yahoo's candle for Nvidia goes up to {usd(d.odd.high)}. Five minutes later the highest price is {usd(d.odd.next)}, and the official high of the whole day was [$174.69](https://stockanalysis.com/stocks/nvda/history/). A candle like that stops every sale of the hour before it.
+
+We left it in, because it touches {d.odd.touched} of {n(m.NVDA.possible)} entries and the distance stays {d.odd.with === d.odd.without ? 'the same' : 'nearly the same'} without it. Look at the longest wicks in your own file before you believe them.
+
+And 200 trades are fewer than they sound. An hour that starts at 11:00 and one that starts at 11:05 share most of their candles. Two months hold {m.SPY.apart} hours that don't overlap.
+
+## The same in a spreadsheet
+
+Put time, open, high, low and close into columns A to E, with the first candle in row 2, and fill these two down. The first is for a buyer, the second for a seller.
+
+<Eq lines={['F2: =IF(INT(A14)=INT(A2),(E2-MIN(D3:D14))/E2,"")', 'G2: =IF(INT(A14)=INT(A2),(MAX(C3:C14)-E2)/E2,"")']} />
+
+Put the price you pay into I1. The distance goes into I2, as a part of the price, and the number of shares into I3. Here 100 is the loss and 0.02 the cost.
+
+<Eq lines={['I2: =PERCENTILE(F2:G4000,0.75)', 'I3: =ROUNDDOWN(100/(I1*I2+0.02),0)']} />
+
+This takes all {n(m.SPY.possible)} entries there are and needs no draw. We ran it in LibreOffice on the same candles and got 0.33, 0.94, 0.31 and 0.73 percent. If you stay for longer or shorter, change the rows.
+
+## The page we would hand in
+
+> **Four trades, one loss**
+>
+> We stay for an hour, and the stop goes where one random trade in four would have hit it in November and December 2026: {pc(m.SPY.when.any.percent)} of the price in the S&P 500 fund, {pc(m.NVDA.when.any.percent)} in Nvidia, {pc(m.GLD.when.any.percent)} in the gold fund and {pc(m.IBIT.when.any.percent)} in the Bitcoin fund. For $100 that allows {m.SPY.when.any.size}, {m.NVDA.when.any.size}, {m.GLD.when.any.size} and {m.IBIT.when.any.size} shares.
+>
+> **What it costs.** Just under $100 when the stop is hit, two cents a share included. We assumed the two cents and didn't measure them.
+>
+> **When it changes.** In the first hour all four need more room. November's distance was hit {m.SPY.month.hits}, {m.NVDA.month.hits}, {m.GLD.month.hits} and {m.IBIT.month.hits} times in December, and we had expected 50.
+>
+> **What we don't know.** Whether January will look like November or like Christmas.
+>
+> **What we would do differently.** Measure every evening from the last five days, and not once for two months.
+
+## Mark your page
+
+This scale is ours, there is no official one. It has 100 points.
+
+<Table head={['Points', 'For what']} rows={[
+  ['15', 'Four distances, in percent and in dollars, each within 0.02 percent of ours'],
+  ['15', 'Four sizes, rounded down, and each stop costs between $98 and $100'],
+  ['15', 'What the positions are worth, and which of them you could pay for'],
+  ['10', 'Both hours are done, with sizes'],
+  ['20', "November's distance was tried on December unchanged, and the hits stand beside the 50 you expected"],
+  ['10', 'Five more draws, and a sentence on how far to trust the distance'],
+  ['10', 'A market of your own, with the time you stay written before the distance'],
+  ['5', 'No size appears anywhere before its distance'],
+]} />
+
+## A second assignment, twenty minutes
+
+On 24 December 2026 the American exchanges closed at one in the afternoon. They opened again on Monday the 28th.
+
+In the last minute before the close somebody bought Micron at {usd(g.close)}, to sell it after the holiday. They measured how far one trade in four goes within an hour on the 23rd and 24th, and got {usd(g.distance)}. So the stop went to {usd(g.stop)}, and $100 allowed {g.size} shares.
+
+On Monday the first trade was at {usd(g.open)}.
+
+1. At what price did the stop sell, and what did it cost? Use two cents a share again.
+2. How many shares could they have bought, if an opening like this one may not cost more than $100?
+3. Where did the plan go wrong, in the distance or in the size?
+
+<div class="hints">
+<details>
+<summary>The answer, for when you have yours</summary>
+
+It sold at about {usd(g.open)}. A stop waits for the price to reach it and then sells at whatever it can get. [FINRA puts it](https://www.finra.org/rules-guidance/notices/16-19) like this: "Stop prices are not guaranteed execution prices." On Monday the price never got up to {usd(g.stop)}.
+
+<TwoDays title="Nobody traded at the stop" sub="Micron, 24 and 28 December 2026, dollars, five minutes at a time" step={20} line={g.line} days={[['24 December', 42], ['28 December', 78]]}
+  alt="Micron ends the short day of 24 December at 760.81 dollars and opens on the 28th at 725.63, far below the stop at 756.10. It closes at 744.39."
+  levels={[{ at: g.stop, from: 41, to: 119, text: `The stop, ${usd(g.stop)}`, end: 'right', strong: true }]}
+  marks={[{ k: 42, at: g.open, text: `Opens at ${usd(g.open)}`, under: true, stop: true }]}>Trades on the exchange IEX.</TwoDays>
+
+The loss was {g.size} × ({usd(g.gap)} + $0.02), or {usd(g.real)}. That's {g.times} times the plan. With $100 for such an opening they could have bought {['none', 'one share', 'two shares', 'three shares'][g.most]}.
+
+The distance was wrong, and the size followed it. It had been measured for an hour of trading, and they stayed from Thursday to Monday. For a night the distance to use is the gap itself. You find it in daily prices, by comparing each opening with the close before it.
+
+[The Motley Fool](https://www.fool.com/investing/2026/12/29/why-micron-stock-keeps-falling/) puts the fall of the memory shares down to news that the Pentagon was taking a Chinese competitor off a list.
+
+</details>
+</div>

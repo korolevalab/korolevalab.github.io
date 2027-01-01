@@ -1,0 +1,224 @@
+---
+title: "Trading with a prop firm's money"
+search: "How to size a prop firm evaluation"
+summary: "One loss limit, three ways to move it, and a fee for every attempt. An exercise in choosing the size of your trades before you buy an evaluation."
+topic: "Trading"
+date: "2027-01-01"
+sources:
+  - "Topstep, read on 1 January 2027: <a href=\"https://www.topstep.com/risk-disclosure\">figures for 2025</a>, <a href=\"https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit\">loss limit</a>, <a href=\"https://help.topstep.com/en/articles/8284197-trading-combine-parameters\">parameters</a>, <a href=\"https://help.topstep.com/en/articles/8284208-consistency-at-topstep\">best day</a>, <a href=\"https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions\">prices</a>, <a href=\"https://help.topstep.com/en/articles/8284233-topstep-payout-policy\">payouts</a>, <a href=\"https://help.topstep.com/en/articles/8284213-topstepx-commissions-and-fees\">trading fees</a>, <a href=\"https://help.topstep.com/en/articles/15520357-topstep-labs\">static accounts</a> and <a href=\"https://help.topstep.com/en/articles/10305426-prohibited-trading-strategies-at-topstep\">prohibited strategies</a>"
+  - "Read on the same day: <a href=\"https://tradeify.co/\">Tradeify</a>, <a href=\"https://myfundedfutures.com/\">MyFundedFutures</a> and its <a href=\"https://myfundedfutures.com/plans/rapid\">Rapid plan</a>"
+  - "Prices of the Nasdaq 100 future, five minutes at a time: <a href=\"https://finance.yahoo.com/quote/NQ=F/\">Yahoo Finance</a>, 3 November to 31 December 2026"
+  - "US District Court, District of New Jersey. <i>CFTC v. Traders Global Group Inc.</i>, 23-cv-11808. <a href=\"https://www.govinfo.gov/content/pkg/USCOURTS-njd-1_23-cv-11808/pdf/USCOURTS-njd-1_23-cv-11808-0.pdf\">Opinion of 14 November 2023</a> and <a href=\"https://complianceconcourse.willkie.com/app/uploads/2025/06/20250513-CFTC-Traders-Global-Order.pdf\">order of 13 May 2025</a>"
+  - "On the end of that case: <a href=\"https://complianceconcourse.willkie.com/articles/new-jersey-federal-judge-dismisses-forex-case-with-prejudice-and-awards-attorney-fees/\">Willkie Farr &amp; Gallagher</a>, 2025. On the sale of the brand: <a href=\"https://www.financemagnates.com/forex/breaking-myforexfunds-brand-assets-sold-to-dubai-based-firm/\">Finance Magnates</a>, September 2026"
+---
+
+import Bill from '../../components/evaluation/Bill.astro';
+import BySize from '../../components/evaluation/BySize.astro';
+import ThreeFloors from '../../components/evaluation/ThreeFloors.astro';
+import Trial from '../../components/evaluation/Trial.astro';
+import WhoPassed from '../../components/evaluation/WhoPassed.astro';
+import Shot from '../../components/place/Shot.astro';
+import Eq from '../../components/Eq.astro';
+import Table from '../../components/Table.astro';
+import d from '../../generated/evaluation.json';
+
+{/* All numbers of our traders come from python/evaluation.py. */}
+
+export const usd = (v) => `$${Math.round(v).toLocaleString('en-US')}`;
+export const good = d.draw.small;
+export const coin = d.draw.coin;
+export const g = good.close;
+export const c = coin.close;
+export const kinds = [['static', 'never moves'], ['close', 'follows the days'], ['intraday', 'follows open profit']];
+export const share = (m) => { const a = Math.round(g[m].passed / 10), b = Math.round(c[m].passed * .9); return { a, b, all: a + b, part: Math.round((100 * a) / (a + b)) }; };
+export const thrice = (x) => Math.round(100 * (1 - x.passed / 1000) ** 3);
+export const attempt = ((g[2].fee_pass - 149) * g[2].passed) / 1000;
+export const once = d.second.small.once;
+export const coinonce = d.second.coin.once;
+
+In small print at the foot of its website, Topstep says how its customers did in 2025. They passed 16.8 out of every 100 evaluations they began.
+
+An evaluation is an exam with an entrance fee. You trade play money by the firm's rules. Earn what it asks for before you lose what it allows, and you get a second account, still simulated, whose profits are mostly paid out to you in real dollars.
+
+[In December](/blog/apex-topstep-trailing-drawdown/) we sent a trader through Topstep's rules who bought or sold by the toss of a coin. The coin passed a little more than one evaluation in five.
+
+So a pass is a weaker certificate than it looks, and the fee is due either way. What you decide yourself is the size of your trades. It changes how often you pass, what you've paid by the time money comes back, and what a pass says about you.
+
+## Three ways to move a loss limit
+
+Our example is the $50,000 evaluation as Topstep sold it on 1 January 2027. The $50,000 is only a name. What counts is that you may lose $2,000 and have to earn $3,000. No single day may bring more than 55 percent of the profit. There is no deadline.
+
+A limit of $2,000 can behave in three ways.
+
+- **It never moves.** You're out when you are $2,000 below the start.
+- **It follows your days.** Every evening it moves up to $2,000 below your best closing balance, until it reaches the start. Topstep's standard account works like this.
+- **It follows open profit.** It does the same, but at once, and it counts profit that you only saw on the screen and never took.
+
+<ThreeFloors>Trader {d.example.account} of the first draw below, with {['', 'one', 'two', 'three', 'four'][d.example.size]} contracts. We went looking for three different fates. Three traders in four get the same verdict under all three limits.</ThreeFloors>
+
+## What an attempt costs
+
+This one costs $49 a month. When you break the limit you pay another $49 and start from zero. When you pass, the second account costs $149 once.
+
+That account has the same loss limit of $2,000. After five days with at least $150 of profit each you may ask for half of what you've earned, up to $2,000, and you keep 90 percent of it. Our traders ask once they are $2,000 ahead. After the first payout the limit stands at zero.
+
+Failed attempts cost fees too.
+
+<Eq lines={['one pass = all fees ÷ passes']} />
+
+Divide by the payouts instead, and you know what you'll have spent when the first money arrives.
+
+## What you have
+
+Each of your 1,000 traders trades the micro contract on the Nasdaq 100, which moves $2 with every point, up to three times a day at random moments. The stop is 40 points away and the target 60, so one contract puts $80 at risk. Their days are drawn from {d.days} real ones in November and December 2026. They pay $1.22 in fees for each contract, and a quarter of a point on a market order, twice that when they are stopped.
+
+One kind is the coin. Two others are right slightly more often, and after all costs they earn $5 or $10 for every $100 at risk. We built that advantage in, so we know it's there. You would have to prove yours.
+
+<Trial>Yahoo Finance, 3 November to 31 December 2026. Every trader has the same trades under every limit and in every size. After a pass the limit goes on moving in the same way. Without a deadline they give up after 250 trading days.</Trial>
+
+## Your assignment
+
+You earn $10 for every $100 at risk and want to buy this evaluation. Write one page that says how. Stay with the first 1,000 traders. Time: an hour and a half.
+
+1. For each of the three limits, write down the rows for 1, 4 and 10 contracts. Is there a size at which the stricter limit helps?
+2. Now leave the limit on your days, as in the real offer, and go through all ten sizes. Which one passes most often? Which has the cheapest pass, and which the cheapest first payout?
+3. What does size do for the coin?
+4. Suppose one buyer in ten is as good as you are and the other nine flip coins. Of those who pass with four contracts, how many are good? And with one contract?
+5. Decide. Write down size, chance, fees, time, and after how many broken attempts in a row you would stop.
+6. Open the rules of any firm. Write down with the date how its limit moves before the pass and after it, and what it takes to be paid.
+
+As a check, ten contracts under a limit that follows your days should give you {g[10].passed} passes.
+
+<div class="hints">
+<details><summary>First hint, on the good ones and the coins</summary><p>Take 1,000 buyers. 100 are good and 900 flip coins. Work out how many of each group pass, and then look only at those.</p></details>
+<details><summary>Second hint, on when to stop</summary><p>How often do three broken attempts in a row happen to you, and how often to the coin? Multiply the chance to fail once by itself, twice.</p></details>
+</div>
+
+<div class="halt"><b>Stop here and write your page</b><p>Below are our sizes, a trap in the cheapest pass, and what a court found in the books of one firm.</p></div>
+
+## One contract passes most often, and takes five months
+
+<BySize>First draw. The coin's limit follows the days.</BySize>
+
+<Table head={['Passes of 1,000 with', '1', '4', '10']} num={[1, 2, 3]} rows={kinds.map(([k, name]) => [`The limit ${name}`, ...[1, 4, 10].map((m) => String(good[k][m].passed))])} />
+
+The stricter limit never helps. The trades are the same and the limit is never lower, and among 20,000 good traders and 20,000 coins nobody passes under a stricter one and fails under a kinder one.
+
+With an advantage like yours every trade adds a little on average, and the luck evens out if it gets the time. Half of those who pass with one contract need up to {g[1].half} trading days, or five months. With four it's {g[4].half} days.
+
+The coin has nothing to wait for. Of 1,000 coins {c[1].passed} pass with one contract, because the costs get there first. With four it's {c[4].passed}, with ten {c[10].passed}.
+
+## The cheapest pass is a trap
+
+<Bill>First draw, traders who earn $10.</Bill>
+
+Go by the cheapest pass and you'd take five contracts, at {usd(g[5].fee_pass)}. One contract costs {usd(g[1].fee_pass)}, since five months are five fees.
+
+But the exam isn't the end. The second account has the same $2,000 limit, and five contracts break it just as easily. Of the {g[5].passed} who pass with five, {g[5].payouts} ever see a payout. Two contracts get {g[2].passed} through the exam and {g[2].payouts} to a payout.
+
+Counted up to the first money, two or three contracts are cheapest, at {usd(g[2].fee_payout)} and {usd(g[3].fee_payout)}. That puts $160 to $240 at risk in each trade, or 8 to 12 percent of the loss limit. When we halved the stop and the target, the cheapest size was four contracts, and so $160 again.
+
+## What one pass proves
+
+<WhoPassed>One buyer in ten is our assumption. We know of no firm that publishes the real number.</WhoPassed>
+
+After a pass with four contracts the chance that somebody is good goes from 10 to {share(4).part} percent. With one contract it's {share(1).part} percent, because the coin hardly ever gets through that way.
+
+You've already done a quicker test. Your passes fall from {g[1].passed} to {g[10].passed} as the size goes up, and the coin's don't. If small trades don't make you pass more often, you probably have no advantage.
+
+Failures say something too. With two contracts, three in a row happen to {thrice(g[2])} of 100 good traders and to {thrice(c[2])} of 100 coins.
+
+## The limit can change after the pass
+
+Two offers of 1 January 2027, both with $2,000 to lose and $3,000 to earn.
+
+<Table head={['', 'Topstep, standard', 'MyFundedFutures, Rapid']} rows={[
+  ['Limit before the pass', 'follows the days', 'follows the days'],
+  ['Limit after the pass', 'follows the days', 'follows open profit'],
+  ['First payout', 'after five days of $150 or more', 'once you are $2,100 ahead'],
+  ['Price', '$49 a month, $149 on passing', '$209 once, on sale for $125'],
+]} />
+
+At the second firm you pass under one limit and are paid under another. Look up both before you practice.
+
+Three firms publish what becomes of their customers.
+
+<Table head={['', 'Pass', 'Of those, paid']} num={[1, 2]} rows={[
+  ['Topstep, 2025', '16.8%', '33.3%'],
+  ['Tradeify, August 2025 to July 2026', '17.2%', '28.5%'],
+  ['MyFundedFutures, no period given', '19.97%', '39.2%'],
+]} />
+
+These are all sizes of account together. The first two count evaluations that are passed, the third counts people, and the last column is people everywhere. Our coin passes 20 to 22 of 100 evaluations for $50,000 with four contracts or more, and {Math.round(d.larger)} of those for $100,000 with six. The customers may be a good deal better than that, and the first column can't tell you. None of the three says what they had spent on fees.
+
+## Is it worth the fee
+
+You buy the right to lose $2,000 that aren't yours. For the good trader with two contracts that's {usd(g[2].fee_payout)} in fees for a first payout of {usd(g[2].first)} on average. The coin pays more than it first gets in every size, at best {usd(c[5].fee_payout)} for {usd(c[5].first)}.
+
+On average even a coin can come out ahead. In our model one that keeps its second account for a year gets back {usd(d.year.coin[5].back)} for every {usd(d.year.coin[5].cost)} in fees. But {Math.round(100 - d.year.coin[5].any)} of 100 attempts bring nothing at all, and a few large payouts carry the average. With $2 more in costs for every contract it's {usd(d.dearer[5].back)} for {usd(d.dearer[5].cost)}. Topstep forbids running one aggressive account after another until such a win turns up.
+
+Real books can look different. In 2023 the American futures regulator sued the company behind My Forex Funds, and a judge wrote down what had gone in and out.
+
+<Shot name="fees" from="evaluation" alt="A paragraph of a court opinion. Traders Global collected more than 310 million dollars in fees from customers and paid at least 159 million to its successful customers, from the fees of customers and not from trading.">Opinion of 14 November 2023, page 10. We covered two references to witnesses.</Shot>
+
+At least $159 million for more than $310 million in fees is about 51 cents back for each dollar. It was a preliminary finding, and no trial followed.
+
+<Shot name="order" from="evaluation" alt="The order of 13 May 2025: the Sanction Motion is granted and the complaint is dismissed with prejudice.">Order of 13 May 2025. "With prejudice" means that the regulator can't bring the case again.</Shot>
+
+The court threw the case out to punish the regulator, whose staff had made false statements about tax payments. Whether the firm did anything wrong was never decided. In September 2026 its brand was sold to a company in Dubai, which took on none of the old debts.
+
+## What we left out
+
+Our traders never get nervous and never change their size. Topstep also gives a free restart with each monthly renewal, which would save two contracts about {usd(Math.round((d.all.small.close[2].fee_pass - d.resets.small[2]) / 5) * 5)} a pass.
+
+In twenty draws one contract passed between {d.draws[1][0]} and {d.draws[1][1]} times, and four between {d.draws[4][0]} and {d.draws[4][1]}. One contract came first in November alone, in December alone, and when every candle went the wrong way first.
+
+Our coin passes one to five times in a hundred less often than in the earlier post. On the days we used there it gets the old results, give or take one. The newer days were harder.
+
+## The page we would hand in
+
+> **Two contracts, three attempts**
+>
+> Two micro contracts with a stop of 40 points, $160 at risk, under a limit that follows the days. {Math.round(g[2].passed / 10)} of 100 traders like us pass, half of those within {g[2].half} trading days.
+>
+> **What it costs.** {usd(attempt)} an attempt on average, and {usd(g[2].fee_payout)} up to the first payout, which is about {usd(g[2].first)}.
+>
+> **When we stop.** After three broken attempts in a row. That happens to {thrice(g[2])} in 100 traders like us.
+>
+> **What we don't know.** Whether we earn $10 for each $100 at risk. Everything above assumes it. If one buyer in ten does, a pass takes the chance that we do from 10 to {share(2).part} percent.
+
+## Mark your page
+
+This scale is ours, there is no official one. It has 100 points.
+
+<Table head={['Points', 'For what']} rows={[
+  ['15', 'Nine rows for the three limits, and the stricter one never helps'],
+  ['20', 'Most passes, cheapest pass and cheapest first payout, each with its size and number'],
+  ['10', "The coin's row, and that small trades don't help it"],
+  ['20', `Who is good among those who pass: about ${share(4).part} percent with four contracts, ${share(1).part} with one`],
+  ['15', 'A decision with size, chance, fees and time'],
+  ['10', 'A number of attempts after which you stop'],
+  ['10', 'A real offer with its date, before and after the pass'],
+]} />
+
+## A second assignment, twenty minutes
+
+Topstep sold another $50,000 evaluation on the same day. It costs $149 once and nothing on passing. The limit never moves. You have to earn $4,000 and have 90 days for it. It also ends your day at a loss of $1,000, so stay with one to four contracts.
+
+1. Which size has the cheapest first payout for somebody who earns $10?
+2. Is it a better buy than the monthly one, for you and for the coin?
+
+<div class="hints">
+<details>
+<summary>The answer, for when you have yours</summary>
+
+<Table head={['Contracts', 'Pass', 'Out of time', 'Fees a payout', 'The coin']} num={[1, 2, 3, 4]} rows={[1, 2, 3, 4].map((m) => [String(m), String(once[m].passed), String(once[m].open), usd(once[m].fee_payout), coinonce[m].fee_payout ? usd(coinonce[m].fee_payout) : 'never paid'])} />
+
+Three contracts. A first payout costs {usd(once[3].fee_payout)}, and the monthly offer came to {usd(g[2].fee_payout)} at best.
+
+One contract, which passed most often without a deadline, now passes {once[1].passed} times in 1,000. Ninety days are about 63 trading days, usually too few for it to earn $4,000.
+
+The coin is worse off here. Its cheapest payout costs {usd(coinonce[4].fee_payout)}, against {usd(c[5].fee_payout)} in the monthly offer.
+
+</details>
+</div>

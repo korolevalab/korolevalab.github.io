@@ -7,9 +7,11 @@ export const written = (id: string) => (id.includes('/') ? id.split('/')[0] : 'e
 export const slug = (id: string) => id.split('/').at(-1)!;
 
 export type Post = CollectionEntry<'blog'>;
-/** A post with the topic OSINT is a lesson: an exercise with its solution. It belongs to the course at /gotha/courses/. */
-export const isLesson = (post: Post) => post.data.topic === 'OSINT';
-export const address = (post: Post) => `${isLesson(post) ? '/gotha/courses' : '/blog'}/${slug(post.id)}/`;
+/** A post with one of these topics is a lesson: an exercise with its solution. It belongs to the course of a program, at /gotha/courses/ or /luft/courses/. */
+const COURSE: Partial<Record<Post['data']['topic'], 'gotha' | 'luft'>> = { OSINT: 'gotha', Trading: 'luft' };
+export const courseOf = (post: Post) => COURSE[post.data.topic];
+export const isLesson = (post: Post) => courseOf(post) !== undefined;
+export const address = (post: Post) => `${isLesson(post) ? `/${courseOf(post)}/courses` : '/blog'}/${slug(post.id)}/`;
 
 /** Posts and lessons in a language, newest first. Drafts show in `npm run dev` and never reach the build. */
 export const all = async (lang: Lang = 'en') =>

@@ -7,7 +7,7 @@ const ar: Words = {
     nav: [['/gotha/', 'Gotha'], ['/luft/', 'Luft'], ['/blog/', 'المدونة'], ['/about/', 'من نحن']],
     own: {
       gotha: [['/gotha/demo/', 'العرض التجريبي'], ['/gotha/industries/', 'القطاعات'], ['/gotha/sources/', 'السجلات'], ['/gotha/docs/', 'التوثيق'], ['/gotha/courses/', 'الدورات']],
-      luft: [['/luft/#try', 'العرض التجريبي'], ['/luft/tested-setups/', 'النماذج المختبَرة'], ['/luft/docs/', 'التوثيق']],
+      luft: [['/luft/#try', 'العرض التجريبي'], ['/luft/tested-setups/', 'النماذج المختبَرة'], ['/luft/docs/', 'التوثيق'], ['/luft/courses/', 'الدورات']],
     },
     industries: [
       ['/gotha/industries/government/', 'القطاع الحكومي', 'المناقصات والمنح وتضارب المصالح'],
@@ -19,7 +19,7 @@ const ar: Words = {
     ],
     foot: [
       { label: 'المنتجات', title: 'المنتجات', links: [['/gotha/', 'Gotha'], ['/gotha/demo/', 'العرض التجريبي لبرنامج Gotha'], ['/gotha/industries/', 'Gotha حسب القطاع'], ['/gotha/sources/', 'السجلات حسب البلد'], ['/luft/', 'Luft'], ['/luft/tested-setups/', '32 نموذج تداول مختبَرًا'], ['/luft/docs/', 'توثيق Luft'], ['/gotha/docs/', 'توثيق Gotha'], ['/releases/', 'الإصدارات']] },
-      { label: 'الأبحاث', title: 'الأبحاث', links: [['/gotha/courses/', 'دورة في OSINT'], ['/blog/', 'المدونة'], ['/calendar/', 'التقويم الاقتصادي 2027'], ['/research-standards/', 'معايير البحث'], ['/feed.xml', 'موجز RSS']] },
+      { label: 'الأبحاث', title: 'الأبحاث', links: [['/gotha/courses/', 'دورة في OSINT'], ['/luft/courses/', 'دورة في التداول'], ['/blog/', 'المدونة'], ['/calendar/', 'التقويم الاقتصادي 2027'], ['/research-standards/', 'معايير البحث'], ['/feed.xml', 'موجز RSS']] },
       { label: 'الشركة', title: 'الشركة', links: [['/about/', 'من نحن'], ['/contact/', 'اتصل بنا'], ['/jobs/', 'الوظائف'], ['/press/', 'الصحافة'], ['https://github.com/korolevalab', 'GitHub']] },
       { label: 'الثقة والشؤون القانونية', title: 'الثقة', links: [['/security/', 'الأمان'], ['/responsible-use/', 'الاستخدام المسؤول'], ['/privacy/', 'الخصوصية'], ['/terms/', 'شروط الاستخدام'], ['/risk-disclosure/', 'الإفصاح عن المخاطر'], ['/accessibility/', 'إمكانية الوصول']] },
     ],
@@ -63,7 +63,7 @@ const ar: Words = {
     map: 'كل شيء في مكان واحد',
     sites: [
       ['Gotha', 'ابحث عن شخص أو شركة في السجلات والمحاكم وقوائم العقوبات والصحافة.', [['/gotha/', 'gotha.korolevalab.com'], ['/gotha/demo/', 'العرض التجريبي'], ['/gotha/docs/', 'التوثيق'], ['/gotha/courses/', 'دورة في OSINT']]],
-      ['Luft', 'مكتب مخاطر للعقود الآجلة: اعرف إلى أين يصل الضجيج قبل أن تدخل.', [['/luft/', 'luft.korolevalab.com'], ['/luft/#try', 'العرض التجريبي'], ['/luft/docs/', 'التوثيق'], ['/luft/tested-setups/', '32 نموذج تداول مختبَرًا']]],
+      ['Luft', 'مكتب مخاطر للعقود الآجلة: اعرف إلى أين يصل الضجيج قبل أن تدخل.', [['/luft/', 'luft.korolevalab.com'], ['/luft/#try', 'العرض التجريبي'], ['/luft/docs/', 'التوثيق'], ['/luft/tested-setups/', '32 نموذج تداول مختبَرًا'], ['/luft/courses/', 'دورة في التداول']]],
       ['Koroleva Lab', 'العناية الواجبة ومخاطر التداول والمواعيد التي تحرّك الأسواق.', [['/blog/', 'المدونة'], ['/calendar/', 'التقويم الاقتصادي 2027'], ['/releases/', 'الإصدارات'], ['/research-standards/', 'معايير البحث']]],
     ],
     lab: 'من المختبر', blog: 'المدونة',
@@ -518,7 +518,7 @@ const ar: Words = {
   blog: {
     title: 'مدونة العناية الواجبة ومخاطر التداول · Koroleva Lab', h1: 'ملاحظات من المختبر',
     lead: 'ما نجده في السجلات العامة، وفي مخاطر السوق، وفي استراتيجيات التداول التي تبدو أفضل مما ينبغي، مع المصادر والحسابات.',
-    topics: { 'Due diligence': 'العناية الواجبة', OSINT: 'OSINT', 'Trading risk': 'مخاطر التداول', 'Testing strategies': 'اختبار الاستراتيجيات', Guides: 'أدلة الاستخدام' },
+    topics: { 'Due diligence': 'العناية الواجبة', OSINT: 'OSINT', Trading: 'التداول', 'Trading risk': 'مخاطر التداول', 'Testing strategies': 'اختبار الاستراتيجيات', Guides: 'أدلة الاستخدام' },
     rss: 'تظهر المقالات الجديدة أيضًا في <a class="more" href="/feed.xml">موجز RSS</a>.',
     feed: 'مدونة Koroleva Lab', feedText: 'مقالات عن العناية الواجبة ومخاطر السوق واختبار استراتيجيات التداول.',
     updated: 'حُدّث في {date}', minutes: 'مدة القراءة بالدقائق: {n}', onPage: 'في هذه الصفحة', more: 'مقالات أخرى', sources: 'المصادر',

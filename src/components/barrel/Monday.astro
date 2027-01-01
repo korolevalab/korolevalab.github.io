@@ -1,0 +1,42 @@
+---
+/** The settlement prices of the May and the June contract of oil in April 2020, one point a trading day. */
+import d from '../../generated/barrel.json';
+const { may, june } = d.april as unknown as { may: [string, number][]; june: [string, number][] };
+const days = [...new Set([...may, ...june].map((x) => x[0]))].sort(), low = -46, high = 34;
+const x = (day: string) => (100 * days.indexOf(day)) / (days.length - 1), y = (v: number) => (100 * (high - v)) / (high - low);
+const line = (rows: [string, number][]) => rows.map(([day, v], i) => `${i ? 'L' : 'M'}${x(day).toFixed(3)} ${y(v).toFixed(3)}`).join('');
+const usd = (v: number) => `${v < 0 ? '−' : ''}$${Math.abs(v)}`, black = '2020-04-20';
+const dots = [[black, may.find((r) => r[0] === black)![1], 'deep'], [black, june.find((r) => r[0] === black)![1], 'next']] as [string, number, string][];
+---
+<div class="twoprice">
+  <div class="twoprice-box" role="img" aria-label="Both contracts stand near 20 dollars in the middle of April. On 20 April the May contract settles at minus 37.63 dollars and the June contract at 20.43. On the 21st they are at 10.01 and 11.57.">
+    {[20, 0, -20, -40].map((v) => <><u class:list={[v === 0 && 'nil']} style={`top:${y(v)}%`}></u><span class="twoprice-y" style={`top:${y(v)}%`}>{usd(v)}</span></>)}
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="next" d={line(june)} /><path class="deep" d={line(may)} /></svg>
+    {dots.map(([day, v, kind]) => <i class={kind} data-value={v} style={`left:${x(day)}%;top:${y(v)}%`}></i>)}
+    <b class="twoprice-may" style={`left:${x(black)}%;top:${y(-37.63)}%`}>May contract<br />−$37.63</b>
+    <b class="twoprice-june" style={`left:${x(black)}%;top:${y(20.43)}%`}>June contract, $20.43</b>
+  </div>
+  <div class="twoprice-x" aria-hidden="true">{[['2020-04-01', '1 April'], [black, '20 April'], ['2020-04-30', '30 April']].map(([day, t], i) => <span class:list={[i === 0 && 'first', i === 2 && 'final']} style={`left:${x(day)}%`}>{t}</span>)}</div>
+</div>
+<style>
+  .twoprice { padding-left: 44px; font: 500 14px/1.3 Manrope, sans-serif; color: var(--muted); }
+  .twoprice-box { position: relative; height: 300px; }
+  .twoprice-box svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .twoprice-box path { fill: none; stroke-width: 2.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .twoprice-box path.deep { stroke: var(--violet); }
+  .twoprice-box path.next { stroke: #8a8496; }
+  .twoprice-box > u { position: absolute; left: 0; right: 0; border-top: 1px solid #eeebf2; }
+  .twoprice-box > u.nil { border-color: #8a8496; }
+  .twoprice-y { position: absolute; left: -44px; width: 38px; margin-top: -9px; text-align: right; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+  .twoprice-box > i { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; box-shadow: 0 0 0 2px #fff; }
+  .twoprice-box > i.deep { background: var(--violet); }
+  .twoprice-box > i.next { background: #8a8496; }
+  .twoprice-box b { position: absolute; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .twoprice-may { transform: translate(calc(-100% - 14px), -60%); text-align: right; color: var(--violet); }
+  .twoprice-june { transform: translate(-50%, -52px); color: #5d5768; }
+  .twoprice-x { position: relative; height: 22px; margin-top: 6px; font-size: 13.5px; }
+  .twoprice-x span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+  .twoprice-x .first { transform: none; }
+  .twoprice-x .final { transform: translateX(-100%); }
+  @media (max-width: 640px) { .twoprice-box { height: 260px; } }
+</style>

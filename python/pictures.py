@@ -422,6 +422,119 @@ def four():
     return f'<g transform="rotate(-24) scale(.8)">{water}{oars}{hull}{seats}{crew}</g>'
 
 
+def crystal():
+    """A crystal ball on its stand, and in it the front page of a newspaper."""
+    ball = disc(0, -60, 318, LILAC)
+    stand = path("M-176 196 H176 L250 372 H-250 Z", INK) + rect(-800, 372, 1600, 90, INK)
+    page = rect(-142, -250, 284, 372, "#ffffff", 10)
+    lines = rect(-112, -218, 224, 34, INK, 4) + rect(-112, -160, 224, 118, VIOLET, 4)
+    for y in (-18, 14, 46, 78):
+        lines += rect(-112, y, 100, 14, INK, 4) + rect(12, y, 100, 14, INK, 4)
+    return ball + stand + page + lines
+
+
+def ledge():
+    """A ball leaves a high ledge and passes the shelf that was meant to catch it."""
+    left = path("M-800 -130 H-170 V450 H-800 Z", INK)
+    floor = rect(-170, 330, 970, 130, INK)
+    shelf = rect(-170, 40, 250, 46, VIOLET) + rect(330, 40, 470, 46, VIOLET)
+    arc = path("M-300 -226 C-120 -420 205 -330 205 190", stroke=LILAC, width=46)
+    return left + floor + arc + shelf + disc(-300, -222, 62, LILAC) + disc(205, 238, 92, VIOLET)
+
+
+def fifth():
+    """A coin with a fifth of it lifted out as the bet."""
+    def wedge(a, b, r, fill, dx=0, dy=0):
+        x1, y1, x2, y2 = (r * math.cos(math.radians(a)), r * math.sin(math.radians(a)), r * math.cos(math.radians(b)), r * math.sin(math.radians(b)))
+        return f'<path transform="translate({dx} {dy})" d="M0 0 L{x1:.1f} {y1:.1f} A{r} {r} 0 {1 if b - a > 180 else 0} 1 {x2:.1f} {y2:.1f} Z" fill="{fill}"/>'
+    floor = rect(-800, 350, 1600, 100, LILAC)
+    a, b = -90, -18  # a fifth of the circle
+    coin = "".join(wedge(b, 360 + a, r, fill, -24, 50) for r, fill in ((300, INK), (238, MID), (214, INK)))
+    bet = "".join(wedge(a, b, r, fill, 48, -48) for r, fill in ((300, VIOLET), (238, LILAC), (214, VIOLET)))
+    return floor + coin + bet
+
+
+def pendulum():
+    """A pendulum, the whole width of its swing, and a post just out of its reach."""
+    R, top, left, a = 640, -400, -48, math.radians(33)
+    at = lambda r, angle: f"{left + r * math.sin(math.radians(angle)):.0f} {top + r * math.cos(math.radians(angle)):.0f}"
+    out = rect(-800, 330, 1600, 120, INK) + path(f"M{left} {top} L{at(R, -33)} A{R} {R} 0 0 0 {at(R, 33)} Z", LILAC)
+    bx, by = (float(v) for v in at(R * .84, -20).split())
+    out += path(f"M{left} {top} L{bx} {by}", stroke=INK, width=22) + disc(bx, by, 84, INK) + disc(left, top, 40, INK)
+    return out + rect(318, -60, 62, 392, VIOLET, 14)
+
+
+def toll():
+    """A coin in two halves that no longer meet, and the strip between them that somebody keeps."""
+    left = path("M-52 -372 A322 322 0 0 0 -52 272 Z", INK)
+    right = path("M52 -272 A322 322 0 0 1 52 372 Z", VIOLET)
+    return rect(-52, -450, 104, 900, LILAC) + left + right
+
+
+def barrel():
+    """Barrels on a floor, and the one that went through it."""
+    def barrel(x, top, fill, hoop, w=206, h=310):
+        a, b = w / 2, w / 2 + 34
+        out = path(f"M{x - a + 20} {top} H{x + a - 20} Q{x + a} {top} {x + a + 4} {top + 20} Q{x + b + 12} {top + h / 2} {x + a + 4} {top + h - 20} Q{x + a} {top + h} {x + a - 20} {top + h} H{x - a + 20} Q{x - a} {top + h} {x - a - 4} {top + h - 20} Q{x - b - 12} {top + h / 2} {x - a - 4} {top + 20} Q{x - a} {top} {x - a + 20} {top} Z", fill)
+        for y, grow in ((top + 78, 17), (top + h - 104, 17)):
+            out += rect(x - a - grow, y, w + 2 * grow, 26, hoop)
+        return out
+    out = rect(-800, 10, 1600, 54, INK)
+    out += rect(-152, 10, 304, 54, GROUND)
+    for x in (-608, -304, 304, 608):
+        out += barrel(x, -300, LILAC, MID)
+    return out + barrel(0, 92, VIOLET, LILAC)
+
+
+def nine():
+    """Nine balls on one board, and the board stands on one point."""
+    floor = rect(-800, 330, 1600, 120, INK)
+    post = path("M0 30 L150 330 H-150 Z", VIOLET)
+    balls = "".join(disc(-360 + 90 * k, -78, 43, INK if k % 2 == 0 else MID) for k in range(9))
+    board = f'<g transform="rotate(14 0 20)">{rect(-440, -35, 880, 62, LILAC, 14)}{balls}</g>'
+    return floor + post + board
+
+
+def margin():
+    """Ten slabs on top of each other: nine are borrowed, and the one at the bottom, which carries them, is the trader's own."""
+    floor = rect(-800, 330, 1600, 120, LILAC)
+    own = rect(-70, 266, 140, 64, VIOLET, 10)
+    lean = (0, 5, 12, 22, 35, 52, 73, 98, 127)
+    borrowed = "".join(rect(-190 + x, 200 - 66 * k, 380, 58, INK, 10) for k, x in enumerate(lean))
+    return floor + own + borrowed
+
+
+def doubled():
+    """A bucket on a rope that swings, and more than half of what was in it lies on the ground."""
+    a = math.radians(24)
+    turn = lambda x, y: (x * math.cos(a) - y * math.sin(a) - 60, x * math.sin(a) + y * math.cos(a) - 20)
+    P = lambda points: "M" + " L".join("%.0f %.0f" % turn(x, y) for x, y in points) + " Z"
+    bucket = P([(-190, -150), (190, -150), (138, 190), (-138, 190)])
+    hx, hy = turn(0, -330)
+    l, r = turn(-176, -150), turn(176, -150)
+    out = rect(-800, 330, 1600, 120, LILAC)
+    out += path("M-50 330 C-50 292 90 300 140 288 C210 270 310 280 352 300 C392 312 422 302 422 330 Z", VIOLET)
+    out += path("M%.0f %.0f L%.0f %.0f" % (hx, hy, hx + 330 * math.sin(a), hy - 330 * math.cos(a)), stroke=INK, width=22)
+    out += path("M%.0f %.0f L%.0f %.0f L%.0f %.0f" % (*l, hx, hy, *r), stroke=INK, width=22)
+    out += '<clipPath id="in"><path d="%s"/></clipPath>' % bucket
+    out += path(bucket, WHITE) + '<g clip-path="url(#in)">' + rect(-400, 40, 800, 400, VIOLET) + "</g>"
+    out += path(bucket, stroke=INK, width=40)
+    for x, y, s in ((232, 10, 36), (262, 138, 30), (244, 240, 22)):
+        out += path(f"M{x} {y - 2 * s} C{x + .5 * s} {y - s} {x + s} {y - .5 * s} {x + s} {y} A{s} {s} 0 0 1 {x - s} {y} C{x - s} {y - .5 * s} {x - .5 * s} {y - s} {x} {y - 2 * s} Z", VIOLET)
+    return out
+
+
+def evaluation():
+    """A coin taken for a walk on a lead. The hand at the other end is somebody else's."""
+    ground = rect(-800, 330, 1600, 120, INK)
+    coin = disc(-150, 90, 240, MID) + disc(-182, 90, 240, LILAC) + path("M-182 -82 A172 172 0 1 0 -182 262 A172 172 0 1 0 -182 -82 Z", stroke=MID, width=20) + rect(-206, -4, 48, 188, MID, 24)
+    collar = path("M-346 -50 C-290 16 -80 16 -18 -50", stroke=INK, width=46) + disc(-30, 2, 27, WHITE) + disc(-30, 2, 12, INK)
+    lead = path("M-30 2 C60 190 200 60 268 -184", stroke=VIOLET, width=24)
+    sleeve = path("M330 -226 L820 -420", stroke=INK, width=170) + path("M322 -222 L366 -240", stroke=WHITE, width=176)
+    hand = path("M252 -196 L306 -217", stroke=VIOLET, width=132, more='stroke-linecap="round"') + "".join(path(f"M{206 + 15 * k} {-236 + 37 * k} l38 -15", stroke=MID, width=33, more='stroke-linecap="round"') for k in range(4))
+    return sleeve + ground + coin + collar + lead + hand
+
+
 POSTS = {"apex-topstep-trailing-drawdown": drawdown, "atr-stop-loss-multiplier": atr, "beneficial-ownership-register-by-country": doors,
          "best-time-to-trade-nq-es-futures": hours, "deflated-sharpe-ratio": sharpe, "does-rsi-work-5-minute-chart": rsi,
          "how-to-check-if-a-company-is-legit-in-uae": uae, "how-to-find-out-who-owns-a-company": owner,
@@ -436,7 +549,17 @@ POSTS = {"apex-topstep-trailing-drawdown": drawdown, "atr-stop-loss-multiplier":
          "how-to-find-a-person-in-national-archives": archive, "how-to-find-out-who-is-behind-a-website": domain,
          "how-to-see-what-a-company-exposes-online": exposed, "how-to-read-email-headers": header,
          "how-to-trace-a-bitcoin-payment": trail, "how-to-use-ai-agents-for-osint": helper,
-         "osint-ctf-team-roles": four}
+         "osint-ctf-team-roles": four,
+         "why-tomorrows-news-is-not-enough": crystal,
+         "market-limit-and-stop-orders": ledge,
+         "how-much-to-bet": fifth,
+         "where-to-put-a-stop-loss": pendulum,
+         "what-a-trade-costs": toll,
+         "what-one-futures-contract-moves": barrel,
+         "how-many-bets-do-you-hold": nine,
+         "how-liquidation-price-works": margin,
+         "why-leveraged-etfs-lose-money": doubled,
+         "how-to-size-a-prop-firm-evaluation": evaluation}
 
 
 async def main(only=()):

@@ -1,0 +1,909 @@
+{
+ "kept": 0.4,
+ "size": 0.1,
+ "case": {
+  "open": 121579,
+  "close": 112715,
+  "high": 122497.0,
+  "high_time": "13:39",
+  "low": 101516.5,
+  "low_time": "21:20",
+  "fall": 16.5,
+  "mark_low": 101877.68981743,
+  "mark_low_time": "21:20",
+  "spot_low": 102000.0,
+  "before_evening": 116830.3,
+  "traders": {
+   "3": {
+    "mark": {
+     "price": 81378.18,
+     "time": null,
+     "by": null,
+     "own": 4052.63,
+     "left": 3166.23
+    },
+    "last": {
+     "price": 81378.18,
+     "time": null,
+     "by": null,
+     "own": 4052.63,
+     "left": 3166.23
+    }
+   },
+   "4": {
+    "mark": {
+     "price": 91550.45,
+     "time": null,
+     "by": null,
+     "own": 3039.48,
+     "left": 2153.08
+    },
+    "last": {
+     "price": 91550.45,
+     "time": null,
+     "by": null,
+     "own": 3039.48,
+     "left": 2153.08
+    }
+   },
+   "5": {
+    "mark": {
+     "price": 97653.82,
+     "time": null,
+     "by": null,
+     "own": 2431.58,
+     "left": 1545.18
+    },
+    "last": {
+     "price": 97653.82,
+     "time": null,
+     "by": null,
+     "own": 2431.58,
+     "left": 1545.18
+    }
+   },
+   "6": {
+    "mark": {
+     "price": 101722.72,
+     "time": null,
+     "by": null,
+     "own": 2026.32,
+     "left": 1139.92
+    },
+    "last": {
+     "price": 101722.72,
+     "time": "21:20",
+     "by": "exchange",
+     "own": 2026.32,
+     "left": 0
+    }
+   },
+   "10": {
+    "mark": {
+     "price": 109860.54,
+     "time": "21:13",
+     "by": "exchange",
+     "own": 1215.79,
+     "left": 0
+    },
+    "last": {
+     "price": 109860.54,
+     "time": "21:13",
+     "by": "exchange",
+     "own": 1215.79,
+     "left": 0
+    }
+   },
+   "20": {
+    "mark": {
+     "price": 115963.91,
+     "time": "19:22",
+     "by": "exchange",
+     "own": 607.9,
+     "left": 0
+    },
+    "last": {
+     "price": 115963.91,
+     "time": "19:21",
+     "by": "exchange",
+     "own": 607.9,
+     "left": 0
+    }
+   },
+   "50": {
+    "mark": {
+     "price": 119625.92,
+     "time": "15:21",
+     "by": "exchange",
+     "own": 243.16,
+     "left": 0
+    },
+    "last": {
+     "price": 119625.92,
+     "time": "15:21",
+     "by": "exchange",
+     "own": 243.16,
+     "left": 0
+    }
+   },
+   "100": {
+    "mark": {
+     "price": 120846.6,
+     "time": "7:59",
+     "by": "exchange",
+     "own": 121.58,
+     "left": 0
+    },
+    "last": {
+     "price": 120846.6,
+     "time": "7:59",
+     "by": "exchange",
+     "own": 121.58,
+     "left": 0
+    }
+   }
+  },
+  "ten": {
+   "mark_low": 109808.86393928,
+   "missed_by": 51.68,
+   "next_high": 112285.7,
+   "percent": 9.6,
+   "kept": 43.94
+  },
+  "lasts": {
+   "mark": 6.05,
+   "last": 5.94
+  },
+  "funding": [
+   0.003879,
+   0.001013
+  ],
+  "with_fees": {
+   "price": 109983.12,
+   "time": "21:13",
+   "fees": 11.57
+  },
+  "six_with_fees": {
+   "price": 101841.19,
+   "lasts": true
+  },
+  "compare": {
+   "trades": 7056,
+   "both": 5610,
+   "only_last": 64,
+   "only_mark": 0,
+   "same_minute": 4283,
+   "within_2": 5124,
+   "most": 91
+  },
+  "gap": {
+   "dollars": 1374.89,
+   "time": "21:19",
+   "percent": 1.35
+  },
+  "stops": [
+   {
+    "stop": 110000,
+    "price": 109860.54,
+    "time": "21:13",
+    "by": "stop",
+    "own": 1215.79,
+    "left": 57.89
+   },
+   {
+    "stop": 111000,
+    "price": 109860.54,
+    "time": "21:13",
+    "by": "stop",
+    "own": 1215.79,
+    "left": 157.89
+   },
+   {
+    "stop": 113500,
+    "price": 109860.54,
+    "time": "20:56",
+    "by": "stop",
+    "own": 1215.79,
+    "left": 407.89
+   },
+   {
+    "stop": 115500,
+    "price": 109860.54,
+    "time": "20:53",
+    "by": "stop",
+    "own": 1215.79,
+    "left": 607.89
+   },
+   {
+    "stop": 117500,
+    "price": 109860.54,
+    "time": "18:01",
+    "by": "stop",
+    "own": 1215.79,
+    "left": 807.89
+   }
+  ],
+  "ended": {
+   "5": 0,
+   "10": 1274,
+   "20": 1280
+  }
+ },
+ "tape": {
+  "trades": 4324091,
+  "stops": 1990,
+  "evening": 1118,
+  "day": {
+   "median": 0.001,
+   "tenth": 0.008,
+   "worst": 0.02,
+   "best": -0.086,
+   "better": 17
+  },
+  "naive": {
+   "median": 0.005,
+   "tenth": 0.012,
+   "worst": 0.027,
+   "best": -1.63,
+   "better": 6
+  },
+  "at_once": {
+   "median": 0.027,
+   "tenth": 0.09,
+   "worst": 0.18,
+   "best": -2.54,
+   "better": 17
+  },
+  "second": {
+   "median": -0.26,
+   "tenth": 0.1,
+   "worst": 0.47,
+   "best": -2.138,
+   "better": 79
+  },
+  "ten_seconds": {
+   "median": -0.428,
+   "tenth": 0.794,
+   "worst": 1.057,
+   "best": -4.315,
+   "better": 67
+  },
+  "first_touch": {
+   "3": null,
+   "4": null,
+   "5": null,
+   "6": "21:20:03",
+   "10": "21:13:29",
+   "20": "19:21:50",
+   "50": "15:21:46",
+   "100": "07:59:23"
+  },
+  "six": {
+   "from": "21:20:03",
+   "to": "21:20:11",
+   "bitcoin": 130,
+   "day": 391964
+  },
+  "busy": {
+   "trades": 134774,
+   "bitcoin": 17563
+  }
+ },
+ "rise": {
+  "open": 62868,
+  "close": 70545,
+  "high": 71714.4,
+  "high_time": "23:06",
+  "low": 59800.0,
+  "low_time": "0:19",
+  "mark_high": 71714.4,
+  "mark_low": 59993.52378261,
+  "rise": 14.1,
+  "fall": 4.9,
+  "buyer": {
+   "4": {
+    "mark": {
+     "price": 47340.36,
+     "time": null,
+     "by": null,
+     "own": 1571.7,
+     "left": 2339.4
+    },
+    "last": {
+     "price": 47340.36,
+     "time": null,
+     "by": null,
+     "own": 1571.7,
+     "left": 2339.4
+    }
+   },
+   "5": {
+    "mark": {
+     "price": 50496.39,
+     "time": null,
+     "by": null,
+     "own": 1257.36,
+     "left": 2025.06
+    },
+    "last": {
+     "price": 50496.39,
+     "time": null,
+     "by": null,
+     "own": 1257.36,
+     "left": 2025.06
+    }
+   },
+   "6": {
+    "mark": {
+     "price": 52600.4,
+     "time": null,
+     "by": null,
+     "own": 1047.8,
+     "left": 1815.5
+    },
+    "last": {
+     "price": 52600.4,
+     "time": null,
+     "by": null,
+     "own": 1047.8,
+     "left": 1815.5
+    }
+   },
+   "7": {
+    "mark": {
+     "price": 54103.27,
+     "time": null,
+     "by": null,
+     "own": 898.11,
+     "left": 1665.81
+    },
+    "last": {
+     "price": 54103.27,
+     "time": null,
+     "by": null,
+     "own": 898.11,
+     "left": 1665.81
+    }
+   },
+   "10": {
+    "mark": {
+     "price": 56808.43,
+     "time": null,
+     "by": null,
+     "own": 628.68,
+     "left": 1396.38
+    },
+    "last": {
+     "price": 56808.43,
+     "time": null,
+     "by": null,
+     "own": 628.68,
+     "left": 1396.38
+    }
+   },
+   "20": {
+    "mark": {
+     "price": 59964.46,
+     "time": null,
+     "by": null,
+     "own": 314.34,
+     "left": 1082.04
+    },
+    "last": {
+     "price": 59964.46,
+     "time": "0:19",
+     "by": "exchange",
+     "own": 314.34,
+     "left": 0
+    }
+   },
+   "25": {
+    "mark": {
+     "price": 60595.66,
+     "time": "0:13",
+     "by": "exchange",
+     "own": 251.47,
+     "left": 0
+    },
+    "last": {
+     "price": 60595.66,
+     "time": "0:13",
+     "by": "exchange",
+     "own": 251.47,
+     "left": 0
+    }
+   }
+  },
+  "seller": {
+   "4": {
+    "mark": {
+     "price": 78271.91,
+     "time": null,
+     "by": null,
+     "own": 1571.7,
+     "left": 804.0
+    },
+    "last": {
+     "price": 78271.91,
+     "time": null,
+     "by": null,
+     "own": 1571.7,
+     "left": 804.0
+    }
+   },
+   "5": {
+    "mark": {
+     "price": 75141.04,
+     "time": null,
+     "by": null,
+     "own": 1257.36,
+     "left": 489.66
+    },
+    "last": {
+     "price": 75141.04,
+     "time": null,
+     "by": null,
+     "own": 1257.36,
+     "left": 489.66
+    }
+   },
+   "6": {
+    "mark": {
+     "price": 73053.78,
+     "time": null,
+     "by": null,
+     "own": 1047.8,
+     "left": 280.1
+    },
+    "last": {
+     "price": 73053.78,
+     "time": null,
+     "by": null,
+     "own": 1047.8,
+     "left": 280.1
+    }
+   },
+   "7": {
+    "mark": {
+     "price": 71562.89,
+     "time": "23:03",
+     "by": "exchange",
+     "own": 898.11,
+     "left": 0
+    },
+    "last": {
+     "price": 71562.89,
+     "time": "23:03",
+     "by": "exchange",
+     "own": 898.11,
+     "left": 0
+    }
+   },
+   "10": {
+    "mark": {
+     "price": 68879.28,
+     "time": "15:46",
+     "by": "exchange",
+     "own": 628.68,
+     "left": 0
+    },
+    "last": {
+     "price": 68879.28,
+     "time": "15:45",
+     "by": "exchange",
+     "own": 628.68,
+     "left": 0
+    }
+   },
+   "20": {
+    "mark": {
+     "price": 65748.41,
+     "time": "2:00",
+     "by": "exchange",
+     "own": 314.34,
+     "left": 0
+    },
+    "last": {
+     "price": 65748.41,
+     "time": "2:00",
+     "by": "exchange",
+     "own": 314.34,
+     "left": 0
+    }
+   },
+   "25": {
+    "mark": {
+     "price": 65122.23,
+     "time": "1:47",
+     "by": "exchange",
+     "own": 251.47,
+     "left": 0
+    },
+    "last": {
+     "price": 65122.23,
+     "time": "1:47",
+     "by": "exchange",
+     "own": 251.47,
+     "left": 0
+    }
+   }
+  }
+ },
+ "fall": {
+  "open": 52825,
+  "close": 45474,
+  "high": 53615.3,
+  "high_time": "1:09",
+  "low": 41689.5,
+  "low_time": "23:09",
+  "mark_high": 53598.39088406,
+  "mark_low": 41934.66229378,
+  "rise": 1.5,
+  "fall": 21.1,
+  "buyer": {
+   "4": {
+    "mark": {
+     "price": 39777.86,
+     "time": null,
+     "by": null,
+     "own": 1320.62,
+     "left": 585.52
+    },
+    "last": {
+     "price": 39777.86,
+     "time": null,
+     "by": null,
+     "own": 1320.62,
+     "left": 585.52
+    }
+   },
+   "5": {
+    "mark": {
+     "price": 42429.72,
+     "time": "23:09",
+     "by": "exchange",
+     "own": 1056.5,
+     "left": 0
+    },
+    "last": {
+     "price": 42429.72,
+     "time": "23:09",
+     "by": "exchange",
+     "own": 1056.5,
+     "left": 0
+    }
+   },
+   "6": {
+    "mark": {
+     "price": 44197.62,
+     "time": "23:07",
+     "by": "exchange",
+     "own": 880.42,
+     "left": 0
+    },
+    "last": {
+     "price": 44197.62,
+     "time": "23:06",
+     "by": "exchange",
+     "own": 880.42,
+     "left": 0
+    }
+   },
+   "7": {
+    "mark": {
+     "price": 45460.41,
+     "time": "22:48",
+     "by": "exchange",
+     "own": 754.64,
+     "left": 0
+    },
+    "last": {
+     "price": 45460.41,
+     "time": "22:47",
+     "by": "exchange",
+     "own": 754.64,
+     "left": 0
+    }
+   },
+   "10": {
+    "mark": {
+     "price": 47733.43,
+     "time": "20:31",
+     "by": "exchange",
+     "own": 528.25,
+     "left": 0
+    },
+    "last": {
+     "price": 47733.43,
+     "time": "20:29",
+     "by": "exchange",
+     "own": 528.25,
+     "left": 0
+    }
+   },
+   "20": {
+    "mark": {
+     "price": 50385.29,
+     "time": "7:52",
+     "by": "exchange",
+     "own": 264.12,
+     "left": 0
+    },
+    "last": {
+     "price": 50385.29,
+     "time": "7:51",
+     "by": "exchange",
+     "own": 264.12,
+     "left": 0
+    }
+   },
+   "25": {
+    "mark": {
+     "price": 50915.66,
+     "time": "7:49",
+     "by": "exchange",
+     "own": 211.3,
+     "left": 0
+    },
+    "last": {
+     "price": 50915.66,
+     "time": "7:49",
+     "by": "exchange",
+     "own": 211.3,
+     "left": 0
+    }
+   }
+  },
+  "seller": {
+   "4": {
+    "mark": {
+     "price": 65768.18,
+     "time": null,
+     "by": null,
+     "own": 1320.62,
+     "left": 2055.72
+    },
+    "last": {
+     "price": 65768.18,
+     "time": null,
+     "by": null,
+     "own": 1320.62,
+     "left": 2055.72
+    }
+   },
+   "5": {
+    "mark": {
+     "price": 63137.45,
+     "time": null,
+     "by": null,
+     "own": 1056.5,
+     "left": 1791.6
+    },
+    "last": {
+     "price": 63137.45,
+     "time": null,
+     "by": null,
+     "own": 1056.5,
+     "left": 1791.6
+    }
+   },
+   "6": {
+    "mark": {
+     "price": 61383.63,
+     "time": null,
+     "by": null,
+     "own": 880.42,
+     "left": 1615.52
+    },
+    "last": {
+     "price": 61383.63,
+     "time": null,
+     "by": null,
+     "own": 880.42,
+     "left": 1615.52
+    }
+   },
+   "7": {
+    "mark": {
+     "price": 60130.9,
+     "time": null,
+     "by": null,
+     "own": 754.64,
+     "left": 1489.74
+    },
+    "last": {
+     "price": 60130.9,
+     "time": null,
+     "by": null,
+     "own": 754.64,
+     "left": 1489.74
+    }
+   },
+   "10": {
+    "mark": {
+     "price": 57876.0,
+     "time": null,
+     "by": null,
+     "own": 528.25,
+     "left": 1263.35
+    },
+    "last": {
+     "price": 57876.0,
+     "time": null,
+     "by": null,
+     "own": 528.25,
+     "left": 1263.35
+    }
+   },
+   "20": {
+    "mark": {
+     "price": 55245.27,
+     "time": null,
+     "by": null,
+     "own": 264.12,
+     "left": 999.23
+    },
+    "last": {
+     "price": 55245.27,
+     "time": null,
+     "by": null,
+     "own": 264.12,
+     "left": 999.23
+    }
+   },
+   "25": {
+    "mark": {
+     "price": 54719.12,
+     "time": null,
+     "by": null,
+     "own": 211.3,
+     "left": 946.4
+    },
+    "last": {
+     "price": 54719.12,
+     "time": null,
+     "by": null,
+     "own": 211.3,
+     "left": 946.4
+    }
+   }
+  }
+ },
+ "funding": {
+  "2025": {
+   "paid": 51.26,
+   "months": [
+    7.24,
+    3.88,
+    1.82,
+    2.17,
+    4.31,
+    2.36,
+    7.28,
+    6.05,
+    4.37,
+    3.07,
+    4.47,
+    4.24
+   ],
+   "payments": 1095,
+   "received": 141,
+   "highest": 0.01,
+   "lowest": -0.0122,
+   "at_highest": 188
+  },
+  "2026": {
+   "paid": 34.9,
+   "months": [
+    4.58,
+    -0.63,
+    -0.92,
+    -1.77,
+    2.31,
+    2.03,
+    5.66,
+    6.18,
+    4.53,
+    4.05,
+    4.98,
+    3.92
+   ],
+   "payments": 1095,
+   "received": 252,
+   "highest": 0.01,
+   "lowest": -0.0152,
+   "at_highest": 100
+  },
+  "same_bitcoin": 28.6
+ },
+ "years": {
+  "days": 729,
+  "missing": [
+   "2026-06-29"
+  ],
+  "buyer": {
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 1,
+   "10": 7,
+   "20": 49,
+   "50": 300,
+   "100": 522
+  },
+  "seller": {
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "10": 4,
+   "20": 43,
+   "50": 267,
+   "100": 524
+  },
+  "both_50": 56,
+  "five": [
+   "2026-12-04"
+  ],
+  "ten": [
+   "2025-03-03",
+   "2025-10-10",
+   "2026-01-31",
+   "2026-02-05",
+   "2026-12-03",
+   "2026-12-04",
+   "2026-12-05"
+  ],
+  "falls": [
+   [
+    "2026-12-04",
+    21.1
+   ],
+   [
+    "2025-10-10",
+    16.5
+   ],
+   [
+    "2026-02-05",
+    14.9
+   ],
+   [
+    "2026-12-03",
+    13.7
+   ],
+   [
+    "2026-01-31",
+    10.3
+   ]
+  ],
+  "rises": [
+   [
+    "2026-02-06",
+    14.1
+   ],
+   [
+    "2025-03-02",
+    10.4
+   ],
+   [
+    "2026-12-22",
+    10.1
+   ],
+   [
+    "2026-12-06",
+    9.8
+   ],
+   [
+    "2025-04-09",
+    9.5
+   ]
+  ],
+  "from_january": {
+   "open": 87608.3,
+   "closed": {
+    "5": "2026-02-05",
+    "10": "2026-01-31"
+   }
+  }
+ }
+}

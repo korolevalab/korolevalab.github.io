@@ -1,0 +1,184 @@
+---
+/** The four orders on two recorded days. The reader chooses the moment, the side, the kind and the level while the rest of the day is hidden, then lets it run and sees what became of all four. */
+import data from '../../generated/orders.json';
+import { before, draw, kinds, moment, money, names, tell, type Day } from './replay';
+const days = data.days as unknown as Day[];
+const day = days[0], order = day.first, kind = 'stop';
+const axis = (d: Day) => d.parts.flatMap((p, k) => {
+  const end = d.parts[k + 1]?.from ?? d.width, hours = [11, 12, 13, 14, 15].map((h) => h * 60).filter((m) => m - p.minute > 75 && p.from + m - p.minute < end - 20 && (m / 60) % 2 === 0);
+  return [{ x: p.from, text: p.day.replace('December', 'Dec'), day: true }, ...hours.map((m) => ({ x: p.from + m - p.minute, text: `${m / 60}:00`, day: false }))];
+}).map((t) => ({ ...t, x: (100 * t.x) / d.width }));
+const label = (v: number) => (v / 100).toFixed(2);
+---
+<section class="replay" data-replay aria-label="Replay of the four orders">
+  <p class="rp-head">An order, and what became of it</p>
+  <p class="rp-sub">What came after your order stays hidden until you let the day run.</p>
+  <div class="rp-seg rp-days" role="group" aria-label="Which day">{days.map((d, k) => <button type="button" data-day={k} aria-pressed={k === 0 ? 'true' : 'false'}><b>{d.name}</b><small>{d.span}</small></button>)}</div>
+  <div class="rp-chart" role="img" data-chart aria-label={`${day.name}, ${day.span}. Prices by the minute up to the moment of your order.`} set:html={draw(day, kind, order, order.at)} />
+  {days.map((d, k) => <div class="rp-axis" data-axis={k} hidden={k > 0} aria-hidden="true">{axis(d).map((t) => <span class:list={[t.day ? 'day' : t.text === '12:00' && 'noon']} style={`left:${t.x}%`}>{t.text}</span>)}</div>)}
+  <form class="rp-form" autocomplete="off" data-form>
+    <div class="rp-time">
+      <label for="rp-at">Send it</label>
+      <output for="rp-at" data-moment>{moment(day, order.at)}. Last price {money(before(day, order.at))}.</output>
+      <div><button type="button" data-step="-1" aria-label="One minute earlier">‹</button><input id="rp-at" type="range" min="1" max={day.bars.length - 1} value={order.at} data-at /><button type="button" data-step="1" aria-label="One minute later">›</button></div>
+    </div>
+    <div class="rp-row">
+      <div class="rp-seg" role="group" aria-label="Buy or sell"><button type="button" data-side="1" aria-pressed="false">Buy</button><button type="button" data-side="-1" aria-pressed="true">Sell</button></div>
+      <div class="rp-seg rp-kinds" role="group" aria-label="Kind of order">{kinds.map((k) => <button type="button" data-kind={k} aria-pressed={k === kind ? 'true' : 'false'}>{names[k]}</button>)}</div>
+    </div>
+    <div class="rp-row">
+      <label class="rp-in">Level, in dollars<input type="text" inputmode="decimal" value={label(order.level)} data-in="level" /></label>
+      <label class="rp-in">Limit of the stop-limit<input type="text" inputmode="decimal" value={label(order.limit)} data-in="limit" /></label>
+      <button type="submit" class="rp-go" data-go>Let the day run</button>
+    </div>
+  </form>
+  <div class="rp-says" aria-live="polite" data-says><p>Choose an order and write down what will become of it. Then let the day run.</p></div>
+  <div class="tablewrap" data-all hidden>
+    <table class="tbl md"><thead><tr><th>Order</th><th>What became of it</th><th class="n">From the level</th></tr></thead><tbody>{kinds.map((k) => <tr data-of={k}><td>{names[k]}</td><td></td><td class="n"></td></tr>)}</tbody></table>
+  </div>
+  <noscript><p class="rp-sub">The replay needs JavaScript. An order to sell at {money(order.level)}, sent on {moment(day, order.at)}: {kinds.map((k) => `${names[k]}: ${tell(day, k, order).text}`).join(' ')}</p></noscript>
+  <p class="rp-from">Trades on the exchange IEX, by the minute, New York time. {data.credit.text} <a href={data.credit.link}>{data.credit.name}</a>.</p>
+  <script is:inline type="application/json" data-days set:html={JSON.stringify(days)} />
+</section>
+
+<script>
+  import { before, draw, kinds, moment, money, names, tell, type Day, type Kind, type Order } from './replay';
+  for (const box of document.querySelectorAll<HTMLElement>('[data-replay]')) {
+    const days = JSON.parse(box.querySelector('[data-days]')!.textContent!) as Day[];
+    const one = <T extends HTMLElement>(name: string) => box.querySelector<T>(`[data-${name}]`)!;
+    const every = <T extends HTMLElement>(name: string) => [...box.querySelectorAll<T>(`[data-${name}]`)];
+    const chart = one('chart'), at = one<HTMLInputElement>('at'), go = one<HTMLButtonElement>('go'), says = one('says'), all = one('all');
+    const field = (name: string) => box.querySelector<HTMLInputElement>(`[data-in="${name}"]`)!;
+    let day = days[0], kind: Kind = 'stop', order: Order = { ...day.first }, shown = order.at, timer = 0;
+
+    const read = (name: 'level' | 'limit') => Math.round(100 * Number(field(name).value.replace(',', '.').replace(/[^\d.]/g, '')));
+    const over = () => shown >= day.bars.length;
+    const press = (name: string, is: (b: HTMLButtonElement) => boolean) => every<HTMLButtonElement>(name).forEach((b) => b.setAttribute('aria-pressed', String(is(b))));
+    const words = (text: string) => { const p = document.createElement('p'); p.textContent = text; says.replaceChildren(p); };
+
+    function show() {
+      const ok = order.level > 0 && order.limit > 0;
+      chart.innerHTML = draw(day, kind, ok ? order : day.first, Math.max(shown, order.at));
+      one('moment').textContent = `${moment(day, order.at)}. Last price ${money(before(day, order.at))}.`;
+      at.max = String(day.bars.length - 1); at.value = String(order.at); at.setAttribute('aria-valuetext', moment(day, order.at));
+      press('day', (b) => days[Number(b.dataset.day)] === day); press('side', (b) => Number(b.dataset.side) === order.side); press('kind', (b) => b.dataset.kind === kind);
+      every('axis').forEach((a) => { a.hidden = days[Number(a.dataset.axis)] !== day; });
+      field('level').disabled = false; go.disabled = !ok || timer > 0;
+      go.textContent = over() ? 'Start again' : 'Let the day run';
+      all.hidden = !over();
+    }
+    function finish() {
+      timer = 0; shown = day.bars.length;
+      for (const k of kinds) {
+        const row = box.querySelector<HTMLElement>(`[data-of="${k}"]`)!, t = tell(day, k, order);
+        row.children[1].textContent = t.text; row.children[2].textContent = t.away || (k === 'market' ? 'no level' : '');
+      }
+      speak(); show();
+    }
+    function speak() {
+      every('of').forEach((r) => r.classList.toggle('on', r.dataset.of === kind));
+      const t = tell(day, kind, order);
+      words(`${names[kind]} order to ${order.side > 0 ? 'buy' : 'sell'}. ${t.text}${t.away && t.away !== 'none' ? ` That is ${t.away} than your level.` : ''}`);
+    }
+    /** Anything that changes the order hides the future again. */
+    function change() {
+      cancelAnimationFrame(timer); timer = 0; shown = order.at;
+      words(order.level > 0 && order.limit > 0 ? 'Write down what will become of it. Then let the day run.' : 'Type a price, such as 120.50.');
+      show();
+    }
+    function run() {
+      if (over()) return change();
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return finish();
+      const from = order.at, left = day.bars.length - from, begun = performance.now(), long = 500 + 1500 * Math.min(1, left / 300);
+      const step = (t: number) => {
+        shown = Math.min(day.bars.length - 1, from + Math.ceil((left * Math.max(0, t - begun)) / long));
+        if (t - begun >= long) return finish();
+        chart.innerHTML = draw(day, kind, order, shown); timer = requestAnimationFrame(step);
+      };
+      words('The day is running.'); timer = requestAnimationFrame(step); go.disabled = true;
+    }
+
+    every('day').forEach((b) => b.addEventListener('click', () => {
+      day = days[Number(b.dataset.day)]; order = { ...day.first };
+      field('level').value = (order.level / 100).toFixed(2); field('limit').value = (order.limit / 100).toFixed(2);
+      chart.setAttribute('aria-label', `${day.name}, ${day.span}. Prices by the minute up to the moment of your order.`);
+      change();
+    }));
+    every('side').forEach((b) => b.addEventListener('click', () => { order.side = Number(b.dataset.side) as 1 | -1; change(); }));
+    every('kind').forEach((b) => b.addEventListener('click', () => { kind = b.dataset.kind as Kind; if (over()) speak(); show(); }));
+    every('step').forEach((b) => b.addEventListener('click', () => { order.at = Math.min(day.bars.length - 1, Math.max(1, order.at + Number(b.dataset.step))); change(); }));
+    at.addEventListener('input', () => { order.at = Number(at.value); change(); });
+    for (const name of ['level', 'limit'] as const) field(name).addEventListener('input', () => { order[name] = read(name); change(); });
+    one('form').addEventListener('submit', (event) => { event.preventDefault(); if (!go.disabled) run(); });
+    show();
+  }
+</script>
+
+<style>
+  .replay { margin: 2em 0; padding: 24px; border: 1px solid var(--line); border-radius: 10px; color: var(--text); }
+  .replay p { margin: 0; }
+  .rp-head { font: 700 17px/1.35 Manrope, sans-serif; color: var(--ink); }
+  .rp-sub { margin-top: 4px !important; font-size: 15px; line-height: 1.5; color: var(--muted); }
+  .replay button { min-height: 44px; font: 600 15px/1.25 Manrope, sans-serif; cursor: pointer; }
+  .rp-seg { display: flex; border: 1px solid #8f889b; border-radius: 6px; overflow: hidden; }
+  .rp-seg button { flex: 1 1 auto; padding: 8px 14px; border: 0; border-left: 1px solid var(--line); background: #fff; color: var(--text); }
+  .rp-seg button:first-child { border-left: 0; }
+  .rp-seg button[aria-pressed='true'] { background: var(--pale); color: var(--violet); }
+  .rp-seg button:focus-visible { outline-offset: -4px; outline-color: #b08be6; }
+  .rp-days { margin: 16px 0 14px; }
+  .rp-days button { text-align: left; flex: 1 1 0; }
+  .rp-days small { display: block; margin-top: 2px; font-weight: 500; font-size: 13.5px; }
+  .rp-chart { position: relative; height: 300px; margin-right: 44px; font: 600 13px/1 Manrope, sans-serif; font-variant-numeric: tabular-nums; }
+  .rp-axis { position: relative; height: 22px; margin: 6px 44px 0 0; font: 500 13px/1.3 Manrope, sans-serif; color: var(--muted); }
+  .rp-axis[hidden] { display: none; }
+  .rp-axis span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+  .rp-axis .day { transform: none; color: var(--ink); font-weight: 600; }
+  .rp-chart :global(svg) { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; overflow: hidden; border-bottom: 1px solid #c9c4d2; }
+  .rp-chart :global(path) { fill: none; vector-effect: non-scaling-stroke; }
+  .rp-chart :global(.gr) { stroke: #eeebf3; stroke-width: 1px; }
+  .rp-chart :global(.nig) { stroke: #c9c4d2; stroke-width: 1px; }
+  .rp-chart :global(.hid) { fill: var(--tint); }
+  .rp-chart :global(.old) { stroke: #a8a2b4; stroke-width: 1.5px; }
+  .rp-chart :global(.new) { stroke: var(--ink); stroke-width: 1.5px; }
+  .rp-chart :global(.lev) { stroke: var(--violet); stroke-width: 1.5px; stroke-dasharray: 5 4; }
+  .rp-chart :global(.cut) { stroke: var(--ink); stroke-width: 1px; }
+  .rp-chart :global(s) { position: absolute; left: calc(100% + 8px); transform: translateY(-50%); text-decoration: none; font-weight: 500; color: var(--muted); }
+  .rp-chart :global(b) { position: absolute; right: 6px; transform: translateY(calc(-100% - 5px)); padding: 2px 4px; border-radius: 3px; background: rgb(255 255 255 / .85); color: var(--violet); font-weight: 700; }
+  .rp-chart :global(b.left) { right: auto; left: 6px; }
+  .rp-chart :global(b.under) { transform: translateY(6px); }
+  .rp-chart :global(em) { position: absolute; bottom: 12px; padding-left: 10px; font-style: normal; font-weight: 500; color: var(--muted); }
+  .rp-chart :global(i) { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; }
+  .rp-chart :global(.sent) { width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; background: var(--ink); }
+  .rp-chart :global(.got) { background: var(--violet); box-shadow: 0 0 0 3px #fff; }
+  .rp-chart :global(.off) { border: 3px solid var(--violet); background: #fff; }
+  .rp-form { margin-top: 18px; display: grid; gap: 14px; }
+  .rp-time { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-items: baseline; }
+  .rp-time label { font: 700 15px/1.4 Manrope, sans-serif; color: var(--ink); }
+  .rp-time output { font-size: 15px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+  .rp-time > div { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; }
+  .rp-time button { width: 44px; border: 1px solid #8f889b; border-radius: 6px; background: #fff; color: var(--ink); font-size: 20px; line-height: 1; }
+  .rp-time input { flex: 1; min-width: 0; height: 44px; margin: 0; accent-color: var(--violet); cursor: pointer; }
+  .rp-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; }
+  .rp-kinds { flex: 1; }
+  .rp-in { flex: 1 1 150px; font: 600 14px/1.4 Manrope, sans-serif; color: var(--ink); }
+  .rp-in input { display: block; width: 100%; height: 46px; margin-top: 6px; padding: 0 12px; border: 1px solid #8f889b; border-radius: 6px; background: #fff; color: var(--ink); font: 500 17px/1 Manrope, sans-serif; font-variant-numeric: tabular-nums; }
+  .rp-go { flex: 1 1 170px; height: 46px; padding: 0 18px; border: 0; border-radius: 6px; background: var(--violet); color: #fff; }
+  .rp-go:hover { background: var(--violet-dark); }
+  .rp-go:disabled { background: #a8a2b4; cursor: default; }
+  .rp-says { margin-top: 16px; min-height: 3.2em; font-size: 16px; line-height: 1.55; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .replay .tablewrap { margin: 10px 0 0; }
+  .replay .tablewrap[hidden] { display: none; }
+  .replay table { font-variant-numeric: tabular-nums; }
+  .replay tr.on td { background: #f5f1fb; }
+  .replay tr.on td:first-child { font-weight: 700; color: var(--violet); }
+  .rp-from { margin-top: 16px !important; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+  @media (max-width: 600px) {
+    .replay { padding: 16px 12px; }
+    .rp-chart { height: 250px; margin-right: 38px; font-size: 12px; }
+    .rp-axis { margin-right: 38px; font-size: 12px; }
+    .rp-axis .noon { display: none; }
+    .rp-seg button { padding: 8px 8px; }
+    .rp-row > .rp-seg { flex: 1 1 100%; }
+    .rp-go { flex: 1 1 100%; }
+  }
+</style>

@@ -1,0 +1,47 @@
+---
+/** How many separate bets a list comes to as it grows from one position to nine: the average of all lists of that length that the nine coins, or the nine shares, allow. */
+import d from '../../generated/nine.json';
+const a = d.adding, top = 5, X = (n: number) => (100 * (n - 1)) / 8, Y = (v: number) => 100 - (100 * (v - .5)) / (top - .5);
+const path = (v: number[]) => v.map((q, k) => `${k ? 'L' : 'M'}${X(k + 1).toFixed(2)} ${Y(q).toFixed(2)}`).join('');
+---
+<figure>
+  <div class="frame">
+    <p class="fig-title">A ninth coin adds next to nothing</p>
+    <p class="fig-sub">Separate bets by the number of positions, 2026. Each point is the average of all lists of that length, with the same swing in each position</p>
+    <div class="growth" role="img" aria-label={`Coins: ${a.coins.map((v) => v.toFixed(1)).join(', ')}. Shares: ${a.shares.map((v) => v.toFixed(1)).join(', ')}.`}>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        {[1, 2, 3, 4, 5].map((v) => <path class="grid9" d={`M0 ${Y(v).toFixed(2)}H100`} />)}
+        <path class="ideal9" d={`M0 ${Y(1).toFixed(2)}L${X(5)} ${Y(5).toFixed(2)}`} />
+        <path class="coins9" d={path(a.coins)} /><path class="shares9" d={path(a.shares)} />
+      </svg>
+      {[1, 2, 3, 4, 5].map((v) => <i style={`top:${Y(v).toFixed(2)}%`}>{v}</i>)}
+      {(['coins', 'shares'] as const).flatMap((k) => a[k].map((v, n) => <u class={k} style={`left:${X(n + 1)}%;top:${Y(v).toFixed(2)}%`}></u>))}
+      <b class="ideal" style={`left:${X(4.55)}%;top:${Y(4.3).toFixed(2)}%`}>If nothing moved together</b>
+      <b class="shares" style={`right:0;top:${(Y(a.shares[8]) - 7).toFixed(2)}%`}>Nine shares, {a.shares[8].toFixed(1)}</b>
+      <b class="coins" style={`right:0;top:${(Y(a.coins[8]) - 7).toFixed(2)}%`}>Nine coins, {a.coins[8].toFixed(1)}</b>
+    </div>
+    <div class="growthaxis" aria-hidden="true">{[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => <span style={`left:${X(n)}%`}>{n}</span>)}</div>
+    <p class="growthname" aria-hidden="true">Positions</p>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<style>
+  .growth { position: relative; height: 280px; margin: 14px 30px 0 8px; font: 600 13.5px/1.25 Manrope, sans-serif; }
+  .growth svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; margin: 0; }
+  .growth path { fill: none; vector-effect: non-scaling-stroke; }
+  .growth .grid9 { stroke: #eeebf2; }
+  .growth .ideal9 { stroke: #b6b0c1; stroke-width: 1.5; stroke-dasharray: 5 5; }
+  .growth .coins9 { stroke: var(--violet); stroke-width: 2.6; }
+  .growth .shares9 { stroke: var(--ink); stroke-width: 2; }
+  .growth i { position: absolute; left: calc(100% + 14px); transform: translateY(-50%); font-style: normal; font-weight: 500; color: var(--muted); }
+  .growth u { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--violet); }
+  .growth u.shares { background: var(--ink); }
+  .growth b { position: absolute; transform: translateY(-50%); white-space: nowrap; text-shadow: 0 0 3px #fff, 0 0 3px #fff; }
+  .growth b.ideal { font-weight: 500; color: var(--muted); }
+  .growth b.coins { color: var(--violet); }
+  .growth b.shares { color: var(--ink); }
+  .growthaxis { position: relative; height: 24px; margin: 4px 30px 0 8px; font: 500 13.5px/1.3 Manrope, sans-serif; color: var(--muted); }
+  .growthaxis span { position: absolute; top: 4px; transform: translateX(-50%); }
+  .frame .growthname { margin: 0 30px 4px 8px; text-align: center; font: 500 13.5px/1.3 Manrope, sans-serif; color: var(--muted); }
+  @media (max-width: 600px) { .growth { height: 250px; font-size: 12.5px; } }
+</style>

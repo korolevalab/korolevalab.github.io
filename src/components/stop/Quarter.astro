@@ -1,0 +1,39 @@
+---
+/** How far the price went against the 200 trades of the first draw, in percent of the price, one brick for each trade, in all four markets on one ruler. */
+import d from '../../generated/stop.json';
+const most = 2, columns = 50;
+const rows = Object.values(d.markets).map((m) => {
+  const heap: boolean[][] = Array.from({ length: columns }, () => []), cut = m.when.any.percent;
+  for (const v of [...m.sorted].reverse()) heap[Math.min(columns - 1, Math.floor((v / most) * columns + 1e-9))].push(v >= cut - 1e-9);
+  return { name: m.name, cut, hits: m.when.any.hits, heap };
+});
+const top = Math.max(...rows.flatMap((r) => r.heap.map((h) => h.length)));
+---
+<figure>
+  <div class="frame">
+    <p class="fig-title">One trade in four goes this far, and it's a different distance everywhere</p>
+    <p class="fig-sub">How far the price went against 200 random trades within an hour, in percent of the price. One brick is one trade.</p>
+    {rows.map((r) => <div class="quart" role="img" aria-label={`${r.name}: ${r.hits} of 200 trades go at least ${r.cut.toFixed(2)} percent of the price against their owner.`}>
+      <b>{r.name}</b>
+      <div class="qcols">{r.heap.map((h) => <span>{h.map((hit) => <i class:list={[hit && 'hit']} style={`height:${(100 / top).toFixed(2)}%`}></i>)}</span>)}</div>
+      <u style={`left:${(100 * r.cut) / most}%`}><em>{r.cut.toFixed(2)}%</em></u>
+    </div>)}
+    <div class="qticks" aria-hidden="true">{[0, .5, 1, 1.5, 2].map((v) => <span style={`left:${(100 * v) / most}%`}>{v}%</span>)}</div>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<style>
+  .quart { position: relative; height: 96px; margin-top: 18px; border-bottom: 1px solid #c9c4d2; font: 600 14px/1.25 Manrope, sans-serif; }
+  .quart > b { position: absolute; right: 0; top: 0; font-weight: 700; color: var(--ink); }
+  .qcols { display: flex; align-items: flex-end; height: 100%; }
+  .qcols span { flex: 1; display: flex; flex-direction: column-reverse; height: 100%; }
+  .qcols i { display: block; box-sizing: border-box; border: solid #fff; border-width: 1px 1px 0 0; background: #cfc9d9; }
+  .qcols i.hit { background: var(--violet); }
+  .quart u { position: absolute; top: 22px; bottom: -5px; border-left: 2px solid var(--ink); text-decoration: none; }
+  .quart em { position: absolute; left: 7px; top: -3px; font-style: normal; white-space: nowrap; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .qticks { position: relative; height: 24px; margin-top: 8px; font: 500 13.5px/1.3 Manrope, sans-serif; color: var(--muted); }
+  .qticks span { position: absolute; transform: translateX(-50%); }
+  .qticks span:first-child { transform: none; }
+  .qticks span:last-child { transform: translateX(-100%); }
+  @media (max-width: 600px) { .quart { height: 84px; font-size: 13px; } .qcols i { border-width: 1px .5px 0 0; } }
+</style>

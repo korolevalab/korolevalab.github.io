@@ -1,0 +1,38 @@
+---
+/** The lowest price of some minutes twice, by the last trade and by the mark price, with a line that one of them reaches. */
+import data from '../../generated/margin-days.json';
+import { clock, open } from './day';
+interface Props { from: number; to: number; line: number; text: string; top: number }
+const { from, to, line, text, top } = Astro.props;
+const d = open(data)[0], all = Array.from({ length: to - from + 1 }, (_, k) => ({ at: from + k, last: d.low.last[from + k], mark: d.low.mark[from + k] }));
+const a = Math.min(...all.map((m) => m.last)) - 1300, Y = (v: number) => ((100 * (top - v)) / (top - a)).toFixed(2), rules: number[] = [];
+for (let v = Math.ceil(a / 2000) * 2000; v <= top; v += 2000) rules.push(v);
+---
+<div class="lqlow" role="img" aria-label={all.map((m) => `${clock(m.at)}: last trade ${m.last}, mark price ${m.mark}`).join('. ')}>
+  <div class="lqlow-plot">
+    {rules.map((v) => <s style={`top:${Y(v)}%`}><i>${v.toLocaleString('en-US')}</i></s>)}
+    {all.map((m, k) => <div class="lqlow-minute" style={`left:${((k + .5) * 100) / all.length}%`}><em style={`top:${Y(m.mark)}%;bottom:${(100 - Number(Y(m.last))).toFixed(2)}%`}></em><u class="lqlow-mark" data-low={m.mark} style={`top:${Y(m.mark)}%`}></u><u class:list={['lqlow-last', m.last <= line && 'lqlow-hit']} data-low={m.last} style={`top:${Y(m.last)}%`}></u></div>)}
+    <div class="lqlow-line" style={`top:${Y(line)}%`}><b>{text}</b></div>
+    <b class="lqlow-name lqlow-violet" style={`left:${(.5 * 100) / all.length}%;top:${Y(all[0].mark)}%`}>Mark price</b>
+    <b class="lqlow-name" style={`left:${(.5 * 100) / all.length}%;top:${Y(all[0].last)}%`}>Last trade</b>
+  </div>
+  <div class="lqlow-axis" aria-hidden="true">{all.map((m, k) => <span style={`left:${((k + .5) * 100) / all.length}%`}>{clock(m.at)}</span>)}</div>
+</div>
+<style>
+  .lqlow { margin-top: 14px; font: 600 13.5px/1.25 Manrope, sans-serif; }
+  .lqlow-plot { position: relative; height: 320px; margin-right: 62px; }
+  .lqlow-plot s { position: absolute; left: 0; right: 0; border-top: 1px solid #eeebf2; text-decoration: none; }
+  .lqlow-plot i { position: absolute; left: calc(100% + 8px); transform: translateY(-50%); font-style: normal; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .lqlow-minute { position: absolute; top: 0; bottom: 0; }
+  .lqlow-minute em { position: absolute; left: -1px; width: 2px; background: #cfc9d9; }
+  .lqlow-minute u { position: absolute; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border-radius: 50%; background: var(--violet); }
+  .lqlow-minute .lqlow-last { background: #fff; border: 2.5px solid var(--ink); }
+  .lqlow-minute .lqlow-hit { background: var(--stop); border-color: var(--stop); }
+  .lqlow-line { position: absolute; left: 0; right: 0; border-top: 2px solid var(--ink); margin-top: -1px; }
+  .lqlow-line b { position: absolute; left: 0; top: 6px; white-space: nowrap; color: var(--ink); }
+  .lqlow-name { position: absolute; transform: translateY(-50%); margin-left: 13px; white-space: nowrap; color: var(--ink); }
+  .lqlow-violet { color: var(--violet); }
+  .lqlow-axis { position: relative; height: 24px; margin: 4px 62px 0 0; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .lqlow-axis span { position: absolute; top: 4px; transform: translateX(-50%); }
+  @media (max-width: 600px) { .lqlow { font-size: 12.5px; } .lqlow-plot { height: 290px; margin-right: 54px; } .lqlow-axis { margin-right: 54px; } .lqlow-plot i { left: calc(100% + 5px); } .lqlow-axis span:nth-child(even) { display: none; } }
+</style>

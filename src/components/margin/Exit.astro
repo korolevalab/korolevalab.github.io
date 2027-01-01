@@ -1,0 +1,148 @@
+---
+/** The instrument of the post on the liquidation price: one trade with borrowed money on three recorded days, minute by minute. Its first state comes from the server. The numbers are checked against python/margin.py. */
+import data from '../../generated/margin-days.json';
+import { ld } from '../../lib/site';
+import { clock, draw, ended, money, open, trade, type Plan } from './day';
+const days = open(data), d = days[0], first: Plan = { side: 1, leverage: 10, at: 0, by: 'mark', kept: data.kept / 100, size: data.size }, t = trade(d, first);
+const names = [['10 October 2025', 'the day of the case'], ['6 February 2026', 'the largest rise in two years'], ['4 December 2026', 'the largest fall in two years']];
+---
+<figure class="lqbox" data-lq>
+  <div class="lqbox-in">
+    <p class="lqbox-title">Open a trade on a real day</p>
+    <div class="lqbox-row lq-three" role="group" aria-label="Day">{names.map(([b, s], k) => <button type="button" data-day={k} aria-pressed={k === 0 ? 'true' : 'false'}><b>{b}</b><span>{s}</span></button>)}</div>
+    <div class="lqbox-row lq-four">
+      <div role="group" aria-label="Direction"><button type="button" data-side="1" aria-pressed="true"><b>Buyer</b><span>earns when it rises</span></button><button type="button" data-side="-1" aria-pressed="false"><b>Seller</b><span>earns when it falls</span></button></div>
+      <div role="group" aria-label="Price that counts"><button type="button" data-by="mark" aria-pressed="true"><b>Mark price</b><span>the exchange's own</span></button><button type="button" data-by="last" aria-pressed="false"><b>Last trade</b><span>as on a chart</span></button></div>
+    </div>
+    <div class="lqbox-fields">
+      <label>Leverage, times<input inputmode="decimal" value="10" data-in="leverage" /></label>
+      <label>Bitcoin in the trade<input inputmode="decimal" value={data.size} data-in="size" /></label>
+      <label>Maintenance margin, %<input inputmode="decimal" value={data.kept} data-in="kept" /></label>
+      <label>Stop, $ (or empty)<input inputmode="decimal" value="" data-in="stop" /></label>
+    </div>
+    <div class="lqbox-quick" role="group" aria-label="Leverage">{[3, 5, 6, 10, 20, 50].map((k) => <button type="button" data-times={k} aria-pressed={k === 10 ? 'true' : 'false'}>{k}<small> times</small></button>)}</div>
+    <div aria-live="polite">
+      <p class="lqbox-say"><b data-how>Closed by the exchange at {clock(t.minute!)}</b></p>
+      <dl class="lqbox-sum">
+        <div><dt>Entry</dt><dd data-entry>{money(t.entry)} at {clock(0)}</dd></div>
+        <div><dt>Liquidation price</dt><dd data-price>{money(t.price)}, {(100 * (1 - t.price / t.entry)).toFixed(1)}% lower</dd></div>
+        <div><dt>Own money</dt><dd data-own>{money(t.own, 2)}</dd></div>
+        <div><dt data-when>Left</dt><dd data-left>nothing</dd></div>
+      </dl>
+    </div>
+    <div class="lqbox-chart" data-chart set:html={draw(d, first, t, 700, 330)} />
+    <label class="lqbox-time"><span>Time of the entry, UTC: <b data-time>0:00</b></span><input type="range" min="0" max="1438" value="0" aria-valuetext="0:00" data-slide /></label>
+    <p class="lqbox-read" data-many>Opened at any other minute? {ended(d, first).toLocaleString('en-US')} of the day's 1,440 lead to a closure before midnight.</p>
+    <p class="lqbox-read" data-note hidden></p>
+    <noscript><p class="lqbox-read">The controls need JavaScript. What you see is a buyer with ten times leverage who begins at midnight.</p></noscript>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<script is:inline type="application/json" data-lq-days set:html={ld(data)} />
+
+<script>
+  import { clock, draw, ended, money, open, trade, type Data, type Plan } from './day';
+  const box = document.querySelector<HTMLElement>('[data-lq]')!, data = JSON.parse(document.querySelector('[data-lq-days]')!.textContent!) as Data, days = open(data);
+  const at = <T extends HTMLElement>(name: string) => box.querySelector<T>(`[data-${name}]`)!, all = (name: string) => [...box.querySelectorAll<HTMLElement>(`[data-${name}]`)];
+  const field = (name: string) => box.querySelector<HTMLInputElement>(`[data-in="${name}"]`)!, slide = at<HTMLInputElement>('slide'), chart = at('chart');
+  const s: Plan & { day: number } = { day: 0, side: 1, leverage: 10, at: 0, by: 'mark', kept: data.kept / 100, size: data.size };
+  const say = (e: Element, text: string) => { if (e.textContent !== text) e.textContent = text; };
+  const plain = (x: number) => String(Number(x.toFixed(6)));
+
+  function show() {
+    const d = days[s.day], entry = d.open[s.at], wrong = s.stop !== undefined && s.side * (entry - s.stop) <= 0, p: Plan = { ...s, stop: wrong ? undefined : s.stop }, t = trade(d, p), buyer = s.side > 0, w = Math.max(280, chart.clientWidth), small = w < 560;
+    const shut = 1 / s.leverage <= s.kept;
+    for (const b of all('day')) b.setAttribute('aria-pressed', String(Number(b.dataset.day) === s.day));
+    for (const b of all('side')) b.setAttribute('aria-pressed', String(Number(b.dataset.side) === s.side));
+    for (const b of all('by')) b.setAttribute('aria-pressed', String(b.dataset.by === s.by));
+    for (const b of all('times')) b.setAttribute('aria-pressed', String(Number(b.dataset.times) === s.leverage));
+    say(at('how'), shut ? 'This trade can\'t be opened' : t.who === 'exchange' ? `Closed by the exchange at ${clock(t.minute!)}` : t.who === 'stop' ? `${buyer ? 'Sold' : 'Bought back'} by your stop at ${clock(t.minute!)}` : 'Still open at midnight');
+    say(at('entry'), `${money(t.entry)} at ${clock(s.at)}`);
+    say(at('price'), `${money(Math.max(0, t.price))}, ${(100 * Math.abs(1 - t.price / t.entry)).toFixed(1)}% ${t.price < t.entry ? 'lower' : 'higher'}`);
+    say(at('own'), money(t.own, 2));
+    say(at('when'), t.who === null ? `Left at ${money(d.last)}` : 'Left');
+    say(at('left'), t.left > .005 ? money(t.left, 2) : 'nothing');
+    say(at('time'), clock(s.at)); slide.value = String(s.at); slide.setAttribute('aria-valuetext', clock(s.at));
+    say(at('many'), `Opened at any other minute? ${ended(d, s).toLocaleString('en-US')} of the day's 1,440 lead to a closure before midnight${s.stop && !wrong ? ', if there is no stop' : ''}.`);
+    const note = shut ? 'The own money would be less than the maintenance margin from the start.' : wrong ? `The stop is left out. A ${buyer ? "buyer's stop has to be below" : "seller's stop has to be above"} the entry.` : p.stop && s.side * (p.stop - t.price) <= 0 ? 'The liquidation price comes first, so this stop may never get its turn.' : s.size * t.entry > 300000 ? 'Above $300,000 the exchange asks for more than 0.4 percent.' : '';
+    say(at('note'), note); at('note').hidden = !note;
+    for (const [name, value] of Object.entries({ leverage: plain(s.leverage), size: plain(s.size), kept: plain(100 * s.kept), stop: s.stop === undefined ? '' : plain(s.stop) })) { const input = field(name); if (document.activeElement !== input) input.value = value; }
+    chart.innerHTML = draw(d, p, t, w, small ? 290 : 330);
+  }
+  all('day').forEach((b) => b.addEventListener('click', () => { s.day = Number(b.dataset.day); s.stop = undefined; show(); }));
+  all('side').forEach((b) => b.addEventListener('click', () => { s.side = Number(b.dataset.side) as 1 | -1; s.stop = undefined; show(); }));
+  all('by').forEach((b) => b.addEventListener('click', () => { s.by = b.dataset.by as Plan['by']; show(); }));
+  all('times').forEach((b) => b.addEventListener('click', () => { s.leverage = Number(b.dataset.times); show(); }));
+  slide.addEventListener('input', () => { s.at = Number(slide.value); show(); });
+  slide.addEventListener('keydown', (event) => { const by = { PageUp: 60, PageDown: -60 }[event.key]; if (by) { event.preventDefault(); s.at = Math.max(0, Math.min(1438, s.at + by)); show(); } });
+  const read: Record<string, (x: number) => void> = { leverage: (x) => { if (x >= 1) s.leverage = Math.min(200, x); }, size: (x) => { if (x > 0) s.size = Math.min(1000, x); }, kept: (x) => { if (x >= 0 && x < 50) s.kept = x / 100; }, stop: (x) => { if (x > 0) s.stop = x; } };
+  for (const [name, take] of Object.entries(read)) {
+    field(name).addEventListener('input', () => { const text = field(name).value.replace(/[$%,\s]/g, ''), x = Number(text); if (!text && name === 'stop') { s.stop = undefined; show(); } else if (text && Number.isFinite(x)) { take(x); show(); } });
+    field(name).addEventListener('blur', () => show());
+  }
+  new ResizeObserver(show).observe(chart);
+</script>
+
+<style>
+  .lqbox { margin: 2em 0; }
+  .lqbox-in { border: 1px solid var(--line); border-radius: 10px; padding: 24px 24px 18px; font: 500 15px/1.45 Manrope, sans-serif; }
+  .lqbox p { margin: 0; }
+  .lqbox .lqbox-title { font: 600 19px/1.35 Manrope, sans-serif; letter-spacing: -.015em; color: var(--ink); }
+  .lqbox-row { display: grid; gap: 8px; margin-top: 14px; }
+  .lq-three { grid-template-columns: repeat(3, 1fr); }
+  .lq-four { grid-template-columns: 1fr 1fr; gap: 8px 20px; margin-top: 8px; }
+  .lq-four > div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .lqbox button { min-height: 44px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--text); font: inherit; cursor: pointer; }
+  .lqbox button:hover { border-color: var(--violet); }
+  .lqbox button[aria-pressed='true'] { border-color: var(--violet); background: var(--pale); box-shadow: inset 0 0 0 1px var(--violet); }
+  .lqbox-row button { padding: 9px 12px; text-align: left; }
+  .lqbox-row b { display: block; font-weight: 700; color: var(--ink); line-height: 1.3; }
+  .lqbox-row span { font-size: 14px; color: var(--muted); }
+  .lqbox-fields { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; align-items: end; }
+  .lqbox-fields label { font-size: 14px; line-height: 1.35; color: var(--text); }
+  .lqbox-fields input { display: block; box-sizing: border-box; width: 100%; height: 44px; margin-top: 6px; padding: 0 12px; border: 1px solid #b8b3c1; border-radius: 6px; background: #fff; color: var(--ink); font: 600 16px/1 Manrope, sans-serif; font-variant-numeric: tabular-nums; }
+  .lqbox-quick { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 10px; }
+  .lqbox-quick button { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .lqbox-quick small { font-size: 14px; font-weight: 500; color: var(--muted); }
+  .lqbox .lqbox-say { margin-top: 20px; }
+  .lqbox-say b { font-size: 24px; line-height: 1.25; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .lqbox-sum { display: grid; grid-template-columns: 1fr 1.35fr .9fr .9fr; gap: 12px; margin: 10px 0 0; padding: 14px 16px; border-radius: 8px; background: var(--tint); }
+  .lqbox-sum dt { font-size: 14px; color: var(--muted); }
+  .lqbox-sum dd { margin: 2px 0 0; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .lqbox-chart { margin-top: 16px; }
+  .lqbox-chart :global(svg) { display: block; width: 100%; height: auto; overflow: visible; font: 500 12.5px/1 Manrope, sans-serif; }
+  .lqbox-chart :global(text) { fill: var(--muted); font-variant-numeric: tabular-nums; }
+  .lqbox-chart :global(.lq-rule) { stroke: #eeebf2; }
+  .lqbox-chart :global(.lq-on) { stroke: #857d93; stroke-width: 1.5; }
+  .lqbox-chart :global(.lq-off) { stroke: #d6d1de; stroke-width: 1.5; }
+  .lqbox-chart :global(.lq-level) { fill: none; stroke-width: 2; }
+  .lqbox-chart :global(.lq-level.lq-liq) { stroke: var(--violet); }
+  .lqbox-chart :global(.lq-level.lq-stop) { stroke: var(--ink); stroke-dasharray: 5 4; }
+  .lqbox-chart :global(.lq-say) { font-weight: 600; font-size: 13.5px; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+  .lqbox-chart :global(.lq-say.lq-liq) { fill: var(--violet); }
+  .lqbox-chart :global(.lq-say.lq-stop) { fill: var(--ink); }
+  .lqbox-chart :global(.lq-in) { fill: var(--violet); stroke: #fff; stroke-width: 2; }
+  .lqbox-chart :global(.lq-out) { fill: var(--stop); stroke: #fff; stroke-width: 2; }
+  .lqbox-chart :global(.lq-when) { fill: var(--stop); font-size: 14.5px; font-weight: 700; }
+  .lqbox-chart :global(circle.lq-sold) { fill: var(--ink); }
+  .lqbox-time { display: block; margin-top: 4px; }
+  .lqbox-time span { display: block; font-size: 14px; }
+  .lqbox-time b { font-size: 16px; color: var(--ink); font-variant-numeric: tabular-nums; }
+  /* The middle of the knob stands under the minute on the drawing, whose axis takes 68 pixels on the right. */
+  .lqbox input[type='range'] { -webkit-appearance: none; appearance: none; display: block; width: calc(100% - 68px + 24px); height: 44px; margin: 0 0 0 -12px; background: transparent; cursor: ew-resize; }
+  .lqbox input[type='range']::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--lilac); }
+  .lqbox input[type='range']::-moz-range-track { height: 4px; border-radius: 2px; background: var(--lilac); }
+  .lqbox input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; box-sizing: border-box; width: 24px; height: 24px; margin-top: -10px; border: 3px solid #fff; border-radius: 50%; background: var(--violet); box-shadow: 0 0 0 1px var(--violet); }
+  .lqbox input[type='range']::-moz-range-thumb { box-sizing: border-box; width: 24px; height: 24px; border: 3px solid #fff; border-radius: 50%; background: var(--violet); box-shadow: 0 0 0 1px var(--violet); }
+  .lqbox .lqbox-read { margin-top: 6px; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  @media (max-width: 600px) {
+    .lqbox-in { padding: 18px 14px 14px; }
+    .lq-three { grid-template-columns: 1fr; }
+    .lq-four { grid-template-columns: 1fr; }
+    .lqbox-fields { grid-template-columns: 1fr 1fr; }
+    .lqbox-quick { grid-template-columns: repeat(3, 1fr); }
+    .lqbox-sum { grid-template-columns: 1fr 1fr; }
+    .lqbox-chart :global(svg) { font-size: 12px; }
+    .lqbox input[type='range'] { width: calc(100% - 62px + 24px); }
+  }
+</style>

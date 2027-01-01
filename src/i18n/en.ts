@@ -7,7 +7,7 @@ const en = {
     nav: [['/gotha/', 'Gotha'], ['/luft/', 'Luft'], ['/blog/', 'Blog'], ['/about/', 'About']] as Pairs,
     own: {
       gotha: [['/gotha/demo/', 'Demo'], ['/gotha/industries/', 'Industries'], ['/gotha/sources/', 'Registries'], ['/gotha/docs/', 'Docs'], ['/gotha/courses/', 'Courses']] as Pairs,
-      luft: [['/luft/#try', 'Demo'], ['/luft/tested-setups/', 'Tested setups'], ['/luft/docs/', 'Docs']] as Pairs,
+      luft: [['/luft/#try', 'Demo'], ['/luft/tested-setups/', 'Tested setups'], ['/luft/docs/', 'Docs'], ['/luft/courses/', 'Courses']] as Pairs,
     },
     /** The pages under /gotha/industries/: in the menu of Gotha and on its page, with a line for each. In the order of src/lib/industries.ts. */
     industries: [
@@ -20,7 +20,7 @@ const en = {
     ] as [href: string, name: string, line: string][],
     foot: [
       { label: 'Products', title: 'Products', links: [['/gotha/', 'Gotha'], ['/gotha/demo/', 'Demo of Gotha'], ['/gotha/industries/', 'Gotha by industry'], ['/gotha/sources/', 'Registries by country'], ['/luft/', 'Luft'], ['/luft/tested-setups/', '32 tested trading setups'], ['/luft/docs/', 'Luft Docs'], ['/gotha/docs/', 'Gotha Docs'], ['/releases/', 'Releases']] as Pairs },
-      { label: 'Research', title: 'Research', links: [['/gotha/courses/', 'Course in OSINT'], ['/blog/', 'Blog'], ['/calendar/', 'Economic calendar 2027'], ['/research-standards/', 'Research standards'], ['/feed.xml', 'RSS feed']] as Pairs },
+      { label: 'Research', title: 'Research', links: [['/gotha/courses/', 'Course in OSINT'], ['/luft/courses/', 'Course in trading'], ['/blog/', 'Blog'], ['/calendar/', 'Economic calendar 2027'], ['/research-standards/', 'Research standards'], ['/feed.xml', 'RSS feed']] as Pairs },
       { label: 'Company', title: 'Company', links: [['/about/', 'About'], ['/contact/', 'Contact'], ['/jobs/', 'Jobs'], ['/press/', 'Press'], ['https://github.com/korolevalab', 'GitHub']] as Pairs },
       { label: 'Trust and legal', title: 'Trust', links: [['/security/', 'Security'], ['/responsible-use/', 'Responsible use'], ['/privacy/', 'Privacy'], ['/terms/', 'Terms of use'], ['/risk-disclosure/', 'Risk disclosure'], ['/accessibility/', 'Accessibility']] as Pairs },
     ],
@@ -65,7 +65,7 @@ const en = {
     map: 'Everything in one place',
     sites: [
       ['Gotha', 'Look into a person or a company: registries, courts, sanctions lists and the press.', [['/gotha/', 'gotha.korolevalab.com'], ['/gotha/demo/', 'Demo'], ['/gotha/docs/', 'Docs'], ['/gotha/courses/', 'Course in OSINT']]],
-      ['Luft', 'A risk desk for futures: see how far noise reaches before you enter.', [['/luft/', 'luft.korolevalab.com'], ['/luft/#try', 'Demo'], ['/luft/docs/', 'Docs'], ['/luft/tested-setups/', '32 tested trading setups']]],
+      ['Luft', 'A risk desk for futures: see how far noise reaches before you enter.', [['/luft/', 'luft.korolevalab.com'], ['/luft/#try', 'Demo'], ['/luft/docs/', 'Docs'], ['/luft/tested-setups/', '32 tested trading setups'], ['/luft/courses/', 'Course in trading']]],
       ['Koroleva Lab', 'Due diligence, trading risk, and the dates that move the markets.', [['/blog/', 'Blog'], ['/calendar/', 'Economic calendar 2027'], ['/releases/', 'Releases'], ['/research-standards/', 'Research standards']]],
     ] as [name: string, text: string, links: Pairs][],
     lab: 'From the lab', blog: 'Blog',
@@ -409,7 +409,7 @@ const en = {
   blog: {
     title: 'Blog on due diligence and trading risk · Koroleva Lab', h1: 'Notes from the lab',
     lead: 'What we find in public records, in market risk and in trading strategies that look too good, with the sources and the calculations.',
-    topics: { 'Due diligence': 'Due diligence', OSINT: 'OSINT', 'Trading risk': 'Trading risk', 'Testing strategies': 'Testing strategies', Guides: 'Guides' },
+    topics: { 'Due diligence': 'Due diligence', OSINT: 'OSINT', Trading: 'Trading', 'Trading risk': 'Trading risk', 'Testing strategies': 'Testing strategies', Guides: 'Guides' },
     rss: 'New posts also appear in the <a class="more" href="/feed.xml">RSS feed</a>.',
     feed: 'Koroleva Lab blog', feedText: 'Articles on due diligence, market risk and testing trading strategies.',
     updated: 'Updated {date}', minutes: '{n} minutes to read', onPage: 'On this page', more: 'More posts', sources: 'Sources',

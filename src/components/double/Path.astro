@@ -1,0 +1,51 @@
+---
+/** $10,000 in a share and in one or two of its funds, day by day from 15 December 2025 to 31 December 2026, with 1 October marked. The labels are text over the drawing. */
+import d from '../../generated/double.json';
+interface Props { title: string; sub: string; lines: [key: 'share' | 'fund' | 'inverse', name: string, place?: 'over' | 'under'][]; until?: 'october' }
+const { title, sub, lines, until } = Astro.props;
+const p = d.path, cut = p.october, n = until ? cut + 1 : p.dates.length, set = lines.map(([key, name, place]) => ({ key, name, place, v: p[key].slice(0, n) }));
+const most = Math.max(...set.flatMap((l) => l.v)) * 1.06, X = (k: number) => (100 * k) / (n - 1), Y = (v: number) => 100 * (1 - v / most);
+const ticks = [0, .5, 1, 1.5, 2].filter((v) => v < most), money = (v: number) => `$${Math.round(10000 * v).toLocaleString('en-US')}`;
+const day = (iso: string) => new Date(`${iso}T12:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+const alt = set.map((l) => `${l.name}: ${money(l.v[cut])} on 1 October 2026${until ? '' : `, ${money(l.v[n - 1])} on 31 December`}`).join('. ');
+---
+<figure>
+  <div class="frame">
+    <p class="fig-title">{title}</p><p class="fig-sub">{sub}</p>
+    <div class:list={['tenk', until && 'tk-short']} role="img" aria-label={`From $10,000 on 15 December 2025. ${alt}.`}>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        {ticks.map((v) => <path class:list={['tk-rule', !v && 'tk-base']} d={`M0 ${Y(v).toFixed(2)}H100`} />)}
+        {!until && <path class="tk-mark" d={`M${X(cut).toFixed(2)} 0V100`} />}
+        {set.map((l) => <path class:list={['tk-line', `tk-${l.key}`]} d={`M${l.v.map((v, k) => `${X(k).toFixed(2)} ${Y(v).toFixed(2)}`).join('L')}`} />)}
+      </svg>
+      {ticks.map((v) => <i class="tk-tick" style={`top:${Y(v).toFixed(2)}%`}>{money(v)}</i>)}
+      {set.map((l) => <><u class:list={[`tk-${l.key}`]} style={`left:${X(cut).toFixed(2)}%;top:${Y(l.v[cut]).toFixed(2)}%`}></u><b class:list={['tk-tag', `tk-${l.key}`, l.place === 'under' && 'tk-under']} style={`${until ? 'left:100%' : `right:${(100 - X(cut)).toFixed(2)}%`};top:${Y(l.place === 'under' ? .085 : l.v[cut]).toFixed(2)}%`}>{l.name}<br />{money(l.v[cut])}</b></>)}
+    </div>
+    <div class:list={['tk-days', until && 'tk-short']} aria-hidden="true"><span>{day(p.dates[0])} 2025</span><span class="tk-oct" style={`left:${X(cut).toFixed(2)}%`}>1 Oct</span>{!until && <span>31 Dec</span>}</div>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<style>
+  .tenk { position: relative; height: 320px; margin: 18px 14px 0 58px; font: 600 14px/1.25 Manrope, sans-serif; }
+  .tenk svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; margin: 0; }
+  .tenk path { fill: none; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+  .tenk .tk-rule { stroke: #eeebf2; }
+  .tenk .tk-base { stroke: #c9c4d2; }
+  .tenk .tk-mark { stroke: var(--ink); stroke-dasharray: 3 3; }
+  .tenk .tk-line.tk-share { stroke: #a8a2b3; stroke-width: 2; }
+  .tenk .tk-line.tk-fund { stroke: var(--violet); stroke-width: 2.4; }
+  .tenk .tk-line.tk-inverse { stroke: var(--ink); stroke-width: 2; }
+  .tk-tick { position: absolute; right: calc(100% + 8px); transform: translateY(-50%); font-style: normal; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .tenk u { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border: 2px solid #fff; border-radius: 50%; background: #6a6476; }
+  .tenk u.tk-fund { background: var(--violet); }
+  .tenk u.tk-inverse { background: var(--ink); }
+  .tk-tag { position: absolute; margin: -12px 12px 0 0; transform: translateY(-100%); text-align: right; white-space: nowrap; font-weight: 700; color: #6a6476; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 4px #fff, 0 0 4px #fff; font-variant-numeric: tabular-nums; }
+  .tk-tag.tk-fund { color: var(--violet); }
+  .tk-tag.tk-inverse { color: var(--ink); }
+  .tk-tag.tk-under { margin-top: 0; transform: translateY(-50%); }
+  .tenk.tk-short, .tk-days.tk-short { margin-right: 84px; }
+  .tk-short .tk-tag { margin: 0 0 0 12px; transform: translateY(-50%); text-align: left; }
+  .tk-days { position: relative; display: flex; justify-content: space-between; height: 24px; margin: 8px 14px 0 58px; font: 500 13.5px/1.3 Manrope, sans-serif; color: var(--muted); }
+  .tk-oct { position: absolute; white-space: nowrap; transform: translateX(-50%); font-weight: 700; color: var(--ink); }
+  @media (max-width: 600px) { .tenk { height: 280px; margin: 14px 8px 0 50px; font-size: 12.5px; } .tk-days { margin: 8px 8px 0 50px; font-size: 12.5px; } .tenk.tk-short, .tk-days.tk-short { margin-right: 74px; } }
+</style>

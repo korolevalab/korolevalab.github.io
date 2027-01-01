@@ -1,0 +1,32 @@
+---
+/** Prices at which positions in euros against francs were closed or quoted on the morning of 15 January 2015, as papers and press report them, against a stop just under 1.20. */
+const low = .9, high = 1.215, x = (v: number) => (100 * (v - low)) / (high - low);
+const rows = [
+  { v: 1.1950, who: 'The stop of this client', text: '1.1950', stop: true },
+  { v: 1.1, who: 'Another broker, he says', text: '1.1000' },
+  { v: 1.045, who: 'A third broker, he says', text: '1.0450' },
+  { v: .9235, who: 'His own broker', text: '0.9235', main: true },
+];
+---
+<figure>
+  <div class="frame">
+    <p class="fig-title">Three brokers, three prices for a stop near 1.20</p>
+    <p class="fig-sub">Francs for one euro, 15 January 2015</p>
+    <div class="mo" role="img" aria-label={rows.map((r) => `${r.who}: ${r.text}`).join('. ')}>
+      {rows.map((r) => <div class:list={[r.stop && 'stop', r.main && 'main']}><span>{r.who}</span><p>{!r.stop && <u style={`left:${x(r.v)}%;width:${x(1.195) - x(r.v)}%`}></u>}<i style={`left:${x(r.v)}%`}></i><b style={`left:${x(r.v)}%`} class:list={[r.v < .95 && 'edge']}>{r.text}</b></p></div>)}
+    </div>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<style>
+  .mo { display: grid; gap: 10px; font: 500 15px/1.35 Manrope, sans-serif; font-variant-numeric: tabular-nums; color: var(--text); }
+  .mo div { display: grid; grid-template-columns: 220px 1fr; align-items: center; gap: 16px; }
+  .mo p { position: relative; height: 46px; margin: 0; border-bottom: 1px solid #eeebf3; }
+  .mo u { position: absolute; top: 31px; height: 2px; background: #cfc9da; text-decoration: none; }
+  .mo i { position: absolute; top: 26px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #8f889b; }
+  .mo b { position: absolute; top: 3px; transform: translateX(-50%); font-weight: 700; font-size: 14px; line-height: 1.2; color: var(--ink); }
+  .mo .stop i { width: 3px; height: 26px; top: 20px; margin-left: -1.5px; border-radius: 0; background: var(--violet); }
+  .mo .stop b { color: var(--violet); }
+  .mo .main i { background: var(--ink); }
+  @media (max-width: 600px) { .mo div { grid-template-columns: 1fr; gap: 0; } .mo p { height: 42px; } .mo .edge { transform: translateX(-30%); } }
+</style>

@@ -1,0 +1,173 @@
+---
+/** The instrument of the post on stops: random entries on recorded candles of four markets, a stop, a time in the trade, and the size that goes with them. Its first state comes from the server. The numbers are checked against python/stop.py. */
+import data from '../../generated/stop-candles.json';
+import { ld } from '../../lib/site';
+import { bricks, day, entries, hits, money, open, ruler, share, size, type Part, type When } from './tape';
+const start = .2, hold = 12, m = open(data), all = m.map((x) => entries(x, 1, hold, 'any')), now = size(m[0], start, data.cost, 100), first = day(m[0], all[0], 0, start, hold, 700, 320, 7);
+const hours: [When, string, string][] = [['any', 'Any hour', '9:30 to 4'], ['open', 'After the opening', '9:30 to 10:30'], ['quiet', 'After lunch', '1 to 2']];
+const months: [Part, string, string][] = [['both', 'Both months', '42 days'], ['nov', 'November', '20 days'], ['dec', 'December', '22 days']];
+const date = (x: string) => new Date(`${x}T12:00Z`).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+---
+<figure class="bench" data-bench>
+  <div class="bench-in">
+    <p class="bench-title">Put a stop on 200 random trades</p>
+    <div class="bench-row four" role="group" aria-label="Market">{m.map((x, k) => <button type="button" data-market={k} aria-pressed={k === 0 ? 'true' : 'false'}><b>{x.name}</b><span><i data-of-market={k}>{share(all[k], start)}</i> stopped</span></button>)}</div>
+    <div class="bench-row three" role="group" aria-label="Hour of the entry, New York">{hours.map(([k, name, text], i) => <button type="button" data-when={k} aria-pressed={i === 0 ? 'true' : 'false'}><b>{name}</b><span><em>{text}</em> <i data-of-when={k}>{share(entries(m[0], 1, hold, k), start)}</i> stopped</span></button>)}</div>
+    <div class="bench-row three" role="group" aria-label="Days of 2026">{months.map(([k, name, text], i) => <button type="button" data-part={k} aria-pressed={i === 0 ? 'true' : 'false'}><b>{name}</b><span><em>{text}</em> <i data-of-part={k}>{share(entries(m[0], 1, hold, 'any', k), start)}</i> stopped</span></button>)}</div>
+    <p class="bench-say" role="status"><b data-count>{hits(all[0], start)} of {all[0].length}</b> <span data-sentence>trades are stopped within {5 * hold} minutes when the stop is {start.toFixed(2)}% away.</span></p>
+    <p class="bench-read">How far the price went against each of them. One brick is one trade, and the line is your stop.</p>
+    <div class="bench-bricks" data-bricks><div class="wallrow" data-cols set:html={bricks(m[0], all[0], start, 48)} /><u data-line style={`left:${(100 * start) / m[0].most}%`}></u></div>
+    <input type="range" min="0" max="1000" value={Math.round((1000 * start) / m[0].most)} aria-label="Distance of the stop" aria-valuetext={`${start.toFixed(2)}%`} data-slide />
+    <div class="bench-ends" aria-hidden="true"><span>0%</span><span data-most>{ruler(m[0].most)} and more</span></div>
+    <div class="bench-fields">
+      <label>Distance of the stop, %<input inputmode="decimal" value={start.toFixed(2)} data-in="distance" /></label>
+      <label>Candles held, 5 minutes each<input inputmode="numeric" value={hold} data-in="hold" /></label>
+      <label>You accept to lose, $<input inputmode="decimal" value="100" data-in="loss" /></label>
+      <label>Cost in and out, $ a share<input inputmode="decimal" value={data.cost.toFixed(2)} data-in="cost" /></label>
+    </div>
+    <dl class="bench-sum">
+      <div><dt>Distance</dt><dd data-away>{money(now.away)} at {money(m[0].last)}</dd></div>
+      <div><dt>Position</dt><dd data-size>{now.shares} shares, worth {money(now.worth, 0)}</dd></div>
+      <div><dt>Lost at the stop</dt><dd data-lost>{money(now.lost)}, {money(now.fees)} of it costs</dd></div>
+    </dl>
+    <div class="bench-day"><button type="button" data-step="-1" aria-label="The day before"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" /></svg></button><p><b data-date>{date(data.days[0].date)}</b><span data-shown>{first.shown} of its {first.of} trades</span></p><button type="button" data-step="1" aria-label="The day after"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" /></svg></button></div>
+    <div class="bench-chart" data-chart set:html={first.svg} />
+    <p class="bench-read">A triangle is an entry, up for a buyer and down for a seller. The line beside it is the stop, for as long as the trade lasts. Red ones were hit. Times of New York.</p>
+    <div class="bench-again"><button type="button" data-new>Draw 200 new trades</button><button type="button" data-first hidden>Back to the first draw</button><span data-seed>Draw 1</span></div>
+    <noscript><p class="bench-read">The controls need JavaScript. What you see is the first draw in the S&P 500 fund with a stop {start.toFixed(2)}% away.</p></noscript>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<script is:inline type="application/json" data-bench-tape set:html={ld(data)} />
+
+<script>
+  import { bricks, day, entries, hits, money, open, ruler, share, size, PART, type Data, type Entry, type Part, type When } from './tape';
+  const box = document.querySelector<HTMLElement>('[data-bench]')!, data = JSON.parse(document.querySelector('[data-bench-tape]')!.textContent!) as Data, markets = open(data);
+  const at = <T extends HTMLElement>(name: string) => box.querySelector<T>(`[data-${name}]`)!, all = (name: string) => [...box.querySelectorAll<HTMLElement>(`[data-${name}]`)];
+  const field = (name: string) => box.querySelector<HTMLInputElement>(`[data-in="${name}"]`)!, slide = at<HTMLInputElement>('slide'), wall = at('bricks'), chart = at('chart');
+  const s = { market: 0, when: 'any' as When, part: 'both' as Part, distance: .2, hold: 12, loss: 100, cost: data.cost, seed: 1, day: 0 };
+  const kept = new Map<string, Entry[]>();
+  const draw = (k: number, when: When, part: Part) => { const key = [k, when, part, s.hold, s.seed].join(); if (!kept.has(key)) { if (kept.size > 80) kept.clear(); kept.set(key, entries(markets[k], s.seed, s.hold, when, part)); } return kept.get(key)!; };
+  const say = (e: Element, text: string) => { if (e.textContent !== text) e.textContent = text; };
+  const date = (x: string) => new Date(`${x}T12:00Z`).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+
+  function show() {
+    const m = markets[s.market], e = draw(s.market, s.when, s.part), now = size(m, s.distance, s.cost, s.loss), w = Math.max(280, chart.clientWidth), small = w < 560;
+    for (const b of all('market')) b.setAttribute('aria-pressed', String(Number(b.dataset.market) === s.market));
+    for (const b of all('when')) b.setAttribute('aria-pressed', String(b.dataset.when === s.when));
+    for (const b of all('part')) b.setAttribute('aria-pressed', String(b.dataset.part === s.part));
+    for (const b of all('of-market')) say(b, share(draw(Number(b.dataset.ofMarket), s.when, s.part), s.distance));
+    for (const b of all('of-when')) say(b, share(draw(s.market, b.dataset.ofWhen as When, s.part), s.distance));
+    for (const b of all('of-part')) say(b, share(draw(s.market, s.when, b.dataset.ofPart as Part), s.distance));
+    say(at('count'), `${hits(e, s.distance)} of ${e.length}`);
+    say(at('sentence'), `trades are stopped within ${5 * s.hold} minutes when the stop is ${s.distance.toFixed(2)}% away.`);
+    at('cols').innerHTML = bricks(m, e, s.distance, small ? 24 : 48);
+    at('line').style.left = `${Math.min(100, (100 * s.distance) / m.most)}%`;
+    slide.value = String(Math.round((1000 * s.distance) / m.most)); slide.setAttribute('aria-valuetext', `${s.distance.toFixed(2)}%`);
+    say(at('most'), `${ruler(m.most)} and more`);
+    say(at('away'), `${money(now.away)} at ${money(m.last)}`);
+    say(at('size'), now.shares ? `${now.shares.toLocaleString('en-US')} ${now.shares === 1 ? 'share' : 'shares'}, worth ${money(now.worth, 0)}` : 'less than one share');
+    say(at('lost'), now.shares ? `${money(now.lost)}, ${money(now.fees)} of it costs` : 'nothing');
+    for (const [name, value] of Object.entries({ distance: s.distance.toFixed(2), hold: String(s.hold), loss: String(s.loss), cost: s.cost.toFixed(2) })) { const input = field(name); if (document.activeElement !== input) input.value = value; }
+    const d = day(m, e, s.day, s.distance, s.hold, w, small ? 260 : 320, small ? 4 : 7);
+    chart.innerHTML = d.svg; say(at('date'), date(data.days[s.day].date)); say(at('shown'), d.of ? `${d.shown} of its ${d.of} trades` : 'no trade at this hour, the exchange closed at 1');
+    say(at('seed'), `Draw ${s.seed}`); at('first').hidden = s.seed === 1;
+  }
+  /** Whole hundredths of a percent, up to twice the ruler. */
+  const whole = (x: number) => Math.round(100 * Math.max(.01, Math.min(2 * markets[s.market].most, x))) / 100;
+  const set = (x: number) => { s.distance = whole(x); show(); };
+  slide.addEventListener('input', () => set((Number(slide.value) / 1000) * markets[s.market].most));
+  slide.addEventListener('keydown', (event) => { const by = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 10, PageDown: -10 }[event.key]; if (by) { event.preventDefault(); set(s.distance + by / 100); } });
+  const pull = (event: PointerEvent) => { const r = wall.getBoundingClientRect(); set(((event.clientX - r.left) / r.width) * markets[s.market].most); };
+  wall.addEventListener('pointerdown', (event) => { (document.activeElement as HTMLElement)?.blur(); wall.setPointerCapture(event.pointerId); pull(event); });
+  wall.addEventListener('pointermove', (event) => { if (wall.hasPointerCapture(event.pointerId)) pull(event); });
+  all('market').forEach((b) => b.addEventListener('click', () => { s.market = Number(b.dataset.market); show(); }));
+  all('when').forEach((b) => b.addEventListener('click', () => { s.when = b.dataset.when as When; show(); }));
+  const shown = () => data.days.flatMap((d, k) => (d.date.startsWith(PART[s.part]) ? [k] : []));
+  all('part').forEach((b) => b.addEventListener('click', () => { s.part = b.dataset.part as Part; if (!shown().includes(s.day)) s.day = shown()[0]; show(); }));
+  all('step').forEach((b) => b.addEventListener('click', () => { const days = shown(); s.day = days[(days.indexOf(s.day) + Number(b.dataset.step) + days.length) % days.length]; show(); }));
+  at('new').addEventListener('click', () => { s.seed += 1; show(); });
+  at('first').addEventListener('click', () => { s.seed = 1; show(); at('new').focus(); });
+  const read: Record<string, (x: number) => void> = { distance: (x) => { if (x > 0) s.distance = whole(x); }, hold: (x) => { if (x >= 1) s.hold = Math.min(24, Math.round(x)); }, loss: (x) => { if (x > 0) s.loss = x; }, cost: (x) => { if (x >= 0) s.cost = x; } };
+  for (const [name, take] of Object.entries(read)) {
+    field(name).addEventListener('input', () => { const text = field(name).value.replace(/[$,\s]/g, ''), x = Number(text); if (text && Number.isFinite(x)) { take(x); show(); } });
+    field(name).addEventListener('blur', () => show());
+  }
+  new ResizeObserver(show).observe(chart);
+</script>
+
+<style>
+  .bench { margin: 2em 0; }
+  .bench-in { border: 1px solid var(--line); border-radius: 10px; padding: 24px 24px 18px; font: 500 15px/1.45 Manrope, sans-serif; }
+  .bench p { margin: 0; }
+  .bench .bench-title { font: 600 19px/1.35 Manrope, sans-serif; letter-spacing: -.015em; color: var(--ink); }
+  .bench-row { display: grid; gap: 8px; margin-top: 14px; }
+  .four { grid-template-columns: repeat(4, 1fr); }
+  .three { grid-template-columns: repeat(3, 1fr); margin-top: 8px; }
+  .bench button { min-height: 44px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--text); font: inherit; cursor: pointer; }
+  .bench button:hover:not(:disabled) { border-color: var(--violet); }
+  .bench button:disabled { opacity: .45; cursor: default; }
+  .bench-row button { padding: 9px 12px; text-align: left; }
+  .bench-row b { display: block; font-weight: 700; color: var(--ink); line-height: 1.3; }
+  .bench-row span { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .bench-row i { font-style: normal; font-weight: 700; color: var(--ink); }
+  .bench-row em { display: block; font-style: normal; }
+  .bench-row button[aria-pressed='true'] { border-color: var(--violet); background: var(--pale); box-shadow: inset 0 0 0 1px var(--violet); }
+  .bench .bench-say { margin-top: 20px; font-size: 17px; }
+  .bench-say b { margin-right: 4px; font-size: 24px; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .bench .bench-read { margin-top: 8px; font-size: 14px; color: var(--muted); }
+  .bench-bricks { position: relative; height: 170px; margin: 8px 12px 0; cursor: ew-resize; touch-action: pan-y; user-select: none; }
+  .wallrow { display: flex; align-items: flex-end; height: 100%; border-bottom: 1px solid #c9c4d2; }
+  .wallrow :global(span) { flex: 1; display: flex; flex-direction: column-reverse; height: 100%; }
+  .wallrow :global(i) { display: block; box-sizing: border-box; border: solid #fff; border-width: 1px 1px 0 0; background: #cfc9d9; }
+  .wallrow :global(i.hit) { background: var(--stop); }
+  .bench-bricks u { position: absolute; top: 0; bottom: -14px; width: 2px; margin-left: -1px; background: var(--violet); pointer-events: none; }
+  .bench input[type='range'] { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 0; background: transparent; cursor: ew-resize; }
+  .bench input[type='range']::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--lilac); }
+  .bench input[type='range']::-moz-range-track { height: 4px; border-radius: 2px; background: var(--lilac); }
+  .bench input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; box-sizing: border-box; width: 24px; height: 24px; margin-top: -10px; border: 3px solid #fff; border-radius: 50%; background: var(--violet); box-shadow: 0 0 0 1px var(--violet); }
+  .bench input[type='range']::-moz-range-thumb { box-sizing: border-box; width: 24px; height: 24px; border: 3px solid #fff; border-radius: 50%; background: var(--violet); box-shadow: 0 0 0 1px var(--violet); }
+  .bench-ends { display: flex; justify-content: space-between; margin-top: -6px; font-size: 13.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .bench-fields { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; align-items: end; }
+  .bench-fields label { font-size: 14px; line-height: 1.35; color: var(--text); }
+  .bench-fields input { display: block; box-sizing: border-box; width: 100%; height: 44px; margin-top: 6px; padding: 0 12px; border: 1px solid #b8b3c1; border-radius: 6px; background: #fff; color: var(--ink); font: 600 16px/1 Manrope, sans-serif; font-variant-numeric: tabular-nums; }
+  .bench-sum { display: grid; grid-template-columns: 1fr 1.3fr 1.3fr; gap: 12px; margin: 18px 0 0; padding: 14px 16px; border-radius: 8px; background: var(--tint); }
+  .bench-sum dt { font-size: 14px; color: var(--muted); }
+  .bench-sum dd { margin: 2px 0 0; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .bench-day { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px; }
+  .bench-day p { text-align: center; }
+  .bench-day b { color: var(--ink); }
+  .bench-day span { display: block; font-size: 14px; color: var(--muted); }
+  .bench-day button { width: 44px; padding: 0; }
+  .bench-day svg { display: block; width: 16px; height: 16px; margin: 0 auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .bench-chart { margin-top: 8px; overflow: hidden; }
+  .bench-chart :global(svg) { display: block; width: 100%; height: auto; font: 500 12.5px/1 Manrope, sans-serif; }
+  .bench-chart :global(text) { fill: var(--muted); font-variant-numeric: tabular-nums; }
+  .bench-chart :global(.mid) { text-anchor: middle; }
+  .bench-chart :global(.rule) { stroke: #eeebf2; }
+  .bench-chart :global(.wick) { stroke: #a8a2b3; }
+  .bench-chart :global(.up) { fill: #d3cedc; }
+  .bench-chart :global(.down) { fill: #8d8699; }
+  .bench-chart :global(.line) { fill: none; stroke: var(--violet); stroke-width: 2; }
+  .bench-chart :global(.in) { fill: var(--violet); stroke: #fff; stroke-width: 1; }
+  .bench-chart :global(.hit .line) { stroke: var(--stop); }
+  .bench-chart :global(.hit .in) { fill: var(--stop); }
+  .bench-again { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 16px; }
+  .bench-again button { padding: 0 16px; font-weight: 600; color: var(--violet); border-color: var(--violet); }
+  .bench-again [hidden] { display: none; }
+  .bench-again span { color: var(--muted); font-variant-numeric: tabular-nums; }
+  @media (max-width: 700px) {
+    .bench-in { padding: 16px 12px 14px; }
+    .four, .bench-fields { grid-template-columns: 1fr 1fr; }
+    .three { gap: 6px; }
+    .three button { padding: 8px 6px 8px 8px; }
+    .three b { font-size: 13.5px; }
+    .three span { font-size: 13px; }
+    .bench .bench-say { min-height: 3.2em; }
+    .bench-bricks { height: 150px; }
+    .bench-sum { grid-template-columns: 1fr; gap: 8px; }
+    .bench-sum div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; }
+    .bench-sum dd { margin: 0; text-align: right; }
+    .bench-again button { flex: 1 1 100%; }
+  }
+</style>

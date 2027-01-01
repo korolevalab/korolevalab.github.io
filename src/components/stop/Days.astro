@@ -1,0 +1,32 @@
+---
+/** The distance that one trade in four reached in the S&P 500 fund, day by day over the two months, against the one of both months together. */
+import d from '../../generated/stop.json';
+const m = d.markets.SPY, most = Math.max(...m.by_day) * 1.08, line = m.hour.any, top = Math.max(...m.by_day), low = Math.min(...m.by_day), at = (v: number) => m.by_day.indexOf(v);
+const name = (k: number) => new Date(`${d.dates[k]}T12:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }), december = d.dates.findIndex((x) => x >= '2026-12');
+---
+<figure>
+  <div class="frame">
+    <p class="fig-title">The same fund needed {Math.round(top / low)} times as much room on one day as on another</p>
+    <p class="fig-sub">S&P 500 fund, distance that one trade in four reached within an hour, each trading day of November and December 2026, in percent of the price</p>
+    <div class="byday" role="img" aria-label={`Between ${low}% on ${name(at(low))} and ${top}% on ${name(at(top))}. Both months together: ${line}%.`}>
+      <div class="dayrow">{m.by_day.map((v, k) => <i class:list={[v >= line && 'over', k === december && 'turn', k === at(low) && 'low']} style={`height:${(100 * v) / most}%`}>{(k === at(top) || k === at(low)) && <em>{v.toFixed(2)}%<small>{name(k)}</small></em>}</i>)}</div>
+      <u style={`bottom:${(100 * line) / most}%`}><em>{line.toFixed(2)}%</em></u>
+    </div>
+    <div class="daymonths" aria-hidden="true"><span style={`flex-grow:${december}`}>November</span><span style={`flex-grow:${d.dates.length - december}`}>December</span></div>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<style>
+  .byday { position: relative; height: 210px; margin-top: 40px; padding-right: 52px; font: 600 13.5px/1.25 Manrope, sans-serif; }
+  .dayrow { display: flex; align-items: flex-end; gap: 2px; height: 100%; border-bottom: 1px solid #c9c4d2; }
+  .dayrow i { position: relative; flex: 1; border-radius: 2px 2px 0 0; background: #cfc9d9; font-style: normal; }
+  .dayrow i.over { background: var(--violet); }
+  .dayrow i.turn { margin-left: 8px; }
+  .dayrow em { position: absolute; bottom: calc(100% + 5px); left: 50%; transform: translateX(-50%); text-align: center; font-style: normal; white-space: nowrap; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .dayrow .low em { bottom: auto; top: calc(100% + 8px); }
+  .dayrow small { display: block; font-size: 12.5px; font-weight: 500; color: var(--muted); }
+  .byday > u { position: absolute; left: 0; right: 52px; border-top: 2px dashed var(--ink); text-decoration: none; }
+  .byday > u em { position: absolute; left: calc(100% + 6px); top: -10px; font-style: normal; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .daymonths { display: flex; min-height: 40px; gap: 8px; margin: 8px 52px 0 0; font: 500 13.5px/1.3 Manrope, sans-serif; color: var(--muted); }
+  .daymonths span { flex-basis: 0; }
+</style>

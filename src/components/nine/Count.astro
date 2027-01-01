@@ -1,0 +1,142 @@
+---
+/** The instrument of the post on separate bets: twenty-one things to hold, how many bets a choice of them comes to, and what each may be worth if the whole has one limit. Its first state comes from the server. The numbers are checked against python/nine.py. */
+import data from '../../generated/nine-days.json';
+import { ld } from '../../lib/site';
+import { day, mix, money, open, table } from './bets';
+const y = open(data), first = [0, 1, 2, 3, 4, 5, 6, 7, 8], m = mix(y, first, 'swing', 300);
+const groups = ['Coins', 'Shares', 'Others'].map((g) => ({ name: g, of: y.keys.flatMap((_, i) => (y.groups[i] === g ? [i] : [])) }));
+const sets: [string, string[]][] = [['Nine coins', y.keys.slice(0, 9)], ['Nine shares', y.keys.slice(9, 18)], ['One of each kind', ['BTC', 'NVDA', 'GLD', 'TLT', 'USO']], ['None', []]];
+---
+<figure class="tally" data-tally>
+  <div class="tally-in">
+    <p class="tally-title">Count the bets in a list of positions</p>
+    <div class="tally-sets" role="group" aria-label="Ready lists">{sets.map(([name, keys], k) => <button type="button" data-set={keys.join()} aria-pressed={k === 0 ? 'true' : 'false'}>{name}</button>)}</div>
+    <div class="tally-things">{groups.map((g) => <div class:list={['tally-group', g.name === 'Others' && 'rest']} role="group" aria-label={g.name}><p>{g.name}</p>{g.of.map((i) => <button type="button" data-thing={i} aria-pressed={i < 9 ? 'true' : 'false'}><b>{y.names[i]}</b><span>{i < 9 ? money(m.each[i]) : `swings ${y.swing[i].toFixed(1)}%`}</span></button>)}</div>)}</div>
+    <p class="tally-small">The swing is an ordinary day's change in 2026, up or down. Once a thing is chosen, you see what it may be worth under your limit below.</p>
+    <div class="tally-out" role="status">
+      <p class="tally-big"><b data-bets>{m.bets.toFixed(1)}</b> <span data-from>separate bets in {m.n} positions</span></p>
+      <div class="tally-row" data-row aria-hidden="true">{first.map((k) => <i style={`--full:${(100 * Math.max(0, Math.min(1, m.bets - k))).toFixed(1)}%`}></i>)}</div>
+      <p data-how>Average correlation {m.r.toFixed(2)}. Counted on its 25 worst days alone, the list comes to {m.badDays.toFixed(1)}.</p>
+    </div>
+    <div class="tally-limit">
+      <label>A bad day may cost me, in all, $<input inputmode="decimal" autocomplete="off" value="300" data-limit /></label>
+      <div role="group" aria-label="How the money is spread"><p>In each position</p><button type="button" data-same="swing" aria-pressed="true">the same swing</button><button type="button" data-same="money" aria-pressed="false">the same money</button></div>
+    </div>
+    <p class="tally-say" role="status" data-say>One day in twenty this list lost {m.bad.toFixed(1)}% or more. So all of it together may be worth {money(m.whole)}. On its worst day, {day(m.worst[0].date)}, that would have lost {money(m.then)}.</p>
+    <div class="tally-two" data-two>
+      <div><p class="tally-head">Its five worst days</p><table class="tally-worst"><thead><tr><th scope="col">2026</th><th scope="col">All of it</th><th scope="col">In money</th><th scope="col">Fell</th></tr></thead><tbody data-worst>{m.worst.map((w) => <tr><th scope="row">{day(w.date)}</th><td>−{Math.abs(w.mix).toFixed(1)}%</td><td>−{money((-w.mix * m.whole) / 100)}</td><td>{w.fell} of {m.n}</td></tr>)}</tbody></table></div>
+      <div><p class="tally-head">How closely each pair moves together</p><div class="tally-pairs" data-pairs tabindex="0" role="group" aria-label="Correlation of each pair" set:html={table(y, first)} /></div>
+    </div>
+    <div class="tally-file"><button type="button" data-file>Save the prices for a spreadsheet</button><span data-saved role="status"></span></div>
+    <noscript><p class="tally-small">The buttons need JavaScript. What you see is the list of nine coins.</p></noscript>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<script is:inline type="application/json" data-tally-days set:html={ld(data)} />
+
+<script>
+  import { day, file, mix, money, open, table, type Data, type Same } from './bets';
+  const box = document.querySelector<HTMLElement>('[data-tally]')!, y = open(JSON.parse(document.querySelector('[data-tally-days]')!.textContent!) as Data);
+  const at = <T extends HTMLElement>(name: string) => box.querySelector<T>(`[data-${name}]`)!, all = (name: string) => [...box.querySelectorAll<HTMLButtonElement>(`[data-${name}]`)];
+  const chosen = new Set([0, 1, 2, 3, 4, 5, 6, 7, 8]), field = at<HTMLInputElement>('limit');
+  let same: Same = 'swing', limit = 300;
+  const say = (e: Element, text: string) => { if (e.textContent !== text) e.textContent = text; };
+  const loss = (v: number) => (v < 0 ? `−${Math.abs(v).toFixed(1)}%` : `${v.toFixed(1)}%`);
+  function show() {
+    const list = [...chosen].sort((a, b) => a - b), n = list.length, m = n ? mix(y, list, same, limit) : undefined, keys = list.map((i) => y.keys[i]).join();
+    for (const b of all('set')) b.setAttribute('aria-pressed', String(b.dataset.set!.split(',').sort().join() === keys.split(',').sort().join()));
+    for (const b of all('same')) b.setAttribute('aria-pressed', String(b.dataset.same === same));
+    for (const b of all('thing')) { const i = Number(b.dataset.thing), k = list.indexOf(i); b.setAttribute('aria-pressed', String(k >= 0)); say(b.querySelector('span')!, m && k >= 0 ? money(m.each[k]) : `swings ${y.swing[i].toFixed(1)}%`); }
+    say(at('bets'), m ? m.bets.toFixed(1) : '0');
+    say(at('from'), n === 1 ? 'separate bet in 1 position' : `separate bets in ${n} positions`);
+    at('row').innerHTML = list.map((_, k) => `<i style="--full:${(100 * Math.max(0, Math.min(1, m!.bets - k))).toFixed(1)}%"></i>`).join('');
+    say(at('how'), !m ? 'Choose two things or more.' : n === 1 ? 'Choose a second thing to compare it with.' : m.r < 0
+      ? `Average correlation −${Math.abs(m.r).toFixed(2)}. On the whole these moved against each other in 2026, and the count stops at the number of positions.`
+      : `Average correlation ${m.r.toFixed(2)}. Counted on its 25 worst days alone, the list comes to ${m.badDays.toFixed(1)}.`);
+    say(at('say'), m ? `One day in twenty this list lost ${m.bad.toFixed(1)}% or more. So all of it together may be worth ${money(m.whole)}. On its worst day, ${day(m.worst[0].date)}, that would have lost ${money(m.then)}.` : 'Nothing chosen, nothing to lose.');
+    at('worst').innerHTML = m ? m.worst.map((w) => `<tr><th scope="row">${day(w.date)}</th><td>${loss(w.mix)}</td><td>−${money((-w.mix * m.whole) / 100)}</td><td>${w.fell} of ${n}</td></tr>`).join('') : '';
+    at('two').classList.toggle('long', n > 9);
+    at('pairs').innerHTML = n > 1 ? table(y, list) : '<p>A pair needs two.</p>';
+    at<HTMLButtonElement>('file').disabled = !n; say(at('saved'), '');
+  }
+  for (const b of all('thing')) b.addEventListener('click', () => { const i = Number(b.dataset.thing); if (!chosen.delete(i)) chosen.add(i); show(); });
+  for (const b of all('set')) b.addEventListener('click', () => { chosen.clear(); for (const k of b.dataset.set!.split(',')) if (k) chosen.add(y.keys.indexOf(k)); show(); });
+  for (const b of all('same')) b.addEventListener('click', () => { same = b.dataset.same as Same; show(); });
+  field.addEventListener('input', () => { const text = field.value.replace(/[$,\s]/g, ''), x = Number(text), fine = text !== '' && Number.isFinite(x) && x > 0; field.setAttribute('aria-invalid', String(!fine)); if (fine) { limit = x; show(); } });
+  field.addEventListener('blur', () => { field.value = String(limit); field.removeAttribute('aria-invalid'); });
+  at('file').addEventListener('click', () => {
+    const a = document.createElement('a'), list = [...chosen].sort((p, q) => p - q); a.href = URL.createObjectURL(new Blob([file(y, list)], { type: 'text/csv' })); a.download = 'prices-2026.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    say(at('saved'), `prices-2026.csv, ${list.length} ${list.length === 1 ? 'column' : 'columns'} of prices, each beginning with 100`);
+  });
+</script>
+
+<style>
+  .tally { margin: 2em 0; }
+  .tally-in { border: 1px solid var(--line); border-radius: 10px; padding: 24px 24px 18px; font: 500 15px/1.45 Manrope, sans-serif; color: var(--text); }
+  .tally p { margin: 0; }
+  .tally .tally-title { font: 600 19px/1.35 Manrope, sans-serif; letter-spacing: -.015em; color: var(--ink); }
+  .tally button { min-height: 44px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--text); font: inherit; cursor: pointer; }
+  .tally button:hover:not(:disabled) { border-color: var(--violet); }
+  .tally button:disabled { opacity: .45; cursor: default; }
+  .tally button[aria-pressed='true'] { border-color: var(--violet); background: var(--pale); color: var(--violet); box-shadow: inset 0 0 0 1px var(--violet); }
+  .tally-sets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
+  .tally-sets button { font-weight: 600; }
+  .tally-things { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; margin-top: 16px; }
+  .tally-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .tally-group > p { grid-column: 1 / -1; font-size: 14px; color: var(--muted); }
+  .tally-group.rest { grid-column: 1 / -1; }
+  .tally-group button { min-height: 52px; padding: 6px 8px; text-align: left; line-height: 1.3; }
+  .tally-group b { display: block; font-size: 14.5px; font-weight: 700; color: var(--ink); }
+  .tally-group span { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tally-group button[aria-pressed='true'] :is(b, span) { color: var(--violet); }
+  .tally-group button[aria-pressed='true'] span { font-weight: 700; }
+  .tally .tally-small { margin-top: 10px; font-size: 14px; color: var(--muted); }
+  .tally-out { margin-top: 16px; padding: 16px 18px; border-radius: 8px; background: var(--tint); }
+  .tally-big { font-size: 17px; }
+  .tally-big b { margin-right: 4px; font-size: 38px; line-height: 1.1; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .tally-row { display: flex; gap: 4px; min-height: 22px; margin: 8px 0 10px; }
+  .tally-row :global(i) { flex: 0 1 22px; height: 22px; border: 1.5px solid var(--violet); border-radius: 4px; background: linear-gradient(90deg, var(--violet) var(--full), #fff var(--full)); }
+  .tally-limit { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: end; margin-top: 18px; }
+  .tally-limit label, .tally-limit p { font-size: 14px; line-height: 1.35; }
+  .tally-limit input { display: block; box-sizing: border-box; width: 100%; height: 44px; margin-top: 6px; padding: 0 12px; border: 1px solid #b8b3c1; border-radius: 6px; background: #fff; color: var(--ink); font: 600 16px/1 Manrope, sans-serif; font-variant-numeric: tabular-nums; }
+  .tally-limit input[aria-invalid='true'] { border-color: var(--stop); box-shadow: 0 0 0 1px var(--stop); }
+  .tally-limit > div { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .tally-limit > div p { grid-column: 1 / -1; }
+  .tally-limit button { font-weight: 600; }
+  .tally .tally-say { margin-top: 14px; font-size: 16px; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .tally-two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 20px; margin-top: 20px; align-items: start; }
+  .tally-two > div { min-width: 0; }
+  .tally-two.long { grid-template-columns: minmax(0, 1fr); }
+  .tally-two.long .tally-worst { max-width: 440px; }
+  .tally-two.long .tally-pairs :global(thead th) { font-size: 10px; letter-spacing: -0.02em; }
+  .tally .tally-head { margin-bottom: 8px; font-weight: 700; color: var(--ink); }
+  .tally table { width: 100%; margin: 0; border-collapse: collapse; font-size: 14px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+  .tally-worst :is(th, td) { padding: 7px 0 7px 8px; border: 0; border-bottom: 1px solid var(--line); text-align: right; font-weight: 500; white-space: nowrap; color: var(--ink); background: none; }
+  .tally-worst :is(th, td):first-child { padding-left: 0; text-align: left; }
+  .tally-worst thead th { color: var(--muted); }
+  .tally-worst :global(:is(th, td)) { padding: 7px 0 7px 8px; border: 0; border-bottom: 1px solid var(--line); text-align: right; font-weight: 500; white-space: nowrap; color: var(--ink); }
+  .tally-worst :global(th[scope='row']) { padding-left: 0; text-align: left; }
+  .tally-pairs { overflow-x: auto; }
+  .tally-pairs :global(table) { width: 100%; margin: 0; border-collapse: separate; border-spacing: 2px; table-layout: fixed; font-size: 12px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .tally-pairs :global(:is(th, td)) { width: 30px; height: 27px; padding: 0; border: 0; text-align: center; font-weight: 500; color: var(--ink); background: none; white-space: nowrap; }
+  .tally-pairs :global(tr > :first-child) { width: 40px; text-align: left; }
+  .tally-pairs :global(th) { font-size: 11.5px; color: var(--muted); }
+  .tally-pairs :global(abbr) { text-decoration: none; }
+  .tally-pairs :global(td.tie) { border-radius: 3px; background: color-mix(in srgb, var(--violet) calc(100% * var(--r)), #f4f2f7); }
+  .tally-pairs :global(td.deep) { color: #fff; }
+  .tally-file { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 18px; }
+  .tally-file button { padding: 0 16px; font-weight: 600; color: var(--violet); border-color: var(--violet); }
+  .tally-file span { font-size: 14px; color: var(--muted); }
+  @media (max-width: 700px) {
+    .tally-in { padding: 16px 12px 14px; }
+    .tally-sets { grid-template-columns: 1fr 1fr; }
+    .tally-things, .tally-limit, .tally-two { grid-template-columns: 1fr; }
+    .tally-limit { gap: 14px; }
+    .tally-group button { padding: 6px 4px 6px 8px; }
+    .tally-group b { font-size: 14px; }
+    .tally-group span { font-size: 12.5px; }
+    .tally-out { padding: 14px; }
+    .tally .tally-say { min-height: 6em; }
+    .tally-file button { flex: 1 1 100%; }
+  }
+</style>

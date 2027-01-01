@@ -1,0 +1,224 @@
+---
+title: "What a 2x fund does while the share goes nowhere"
+search: "Why do 2x leveraged ETFs lose money?"
+summary: "The share ended where it began, and the fund that doubles it lost more than half. An exercise in building that fund yourself, day by day."
+topic: "Trading"
+date: "2027-01-01"
+sources:
+  - "Daily closing prices, adjusted for splits and dividends: Yahoo Finance, <a href=\"https://finance.yahoo.com/quote/MSTR/history/\">Strategy</a>, <a href=\"https://finance.yahoo.com/quote/MSTX/history/\">MSTX</a>, <a href=\"https://finance.yahoo.com/quote/SMST/history/\">SMST</a>, <a href=\"https://finance.yahoo.com/quote/MSTU/history/\">MSTU</a> and the other funds and shares of the table, to 31 December 2026. Everything else was computed for this post"
+  - "The fund's own papers: <a href=\"https://www.defianceetfs.com/wp-content/uploads/funddocs/mstx/MSTX-SummaryProspectus.pdf\">summary prospectus of MSTX</a>, 27 August 2026; <a href=\"https://www.defianceetfs.com/wp-content/uploads/funddocs/mstx/MSTX-Annual-Financial-Statements.pdf\">annual financial statements</a>, 30 April 2026, page 47; <a href=\"https://www.defianceetfs.com/wp-content/uploads/funddocs/mstx/MSTX-Q3%20Holdings.pdf\">holdings on 31 January 2026</a>; <a href=\"https://www.defianceetfs.com/shared-files/18895/?DailyLeverageTrackingData.pdf\">daily tracking</a>, 31 December 2026"
+  - "Checks of the prices: the fund's <a href=\"https://www.defianceetfs.com/mstx/\">own page</a>, <a href=\"https://www.money365.market/news/latest/strategy-inc-shares-fall-0-31-as-bitcoin-nears-september-5417920a\">Money365</a> for Strategy on 1 October 2026, <a href=\"https://www.trefis.com/data/companies/MU\">Trefis</a> for Micron's year and <a href=\"https://www.schwab.wallst.com/Prospect/Research/etfs/performance.asp?symbol=muu\">Schwab</a> for its fund"
+  - "Jinming Xue, Hendrik Bessembinder and others, <a href=\"https://scholar.smu.edu/business_finance_research/338\">The Costs of Synthetic Leverage in Single-Stock Leveraged ETFs</a>"
+  - "The change from 1.75 to 2 times: <a href=\"https://decrypt.co/289167/leveraged-microstrategy-etfs-booming-bitcoin\">Decrypt</a>, October 2024"
+---
+
+import Fund from '../../components/double/Fund.astro';
+import Path from '../../components/double/Path.astro';
+import Periods from '../../components/double/Periods.astro';
+import Spent from '../../components/double/Spent.astro';
+import Shot from '../../components/place/Shot.astro';
+import Eq from '../../components/Eq.astro';
+import Table from '../../components/Table.astro';
+import d from '../../generated/double.json';
+
+{/* All numbers come from python/double.py. */}
+
+export const c = d.case;
+export const q = d.periods;
+export const n = (v) => v.toLocaleString('en-US');
+export const usd = (v, digits = 0) => `$${v.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
+export const lost = (v, digits = 1) => Math.abs(v).toFixed(digits);
+export const pc = (v, digits = 1) => `${v < 0 ? '−\u2060' : v > 0 ? '+' : ''}${Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })}%`;
+
+You were right about Strategy, in a way. In December 2025 you thought that the share had fallen enough, and ten months later it stood where you had bought it. It closed at {usd(c.from, 2)} on 15 December and at {usd(c.to, 2)} on 1 October.
+
+You just hadn't bought the share. You had bought MSTX, a fund with "2X" in its name, because you were sure.
+
+The fund had lost {lost(c.real)} percent.
+
+<Path title="The share came back, and the fund didn't" sub="$10,000 in Strategy and in the 2x fund MSTX, 15 December 2025 to 31 December 2026" lines={[['share', 'Strategy'], ['fund', 'MSTX', 'under']]}>Yahoo Finance, closing prices. In the three months after 1 October the share lost {lost(c.since.moved, 0)} percent and the fund {lost(c.since.real, 0)}.</Path>
+
+Nobody cheated you. The fund promises twice the move of the share for one day, from one close to the next, and it came close to that on most days. Page 1 of its [prospectus](https://www.defianceetfs.com/wp-content/uploads/funddocs/mstx/MSTX-SummaryProspectus.pdf) says what happens if you stay longer: "the Fund will lose money if the Underlying Security's performance is flat."
+
+You can work out roughly what it loses. On every day a 2x fund falls behind by the square of the share's move. If a share moves 5 percent a day, that's a quarter of a percent, and after 200 such days about 40 percent of your money is gone. Then comes the bill for the borrowing.
+
+We picked these ten months because the share ended where it had begun. Since November 2024 there are {n(q.flat.pairs)} pairs of days, at least 60 trading days apart, on which Strategy closed at the same price, give or take one percent. Between all of them the fund lost money, in the middle case {lost(q.flat.median)} percent.
+
+## Three days in the life of a fund
+
+Say the fund has $100 of its own. To make twice the move it needs $200 worth of the share. It gets there with swaps. In a swap a bank or broker pays the fund what the share gains, collects what it loses, and wants interest for it.
+
+<Table head={['Day', 'Share', 'Move', 'Fund holds', 'Own money', 'Then it buys']} num={[1, 2, 3, 4, 5]} rows={d.three.rows.map((r, k) => [String(k + 1), usd(r.price), pc(r.move, k === 2 ? 2 : 0), usd(r.held), usd(r.own, 2), `${r.trade < 0 ? '−\u2060' : ''}${usd(Math.abs(r.trade), 2)}`])} />
+
+The share is back at $100. The fund has doubled every single day, and it has {usd(d.three.rows[2].own, 2)}.
+
+The last column shows why. After the rise the fund has $120, and twice that is $20 more than it holds, so it has to buy. After the fall it has to sell. Every evening it goes back to twice its own money. That is what "daily" means, and on a share that swings it amounts to buying high and selling low.
+
+How much does that cost? Let a gain of 10 percent work twice and you get 1.10 × 1.10 = 1.21. The fund makes 1.20. On the day after, 0.90 × 0.90 is 0.81, and the fund makes 0.80. It's a cent in the dollar behind each time, and a cent is 10 percent of 10 percent. So every day costs the square of its move, up or down.
+
+Three squares add up to {d.three.squares} percent here, and the fund lost {d.three.lost}. Over many days the rule looks like this.
+
+<Eq lines={['what is left = (end ÷ start)²', '            × (1 − usual day²)<sup>days</sup>']} />
+
+A usual day is the root of the average square of all moves. Large days count for more in it.
+
+If the share ends where it began, the first bracket is 1 and only the loss remains. If it runs, the first bracket works for you. A share that doubles makes it four.
+
+<Fund>Recorded days are adjusted closing prices from Yahoo Finance. Made-up days are drawn by chance, and draw 1 is the same for everybody.</Fund>
+
+## What you have
+
+A spreadsheet, and the instrument with every trading day from November 2024 to the end of 2026 for five shares and six funds. A button copies them.
+
+The closing prices are adjusted, which Yahoo calls "Adj Close". In March 2026 ten shares of MSTX became one, and without the adjustment your sheet would show a wonderful day.
+
+The fee table in the prospectus says that MSTX costs 1.31 percent a year.
+
+## Your assignment
+
+Write one page that somebody else can check. It takes an hour and a half.
+
+1. Stay with the made-up days. Set a usual day of 2 percent, then of 4, and write down what the fund loses in 200 days. What does twice the swing do to the loss?
+2. Go to the recorded days. They open at the 60 trading days before 15 December 2025. Read off the usual day, and write down what a 2x fund would lose in the next {c.days} trading days if the share went nowhere.
+3. Copy the days from 15 December 2025 to 1 October 2026 and build the fund in your spreadsheet. It starts with $10,000 and makes twice the move of Strategy every day. The instrument shows the result, so look away until you have yours.
+4. Put MSTX beside it. Then give your own fund a yearly cost, and find the one at which both end with the same money. Compare it with the fee table.
+5. Look at Micron on the same dates, and then to the end of 2026. Why does it come out so differently?
+6. Go back to Strategy and move the whole period. Find one in which the share rose and the fund lost, and one in which the fund lost less than twice as much as the share.
+7. How far would the share have had to rise by 1 October for you to have your $10,000 back?
+
+<div class="hints">
+<details>
+<summary>The formulas for the sheet</summary>
+
+Paste the copied days into A1. Date, share and fund go into columns A to C, and the last day stands in row 201. Put 10000 into D2, the yearly cost into G1, and fill D3 and E2 down.
+
+<Eq lines={['D3: =D2*(1+2*(B3/B2-1)-$G$1*(A3-A2)/365)', 'E2: =10000*C2/C$2', 'G2: =SQRT(SUMPRODUCT((B3:B201/B2:B200-1)^2)/199)', 'G3: =(1-G2^2)^199-1']} />
+
+D is your fund, E the real one, G2 the usual day and G3 the rule. It ran in LibreOffice. If your program writes decimals with a comma, tell it that the pasted text is American.
+
+</details>
+<details><summary>Finding the cost in step 4</summary><p>Try values in G1, as 0.1 for 10 percent, or let Goal Seek do it. Excel has it under Data and What-If Analysis, LibreOffice under Tools. The last cell of D should reach the last value of E by changing G1.</p></details>
+<details><summary>Getting even in step 7</summary><p>The second bracket of the rule is spent, whatever the share does. Ask how large the first one has to be.</p></details>
+</div>
+
+<div class="halt"><b>Stop here and write your page</b><p>Below are our forecast, our fund and the bill that isn't in the fee table.</p></div>
+
+## Our forecast was too kind
+
+With made-up days of 2 percent the fund lost {lost(d.invented['2'].lost)} percent, and with 4 percent {lost(d.invented['4'].lost)}. Twice the swing costs nearly four times as much.
+
+In the 60 days before 15 December Strategy's usual day was {d.guess.swing} percent. For {c.days} days that makes a loss of {lost(d.guess.said)} percent.
+
+Our home-made fund ended at {usd(c.home_end)}, which is a loss of {lost(c.home)}. The usual day had grown to {c.swing} percent. Ten days brought {lost(c.ten_days, 0)} percent of all the squares.
+
+With the right swing the rule would have said {lost(c.rule)}. So the sum works, and the forecast is as good as your idea of how wild the next months will be. We tried it from every day since March 2021. For the S&P 500 the last 60 days typically miss by {d.guess.others.SPY.typical_miss} points, for Nvidia by {d.guess.others.NVDA.typical_miss} and for Strategy by {Math.round(d.guess.others.MSTR.typical_miss)}.
+
+## The bill that isn't in the fee table
+
+MSTX ended at {usd(c.real_end)}, {usd(c.spent.rest)} below the fund we had built. The fee accounts for about {usd(c.spent.fee)} of that.
+
+The two meet at a yearly cost of {c.cost} percent. The annual report has a page on which the fund lists its swaps.
+
+<Shot name="swaps" from="double" alt="A table with three columns, counterparty, financing rate and notional value. The fund pays Marex OBFR plus 7.50 percent, Clear Street plus 17, Cantor Fitzgerald plus 14, BMO plus 16, Jane Street plus 13 and National Bank of Canada plus 13.">From the [annual financial statements](https://www.defianceetfs.com/wp-content/uploads/funddocs/mstx/MSTX-Annual-Financial-Statements.pdf) of MSTX, 30 April 2026, page 47. Three of its columns.</Shot>
+
+OBFR is what banks pay for money for one night, {d.swaps.april.base} percent a year on that day. On top of it came between {d.swaps.april.low} and {d.swaps.april.high} points. Together that's {d.swaps.april.rate} percent on average, and the fund pays it on twice its own money, because everything it holds of the share comes through swaps. That makes {d.swaps.april.a_year} percent a year. In January it was [{d.swaps.january.a_year}](https://www.defianceetfs.com/wp-content/uploads/funddocs/mstx/MSTX-Q3%20Holdings.pdf).
+
+This is a little more than we had measured, and we don't know the rates between the reports. A footnote to the fee table says that the cost of the swaps isn't in it.
+
+<Spent>Yahoo Finance, and the fee from the prospectus. Borrowing is what remains after the fee.</Spent>
+
+Missed days explain very little. By [its own count](https://www.defianceetfs.com/shared-files/18895/?DailyLeverageTrackingData.pdf) the fund stayed within 0.37 percent of its target on each of the last 132 trading days of 2026, always a little behind.
+
+MSTU, a 2x fund on Strategy from another company, lost {lost(c.other.real)} percent in the same months.
+
+## Other months, other shares
+
+<Periods>Yahoo Finance. The periods overlap, so this is one stretch of history seen from {q.count} sides.</Periods>
+
+In {q.up_and_lost} of these periods the share rose, once by {lost(q.up_best.share, 0)} percent, and the fund still lost money. On the left the dots lie above the dashed line. A fund that sells every evening on the way down loses less than twice the fall.
+
+Here are the same {c.days} days for six other 2x funds, all that we tried.
+
+<Table head={['Share and fund', 'Share', 'Twice that', 'Home-made', 'Real fund', 'Cost a year']} num={[1, 2, 3, 4, 5]} rows={d.table.map((r) => [`${r.share}, ${r.fund}`, pc(r.moved, 0), pc(r.twice, 0), pc(r.home, 0), pc(r.real, 0), `${r.cost.toFixed(0)}%`])} />
+
+Micron shows the other side. Its price more than quadrupled, and the fund bought more after every rise. Twice the move would have been {n(d.table[1].twice)} percent, and the fund made {n(Math.round(d.table[1].real))}.
+
+In the three months to the end of December that fund lost {lost(d.after.MUU.real, 0)} percent. Over the whole of 2026 Micron gained {lost(d.year.MUU.moved)} percent and its 2x fund {lost(d.year.MUU.real)}, so the share did better.
+
+A [study](https://scholar.smu.edu/business_finance_research/338) of such funds on single shares puts the cost above ordinary interest at 6.2 percent a year on average.
+
+## When the rule fails
+
+- **It leaves out the borrowing.** Take that off separately.
+- **It needs the swing of days to come.** Work it out for a calm year and a wild one.
+- **It is too kind to a crash.** If a share falls 30 percent in a day, the fund keeps 40 cents of a dollar, and the rule says 45. If it falls 50 percent, nothing is left.
+
+Between our {n(q.flat.pairs)} pairs of days the rule missed the home-made fund by {q.flat.rule_error} points on average and {q.flat.rule_worst.toFixed(1)} at worst.
+
+## The fund for people who thought it would fall
+
+SMST makes twice the opposite of what Strategy does in a day.
+
+Let a share go from $100 to $110 and back. The 2x fund goes from $100 to $120 to $98.18. The opposite one goes to $80 and then to $94.55, and has lost three times as much. A fund that makes *m* times the day loses the square *m* × (*m* − 1) ÷ 2 times. That's once for 2x and for −1x, and three times for 3x and for −2x.
+
+<Path title="Both of them lost, and the share stood still" sub="$10,000 each in the share, the 2x fund and its opposite, 15 December 2025 to 1 October 2026" until="october" lines={[['share', 'Strategy'], ['fund', 'MSTX'], ['inverse', 'SMST']]}>Yahoo Finance, closing prices.</Path>
+
+You and a friend who disagreed would have {usd(c.real_end + c.inverse_end)} left of $20,000.
+
+## The page we would hand in
+
+> **What MSTX did while Strategy went nowhere**
+>
+> From 15 December 2025 to 1 October 2026 the share went from {usd(c.from, 2)} to {usd(c.to, 2)}. Of $10,000 in the fund {usd(c.real_end)} were left.
+>
+> **Forecast.** A loss of {lost(d.guess.said)} percent, from a usual day of {d.guess.swing}. It was {lost(c.home)} before costs, because the usual day became {c.swing}.
+>
+> **Costs.** Our own fund ended at {usd(c.home_end)}. A cost of {c.cost} percent a year explains the rest. The fee is 1.31 of it, and nearly everything else is interest on the swaps.
+>
+> **Micron.** Its fund made more than twice the move, because the share ran in one direction. In the next three months it lost {lost(d.after.MUU.real, 0)} percent.
+>
+> **To get even** Strategy would have had to end {c.even} percent higher than it began.
+>
+> **What we don't know.** What the swaps cost between the reports.
+>
+> **What would change our mind.** A period of this length in which the fund beat the share. We found none since November 2024.
+
+## Mark your page
+
+This scale is ours, there is no official one. It has 100 points.
+
+<Table head={['What to look for', 'Points']} num={[1]} rows={[
+  ['The forecast came before the fund, with the usual day it rests on', '15'],
+  ['The home-made fund ends between $5,700 and $5,780', '20'],
+  ['The real fund stands beside it, from adjusted prices', '10'],
+  ['A yearly cost between 30 and 33 percent, compared with the fee table', '15'],
+  ['Micron explained in your own words, with what became of the gain', '15'],
+  ['Two periods with their dates for step 6', '15'],
+  ['The rise that gets you even, and how you found it', '10'],
+]} />
+
+## A second assignment, twenty minutes
+
+Page 6 of the [summary prospectus](https://www.defianceetfs.com/wp-content/uploads/funddocs/mstx/MSTX-SummaryProspectus.pdf) shows what the fund would do in a year without costs. Each column is a volatility, the swing of a whole year. Divided by 15.9, the root of 252 trading days, it gives the usual day.
+
+<Shot name="table" from="double" alt="A table. Rows are the yearly change of the share from minus 20 to plus 20 percent, columns a volatility of 25, 50, 75 and 100 percent. For a share that didn't change the fund loses 6.1, 22.1, 43.0 and 63.2 percent.">From the summary prospectus of MSTX, 27 August 2026, page 6. Cut to five rows and four columns, and in grey.</Shot>
+
+The paragraph above it also takes a share that ends where it began. There the fund loses 4 percent at a volatility of 25 percent, 30.9 at 75 and 48.1 at 100.
+
+1. Which of the two is right for a 2x fund? Check the column for 75 percent.
+2. For which multiple would the other one be right? All three of its numbers should fit.
+
+<div class="hints">
+<details>
+<summary>The answer, for when you have yours</summary>
+
+The table is right. At 75 percent a usual day has 4.72 percent, and (1 − 0.0472²)<sup>252</sup> leaves 57 percent, a loss of 43.0.
+
+A loss of 30.9 percent needs about two thirds of each square. That is *m* × (*m* − 1) ÷ 2 for *m* = 1.75. The same multiple gives {lost(d.prospectus.years['25'].before)} and {lost(d.prospectus.years['100'].before)} percent for the other two.
+
+MSTX began in August 2024 as a fund of 1.75 times. At the end of October it [went up to 2](https://decrypt.co/289167/leveraged-microstrategy-etfs-booming-bitcoin). In its first {d.prospectus.days_before} trading days it made {d.prospectus.slope_before} times the move of the share, and since November {d.prospectus.slope_since}.
+
+It looks as if the table was changed and the paragraph forgotten. That's our reading.
+
+</details>
+</div>

@@ -1,0 +1,43 @@
+---
+/** One year of the yen, once in yen for a dollar as the news has it, and once in dollars for a yen as the contract has it. Weekly last prices. */
+import d from '../../generated/barrel.json';
+const rows = d.twice as [string, number, number][], n = rows.length - 1;
+const two = [
+  { name: 'The news', unit: 'yen for a dollar', at: 1, show: (v: number) => v.toFixed(1) },
+  { name: 'The contract', unit: 'dollars for a yen', at: 2, show: (v: number) => `$${v.toFixed(6)}` },
+].map((p) => {
+  const v = rows.map((r) => r[p.at] as number), lo = Math.min(...v), hi = Math.max(...v), y = (x: number) => 8 + (84 * (hi - x)) / (hi - lo);
+  return { ...p, line: v.map((x, i) => `${i ? 'L' : 'M'}${((100 * i) / n).toFixed(2)} ${y(x).toFixed(2)}`).join(''), ends: [hi, lo].map((x) => ({ v: p.show(x), x: (100 * v.indexOf(x)) / n, y: y(x), top: x === hi })) };
+});
+const months = ['January', 'April', 'July', 'October'].map((m, i) => ({ m, x: (100 * rows.findIndex((r) => r[0] >= `2026-${String(3 * i + 1).padStart(2, '0')}`)) / n }));
+---
+<div class="flipside">
+  {two.map((p) => <div class="flipside-one">
+    <p><b>{p.name}</b> {p.unit}</p>
+    <div class="flipside-box" role="img" aria-label={`${p.name}, ${p.unit}: highest ${p.ends[0].v}, lowest ${p.ends[1].v} in 2026`}>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class={p.at === 1 ? 'plain' : 'deal'} d={p.line} /></svg>
+      {p.ends.map((e) => <><i style={`left:${e.x}%;top:${e.y}%`}></i><em class:list={[e.top ? 'above' : 'below', e.x > 84 && 'left', e.x < 16 && 'right']} style={`left:${e.x}%;top:${e.y}%`}>{e.v}</em></>)}
+    </div>
+  </div>)}
+  <div class="flipside-x" aria-hidden="true">{months.map((m) => <span style={`left:${m.x}%`}>{m.m}</span>)}</div>
+</div>
+<style>
+  .flipside { font: 500 14px/1.3 Manrope, sans-serif; color: var(--muted); }
+  .flipside p { margin: 0; }
+  .flipside b { margin-right: 4px; color: var(--ink); }
+  .flipside-one + .flipside-one { margin-top: 20px; }
+  .flipside-box { position: relative; height: 104px; margin: 24px 0 22px; }
+  .flipside-box svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .flipside-box path { fill: none; stroke-width: 2.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .flipside-box .plain { stroke: #8a8496; }
+  .flipside-box .deal { stroke: var(--violet); }
+  .flipside-box i { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px #fff; }
+  .flipside-box em { position: absolute; font-style: normal; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; transform: translate(-50%, -26px); }
+  .flipside-box .below { transform: translate(-50%, 8px); }
+  .flipside-box .above.left { transform: translate(-100%, -26px); }
+  .flipside-box .below.left { transform: translate(-100%, 8px); }
+  .flipside-box .above.right { transform: translate(0, -26px); }
+  .flipside-box .below.right { transform: translate(0, 8px); }
+  .flipside-x { position: relative; height: 22px; border-top: 1px solid var(--line); padding-top: 4px; font-size: 13.5px; }
+  .flipside-x span { position: absolute; }
+</style>

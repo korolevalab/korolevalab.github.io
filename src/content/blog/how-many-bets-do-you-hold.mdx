@@ -1,0 +1,214 @@
+---
+title: "Nine positions that are really one"
+search: "How diversified is my portfolio?"
+summary: "Nine coins hit bottom within minutes of each other. How to count the separate bets in a list of positions, and how to set one limit for all of them."
+topic: "Trading"
+date: "2027-01-01"
+sources:
+  - "Candles of one minute for 10 October 2025 and of one hour for December 2025 to December 2026, coins and perpetual contracts, from Binance at <a href=\"https://data.binance.vision/\">data.binance.vision</a>"
+  - "Shares and funds: daily closing prices from Yahoo Finance, for example <a href=\"https://finance.yahoo.com/quote/AAPL/history/\">Apple</a>, <a href=\"https://finance.yahoo.com/quote/GLD/history/\">GLD</a>, <a href=\"https://finance.yahoo.com/quote/TLT/history/\">TLT</a> and <a href=\"https://finance.yahoo.com/quote/USO/history/\">USO</a>. Correlations, bets and sizes were computed for this post"
+  - "The largest companies at the end of 2025: <a href=\"https://heise.de/-11133404\">heise online</a> on the ranking by EY, and the yearly market values of <a href=\"https://stockanalysis.com/stocks/tsla/market-cap/\">Tesla</a>, <a href=\"https://stockanalysis.com/stocks/brk.b/market-cap/\">Berkshire Hathaway</a> and <a href=\"https://stockanalysis.com/stocks/lly/market-cap/\">Eli Lilly</a> at StockAnalysis"
+  - "Financial Crisis Inquiry Commission (2011). <i>The Financial Crisis Inquiry Report</i>, pages 146 to 149. <a href=\"https://www.govinfo.gov/content/pkg/GPO-FCIC/pdf/GPO-FCIC.pdf\">govinfo.gov</a>. Its <a href=\"https://fraser.stlouisfed.org/files/docs/historical/fct/fcic/fcic_interview_cifuentes_20100505.pdf\">interview with Arturo Cifuentes</a>, 5 May 2010, pages 8 to 12"
+  - "Boyer, B. H., Gibson, M. S. and Loretan, M. (1997). <i>Pitfalls in Tests for Changes in Correlations</i>. Federal Reserve, <a href=\"https://www.federalreserve.gov/pubs/ifdp/1997/597/ifdp597.pdf\">International Finance Discussion Paper 597</a>"
+---
+
+import Adding from '../../components/nine/Adding.astro';
+import Count from '../../components/nine/Count.astro';
+import Cross from '../../components/nine/Cross.astro';
+import Evening from '../../components/nine/Evening.astro';
+import Hits from '../../components/nine/Hits.astro';
+import Shot from '../../components/place/Shot.astro';
+import Eq from '../../components/Eq.astro';
+import Table from '../../components/Table.astro';
+import d from '../../generated/nine.json';
+
+{/* All numbers come from python/nine.py. */}
+
+export const e = d.evening;
+export const c = d.sets.coins.swing;
+export const s = d.sets.shares.swing;
+export const st = d.stops.coins;
+export const usd = (v) => `$${Math.round(v).toLocaleString('en-US')}`;
+export const ten = (v) => `$${(10 * Math.round(v / 10)).toLocaleString('en-US')}`;
+export const many = (n) => ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][n];
+export const one = (v) => v.toFixed(1);
+export const pc = (v) => `${Math.round(v)}%`;
+export const p = d.puzzle;
+export const best = p.steps[p.least - 1];
+export const alone = p.steps[p.steps.length - 1];
+
+Say you had $9,000 in coins on 10 October 2025, and had been careful with it. A thousand was in Bitcoin, a thousand in Ether, and the same in Solana, XRP, Dogecoin, Cardano, Avalanche, Chainlink and Litecoin. That made nine positions, so that one bad coin couldn't do much harm.
+
+At 21:15 UTC you were {Math.round(e.all.before)} percent down since midnight. At {e.all.at} it was {Math.round(e.all.low)} percent, and your $9,000 had become {ten(9000 * (1 - e.all.low / 100))}.
+
+<Evening>Candles of one minute from data.binance.vision. The spike is Avalanche, which traded {Math.round(e.odd.spot)} percent below its opening for a moment at {e.odd.at}, while the contract on it stood at minus {Math.round(e.odd.contract)}.</Evening>
+
+The American president had announced [a new tariff](https://www.theblock.co/post/374266) on goods from China. That's no news about Cardano, and none about Litecoin either. All nine fell on it, and eight of them had their lowest price at 21:20 or 21:21. Solana took until {e.coins.SOL.spot.at}.
+
+How diversified a portfolio is can be put into one number, the separate bets that it comes to. You need to know how many positions there are and how closely they move together. In 2026 these nine coins came to {one(c.bets)} separate bets, and the nine largest American companies to {one(s.bets)}.
+
+Nine limits of $100 are no help on a day when all nine are reached.
+
+## How low they went, and where
+
+At its lowest Bitcoin had lost {Math.round(e.coins.BTC.spot.fell)} percent since midnight and Ether {Math.round(e.coins.ETH.spot.fell)}. The other seven had lost between {Math.round(e.coins.SOL.spot.fell)} and {Math.round(e.coins.AVAX.spot.fell)}.
+
+That was the coins. Many people hold the contract instead, a perpetual future that follows the coin and has no last day. In Solana the two were far apart. The coin fell by {Math.round(e.coins.SOL.spot.fell)} percent and the contract by {Math.round(e.coins.SOL.contract.fell)}, both at Binance. So a low like this is the price of one minute at one exchange. The nine together were more than 30 percent down for {e.all.under_30} minutes, and by 21:45 they were back at minus {Math.round(e.all.later)}.
+
+## How to count separate bets
+
+Correlation is a number for how closely two things move together from day to day. At 1 they go up and down in step. At 0 one tells you nothing about the other. Below 0 one tends to rise when the other falls.
+
+Take nine positions that each win or lose about $100 on an ordinary day. That's their swing. A spreadsheet calls it the standard deviation of the daily changes.
+
+If all nine go in step, the whole swings by $900. If they have nothing to do with each other, gains and losses partly cancel. Independent swings add up like the sides of a right triangle: square them, add, take the root. Nine times 100 squared is 90,000, so the whole swings by $300.
+
+Real positions lie in between. To the nine squares you add each of the 36 pairs twice, multiplied by its correlation. At an average of 0.80 that makes 10,000 × (9 + 72 × 0.80), and the root is {usd(d.need.swing)}.
+
+Now turn it round. One bet of $900 swings by $900, and two independent ones of $450 by $636. To swing by {usd(d.need.swing)} you would need {one(c.bets)} of them.
+
+<Eq lines={['bets = n ÷ (1 + (n − 1) × r)']} />
+
+Here n is the number of positions and r their average correlation. The sum holds when all of them swing by the same amount of money. If one is much larger or wilder than the rest, you usually hold fewer bets than it says.
+
+It has a ceiling, 1 divided by r. At 0.80 that's 1.25 bets, with nine coins or with ninety. To get three bets out of nine positions, r has to come down to {d.need.r.toFixed(2)}.
+
+<Adding>Computed from the daily changes of 2026. The shares are the nine largest American companies at the end of 2025.</Adding>
+
+The idea is old. In the 1990s the rating agency Moody's turned a pool of bonds into a number of independent ones and [called it](https://fraser.stlouisfed.org/files/docs/historical/fct/fcic/fcic_interview_cifuentes_20100505.pdf) the "diversity score". For mortgage securities it had no good model of the correlation, and one of its former managers said that they "made them up".
+
+<Shot name="bread" from="nine" alt="A printed paragraph. It compares coins, whose flips have nothing to do with each other, with a loaf of sliced bread, where one moldy slice means that there are likely others. It ends: the mortgage-backed securities in CDOs were less like coins than like slices of bread.">From page 146 of the [Financial Crisis Inquiry Report](https://www.govinfo.gov/content/pkg/GPO-FCIC/pdf/GPO-FCIC.pdf), 2011. A CDO is a bundle of such securities. The manager is on page 147.</Shot>
+
+## What you have
+
+Twenty-one things to hold: the nine coins, the nine largest American companies by market value at the end of 2025, and three funds. One holds gold (GLD), one American government bonds with [more than twenty years](https://www.ishares.com/us/products/239454/ishares-20-year-treasury-bond-etf) to run (TLT) and one [oil futures](https://www.uscfinvestments.com/uso) (USO). We picked the shares by size alone, before we counted them.
+
+For each there are the changes of {d.days} trading days of 2026, dividends included. Coins trade round the clock, so we took their price at the hour when New York closes.
+
+<Count>Coins: data.binance.vision. Shares and funds: Yahoo Finance. 2026, before any costs.</Count>
+
+## Your assignment
+
+Take the positions you hold now, or the nine shares if you hold none. Hand in one page that somebody else can check, and stop after an hour.
+
+1. List your positions and what each is worth. Guess how many separate bets they are, and write that down before you count.
+2. Choose them above, or their nearest relatives. Check the number by hand.
+3. Change to the same money in each. What happens to the number, and which position is behind it?
+4. Look at the five worst days. How many of your things fell on each?
+5. Save the prices, open the file in a spreadsheet and take two columns. Work out their correlation from the daily changes, and once more from the prices.
+6. If something you hold isn't there, add a year of its closing prices as a column.
+7. Set one limit. How much may everything together lose on a bad day, and what may each position be worth then? If you use stops, what do you lose when all of them are hit on the same day?
+
+<div class="hints">
+<details><summary>First hint, on the spreadsheet</summary><p>The dates are in column A, the prices in the columns after it. A daily change is <code>=B3/B2-1</code>, filled down. The function for the correlation of two columns is <code>CORREL</code>.</p></details>
+<details><summary>Second hint, on prices of your own</summary><p>Google Sheets can fetch daily closing prices with <a href="https://support.google.com/docs/answer/3093281">GOOGLEFINANCE</a>. Use the same days in every column.</p></details>
+<details>
+<summary>Third hint, on all pairs at once</summary>
+
+Save the nine coins from the instrument, and the prices are in B2 to J253. Fill the first formula from L3 to T253, the second from L2 to T2, and the next two down to row 253.
+
+<Eq lines={['L3: =B3/B2-1', 'L2: =STDEV(L3:L253)', 'V3: =SUMPRODUCT(L3:T3/L$2:T$2)', 'W3: =AVERAGE(L3:T3)', 'X1: =(VAR(V3:V253)-9)/(9*8)', 'X2: =9/(1+8*X1)', 'X3: =SMALL(W3:W253,13)']} />
+
+X1 is the average correlation, X2 the number of bets and X3 a bad day with the same money in each. In LibreOffice we got 0.80, 1.22 and minus 5.7 percent. Another list needs other letters, and its own numbers in place of 9 and 8.
+
+</details>
+</div>
+
+<div class="halt"><b>Stop here and write your page</b><p>Below are our lists, one limit for each, and the numbers that can mislead you.</p></div>
+
+## From one bet to three
+
+<Table head={['2026', 'Average correlation', 'Bets, same swing', 'Bets, same money']} num={[1, 2, 3]} rows={[['Nine coins', 'coins'], ['The nine, gold, bonds and oil', 'coins_three'], ['Nine shares', 'shares'], ['Bitcoin, Nvidia, gold, bonds and oil', 'five'], ['All twenty-one', 'all']].map(([name, k]) => [name, d.sets[k].swing.r.toFixed(2), one(d.sets[k].swing.bets), one(d.sets[k].money.bets)])} />
+
+The nine shares reached three by themselves, although only Berkshire isn't one of the big technology names. With Eli Lilly and Walmart in place of Berkshire and Tesla it was {one(d.two_swapped.bets)}, so two names can move the number a good deal. The coins didn't get past two even with gold, bonds and oil beside them. Five things of different kinds came to more than all twenty-one.
+
+The five lose a bet when each gets the same money. Nvidia swings by {one(d.swing.NVDA)} percent on an ordinary day and the bond fund by {one(d.swing.TLT)}, so a thousand dollars of bonds hardly count.
+
+## Nine stops on the same day
+
+To see what this does to stops, we bought each coin at every midnight of 2026 and put a stop under it, at the distance that it falls on one day in four. For Bitcoin that was {one(st.distance[0])} percent, for Avalanche {one(st.distance[6])}.
+
+<Hits>Daily candles of the nine coins at Binance, {st.days} days of 2026.</Hits>
+
+With nine separate bets, all nine stops would be hit on the same day about once in {Math.round((st.days / st.each) ** 9 / 365 / 10) * 10} years. In 2026 it happened {st.hit[9]} times, and with $100 behind each stop that's $900 a time. Nine stops of $100 on these coins are really {one(c.bets)} bets of about {ten(900 / c.bets)}.
+
+With the nine shares it happened on {d.stops.shares.hit[9]} of {d.stops.shares.days} days. But on one day in twenty at least seven of their stops were hit, where nine separate bets would give four.
+
+## One limit for all of them
+
+We don't want to lose more than $300 on a bad day, and a bad day is one in twenty.
+
+With stops, divide. For the coins such a day means all nine, so each stop gets $300 ÷ 9, or $33. For the shares it means seven, and $42. For a list you haven't counted yet, add up all your stops and ask whether you could bear the sum.
+
+Without stops, take the loss of the whole list. One day in twenty cost the coins {one(c.bad)} percent or more, with the same swing in each. So together they may be worth {usd(c.whole)}, from {usd(Math.min(...c.each))} of Cardano to {usd(c.each[0])} of Bitcoin. The shares may be worth {usd(s.whole)}.
+
+There are worse days than that. On 5 February 2026 these coins would have lost {usd(c.then)}. On 10 October 2025 it would have been about {ten(d.sized.low)} at 21:20, and {ten(d.sized.end)} by midnight.
+
+## What can mislead you
+
+### On the worst days the correlation went down
+
+On the 25 worst days of the nine coins their average correlation was {d.bad.r.coins.toFixed(2)}, below the {c.r.toFixed(2)} of the whole year. For the nine shares it went from {s.r.toFixed(2)} to {d.bad.r.shares.toFixed(2)}.
+
+It's an effect of choosing. Days on which everything fell are all alike in that, and the correlation measures what is left. A paper of the Federal Reserve [described the trap](https://www.federalreserve.gov/pubs/ifdp/1997/597/ifdp597.pdf) in 1997.
+
+So we counted in two other ways. On the 25 days on which Bitcoin fell most, all nine coins fell on {d.bad.coins_fell[9]}. Nvidia fell on {d.bad.others.NVDA}, gold on {d.bad.others.GLD}, the bonds on {d.bad.others.TLT} and the oil fund on {d.bad.others.USO}.
+
+Counted from the 25 worst days alone, its own and those of each position, a list holds a little less than in the whole year. The coins come to {one(c.bad_days)} and the shares to {one(s.bad_days)}.
+
+### Two positions, {one(d.sets.bonds_oil.swing.sum)} bets
+
+Bonds and oil moved against each other in 2026, with a correlation of minus {Math.abs(d.sets.bonds_oil.swing.r).toFixed(2)}. One was insuring the other, and nobody promises that for next year. We stop the count at two.
+
+### Apple and oil
+
+<Cross>Yahoo Finance. Of all 210 pairs of the twenty-one things, this is the one where the prices claim most.</Cross>
+
+By their prices Apple and the oil fund belong together. Both ended the year higher, and any two things that drift the same way look related. Day by day they went slightly against each other. A stop is hit on a day, so compare days.
+
+## The page we would hand in
+
+> **Nine coins, one bet**
+>
+> {one(c.bets)} separate bets, at an average correlation of {c.r.toFixed(2)} on {d.days} trading days of 2026. On all 365 days the correlation is {d.full.spot.r.toFixed(2)} and the number the same.
+>
+> **The limit.** $300 on one day in twenty. That's $33 behind each of nine stops, or {usd(c.whole)} in coins altogether. The worst day of the year would have cost {usd(c.then)}.
+>
+> **What we don't know.** Whether the coins stay this close. It was {d.halves.coins[0].toFixed(2)} in the first half of the year and {d.halves.coins[1].toFixed(2)} in the second.
+>
+> **What would change our mind.** An average below {d.need.r.toFixed(2)} for half a year. Then nine positions would be three bets.
+
+## Mark your page
+
+This scale is ours, there is no official one. It has 100 points.
+
+<Table head={['Points', 'For what']} rows={[
+  ['10', 'A guess, written down before the count'],
+  ['15', 'The number of bets by hand, within 0.1 of the instrument'],
+  ['15', 'Both ways to spread the money, and the position that swings most'],
+  ['10', 'The five worst days, with how many of your things fell'],
+  ['20', 'One pair by daily changes and by prices, and a sentence on why they differ'],
+  ['20', 'One limit in dollars, and the size of every position'],
+  ['10', 'What you lose if all stops are hit, or if the worst day of 2026 comes again'],
+]} />
+
+## A second assignment, twenty minutes
+
+You hold the nine coins, with the same swing in each. A change is one tap on the instrument: a thing leaves the list or joins it.
+
+1. Get to 3.0 separate bets with as few changes as you can.
+2. What helped more, taking coins away or adding something?
+3. What could you not do without? Take it out and see what is left.
+
+<div class="hints">
+<details>
+<summary>The answer, for when you have yours</summary>
+
+It takes {many(p.least)} changes, and nearly 400 different lists get there. The best one takes away Bitcoin, Dogecoin and Chainlink and adds Apple, Berkshire, bonds and oil. It comes to {one(best.bets)}.
+
+If you only add, you need {many(alone.changes)}. Taking coins away costs nothing, because the six that stay are {one(d.sets.six_coins.swing.bets)} bets as well.
+
+Berkshire, bonds and oil are in every one of them. Without oil the best you can do in {many(p.least)} changes is {one(p.no_oil.bets)}. So the third bet rests on oil going its own way. It did so in both halves of 2026.
+
+</details>
+</div>
