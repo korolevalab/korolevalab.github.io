@@ -5,7 +5,7 @@ lead: "Ihre Kopie von Gotha oder Luft gehört nur Ihnen. Im Browser liegt sie hi
 short: "Wie Ihre Daten geschützt sind und wie Sie eine Schwachstelle melden."
 group: "Trust"
 order: 2
-updated: "2026-12-31"
+updated: "2027-01-01"
 ---
 
 ## Im Browser

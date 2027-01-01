@@ -5,7 +5,7 @@ lead: "Ce site n’affiche aucune publicité et ne charge pas Google Analytics p
 short: "Ce que nous apprenons sur vous, pourquoi, et comment le faire effacer."
 group: "Legal"
 order: 1
-updated: "2026-12-31"
+updated: "2027-01-01"
 ---
 
 ## Responsable du traitement
@@ -58,7 +58,7 @@ Chaque jour, le serveur fait une sauvegarde chiffrée de tous les comptes et de 
 
 Les deux programmes demandent des données à d’autres services quand vous les utilisez, et dans le navigateur aussi en votre absence, jusqu’à deux semaines après votre dernière visite : Gotha pour ses vérifications régulières ; Luft pour les prix, pour le compte et les canaux de signaux que vous avez ajoutés, et pour le point du matin si vous en avez fixé l’heure. Ces services apprennent ce qui a été demandé, et depuis quelle adresse IP : celle de notre serveur si vous utilisez le navigateur, la vôtre si vous utilisez l’application pour Mac. Un portrait que Gotha n’a pas enregistré et une carte de Google que vous ouvrez sont chargés par votre navigateur lui-même.
 
-- **Gotha** interroge les registres, les moteurs de recherche et les sources publiques nécessaires à une recherche. Le fournisseur du modèle de langage reçoit l’objet d’une recherche (le nom, ce que la fiche dit de la personne ou de la société, comme une adresse e-mail ou un numéro de téléphone publics, et vos questions) et les textes que le modèle doit lire, et il cherche pour cela sur le Web. Dans le navigateur, c’est le nôtre, ou le vôtre si vous en connectez un. Les listes de sanctions sont téléchargées en entier et comparées par Gotha lui-même. Si vous connectez OpenSanctions, ce service est interrogé par nom.
+- **Gotha** interroge les registres, les moteurs de recherche et les sources publiques nécessaires à une recherche. Le fournisseur du modèle de langage reçoit l’objet d’une recherche (le nom, ce que la fiche dit de la personne ou de la société, comme une adresse e-mail ou un numéro de téléphone publics, et vos questions) et les textes que le modèle doit lire, et il cherche pour cela sur le Web. C’est le fournisseur que vous connectez. Les listes de sanctions sont téléchargées en entier et comparées par Gotha lui-même. Si vous connectez OpenSanctions, ce service est interrogé par nom.
 
   Un numéro de téléphone ou une adresse e-mail que vous vérifiez n’est envoyé à des annuaires que lorsque vous cliquez sur le bouton prévu pour cela. Un nom d’utilisateur est envoyé aux sites interrogés à son sujet, et le Web Archive apprend les adresses des pages que vous enregistrez, d’un compte dont vous demandez les versions antérieures et des sites web qui sont vérifiés. Si vous indiquez un contact pour Wikidata ou pour la SEC, il y est envoyé avec chaque question. Un e-mail que vous vérifiez est lu par Gotha lui-même et n’est pas conservé ; le service DNS de Google apprend les domaines de son expéditeur et de ses signatures.
 - **Le bouton de Gotha pour le navigateur** lit la page que vous avez ouverte, seulement quand vous cliquez dessus, et la remet à votre propre Gotha. Il ne lit ni votre historique ni vos autres onglets. La page peut montrer votre propre nom ou vos messages : regardez-la donc avant de la transmettre à quelqu’un.
@@ -79,11 +79,10 @@ Cloudflare stocke ce site, le distribue, compte ses visites et transmet nos e-ma
 
 Google compte les visites comme décrit plus haut. C’est une société des États-Unis ([politique de confidentialité](https://policies.google.com/privacy?hl=fr)).
 
-Trois entreprises travaillent pour les comptes et les programmes dans le navigateur, sur nos instructions :
+Deux entreprises travaillent pour les comptes et les programmes dans le navigateur, sur nos instructions :
 
-- {server} nous loue le serveur sur lequel se trouvent les comptes et les copies.
-- {post} achemine les e-mails au sujet de votre compte, à vous et à nous.
-- {model} fait fonctionner le modèle de langage fourni avec Gotha dans le navigateur. Cette entreprise reçoit ce que Gotha lui demande et les textes qu’il lui donne à lire.
+- {server} nous loue le serveur sur lequel se trouvent les comptes et les copies. Ce serveur se trouve aux Pays-Bas.
+- {post} achemine, sous le nom de Resend, les e-mails au sujet de votre compte, à vous et à nous, et les stocke aux États-Unis. Elle déclare participer au cadre de protection des données UE-États-Unis et utiliser les clauses contractuelles types de la Commission européenne ([contrat](https://resend.com/legal/dpa)).
 
 Nous ne transmettons des données à une autorité ou à un tribunal que lorsqu’une loi nous y oblige.
 

@@ -5,7 +5,7 @@ lead: "Votre copie de Gotha ou de Luft n’est qu’à vous. Dans le navigateur,
 short: "Comment vos données sont protégées, et comment signaler une faille."
 group: "Trust"
 order: 2
-updated: "2026-12-31"
+updated: "2027-01-01"
 ---
 
 ## Dans le navigateur

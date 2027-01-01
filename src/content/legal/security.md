@@ -5,7 +5,7 @@ lead: "Your copy of Gotha or Luft is yours alone. In the browser it lies on our 
 short: "How your data is protected, and how to report a weakness."
 group: "Trust"
 order: 2
-updated: "2026-12-31"
+updated: "2027-01-01"
 ---
 
 ## In the browser

@@ -162,7 +162,7 @@ const fr: Words = {
     fine: 'En petits caractères',
     facts: [
       ['Accès', 'Sur demande, tant que Gotha est en développement privé. Il s’ouvre dans le navigateur et, sur Mac, comme application.'],
-      ['Le modèle', 'Lire la presse demande un modèle de langage. Dans le navigateur, il y en a un dès le départ, dans la limite d’un montant mensuel. Vous pouvez aussi connecter le vôtre, et c’est alors son fournisseur qui vous facture. Les registres, les listes de sanctions et les vérifications régulières sont gratuits.'],
+      ['Le modèle', 'Lire la presse demande un modèle de langage. Vous connectez le vôtre, et c’est son fournisseur qui vous facture. Les registres, les listes de sanctions et les vérifications régulières sont gratuits.'],
       ['Qui voit un nom', 'Les registres et les services de recherche que vous interrogez, et le modèle de langage. Koroleva Lab n’ouvre votre copie que si vous demandez de l’aide à son sujet, ou si une loi l’y oblige.'],
       ['Bénéficiaires effectifs', 'Affichés là où un registre les publie, comme au Royaume-Uni et en Estonie. Beaucoup de pays gardent le leur fermé.'],
       ['Sur votre téléphone', 'Si vous le souhaitez, votre propre bot Telegram vous signale qu’une vérification a trouvé quelque chose\u00a0: combien d’éléments et de quel type, jamais sur qui.'],

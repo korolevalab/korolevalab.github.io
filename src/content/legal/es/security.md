@@ -5,7 +5,7 @@ lead: "Su copia de Gotha o de Luft es solo suya. En el navegador está en nuestr
 short: "Cómo están protegidos sus datos y cómo avisar de una vulnerabilidad."
 group: "Trust"
 order: 2
-updated: "2026-12-31"
+updated: "2027-01-01"
 ---
 
 ## En el navegador

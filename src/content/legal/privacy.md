@@ -5,7 +5,7 @@ lead: "This site shows no advertising and loads no Google Analytics for visitors
 short: "What we learn about you, why, and how to have it deleted."
 group: "Legal"
 order: 1
-updated: "2026-12-31"
+updated: "2027-01-01"
 ---
 
 ## Who is responsible
@@ -58,7 +58,7 @@ Every day the server makes an encrypted backup of all accounts and copies and ke
 
 Both programs ask other services for data when you use them, and in the browser also while you are away, for up to two weeks after your last visit: Gotha for its repeated checks; Luft for prices, for the account and the signal channels that you have added, and for the morning brief if you have set an hour for it. Those services learn what was asked, and the address it came from: the IP address of our server if you use the browser, your own if you use the Mac app. A portrait that Gotha has not stored, and a map from Google that you open, are loaded by your browser itself.
 
-- **Gotha** asks the registries, search services and public sources needed for a search. The provider of the language model receives what a search is about (the name, what the record says about the person or company, such as a public email address or phone number, and your questions) and the texts it is to read, and it searches the web for them. That is ours in the browser, or yours if you connect one. Sanctions lists are downloaded whole and compared by Gotha itself. If you connect OpenSanctions, it is asked by name.
+- **Gotha** asks the registries, search services and public sources needed for a search. The provider of the language model receives what a search is about (the name, what the record says about the person or company, such as a public email address or phone number, and your questions) and the texts it is to read, and it searches the web for them. That is the provider you connect. Sanctions lists are downloaded whole and compared by Gotha itself. If you connect OpenSanctions, it is asked by name.
 
   A phone number or an email address that you check goes to directories only when you press the button for it. A username goes to the sites that are asked about it, and the Web Archive learns the addresses of the pages you save, of an account whose earlier versions you ask for, and of the websites that are checked. If you enter a contact for Wikidata or for the SEC, it goes there with every question. An email that you check is read by Gotha itself and is not stored; Google's DNS service learns the domains of its sender and of its signatures.
 - **The browser button of Gotha** reads the page you have open, only when you press it, and gives it to your own Gotha. It does not read your history or your other tabs. The page can show your own name or messages, so look at it before you pass it on.
@@ -79,11 +79,10 @@ Cloudflare stores this site, delivers it, counts its visits and forwards our mai
 
 Google counts visits as described above. It is a company in the United States ([privacy policy](https://policies.google.com/privacy)).
 
-Three companies work for the accounts and the programs in the browser, on our instructions:
+Two companies work for the accounts and the programs in the browser, on our instructions:
 
-- {server} rents us the server on which the accounts and the copies lie.
-- {post} delivers the letters about your account, to you and to us.
-- {model} runs the language model that comes with Gotha in the browser. It receives what Gotha asks it and the texts that Gotha gives it to read.
+- {server} rents us the server on which the accounts and the copies lie. The server stands in the Netherlands.
+- {post} delivers, under the name Resend, the letters about your account, to you and to us, and stores them in the United States. It states that it takes part in the EU-US Data Privacy Framework and uses the standard contractual clauses of the European Commission ([contract](https://resend.com/legal/dpa)).
 
 We pass on data to an authority or a court only where a law obliges us to.
 

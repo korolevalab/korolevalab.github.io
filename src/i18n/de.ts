@@ -163,7 +163,7 @@ const de: Words = {
     fine: 'Das Kleingedruckte',
     facts: [
       ['Zugang', 'Auf Anfrage, solange Gotha noch in Entwicklung und nicht öffentlich ist. Es öffnet sich im Browser und läuft als App auf dem Mac.'],
-      ['Das Modell', 'Um die Presse zu lesen, braucht Gotha ein Sprachmodell. Im Browser ist von Anfang an eines dabei, bis zu einem bestimmten Betrag im Monat. Sie können auch Ihr eigenes verbinden, dann rechnet dessen Anbieter mit Ihnen ab. Register, Sanktionslisten und die regelmäßigen Prüfungen sind kostenlos.'],
+      ['Das Modell', 'Um die Presse zu lesen, braucht Gotha ein Sprachmodell. Sie verbinden Ihr eigenes, und dessen Anbieter rechnet mit Ihnen ab. Register, Sanktionslisten und die regelmäßigen Prüfungen sind kostenlos.'],
       ['Wer einen Namen sieht', 'Die Register und Suchdienste, die Sie befragen, und das Sprachmodell. Koroleva Lab öffnet Ihre Kopie nur, wenn Sie uns dazu um Hilfe bitten oder ein Gesetz uns dazu verpflichtet.'],
       ['Wirtschaftlich Berechtigte', 'Sichtbar, wo ein Register sie veröffentlicht, etwa in Großbritannien und Estland. Viele Länder halten ihre Register geschlossen.'],
       ['Auf Ihrem Telefon', 'Wenn Sie möchten, meldet Ihnen ein eigener Telegram-Bot, dass eine Prüfung etwas gefunden hat: wie viele Funde und welcher Art, nie über wen.'],

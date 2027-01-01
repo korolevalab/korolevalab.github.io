@@ -5,7 +5,7 @@ lead: "Este sitio no muestra publicidad y no carga Google Analytics para quienes
 short: "Qué sabemos de usted, por qué, y cómo pedir que se borre."
 group: "Legal"
 order: 1
-updated: "2026-12-31"
+updated: "2027-01-01"
 ---
 
 ## Responsable del tratamiento
@@ -58,7 +58,7 @@ Cada día, el servidor hace una copia de seguridad cifrada de todas las cuentas 
 
 Ambos programas piden datos a otros servicios mientras usted los usa, y en el navegador también cuando no está, hasta dos semanas después de su última visita: Gotha para sus comprobaciones periódicas; Luft para los precios, para la cuenta y los canales de señales que usted haya añadido y para el informe de la mañana, si le puso una hora. Esos servicios conocen lo que se les preguntó y la dirección IP desde la que llegó la pregunta: la de nuestro servidor si usa el navegador, la suya si usa la aplicación para Mac. Un retrato que Gotha no ha guardado y un mapa de Google que usted abre los carga su propio navegador.
 
-- **Gotha** consulta los registros, los buscadores y las fuentes públicas que hacen falta para una búsqueda. El proveedor del modelo de lenguaje recibe de qué trata una búsqueda (el nombre, lo que la ficha dice de la persona o la empresa, como una dirección de correo o un teléfono públicos, y sus preguntas) y los textos que el modelo debe leer, y busca en la web para ello. En el navegador es el nuestro, o el suyo si usted conecta un modelo propio. Las listas de sanciones se descargan enteras y las compara el propio Gotha. Si conecta OpenSanctions, se le pregunta por el nombre.
+- **Gotha** consulta los registros, los buscadores y las fuentes públicas que hacen falta para una búsqueda. El proveedor del modelo de lenguaje recibe de qué trata una búsqueda (el nombre, lo que la ficha dice de la persona o la empresa, como una dirección de correo o un teléfono públicos, y sus preguntas) y los textos que el modelo debe leer, y busca en la web para ello. Es el proveedor que usted conecta. Las listas de sanciones se descargan enteras y las compara el propio Gotha. Si conecta OpenSanctions, se le pregunta por el nombre.
 
   Un número de teléfono o una dirección de correo que quiera comprobar solo se envía a los directorios cuando usted pulsa el botón correspondiente. Un nombre de usuario llega a los sitios donde se pregunta por él, y el Web Archive recibe las direcciones de las páginas que usted guarda, de la cuenta cuyas versiones anteriores pide y de los sitios web que se comprueban. Si indica un contacto para Wikidata o para la SEC, se envía allí con cada consulta. Un correo que compruebe lo lee el propio Gotha y no se guarda; el servicio de DNS de Google recibe los dominios del remitente y de las firmas.
 - **El botón de Gotha para el navegador** lee la página que tiene abierta, solo cuando usted lo pulsa, y se la entrega a su propio Gotha. No lee su historial ni sus otras pestañas. La página puede mostrar su propio nombre o sus mensajes: mírela antes de entregarla a alguien.
@@ -79,11 +79,10 @@ Cloudflare almacena este sitio, lo entrega, cuenta sus visitas y reenvía nuestr
 
 Google cuenta las visitas como se explica más arriba. Es una empresa de Estados Unidos ([política de privacidad](https://policies.google.com/privacy?hl=es)).
 
-Tres empresas trabajan para las cuentas y para los programas en el navegador, siguiendo nuestras instrucciones:
+Dos empresas trabajan para las cuentas y para los programas en el navegador, siguiendo nuestras instrucciones:
 
-- {server} nos alquila el servidor en el que están las cuentas y las copias.
-- {post} entrega los correos sobre su cuenta, a usted y a nosotros.
-- {model} opera el modelo de lenguaje que viene con Gotha en el navegador. Recibe lo que Gotha le pregunta y los textos que le da a leer.
+- {server} nos alquila el servidor en el que están las cuentas y las copias. El servidor está en los Países Bajos.
+- {post} entrega, con el nombre de Resend, los correos sobre su cuenta, a usted y a nosotros, y los almacena en Estados Unidos. Declara que participa en el Marco de Privacidad de Datos UE-EE. UU. y que utiliza las cláusulas contractuales tipo de la Comisión Europea ([contrato](https://resend.com/legal/dpa)).
 
 Comunicamos datos a una autoridad o a un tribunal solo cuando una ley nos obliga a hacerlo.
 

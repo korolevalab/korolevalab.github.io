@@ -165,7 +165,7 @@ const en = {
     fine: 'The fine print',
     facts: [
       ['Access', 'By request, while Gotha is in private development. It opens in the browser and runs as an app on a Mac.'],
-      ['The model', 'Reading the press takes a language model. In the browser one is there from the start, up to a sum each month. You can also connect your own, and its provider bills you. Registries, sanctions lists and the regular checks are free.'],
+      ['The model', 'Reading the press takes a language model. You connect your own, and its provider bills you. Registries, sanctions lists and the regular checks are free.'],
       ['Who sees a name', 'The registries and search services you ask, and the language model. Koroleva Lab opens your copy only if you ask for help with it, or if a law obliges it to.'],
       ['Beneficial owners', 'Shown where a register publishes them, as in the United Kingdom and Estonia. Many countries keep theirs closed.'],
       ['On your phone', 'If you like, a Telegram bot of your own tells you that a check has found something: how many findings and of what kind, never about whom.'],

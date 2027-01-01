@@ -163,7 +163,7 @@ const es: Words = {
     fine: 'La letra pequeña',
     facts: [
       ['Acceso', 'Previa solicitud, mientras Gotha esté en desarrollo privado. Se abre en el navegador y funciona como aplicación en Mac.'],
-      ['El modelo', 'Para leer la prensa hace falta un modelo de lenguaje. En el navegador hay uno desde el principio, hasta cierto importe al mes. También puede conectar el suyo, y entonces el proveedor se lo cobra a usted. Los registros, las listas de sanciones y las comprobaciones periódicas son gratuitos.'],
+      ['El modelo', 'Para leer la prensa hace falta un modelo de lenguaje. Usted conecta el suyo, y el proveedor se lo cobra a usted. Los registros, las listas de sanciones y las comprobaciones periódicas son gratuitos.'],
       ['Quién ve un nombre', 'Los registros y buscadores que usted consulta, y el modelo de lenguaje. Koroleva Lab abre su copia solo si usted pide ayuda con ella o si una ley obliga a hacerlo.'],
       ['Beneficiarios finales', 'Se muestran donde un registro los publica, como en el Reino Unido y Estonia. Muchos países mantienen cerrado el suyo.'],
       ['En su teléfono', 'Si lo desea, un bot de Telegram propio le avisa de que una comprobación encontró algo: cuántos hallazgos y de qué tipo, nunca sobre quién.'],

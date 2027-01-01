@@ -5,7 +5,7 @@ lead: "Este site não mostra publicidade e não carrega o Google Analytics para 
 short: "O que ficamos sabendo sobre você, por quê, e como pedir a exclusão."
 group: "Legal"
 order: 1
-updated: "2026-12-31"
+updated: "2027-01-01"
 ---
 
 ## Quem é o responsável
@@ -58,7 +58,7 @@ Todos os dias, o servidor faz um backup criptografado de todas as contas e cópi
 
 Os dois programas pedem dados a outros serviços quando você os usa e, no navegador, também enquanto você está fora, por até duas semanas após a sua última visita: o Gotha para as verificações periódicas; o Luft para os preços, para a conta e os canais de sinais que você adicionou e para o resumo da manhã, se você definiu um horário para ele. Esses serviços ficam sabendo o que foi consultado e o endereço IP de onde veio a consulta: o do nosso servidor, se você usa o navegador, ou o seu próprio, se usa o aplicativo para Mac. Um retrato que o Gotha não guardou e um mapa do Google que você abre são carregados pelo seu próprio navegador.
 
-- **O Gotha** consulta os registros, os serviços de busca e as fontes públicas necessários para uma pesquisa. O provedor do modelo de linguagem recebe o objeto de uma pesquisa (o nome, o que a ficha diz sobre a pessoa ou a empresa, como um endereço de e-mail ou um telefone públicos, e as suas perguntas) e os textos que o modelo deve ler, e busca na web para isso. No navegador, esse provedor é o nosso, ou o seu, se você conectar um. As listas de sanções são baixadas inteiras e comparadas pelo próprio Gotha. Se você conectar o OpenSanctions, ele é consultado pelo nome.
+- **O Gotha** consulta os registros, os serviços de busca e as fontes públicas necessários para uma pesquisa. O provedor do modelo de linguagem recebe o objeto de uma pesquisa (o nome, o que a ficha diz sobre a pessoa ou a empresa, como um endereço de e-mail ou um telefone públicos, e as suas perguntas) e os textos que o modelo deve ler, e busca na web para isso. É o provedor que você conecta. As listas de sanções são baixadas inteiras e comparadas pelo próprio Gotha. Se você conectar o OpenSanctions, ele é consultado pelo nome.
 
   Um número de telefone ou um endereço de e-mail que você verifica só vai para diretórios quando você aperta o botão correspondente. Um nome de usuário chega aos sites em que se pergunta por ele, e o Web Archive recebe os endereços das páginas que você salva, da conta cujas versões anteriores você pede e dos sites que são verificados. Se você informar um contato para o Wikidata ou para a SEC, ele vai para lá com cada consulta. Um e-mail que você verifica é lido pelo próprio Gotha e não é guardado; o serviço de DNS do Google recebe os domínios do remetente e das assinaturas.
 - **O botão do Gotha para o navegador** lê a página que está aberta, só quando você o aperta, e a entrega ao seu próprio Gotha. Ele não lê o seu histórico nem as outras abas. A página pode mostrar o seu próprio nome ou as suas mensagens: olhe antes de entregá-la a alguém.
@@ -79,11 +79,10 @@ A Cloudflare armazena este site, entrega as páginas, conta as visitas e encamin
 
 O Google conta as visitas como explicado acima. É uma empresa dos Estados Unidos ([política de privacidade](https://policies.google.com/privacy?hl=pt-BR)).
 
-Três empresas trabalham para as contas e para os programas no navegador, segundo as nossas instruções:
+Duas empresas trabalham para as contas e para os programas no navegador, segundo as nossas instruções:
 
-- {server} nos aluga o servidor em que ficam as contas e as cópias.
-- {post} entrega as mensagens sobre a sua conta, a você e a nós.
-- {model} opera o modelo de linguagem que acompanha o Gotha no navegador. Ela recebe o que o Gotha lhe pergunta e os textos que ele lhe dá para ler.
+- {server} nos aluga o servidor em que ficam as contas e as cópias. O servidor fica nos Países Baixos.
+- {post} entrega, com o nome Resend, as mensagens sobre a sua conta, a você e a nós, e as armazena nos Estados Unidos. Ela declara que participa do EU-US Data Privacy Framework e que usa as cláusulas contratuais padrão da Comissão Europeia ([contrato](https://resend.com/legal/dpa)).
 
 Só repassamos dados a uma autoridade ou a um tribunal quando uma lei nos obriga a isso.
 

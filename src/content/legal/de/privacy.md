@@ -5,7 +5,7 @@ lead: "Diese Website zeigt keine Werbung und lädt für Besucher aus dem Europä
 short: "Was wir über Sie erfahren, wozu, und wie Sie es löschen lassen."
 group: "Legal"
 order: 1
-updated: "2026-12-31"
+updated: "2027-01-01"
 ---
 
 ## Wer verantwortlich ist
@@ -58,7 +58,7 @@ Jeden Tag legt der Server ein verschlüsseltes Backup aller Konten und Kopien an
 
 Beide Programme fragen Daten bei anderen Diensten ab, wenn Sie sie nutzen, und im Browser auch, während Sie weg sind, bis zu zwei Wochen nach Ihrem letzten Besuch: Gotha für seine regelmäßigen Prüfungen; Luft für Kurse, für das Konto und die Signalkanäle, die Sie hinzugefügt haben, und für den Morgenbericht, wenn Sie eine Uhrzeit dafür gewählt haben. Diese Dienste erfahren, wonach gefragt wurde und von welcher IP-Adresse aus: von der unseres Servers, wenn Sie den Browser nutzen, von Ihrer eigenen, wenn Sie die App auf dem Mac nutzen. Ein Porträt, das Gotha nicht gespeichert hat, und eine Karte von Google, die Sie öffnen, lädt Ihr Browser selbst.
 
-- **Gotha** befragt die Register, Suchdienste und öffentlichen Quellen, die für eine Suche nötig sind. Der Anbieter des Sprachmodells erhält, worum es bei einer Suche geht (den Namen, die Angaben des Eintrags zu der Person oder Firma, etwa eine öffentliche E-Mail-Adresse oder Telefonnummer, und Ihre Fragen), dazu die Texte, die es lesen soll, und durchsucht dafür das Web. Im Browser ist das unser Anbieter oder, wenn Sie selbst einen verbinden, Ihrer. Sanktionslisten werden vollständig heruntergeladen und von Gotha selbst abgeglichen. Wenn Sie OpenSanctions verbinden, wird dort nach dem Namen gefragt.
+- **Gotha** befragt die Register, Suchdienste und öffentlichen Quellen, die für eine Suche nötig sind. Der Anbieter des Sprachmodells erhält, worum es bei einer Suche geht (den Namen, die Angaben des Eintrags zu der Person oder Firma, etwa eine öffentliche E-Mail-Adresse oder Telefonnummer, und Ihre Fragen), dazu die Texte, die es lesen soll, und durchsucht dafür das Web. Das ist der Anbieter, den Sie verbinden. Sanktionslisten werden vollständig heruntergeladen und von Gotha selbst abgeglichen. Wenn Sie OpenSanctions verbinden, wird dort nach dem Namen gefragt.
 
   Eine Telefonnummer oder E-Mail-Adresse, die Sie prüfen, geht nur dann an Verzeichnisse, wenn Sie den Knopf dafür drücken. Ein Benutzername geht an die Websites, die danach gefragt werden, und das Web Archive erfährt die Adressen der Seiten, die Sie sichern, eines Kontos, dessen frühere Fassungen Sie abfragen, und der Websites, die geprüft werden. Wenn Sie einen Kontakt für Wikidata oder die SEC eintragen, geht er mit jeder Frage dorthin. Eine E-Mail, die Sie prüfen, wird von Gotha selbst gelesen und nicht gespeichert; der DNS-Dienst von Google erfährt die Domains des Absenders und der Signaturen.
 - **Der Browser-Knopf von Gotha** liest die geöffnete Seite, nur wenn Sie ihn drücken, und gibt sie an Ihr eigenes Gotha. Er liest weder Ihren Verlauf noch Ihre anderen Tabs. Die Seite kann Ihren eigenen Namen oder Ihre Nachrichten zeigen: Sehen Sie sie an, bevor Sie sie weitergeben.
@@ -79,11 +79,10 @@ Cloudflare speichert diese Website, liefert sie aus, zählt ihre Besuche und lei
 
 Google zählt die Besuche wie oben beschrieben. Es ist ein Unternehmen in den USA ([Datenschutzerklärung](https://policies.google.com/privacy?hl=de)).
 
-Für die Konten und die Programme im Browser arbeiten drei Unternehmen nach unseren Weisungen:
+Für die Konten und die Programme im Browser arbeiten zwei Unternehmen nach unseren Weisungen:
 
-- {server} vermietet uns den Server, auf dem die Konten und die Kopien liegen.
-- {post} stellt die E-Mails zu Ihrem Konto zu, an Sie und an uns.
-- {model} betreibt das Sprachmodell, das bei Gotha im Browser dabei ist. Es erhält, was Gotha es fragt, und die Texte, die Gotha ihm zu lesen gibt.
+- {server} vermietet uns den Server, auf dem die Konten und die Kopien liegen. Der Server steht in den Niederlanden.
+- {post} stellt unter dem Namen Resend die E-Mails zu Ihrem Konto zu, an Sie und an uns, und speichert sie in den USA. Nach eigener Angabe nimmt das Unternehmen am EU-US Data Privacy Framework teil und verwendet die Standardvertragsklauseln der Europäischen Kommission ([Vertrag](https://resend.com/legal/dpa)).
 
 An eine Behörde oder ein Gericht geben wir Daten nur weiter, wenn ein Gesetz uns dazu verpflichtet.
 

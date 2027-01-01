@@ -19,14 +19,13 @@ export const signIn = (lang: string, program: Program) => `${door(program)}/ente
 /** The form for access to a program. */
 export const signUp = (lang: string, program: Program) => `${door(program)}/sign-up?lang=${lang}`;
 /**
- * The companies that work for the accounts, by name and country (two letters): who rents out the server, who delivers the
- * letters, and whose language model reads for Gotha. The privacy statement names them (src/lib/legal.ts), and the site is not
- * built for its real address before all three are known.
+ * The companies that work for the accounts, by name and country (two letters): who rents out the server, and who delivers the
+ * letters. The privacy statement names them (src/lib/legal.ts), and the site is not built for its real address before they are
+ * known. Once a language model comes with Gotha in the browser, its company belongs here and into that statement.
  */
 export const PARTNERS = {
   server: { company: 'Servers Tech FZCO', country: 'AE' }, // VDSina
   post: { company: 'Plus Five Five, Inc.', country: 'US' }, // Resend
-  model: { company: '', country: '' },
 };
 
 /** The brand violet, and the ink that is read on it. The same pair is the main button in Gotha. */
