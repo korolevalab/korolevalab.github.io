@@ -1,11 +1,11 @@
 ---
 title: "Verantwortungsvoller Einsatz von Gotha"
 description: "Was Gotha nie sammelt, wofür niemand es einsetzen darf und welche Pflichten alle haben, die Daten über Menschen speichern."
-lead: "Ein Programm, das Menschen findet, kann auch gegen sie gewendet werden. Diese Regeln gelten für alle, die Gotha erhalten. Wer sie bricht, verliert den Zugang."
+lead: "Ein Programm, das Menschen findet, kann auch gegen sie gewendet werden. Diese Regeln gelten für alle, die Gotha nutzen. Wer sie bricht, verliert den Zugang."
 short: "Was Gotha nie sammelt und wofür niemand es einsetzen darf."
 group: "Trust"
 order: 1
-updated: "2026-12-26"
+updated: "2026-12-31"
 ---
 
 ## Wofür es gedacht ist
@@ -45,10 +45,10 @@ Wer Daten über Menschen speichert, ist dafür verantwortlich. Gilt für Sie die
 3. **Prüfen Sie, bevor Sie handeln.** Zwei Menschen können denselben Namen tragen, und eine Quelle kann sich irren. Öffnen Sie die Quelle und geben Sie der Person Gelegenheit zu antworten, bevor Sie gegen sie entscheiden.
 4. **Beantworten Sie Anfragen.** Menschen dürfen fragen, was Sie über sie gespeichert haben, und es berichtigen oder löschen lassen.
 5. **Löschen Sie.** Entfernen Sie Einträge, wenn ihr Zweck entfällt. Denken Sie an die Backups und an die Berichte, die Sie exportiert haben.
-6. **Schützen Sie die Daten.** Verschlüsseln Sie die Festplatte, sperren Sie den Computer und geben Sie keine Datei an Menschen weiter, die sie nicht brauchen.
+6. **Schützen Sie die Daten.** Richten Sie im Browser den Code von Ihrem Telefon ein und melden Sie sich ab, wenn auch andere den Computer benutzen. Verschlüsseln Sie auf dem Mac die Festplatte und sperren Sie den Computer. Geben Sie keine Datei an Menschen weiter, die sie nicht brauchen.
 
 ## Missbrauch melden
 
-Wenn Sie glauben, dass jemand Gotha gegen diese Regeln einsetzt, schreiben Sie an [launch@korolevalab.com](mailto:launch@korolevalab.com?subject=Missbrauch%20von%20Gotha). Wir können nicht in die Einträge auf den Computern anderer hineinsehen, aber wir können den Zugang zu neuen Versionen beenden und beantworten rechtmäßige Anfragen von Behörden.
+Wenn Sie glauben, dass jemand Gotha gegen diese Regeln einsetzt, schreiben Sie an [launch@korolevalab.com](mailto:launch@korolevalab.com?subject=Missbrauch%20von%20Gotha). Wir gehen dem nach und können den Zugang beenden. Rechtmäßige Anfragen von Behörden beantworten wir.
 
 Was Koroleva Lab selbst über Sie gespeichert hat, erfahren Sie unter [Datenschutz](/de/privacy/).

@@ -1,11 +1,11 @@
 ---
 title: "Terms of use"
-description: "The terms for korolevalab.com, its articles and its demonstrations of Gotha and Luft: what you may do with them and what we do not promise."
-lead: "These terms cover this site, its articles and its two demonstrations. The programs themselves come with a licence of their own."
-short: "What you may do with this site, and what we do not promise."
+description: "The terms for korolevalab.com and for your account: the site, its articles and demonstrations, and Gotha and Luft in the browser."
+lead: "These terms cover this site, its articles and its two demonstrations, and your account for Gotha and Luft in the browser. The Mac apps come with a licence of their own."
+short: "What you may do with this site and your account, and what we do not promise."
 group: "Legal"
 order: 2
-updated: "2026-12-26"
+updated: "2026-12-31"
 ---
 
 ## Using the site
@@ -40,18 +40,32 @@ The typefaces Manrope and JetBrains Mono are used under the SIL Open Font Licens
 
 We link to other sites because they are useful or are our sources. We have no influence on what they show and are not responsible for it.
 
-## The programs
+## Your account
 
-Gotha and Luft are in private development. Access is given on request, and we may decline it. Whoever receives a copy uses it under the licence that comes with it. Until then all rights are reserved.
+Gotha and Luft are in private development. Access is given on request, and we may decline it.
+
+An account is for one person who is at least 18 years old. Keep your password to yourself, and tell us if somebody else has come in.
+
+What you enter and what you make with the programs belongs to you. You allow us to store it and to work with it as far as the programs need that to run for you.
+
+You are responsible for what you do with the programs. For Gotha the [rules for its use](/responsible-use/) apply as well. Do not try to reach the copy of another person or to get around the limits for room, requests and the cost of the language model.
+
+The programs are being developed further, so parts of them change, and at times they are away for an update. Download a copy of your work now and then.
+
+You can delete your account at any time. If it is paused, write to us and we delete it. We may pause or end an account that breaks these terms or endangers the server or other people. If we end it for another reason, we write to you at least 30 days before, so that you can take your work with you.
+
+## The Mac apps
+
+Whoever receives a copy uses it under the licence that comes with it. Until then all rights are reserved.
 
 ## Liability
 
-The site is provided free of charge and as it is. As far as the law permits, we give no warranty for it, and we are not liable for losses that come from using it or from relying on it.
+The site and the programs in the browser are provided as they are. As far as the law permits, we give no warranty for them, and we are not liable for losses that come from using them or from relying on them.
 
 Nothing here limits a liability that the law does not allow us to limit, such as for intent or for harm to life and health, and nothing takes away the rights you have as a consumer where you live.
 
 ## Changes
 
-We may change these terms. The version on this page applies, from the date at the top. Earlier versions stay in the [public history of this site](https://github.com/korolevalab/korolevalab.github.io/commits/main).
+We may change these terms. The version on this page applies, from the date at the top. If you have an account, you are asked to accept a new version before a program opens. Earlier versions stay in the [public history of this site](https://github.com/korolevalab/korolevalab.github.io/commits/main).
 
 If a part of these terms turns out to be invalid, the rest stays in force.

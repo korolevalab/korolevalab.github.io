@@ -5,7 +5,7 @@ import { at, CODES, fill, LANGS, words } from '../../i18n';
 import Base from '../../layouts/Base.astro';
 import { slug } from '../../lib/blog';
 import { formats } from '../../lib/format';
-import { documents } from '../../lib/legal';
+import { documents, text } from '../../lib/legal';
 import { breadcrumbs, ORG } from '../../lib/schema';
 import { URL_ } from '../../lib/site';
 
@@ -15,7 +15,7 @@ export async function getStaticPaths() {
 }
 const { lang, doc, others } = Astro.props;
 const x = doc.data, { legal: t, blog } = words[lang];
-const { Content, headings } = await render(doc);
+const { headings } = await render(doc);
 const path = `/${slug(doc.id)}/`;
 const page = { '@context': 'https://schema.org', '@type': 'WebPage', name: x.title, description: x.description, url: URL_ + at(lang, path), dateModified: x.updated, publisher: ORG, inLanguage: CODES[lang] };
 const [before, after] = t.changed.split('{date}');
@@ -26,7 +26,7 @@ const [before, after] = t.changed.split('{date}');
     {lang !== 'en' && <p class="note" set:html={fill(t.translation, { original: `${path}" hreflang="en` })} />}
   </PageHead>
   <div class="wrap cols">
-    <article class="prose"><Content /></article>
+    <article class="prose" set:html={text(doc.rendered!.html, lang)} />
     <aside>
       <nav aria-label={blog.onPage}><b>{blog.onPage}</b>{headings.filter((h) => h.depth === 2).map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}</nav>
       <nav aria-label={t.others}><b>{t.others}</b>{others.map((o) => <a href={at(lang, `/${slug(o.id)}/`)}>{o.data.title}</a>)}</nav>

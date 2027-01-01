@@ -45,7 +45,22 @@ A push to `main` makes Cloudflare build the site and publish it (Worker `korolev
 
 ## Accounts
 
-People use Gotha and Luft in the browser through a server of its own, the project `korolevalab-server`. `ACCOUNTS` in `src/lib/site.ts` is its address. While it is empty, the header and the pages of the programs lead to the form for access. With an address the header gets **Sign in** and **Create account**, and the buttons under Gotha and Luft lead to a new account with that program chosen. To look at it before: `PUBLIC_ACCOUNTS=http://my.localhost:8300 npm run dev`.
+People use Gotha and Luft in the browser through a server of its own, the project `korolevalab-server`. **Sign in** and **Request access** lead there, with the language of the page and the program chosen. `ACCOUNTS` in `src/lib/site.ts` is its address.
+
+Before this goes to `main`:
+
+1. The server runs, and `https://my.korolevalab.com/gate/status` says `ok`.
+2. `PARTNERS` in `src/lib/site.ts` names the companies that the privacy statement speaks of: who rents out the server, who delivers the letters, whose language model reads for Gotha. Until then a build for the real address stops. To look at the site before: `PUBLIC_ACCOUNTS=http://my.localhost:8300 npm run dev`. A build with it has gaps where the names belong, so put it somewhere else than `dist/`, which is what gets published: `PUBLIC_ACCOUNTS=http://my.localhost:8300 npx astro build --outDir /tmp/korolevalab`.
+3. The server is set up as the texts say:
+   - Backups: `age` is there, `BACKUP_FOLDER` and `BACKUP_KEY` are set, `BACKUP_KEEP` is 7 and `./lab-server timetable` has an hour. After `./lab-server nightly` the files in the folder end in `.age`.
+   - `SIGN_UP=ask`, `SLEEP_AFTER_DAYS=14`, `LUFT_YAHOO=off`, and a model for Gotha in `gotha.env` with its prices and `GOTHA_BUDGET`. `PARTNERS.model` is the company behind that key, `PARTNERS.post` the one in `post.env`.
+   - The secret `INBOX` is set at Cloudflare, or the letters of the watch below go nowhere.
+   - If the backups also go to another company (`after-backup`), the statement has to name it in all five languages.
+4. The day in `updated` of the documents in `src/content/legal/` is the day of the opening, and `TERMS_DATE` on the server is the same.
+
+When the terms, the privacy statement or the rules for Gotha change later, change `TERMS_DATE` as well: whoever has an account is then asked once more.
+
+Every five minutes the Worker looks whether the server is there (`worker/watch.js`) and writes to `INBOX` when it does not answer, when it says that something is wrong, and when it was well for an hour. `WATCH` in `wrangler.jsonc` is the address. To try it: a file `.dev.vars` with `INBOX=you@example.com`, `npx wrangler dev --test-scheduled --var WATCH:http://my.localhost:8300`, then `curl http://localhost:8787/__scheduled`.
 
 ## Languages
 
@@ -82,7 +97,6 @@ A person who opens an English address from outside is led to the language of the
 | Name and address | `src/lib/site.ts` |
 | Data for search engines | `src/lib/schema.ts` |
 | Privacy, terms and the other documents | `src/content/legal/`, in five languages; change `updated` with every change in what they say |
-| The form on `/contact/` | `src/components/Request.astro`; `worker/index.js` takes it and sends it as a letter. The mailbox is the secret `INBOX` of the Worker. To try it: `npm run build`, a file `.dev.vars` with `INBOX=you@example.com`, `npx wrangler dev` |
 | Google Analytics | `src/lib/count.ts`: not loaded where cookies need consent first (European Economic Area, United Kingdom, Switzerland). `/privacy/` describes it in five languages: change them together |
 | Versions of the programs | `src/data/releases.json`, from the changelogs of Gotha and Luft |
 | Address for security reports | `public/.well-known/security.txt` and its copy `public/security.txt`; renew `Expires` before December 2027 |

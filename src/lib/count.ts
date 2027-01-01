@@ -24,7 +24,5 @@ export async function count() {
   document.head.append(Object.assign(document.createElement('script'), { async: true, src: `https://www.googletagmanager.com/gtag/js?id=${ID}` }));
 }
 
-/** A letter from the form has gone. Google learns that it was sent, not what it says. */
-export const lead = () => window.gtag?.('event', 'generate_lead');
-/** The same for an application from the page of a job. */
+/** An application from the page of a job has gone. Google learns that it was sent, not what it says. */
 export const applied = () => window.gtag?.('event', 'job_application');

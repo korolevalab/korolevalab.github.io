@@ -1,11 +1,11 @@
 ---
 title: "Uso responsável do Gotha"
 description: "O que o Gotha nunca coleta, quais usos são proibidos e quais são os deveres de quem mantém fichas sobre pessoas."
-lead: "Um programa que encontra pessoas também pode ser voltado contra elas. Estas regras valem para todos que recebem o Gotha. Quem as descumpre perde o acesso."
+lead: "Um programa que encontra pessoas também pode ser voltado contra elas. Estas regras valem para todos que usam o Gotha. Quem as descumpre perde o acesso."
 short: "O que o Gotha nunca coleta e quais usos são proibidos."
 group: "Trust"
 order: 1
-updated: "2026-12-26"
+updated: "2026-12-31"
 ---
 
 ## Para que ele serve
@@ -45,10 +45,10 @@ Quem mantém fichas sobre pessoas responde por essas fichas. Se o GDPR ou uma le
 3. **Verifique antes de agir.** Duas pessoas podem ter o mesmo nome, e uma fonte pode estar errada. Abra a fonte e dê à pessoa a chance de responder antes de decidir contra ela.
 4. **Responda às solicitações.** As pessoas podem perguntar o que você guarda sobre elas e pedir a correção ou a exclusão desses dados.
 5. **Apague.** Remova as fichas quando a finalidade delas terminar. Lembre-se dos backups e dos relatórios que você exportou.
-6. **Proteja.** Criptografe o disco, bloqueie o computador e não repasse um dossiê a quem não precisa dele.
+6. **Proteja.** No navegador, ative o código gerado pelo seu telefone e saia da conta em computadores que outras pessoas usam. No Mac, criptografe o disco e bloqueie o computador. Não repasse um dossiê a quem não precisa dele.
 
 ## Como denunciar um uso indevido
 
-Se você acredita que alguém usa o Gotha contra estas regras, escreva para [launch@korolevalab.com](mailto:launch@korolevalab.com?subject=Uso%20indevido%20do%20Gotha). Não podemos examinar as fichas no computador de outras pessoas, mas podemos encerrar o acesso a novas versões e atenderemos às solicitações legais das autoridades.
+Se você acredita que alguém usa o Gotha contra estas regras, escreva para [launch@korolevalab.com](mailto:launch@korolevalab.com?subject=Uso%20indevido%20do%20Gotha). Apuramos o caso e podemos encerrar o acesso. Atendemos às solicitações legais das autoridades.
 
 Se você quer saber o que o próprio Koroleva Lab guarda sobre você, consulte a página [Privacidade](/pt-br/privacy/).

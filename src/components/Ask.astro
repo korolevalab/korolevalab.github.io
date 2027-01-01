@@ -1,9 +1,8 @@
 ---
-/** The closing band of a page: a line, the button and, with `demo`, a second button. The text is optional. The button opens the form for access, for a `program` if one is named, or a letter with a `subject`. Once there are accounts, it leads to a new one instead of the form. */
-import { langOf, to, words } from '../i18n';
-import { ACCOUNTS, mail, signUp } from '../lib/site';
+/** The closing band of a page: a line, the button and, with `demo`, a second button. The text is optional. The button opens the form for access, for a `program` if one is named, or a letter with a `subject`. */
+import { langOf, to } from '../i18n';
+import { mail, signUp } from '../lib/site';
 interface Props { title: string; subject?: string; program?: 'gotha' | 'luft'; label: string; demo?: [href: string, label: string] }
 const { title, subject, program, label, demo } = Astro.props, lang = langOf(Astro.url.pathname);
-const go = subject ? { href: mail(subject) } : ACCOUNTS ? { href: signUp(program) } : to(lang, `/contact/${program ? `#${program}` : ''}`);
 ---
-<section class="ask"><div class="wrap"><div><h2>{title}</h2>{Astro.slots.has('default') && <p><slot /></p>}</div><div class="row"><a class="btn" {...go}>{!subject && ACCOUNTS ? words[lang].ui.join : label}</a>{demo && <a class="btn line" {...to(lang, demo[0])}>{demo[1]}</a>}</div></div></section>
+<section class="ask"><div class="wrap"><div><h2>{title}</h2>{Astro.slots.has('default') && <p><slot /></p>}</div><div class="row"><a class="btn" href={subject ? mail(subject) : signUp(lang, program)}>{label}</a>{demo && <a class="btn line" {...to(lang, demo[0])}>{demo[1]}</a>}</div></div></section>

@@ -56,7 +56,7 @@ header.top .wrap > .langs { margin: 0 -5px 0 22px; }
 nav.main a { white-space: nowrap; }
 @media (max-width: 880px) { nav.main { gap: 18px; } header.top .wrap > .langs { margin-left: 12px; } }
 /* with sign-in the row is longer, so the menu takes over earlier */
-@media (max-width: 960px) { .doors nav.main, .doors .wrap > .langs { display: none; } .doors details.menu { display: block; } }
+@media (max-width: 1020px) { .doors nav.main, .doors .wrap > .langs { display: none; } .doors details.menu { display: block; } }
 
 /* the head of a page */
 .head { background: var(--tint); border-bottom: 1px solid var(--line); }
@@ -175,24 +175,13 @@ table.tbl .down { color: var(--muted); }
 .request { max-width: 640px; padding-top: 56px; }
 .request form { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 20px; }
 .request form[hidden], .request:has(#sent:target) form, .request .note { display: none; }
-.request fieldset, .request .full { grid-column: 1 / -1; }
-.request fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
-.request legend { padding: 0; }
-.request label, .request legend { color: var(--ink); font-weight: 600; font-size: 16px; }
+.request .full { grid-column: 1 / -1; }
+.request label { color: var(--ink); font-weight: 600; font-size: 16px; }
 .request small { margin-left: 4px; color: var(--muted); font-weight: 500; font-size: 15px; }
-.request input:not([type=radio], [type=checkbox]), .request textarea { display: block; width: 100%; margin-top: 8px; padding: 12px 14px; border: 1px solid #8f889b; border-radius: 6px; background: #fff; color: var(--ink); font: 500 17px/1.45 Manrope, sans-serif; }
+.request input, .request textarea { display: block; width: 100%; margin-top: 8px; padding: 12px 14px; border: 1px solid #8f889b; border-radius: 6px; background: #fff; color: var(--ink); font: 500 17px/1.45 Manrope, sans-serif; }
 .request textarea { min-height: 132px; resize: vertical; }
 .request input:hover, .request textarea:hover { border-color: var(--ink); }
 .request :is(input, textarea):focus-visible { outline: 2px solid var(--violet); outline-offset: 0; border-color: var(--violet); }
-.request .pick { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 8px; }
-.request .pick label { display: flex; align-items: center; gap: 12px; padding: 13px 16px; border: 1px solid #8f889b; border-radius: 6px; font-size: 17px; cursor: pointer; scroll-margin-top: 160px; }
-.request .pick label:hover { border-color: var(--ink); }
-.request .pick label:has(:checked) { border-color: var(--violet); box-shadow: inset 0 0 0 1px var(--violet); background: var(--pale); }
-.request .pick label:has(:focus-visible) { outline: 3px solid var(--violet); outline-offset: 3px; }
-.request .pick input { position: absolute; opacity: 0; }
-.request .rules { display: flex; gap: 12px; align-items: baseline; font-weight: 500; color: var(--text); }
-.request form:has([value=luft]:checked) .rules { display: none; }
-.request .rules input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--violet); transform: translateY(3px); }
 .request .trap { position: absolute; left: -9999px; }
 .request .send { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
 .request .send p { flex: 1 1 260px; color: var(--muted); font-size: 15px; line-height: 1.5; }
@@ -275,6 +264,7 @@ table.tbl .down { color: var(--muted); }
 @media (max-width: 1000px) {
   .pair, .pair.flip, .pair.even { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .pair.flip > :first-child { order: 0; }
+  .pair.even + .pair.even.after { margin-top: 40px; }
   .cols { grid-template-columns: minmax(0, 1fr); gap: 0; padding-bottom: 72px; }
   .cols aside { position: static; padding-top: 48px; }
   .foot .wrap { grid-template-columns: repeat(4, 1fr); }
@@ -323,7 +313,6 @@ table.tbl .down { color: var(--muted); }
   .foot .wrap { grid-template-columns: 1fr 1fr; gap: 36px 24px; padding-top: 56px; }
   .foot nav a { margin-bottom: 0; padding: 6px 0; }
   .request form { grid-template-columns: minmax(0, 1fr); }
-  .request .pick { gap: 12px; }
   .papers { padding-top: 48px; padding-bottom: 72px; }
   .papers > section + section { margin-top: 60px; }
   .tiles.wide { grid-template-columns: 1fr; }

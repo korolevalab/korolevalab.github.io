@@ -1,11 +1,11 @@
 ---
 title: "Responsible use of Gotha"
 description: "What Gotha never collects, what nobody may use it for, and the duties of everyone who keeps records about people."
-lead: "A program that finds people can also be turned against them. These rules hold for everyone who receives Gotha. Whoever breaks them loses access."
+lead: "A program that finds people can also be turned against them. These rules hold for everyone who uses Gotha. Whoever breaks them loses access."
 short: "What Gotha never collects, and what nobody may use it for."
 group: "Trust"
 order: 1
-updated: "2026-12-26"
+updated: "2026-12-31"
 ---
 
 ## What it is for
@@ -45,10 +45,10 @@ Whoever keeps records about people is responsible for them. If the GDPR or a sim
 3. **Check before you act.** Two people can share a name, and a source can be wrong. Open the source and give the person a chance to answer before you decide against them.
 4. **Answer requests.** People may ask what you hold about them and have it corrected or deleted.
 5. **Delete.** Remove records when their purpose ends. Remember the backups and the reports you exported.
-6. **Protect it.** Encrypt the disk, lock the computer and do not pass a file to people who do not need it.
+6. **Protect it.** In the browser set up the code from your phone and sign out on computers that others use. On a Mac encrypt the disk and lock the computer. Do not pass a file to people who do not need it.
 
 ## Reporting misuse
 
-If you believe that somebody uses Gotha against these rules, write to [launch@korolevalab.com](mailto:launch@korolevalab.com?subject=Misuse%20of%20Gotha). We cannot look into the records on other people's computers, but we can end access to new versions and will answer lawful requests from authorities.
+If you believe that somebody uses Gotha against these rules, write to [launch@korolevalab.com](mailto:launch@korolevalab.com?subject=Misuse%20of%20Gotha). We follow it up, and we can end the access. We answer lawful requests from authorities.
 
 If you want to know what Koroleva Lab itself holds about you, see [Privacy](/privacy/).

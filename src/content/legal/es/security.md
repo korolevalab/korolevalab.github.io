@@ -1,26 +1,46 @@
 ---
 title: "Seguridad"
-description: "Cómo protegen sus datos Gotha y Luft, qué dejan en sus manos y cómo avisar a Koroleva Lab de un problema de seguridad."
-lead: "El servidor más seguro para su investigación es el que no existe. Gotha y Luft funcionan en su propia computadora, y sus datos se quedan ahí."
+description: "Cómo protegen sus datos Gotha y Luft en el navegador y en un Mac, qué depende de usted y cómo avisar a Koroleva Lab de un problema de seguridad."
+lead: "Cada persona tiene su propia copia de Gotha y de Luft. En el navegador está en nuestro servidor, detrás de su inicio de sesión; en un Mac, en su propia computadora."
 short: "Cómo están protegidos sus datos y cómo avisar de una vulnerabilidad."
 group: "Trust"
 order: 2
-updated: "2026-12-28"
+updated: "2026-12-31"
 ---
 
-## Cómo están hechos los programas
+## En el navegador
+
+- **Una copia para cada persona.** La suya tiene contenedor, base de datos, archivos y claves propios. Ninguna copia recibe respuesta de otra.
+- **Una puerta vigilada.** Toda petición pasa primero por el inicio de sesión. Una contraseña tiene al menos 15 caracteres, y guardamos solo su huella. Detrás de ella puede haber además un código que genera su teléfono.
+- **Usted se entera.** Le escribimos cuando alguien inicia sesión desde un navegador nuevo, cuando cambia su contraseña y cuando a la contraseña correcta le siguen varios códigos equivocados.
+- **Cifrado.** Su navegador y el servidor se comunican por https. La copia de seguridad diaria del servidor está cifrada, y su clave se guarda en otro lugar.
+- **Cuándo la abrimos.** Solo si usted nos pide ayuda con algo que hay en ella o si una ley nos obliga. Lo que vemos de ella sin abrirla se explica en la página de [privacidad](/es/privacy/).
+
+## En un Mac
 
 - **Locales.** Ambos programas responden solo en la dirección de su propia computadora. Rechazan las peticiones que vienen de otros sitios web.
-- **Discretos.** Ninguno de los dos nos comunica nada. No tenemos ninguna copia de sus datos que alguien pudiera robarnos.
-- **Prudentes con la web.** Gotha abre solo direcciones públicas, nunca una de su propia red, y vuelve a comprobar cada redirección.
+- **Discretos.** Ninguno de los dos nos comunica nada.
+
+## En ambos casos
+
+- **Prudentes con la web.** Gotha abre solo direcciones públicas, nunca una de la red en la que funciona, y vuelve a comprobar cada redirección.
 - **De solo lectura.** Luft puede mostrar la cuenta de su plataforma de trading y no puede enviar ninguna orden en ella. Una clave de Binance que permita operar o retirar fondos se rechaza.
 - **Probados.** Con cada cambio se ejecutan pruebas automáticas antes de publicar una versión.
 
 ## Lo que depende de usted
 
-- Los datos están en archivos corrientes, y los programas, hasta las versiones actuales, no los cifran. La contraseña de un perfil bloquea la ventana, y tampoco cifra los archivos. Active el cifrado de su disco, por ejemplo FileVault en un Mac.
-- Las claves de los servicios que conecte a Gotha están en un archivo de configuración. Gotha no vuelve a mostrar una clave guardada. Ponga a cada clave un límite de gasto y no comparta la carpeta.
-- Haga copias de seguridad y guárdelas con el mismo cuidado que el original. Desde la versión 0.2.0, ambos programas hacen una al día por sí solos, pero en el mismo disco. Tenga otra en un lugar distinto.
+En el navegador:
+
+- Elija una contraseña que no use en ningún otro sitio y active en **Cuenta** el código que genera su teléfono. Guarde los códigos de reserva en papel.
+- Cierre la sesión en las computadoras que usen otras personas. **Cuenta** muestra todos los navegadores en los que tiene la sesión abierta.
+- Ponga un límite de gasto a cada clave que conecte. Los programas no vuelven a mostrar una clave guardada.
+- Ambos programas hacen cada día una copia de seguridad junto a los datos. Descargue de vez en cuando una copia de su trabajo y guárdela con el mismo cuidado que el original.
+
+En un Mac:
+
+- Los datos están en archivos corrientes, y los programas, hasta las versiones actuales, no los cifran. La contraseña de un perfil bloquea la ventana, y tampoco cifra los archivos. Active el cifrado de su disco, FileVault.
+- Las claves de los servicios que conecte están en un archivo junto a los datos. Ponga a cada una un límite de gasto y no comparta la carpeta.
+- La copia de seguridad diaria está en el mismo disco. Tenga otra en un lugar distinto.
 - Las aplicaciones para Mac, hasta las versiones actuales, no están firmadas con un certificado de Apple. Acepte solo una copia que venga de nosotros.
 
 ## Avisar de un problema
@@ -37,8 +57,8 @@ Nuestros datos para investigadores de seguridad están también en [security.txt
 
 ## Reglas para investigar
 
-Estas reglas abarcan korolevalab.com y las versiones publicadas de Gotha y Luft. GitHub, Cloudflare y otros servicios que usamos tienen sus propias reglas.
+Estas reglas abarcan korolevalab.com, las cuentas y los programas en el navegador que están en sus direcciones, y las versiones publicadas de las aplicaciones para Mac. GitHub, Cloudflare y otros servicios que usamos tienen sus propias reglas.
 
-Le pedimos que haga pruebas solo con datos y cuentas que sean suyos. No lea, modifique ni borre lo que pertenece a otros, no ralentice el sitio y no intente engañar a nadie. Denos tiempo para resolver el problema antes de publicarlo.
+Le pedimos que haga pruebas solo con datos y cuentas que sean suyos. No lea, modifique ni borre lo que pertenece a otros, no ralentice el sitio ni el servidor y no intente engañar a nadie. Denos tiempo para resolver el problema antes de publicarlo.
 
 Si actúa de buena fe y respeta estas reglas, no emprenderemos acciones legales contra usted por su investigación.

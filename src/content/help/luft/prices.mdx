@@ -4,17 +4,18 @@ search: "Where the prices come from"
 description: "Which source every market has, how late it is, how far back it goes, and how to get live futures prices."
 group: "Set it up"
 order: 7
-updated: "2026-12-28"
+updated: "2026-12-31"
 words: "data source binance yahoo delay live history settlement"
 related: [connect-ninjatrader, markets]
 ---
 | Market | Source | Delay | How far back |
 |---|---|---|---|
 | Bitcoin, Ether, Solana and other perpetuals | Binance, public streams | Live | As far as the exchange has them |
+| Coins, shares, indices, metals, energy and currencies at Hyperliquid | Hyperliquid, public stream | Live | 5,000 candles of each length: 5 minutes 17 days, 1 hour seven months, days from the start |
 | Index, energy, metal and Treasury futures | Yahoo, or your NinjaTrader 8 | About ten minutes; live with NinjaTrader | 1 minute: about a month. 5 to 30 minutes: 60 days. 1 and 4 hours: two years. Days and weeks: from the start |
 | Shares, currencies and other futures | Yahoo | Depends on the exchange | The same |
 
-What the sources give is kept on your computer, so your history grows past what they hand out.
+In the browser the prices are those of Binance and Hyperliquid. Yahoo and NinjaTrader 8 belong to the Luft on your own computer. There, what the sources give is kept, so your history grows past what they hand out.
 
 ## Good to know
 

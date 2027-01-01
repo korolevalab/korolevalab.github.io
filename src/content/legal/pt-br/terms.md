@@ -1,11 +1,11 @@
 ---
 title: "Termos de uso"
-description: "Os termos do korolevalab.com, dos seus artigos e das demonstrações do Gotha e do Luft: o que você pode fazer com eles e o que não prometemos."
-lead: "Estes termos valem para este site, os seus artigos e as suas duas demonstrações. Os programas em si têm uma licença própria."
-short: "O que você pode fazer com este site e o que não prometemos."
+description: "Os termos do korolevalab.com e da sua conta: o site, os seus artigos e demonstrações, e o Gotha e o Luft no navegador."
+lead: "Estes termos valem para este site, os seus artigos e as suas duas demonstrações, e para a sua conta do Gotha e do Luft no navegador. Os aplicativos para Mac têm uma licença própria."
+short: "O que você pode fazer com este site e com a sua conta, e o que não prometemos."
 group: "Legal"
 order: 2
-updated: "2026-12-26"
+updated: "2026-12-31"
 ---
 
 ## Uso do site
@@ -40,18 +40,32 @@ As fontes tipográficas Manrope e JetBrains Mono são usadas sob a SIL Open Font
 
 Colocamos links para outros sites porque eles são úteis ou são nossas fontes. Não temos influência sobre o que eles mostram e não respondemos por isso.
 
-## Os programas
+## Sua conta
 
-O Gotha e o Luft estão em desenvolvimento privado. O acesso é concedido mediante solicitação, e podemos recusá-lo. Quem recebe uma cópia a utiliza nos termos da licença que a acompanha. Até lá, todos os direitos são reservados.
+O Gotha e o Luft estão em desenvolvimento privado. O acesso é concedido mediante solicitação, e podemos recusá-lo.
+
+Uma conta é para uma única pessoa, que tenha pelo menos 18 anos. Guarde a sua senha só para você e avise-nos se outra pessoa tiver entrado.
+
+O que você insere e o que você cria com os programas pertence a você. Você nos permite armazenar esse conteúdo e trabalhar com ele na medida em que os programas precisem disso para funcionar para você.
+
+Você responde pelo que faz com os programas. Para o Gotha valem também as [regras de uso](/pt-br/responsible-use/). Não tente acessar a cópia de outra pessoa nem contornar os limites de espaço, de solicitações e de custo do modelo de linguagem.
+
+Os programas continuam em desenvolvimento, por isso partes deles mudam e, às vezes, eles ficam fora do ar para uma atualização. De vez em quando, baixe uma cópia do seu trabalho.
+
+Você pode apagar a sua conta a qualquer momento. Se ela estiver pausada, escreva para nós, e nós a apagamos. Podemos pausar ou encerrar uma conta que viole estes termos ou ponha em risco o servidor ou outras pessoas. Se a encerrarmos por outro motivo, escreveremos a você com pelo menos 30 dias de antecedência, para que você possa levar o seu trabalho.
+
+## Os aplicativos para Mac
+
+Quem recebe uma cópia a utiliza nos termos da licença que a acompanha. Até lá, todos os direitos são reservados.
 
 ## Responsabilidade
 
-O site é oferecido gratuitamente e no estado em que se encontra. Na medida permitida por lei, não damos nenhuma garantia sobre ele e não respondemos por perdas decorrentes do seu uso ou da confiança depositada nele.
+O site e os programas no navegador são oferecidos no estado em que se encontram. Na medida permitida por lei, não damos nenhuma garantia sobre eles e não respondemos por perdas decorrentes do seu uso ou da confiança depositada neles.
 
 Nada aqui limita uma responsabilidade que a lei não nos permita limitar, como a que decorre de dolo ou de danos à vida e à saúde, e nada retira os direitos que você tem como consumidor no lugar onde vive.
 
 ## Alterações
 
-Podemos alterar estes termos. Vale a versão desta página, a partir da data indicada no alto. As versões anteriores permanecem no [histórico público deste site](https://github.com/korolevalab/korolevalab.github.io/commits/main).
+Podemos alterar estes termos. Vale a versão desta página, a partir da data indicada no alto. Se você tem uma conta, pediremos que aceite a nova versão antes de abrir um programa. As versões anteriores permanecem no [histórico público deste site](https://github.com/korolevalab/korolevalab.github.io/commits/main).
 
 Se alguma parte destes termos for inválida, o restante continuará em vigor.

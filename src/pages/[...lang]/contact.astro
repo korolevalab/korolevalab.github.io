@@ -1,11 +1,10 @@
 ---
 import Facts from '../../components/Facts.astro';
 import PageHead from '../../components/PageHead.astro';
-import Request from '../../components/Request.astro';
 import Base from '../../layouts/Base.astro';
-import { langPaths, rich, words, type Lang } from '../../i18n';
+import { fill, langPaths, rich, words, type Lang } from '../../i18n';
 import { breadcrumbs } from '../../lib/schema';
-import { EMAIL, mail } from '../../lib/site';
+import { EMAIL, mail, signUp } from '../../lib/site';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
@@ -14,11 +13,10 @@ const { contact: t } = words[lang];
 <Base title={t.title} description={t.description}
   card="home" ld={[breadcrumbs([[t.crumb, '/contact/']], lang)]}>
   <PageHead title={t.h1} lead={t.lead} />
-  <div class="wrap"><Request lang={lang} /><div class="plain">
-    <h2>{t.other}</h2>
+  <div class="wrap"><div class="plain">
     <Facts items={[
       [t.email, `<a href="${mail('Koroleva Lab')}">${EMAIL}</a>`],
-      ...t.facts.map(([k, x]): [string, string] => [k, rich(lang, x)]),
+      ...t.facts.map(([k, x]): [string, string] => [k, rich(lang, fill(x, { access: signUp(lang) }))]),
     ]} />
   </div></div>
 </Base>

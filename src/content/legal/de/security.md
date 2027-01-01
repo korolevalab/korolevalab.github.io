@@ -1,26 +1,46 @@
 ---
 title: "Sicherheit"
-description: "Wie Gotha und Luft Ihre Daten schützen, was sie Ihnen überlassen und wie Sie Koroleva Lab eine Sicherheitslücke melden."
-lead: "Der sicherste Server für Ihre Recherchen ist der, den es nicht gibt. Gotha und Luft laufen auf Ihrem eigenen Computer, und ihre Daten bleiben dort."
+description: "Wie Gotha und Luft Ihre Daten im Browser und auf dem Mac schützen, worum Sie sich selbst kümmern und wie Sie Koroleva Lab eine Sicherheitslücke melden."
+lead: "Jeder hat seine eigene Kopie von Gotha und Luft. Im Browser liegt sie hinter Ihrer Anmeldung auf unserem Server, auf dem Mac auf Ihrem eigenen Computer."
 short: "Wie Ihre Daten geschützt sind und wie Sie eine Schwachstelle melden."
 group: "Trust"
 order: 2
-updated: "2026-12-28"
+updated: "2026-12-31"
 ---
 
-## Wie die Programme gebaut sind
+## Im Browser
+
+- **Eine Kopie für jeden.** Ihre hat einen eigenen Container, eine eigene Datenbank, eigene Dateien und eigene Schlüssel. Keine Kopie bekommt von einer anderen eine Antwort.
+- **Eine bewachte Tür.** Jede Anfrage muss zuerst durch die Anmeldung. Ein Passwort hat mindestens 15 Zeichen, und wir speichern nur seinen Hashwert. Hinter dem Passwort kann noch ein Code von Ihrem Telefon stehen.
+- **Sie erfahren davon.** Wir schreiben Ihnen, wenn sich jemand in einem neuen Browser anmeldet, wenn Ihr Passwort geändert wird und wenn auf das richtige Passwort mehrere falsche Codes folgen.
+- **Verschlüsselt.** Ihr Browser und der Server sprechen https miteinander. Das tägliche Backup des Servers ist verschlüsselt, und der Schlüssel dazu liegt an einem anderen Ort.
+- **Wann wir sie öffnen.** Nur wenn Sie uns bitten, Ihnen bei etwas darin zu helfen, oder wenn ein Gesetz uns dazu verpflichtet. Was wir sonst von ihr sehen, steht auf der Seite [Datenschutz](/de/privacy/).
+
+## Auf dem Mac
 
 - **Lokal.** Beide Programme antworten nur auf der Adresse Ihres eigenen Computers. Anfragen, die von anderen Websites kommen, lehnen sie ab.
-- **Still.** Keines der beiden Programme meldet uns etwas. Wir haben keine Kopie Ihrer Daten, die man uns stehlen könnte.
-- **Vorsichtig im Netz.** Gotha öffnet nur öffentliche Adressen, nie eine in Ihrem eigenen Netzwerk, und prüft jede Weiterleitung erneut.
+- **Still.** Keines der beiden Programme meldet uns etwas.
+
+## In beiden Fällen
+
+- **Vorsichtig im Netz.** Gotha öffnet nur öffentliche Adressen, nie eine in dem Netzwerk, in dem es läuft, und prüft jede Weiterleitung erneut.
 - **Nur lesend.** Luft kann das Konto auf Ihrer Handelsplattform anzeigen und dort keine Order aufgeben. Ein Schlüssel für Binance, mit dem man handeln oder abheben könnte, wird abgelehnt.
 - **Getestet.** Bei jeder Änderung laufen automatische Tests, bevor eine Version erscheint.
 
 ## Worum Sie sich selbst kümmern
 
-- Die Daten liegen in gewöhnlichen Dateien, und die Programme verschlüsseln sie bis einschließlich der aktuellen Versionen nicht. Das Passwort eines Profils sperrt das Fenster und verschlüsselt die Dateien ebenfalls nicht. Schalten Sie die Verschlüsselung Ihrer Festplatte ein, etwa FileVault auf dem Mac.
-- Die Schlüssel für Dienste, die Sie mit Gotha verbinden, liegen in einer Einstellungsdatei. Einen gespeicherten Schlüssel zeigt Gotha nicht wieder an. Geben Sie jedem Schlüssel ein Ausgabenlimit und geben Sie den Ordner nicht weiter.
-- Machen Sie Backups und bewahren Sie sie so sicher auf wie das Original. Seit Version 0.2.0 legen beide Programme täglich selbst eines an, aber auf derselben Festplatte. Bewahren Sie ein weiteres an einem anderen Ort auf.
+Im Browser:
+
+- Wählen Sie ein Passwort, das Sie nirgendwo sonst verwenden, und richten Sie unter **Konto** den Code von Ihrem Telefon ein. Bewahren Sie die Ersatzcodes auf Papier auf.
+- Melden Sie sich ab, wenn auch andere den Computer benutzen. **Konto** zeigt jeden Browser, in dem Sie angemeldet sind.
+- Geben Sie jedem Schlüssel, den Sie hinterlegen, ein Ausgabenlimit. Einen gespeicherten Schlüssel zeigen die Programme nicht wieder an.
+- Beide Programme legen täglich ein Backup neben den Daten an. Laden Sie ab und zu eine Kopie herunter und bewahren Sie sie so sicher auf wie das Original.
+
+Auf dem Mac:
+
+- Die Daten liegen in gewöhnlichen Dateien, und die Programme verschlüsseln sie bis einschließlich der aktuellen Versionen nicht. Das Passwort eines Profils sperrt das Fenster und verschlüsselt die Dateien ebenfalls nicht. Schalten Sie FileVault ein, die Verschlüsselung Ihrer Festplatte.
+- Die Schlüssel für Dienste, die Sie verbinden, liegen in einer Datei neben den Daten. Setzen Sie jedem ein Ausgabenlimit, und geben Sie den Ordner nicht weiter.
+- Das tägliche Backup liegt auf derselben Festplatte. Bewahren Sie ein weiteres an einem anderen Ort auf.
 - Die Mac-Apps sind bis einschließlich der aktuellen Versionen nicht mit einem Zertifikat von Apple signiert. Nehmen Sie eine Kopie nur von uns an.
 
 ## Ein Problem melden
@@ -37,8 +57,8 @@ Unsere Angaben für Sicherheitsforscher stehen auch in der [security.txt](/.well
 
 ## Regeln für die Sicherheitsforschung
 
-Das gilt für korolevalab.com und die veröffentlichten Versionen von Gotha und Luft. GitHub, Cloudflare und andere Dienste, die wir nutzen, haben ihre eigenen Regeln.
+Das gilt für korolevalab.com, für die Konten und die Programme im Browser unter seinen Adressen und für die veröffentlichten Versionen der Mac-Apps. GitHub, Cloudflare und andere Dienste, die wir nutzen, haben ihre eigenen Regeln.
 
-Bitte testen Sie nur mit Daten und Konten, die Ihnen gehören. Lesen, ändern oder löschen Sie nichts, was anderen gehört, bremsen Sie die Website nicht aus und versuchen Sie nicht, Menschen zu täuschen. Geben Sie uns Zeit, das Problem zu beheben, bevor Sie es veröffentlichen.
+Bitte testen Sie nur mit Daten und Konten, die Ihnen gehören. Lesen, ändern oder löschen Sie nichts, was anderen gehört, bremsen Sie weder die Website noch den Server aus und versuchen Sie nicht, Menschen zu täuschen. Geben Sie uns Zeit, das Problem zu beheben, bevor Sie es veröffentlichen.
 
 Wenn Sie in gutem Glauben handeln und sich an diese Regeln halten, gehen wir wegen Ihrer Forschung nicht rechtlich gegen Sie vor.

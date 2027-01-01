@@ -1,11 +1,11 @@
 ---
 title: "Uso responsable de Gotha"
 description: "Lo que Gotha nunca recopila, para qué no puede usarlo nadie y las obligaciones de quien guarda fichas sobre personas."
-lead: "Un programa que encuentra personas también se puede volver contra ellas. Estas reglas valen para todos los que reciben Gotha. Quien las incumple pierde el acceso."
+lead: "Un programa que encuentra personas también se puede volver contra ellas. Estas reglas valen para todos los que usan Gotha. Quien las incumple pierde el acceso."
 short: "Lo que Gotha nunca recopila y para qué no puede usarlo nadie."
 group: "Trust"
 order: 1
-updated: "2026-12-26"
+updated: "2026-12-31"
 ---
 
 ## Para qué sirve
@@ -45,10 +45,10 @@ Quien guarda fichas sobre personas responde de ellas. Si a usted se le aplica el
 3. **Compruebe antes de actuar.** Dos personas pueden compartir un nombre, y una fuente puede equivocarse. Abra la fuente y dé a la persona la oportunidad de responder antes de tomar una decisión en su contra.
 4. **Atienda las solicitudes.** Las personas pueden preguntar qué guarda usted sobre ellas y pedir que se rectifique o se suprima.
 5. **Borre.** Elimine las fichas cuando termine su finalidad. Acuérdese de las copias de seguridad y de los informes que haya exportado.
-6. **Protéjalas.** Cifre el disco, bloquee la computadora y no pase un archivo a quien no lo necesita.
+6. **Protéjalas.** En el navegador, active el código que genera su teléfono y cierre la sesión en las computadoras que usen otras personas. En un Mac, cifre el disco y bloquee la computadora. No pase un archivo a quien no lo necesita.
 
 ## Avisar de un uso indebido
 
-Si cree que alguien usa Gotha en contra de estas reglas, escriba a [launch@korolevalab.com](mailto:launch@korolevalab.com?subject=Uso%20indebido%20de%20Gotha). No podemos mirar las fichas que hay en computadoras ajenas, pero sí cerrar el acceso a las versiones nuevas, y atenderemos los requerimientos lícitos de las autoridades.
+Si cree que alguien usa Gotha en contra de estas reglas, escriba a [launch@korolevalab.com](mailto:launch@korolevalab.com?subject=Uso%20indebido%20de%20Gotha). Investigamos cada aviso y podemos retirar el acceso. Atendemos los requerimientos lícitos de las autoridades.
 
 Si quiere saber qué guarda sobre usted el propio Koroleva Lab, vea [Privacidad](/es/privacy/).
