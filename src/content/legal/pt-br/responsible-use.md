@@ -5,7 +5,7 @@ lead: "Um programa que encontra pessoas também pode ser voltado contra elas. Es
 short: "O que o Gotha nunca coleta e quais usos são proibidos."
 group: "Trust"
 order: 1
-updated: "2026-12-31"
+updated: "2027-01-01"
 ---
 
 ## Para que ele serve
@@ -30,7 +30,7 @@ No Gotha, uma acusação continua sendo uma acusação, com o nome de quem a faz
 
 - Perseguir, assediar, ameaçar ou expor uma pessoa.
 - Descobrir onde uma pessoa sem vida pública mora ou está hospedada.
-- Decidir sobre emprego, crédito, seguro ou moradia. Um relatório do Gotha não é um “consumer report” nos termos do Fair Credit Reporting Act dos EUA.
+- Decidir sobre emprego ou moradia. Um relatório do Gotha não é um “consumer report” nos termos do Fair Credit Reporting Act dos EUA.
 - Julgar pessoas por origem, religião, posição política, saúde ou orientação sexual.
 - Coletar dados de menores de 18 anos.
 - Cometer fraude, fazer-se passar por outra pessoa ou preparar um ataque a um sistema.

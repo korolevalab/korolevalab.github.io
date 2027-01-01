@@ -5,7 +5,7 @@ lead: "Ein Programm, das Menschen findet, kann auch gegen sie gewendet werden. D
 short: "Was Gotha nie sammelt und wofür niemand es einsetzen darf."
 group: "Trust"
 order: 1
-updated: "2026-12-31"
+updated: "2027-01-01"
 ---
 
 ## Wofür es gedacht ist
@@ -30,7 +30,7 @@ Ein Vorwurf bleibt in Gotha ein Vorwurf, mit dem Namen dessen, der ihn erhebt. E
 
 - Einem Menschen nachstellen, ihn belästigen, bedrohen oder bloßstellen.
 - Herausfinden, wo eine Privatperson wohnt oder sich aufhält.
-- Über Beschäftigung, Kredit, Versicherung oder Wohnung entscheiden. Ein Bericht von Gotha ist keine Verbraucherauskunft (consumer report) im Sinne des US-amerikanischen Fair Credit Reporting Act.
+- Über Beschäftigung oder Wohnung entscheiden. Ein Bericht von Gotha ist keine Verbraucherauskunft (consumer report) im Sinne des US-amerikanischen Fair Credit Reporting Act.
 - Menschen nach Herkunft, Religion, politischer Haltung, Gesundheit oder sexueller Orientierung beurteilen.
 - Daten über Menschen unter 18 sammeln.
 - Betrug, Identitätsmissbrauch oder die Vorbereitung eines Angriffs auf ein System.
