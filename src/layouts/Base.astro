@@ -70,7 +70,9 @@ const all = langsOf(bare(path)), others = all.length > 1 ? all : [];
     <header class="top doors"><div class="wrap">
       {own && <a class="brand" href={at(lang, own.home)}><img src={own.logo} alt="" width="30" height="30" />{own.name}</a>}
       <a class:list={own ? ['brand', 'maker'] : ['brand']} href={at(lang, '/')}><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><Queen size={30} color={VIOLET} /></svg>{NAME}</a>
-      <nav class="main" aria-label={ui.main}>{nav.map(([href, label]) => <a {...to(lang, href)} aria-current={on(href)}>{label}</a>)}<a {...to(lang, doors[0][0])} aria-current={on(doors[0][0])}>{doors[0][1]}</a><a class="btn" {...to(lang, doors[1][0])}>{doors[1][1]}</a></nav>
+      <nav class="main" aria-label={ui.main}>{nav.map(([href, label]) => href === '/gotha/industries/'
+        ? <div class="drop"><a {...to(lang, href)} aria-current={on(href)}>{label}</a><ul>{ui.industries.map(([page, name, line]) => <li><a {...to(lang, page)} aria-current={on(page)}><b>{name}</b><span>{line}</span></a></li>)}</ul></div>
+        : <a {...to(lang, href)} aria-current={on(href)}>{label}</a>)}<a {...to(lang, doors[0][0])} aria-current={on(doors[0][0])}>{doors[0][1]}</a><a class="btn" {...to(lang, doors[1][0])}>{doors[1][1]}</a></nav>
       <Languages />
       <details class="menu"><summary>{ui.menu}</summary><nav aria-label={ui.menu}>{[...nav, ...doors].map(([href, label]) => <a {...to(lang, href)} aria-current={label === ui.access ? undefined : on(href)}>{label}</a>)}<Languages /></nav></details>
     </div></header>
@@ -83,6 +85,12 @@ const all = langsOf(bare(path)), others = all.length > 1 ? all : [];
     <script>
       import { count } from '../lib/count';
       count();
+      /** The list under Industries opens by itself (global.css). Escape puts it away until the pointer or the focus comes back. */
+      document.querySelectorAll<HTMLElement>('.drop').forEach((drop) => {
+        drop.addEventListener('keydown', (event) => { if (event.key === 'Escape') { drop.classList.add('shut'); drop.querySelector('a')!.focus(); } });
+        drop.addEventListener('mouseenter', () => drop.classList.remove('shut'));
+        drop.addEventListener('focusout', (event) => { if (!drop.contains(event.relatedTarget as Node)) drop.classList.remove('shut'); });
+      });
     </script>
   </body>
 </html>

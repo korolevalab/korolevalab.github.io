@@ -6,11 +6,19 @@ const ar: Words = {
     skip: 'انتقل إلى النص', enlarge: 'تكبير الصورة', main: 'القائمة الرئيسية', menu: 'القائمة', crumbs: 'مسار الصفحة', language: 'اللغة', access: 'طلب الوصول', enter: 'تسجيل الدخول', into: 'الدخول إلى {program}', motto: 'استخبارات عن الناس والأسواق.',
     nav: [['/gotha/', 'Gotha'], ['/luft/', 'Luft'], ['/blog/', 'المدونة'], ['/about/', 'من نحن']],
     own: {
-      gotha: [['/gotha/demo/', 'العرض التجريبي'], ['/gotha/sources/', 'السجلات'], ['/gotha/docs/', 'التوثيق'], ['/gotha/courses/', 'الدورات']],
+      gotha: [['/gotha/demo/', 'العرض التجريبي'], ['/gotha/industries/', 'القطاعات'], ['/gotha/sources/', 'السجلات'], ['/gotha/docs/', 'التوثيق'], ['/gotha/courses/', 'الدورات']],
       luft: [['/luft/#try', 'العرض التجريبي'], ['/luft/tested-setups/', 'النماذج المختبَرة'], ['/luft/docs/', 'التوثيق']],
     },
+    industries: [
+      ['/gotha/industries/government/', 'القطاع الحكومي', 'المناقصات والمنح وتضارب المصالح'],
+      ['/gotha/industries/defence-and-national-security/', 'الدفاع والأمن الوطني', 'سلاسل التوريد والرقابة على الصادرات والنفوذ الأجنبي'],
+      ['/gotha/industries/law-enforcement/', 'إنفاذ القانون', 'الاحتيال والحسابات والأصول والأدلة'],
+      ['/gotha/industries/cyber-threat-intelligence/', 'استخبارات التهديدات السيبرانية', 'النطاقات المتشابهة والتصيد والجهات المهاجمة'],
+      ['/gotha/industries/banking/', 'البنوك', 'التحقق من الشركات والمستفيد الحقيقي والائتمان'],
+      ['/gotha/industries/insurance/', 'التأمين', 'المطالبات والاكتتاب والخسائر المفتعلة'],
+    ],
     foot: [
-      { label: 'المنتجات', title: 'المنتجات', links: [['/gotha/', 'Gotha'], ['/gotha/demo/', 'العرض التجريبي لبرنامج Gotha'], ['/gotha/sources/', 'السجلات حسب البلد'], ['/luft/', 'Luft'], ['/luft/tested-setups/', '32 نموذج تداول مختبَرًا'], ['/luft/docs/', 'توثيق Luft'], ['/gotha/docs/', 'توثيق Gotha'], ['/releases/', 'الإصدارات']] },
+      { label: 'المنتجات', title: 'المنتجات', links: [['/gotha/', 'Gotha'], ['/gotha/demo/', 'العرض التجريبي لبرنامج Gotha'], ['/gotha/industries/', 'Gotha حسب القطاع'], ['/gotha/sources/', 'السجلات حسب البلد'], ['/luft/', 'Luft'], ['/luft/tested-setups/', '32 نموذج تداول مختبَرًا'], ['/luft/docs/', 'توثيق Luft'], ['/gotha/docs/', 'توثيق Gotha'], ['/releases/', 'الإصدارات']] },
       { label: 'الأبحاث', title: 'الأبحاث', links: [['/gotha/courses/', 'دورة في OSINT'], ['/blog/', 'المدونة'], ['/calendar/', 'التقويم الاقتصادي 2027'], ['/research-standards/', 'معايير البحث'], ['/feed.xml', 'موجز RSS']] },
       { label: 'الشركة', title: 'الشركة', links: [['/about/', 'من نحن'], ['/contact/', 'اتصل بنا'], ['/jobs/', 'الوظائف'], ['/press/', 'الصحافة'], ['https://github.com/korolevalab', 'GitHub']] },
       { label: 'الثقة والشؤون القانونية', title: 'الثقة', links: [['/security/', 'الأمان'], ['/responsible-use/', 'الاستخدام المسؤول'], ['/privacy/', 'الخصوصية'], ['/terms/', 'شروط الاستخدام'], ['/risk-disclosure/', 'الإفصاح عن المخاطر'], ['/accessibility/', 'إمكانية الوصول']] },
@@ -158,6 +166,7 @@ const ar: Words = {
     yoursText: 'لنسختك قاعدة بياناتها وملفاتها ومفاتيحها، خلف كلمة مرورك ورمز من هاتفك إن شئت. وتُنزَّل قوائم العقوبات الرسمية كاملة ويجري البحث فيها هناك، فلا يعرف أي من ناشريها عمّن تبحث.',
     mac: 'وعلى Mac أيضًا',
     macText: 'هناك يكون Gotha تطبيقًا، وتكون السجلات ملفات على حاسوبك. وملف واحد ينقلها إلى المتصفح، مع كل مصدر وكل قضية وكل تقرير.',
+    fields: 'ستة مكاتب وسؤال واحد', fieldsText: 'من يقف وراء الاسم؟ يسأل الجميع، وكلٌّ في لحظة مختلفة.',
     fine: 'التفاصيل الدقيقة',
     facts: [
       ['الوصول', 'عند الطلب، ما دام Gotha في مرحلة التطوير المغلق. يُفتح في المتصفح ويعمل تطبيقًا على Mac.'],

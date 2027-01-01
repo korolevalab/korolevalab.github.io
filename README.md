@@ -15,7 +15,7 @@ A push to `main` makes Cloudflare build the site and publish it (Worker `korolev
 | Address | What is there | Files |
 |---|---|---|
 | `korolevalab.com` | The lab: the map of everything, blog, calendar, company, jobs, press, releases, legal, the choice at `/sign-in/` | `/` |
-| `gotha.korolevalab.com` | Gotha: its page, `/demo/`, `/sources/`, `/docs/`, `/courses/` | `/gotha/` |
+| `gotha.korolevalab.com` | Gotha: its page, `/demo/`, `/industries/`, `/sources/`, `/docs/`, `/courses/` | `/gotha/` |
 | `luft.korolevalab.com` | Luft: its page, `/tested-setups/`, `/docs/` | `/luft/` |
 | `app.` and `account.` below each of the two | The program in the browser, and where people sign in to it | the project `korolevalab-server` |
 
@@ -98,7 +98,7 @@ Every five minutes the Worker looks whether the server is there (`worker/watch.j
 
 ## Languages
 
-The whole site stands in English, Spanish (`/es/`), Brazilian Portuguese (`/pt-br/`), German (`/de/`), French (`/fr/`) and Arabic (`/ar/`). The demo of Gotha, the documentation, the courses, their pictures and the jobs are in English only. A page keeps its English address after the language.
+The whole site stands in English, Spanish (`/es/`), Brazilian Portuguese (`/pt-br/`), German (`/de/`), French (`/fr/`) and Arabic (`/ar/`). The demo of Gotha, the documentation, the courses, the pages of the industries, their pictures and the jobs are in English only. A page keeps its English address after the language.
 
 A person who opens an English address from outside is led to the language of their country, if the page exists in it (`worker/language.js`, the same file as in evakoroleva.com and modelsofmind.com). In the header, or in the menu on a phone, they can choose another.
 
@@ -123,6 +123,15 @@ A person who opens an English address from outside is led to the language of the
 2. The search reads titles, `words`, headings and texts from `/<program>/docs/search.json`, which the build writes.
 3. A picture with numbers is `<Marked name="luft-ticket" alt="…" items={['…', '…']} />`: a file from `src/assets/guide` and a line for each number. `phone={[1, 3]}` names the numbers that the picture for phones has, if some are missing there.
 4. The pictures are taken from running programs: `python/luft_guide.py` needs a Luft with live prices and practice money, `python/gotha_guide.py` a Gotha with the example records. `python/marks.py` draws the outlines and the numbers. Change the text when a number moves.
+
+## The industries
+
+`/gotha/industries/` leads to six pages, one for each field of work, in English like the documentation. What Gotha is said to do there rests on a topic of its documentation: change both together.
+
+- The words are in `src/lib/industries.ts`, the pages in `src/pages/gotha/industries/`.
+- The names and the lines in the menu and on `/gotha/` are `ui.industries` in all six languages, in the same order. The build stops if the addresses differ.
+- The drawings are in `src/lib/schemes.ts`: for each page a large one, wide and for narrow screens, and a small one for the cards, and a second one for five of them. They are written into the page as SVG. The people and companies in them are made up; look a new name up before you use it.
+- Pictures for links in messages are `industries` and `industry-…` in `python/cards.py`.
 
 ## Where things are
 
