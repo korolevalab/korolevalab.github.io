@@ -3,7 +3,7 @@ import { at, langsOf } from '../i18n';
 import { address as of, posts } from './blog';
 import { lessons } from './courses';
 import { address, PROGRAMS, topics } from './help';
-import { addressOf, HUB, INDUSTRIES } from './industries';
+import { HUB, industries } from './industries';
 import { jobs } from './jobs';
 import { documents } from './legal';
 import { S, SCHEDULES } from './schedules';
@@ -14,7 +14,7 @@ export async function sitemap(program?: Program) {
   const all = await posts(), course = await lessons(), dated = (p: (typeof all)[number]): [string, string] => [of(p), p.data.updated ?? p.data.date];
   const help = (await Promise.all(PROGRAMS.map(async (program) => { const list = await topics(program); return [[`/${program}/docs/`, list.map((t) => t.data.updated).sort().at(-1)], ...list.map((t) => [address(program, t), t.data.updated])] as [string, string][]; }))).flat();
   const pages: [path: string, date?: string][] = [
-    ['/'], ['/gotha/'], ['/gotha/sources/'], [HUB], ...INDUSTRIES.map((p): [string] => [addressOf(p)]), ['/luft/'], ['/luft/tested-setups/', '2026-12-25'], ...help,
+    ['/'], ['/gotha/'], ['/gotha/sources/'], [HUB], ...industries('en').map((p): [string] => [p.path]), ['/luft/'], ['/luft/tested-setups/', '2026-12-25'], ...help,
     ['/gotha/courses/', course.map((x) => dated(x)[1]).sort().at(-1)], ...course.map(dated),
     ['/blog/', all[0]?.data.updated ?? all[0]?.data.date], ...all.map(dated),
     ['/calendar/', S.asOf], ...SCHEDULES.map((s): [string, string] => [`/calendar/${s.slug}/`, S.asOf]),

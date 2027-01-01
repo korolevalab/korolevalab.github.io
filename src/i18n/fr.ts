@@ -18,7 +18,7 @@ const fr: Words = {
       ['/gotha/industries/insurance/', 'Assurance', 'Sinistres, souscription, dommages simulés'],
     ],
     foot: [
-      { label: 'Produits', title: 'Produits', links: [['/gotha/', 'Gotha'], ['/gotha/demo/', 'Démo de Gotha'], ['/gotha/industries/', 'Gotha par secteur (en anglais)'], ['/gotha/sources/', 'Registres par pays'], ['/luft/', 'Luft'], ['/luft/tested-setups/', '32 setups à l’épreuve'], ['/luft/docs/', 'Docs de Luft (en anglais)'], ['/gotha/docs/', 'Docs de Gotha (en anglais)'], ['/releases/', 'Versions']] },
+      { label: 'Produits', title: 'Produits', links: [['/gotha/', 'Gotha'], ['/gotha/demo/', 'Démo de Gotha'], ['/gotha/industries/', 'Gotha par secteur'], ['/gotha/sources/', 'Registres par pays'], ['/luft/', 'Luft'], ['/luft/tested-setups/', '32 setups à l’épreuve'], ['/luft/docs/', 'Docs de Luft (en anglais)'], ['/gotha/docs/', 'Docs de Gotha (en anglais)'], ['/releases/', 'Versions']] },
       { label: 'Recherche', title: 'Recherche', links: [['/gotha/courses/', 'Cours d’OSINT (en anglais)'], ['/blog/', 'Blog'], ['/calendar/', 'Calendrier économique 2027'], ['/research-standards/', 'Règles de recherche'], ['/feed.xml', 'Flux RSS']] },
       { label: 'Entreprise', title: 'Entreprise', links: [['/about/', 'À propos'], ['/contact/', 'Contact'], ['/jobs/', 'Emplois'], ['/press/', 'Presse'], ['https://github.com/korolevalab', 'GitHub']] },
       { label: 'Confiance et mentions légales', title: 'Confiance', links: [['/security/', 'Sécurité'], ['/responsible-use/', 'Usage responsable'], ['/privacy/', 'Confidentialité'], ['/terms/', 'Conditions d’utilisation'], ['/risk-disclosure/', 'Avertissement sur les risques'], ['/accessibility/', 'Accessibilité']] },
@@ -167,7 +167,7 @@ const fr: Words = {
     yoursText: 'Votre copie a sa propre base de données, ses fichiers et ses clés, derrière votre mot de passe et, si vous le souhaitez, un code de votre téléphone. Les listes officielles de sanctions y sont téléchargées en entier et consultées sur place\u00a0: aucune des autorités qui les publient n’apprend qui vous cherchez.',
     mac: 'Sur Mac aussi',
     macText: 'Gotha y est une application, et les fiches sont des fichiers sur votre propre ordinateur. Un seul fichier les fait passer dans le navigateur, avec chaque source, chaque affaire et chaque rapport.',
-    fields: 'Six bureaux, une question', fieldsText: 'Qui se trouve derrière le nom\u00a0? Tous le demandent, chacun à un autre moment.',
+    fields: 'Six métiers, une question', fieldsText: 'Qui se trouve derrière le nom\u00a0? Tous le demandent, chacun à un autre moment.',
     fine: 'En petits caractères',
     facts: [
       ['Accès', 'Sur demande, tant que Gotha est en développement privé. Il s’ouvre dans le navigateur et, sur Mac, comme application.'],

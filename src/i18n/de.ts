@@ -18,7 +18,7 @@ const de: Words = {
       ['/gotha/industries/insurance/', 'Versicherungen', 'Schäden, Underwriting, fingierte Fälle'],
     ],
     foot: [
-      { label: 'Produkte', title: 'Produkte', links: [['/gotha/', 'Gotha'], ['/gotha/demo/', 'Demo von Gotha'], ['/gotha/industries/', 'Gotha nach Branchen (englisch)'], ['/gotha/sources/', 'Register nach Ländern'], ['/luft/', 'Luft'], ['/luft/tested-setups/', '32 Setups im Test'], ['/luft/docs/', 'Doku zu Luft (englisch)'], ['/gotha/docs/', 'Doku zu Gotha (englisch)'], ['/releases/', 'Versionen']] },
+      { label: 'Produkte', title: 'Produkte', links: [['/gotha/', 'Gotha'], ['/gotha/demo/', 'Demo von Gotha'], ['/gotha/industries/', 'Gotha nach Branchen'], ['/gotha/sources/', 'Register nach Ländern'], ['/luft/', 'Luft'], ['/luft/tested-setups/', '32 Setups im Test'], ['/luft/docs/', 'Doku zu Luft (englisch)'], ['/gotha/docs/', 'Doku zu Gotha (englisch)'], ['/releases/', 'Versionen']] },
       { label: 'Forschung', title: 'Forschung', links: [['/gotha/courses/', 'OSINT-Kurs (englisch)'], ['/blog/', 'Blog'], ['/calendar/', 'Wirtschaftskalender 2027'], ['/research-standards/', 'Forschungs\u00adstandards'], ['/feed.xml', 'RSS-Feed']] },
       { label: 'Unternehmen', title: 'Unternehmen', links: [['/about/', 'Über uns'], ['/contact/', 'Kontakt'], ['/jobs/', 'Jobs'], ['/press/', 'Presse'], ['https://github.com/korolevalab', 'GitHub']] },
       { label: 'Vertrauen und Rechtliches', title: 'Vertrauen', links: [['/security/', 'Sicherheit'], ['/responsible-use/', 'Verantwortungs\u00advoller Einsatz'], ['/privacy/', 'Datenschutz'], ['/terms/', 'Nutzungs\u00adbedingungen'], ['/risk-disclosure/', 'Risikohinweis'], ['/accessibility/', 'Barrierefreiheit']] },

@@ -98,7 +98,7 @@ Every five minutes the Worker looks whether the server is there (`worker/watch.j
 
 ## Languages
 
-The whole site stands in English, Spanish (`/es/`), Brazilian Portuguese (`/pt-br/`), German (`/de/`), French (`/fr/`), Arabic (`/ar/`) and Traditional Chinese (`/zh-hant/`). The demo of Gotha, the documentation, the courses, the pages of the industries, their pictures and the jobs are in English only. A page keeps its English address after the language.
+The whole site stands in English, Spanish (`/es/`), Brazilian Portuguese (`/pt-br/`), German (`/de/`), French (`/fr/`), Arabic (`/ar/`) and Traditional Chinese (`/zh-hant/`). The demo of Gotha, the documentation, the courses, their pictures and the jobs are in English only. A page keeps its English address after the language.
 
 A person who opens an English address from outside is led to the language of their country, if the page exists in it (`worker/language.js`, the same file as in evakoroleva.com and modelsofmind.com). In the header, or in the menu on a phone, they can choose another: `src/components/Languages.astro` is the list, with a flag for each. Chinese has a round sign with 中 in place of a flag, because people in Taiwan, Hong Kong and Macau read it.
 
@@ -127,13 +127,15 @@ A person who opens an English address from outside is led to the language of the
 
 ## The industries
 
-`/gotha/industries/` leads to six pages, one for each field of work, in English like the documentation. What Gotha is said to do there rests on a topic of its documentation: change both together.
+`/gotha/industries/` leads to six pages, one for each field of work, in every language of the site. What Gotha is said to do there rests on a topic of its documentation: change both together.
 
-- The words are in `src/lib/industries.ts`, the pages in `src/pages/gotha/industries/`.
+- The words are in `src/i18n/industries/<language>.ts`. English (`en.ts`) sets the shape: the same change goes into the other six, and the build stops if a sentence, a link or an item is missing.
+- The order of the pages, their addresses, pictures and links are in `src/lib/industries.ts`, the pages in `src/pages/[...lang]/gotha/industries/`.
 - The names and the lines in the menu and on `/gotha/` are `ui.industries` in all seven languages, in the same order. The build stops if the addresses differ.
+- The lessons at the end of a page are in English only. Their titles and summaries stand in the other languages under `lessons`; change them when a lesson gets a new title.
 - Each page opens with a real case from the public record (`scene`) and has a second one further down (`detail`). Every case is worked out in a lesson or a post, which holds the facts and the sources: change both together. `src/components/Case.astro` lays it out, `src/components/Exhibits.astro` shows the photos and the papers.
 - A picture is named by its folder and name in `src/assets`. The credit and the licence stand on the page beside it. Marks on papers are violet.
-- Pictures for links in messages are `industries` and `industry-…` in `python/cards.py`.
+- Pictures for links in messages are `industries` and `industry-…` in `python/cards.py`, in every language. The heading is the `h1` of the page.
 
 ## Where things are
 

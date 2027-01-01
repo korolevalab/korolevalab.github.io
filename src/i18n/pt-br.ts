@@ -18,7 +18,7 @@ const pt: Words = {
       ['/gotha/industries/insurance/', 'Seguros', 'Sinistros, subscrição, danos forjados'],
     ],
     foot: [
-      { label: 'Produtos', title: 'Produtos', links: [['/gotha/', 'Gotha'], ['/gotha/demo/', 'Demo do Gotha'], ['/gotha/industries/', 'Gotha por setor (em inglês)'], ['/gotha/sources/', 'Registros por país'], ['/luft/', 'Luft'], ['/luft/tested-setups/', '32 setups testados'], ['/luft/docs/', 'Docs do Luft (em inglês)'], ['/gotha/docs/', 'Docs do Gotha (em inglês)'], ['/releases/', 'Versões']] },
+      { label: 'Produtos', title: 'Produtos', links: [['/gotha/', 'Gotha'], ['/gotha/demo/', 'Demo do Gotha'], ['/gotha/industries/', 'Gotha por setor'], ['/gotha/sources/', 'Registros por país'], ['/luft/', 'Luft'], ['/luft/tested-setups/', '32 setups testados'], ['/luft/docs/', 'Docs do Luft (em inglês)'], ['/gotha/docs/', 'Docs do Gotha (em inglês)'], ['/releases/', 'Versões']] },
       { label: 'Pesquisa', title: 'Pesquisa', links: [['/gotha/courses/', 'Curso de OSINT (em inglês)'], ['/blog/', 'Blog'], ['/calendar/', 'Calendário econômico 2027'], ['/research-standards/', 'Padrões de pesquisa'], ['/feed.xml', 'Feed RSS']] },
       { label: 'Empresa', title: 'Empresa', links: [['/about/', 'Sobre'], ['/contact/', 'Contato'], ['/jobs/', 'Vagas'], ['/press/', 'Imprensa'], ['https://github.com/korolevalab', 'GitHub']] },
       { label: 'Confiança e termos legais', title: 'Confiança', links: [['/security/', 'Segurança'], ['/responsible-use/', 'Uso responsável'], ['/privacy/', 'Privacidade'], ['/terms/', 'Termos de uso'], ['/risk-disclosure/', 'Aviso de risco'], ['/accessibility/', 'Acessibilidade']] },

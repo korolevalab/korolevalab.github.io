@@ -1,14 +1,15 @@
 ---
 /** A case from the public record at the top of a page: photos, what happened, the papers that settle it, and its days or numbers in a row. */
 import Exhibits from './Exhibits.astro';
-import type { Page } from '../lib/industries';
-type Props = Page['scene'];
+import { langOf, to } from '../i18n';
+import type { Case } from '../lib/industries';
+type Props = Case;
 const { title, text, go, photos, papers, line, credit } = Astro.props;
 ---
 <div class="screen case">
   {photos.length > 0 && <Exhibits items={photos} photos first sizes={photos.length > 1 ? '(max-width: 760px) calc(100vw - 40px), 600px' : '(max-width: 1240px) calc(100vw - 64px), 1176px'} />}
   <div class:list={['case-body', !papers.length && 'plain-text', !photos.length && 'on-paper']}>
-    <div class="say"><h2>{title}</h2>{text.map((x) => <p>{x}</p>)}<p><a class="more" href={go[0]}>{go[1]}</a></p></div>
+    <div class="say"><h2>{title}</h2>{text.map((x) => <p>{x}</p>)}<p><a class="more" {...to(langOf(Astro.url.pathname), go[0])}>{go[1]}</a></p></div>
     {papers.length > 0 && <Exhibits items={papers} first={!photos.length} sizes="(max-width: 1000px) calc(100vw - 80px), 560px" />}
   </div>
   <ol class:list={['case-line', line.length === 5 && 'five']}>{line.map(([head, words]) => <li><b>{head}</b><span set:html={words} /></li>)}</ol>
