@@ -1,0 +1,38 @@
+---
+/** Options side by side: what somebody bids, what somebody asks, the middle between them, and what was paid last. */
+interface Option { strike: number; bid: number; ask: number; middle: number; last: { price: number; date: string } | null }
+interface Props { options: Option[]; max: number; step: number }
+const { options, max, step } = Astro.props, Y = (v: number) => ((100 * v) / max).toFixed(3), ticks: number[] = [];
+for (let v = 0; v <= max; v += step) ticks.push(v);
+const d = (c: number) => `$${(c / 100).toFixed(2)}`;
+---
+<div class="vxo" role="img" aria-label={options.map((o) => `Put at ${o.strike} dollars: bid ${d(o.bid)}, ask ${d(o.ask)}, middle ${d(o.middle)}${o.last ? `, last paid $${o.last.price.toFixed(2)}` : ''}`).join('. ')}>
+  <p class="vxo-key" aria-hidden="true">Last paid</p>
+  <div class="vxo-plot">
+    {ticks.map((v) => <s style={`bottom:${Y(v)}%`}><em>${v / 100}</em></s>)}
+    {options.map((o, k) => <div class="vxo-col" style={`left:${((k + .5) * 100) / options.length}%`}>
+      <u data-bid={o.bid} data-ask={o.ask} style={`bottom:${Y(o.bid)}%;height:${Y(o.ask - o.bid)}%`}></u><i data-middle={o.middle} style={`bottom:${Y(o.middle)}%`}></i>
+      {o.last && <b data-last={o.last.price} style={`bottom:${Y(o.last.price * 100)}%`}></b>}
+      {k === options.length - 1 && <><span style={`bottom:${Y(o.ask)}%`}>ask</span><span style={`bottom:${Y(o.middle)}%`}>middle</span><span style={`bottom:${Y(o.bid)}%`}>bid</span></>}
+    </div>)}
+  </div>
+  <div class="vxo-axis" aria-hidden="true">{options.map((o, k) => <span style={`left:${((k + .5) * 100) / options.length}%`}>{o.strike}</span>)}</div>
+  <p class="vxo-name">Strike, the price at which the put lets you sell the share</p>
+</div>
+<style>
+  .vxo { margin-top: 20px; font: 600 13.5px/1.2 Manrope, sans-serif; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .vxo-plot { position: relative; height: 330px; margin: 0 52px 0 32px; border-bottom: 1.5px solid #a8a2b3; }
+  .vxo-plot s { position: absolute; left: 0; right: 0; border-top: 1px solid #eeebf2; text-decoration: none; }
+  .vxo-plot s em { position: absolute; right: calc(100% + 8px); transform: translateY(-50%); font-style: normal; font-weight: 500; color: var(--muted); }
+  .vxo-col { position: absolute; top: 0; bottom: 0; }
+  .vxo-col u { position: absolute; left: -7px; width: 14px; border-radius: 3px; background: var(--lilac); }
+  .vxo-col i { position: absolute; left: -13px; width: 26px; height: 4px; margin-bottom: -2px; border-radius: 2px; background: var(--violet); }
+  .vxo-col b { position: absolute; left: -6px; width: 12px; height: 12px; margin-bottom: -6px; border-radius: 50%; background: #fff; border: 3px solid var(--ink); }
+  .vxo-col span { position: absolute; left: 18px; transform: translateY(50%); white-space: nowrap; }
+  .vxo .vxo-key { margin: 0 0 14px 32px; }
+  .vxo-key::before { content: ''; display: inline-block; box-sizing: border-box; width: 12px; height: 12px; margin-right: 7px; border: 3px solid var(--ink); border-radius: 50%; vertical-align: -1.5px; }
+  .vxo-axis { position: relative; height: 24px; margin: 0 52px 0 32px; }
+  .vxo-axis span { position: absolute; top: 7px; transform: translateX(-50%); }
+  .vxo .vxo-name { margin: 4px 0 0 32px; font-weight: 500; color: var(--muted); }
+  @media (max-width: 600px) { .vxo { font-size: 13px; } .vxo-plot { height: 300px; margin: 0 48px 0 26px; } .vxo-axis { margin: 0 48px 0 26px; } .vxo .vxo-name { margin-left: 26px; } }
+</style>

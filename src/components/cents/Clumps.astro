@@ -1,0 +1,118 @@
+---
+/** Real settled contracts as small squares, those of one event in one clump. The reader picks a range of prices, guesses how many came true, and only then sees it. */
+import { ld } from '../../lib/site';
+import data from '../../generated/cents-contracts.json';
+import { group, open, type Data } from './sums';
+const d = data as unknown as Data, [from, to] = d.groups[0], g = group(open(d), 'last', from, to);
+---
+<figure class="clmp" data-clmp>
+  <div class="frame">
+    <p class="fig-title">How many of these came true?</p><p class="fig-sub">{open(d).length.toLocaleString('en-US')} contracts of ForecastEx, 20 to 31 December 2026. Each square is a contract, and squares that touch share an event</p>
+    <div class="clmp-pick">
+      <fieldset><legend>Price of a Yes, in cents</legend>
+        <div class="clmp-bands">{d.groups.map(([a, b], k) => <button type="button" data-from={a} data-to={b} aria-pressed={k === 0 ? 'true' : 'false'}>{a} to {b}</button>)}</div>
+        <p class="clmp-own"><label>or from <input data-min type="number" inputmode="numeric" min="1" max="99" value={from} /></label> <label>to <input data-max type="number" inputmode="numeric" min="1" max="99" value={to} /></label></p>
+      </fieldset>
+      <fieldset><legend>Which price</legend>
+        <label class="clmp-which"><input type="radio" name="clmp-which" value="last" checked /> the last trade, 24 to 12 hours before the end</label>
+        <label class="clmp-which"><input type="radio" name="clmp-which" value="first" /> the first trade in the same hours</label>
+      </fieldset>
+    </div>
+    <div class="clmp-field" data-field aria-hidden="true">{g.events.map((e) => <span>{e.map(() => <i></i>)}</span>)}</div>
+    <p class="clmp-name" data-name>Point at a square to see what it was.</p>
+    <dl class="clmp-sum" aria-live="polite">
+      <div><dt>Contracts</dt><dd data-n>{g.all.length}</dd></div>
+      <div><dt>Events behind them</dt><dd data-events>{g.events.length}</dd></div>
+      <div><dt>Prices added up, in dollars</dt><dd data-sum>{g.sum.toFixed(2)}</dd></div>
+    </dl>
+    <form class="clmp-ask" data-ask>
+      <label>Your guess: how many came true? <input data-guess type="number" inputmode="numeric" min="0" max="3095" /></label>
+      <button type="submit">Show what happened</button>
+    </form>
+    <div class="clmp-told" data-told role="status"></div>
+  </div>
+  <figcaption><slot /></figcaption>
+  <script is:inline type="application/json" data-json set:html={ld(data)}></script>
+</figure>
+<script>
+  import { group, luck, name, open, type Contract, type Data, type Group, type Which } from './sums';
+  const root = document.querySelector<HTMLElement>('[data-clmp]');
+  if (root) {
+    const q = <T extends Element>(s: string) => root.querySelector<T>(s)!, d: Data = JSON.parse(q('[data-json]').textContent!), all = open(d);
+    const min = q<HTMLInputElement>('[data-min]'), max = q<HTMLInputElement>('[data-max]'), guess = q<HTMLInputElement>('[data-guess]'), field = q<HTMLElement>('[data-field]'), told = q<HTMLElement>('[data-told]'), said = q<HTMLElement>('[data-name]');
+    const bands = [...root.querySelectorAll<HTMLButtonElement>('[data-from]')], HINT = said.textContent!;
+    let which: Which = 'last', from = d.groups[0][0], to = d.groups[0][1], g: Group, shown = false;
+    const count = (v: number) => v.toLocaleString('en-US'), money = (v: number) => `$${v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    const often = (v: number) => (v < .0005 ? 'in none or nearly none of 1,000 runs' : v < .0995 ? `in ${(100 * v).toFixed(1)} of 100 runs` : `in ${Math.round(100 * v)} of 100 runs`);
+    const cents = (c: Contract) => `${c[which]} ${c[which] === 1 ? 'cent' : 'cents'}`;
+
+    function draw() {
+      g = group(all, which, from, to); shown = false; told.replaceChildren(); guess.value = ''; said.textContent = HINT;
+      let k = 0;
+      field.innerHTML = g.events.map((e) => `<span>${e.map(() => `<i data-k="${k++}"></i>`).join('')}</span>`).join('');
+      field.classList.toggle('clmp-many', g.all.length > 900);
+      q('[data-n]').textContent = count(g.all.length); q('[data-events]').textContent = count(g.events.length); q('[data-sum]').textContent = g.sum.toFixed(2);
+      for (const b of bands) b.setAttribute('aria-pressed', String(Number(b.dataset.from) === from && Number(b.dataset.to) === to));
+    }
+    const line = (text: string, strong = false) => { const p = document.createElement('p'); p.textContent = text; if (strong) p.className = 'clmp-big'; told.append(p); };
+    function show() {
+      if (!g.all.length) { told.replaceChildren(); line('No contract had such a price.'); return; }
+      const mine = guess.value === '' ? null : Number(guess.value), n = g.all.length, event = luck(g, which, true, d.runs, d.seed), alone = luck(g, which, false, d.runs, d.seed), few = g.came <= g.sum;
+      shown = true; told.replaceChildren();
+      field.querySelectorAll<HTMLElement>('i').forEach((s) => s.classList.add(g.all[Number(s.dataset.k)].yes ? 'clmp-yes' : 'clmp-no'));
+      line(`${count(g.came)} of ${count(n)} came true.${mine === null ? '' : ` You said ${count(mine)}.`}`, true);
+      line(`If every price were right, luck alone would give ${count(event.from)} to ${count(event.to)} in 95 of 100 runs, and as ${few ? 'few' : 'many'} as ${count(g.came)} or ${few ? 'fewer' : 'more'} ${often(few ? event.few : event.many)}. Here one draw decides a whole event.`);
+      line(`With a draw for each contract on its own it would be ${count(alone.from)} to ${count(alone.to)}, and as ${few ? 'few' : 'many'} as this ${often(few ? alone.few : alone.many)}.`);
+      line(`One Yes of each cost ${money(g.sum)}, and ${money(n * d.fee)} in fees. It paid back ${money(g.came)}.`);
+      const lucky = g.all.filter((c) => c.yes);
+      if (lucky.length && lucky.length <= 12) line(`Came true: ${lucky.map((c) => `${name(d, c)}, ${cents(c)}`).join('; ')}.`);
+    }
+    function own() {
+      const a = Math.round(Number(min.value)), b = Math.round(Number(max.value));
+      if (!(a >= 1 && b <= 99 && a <= b)) return;
+      from = a; to = b; draw();
+    }
+    for (const b of bands) b.addEventListener('click', () => { from = Number(b.dataset.from); to = Number(b.dataset.to); min.value = String(from); max.value = String(to); draw(); });
+    min.addEventListener('input', own); max.addEventListener('input', own);
+    root.querySelectorAll<HTMLInputElement>('[name="clmp-which"]').forEach((r) => r.addEventListener('change', () => { which = r.value as Which; draw(); }));
+    q<HTMLFormElement>('[data-ask]').addEventListener('submit', (e) => { e.preventDefault(); show(); });
+    const point = (e: Event) => {
+      const k = (e.target as HTMLElement).dataset.k;
+      if (k === undefined) return;
+      const c = g.all[Number(k)];
+      said.textContent = `${name(d, c)}: ${cents(c)}${shown ? (c.yes ? ', came true' : ', did not come true') : ''}.`;
+    };
+    field.addEventListener('pointerover', point); field.addEventListener('pointerdown', point);
+    draw();
+  }
+</script>
+<style is:global>
+  .clmp-pick { display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px 28px; margin-top: 16px; font: 500 15px/1.4 Manrope, sans-serif; color: var(--ink); }
+  .clmp fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .clmp legend { padding: 0; margin-bottom: 8px; font-weight: 700; }
+  .clmp-bands { display: flex; flex-wrap: wrap; gap: 6px; }
+  .clmp button { min-height: 44px; padding: 8px 13px; border: 1px solid #bdb7c8; border-radius: 6px; background: #fff; color: var(--ink); font: 600 15px/1.2 Manrope, sans-serif; cursor: pointer; }
+  .clmp button:hover { border-color: var(--violet); }
+  .clmp button[aria-pressed="true"] { border-color: var(--violet); background: var(--pale); color: var(--violet); }
+  .clmp :is(button, input):focus-visible { outline: 3px solid var(--lilac); outline-offset: 2px; }
+  .clmp .clmp-own { margin: 8px 0 0; }
+  .clmp input[type="number"] { width: 74px; min-height: 44px; margin: 0 4px; padding: 6px 10px; border: 1px solid #bdb7c8; border-radius: 6px; background: #fff; color: var(--ink); font: 600 16px/1.2 Manrope, sans-serif; }
+  .clmp-which { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+  .clmp-which input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--violet); }
+  .clmp-field { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px 7px; margin-top: 18px; padding: 14px; border: 1px solid var(--line); border-radius: 6px; }
+  .clmp-field span { display: flex; flex-wrap: wrap; max-width: 100%; }
+  .clmp-field i { width: 12px; height: 12px; background: var(--lilac); box-shadow: inset 0 0 0 .5px #fff; }
+  .clmp-field i:hover { background: var(--ink); }
+  .clmp-field .clmp-no { background: #e3e0e9; }
+  .clmp-field .clmp-yes { background: var(--violet); }
+  .clmp-many { gap: 3px 4px; } .clmp-many i { width: 7px; height: 7px; }
+  .clmp .clmp-name { min-height: 1.5em; margin: 8px 0 0; font: 500 14.5px/1.5 Manrope, sans-serif; color: var(--muted); }
+  .clmp-sum { display: flex; flex-wrap: wrap; gap: 10px 36px; margin: 14px 0 0; font: 500 14.5px/1.3 Manrope, sans-serif; color: var(--muted); }
+  .clmp-sum div { display: flex; flex-direction: column-reverse; }
+  .clmp-sum dd { margin: 0; font: 700 25px/1.2 Manrope, sans-serif; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .clmp-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 18px; font: 600 16px/1.4 Manrope, sans-serif; color: var(--ink); }
+  .clmp-ask button { padding-inline: 18px; border-color: var(--violet); background: var(--violet); color: #fff; }
+  .clmp .clmp-told p { margin: 10px 0 0; font-size: 16px; line-height: 1.55; }
+  .clmp .clmp-told .clmp-big { margin-top: 18px; font: 700 20px/1.35 Manrope, sans-serif; color: var(--ink); }
+  @media (max-width: 700px) { .clmp-pick { grid-template-columns: 1fr; gap: 16px; } .clmp-field { padding: 10px; gap: 5px 6px; } .clmp-field i { width: 11px; height: 11px; } .clmp-many i { width: 6px; height: 6px; } }
+</style>

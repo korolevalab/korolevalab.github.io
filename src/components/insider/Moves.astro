@@ -1,0 +1,22 @@
+---
+/** What the contract of the case cost, purchase by purchase, and before and after the announcement. */
+interface Props { steps: { when: string; dollars: number; cents: number }[]; post: { before: number; after: number } }
+const { steps, post } = Astro.props;
+const rows = [...steps.map((s) => ({ when: s.when, note: `$${s.dollars.toLocaleString('en-US')}`, cents: s.cents, on: false })), { when: '3 Jan, 4:21 AM', note: 'the post', cents: post.before, on: true }, { when: '4:25 AM', note: 'after it', cents: post.after, on: true }];
+---
+<div class="knmove">
+  {rows.map((r, k) => <div class:list={['knmove-row', k === steps.length && 'knmove-cut']}><p><b>{r.when}</b><span>{r.note}</span></p><div><u class:list={[r.on && 'knmove-on']} data-cents={r.cents} style={`width:${r.cents}%`}></u><em>{r.cents.toFixed(1)}</em></div></div>)}
+</div>
+<style>
+  .knmove { margin-top: 16px; font: 500 14.5px/1.3 Manrope, sans-serif; font-variant-numeric: tabular-nums; }
+  .knmove-row { display: grid; grid-template-columns: 290px 1fr; align-items: center; min-height: 36px; border-top: 1px solid #eeebf2; }
+  .knmove-row.knmove-cut { border-top: 1.5px solid #a8a2b3; }
+  .knmove-row p { display: grid; grid-template-columns: 165px 1fr; gap: 8px; margin: 0; }
+  .knmove-row b { font-weight: 600; color: var(--ink); }
+  .knmove-row span { color: var(--muted); }
+  .knmove-row div { display: flex; align-items: center; margin-right: 46px; }
+  .knmove-row u { flex: none; height: 15px; background: #b3acbf; }
+  .knmove-row .knmove-on { background: var(--violet); }
+  .knmove-row em { margin-left: 8px; font-style: normal; font-weight: 700; color: var(--ink); }
+  @media (max-width: 700px) { .knmove-row { grid-template-columns: 150px 1fr; min-height: 50px; } .knmove-row p { display: block; } .knmove-row b, .knmove-row span { display: block; } }
+</style>

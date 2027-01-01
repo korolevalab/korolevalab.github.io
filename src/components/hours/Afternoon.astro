@@ -1,0 +1,133 @@
+---
+/** The instrument of the post on options that expire the same day: one real afternoon, moved through by hand. Its first state comes from the server. The numbers are checked against python/hours.py. */
+import data from '../../generated/hours-afternoon.json';
+import { ld } from '../../lib/site';
+import { at, clock, deposit, draw, gain, LAST, money } from './afternoon';
+const m = at(data, 727, 727, 0), last = data.first + data.calls.length - 1;
+---
+<figure class="hrpm" data-hrpm>
+  <div class="hrpm-in">
+    <p class="hrpm-title">Move through the afternoon of 31 December</p>
+    <div class="hrpm-sets" role="group" aria-label="Which two options">
+      <button type="button" data-set="727 727" aria-pressed="true"><b>Call 727 and put 727</b><span>both at the price of ten o'clock</span></button>
+      <button type="button" data-set="734 720" aria-pressed="false"><b>Call 734 and put 720</b><span>both about 1 percent away</span></button>
+    </div>
+    <div class="hrpm-fields">
+      <label>Strike of the call, $<input type="number" inputmode="numeric" min={data.first} max={last} step="1" value="727" data-side="call" /></label>
+      <label>Strike of the put, $<input type="number" inputmode="numeric" min={data.first} max={last} step="1" value="727" data-side="put" /></label>
+      <label>Costs of the pair, $<input inputmode="decimal" value={data.cost} data-cost /></label>
+    </div>
+    <label class="hrpm-time"><span>New York time: <b data-time>{clock(0)}</b></span><input type="range" min="0" max={LAST} value="0" aria-valuetext={clock(0)} data-slide /></label>
+    <div aria-live="polite">
+      <p class="hrpm-head"><b data-fund>The fund stands at {money(m.fund, 2)}</b></p>
+      <dl class="hrpm-sum">
+        <div><dt>Call</dt><dd data-out="call">{money(m.call)}</dd></div>
+        <div><dt>Put</dt><dd data-out="put">{money(m.put)}</dd></div>
+        <div><dt>Both together</dt><dd data-out="both">{money(m.both)}</dd></div>
+        <div><dt>Worth if the day ended now</dt><dd data-out="now">{money(m.now)}</dd></div>
+      </dl>
+      <dl class="hrpm-sum hrpm-books">
+        <div><dt>The buyer so far</dt><dd class="hrpm-minus" data-out="buyer">{gain(-data.cost)}</dd></div>
+        <div><dt>The seller so far</dt><dd class="hrpm-minus" data-out="seller">{gain(-data.cost)}</dd></div>
+        <div><dt>The seller's deposit at ten</dt><dd data-out="deposit">{money(deposit(data, 727, 727))}</dd></div>
+      </dl>
+    </div>
+    <div class="hrpm-chart" data-chart set:html={draw(data, 727, 727, 0, 700, 300)} />
+    <p class="hrpm-read"><i class="hrpm-k1"></i>What both cost together <i class="hrpm-k2"></i>What they would be worth if the day ended now <i class="hrpm-k3"></i>What was paid at ten</p>
+    <p class="hrpm-read" data-note hidden></p>
+    <noscript><p class="hrpm-read">The controls need JavaScript. What you see is ten o'clock.</p></noscript>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<script is:inline type="application/json" data-hrpm-rows set:html={ld(data)} />
+
+<script>
+  import { at, clock, deposit, draw, gain, LAST, money, type Data } from './afternoon';
+  const box = document.querySelector<HTMLElement>('[data-hrpm]')!, d = JSON.parse(document.querySelector('[data-hrpm-rows]')!.textContent!) as Data;
+  const one = <T extends HTMLElement>(q: string) => box.querySelector<T>(q)!, slide = one<HTMLInputElement>('[data-slide]'), chart = one('[data-chart]'), cost = one<HTMLInputElement>('[data-cost]'), note = one('[data-note]');
+  const pick = { call: one<HTMLInputElement>('[data-side="call"]'), put: one<HTMLInputElement>('[data-side="put"]') }, sets = [...box.querySelectorAll<HTMLElement>('[data-set]')];
+  const s = { call: 727, put: 727, k: 0, cost: d.cost };
+  const say = (q: string, text: string) => { const e = one(q); if (e.textContent !== text) e.textContent = text; };
+
+  function show() {
+    const m = at(d, s.call, s.put, s.k), paid = at(d, s.call, s.put, 0).both, w = Math.max(280, chart.clientWidth);
+    for (const b of sets) b.setAttribute('aria-pressed', String(b.dataset.set === `${s.call} ${s.put}`));
+    for (const side of ['call', 'put'] as const) if (document.activeElement !== pick[side]) pick[side].value = String(s[side]);
+    slide.value = String(s.k); slide.setAttribute('aria-valuetext', clock(s.k));
+    say('[data-time]', clock(s.k));
+    say('[data-fund]', `The fund ${s.k === LAST ? 'closes' : 'stands'} at ${money(m.fund, 2)}`);
+    for (const key of ['call', 'put', 'both', 'now'] as const) say(`[data-out="${key}"]`, money(m[key]));
+    for (const [key, v] of [['buyer', m.both - paid - s.cost], ['seller', paid - m.both - s.cost]] as const) { say(`[data-out="${key}"]`, gain(v)); one(`[data-out="${key}"]`).classList.toggle('hrpm-minus', Math.round(v) < 0); }
+    say('[data-out="deposit"]', money(deposit(d, s.call, s.put)));
+    const text = m.worked ? `The last trade in the ${m.worked} was too old or too far off, so its price is worked out from the ${m.worked === 'call' ? 'put' : 'call'} and the fund.` : '';
+    say('[data-note]', text); note.hidden = !text;
+    chart.innerHTML = draw(d, s.call, s.put, s.k, w, w < 560 ? 260 : 300);
+  }
+  sets.forEach((b) => b.addEventListener('click', () => { [s.call, s.put] = b.dataset.set!.split(' ').map(Number); show(); }));
+  /** A strike counts as soon as it is one of those we have prices for; leaving the field puts the last good one back. */
+  for (const side of ['call', 'put'] as const) {
+    pick[side].addEventListener('input', () => { const x = Number(pick[side].value); if (Number.isInteger(x) && x >= d.first && x < d.first + d.calls.length) { s[side] = x; show(); } });
+    pick[side].addEventListener('blur', () => { pick[side].value = String(s[side]); });
+  }
+  slide.addEventListener('input', () => { s.k = Number(slide.value); show(); });
+  slide.addEventListener('keydown', (event) => { const by = { PageUp: 12, PageDown: -12 }[event.key]; if (by) { event.preventDefault(); s.k = Math.max(0, Math.min(LAST, s.k + by)); show(); } });
+  cost.addEventListener('input', () => { const x = Number(cost.value.replace(/[$,\s]/g, '')); if (cost.value && Number.isFinite(x) && x >= 0) { s.cost = Math.min(1000, x); show(); } });
+  cost.addEventListener('blur', () => { cost.value = String(s.cost); });
+  new ResizeObserver(show).observe(chart);
+</script>
+
+<style>
+  .hrpm { margin: 2em 0; }
+  .hrpm-in { border: 1px solid var(--line); border-radius: 10px; padding: 24px 24px 18px; font: 500 15px/1.45 Manrope, sans-serif; }
+  .hrpm p { margin: 0; }
+  .hrpm .hrpm-title { font: 600 19px/1.35 Manrope, sans-serif; letter-spacing: -.015em; color: var(--ink); }
+  .hrpm-sets { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+  .hrpm button { min-height: 44px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+  .hrpm button:hover { border-color: var(--violet); }
+  .hrpm button[aria-pressed='true'] { border-color: var(--violet); background: var(--pale); box-shadow: inset 0 0 0 1px var(--violet); }
+  .hrpm button b { display: block; font-weight: 700; color: var(--ink); line-height: 1.3; }
+  .hrpm button span { font-size: 14px; color: var(--muted); }
+  .hrpm-fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; align-items: end; }
+  .hrpm-fields label { font-size: 14px; line-height: 1.35; color: var(--text); }
+  .hrpm-fields input { display: block; box-sizing: border-box; width: 100%; height: 44px; margin-top: 6px; padding: 0 12px; border: 1px solid #b8b3c1; border-radius: 6px; background: #fff; color: var(--ink); font: 600 16px/1 Manrope, sans-serif; font-variant-numeric: tabular-nums; }
+  .hrpm-time { display: block; margin-top: 20px; }
+  .hrpm-time span { display: block; font-size: 14px; }
+  .hrpm-time b { font-size: 18px; color: var(--ink); font-variant-numeric: tabular-nums; }
+  /* The middle of the knob stands over the same moment as the dot on the drawing, whose axis takes 50 pixels on the right. */
+  .hrpm input[type='range'] { -webkit-appearance: none; appearance: none; display: block; width: calc(100% - 50px - 8px + 24px); height: 44px; margin: 0 0 0 -4px; background: transparent; cursor: ew-resize; }
+  .hrpm input[type='range']:focus-visible { outline-offset: -5px; }
+  .hrpm input[type='range']::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--lilac); }
+  .hrpm input[type='range']::-moz-range-track { height: 4px; border-radius: 2px; background: var(--lilac); }
+  .hrpm input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; box-sizing: border-box; width: 24px; height: 24px; margin-top: -10px; border: 3px solid #fff; border-radius: 50%; background: var(--violet); box-shadow: 0 0 0 1px var(--violet); }
+  .hrpm input[type='range']::-moz-range-thumb { box-sizing: border-box; width: 24px; height: 24px; border: 3px solid #fff; border-radius: 50%; background: var(--violet); box-shadow: 0 0 0 1px var(--violet); }
+  .hrpm-head b { font-size: 24px; line-height: 1.25; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .hrpm-sum { display: grid; grid-template-columns: .8fr .8fr 1fr 1.5fr; gap: 12px; margin: 10px 0 0; padding: 14px 16px; border-radius: 8px; background: var(--tint); }
+  .hrpm-sum.hrpm-books { grid-template-columns: 1fr 1fr 1.5fr; margin-top: 8px; background: none; box-shadow: inset 0 0 0 1px var(--line); }
+  .hrpm-sum dt { font-size: 14px; color: var(--muted); }
+  .hrpm-sum dd { margin: 2px 0 0; font-size: 18px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .hrpm-sum dd.hrpm-minus { color: var(--stop); }
+  .hrpm-chart { margin-top: 18px; }
+  .hrpm-chart :global(svg) { display: block; width: 100%; height: auto; overflow: visible; font: 500 12.5px/1 Manrope, sans-serif; }
+  .hrpm-chart :global(text) { fill: var(--muted); font-variant-numeric: tabular-nums; }
+  .hrpm-chart :global(.hrpm-rule) { stroke: #eeebf2; }
+  .hrpm-chart :global(.hrpm-worth) { fill: #e4dbf3; }
+  .hrpm-chart :global(.hrpm-paid) { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .hrpm-chart :global(.hrpm-so) { fill: none; stroke: var(--violet); stroke-width: 2.5; stroke-linejoin: round; }
+  .hrpm-chart :global(.hrpm-later) { fill: none; stroke: #b9aed0; stroke-width: 1.5; stroke-linejoin: round; }
+  .hrpm-chart :global(.hrpm-now) { stroke: var(--violet); stroke-width: 1; }
+  .hrpm-chart :global(.hrpm-dot) { fill: var(--violet); stroke: #fff; stroke-width: 2; }
+  .hrpm-chart :global(.hrpm-say) { fill: var(--violet); font-size: 14.5px; font-weight: 700; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+  .hrpm .hrpm-read { margin-top: 10px; font-size: 14px; color: var(--muted); }
+  .hrpm-read i { display: inline-block; width: 18px; height: 0; margin: 0 6px 4px 0; vertical-align: middle; border-top: 2.5px solid var(--violet); }
+  .hrpm-read i + i, .hrpm-read i:not(:first-child) { margin-left: 14px; }
+  .hrpm-read .hrpm-k2 { height: 11px; border: 0; background: #e4dbf3; }
+  .hrpm-read .hrpm-k3 { border-top: 2px dashed var(--ink); }
+  @media (max-width: 600px) {
+    .hrpm-in { padding: 18px 14px 14px; }
+    .hrpm-sets { grid-template-columns: 1fr; }
+    .hrpm-fields { grid-template-columns: 1fr 1fr; }
+    .hrpm-sum, .hrpm-sum.hrpm-books { grid-template-columns: 1fr 1fr; }
+    .hrpm-read i:not(:first-child) { margin-left: 0; }
+    .hrpm-chart :global(svg) { font-size: 12px; }
+  }
+</style>

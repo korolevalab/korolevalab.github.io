@@ -553,6 +553,59 @@ def lent():
     return coins + curtain()
 
 
+def valley():
+    """A valley filled up to a line: the ball has rolled up the slope, but not far enough to come out of it."""
+    fill = path("M-320 -70 L320 -70 L0 310 Z", fill=LILAC)
+    line = rect(-330, -82, 660, 26, MID)
+    ground = path("M-900 -210 L-420 -210 L0 310 L420 -210 L900 -210 L900 500 L-900 500 Z", fill=INK)
+    way = path("M-2 214 L46 154", stroke=WHITE, width=17, more=' stroke-linecap="round" stroke-dasharray="0.1 36"')
+    return fill + line + ground + way + disc(88, 88, 72, VIOLET)
+
+
+def melting():
+    """Four candles at four hours of one afternoon. They burn down slowly at first, and the last one is a pool with a flame."""
+    floor = 300
+    out = rect(-800, floor, 1600, 150, INK)
+    for x, h in ((-312, 540), (-127, 420), (58, 260)):
+        out += rect(x - 68, floor - h, 136, h, LILAC, 16) + rect(x - 7, floor - h - 44, 14, 50, INK, 7)
+        out += path(f"M{x - 68} {floor - h + 30} v64 a19 19 0 0 0 38 0 v-50 Z", LILAC)
+    x = 262
+    out += path(f"M{x - 118} {floor} C{x - 118} {floor - 46} {x - 70} {floor - 62} {x} {floor - 62} C{x + 70} {floor - 62} {x + 118} {floor - 46} {x + 118} {floor} Z", LILAC)
+    out += rect(x - 7, floor - 106, 14, 50, INK, 7)
+    return out + path(f"M{x} {floor - 326} C{x + 60} {floor - 236} {x + 78} {floor - 196} {x + 78} {floor - 164} A78 78 0 0 1 {x - 78} {floor - 164} C{x - 78} {floor - 196} {x - 60} {floor - 236} {x} {floor - 326} Z", VIOLET)
+
+
+def needle():
+    """A gauge whose needle has swung far to the right, above a counter that is still empty."""
+    at = lambda r, a: f"{r * math.sin(math.radians(a)):.0f} {170 - r * math.cos(math.radians(a)):.0f}"
+    def ring(a, b, colour, r=430, w=130):
+        big = 1 if b - a > 180 else 0
+        return path(f"M{at(r, a)} A{r} {r} 0 {big} 1 {at(r, b)} L{at(r - w, b)} A{r - w} {r - w} 0 {big} 0 {at(r - w, a)} Z", colour)
+    out = rect(-800, 330, 1600, 120, INK) + ring(-90, 24, LILAC) + ring(30, 90, VIOLET)
+    out += path(f"M{at(52, -36)} L{at(392, 54)} L{at(52, 144)} Z", INK) + disc(0, 170, 74, INK) + disc(0, 170, 26, WHITE)
+    return out
+
+
+def twentieth():
+    """Twenty contracts at five cents, and one of them came true: nineteen stay on the counter, the twentieth is lifted out."""
+    counter = rect(-800, 306, 1600, 160, LILAC)
+    slips = ""
+    for row in range(4):
+        for k in range(5):
+            x, y = -270 + 112 * k, 214 - 112 * row
+            slips += rect(x, y - 150, 92, 92, VIOLET, 12) if (row, k) == (3, 3) else rect(x, y, 92, 92, INK, 12)
+    return counter + slips
+
+
+def cups():
+    """Three cups upside down on a table. Two are shut, and through the third one you can see the ball."""
+    def cup(x, fill, rim):
+        return path(f"M{x - 88} -190 H{x + 88} L{x + 138} 210 H{x - 138} Z", fill, fill, 24) + rect(x - 164, 176, 328, 54, rim, 27)
+    out = rect(-800, 230, 1600, 220, INK)
+    out += cup(-560, MID, VIOLET) + cup(560, MID, VIOLET)
+    return out + cup(0, WHITE, LILAC) + disc(0, 78, 98, VIOLET)
+
+
 POSTS = {"apex-topstep-trailing-drawdown": drawdown, "atr-stop-loss-multiplier": atr, "beneficial-ownership-register-by-country": doors,
          "best-time-to-trade-nq-es-futures": hours, "deflated-sharpe-ratio": sharpe, "does-rsi-work-5-minute-chart": rsi,
          "how-to-check-if-a-company-is-legit-in-uae": uae, "how-to-find-out-who-owns-a-company": owner,
@@ -579,7 +632,12 @@ POSTS = {"apex-topstep-trailing-drawdown": drawdown, "atr-stop-loss-multiplier":
          "why-leveraged-etfs-lose-money": doubled,
          "how-to-size-a-prop-firm-evaluation": evaluation,
          "trade-a-hidden-real-day": hidden,
-         "trade-a-hidden-day-with-5x-leverage": lent}
+         "trade-a-hidden-day-with-5x-leverage": lent,
+         "how-to-find-the-expected-move-from-options": valley,
+         "do-0dte-options-make-money": melting,
+         "why-the-vix-jumped-to-65": needle,
+         "are-prediction-market-prices-accurate": twentieth,
+         "insider-trading-on-prediction-markets": cups}
 
 
 async def main(only=()):

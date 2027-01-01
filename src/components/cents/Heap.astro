@@ -1,0 +1,27 @@
+---
+/** What luck alone makes of a group of contracts in 4,000 runs, and where the real number lies. */
+interface Props { runs: number[]; came: number; should: number }
+const { runs, came, should } = Astro.props;
+const from = 0, to = runs.length, top = Math.max(...runs), all = runs.reduce((a, b) => a + b, 0), wide = to - from + 1, X = (v: number) => (100 * (v - from + .5)) / wide;
+---
+<div class="heap" role="img" aria-label={`In ${all} runs the number of contracts that come true lies mostly between 11 and 34, with ${should} in the middle. In the files it was ${came}.`}>
+  <div class="heap-plot">
+    {runs.map((n, k) => n > 0 && <u data-runs={n} class:list={[k <= came && 'heap-few']} style={`left:${((100 * (k - from)) / wide).toFixed(2)}%;width:${(100 / wide).toFixed(2)}%;height:${((84 * n) / top).toFixed(2)}%`}></u>)}
+    <em style={`left:${X(came).toFixed(2)}%`}></em><b class="heap-real" style={`right:${(100 - X(came)).toFixed(2)}%`}>{came} did</b>
+    <b class="heap-mid" style={`left:${X(should).toFixed(2)}%`}>{should.toFixed(0)} should</b>
+  </div>
+  <div class="heap-axis" aria-hidden="true">{Array.from({ length: Math.ceil(to / 10) }, (_, k) => 10 * k).filter((v) => v >= from && v < to).map((v) => <span style={`left:${X(v).toFixed(2)}%`}>{v}</span>)}</div>
+</div>
+<style>
+  .heap { margin-top: 14px; font: 600 14px/1.25 Manrope, sans-serif; color: var(--ink); }
+  .heap-plot { position: relative; height: 220px; }
+  .heap u { position: absolute; bottom: 0; background: #cfc9d9; box-shadow: inset -1px 0 0 #fff; }
+  .heap .heap-few { background: var(--violet); }
+  .heap em { position: absolute; top: 62px; bottom: 0; border-left: 1.5px dashed var(--violet); }
+  .heap b { position: absolute; white-space: nowrap; font-weight: 600; }
+  .heap-real { top: 62px; margin-right: 8px; color: var(--violet); }
+  .heap-mid { top: 4px; transform: translateX(-50%); color: var(--muted); }
+  .heap-axis { position: relative; height: 24px; border-top: 1px solid #c9c4d2; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .heap-axis span { position: absolute; top: 5px; transform: translateX(-50%); }
+  @media (max-width: 600px) { .heap { font-size: 12.5px; } .heap-plot { height: 190px; } }
+</style>

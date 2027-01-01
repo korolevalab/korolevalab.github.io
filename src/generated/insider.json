@@ -1,0 +1,532 @@
+{
+ "fee": 1,
+ "start": {
+  "believe": 20,
+  "know": 10,
+  "price": 30
+ },
+ "case": {
+  "steps": [
+   {
+    "when": "30 Dec, evening",
+    "shares": 14619,
+    "dollars": 1323,
+    "cents": 9.0
+   },
+   {
+    "when": "1 Jan, evening",
+    "shares": 73685,
+    "dollars": 4923,
+    "cents": 6.7
+   },
+   {
+    "when": "2 Jan, morning",
+    "shares": 90347,
+    "dollars": 6005,
+    "cents": 6.6
+   },
+   {
+    "when": "2 Jan, from 8:30 PM",
+    "shares": 82421,
+    "dollars": 6000,
+    "cents": 7.3
+   },
+   {
+    "when": "2 Jan, later",
+    "shares": 87500,
+    "dollars": 7011,
+    "cents": 8.0
+   },
+   {
+    "when": "9:58 PM",
+    "shares": 88187,
+    "dollars": 7215,
+    "cents": 8.2
+   }
+  ],
+  "post": {
+   "before": 37.5,
+   "after": 95.5
+  },
+  "shares": 436759,
+  "dollars": 32477,
+  "average": 7.4,
+  "lost": 404000,
+  "evening": {
+   "shares": 258108,
+   "dollars": 20226,
+   "from": 7.3,
+   "to": 8.2
+  }
+ },
+ "stairs": [
+  {
+   "guessers": 9,
+   "price": 28.0
+  },
+  {
+   "guessers": 6,
+   "price": 31.4
+  },
+  {
+   "guessers": 4,
+   "price": 36.0
+  },
+  {
+   "guessers": 2,
+   "price": 46.7
+  },
+  {
+   "guessers": 0,
+   "price": 100.0
+  }
+ ],
+ "groups": {
+  "happens": {
+   "name": "It happens",
+   "know": 0
+  },
+  "counted": {
+   "name": "It is counted",
+   "know": 5
+  },
+  "decided": {
+   "name": "It is decided",
+   "know": 25
+  }
+ },
+ "ten": [
+  {
+   "name": "YXLET_123126_1000",
+   "group": "happens",
+   "know": 0,
+   "contracts": 14639,
+   "trades": 69,
+   "first": 7,
+   "last": 7,
+   "top": {
+    "size": 900,
+    "at": "7:39 AM",
+    "day": "30 Dec",
+    "yes": 7,
+    "same": 11,
+    "dollars": [
+     63.0,
+     837.0
+    ]
+   },
+   "yes": 6,
+   "no": 92,
+   "gap": [
+    6.0,
+    8.0
+   ],
+   "settled": null
+  },
+  {
+   "name": "UHLAX_122926_60",
+   "group": "happens",
+   "know": 0,
+   "contracts": 3677,
+   "trades": 3,
+   "first": 98,
+   "last": 98,
+   "top": {
+    "size": 1752,
+    "at": "5:29 PM",
+    "day": "29 Dec",
+    "yes": 98,
+    "same": 1,
+    "dollars": [
+     1716.96,
+     35.04
+    ]
+   },
+   "yes": 97,
+   "no": 1,
+   "gap": [
+    97.0,
+    99.0
+   ],
+   "settled": 1
+  },
+  {
+   "name": "FES_123026_7375",
+   "group": "happens",
+   "know": 0,
+   "contracts": 9837,
+   "trades": 37,
+   "first": 90,
+   "last": 93,
+   "top": {
+    "size": 1000,
+    "at": "3:50 PM",
+    "day": "30 Dec",
+    "yes": 93,
+    "same": 5,
+    "dollars": [
+     930.0,
+     70.0
+    ]
+   },
+   "yes": 92,
+   "no": 6,
+   "gap": [
+    92.0,
+    94.0
+   ],
+   "settled": 1
+  },
+  {
+   "name": "UTLAO_1226_55000",
+   "group": "counted",
+   "know": 5,
+   "contracts": 600,
+   "trades": 1,
+   "first": 8,
+   "last": 8,
+   "top": {
+    "size": 600,
+    "at": "2:03 AM",
+    "day": "30 Dec",
+    "yes": 8,
+    "same": 1,
+    "dollars": [
+     48.0,
+     552.0
+    ]
+   },
+   "yes": 6,
+   "no": 86,
+   "gap": [
+    6.6,
+    13.6
+   ],
+   "settled": null
+  },
+  {
+   "name": "CPISP_1226_105",
+   "group": "counted",
+   "know": 5,
+   "contracts": 180,
+   "trades": 21,
+   "first": 91,
+   "last": 57,
+   "top": {
+    "size": 13,
+    "at": "8:31 AM",
+    "day": "30 Dec",
+    "yes": 59,
+    "same": 1,
+    "dollars": [
+     7.67,
+     5.33
+    ]
+   },
+   "yes": 53,
+   "no": 39,
+   "gap": [
+    53.15,
+    60.15
+   ],
+   "settled": null
+  },
+  {
+   "name": "IJC_122626_190000",
+   "group": "counted",
+   "know": 5,
+   "contracts": 62,
+   "trades": 8,
+   "first": 31,
+   "last": 35,
+   "top": {
+    "size": 14,
+    "at": "5:19 PM",
+    "day": "29 Dec",
+    "yes": 31,
+    "same": 1,
+    "dollars": [
+     4.34,
+     9.66
+    ]
+   },
+   "yes": 32,
+   "no": 60,
+   "gap": [
+    32.25,
+    39.25
+   ],
+   "settled": 0
+  },
+  {
+   "name": "EUAIA_123126_0",
+   "group": "decided",
+   "know": 25,
+   "contracts": 200,
+   "trades": 2,
+   "first": 10,
+   "last": 8,
+   "top": {
+    "size": 100,
+    "at": "1:05 PM",
+    "day": "30 Dec",
+    "yes": 8,
+    "same": 2,
+    "dollars": [
+     8.0,
+     92.0
+    ]
+   },
+   "yes": 5,
+   "no": 68,
+   "gap": [
+    5.0,
+    32.0
+   ],
+   "settled": null
+  },
+  {
+   "name": "ADDSP_123126_ZOOM",
+   "group": "decided",
+   "know": 25,
+   "contracts": 30,
+   "trades": 3,
+   "first": 7,
+   "last": 3,
+   "top": {
+    "size": 10,
+    "at": "1:27 PM",
+    "day": "30 Dec",
+    "yes": 3,
+    "same": 3,
+    "dollars": [
+     0.3,
+     9.7
+    ]
+   },
+   "yes": 1,
+   "no": 71,
+   "gap": [
+    1.25,
+    28.25
+   ],
+   "settled": null
+  },
+  {
+   "name": "USTRF_123126_EU",
+   "group": "decided",
+   "know": 25,
+   "contracts": 41,
+   "trades": 5,
+   "first": 29,
+   "last": 25,
+   "top": {
+    "size": 9,
+    "at": "1:43 AM",
+    "day": "30 Dec",
+    "yes": 25,
+    "same": 4,
+    "dollars": [
+     2.25,
+     6.75
+    ]
+   },
+   "yes": 17,
+   "no": 55,
+   "gap": [
+    17.75,
+    44.75
+   ],
+   "settled": null
+  },
+  {
+   "name": "IPOCO_123126_Discord",
+   "group": "decided",
+   "know": 25,
+   "contracts": 20,
+   "trades": 2,
+   "first": 10,
+   "last": 8,
+   "top": {
+    "size": 10,
+    "at": "4:24 PM",
+    "day": "30 Dec",
+    "yes": 8,
+    "same": 2,
+    "dollars": [
+     0.8,
+     9.2
+    ]
+   },
+   "yes": 5,
+   "no": 68,
+   "gap": [
+    5.0,
+    32.0
+   ],
+   "settled": null
+  }
+ ],
+ "day": {
+  "pairs": 8490,
+  "contracts": 243321,
+  "big": {
+   "trades": 16,
+   "happens": 15
+  },
+  "groups": {
+   "happens": 239719,
+   "counted": 2094,
+   "decided": 434
+  },
+  "clock": {
+   "trades": 18,
+   "contracts": 7,
+   "seconds": 961
+  },
+  "early": {
+   "contracts": 57,
+   "yes": 48.97,
+   "no": 8.03
+  },
+  "spain": [
+   [
+    "2026-12-29T23:10:11",
+    91,
+    9
+   ],
+   [
+    "2026-12-29T23:40:12",
+    89,
+    9
+   ],
+   [
+    "2026-12-30T00:10:13",
+    87,
+    9
+   ],
+   [
+    "2026-12-30T00:40:14",
+    85,
+    9
+   ],
+   [
+    "2026-12-30T01:10:15",
+    83,
+    9
+   ],
+   [
+    "2026-12-30T02:10:02",
+    83,
+    5
+   ],
+   [
+    "2026-12-30T02:40:02",
+    81,
+    7
+   ],
+   [
+    "2026-12-30T03:15:01",
+    79,
+    9
+   ],
+   [
+    "2026-12-30T03:31:02",
+    77,
+    9
+   ],
+   [
+    "2026-12-30T03:47:03",
+    77,
+    5
+   ],
+   [
+    "2026-12-30T04:03:04",
+    75,
+    9
+   ],
+   [
+    "2026-12-30T04:19:05",
+    73,
+    9
+   ],
+   [
+    "2026-12-30T04:35:06",
+    71,
+    9
+   ],
+   [
+    "2026-12-30T04:51:07",
+    69,
+    9
+   ],
+   [
+    "2026-12-30T05:07:07",
+    67,
+    9
+   ],
+   [
+    "2026-12-30T05:23:07",
+    67,
+    5
+   ],
+   [
+    "2026-12-30T05:39:07",
+    65,
+    9
+   ],
+   [
+    "2026-12-30T05:55:07",
+    63,
+    9
+   ],
+   [
+    "2026-12-30T06:11:07",
+    61,
+    9
+   ],
+   [
+    "2026-12-30T08:31:02",
+    59,
+    13
+   ],
+   [
+    "2026-12-30T08:31:13",
+    57,
+    10
+   ]
+  ]
+ },
+ "website": {
+  "november": 105.023,
+  "by_month": [
+   104.76,
+   104.87
+  ],
+  "by_year": [
+   104.78,
+   104.88
+  ],
+  "tuition": {
+   "without": 53331,
+   "with": 56911
+  },
+  "airport": [
+   [
+    "10:10 AM",
+    60.8
+   ],
+   [
+    "2:15 PM",
+    62.6
+   ]
+  ]
+ },
+ "speech": {
+  "believe": 60,
+  "price": 45,
+  "spoils": 23.3,
+  "right": 39,
+  "of": 43
+ }
+}

@@ -1,0 +1,1015 @@
+{
+ "case": {
+  "open": 23.39,
+  "high": 65.73,
+  "low": 23.39,
+  "close": 38.57,
+  "month": 19.0,
+  "bids": {
+   "28": 61.0,
+   "80": 50.9
+  }
+ },
+ "check": {
+  "ours": 13.9278,
+  "cboe": 13.93,
+  "options": 267
+ },
+ "falls": {
+  "days": 9349,
+  "both": 9317,
+  "first": "1990-01-02",
+  "apart": 19,
+  "wrong": [
+   {
+    "date": "2005-07-25",
+    "high": 36.56,
+    "close": 11.1,
+    "fall": 25.46,
+    "percent": 69.6,
+    "yahoo": 11.28,
+    "shares": -0.4,
+    "range": 0.8,
+    "wrong": true
+   },
+   {
+    "date": "2004-01-21",
+    "high": 36.55,
+    "close": 14.34,
+    "fall": 22.21,
+    "percent": 60.8,
+    "yahoo": 15.63,
+    "shares": 0.8,
+    "range": 1.3,
+    "wrong": true
+   },
+   {
+    "date": "2004-09-27",
+    "high": 31.36,
+    "close": 14.62,
+    "fall": 16.74,
+    "percent": 53.4,
+    "yahoo": 15.09,
+    "shares": -0.6,
+    "range": 0.6,
+    "wrong": true
+   },
+   {
+    "date": "2005-06-06",
+    "high": 26.83,
+    "close": 12.28,
+    "fall": 14.55,
+    "percent": 54.2,
+    "yahoo": 13.0,
+    "shares": 0.1,
+    "range": 0.5,
+    "wrong": true
+   },
+   {
+    "date": "2008-07-16",
+    "high": 38.84,
+    "close": 25.1,
+    "fall": 13.74,
+    "percent": 35.4,
+    "yahoo": 28.32,
+    "shares": 2.5,
+    "range": 2.8,
+    "wrong": true
+   },
+   {
+    "date": "2005-02-01",
+    "high": 20.13,
+    "close": 12.03,
+    "fall": 8.1,
+    "percent": 40.2,
+    "yahoo": 13.02,
+    "shares": 0.7,
+    "range": 0.8,
+    "wrong": true
+   },
+   {
+    "date": "2013-10-30",
+    "high": 21.26,
+    "close": 13.65,
+    "fall": 7.61,
+    "percent": 35.8,
+    "yahoo": 14.35,
+    "shares": -0.5,
+    "range": 1.0,
+    "wrong": true
+   }
+  ],
+  "points": [
+   {
+    "date": "2024-08-05",
+    "high": 65.73,
+    "close": 38.57,
+    "fall": 27.16,
+    "percent": 41.3,
+    "yahoo": 65.73,
+    "shares": 0.7,
+    "range": 2.6,
+    "wrong": false
+   },
+   {
+    "date": "2005-07-25",
+    "high": 36.56,
+    "close": 11.1,
+    "fall": 25.46,
+    "percent": 69.6,
+    "yahoo": 11.28,
+    "shares": -0.4,
+    "range": 0.8,
+    "wrong": true
+   },
+   {
+    "date": "2025-04-09",
+    "high": 57.96,
+    "close": 33.62,
+    "fall": 24.34,
+    "percent": 42.0,
+    "yahoo": 57.96,
+    "shares": 9.9,
+    "range": 10.8,
+    "wrong": false
+   },
+   {
+    "date": "2004-01-21",
+    "high": 36.55,
+    "close": 14.34,
+    "fall": 22.21,
+    "percent": 60.8,
+    "yahoo": 15.63,
+    "shares": 0.8,
+    "range": 1.3,
+    "wrong": true
+   },
+   {
+    "date": "2018-02-06",
+    "high": 50.3,
+    "close": 29.98,
+    "fall": 20.32,
+    "percent": 40.4,
+    "yahoo": 50.3,
+    "shares": 3.1,
+    "range": 4.2,
+    "wrong": false
+   },
+   {
+    "date": "2020-03-13",
+    "high": 77.57,
+    "close": 57.83,
+    "fall": 19.74,
+    "percent": 25.4,
+    "yahoo": 77.57,
+    "shares": 5.5,
+    "range": 8.8,
+    "wrong": false
+   },
+   {
+    "date": "2008-10-20",
+    "high": 70.4,
+    "close": 52.97,
+    "fall": 17.43,
+    "percent": 24.8,
+    "yahoo": 70.4,
+    "shares": 4.4,
+    "range": 4.4,
+    "wrong": false
+   },
+   {
+    "date": "1997-10-28",
+    "high": 48.64,
+    "close": 31.22,
+    "fall": 17.42,
+    "percent": 35.8,
+    "yahoo": 48.64,
+    "shares": 5.1,
+    "range": 7.9,
+    "wrong": false
+   },
+   {
+    "date": "2004-09-27",
+    "high": 31.36,
+    "close": 14.62,
+    "fall": 16.74,
+    "percent": 53.4,
+    "yahoo": 15.09,
+    "shares": -0.6,
+    "range": 0.6,
+    "wrong": true
+   },
+   {
+    "date": "2008-10-13",
+    "high": 71.42,
+    "close": 54.99,
+    "fall": 16.43,
+    "percent": 23.0,
+    "yahoo": 71.42,
+    "shares": 9.9,
+    "range": 10.3,
+    "wrong": false
+   },
+   {
+    "date": "2020-03-23",
+    "high": 76.74,
+    "close": 61.59,
+    "fall": 15.15,
+    "percent": 19.7,
+    "yahoo": 76.74,
+    "shares": -2.3,
+    "range": 5.0,
+    "wrong": false
+   },
+   {
+    "date": "2005-06-06",
+    "high": 26.83,
+    "close": 12.28,
+    "fall": 14.55,
+    "percent": 54.2,
+    "yahoo": 13.0,
+    "shares": 0.1,
+    "range": 0.5,
+    "wrong": true
+   }
+  ],
+  "percent": [
+   {
+    "date": "2005-07-25",
+    "high": 36.56,
+    "close": 11.1,
+    "fall": 25.46,
+    "percent": 69.6,
+    "yahoo": 11.28,
+    "shares": -0.4,
+    "range": 0.8,
+    "wrong": true
+   },
+   {
+    "date": "2004-01-21",
+    "high": 36.55,
+    "close": 14.34,
+    "fall": 22.21,
+    "percent": 60.8,
+    "yahoo": 15.63,
+    "shares": 0.8,
+    "range": 1.3,
+    "wrong": true
+   },
+   {
+    "date": "2005-06-06",
+    "high": 26.83,
+    "close": 12.28,
+    "fall": 14.55,
+    "percent": 54.2,
+    "yahoo": 13.0,
+    "shares": 0.1,
+    "range": 0.5,
+    "wrong": true
+   },
+   {
+    "date": "2004-09-27",
+    "high": 31.36,
+    "close": 14.62,
+    "fall": 16.74,
+    "percent": 53.4,
+    "yahoo": 15.09,
+    "shares": -0.6,
+    "range": 0.6,
+    "wrong": true
+   },
+   {
+    "date": "2025-04-09",
+    "high": 57.96,
+    "close": 33.62,
+    "fall": 24.34,
+    "percent": 42.0,
+    "yahoo": 57.96,
+    "shares": 9.9,
+    "range": 10.8,
+    "wrong": false
+   },
+   {
+    "date": "2024-08-05",
+    "high": 65.73,
+    "close": 38.57,
+    "fall": 27.16,
+    "percent": 41.3,
+    "yahoo": 65.73,
+    "shares": 0.7,
+    "range": 2.6,
+    "wrong": false
+   },
+   {
+    "date": "2018-02-06",
+    "high": 50.3,
+    "close": 29.98,
+    "fall": 20.32,
+    "percent": 40.4,
+    "yahoo": 50.3,
+    "shares": 3.1,
+    "range": 4.2,
+    "wrong": false
+   },
+   {
+    "date": "2005-02-01",
+    "high": 20.13,
+    "close": 12.03,
+    "fall": 8.1,
+    "percent": 40.2,
+    "yahoo": 13.02,
+    "shares": 0.7,
+    "range": 0.8,
+    "wrong": true
+   },
+   {
+    "date": "1997-10-28",
+    "high": 48.64,
+    "close": 31.22,
+    "fall": 17.42,
+    "percent": 35.8,
+    "yahoo": 48.64,
+    "shares": 5.1,
+    "range": 7.9,
+    "wrong": false
+   },
+   {
+    "date": "2013-10-30",
+    "high": 21.26,
+    "close": 13.65,
+    "fall": 7.61,
+    "percent": 35.8,
+    "yahoo": 14.35,
+    "shares": -0.5,
+    "range": 1.0,
+    "wrong": true
+   },
+   {
+    "date": "2008-07-16",
+    "high": 38.84,
+    "close": 25.1,
+    "fall": 13.74,
+    "percent": 35.4,
+    "yahoo": 28.32,
+    "shares": 2.5,
+    "range": 2.8,
+    "wrong": true
+   },
+   {
+    "date": "2016-11-09",
+    "high": 21.48,
+    "close": 14.38,
+    "fall": 7.1,
+    "percent": 33.1,
+    "yahoo": 21.48,
+    "shares": 1.5,
+    "range": 2.1,
+    "wrong": false
+   }
+  ],
+  "clean_points": [
+   {
+    "date": "2024-08-05",
+    "high": 65.73,
+    "close": 38.57,
+    "fall": 27.16,
+    "percent": 41.3,
+    "yahoo": 65.73,
+    "shares": 0.7,
+    "range": 2.6,
+    "wrong": false
+   },
+   {
+    "date": "2025-04-09",
+    "high": 57.96,
+    "close": 33.62,
+    "fall": 24.34,
+    "percent": 42.0,
+    "yahoo": 57.96,
+    "shares": 9.9,
+    "range": 10.8,
+    "wrong": false
+   },
+   {
+    "date": "2018-02-06",
+    "high": 50.3,
+    "close": 29.98,
+    "fall": 20.32,
+    "percent": 40.4,
+    "yahoo": 50.3,
+    "shares": 3.1,
+    "range": 4.2,
+    "wrong": false
+   },
+   {
+    "date": "2020-03-13",
+    "high": 77.57,
+    "close": 57.83,
+    "fall": 19.74,
+    "percent": 25.4,
+    "yahoo": 77.57,
+    "shares": 5.5,
+    "range": 8.8,
+    "wrong": false
+   },
+   {
+    "date": "2008-10-20",
+    "high": 70.4,
+    "close": 52.97,
+    "fall": 17.43,
+    "percent": 24.8,
+    "yahoo": 70.4,
+    "shares": 4.4,
+    "range": 4.4,
+    "wrong": false
+   },
+   {
+    "date": "1997-10-28",
+    "high": 48.64,
+    "close": 31.22,
+    "fall": 17.42,
+    "percent": 35.8,
+    "yahoo": 48.64,
+    "shares": 5.1,
+    "range": 7.9,
+    "wrong": false
+   },
+   {
+    "date": "2008-10-13",
+    "high": 71.42,
+    "close": 54.99,
+    "fall": 16.43,
+    "percent": 23.0,
+    "yahoo": 71.42,
+    "shares": 9.9,
+    "range": 10.3,
+    "wrong": false
+   },
+   {
+    "date": "2020-03-23",
+    "high": 76.74,
+    "close": 61.59,
+    "fall": 15.15,
+    "percent": 19.7,
+    "yahoo": 76.74,
+    "shares": -2.3,
+    "range": 5.0,
+    "wrong": false
+   },
+   {
+    "date": "2025-04-10",
+    "high": 54.87,
+    "close": 40.72,
+    "fall": 14.15,
+    "percent": 25.8,
+    "yahoo": 54.87,
+    "shares": -1.6,
+    "range": 4.7,
+    "wrong": false
+   },
+   {
+    "date": "2008-10-16",
+    "high": 81.17,
+    "close": 67.61,
+    "fall": 13.56,
+    "percent": 16.7,
+    "yahoo": 81.17,
+    "shares": 4.1,
+    "range": 9.5,
+    "wrong": false
+   }
+  ],
+  "clean_percent": [
+   {
+    "date": "2025-04-09",
+    "high": 57.96,
+    "close": 33.62,
+    "fall": 24.34,
+    "percent": 42.0,
+    "yahoo": 57.96,
+    "shares": 9.9,
+    "range": 10.8,
+    "wrong": false
+   },
+   {
+    "date": "2024-08-05",
+    "high": 65.73,
+    "close": 38.57,
+    "fall": 27.16,
+    "percent": 41.3,
+    "yahoo": 65.73,
+    "shares": 0.7,
+    "range": 2.6,
+    "wrong": false
+   },
+   {
+    "date": "2018-02-06",
+    "high": 50.3,
+    "close": 29.98,
+    "fall": 20.32,
+    "percent": 40.4,
+    "yahoo": 50.3,
+    "shares": 3.1,
+    "range": 4.2,
+    "wrong": false
+   },
+   {
+    "date": "1997-10-28",
+    "high": 48.64,
+    "close": 31.22,
+    "fall": 17.42,
+    "percent": 35.8,
+    "yahoo": 48.64,
+    "shares": 5.1,
+    "range": 7.9,
+    "wrong": false
+   },
+   {
+    "date": "2016-11-09",
+    "high": 21.48,
+    "close": 14.38,
+    "fall": 7.1,
+    "percent": 33.1,
+    "yahoo": 21.48,
+    "shares": 1.5,
+    "range": 2.1,
+    "wrong": false
+   },
+   {
+    "date": "2024-12-20",
+    "high": 26.51,
+    "close": 18.36,
+    "fall": 8.15,
+    "percent": 30.7,
+    "yahoo": 26.51,
+    "shares": 1.5,
+    "range": 2.6,
+    "wrong": false
+   },
+   {
+    "date": "2018-02-09",
+    "high": 41.06,
+    "close": 29.06,
+    "fall": 12.0,
+    "percent": 29.2,
+    "yahoo": 41.06,
+    "shares": 0.7,
+    "range": 4.2,
+    "wrong": false
+   },
+   {
+    "date": "2025-10-17",
+    "high": 28.99,
+    "close": 20.78,
+    "fall": 8.21,
+    "percent": 28.3,
+    "yahoo": 28.99,
+    "shares": 0.8,
+    "range": 1.1,
+    "wrong": false
+   },
+   {
+    "date": "2026-03-09",
+    "high": 35.3,
+    "close": 25.5,
+    "fall": 9.8,
+    "percent": 27.8,
+    "yahoo": 35.3,
+    "shares": 1.4,
+    "range": 2.6,
+    "wrong": false
+   },
+   {
+    "date": "2011-08-09",
+    "high": 47.56,
+    "close": 35.06,
+    "fall": 12.5,
+    "percent": 26.3,
+    "yahoo": 47.56,
+    "shares": 4.7,
+    "range": 6.5,
+    "wrong": false
+   }
+  ],
+  "rank": 6
+ },
+ "futures": {
+  "rows": [
+   {
+    "date": "2024-08-05",
+    "index": 65.73,
+    "close": 38.57,
+    "future": 37.1,
+    "days": 16,
+    "gap": 28.63
+   },
+   {
+    "date": "2025-04-09",
+    "index": 57.96,
+    "close": 33.62,
+    "future": 44.01,
+    "days": 7,
+    "gap": 13.95
+   },
+   {
+    "date": "2018-02-06",
+    "index": 50.3,
+    "close": 29.98,
+    "future": 33.25,
+    "days": 8,
+    "gap": 17.05
+   },
+   {
+    "date": "2020-03-13",
+    "index": 77.57,
+    "close": 57.83,
+    "future": 65.0,
+    "days": 5,
+    "gap": 12.57
+   },
+   {
+    "date": "2020-03-23",
+    "index": 76.74,
+    "close": 61.59,
+    "future": 72.5,
+    "days": 23,
+    "gap": 4.24
+   },
+   {
+    "date": "2025-04-10",
+    "index": 54.87,
+    "close": 40.72,
+    "future": 40.6,
+    "days": 6,
+    "gap": 14.27
+   },
+   {
+    "date": "2025-04-07",
+    "index": 60.13,
+    "close": 46.98,
+    "future": 40.2,
+    "days": 9,
+    "gap": 19.93
+   },
+   {
+    "date": "2015-08-24",
+    "index": 53.29,
+    "close": 40.74,
+    "future": 27.5,
+    "days": 23,
+    "gap": 25.79
+   }
+  ],
+  "month": {
+   "open": 23.0,
+   "high": 37.1,
+   "low": 22.65,
+   "close": 31.0,
+   "settle": 32.0986,
+   "total_volume": 327852.0,
+   "open_interest": 164777.0
+  },
+  "week": {
+   "open": 0.0,
+   "high": 31.0,
+   "low": 174.85,
+   "close": 0.0,
+   "settle": 32.0986,
+   "total_volume": 0.0,
+   "open_interest": 5.0,
+   "middle": 102.925
+  },
+  "week_end": 22.88,
+  "week_before": 23.375
+ },
+ "mornings": {
+  "days": 41,
+  "first": "2026-11-04",
+  "median": 0.01,
+  "fell": 19,
+  "most_up": 0.67,
+  "most_down": -0.8,
+  "high_before": 18
+ },
+ "fund": {
+  "days": 29,
+  "strikes": 24,
+  "listed": 27,
+  "first": 505.0,
+  "last": 850.0,
+  "forward": 725.01,
+  "centre": 723.0,
+  "bids": 17.14,
+  "middles": 17.22,
+  "asks": 17.3,
+  "square": 296.5,
+  "alone": {
+   "b": 1,
+   "a": 28,
+   "bids": 17.14,
+   "middles": 65.96,
+   "asks": 91.7,
+   "width": 187
+  },
+  "wide": {
+   "b": 9,
+   "a": 20,
+   "bids": 51.49,
+   "middles": 65.79,
+   "asks": 77.5,
+   "width": 78
+  },
+  "four": 27.33,
+  "example": [
+   {
+    "strike": 580,
+    "bid": 36,
+    "ask": 37,
+    "adds": 6.8,
+    "ten": 38.0
+   },
+   {
+    "strike": 595,
+    "bid": 44,
+    "ask": 45,
+    "adds": 5.5,
+    "ten": 30.7
+   },
+   {
+    "strike": 615,
+    "bid": 59,
+    "ask": 60,
+    "adds": 7.9,
+    "ten": 43.9
+   }
+  ],
+  "example_index": 19.72,
+  "example_square": 388.8,
+  "spring": {
+   "close": 52.33,
+   "days": 31,
+   "first": 395.0,
+   "forward": 499.56,
+   "bids": 44.37,
+   "middles": 44.57,
+   "asks": 44.76
+  }
+ },
+ "pretzels": {
+  "days": 50,
+  "share": 88.65,
+  "rows": [
+   {
+    "strike": 60.0,
+    "side": "put",
+    "bid": 5,
+    "ask": 490,
+    "middle": 247.5,
+    "last": {
+     "price": 2.3,
+     "date": "2026-07-27"
+    }
+   },
+   {
+    "strike": 65.0,
+    "side": "put",
+    "bid": 15,
+    "ask": 380,
+    "middle": 197.5,
+    "last": {
+     "price": 0.85,
+     "date": "2026-11-03"
+    }
+   },
+   {
+    "strike": 70.0,
+    "side": "put",
+    "bid": 30,
+    "ask": 370,
+    "middle": 200.0,
+    "last": {
+     "price": 0.8,
+     "date": "2026-11-25"
+    }
+   },
+   {
+    "strike": 75.0,
+    "side": "put",
+    "bid": 5,
+    "ask": 409,
+    "middle": 207.0,
+    "last": null
+   },
+   {
+    "strike": 80.0,
+    "side": "put",
+    "bid": 15,
+    "ask": 430,
+    "middle": 222.5,
+    "last": {
+     "price": 1.92,
+     "date": "2026-12-30"
+    }
+   },
+   {
+    "strike": 85.0,
+    "side": "put",
+    "bid": 70,
+    "ask": 540,
+    "middle": 305.0,
+    "last": null
+   },
+   {
+    "strike": 85.0,
+    "side": "call",
+    "bid": 490,
+    "ask": 950,
+    "middle": 720.0,
+    "last": {
+     "price": 10.0,
+     "date": "2026-12-28"
+    }
+   },
+   {
+    "strike": 90.0,
+    "side": "call",
+    "bid": 200,
+    "ask": 650,
+    "middle": 425.0,
+    "last": {
+     "price": 6.4,
+     "date": "2026-12-28"
+    }
+   },
+   {
+    "strike": 95.0,
+    "side": "call",
+    "bid": 5,
+    "ask": 409,
+    "middle": 207.0,
+    "last": {
+     "price": 1.25,
+     "date": "2026-09-23"
+    }
+   },
+   {
+    "strike": 100.0,
+    "side": "call",
+    "bid": 25,
+    "ask": 500,
+    "middle": 262.5,
+    "last": {
+     "price": 1.75,
+     "date": "2026-12-29"
+    }
+   },
+   {
+    "strike": 105.0,
+    "side": "call",
+    "bid": 20,
+    "ask": 380,
+    "middle": 200.0,
+    "last": null
+   },
+   {
+    "strike": 110.0,
+    "side": "call",
+    "bid": 0,
+    "ask": 370,
+    "middle": 185.0,
+    "last": null
+   },
+   {
+    "strike": 115.0,
+    "side": "call",
+    "bid": 0,
+    "ask": 490,
+    "middle": 245.0,
+    "last": null
+   }
+  ],
+  "clash": [
+   [
+    "put",
+    60.0,
+    65.0
+   ],
+   [
+    "put",
+    60.0,
+    70.0
+   ],
+   [
+    "put",
+    60.0,
+    75.0
+   ],
+   [
+    "put",
+    60.0,
+    80.0
+   ],
+   [
+    "call",
+    100.0,
+    95.0
+   ],
+   [
+    "call",
+    115.0,
+    95.0
+   ],
+   [
+    "call",
+    115.0,
+    105.0
+   ],
+   [
+    "call",
+    115.0,
+    110.0
+   ]
+  ],
+  "forward": 89.1,
+  "centre": 85.0,
+  "counted": 10,
+  "bids": 20.81,
+  "middles": 53.72,
+  "asks": 73.07,
+  "moves": 31,
+  "biggest": 9.1,
+  "used": [
+   {
+    "strike": 60.0,
+    "side": "put",
+    "gap": 5.0,
+    "adds": 501.9
+   },
+   {
+    "strike": 65.0,
+    "side": "put",
+    "gap": 5.0,
+    "adds": 341.2
+   },
+   {
+    "strike": 70.0,
+    "side": "put",
+    "gap": 5.0,
+    "adds": 298.0
+   },
+   {
+    "strike": 75.0,
+    "side": "put",
+    "gap": 5.0,
+    "adds": 268.6
+   },
+   {
+    "strike": 80.0,
+    "side": "put",
+    "gap": 5.0,
+    "adds": 253.8
+   },
+   {
+    "strike": 85.0,
+    "side": "put",
+    "gap": 2.5,
+    "adds": 154.1
+   },
+   {
+    "strike": 85.0,
+    "side": "call",
+    "gap": 2.5,
+    "adds": 363.7
+   },
+   {
+    "strike": 90.0,
+    "side": "call",
+    "gap": 5.0,
+    "adds": 383.0
+   },
+   {
+    "strike": 95.0,
+    "side": "call",
+    "gap": 5.0,
+    "adds": 167.4
+   },
+   {
+    "strike": 100.0,
+    "side": "call",
+    "gap": 5.0,
+    "adds": 191.6
+   },
+   {
+    "strike": 105.0,
+    "side": "call",
+    "gap": 5.0,
+    "adds": 132.4
+   }
+  ],
+  "break_even": 55.1
+ },
+ "evening": {
+  "high": 19.47,
+  "close": 17.69
+ }
+}

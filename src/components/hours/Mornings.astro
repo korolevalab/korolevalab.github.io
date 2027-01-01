@@ -1,0 +1,21 @@
+---
+/** One column for each trading day of a month: what a seller won or lost, in dollars. */
+interface Props { rows: { day: string; seller: number }[]; name: string }
+const { rows, name } = Astro.props, hi = 400, lo = -1400, H = hi - lo, worst = Math.min(...rows.map((r) => r.seller)), usd = (v: number) => `${v < 0 ? '−' : v > 0 ? '+' : ''}$${Math.abs(v).toLocaleString('en-US')}`;
+---
+<div class="hrmor" role="img" aria-label={rows.map((r) => `${r.day} ${usd(r.seller)}`).join(', ')}>
+  {[0, -500, -1000].map((v) => <i style={`top:${((100 * (hi - v)) / H).toFixed(2)}%`}><span>{usd(v)}</span></i>)}
+  {rows.map((r, k) => <div class="hrmor-day"><u class:list={[r.seller < 0 && 'hrmor-lost']} data-value={r.seller} style={`top:${((100 * (hi - Math.max(0, r.seller))) / H).toFixed(2)}%;height:${((100 * Math.abs(r.seller)) / H).toFixed(2)}%`}></u>{r.seller === worst && <b style={`top:${((100 * (hi - r.seller)) / H).toFixed(2)}%`}>{name}</b>}{[0, 4, 7, 11, 14, 17, 20].includes(k) && <em>{parseInt(r.day)}</em>}</div>)}
+</div>
+<style>
+  .hrmor { position: relative; display: flex; gap: 4px; height: 300px; margin: 16px 62px 34px 0; font: 600 14px/1.25 Manrope, sans-serif; font-variant-numeric: tabular-nums; }
+  .hrmor > i { position: absolute; left: 0; right: 0; border-top: 1px solid #eeebf2; }
+  .hrmor > i:first-child { border-color: #8d8699; }
+  .hrmor > i span { position: absolute; left: calc(100% + 8px); top: -9px; font-style: normal; font-weight: 500; color: var(--muted); white-space: nowrap; }
+  .hrmor-day { position: relative; flex: 1 1 0; min-width: 0; }
+  .hrmor-day u { position: absolute; left: 0; right: 0; background: var(--violet); }
+  .hrmor-day u.hrmor-lost { background: var(--stop); }
+  .hrmor-day b { position: absolute; left: 0; margin-top: 6px; white-space: nowrap; color: var(--stop); }
+  .hrmor-day em { position: absolute; left: 50%; top: calc(100% + 8px); transform: translateX(-50%); font-style: normal; font-weight: 500; color: var(--muted); }
+  @media (max-width: 600px) { .hrmor { gap: 2px; height: 260px; margin-right: 54px; font-size: 12.5px; } .hrmor > i span { left: calc(100% + 5px); } }
+</style>

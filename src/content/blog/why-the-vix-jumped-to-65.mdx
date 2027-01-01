@@ -1,0 +1,210 @@
+---
+title: "A fear gauge that nobody had traded"
+search: "Why the VIX jumped to 65 in August 2024"
+summary: "On 5 August 2024 the VIX showed 65.73 before the market had opened. Learn to tell a price somebody paid from a number worked out of offers."
+topic: "Trading"
+date: "2027-01-01"
+sources:
+  - "The offers behind the jump: Karamfil Todorov and Grigory Vilkov, <a href=\"https://www.bis.org/publications/bulletin-95-anatomy-vix-spike-august-2024.pdf\">Anatomy of the VIX spike in August 2024</a>, BIS Bulletin 95, October 2024"
+  - "The index: Cboe's <a href=\"https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv\">daily history of the VIX</a>, its <a href=\"https://cdn.cboe.com/api/global/us_indices/governance/Volatility_Index_Methodology_Cboe_Volatility_Index.pdf\">method paper</a> and its <a href=\"https://cdn.cboe.com/api/global/us_indices/governance/Cboe_Volatility_Index_Mathematics_Methodology.pdf\">mathematics paper</a> of 21 December 2026. Second source: Yahoo Finance"
+  - "VIX futures: Cboe's daily files, for example <a href=\"https://cdn.cboe.com/data/us/futures/market_statistics/historical_data/VX/VX_2024-08-21.csv\">August 2024</a>"
+  - "Bids and asks of options on SPY and J&J Snack Foods: archive <a href=\"https://www.dolthub.com/repositories/post-no-preference/options\">options</a> by post-no-preference at DoltHub, licence <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>. We picked two expiries. Last trades: Yahoo Finance"
+  - "Losses: Reuters, as reported by <a href=\"https://hedgeweek.com/news/volatility-short-leaves-traders-nursing-big-losses-after-stock-market-plunge\">Hedgeweek</a>, 9 August 2024"
+---
+
+import Clip from '../../components/gauge/Clip.astro';
+import Dearest from '../../components/gauge/Dearest.astro';
+import Falls from '../../components/gauge/Falls.astro';
+import Offers from '../../components/gauge/Offers.astro';
+import Widen from '../../components/gauge/Widen.astro';
+import Eq from '../../components/Eq.astro';
+import Figure from '../../components/Figure.astro';
+import Shot from '../../components/place/Shot.astro';
+import Table from '../../components/Table.astro';
+import day from '../../assets/gauge/day.webp';
+import d from '../../generated/gauge.json';
+
+{/* All numbers come from python/gauge.py. */}
+
+export const c = d.case;
+export const fu = d.futures;
+export const f = d.fund;
+export const p = d.pretzels;
+export const m = d.mornings;
+export const n = (v) => v.toLocaleString('en-US');
+export const usd = (cents) => `$${(cents / 100).toFixed(Number.isInteger(cents) ? 2 : 3)}`;
+export const bare = (cents) => usd(cents).slice(1);
+export const brief = (x) => new Date(`${x}T12:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }).replace('Sept', 'Sep');
+export const wrong = Object.fromEntries(d.falls.wrong.map((x) => [x.date, x]));
+export const top = Object.fromEntries(d.falls.clean_points.map((x) => [x.date, x]));
+export const o = (k, side) => p.rows.find((r) => r.strike === k && r.side === side);
+
+On Monday 5 August 2024, about an hour before the American stock market opened, the VIX stood at {c.high}. It's known as the fear gauge, and on Friday evening it had been at {c.open}. Only in 2008 and in March 2020 had it ever been higher.
+
+Shares in Japan had just lost [12 percent](https://www.bis.org/publications/bulletin-95-anatomy-vix-spike-august-2024.pdf), so there was something to be afraid of. Yet by the close the gauge was down to {c.close}, with the S&P 500 only {top['2024-08-05'].shares} percent above its opening.
+
+<Clip src={day} alt="A chart of 5 August 2024 from three in the morning to four in the afternoon, New York time. The VIX climbs from 35 after four o'clock to almost 66 at half past eight, is at 56 when the market opens, falls to 43 within half an hour and ends near 39. Before the opening the line is dotted. A second line, the volatility of options near the current level of the index, rises much less, from 27 to 42.">Red is the VIX, in New York time. Dotted: the stock market was still closed. From <a href="https://www.bis.org/publications/bulletin-95-anatomy-vix-spike-august-2024.pdf">BIS Bulletin 95</a>, Graph 1.C.</Clip>
+
+You can't buy the VIX. You can buy a future on it, a contract settled by what the VIX will be on a fixed later day. That Monday {n(fu.month.total_volume)} contracts of the nearest month changed hands, and the dearest [cost {fu.month.high.toFixed(2)}](https://cdn.cboe.com/data/us/futures/market_statistics/historical_data/VX/VX_2024-08-21.csv).
+
+So why did the VIX jump to 65? Because it's worked out from offers and needs no trade. It takes the middle between what buyers bid and what sellers ask, for hundreds of options. Before the opening hardly anybody trades. That morning the dealers who make the offers raised their asks far more than their bids. The middles went up, and the gauge with them.
+
+## Three kinds of numbers
+
+**Paid.** Somebody bought and somebody sold at this price. The screen calls it last, and it may be a second old or five months.
+
+**Offered.** The bid is the most that anybody will pay you right now, the ask the least for which anybody will sell. You can have these, until they are taken back.
+
+**Worked out.** A middle, or an index. Nobody has to have paid it or to be offering it.
+
+<Shot name="floor" from="gauge" alt="Black and white photo of a large trading hall. A crowd stands close together on the floor, others sit at desks with telephones in front of it, and quotation boards run along the wall above.">Chicago Board of Trade, 31 May 1973. A price here took two people who agreed. Photo: <a href="https://commons.wikimedia.org/wiki/File:20120105-OC-AMW-0425_(7042322619).jpg">National Archives</a>, public domain.</Shot>
+
+## How an ask moves the gauge
+
+A put is the right to sell something at a fixed price, the strike, until a fixed day, the expiry. On the evening of 31 December 2026 the right to sell a share of the S&P 500 fund SPY at $595 until 29 January 2027 had a bid of 44 cents and an ask of 45. The fund stood at $723.41, so this insures against a fall beyond 18 percent. A call is the right to buy. At $752 it had an ask of $1.51.
+
+The VIX uses options on the S&P 500 itself with about 30 days left, puts below today's level and calls above it. [Cboe](https://cdn.cboe.com/api/global/us_indices/governance/Volatility_Index_Methodology_Cboe_Volatility_Index.pdf), the exchange that owns it, multiplies each middle by the distance to the neighbouring strikes and divides it by the strike squared, so low strikes weigh more. Where two in a row have no bid, the row ends. The square root of the sum is a pace per year in percent, and {c.high} stands for about {c.month.toFixed(0)} percent up or down within a month.
+
+Here are three puts from the row of SPY, with bids of 36, 44 and 59 cents. We raise only the asks, tenfold.
+
+<Table head={['Put', 'Ask, $', 'Middle, $', 'Adds']} num={[1, 2, 3]} rows={f.example.map((x) => [`$${x.strike}`, `${bare(x.ask)} → ${bare(10 * x.ask)}`, `${bare((x.bid + x.ask) / 2)} → ${bare((x.bid + 10 * x.ask) / 2)}`, `${x.adds.toFixed(1)} → ${x.ten.toFixed(1)}`])} />
+
+Before, the whole row adds up to {f.square}, with a square root of {f.middles}. The real VIX closed at {d.evening.close} that evening. Afterwards the sum is {f.example_square} and the gauge says {f.example_index}. Two and a half points up, and not one contract was sold.
+
+On the worked example in Cboe's paper, {d.check.options} strikes, our sum gives the same {d.check.cboe}.
+
+## Who lost by it, and what Cboe did
+
+The BIS, a bank for central banks, looked at that morning's offers. For some puts far below the market the gap between bid and ask was more than 80 percent of the middle, after about 25 on other days. They were hardly traded more than on other mornings, and made up about 86 percent of the jump.
+
+Cboe's own paper says that a VIX made from widened offers ["may not reflect the expected volatility of the S&P 500 Index"](https://cdn.cboe.com/api/global/us_indices/governance/Volatility_Index_Methodology_Cboe_Volatility_Index.pdf). Its filter looks in one direction only. A value half a point or more below the last one is [held back](https://cdn.cboe.com/api/global/us_indices/governance/Cboe_Volatility_Index_Mathematics_Methodology.pdf), in regular hours for two minutes. A jump upwards goes out at once. Since March 2026 the sister index for the Dow Jones has had a [second filter](https://cdn.cboe.com/resources/release_notes/2026/Consultation-Results-Regarding-Series-Level-Filtering-for-the-Cboe-Dow-Jones-Industrial-Average-Volatility-Index-VXD-.pdf) that checks each offer. The VIX paper mentions none.
+
+Nobody seems to have counted what the number itself cost. The ten largest funds that bet on calm markets were down [$4.1 billion](https://hedgeweek.com/news/volatility-short-leaves-traders-nursing-big-losses-after-stock-market-plunge) from their highs of the year, which counts the real fall in shares too. One trader [writes](https://datadrivenoptions.com/112-cautionary-tale/) that before the opening their broker closed options they had sold, and turned a gain of about $11,000 into a loss of $17,000. Whoever has to get out pays the ask.
+
+## What you have
+
+<Widen>Offers from the archive <a href="https://www.dolthub.com/repositories/post-no-preference/options">options</a> by post-no-preference, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Interest is left out.</Widen>
+
+Then the [daily file of the VIX](https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv) since 1990. Yahoo Finance has the index as `^VIX` and the S&P 500 as `^GSPC`.
+
+And options that few people trade, on J&J Snack Foods, a maker of soft pretzels. The share closed 2026 at ${p.share}, and the options run until 19 February 2027, {p.days} days.
+
+<Table head={['Option', 'Bid', 'Ask', 'Last paid', 'On']} num={[1, 2, 3, 4]} rows={p.rows.map((r) => [`${r.side === 'put' ? 'Put' : 'Call'} $${r.strike}`, usd(r.bid), usd(r.ask), r.last ? `$${r.last.price.toFixed(2)}` : 'none', r.last ? brief(r.last.date) : ''])} />
+
+Bids and asks are from the same archive and evening, last trades from Yahoo.
+
+## Your assignment
+
+Sort the numbers on your screen into paid, offered and worked out. Allow an hour and a half.
+
+1. In a spreadsheet, subtract each day's close of the VIX from its high. List the twelve longest falls in points, then in percent of the high. Where does 5 August 2024 stand?
+2. Look up the first few days at Yahoo, the VIX and the S&P 500. Strike out what you can't confirm.
+3. In the instrument, raise only the asks until the index passes {c.high}. How wide is the gap of the 595 put, and what do the bids give?
+4. Find about 65 again with a gap near 80 percent. Then sell a put. What moves?
+5. Work out the middles of the pretzel options. Which can't be right? Name the trade that would prove it.
+6. Work out a VIX for pretzels, from the bids, the middles and the asks.
+7. List the numbers you have met. Which kind is each, and could you have dealt at it?
+8. On the next trading day note the VIX at 9:15 and at 10:30 New York time, and bid, ask, last price and last trade of two options. Which kind of number does your broker use for the options in your account?
+
+<div class="hints">
+<details><summary>First hint, where the numbers stand</summary><p>On Yahoo Finance open a share and then its options. Last price and last trade date belong together. At Cboe options on <a href="https://www.marketsmedia.com/cboe-launches-extended-trading-for-select-options/">24 shares and five funds</a> now start at 7:30, most others at 9:30.</p></details>
+<details><summary>Second hint, on impossible middles</summary><p>One put lets you sell at $80, the other at $60. Which would you rather have?</p></details>
+<details>
+<summary>Third hint, the formula</summary>
+
+<Eq lines={['S = sum of 5 ÷ strike² × price', 'V = (2 × S − (F ÷ 85 − 1)²) ÷ T', 'index = 100 × √V']} />
+
+T is {p.days} ÷ 365. F, the price for February that follows from the options, is {p.forward.toFixed(2)}. Use the puts from $60 to $85 and the calls from $85 to $105, the two at $85 for half each.
+
+</details>
+</div>
+
+<div class="halt"><b>Stop here and write your page</b><p>Below are our list, our settings and a fear gauge for pretzels.</p></div>
+
+## Four of the twelve look wrong
+
+<Figure title="Four of the twelve longest falls rest on a high that Yahoo doesn't have" sub="VIX from its high of the day down to the close, 1990 to 2026"><Falls slot="chart" days={d.falls.points} max={86} />Sources: <a href="https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv">Cboe</a> and Yahoo Finance. Dashed: their highs are more than five points apart.</Figure>
+
+5 August 2024 leads with {top['2024-08-05'].fall} points. Right behind it stands 25 July 2005, with a high of {wrong['2005-07-25'].high}. On that day the S&P 500 stayed between 1,228 and 1,238, and Yahoo has a high of {wrong['2005-07-25'].yahoo}. We take it for a wrong entry, which nobody paid, offered or correctly worked out.
+
+We had expected two such days. There are four in this list and three further down, unmarked in Cboe's file. Elsewhere the two sources hardly differ.
+
+In percent the same four take the first four places. Without them 9 April 2025 leads with {top['2025-04-09'].percent.toFixed(1)}, and our Monday is second with {top['2024-08-05'].percent}. On that April day the S&P 500 gained {top['2025-04-09'].shares} percent between opening and close, so the fear had a reason to go. On ours it was {top['2024-08-05'].shares}.
+
+## The gauge, turned by hand
+
+With the bids untouched, the asks have to be {f.alone.a} times as high. The gap of the 595 put is then {f.alone.width} percent of its middle, and the bids alone still say {f.alone.bids.toFixed(1)}. But the BIS found that bids had risen too.
+
+With bids {f.wide.b} times and asks {f.wide.a} times as high the index is {f.wide.middles}, and the gap {f.wide.width} percent. Now the bids alone give {f.wide.bids.toFixed(1)}. So a good part of such a jump is real, because somebody does bid those prices. The other fourteen points are half the gap between buyer and seller. Selling the put at {usd(44 * f.wide.b)} changes the number of trades and nothing else.
+
+We first thought that the VIX is too high every morning. On the last {m.days} trading days of 2026 it fell at the opening {m.fell} times, and the typical change was {m.median.toFixed(2)}. A thin market alone doesn't do it. The offers of that August morning we couldn't find, as the free archive has only the close.
+
+<Figure title="On the other days the future never got there either" sub="Highest VIX of the day and dearest price of the nearest monthly future, the eight longest falls since 2013"><Dearest slot="chart" rows={fu.rows} from={20} to={80} />Source: Cboe's daily files. Trades arranged in private don't count towards the high of a future.</Figure>
+
+The future was below the index each time. That alone proves nothing, because it's a price for the VIX up to {Math.max(...fu.rows.map((r) => r.days))} days later, when things may be calmer. But only one of the two had a buyer.
+
+## A fear gauge for pretzels
+
+<Figure title="The right to sell at $60 seems to cost more than the right to sell at $80" sub="Puts on J&J Snack Foods until 19 February 2027, at the close of 31 December 2026"><Offers slot="chart" options={p.rows.filter((r) => r.side === 'put')} max={600} step={100} />Sources: archive <a href="https://www.dolthub.com/repositories/post-no-preference/options">options</a> by post-no-preference, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, and Yahoo Finance.</Figure>
+
+We had asked the archive for six smaller companies and took the one with the widest offers. The $60 put has a middle of {usd(o(60, 'put').middle)}. Were the middles real prices, you could sell it, buy the $80 put for {usd(o(80, 'put').middle)}, keep 25 cents and own the better right for nothing. At the offers you would get 5 cents and pay {usd(o(80, 'put').ask)}.
+
+Among the calls the one at $115, for which nobody bids a cent, has a higher middle than three with lower strikes.
+
+The index comes to {p.bids.toFixed(1)} from the bids, {p.middles.toFixed(1)} from the middles and {p.asks.toFixed(1)} from the asks, all correctly worked out. The share itself had moved at a pace of {p.moves} percent a year since October.
+
+Last prices help only with a date. The $80 put went for ${o(80, 'put').last.price.toFixed(2)} on 30 December, which is news. The ${o(60, 'put').last.price.toFixed(2)} for the $60 put is from July.
+
+## The page we would hand in
+
+<Table head={['Number', 'Kind', 'Could you have dealt at it?']} rows={[
+  [`${c.high}, VIX on 5 August 2024`, 'Worked out', 'No. It is made of middles'],
+  [`${fu.month.high.toFixed(2)}, August future that day`, 'Paid', 'Yes, somebody did'],
+  [`${wrong['2005-07-25'].high}, VIX on 25 July 2005`, 'None of them', 'No. Yahoo has 11.28'],
+  [`${usd(o(60, 'put').middle)}, pretzel put at $60`, 'Worked out', 'No. You get $0.05 or pay $4.90'],
+  ['$4.90, ask of the same put', 'Offered', 'Yes, if you insist'],
+  [`$${o(80, 'put').last.price.toFixed(2)}, pretzel put at $80`, 'Paid, 30 December', 'Perhaps, if you wait'],
+  [`${p.middles.toFixed(1)}, pretzel gauge`, 'Worked out', `No. ${p.bids.toFixed(0)} and ${p.asks.toFixed(0)} are just as right`],
+]} />
+
+> **How we read a screen now.** Last price first, with its time. Then bid and ask. If the gap is more than a quarter of the middle, our own line, we don't trust the middle or anything worked out from it.
+>
+> **What we don't know.** Which offers stood there at half past eight that morning, and how the wrong highs got into the file.
+
+## Mark your page
+
+This scale is ours, there is no official one. It has 100 points.
+
+<Table head={['Points', 'For what']} rows={[
+  ['20', 'Both lists, with the place of 5 August 2024'],
+  ['15', 'The wrong days struck out, each with a second source'],
+  ['20', 'Two settings of the instrument, with the gap and the index from the bids'],
+  ['15', 'The impossible middles, with the trade that proves it'],
+  ['10', 'The pretzel index three times, within half a point of ours'],
+  ['15', 'Every number sorted, with a yes or no to dealing at it'],
+  ['5', 'The trading day, done or with a date'],
+]} />
+
+## A second assignment, fifteen minutes
+
+There are weekly VIX futures too. Here is one, beside the monthly one from above.
+
+<Table head={['5 August 2024', 'Ends 7 August', 'Ends 21 August']} num={[1, 2]} rows={[['Open', 'open'], ['High', 'high'], ['Low', 'low'], ['Close', 'close'], ['Settle', 'settle'], ['Contracts traded', 'total_volume'], ['Contracts open', 'open_interest']].map(([name, k]) => [name, ...[fu.week, fu.month].map((x) => (k === 'settle' ? x[k].toFixed(4) : k.includes('o') && k.includes('_') ? n(x[k]) : x[k].toFixed(2)))])} />
+
+1. How can the low be higher than the high?
+2. What would a screen show if it took the middle of the two?
+3. Which numbers of the first column has anybody paid?
+4. Where does the settlement price of the first column come from?
+
+<div class="hints">
+<details>
+<summary>The answer, for when you have yours</summary>
+
+Without a trade the exchange [puts the highest bid](https://cdn.cboe.com/resources/techspec/technical-specifications-cboe-titanium-cboe-futures-exchange-multicast-top-specification.md) in the place of the high and the lowest offer in the place of the low. Somebody was ready to pay {fu.week.high.toFixed(2)}, somebody else wanted {fu.week.low.toFixed(2)}.
+
+The middle is {fu.week.middle}, higher than the VIX has ever been. Nobody paid any of these numbers.
+
+The settlement equals that of the monthly contract to the fourth digit. Five open contracts had to be valued at something, and the exchange seems to have taken the number next door. The contract ended at {fu.week_end}.
+
+</details>
+</div>

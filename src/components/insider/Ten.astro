@@ -1,0 +1,33 @@
+---
+/** Ten contracts: the market's last price, and the prices up to which we would buy a Yes and from which we would sell one. */
+interface Row { text: string; last: number; yes: number | null; no: number | null; gap: number[]; read?: boolean }
+interface Props { groups: { name: string; rows: Row[] }[] }
+const { groups } = Astro.props;
+---
+<div class="knten">
+  {groups.map((g) => <section>
+    <p class="knten-group">{g.name}</p>
+    {g.rows.map((r) => <div class="knten-row">
+      <p>{r.text}</p>
+      <div class="knten-track">{!r.read && <u data-from={r.gap[0]} data-to={r.gap[1]} style={`left:${r.gap[0]}%;width:${r.gap[1] - r.gap[0]}%`}></u>}<i data-last={r.last} style={`left:${r.last}%`}></i></div>
+      <p class="knten-say">{r.read ? 'read first' : <>Yes <b>{r.yes}</b>, No <b>{r.no}</b></>}</p>
+    </div>)}
+  </section>)}
+  <div class="knten-row knten-axis" aria-hidden="true"><p></p><div><span>0</span><span>50</span><span>100</span></div><p></p></div>
+</div>
+<style>
+  .knten { margin-top: 14px; font: 500 14.5px/1.3 Manrope, sans-serif; font-variant-numeric: tabular-nums; }
+  .knten p { margin: 0; }
+  .knten .knten-group { padding: 14px 0 6px; font-weight: 700; color: var(--ink); }
+  .knten-row { display: grid; grid-template-columns: 185px 1fr 110px; gap: 16px; align-items: center; min-height: 38px; border-top: 1px solid #eeebf2; color: var(--text); }
+  .knten-track { position: relative; height: 16px; background: #f1eff5; }
+  .knten-track u { position: absolute; top: 0; bottom: 0; background: var(--lilac); }
+  .knten-track i { position: absolute; top: -4px; bottom: -4px; width: 4px; margin-left: -2px; border-radius: 2px; background: var(--ink); }
+  .knten .knten-say { color: var(--muted); }
+  .knten-say b { color: var(--ink); }
+  .knten-axis { min-height: 26px; color: var(--muted); }
+  .knten-axis div { display: flex; justify-content: space-between; }
+  .knten-axis span:first-child, .knten-axis span:last-child { width: 24px; }
+  .knten-axis span:last-child { text-align: right; }
+  @media (max-width: 700px) { .knten-row { display: block; padding: 9px 0; } .knten-track { margin: 7px 2px; } .knten-axis { padding: 4px 0; } }
+</style>

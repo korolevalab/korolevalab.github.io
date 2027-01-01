@@ -1,0 +1,130 @@
+---
+/** The instrument of the post on the expected move: a call, a put and the pair bought on the evening before a report, and what they are worth on the evening after at any share price and any implied volatility. Its first state comes from the server. The numbers are checked against python/move.py. */
+import d from '../../generated/move.json';
+import { ld } from '../../lib/site';
+import { even, money, paid, signed, sold, type Pair } from './price';
+import { draw } from './draw';
+const pairs = d.pairs as Pair[], p = pairs[0], then = p.then!, s = { share: then.share, vol: then.vol }, got = sold(p, s.share, s.vol), cost = paid(p), res = 100 * (got.call / cost.call - 1), level = even(p, s.vol, 'call')[1]!, level_said = `${money(level)} (${signed(100 * (level / p.share - 1), 1)})`;
+---
+<figure class="mvbox" data-mv>
+  <div class="mvbox-in">
+    <p class="mvbox-title">Bought on the evening before, sold on the evening after</p>
+    <div class="mvbox-names" role="group" aria-label="Company">{pairs.map((q, k) => <button type="button" data-name={k} aria-pressed={k === 0 ? 'true' : 'false'}><b>{q.name}</b><span>{q.report}</span></button>)}</div>
+    <div class="mvbox-kinds" role="group" aria-label="What you bought">{[['call', 'The call'], ['put', 'The put'], ['pair', 'Both, the pair']].map(([k, t]) => <button type="button" data-kind={k} aria-pressed={k === 'call' ? 'true' : 'false'}>{t}</button>)}</div>
+    <div class="mvbox-slides">
+      <label><span>Share on the evening after <b data-share>{money(s.share)}, {signed(100 * (s.share / p.share - 1), 1)}</b></span><input type="range" min="-300" max="300" step="1" value={Math.round(1000 * (s.share / p.share - 1))} data-slide="share" aria-valuetext={money(s.share)} /></label>
+      <label><span>Implied volatility <b data-vol>{Math.round(100 * s.vol)}%, it was {Math.round(100 * p.vol)}%</b></span><input type="range" min="10" max="130" step="1" value={Math.round(100 * s.vol)} data-slide="vol" aria-valuetext={`${Math.round(100 * s.vol)} percent`} /></label>
+    </div>
+    <div class="mvbox-quick" role="group" aria-label="Set both">
+      <button type="button" data-set="same">Nothing has changed</button><button type="button" data-set="drop">Volatility falls by {d.drop} percent</button><button type="button" data-set="then">What came</button>
+    </div>
+    <div aria-live="polite">
+      <p class="mvbox-say"><b data-how>The call has {res < 0 ? 'lost' : 'gained'} {Math.abs(res).toFixed(0)}%</b></p>
+      <dl class="mvbox-sum">
+        <div><dt>Paid</dt><dd data-paid>{money(cost.call)}</dd></div>
+        <div><dt>Sold for about</dt><dd data-got>{money(got.call)}</dd></div>
+        <div><dt>Comes out even at</dt><dd data-even>{level_said}</dd></div>
+      </dl>
+    </div>
+    <div class="mvbox-chart" data-chart set:html={draw(p, 'call', s.share, s.vol, 700, 320)} />
+    <p class="mvbox-read" data-note></p>
+    <noscript><p class="mvbox-read">The controls need JavaScript. What you see is the call of the case, as it came.</p></noscript>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<script is:inline type="application/json" data-mv-pairs set:html={ld({ pairs, drop: d.drop })} />
+
+<script>
+  import { even, money, paid, signed, sold, type Kind, type Pair } from './price';
+  import { draw } from './draw';
+  const box = document.querySelector<HTMLElement>('[data-mv]')!, { pairs, drop } = JSON.parse(document.querySelector('[data-mv-pairs]')!.textContent!) as { pairs: Pair[]; drop: number };
+  const at = <T extends HTMLElement>(name: string) => box.querySelector<T>(`[data-${name}]`)!, all = (name: string) => [...box.querySelectorAll<HTMLElement>(`[data-${name}]`)];
+  const slide = (name: string) => box.querySelector<HTMLInputElement>(`[data-slide="${name}"]`)!, chart = at('chart'), words: Record<Kind, string> = { call: 'The call', put: 'The put', pair: 'The pair' };
+  const s = { name: 0, kind: 'call' as Kind, share: pairs[0].then!.share, vol: pairs[0].then!.vol };
+  const say = (e: Element, text: string) => { if (e.textContent !== text) e.textContent = text; };
+  const near = (a: number, b: number) => Math.abs(a - b) < 1e-9;
+
+  function show() {
+    const p = pairs[s.name], cost = paid(p)[s.kind], got = sold(p, s.share, s.vol)[s.kind], res = 100 * (got / cost - 1), [low, high] = even(p, s.vol, s.kind), calm = sold(p, s.share, p.vol)[s.kind];
+    const whole = Math.round(Math.abs(res));
+    for (const b of all('name')) b.setAttribute('aria-pressed', String(Number(b.dataset.name) === s.name));
+    for (const b of all('kind')) b.setAttribute('aria-pressed', String(b.dataset.kind === s.kind));
+    const came = p.then && near(s.share, p.then.share) && near(s.vol, p.then.vol), still = near(s.share, p.share) && near(s.vol, p.vol), fell = near(s.share, p.share) && near(s.vol, p.vol * (1 - drop / 100));
+    for (const b of all('set')) { b.setAttribute('aria-pressed', String({ same: still, drop: fell, then: !!came }[b.dataset.set as 'same'])); if (b.dataset.set === 'then') b.hidden = !p.then; }
+    say(at('share'), `${money(s.share)}, ${signed(100 * (s.share / p.share - 1), 1)}`);
+    say(at('vol'), `${Math.round(100 * s.vol)}%, it was ${Math.round(100 * p.vol)}%`);
+    slide('share').value = String(Math.round(1000 * (s.share / p.share - 1))); slide('share').setAttribute('aria-valuetext', `${money(s.share)}, ${(100 * (s.share / p.share - 1)).toFixed(1)} percent`);
+    slide('vol').value = String(Math.round(100 * s.vol)); slide('vol').setAttribute('aria-valuetext', `${Math.round(100 * s.vol)} percent`);
+    say(at('how'), whole === 0 ? `${words[s.kind]} comes out even` : `${words[s.kind]} has ${res < 0 ? 'lost' : 'gained'} ${whole}%`);
+    at('how').classList.toggle('mvbox-loss', whole > 0 && res < 0);
+    say(at('paid'), money(cost)); say(at('got'), money(got));
+    say(at('even'), [low, high].some((v) => v !== null) ? [low, high].filter((v) => v !== null).map((v) => `${money(v!)} (${signed(100 * (v! / p.share - 1), 1)})`).join(' or ') : 'any price');
+    const off = calm - got;
+    say(at('note'), Math.abs(s.vol - p.vol) < .005 ? `Strike ${money(p.strike)}, expiry ${p.expiry}. One contract is for 100 shares, so everything is a hundred times as much.` : `Strike ${money(p.strike)}, expiry ${p.expiry}. With the volatility of the evening before, the same share price would bring ${money(calm)}. ${off > 0 ? 'The fall' : 'The rise'} in volatility ${off > 0 ? 'takes' : 'adds'} ${money(Math.abs(off))}.`);
+    chart.innerHTML = draw(p, s.kind, s.share, s.vol, Math.max(280, chart.clientWidth), chart.clientWidth < 560 ? 280 : 320);
+  }
+  all('name').forEach((b) => b.addEventListener('click', () => { s.name = Number(b.dataset.name); const p = pairs[s.name]; s.share = p.then?.share ?? p.share; s.vol = p.then?.vol ?? p.vol; show(); }));
+  all('kind').forEach((b) => b.addEventListener('click', () => { s.kind = b.dataset.kind as Kind; show(); }));
+  all('set').forEach((b) => b.addEventListener('click', () => { const p = pairs[s.name], then = p.then; if (b.dataset.set === 'then') { if (then) { s.share = then.share; s.vol = then.vol; } } else { s.share = p.share; s.vol = b.dataset.set === 'same' ? p.vol : p.vol * (1 - drop / 100); } show(); }));
+  slide('share').addEventListener('input', () => { s.share = pairs[s.name].share * (1 + Number(slide('share').value) / 1000); show(); });
+  slide('vol').addEventListener('input', () => { s.vol = Number(slide('vol').value) / 100; show(); });
+  new ResizeObserver(show).observe(chart);
+</script>
+
+<style>
+  .mvbox { margin: 2em 0; }
+  .mvbox-in { border: 1px solid var(--line); border-radius: 10px; padding: 24px 24px 18px; font: 500 15px/1.45 Manrope, sans-serif; }
+  .mvbox p { margin: 0; }
+  .mvbox .mvbox-title { font: 600 19px/1.35 Manrope, sans-serif; letter-spacing: -.015em; color: var(--ink); }
+  .mvbox button { min-height: 44px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--text); font: inherit; cursor: pointer; }
+  .mvbox button:hover { border-color: var(--violet); }
+  .mvbox button[aria-pressed='true'] { border-color: var(--violet); background: var(--pale); box-shadow: inset 0 0 0 1px var(--violet); }
+  .mvbox-names { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
+  .mvbox-names button { padding: 7px 10px; text-align: left; }
+  .mvbox-names b { display: block; font-weight: 700; color: var(--ink); line-height: 1.3; }
+  .mvbox-names span { font-size: 13.5px; color: var(--muted); }
+  .mvbox-kinds, .mvbox-quick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+  .mvbox-kinds button { font-weight: 700; color: var(--ink); }
+  .mvbox-quick { margin-top: 2px; }
+  .mvbox-quick button { padding: 6px 10px; }
+  .mvbox button[hidden] { display: none; }
+  .mvbox-slides { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 18px; }
+  .mvbox-slides span { display: block; font-size: 14px; }
+  .mvbox-slides b { display: block; font-size: 17px; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .mvbox input[type='range'] { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 0; background: transparent; cursor: ew-resize; }
+  .mvbox input[type='range']::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--lilac); }
+  .mvbox input[type='range']::-moz-range-track { height: 4px; border-radius: 2px; background: var(--lilac); }
+  .mvbox input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; box-sizing: border-box; width: 24px; height: 24px; margin-top: -10px; border: 3px solid #fff; border-radius: 50%; background: var(--violet); box-shadow: 0 0 0 1px var(--violet); }
+  .mvbox input[type='range']::-moz-range-thumb { box-sizing: border-box; width: 24px; height: 24px; border: 3px solid #fff; border-radius: 50%; background: var(--violet); box-shadow: 0 0 0 1px var(--violet); }
+  .mvbox .mvbox-say { margin-top: 20px; }
+  .mvbox-say b { font-size: 24px; line-height: 1.25; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .mvbox-say .mvbox-loss { color: var(--stop); }
+  .mvbox-sum { display: grid; grid-template-columns: .8fr 1fr 1.6fr; gap: 12px; margin: 10px 0 0; padding: 14px 16px; border-radius: 8px; background: var(--tint); }
+  .mvbox-sum dt { font-size: 14px; color: var(--muted); }
+  .mvbox-sum dd { margin: 2px 0 0; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .mvbox-chart { margin-top: 18px; }
+  .mvbox-chart :global(svg) { display: block; width: 100%; height: auto; overflow: visible; font: 500 12.5px/1 Manrope, sans-serif; }
+  .mvbox-chart :global(text) { fill: var(--muted); font-variant-numeric: tabular-nums; }
+  .mvbox-chart :global(.mv-rule) { stroke: #eeebf2; }
+  .mvbox-chart :global(.mv-zero) { stroke: #a8a2b3; stroke-width: 1.5; }
+  .mvbox-chart :global(.mv-was) { fill: none; stroke: #b3acbf; stroke-width: 2; }
+  .mvbox-chart :global(.mv-now) { fill: none; stroke: var(--violet); stroke-width: 3; }
+  .mvbox-chart :global(.mv-drop) { stroke: var(--ink); stroke-dasharray: 3 4; }
+  .mvbox-chart :global(.mv-dot) { fill: var(--violet); stroke: #fff; stroke-width: 2; }
+  .mvbox-chart :global(.mv-dot.mv-red) { fill: var(--stop); }
+  .mvbox-chart :global(.mv-say) { font-weight: 600; font-size: 13.5px; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+  .mvbox-chart :global(.mv-say.mv-violet) { fill: var(--violet); }
+  .mvbox .mvbox-read { margin-top: 10px; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; min-height: 2.9em; }
+  @media (max-width: 600px) {
+    .mvbox-in { padding: 18px 14px 14px; }
+    .mvbox-names { grid-template-columns: repeat(3, 1fr); }
+    .mvbox-names button { padding: 7px 8px; }
+    .mvbox-names span { font-size: 12.5px; }
+    .mvbox-slides { grid-template-columns: 1fr; gap: 6px; }
+    .mvbox-kinds button, .mvbox-quick button { padding: 6px 4px; font-size: 14px; line-height: 1.3; }
+    .mvbox-sum { grid-template-columns: 1fr 1fr; }
+    .mvbox-sum div:last-child { grid-column: 1 / -1; }
+    .mvbox-chart :global(svg) { font-size: 12px; }
+    .mvbox .mvbox-read { min-height: 5.8em; }
+  }
+</style>

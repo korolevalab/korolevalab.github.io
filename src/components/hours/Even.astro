@@ -1,0 +1,35 @@
+---
+/** A book kept over many mornings: the seller's sum in percent of the index, before costs and after half of the gap between the two prices. Labels are text over the drawing. */
+interface Props { line: number[]; net: number[]; years: [year: number, k: number][]; names: { k: number; text: string; left?: boolean }[]; before: string; after: string; alt: string }
+const { line, net, years, names, before, after, alt } = Astro.props;
+const lo = -33, hi = 20, last = line.length - 1, X = (k: number) => (100 * k) / last, Y = (v: number) => (100 * (hi - v)) / (hi - lo), f = (v: number) => v.toFixed(2);
+const path = (v: number[]) => v.map((y, k) => `${k ? 'L' : 'M'}${f(X(k))} ${f(Y(y))}`).join('');
+---
+<div class="hrevn" role="img" aria-label={alt}>
+  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    {[-30, -20, -10, 0, 10, 20].map((v) => <path class:list={['hrevn-rule', v === 0 && 'hrevn-zero']} d={`M0 ${f(Y(v))}H100`} />)}
+    <path class="hrevn-net" d={path(net)} /><path class="hrevn-line" d={path(line)} />
+  </svg>
+  {[-30, -20, -10, 0, 10, 20].map((v) => <i style={`top:${f(Y(v))}%`}>{v > 0 ? '+' : v < 0 ? '−' : ''}{Math.abs(v)}%</i>)}
+  {names.map((n) => <><u data-value={line[n.k]} style={`left:${f(X(n.k))}%;top:${f(Y(line[n.k]))}%`}></u><b class:list={[n.left && 'hrevn-left']} style={`${n.left ? 'right' : 'left'}:${f(n.left ? 100 - X(n.k) : X(n.k))}%;top:${f(Y(line[n.k]))}%`}>{n.text}</b></>)}
+  <b class="hrevn-end" style={`top:${f(Y(line[last]))}%`}>{before}</b><b class="hrevn-end hrevn-grey" style={`top:${f(Y(Math.min(...net)))}%`}>{after}</b>
+</div>
+<div class="hrevn-years" aria-hidden="true">{years.filter(([y]) => y > 2016 && y < 2024).map(([y, k]) => <span style={`left:${f(X(k))}%`}>{y}</span>)}</div>
+<style>
+  .hrevn { position: relative; height: 320px; margin: 16px 50px 0 0; font: 600 14px/1.25 Manrope, sans-serif; }
+  .hrevn svg { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; overflow: visible; }
+  .hrevn path { fill: none; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+  .hrevn-rule { stroke: #eeebf2; }
+  .hrevn-rule.hrevn-zero { stroke: #8d8699; stroke-width: 1.5; }
+  .hrevn-line { stroke: var(--violet); stroke-width: 2; }
+  .hrevn-net { stroke: #b3acbf; stroke-width: 1.5; }
+  .hrevn i { position: absolute; left: calc(100% + 8px); transform: translateY(-50%); font-style: normal; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .hrevn b { position: absolute; transform: translate(-50%, calc(-100% - 10px)); white-space: nowrap; color: var(--violet); text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff; }
+  .hrevn b.hrevn-left { transform: translate(-11px, -50%); }
+  .hrevn b.hrevn-end { right: 0; transform: translateY(calc(-100% - 16px)); }
+  .hrevn b.hrevn-grey { color: var(--muted); transform: translateY(5px); }
+  .hrevn u { position: absolute; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border: 2px solid #fff; border-radius: 50%; background: var(--violet); }
+  .hrevn-years { position: relative; height: 24px; margin: 6px 50px 0 0; border-top: 1px solid #c9c4d2; font: 500 13.5px/1.3 Manrope, sans-serif; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .hrevn-years span { position: absolute; top: 5px; border-left: 1px solid #c9c4d2; padding-left: 5px; margin-top: -5px; padding-top: 5px; }
+  @media (max-width: 600px) { .hrevn { height: 280px; margin-right: 44px; font-size: 12.5px; } .hrevn-years { margin-right: 44px; font-size: 12px; } .hrevn-years span:nth-child(odd) { display: none; } .hrevn i { left: calc(100% + 5px); } }
+</style>

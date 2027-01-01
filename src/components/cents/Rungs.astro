@@ -1,0 +1,35 @@
+---
+/** For each group of prices: the average price, and how many of 100 came true, counted with the last and with the first price. */
+import data from '../../generated/cents.json';
+const rows = data.groups.last.map((l, k) => ({ name: `${l.from} to ${l.to} cents`, last: l, first: data.groups.first[k] })), f = (v: number) => v.toFixed(2);
+---
+<div class="rung" role="img" aria-label={rows.map((r) => `${r.name}: last price ${r.last.price} on average, ${r.last.share} of 100 came true; first price ${r.first.price}, ${r.first.share} of 100`).join('. ')}>
+  <p class="rung-key" aria-hidden="true"><span><em></em>average price</span><span><u class="rung-old"></u>came true, by the last price</span><span><u></u>came true, by the first price</span></p>
+  {rows.map((r) => <div class="rung-row">
+    <b>{r.name}</b>
+    <div class="rung-pair">
+      <p><s style={`left:${f(Math.min(r.last.price, r.last.share))}%;width:${f(Math.abs(r.last.price - r.last.share))}%`}></s><em style={`left:${f(r.last.price)}%`}></em><u class="rung-old" data-share={r.last.share} style={`left:${f(r.last.share)}%`}></u></p>
+      <p><s style={`left:${f(Math.min(r.first.price, r.first.share))}%;width:${f(Math.abs(r.first.price - r.first.share))}%`}></s><em style={`left:${f(r.first.price)}%`}></em><u data-share={r.first.share} style={`left:${f(r.first.share)}%`}></u></p>
+    </div>
+  </div>)}
+  <div class="rung-axis" aria-hidden="true"><div>{[0, 25, 50, 75, 100].map((v) => <span style={`left:${v}%`}>{v}</span>)}</div></div>
+</div>
+<style>
+  .rung { margin-top: 14px; font: 600 14px/1.25 Manrope, sans-serif; color: var(--ink); }
+  .rung .rung-key { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0 0 10px; font: 500 14px/1.4 Manrope, sans-serif; }
+  .rung-key span { position: relative; padding-left: 20px; }
+  .rung-key u, .rung-key em { top: 9px; left: 6px; }
+  .rung-key em { top: 2px; }
+  .rung-row { display: grid; grid-template-columns: 124px 1fr; align-items: center; border-top: 1px solid #eeebf2; }
+  .rung-row b { font-weight: 600; white-space: nowrap; }
+  .rung-pair { margin-right: 10px; padding: 7px 0; background: linear-gradient(#eeebf2, #eeebf2) 25% 0 / 1px 100% no-repeat, linear-gradient(#eeebf2, #eeebf2) 50% 0 / 1px 100% no-repeat, linear-gradient(#eeebf2, #eeebf2) 75% 0 / 1px 100% no-repeat; }
+  .rung .rung-pair p { position: relative; height: 19px; margin: 0; }
+  .rung s { position: absolute; top: 8.5px; height: 2px; background: #cfc9d9; }
+  .rung em { position: absolute; top: 2px; width: 2.5px; height: 15px; margin-left: -1.25px; background: var(--ink); }
+  .rung u { position: absolute; top: 9.5px; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--violet); }
+  .rung .rung-old { background: #fff; border: 2.5px solid #8d8699; }
+  .rung-axis { display: grid; grid-template-columns: 124px 1fr; height: 24px; border-top: 1px solid #c9c4d2; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .rung-axis div { position: relative; grid-column: 2; margin-right: 10px; }
+  .rung-axis span { position: absolute; top: 5px; transform: translateX(-50%); }
+  @media (max-width: 600px) { .rung { font-size: 12.5px; } .rung-row, .rung-axis { grid-template-columns: 94px 1fr; } }
+</style>

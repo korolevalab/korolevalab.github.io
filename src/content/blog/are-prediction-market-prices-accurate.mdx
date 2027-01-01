@@ -1,0 +1,195 @@
+---
+title: "What a five-cent contract on an event is worth"
+search: "Are prediction market prices accurate?"
+summary: "Five cents for a dollar if it happens. An exercise with 3,095 settled contracts: read a price as a chance, take the fee off, and count what came true."
+topic: "Trading"
+date: "2027-01-01"
+sources:
+  - "Trades and settlements: the daily files <em>pairs</em> and <em>prices</em> that <a href=\"https://forecastex.com/data\">ForecastEx</a> gives to everybody, 19 to 31 December 2026. All sums were made for this post"
+  - "Rules of ForecastEx: <a href=\"https://data.forecastex.com/notices_to_members/NTM_2026-81.pdf\">notice 2026-81</a> on the fee, 2 March 2026; <a href=\"https://data.forecastex.com/notices_to_members/NTM_2026-279.pdf\">notice 2026-279</a> on the temperatures, 18 November 2026; <a href=\"https://data.forecastex.com/regulatory/DailyTempTermsandConditions.pdf\">terms of the temperature contracts</a>; <a href=\"https://data.forecastex.com/regulatory/ForecastEx%20_LLC_Rulebook.pdf\">rulebook</a>, rule 612; <a href=\"https://www.cftc.gov/filings/orgrules/rules08042613700.pdf\">fee on the interest</a>, filed with the CFTC in August 2026. Federal Reserve Bank of New York, <a href=\"https://www.newyorkfed.org/markets/reference-rates/effr\">effective federal funds rate</a>"
+  - "Temperatures: <a href=\"https://registry.opendata.aws/noaa-rtma/\">Real-Time Mesoscale Analysis</a> of NOAA, and the daily climate reports of the <a href=\"https://forecast.weather.gov/product.php?site=FWD&issuedby=DFW&product=CLI\">National Weather Service</a> from the <a href=\"https://iem.weather.im/climate/\">archive of Iowa State University</a>"
+  - "Jonathan Becker, <a href=\"https://www.jbecker.dev/research/prediction-market-microstructure\">The Microstructure of Wealth Transfer in Prediction Markets</a>, January 2026"
+  - "Constantin Bürgi, Wanying Deng and Karl Whelan, <a href=\"https://www2.gwu.edu/~forcpgm/2026-001.pdf\">Makers or Takers: The Economics of the Kalshi Prediction Market</a>, February 2026"
+  - "Nam Anh Le, <a href=\"https://arxiv.org/abs/2602.19520\">Decomposing Crowd Wisdom</a>, February 2026. Shouchen Qiu and Huaijun Qiu, <a href=\"https://arxiv.org/abs/2610.13593\">Time-Varying Favorite-Longshot Bias in Polymarket Weather Markets</a>, October 2026"
+  - "Aerial picture of Dallas: <a href=\"https://www.usgs.gov/programs/national-geospatial-program/national-map\">The National Map</a> of the US Geological Survey, public domain"
+---
+
+import Clumps from '../../components/cents/Clumps.astro';
+import Heap from '../../components/cents/Heap.astro';
+import Rungs from '../../components/cents/Rungs.astro';
+import Street from '../../components/cents/Street.astro';
+import Figure from '../../components/Figure.astro';
+import Shot from '../../components/place/Shot.astro';
+import Table from '../../components/Table.astro';
+import d from '../../generated/cents.json';
+
+{/* All numbers come from python/cents.py. */}
+
+export const r = d.rule;
+export const last = d.groups.last;
+export const first = d.groups.first;
+export const both = d.cheap.first;
+export const o = d.official;
+export const t = d.ten;
+export const n = (v) => v.toLocaleString('en-US');
+export const usd = (v) => `$${v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+export const of100 = (v) => (100 * v).toFixed(1);
+
+At 1:37 in the morning of 26 December 2026, 25 contracts on the weather in Dallas changed hands at 2 cents each. Each would pay a dollar if the day's high came out above 72 degrees, and nothing if it didn't. With the fee that was 75 cents for all of them.
+
+For twelve hours nobody touched the thing. Then, after two in the afternoon, it was 71 degrees and people came back. At 15:47:45 the exchange published its reading for three o'clock, 72.8 degrees, which rounds to 73. Two seconds later the same contract cost 98 cents.
+
+<Street title="A contract wakes up after lunch" sub={`Every trade of "high above 72" on 26 December 2026, and the temperature, Dallas time`}
+  alt="The contract trades at 5 and 2 cents in the night, then not at all until two in the afternoon. Between two and a quarter to four it jumps between 4 and 70 cents, and at 15:47 it reaches 98. Under it the temperature climbs from 41 degrees at seven in the morning to 72.8 at three and at four."
+  line={72.5} seen={15.7958}>Larger points are larger trades. Data: [ForecastEx](https://forecastex.com/data) and [NOAA](https://registry.opendata.aws/noaa-rtma/).</Street>
+
+The 75 cents became $25. The other side had put up $24.50 and a quarter in fees, and got nothing.
+
+We picked this contract because it came true, which is a bad reason. To know what such a thing is worth you also need the ones that didn't. We counted {n(r.contracts)}.
+
+## Five in a hundred, or nearly
+
+A contract on an event has two sides. Yes pays a dollar if it happens, No pays a dollar if it doesn't. Whoever buys a Yes at 5 cents needs somebody who buys the No at 95. Settlement is the moment when the exchange says which of them gets the dollar.
+
+So a price can be read as a chance. If contracts at 5 cents come true five times in a hundred, they're worth 5 cents. In [72.1 million trades on the exchange Kalshi](https://www.jbecker.dev/research/prediction-market-microstructure) it was 4.18 times, and at 95 cents it was 95.83. That's the short answer: a bit more than 4 cents, before the fee. The missing part went to the people who sold.
+
+Who are they? The same study sorts every trade by who had left an offer standing and who came along and took it. The ones who took lost 1.12 percent on average, and the ones who waited won it. Up to 10 cents, the hurried side makes up 41 to 47 percent of the trading in Yes, and the patient side 20 to 24. Somebody wants Dallas to be warm, now, and somebody else has been waiting since breakfast with a No. Until 2023 the hurried side won. Then the professionals arrived.
+
+[A second count](https://www2.gwu.edu/~forcpgm/2026-001.pdf) on the same exchange is harsher: below 10 cents buyers lost over 60 percent of their money, fees included. Others disagree. Among [292 million trades](https://arxiv.org/abs/2602.19520), weather contracts in their last two days leaned the other way, and their long shots came true a little too often. For [daily highs on Polymarket](https://arxiv.org/abs/2610.13593) the trouble sat at the other end: six hours before the end, favourites were about ten cents too dear. So it depends on the market and on the hour, and you have to count for yourself.
+
+## The cent on top, and the thermometer
+
+Our files come from ForecastEx, an American exchange. There a Yes and a No together cost exactly a dollar, and [since 31 March 2026](https://data.forecastex.com/notices_to_members/NTM_2026-81.pdf) each side pays a fee of one cent, whatever the price. On Kalshi the fee goes by the price. In the years of the second count it was a third of a cent at 5 cents, for the side in a hurry.
+
+Your money earns [interest](https://data.forecastex.com/regulatory/ForecastEx%20_LLC_Rulebook.pdf) until the end, less half a percentage point for the exchange and whatever the broker keeps. On 5 cents that's at most a fifth of a cent in a year.
+
+What you can't forget is who reads the thermometer.
+
+<Shot from="cents" name="report" alt="Climate report of the National Weather Service for Dallas/Fort Worth, 26 December 2026. Maximum temperature 72 degrees at 3:36 in the afternoon, minimum 44.">The National Weather Service's [climate report](https://forecast.weather.gov/product.php?site=FWD&issuedby=DFW&product=CLI) gives Dallas a maximum of 72 for that day. That isn't above 72.</Shot>
+
+By this report the Yes was worth nothing. But [since 23 November](https://data.forecastex.com/notices_to_members/NTM_2026-279.pdf) the exchange settles its American temperatures by an hourly weather map of NOAA, made of squares 2.5 km wide. Each city has one square. The highest of its 24 hourly values, [rounded](https://data.forecastex.com/regulatory/DailyTempTermsandConditions.pdf) to a whole degree, is the day's high.
+
+<Shot from="cents" name="dallas" alt="Aerial picture of Dallas. A white square over the centre in the lower right, and a white ring on the airport in the upper left.">The square decides, and the report comes from the ring at the airport, {Math.round(d.place.km)} km away. Picture: [USGS, The National Map](https://www.usgs.gov/programs/national-geospatial-program/national-map), public domain.</Shot>
+
+## What you have
+
+Real contracts with their prices, and the results hidden. We wrote down the rule before we opened the files:
+
+- every contract that ended in the exchange's trading days 20 to 31 December 2026 and was traded between 24 and 12 hours before its end
+- its price is the last trade in those twelve hours
+- its result is the exchange's own settlement.
+
+That gave {n(r.contracts)} contracts, and another six without a result yet. {n(o.weather)} are daily highs and lows in 22 American cities. Of the rest, most follow coins, share indices, metals and oil.
+
+They come in clumps. One warm afternoon settles "above 70", "above 71" and "above 72" in one go, so ten contracts can be [one bet](/luft/courses/how-many-bets-do-you-hold/). On average {r.per_event} of ours share an event.
+
+<Clumps>The chances come from 4,000 draws, the same for every reader. Data: [ForecastEx](https://forecastex.com/data).</Clumps>
+
+## Your assignment
+
+Were these prices right? Hand in half a page. Take an hour.
+
+1. Go through the seven groups with the last price. For each, write down how many should come true if the prices are right, then your guess, and only then press the button.
+2. What share of contracts at 5, at 50 and at 95 cents has to come true before a buyer on ForecastEx breaks even?
+3. Somebody shows you eighteen contracts at 5 cents. None came true. How surprising is that?
+4. Ask the same about your group of 1 to 5 cents. Say which of the two ranges you believe, the one with a draw for each event or the one with a draw for each contract.
+5. Change to the first trade in the same hours and look again at 1 to 5 and at 16 to 35 cents. These are the same contracts on the same days. What changes, and why?
+6. Write one sentence on what a 5-cent Yes was worth here, and one on what your count can't tell.
+
+<div class="hints">
+<details><summary>First hint, if you don't know how many should come true</summary><p>Add up the prices. Ten contracts at 30 cents should give three. The page has added them up for you.</p></details>
+<details><summary>Second hint, on the eighteen</summary><p>One of them fails with a chance of 0.95, two with 0.95 times 0.95. In a spreadsheet the whole row is <code>=0.95^18</code>.</p></details>
+<details><summary>Third hint, on the two prices</summary><p>Think of a contract that was alive at eight in the morning and hopeless at ten. Who still trades it at eleven? And which price does our rule write down for it?</p></details>
+</div>
+
+<div class="halt"><b>Stop here and write your page</b><p>Below are our counts, and what the long shots cost and paid back.</p></div>
+
+## Our first count
+
+It looked like a scandal. Of the {last[0].n} contracts at 1 to 5 cents {last[0].sum.toFixed(0)} should have come true, and {last[0].came} did. At 16 to 35 cents it was {last[2].came} instead of {last[2].sum.toFixed(0)}. A contract that cost {last[2].price.toFixed(0)} cents came true {last[2].share.toFixed(0)} times in a hundred.
+
+We didn't believe it, and looked at how old the prices were.
+
+The last trade before the mark can be a minute old or eleven hours. At 16 to 35 cents, prices younger than an hour were nearly right: {d.stale[0].price.toFixed(0)} cents, and {d.stale[0].share.toFixed(0)} in a hundred came true. Prices older than four hours said {d.stale[2].price.toFixed(0)} and came true {d.stale[2].share.toFixed(0)} times. Most of those contracts had died in the meantime. Nobody trades a dead contract, so its last price is one from better days.
+
+We had written our rule down beforehand, so that we couldn't choose a flattering one. It was still a bad rule. So we took a second price for the same contracts, the first trade after the 24-hour mark.
+
+<Figure title="With the first price the middle comes right, and the cheap end doesn't" sub="Average price of a Yes in cents, and how many of 100 came true, by group"><Rungs slot="chart" />{n(r.contracts)} contracts on {r.events} events. Data: <a href="https://forecastex.com/data">ForecastEx</a>.</Figure>
+
+<Table head={['Price of a Yes', 'Last price: should', 'did', 'First price: should', 'did']} num={[1, 2, 3, 4]} rows={last.map((g, k) => [`${g.from} to ${g.to}`, g.sum.toFixed(0), n(g.came), first[k].sum.toFixed(0), n(first[k].came)])} />
+
+Between 16 and 84 cents the first prices were good. At 15 cents and below they were too high: {first[0].came + first[1].came} came true, and {(first[0].sum + first[1].sum).toFixed(0)} should have. In the cheapest group the second price changed next to nothing.
+
+## Could it be bad luck?
+
+The cheapest group had {first[0].n} contracts by the first price, and {first[0].came} came true where the prices promised {first[0].sum.toFixed(0)}. If each contract were a draw of its own, luck would give {first[0].alone.from} to {first[0].alone.to}, and four or fewer in {of100(first[0].alone.few)} of 100 runs.
+
+But the {first[0].n} contracts hang on {first[0].events} events, and two of our four winners are the same Dallas afternoon, above 71 and above 72. With one draw for each event the range is {first[0].event.from} to {first[0].event.to}, and four or fewer comes up in {of100(first[0].event.few)} of 100. That's the one we believe. It's odd, and it happens.
+
+A cheap No is a long shot too. With both sides together it's {both.n} contracts on {both.events} events.
+
+<Figure title="Luck rarely leaves so few" sub={`${both.n} contracts that cost 1 to 5 cents, Yes or No. How many would come true in 4,000 runs if every price were right`}><Heap slot="chart" runs={both.runs} came={both.came} should={both.sum} />One draw for each event. Runs with {both.came} or fewer are violet, {of100(both.event.few)} percent of all. Data: <a href="https://forecastex.com/data">ForecastEx</a>, first price.</Figure>
+
+Even that is too sure of itself. A warm front covers Dallas and Austin in one day, and our draws treat them as strangers.
+
+The eighteen prove nothing. 0.95 to the power of 18 is {d.eighteen.none.toFixed(2)}, so with fair prices such a row turns up {Math.round(100 * d.eighteen.none)} times in a hundred.
+
+## What the cent does
+
+At 5 cents you pay 6, so six in a hundred have to come true. At 50 it's 51, and at 95 it's 96. Beside 5 the cent is a fifth of the stake.
+
+One of each of the {both.n} long shots cost {usd(both.sum)} and {usd(both.fee)} in fees, and {usd(both.came)} came back. The other side put up {usd(both.other_paid + both.fee)} and got {usd(both.other_got)}, which leaves {usd(both.other_rest)}. Seven more long shots that come true, and it's gone.
+
+## The airport would have paid somebody else
+
+We checked the settlements with NOAA's own files for four days: 22 cities, highs and lows, {o.days} values. Our first guess for each city was the square nearest to its centre. That fitted in {o.cities - o.beside} cities, and in the other six we had to move one square over. Then all {o.contracts} contracts of our sample on these days come out as the exchange settled them.
+
+Then we settled the whole sample by the airport reports. Of {n(o.airport.n)} contracts, {o.airport.other} would have gone the other way. Trade Dallas by the airport's forecast, and you're trading something else.
+
+## The page we would hand in
+
+> **The count.** {n(r.contracts)} contracts of ForecastEx on {r.events} events, 20 to 31 December 2026. About a day before the end, prices from 16 to 84 cents were about right.
+>
+> **The long shots.** At 1 to 5 cents, {first[0].came} of {first[0].n} came true, and {first[0].sum.toFixed(0)} should have. Luck does that in {Math.round(100 * first[0].event.few)} of 100 runs, counted by event. With the cheap No it was {both.came} instead of {both.sum.toFixed(0)}, which luck does in fewer than 1 of 100 runs.
+>
+> **Our mistake.** The last price before the mark is often an old one. It made contracts at 16 to 35 cents look nine cents too dear, and they were about right.
+>
+> **What 5 cents was worth.** Of {d.five.first.n} contracts at 4 to 6 cents, {d.five.first.came} came true, which luck does in {Math.round(100 * d.five.first.event.few)} of 100 runs. So a 5-cent Yes was worth about {d.five.first.share.toFixed(0)} cents here, and cost 6.
+>
+> **What we don't know.** Whether this holds outside twelve days of December, mostly weather. In the first half {d.halves[0][3]} of {Math.round(d.halves[0][2])} expected came true at 15 cents and below, in the second {d.halves[1][3]} of {Math.round(d.halves[1][2])}.
+
+## Mark your page
+
+This scale is ours, there is no official one. It has 100 points.
+
+<Table head={['Points', 'For what']} rows={[
+  ['20', 'Seven groups, each with what should come true and a guess, written down before the result'],
+  ['15', '6, 51 and 96 in a hundred, with the fee'],
+  ['10', 'About 40 percent for the eighteen, and that they prove nothing'],
+  ['20', 'The cheap group with its count, its range and its events'],
+  ['20', 'Why the last price misleads, with two numbers that show it'],
+  ['15', 'What a 5-cent Yes was worth here, and what the count can\'t tell'],
+]} />
+
+## A second assignment, twenty minutes
+
+Ten contracts on the daily high of 23 December, the day with the most contracts in our sample. It's shortly before noon in each city. Give every one a chance between 0 and 100 percent. Because of the rounding, "above 62" needs 62.5.
+
+<Table head={['City', 'High above', 'At 11', 'Highest so far', 'Day before, at 11', 'Its high']} num={[1, 2, 3, 4, 5]} rows={t.rows.map((x) => [x.city, `${x.limit}`, x.at11.toFixed(1), x.sofar.toFixed(1), x.past11.toFixed(1), x.pasthigh.toFixed(1)])} />
+
+Then score yourself. Write each chance as a part of one, subtract 1 if it came true and 0 if it didn't, and square the rest. The average of the ten is the Brier score. Nought is perfect, always saying fifty gets you 0.25, and being sure and wrong costs most.
+
+<div class="hints">
+<details>
+<summary>The results and the market's prices, for when you have yours</summary>
+
+<Table head={['City', 'The high', 'Result', 'Market, cents', 'We said']} num={[1, 2, 3, 4]} rows={t.rows.map((x) => [x.city, x.high.toFixed(1), x.result ? 'Yes' : 'No', `${x.market}`, `${x.ours}`])} />
+
+The market, at its last trade before a quarter to one, scored {t.market.toFixed(3)}. We scored {t.ours.toFixed(3)}, hardly better than saying fifty ten times.
+
+We gave Austin {d.ten.rows[1].ours} percent, with 51 degrees at eleven. Our sheet began at nine and had missed the 64.4 of midnight, which was the day's high. The market said 3 cents. And we were nearly sure of Nashville, which stopped at 65.4 and needed 65.5.
+
+Ten contracts can't tell who is the better forecaster.
+
+</details>
+</div>

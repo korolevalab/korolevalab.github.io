@@ -1,0 +1,31 @@
+---
+/** The results of all pairs, one brick for each, in steps of ten percent of the money put in. */
+interface Props { results: number[]; mean: number }
+const { results, mean } = Astro.props, low = -70, high = 150, step = 10, n = (high - low) / step;
+const heap: number[][] = Array.from({ length: n }, () => []);
+for (const v of results) heap[Math.min(n - 1, Math.max(0, Math.floor((v - low) / step)))].push(v);
+const top = Math.max(...heap.map((h) => h.length)), x = (v: number) => `${((100 * (v - low)) / (high - low)).toFixed(3)}%`, won = results.filter((v) => v > 0).length;
+---
+<div class="mvheap">
+  <div class="mvheap-plot" role="img" aria-label={`${results.length} pairs: ${results.length - won} lost and ${won} won. The worst lost ${-Math.min(...results)} percent, the best won ${Math.max(...results)}.`} style={`--rows:${top}`}>
+    {heap.map((h, k) => <div class:list={[low + k * step >= 0 && 'mvheap-won']} data-n={h.length}>{h.map(() => <u></u>)}</div>)}
+    <s style={`left:${x(0)}`}></s><s class="mvheap-mean" style={`left:${x(mean)}`}><em>average {mean < 0 ? '−' : '+'}{Math.abs(mean).toFixed(0)}%</em></s>
+    <p style={`left:${x(28)}`}><b>{won} won</b><br />the best {Math.max(...results)}%</p>
+  </div>
+  <div class="mvheap-axis" aria-hidden="true">{[-50, 0, 50, 100].map((v) => <span style={`left:${x(v)}`}>{v < 0 ? '−' : v > 0 ? '+' : ''}{Math.abs(v)}%</span>)}</div>
+</div>
+<style>
+  .mvheap { margin-top: 26px; font: 500 13.5px/1.35 Manrope, sans-serif; }
+  .mvheap-plot { position: relative; display: flex; align-items: flex-end; height: 230px; border-bottom: 1.5px solid #a8a2b3; }
+  .mvheap-plot > div { flex: 1; display: flex; flex-direction: column-reverse; height: 100%; }
+  .mvheap-plot u { flex: none; box-sizing: border-box; height: calc(100% / var(--rows)); border: solid #fff; border-width: 1px 1px 0 0; background: #b3acbf; }
+  .mvheap-plot .mvheap-won u { background: var(--violet); }
+  .mvheap-plot s { position: absolute; top: -8px; bottom: -6px; border-left: 1.5px solid #a8a2b3; text-decoration: none; }
+  .mvheap-plot .mvheap-mean { top: -22px; border-left: 2px dashed var(--ink); }
+  .mvheap-mean em { position: absolute; right: 7px; top: -3px; font-style: normal; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .mvheap-plot p { position: absolute; top: 24px; margin: 0; color: var(--muted); font-size: 14px; }
+  .mvheap-plot p b { color: var(--violet); font-weight: 700; }
+  .mvheap-axis { position: relative; height: 22px; margin-top: 8px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .mvheap-axis span { position: absolute; transform: translateX(-50%); }
+  @media (max-width: 600px) { .mvheap-plot { height: 200px; } }
+</style>

@@ -1,0 +1,247 @@
+---
+title: "How far the option market thinks a share will move"
+search: "Expected move from option prices"
+summary: "Two option prices tell you how far a share is expected to move on its results. Work it out for eight companies and count who came out ahead."
+topic: "Trading"
+date: "2027-01-01"
+sources:
+  - "Option prices, bid and ask at the end of each day: the archive <a href=\"https://www.dolthub.com/repositories/post-no-preference/options\">options</a> by post-no-preference at DoltHub, and its <a href=\"https://www.dolthub.com/repositories/post-no-preference/earnings\">calendar of reports</a>, both under <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>. The tables and charts here are made from it and stand under the same licence"
+  - "Share prices: daily candles from Yahoo Finance. Day and minute of each report: the companies' filings with the SEC, form 8-K, item 2.02, for instance <a href=\"https://data.sec.gov/submissions/CIK0001660134.json\">the list for Okta</a>"
+  - "Okta's quarter: <a href=\"https://stockanalysis.com/news/okta-q3-fy2027-earnings-guidance\">StockAnalysis</a>, 1 December 2026"
+  - "de Silva, T., Smith, K. and So, E. C. (2026). <i>Losing is Optional: Retail Option Trading and Expected Announcement Volatility</i>. Review of Finance 30(2), pages 489 to 535. <a href=\"https://doi.org/10.1093/rof/rfaf052\">doi.org/10.1093/rof/rfaf052</a>"
+  - "Bachelier, L. (1938). <i>La Spéculation et le calcul des probabilités</i>. Gauthier-Villars, page 17. Scan of the Bibliothèque nationale de France at <a href=\"https://commons.wikimedia.org/wiki/File:Bachelier_-_La_Sp%C3%A9culation_et_le_Calcul_des_probabilit%C3%A9s,_1938.djvu\">Wikimedia Commons</a>"
+  - "On taking the ordinary days out: <a href=\"https://moontowermeta.com/how-an-option-trader-extracts-earnings-from-a-vol-term-structure/\">Moontower</a>, 6 February 2025. The rule of 85 percent, for instance at <a href=\"https://www.moomoo.com/us/learn/calculating-expected-move-using-option\">moomoo</a>"
+  - "Oracle's expected move at noon on 14 December 2026: <a href=\"https://unusualwhales.com/news/oracle-earnings-preview-implied-move-2026-12-14\">Unusual Whales</a>"
+---
+
+import Eights from '../../components/move/Eights.astro';
+import Evening from '../../components/move/Evening.astro';
+import Heap from '../../components/move/Heap.astro';
+import Priced from '../../components/move/Priced.astro';
+import Steps from '../../components/move/Steps.astro';
+import Figure from '../../components/Figure.astro';
+import Shot from '../../components/place/Shot.astro';
+import Eq from '../../components/Eq.astro';
+import Table from '../../components/Table.astro';
+import d from '../../generated/move.json';
+
+{/* All numbers come from python/move.py. */}
+
+export const c = d.case;
+export const e = d.eight;
+export const t = d.total;
+export const all = d.sample;
+export const z = d.second;
+export const by = Object.fromEntries(e.map((x) => [x.s, x]));
+export const rows = [c, ...e.filter((x) => x.s !== c.s)];
+export const usd = (v, digits = 2) => `$${v.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
+export const whole = (v) => (v % 1 ? usd(v) : usd(v, 0));
+export const vols = [100 * d.pairs[0].vol, 100 * d.pairs[0].then.vol].map((v) => Math.round(v));
+export const sign = (v, digits = 1) => `${v < 0 ? '−' : '+'}${Math.abs(v).toFixed(digits)}%`;
+export const one = (100 * c.mid) / c.share0;
+export const two = (100 * c.second.mid) / c.share0;
+export const less = (v) => Math.abs(Math.round(v));
+export const say = ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
+
+On 1 December 2026, two minutes after the exchanges had closed, the software company Okta published its quarter. Sales had grown by 12 percent and the forecast for the year went up, but the one for the next quarter [was a little low](https://stockanalysis.com/news/okta-q3-fy2027-earnings-guidance), and the share first fell by 8.5 percent. By the next evening it was up 2 percent, at {usd(c.share1)}.
+
+Say you had seen the rise coming and bought a call just before the close. A call is the right to buy a share at a fixed price, the strike, until a fixed day, the expiry. Yours had a strike of {usd(c.strike)}, ran until {c.expiry} and cost {usd(c.call_ask)}. You were right. On the evening after you could sell the call for {usd(c.call_bid)}.
+
+A third of the money was gone. One contract covers 100 shares, so that's {usd(100 * (c.call_ask - c.call_bid), 0)}.
+
+The price of an option contains a guess of how far the share will move, and you can work the guess out from a few prices in your broker's list. For Okta it was about {Math.round(c.expected)} percent, up or down, for the one day after the report. The share did {c.move.toFixed(0)}.
+
+<Figure title="The share rose and its call lost a third" sub="Okta's call, 1 to 2 December 2026, dollars for one share">
+<Steps slot="chart" paid={c.call_ask} got={c.call_bid} steps={[['Share', 'rose 2 percent', c.steps.share], ['One day', 'less until the expiry', c.steps.day], ['Implied volatility', `fell from ${vols[0]} to ${vols[1]}%`, c.steps.volatility], ['Bid and ask', 'bought high, sold low', c.steps.gap]]} />
+Prices from the [archive of post-no-preference](https://www.dolthub.com/repositories/post-no-preference/options) at DoltHub, CC BY-SA 4.0, taken apart with the usual option formula in this order.
+</Figure>
+
+Almost three times what the rise brought went with the implied volatility. Nearly everything that makes the price of an option can be looked up, like the strike and the days that are left. Nobody can look up how much the share will move in those days. So you put in the price people pay and work out the movement they are paying for. Stated for a year, that's the implied volatility. Once the report was out, nobody paid for the suspense.
+
+The last cost is the gap between two prices. You pay the ask and you get the bid. Before anything had happened, your call stood at {usd(c.call_ask)} ask and $17.25 bid.
+
+Three economists went through [32,758 reports](https://doi.org/10.1093/rof/rfaf052) from 2010 to 2021. Private traders who bought options ahead of them lost 5 to 9 percent on average, and 10 to 14 where the largest moves were expected.
+
+## Two prices and a division
+
+A put is the right to sell at the strike. If you buy the call and the put together, the direction stops mattering and only the distance counts. Okta's put for {usd(c.strike)} cost {usd(c.put_ask)}, so the pair came to {usd(c.paid)}.
+
+<Eq lines={['move = (call + put) ÷ share price']} />
+
+With the share at {usd(c.share0)} that's {c.pays.toFixed(1)} percent, the move you pay for. If you keep the pair to the end, the share has to finish about that far from the strike before you earn a cent.
+
+Many explanations stop here, or take [85 percent of it](https://www.moomoo.com/us/learn/calculating-expected-move-using-option) and call that the move on the report. But Okta's pair ran until {c.expiry}. It held the day after the report and twelve ordinary ones, which aren't free.
+
+They can be taken out. Moves don't add up over the days, since the share often goes back on Tuesday where it came from on Monday. Their squares do, roughly. Two days of 3 percent make 4.2 and not 6. A pair with a later expiry holds the same report and more ordinary days, so the difference tells you what one of them costs.
+
+<Eq lines={['day² = (later² − first²) ÷ extra', 'report² = first² − rest × day²']} />
+
+*First* and *later* are the two pairs in percent of the share price. *Extra* counts the trading days that only the later one has, *rest* the ordinary days in the first.
+
+This takes prices halfway between bid and ask, because the gap is no movement. Okta's first pair stood at {one.toFixed(2)} percent with {c.sessions} trading days in it, and one until {c.second.expiry} at {two.toFixed(2)} percent with {c.second.sessions}. An ordinary day comes to {c.ordinary.toFixed(1)} percent and the report to {c.expected.toFixed(1)}.
+
+That's an average of all the moves people think possible. Five percent would have been no surprise, and 25 no scandal.
+
+## What you have
+
+Eight companies that reported in December 2026, the ones with the largest turnover of shares in November, counted in dollars. Snowflake and Credo belong among them, but our archive hasn't got their options.
+
+These are the last prices before each report, at the nearest strike that the archive holds on both evenings.
+
+<Table head={['', 'Share', 'Strike', 'Call, ask', 'Put, ask']} num={[1, 2, 3, 4]} rows={rows.map((x) => [x.name, usd(x.share0), whole(x.strike), usd(x.call_ask), usd(x.put_ask)])} />
+
+The same pairs halfway between bid and ask, with a later one beside them. Days are trading days from the report to the expiry.
+
+<Table head={['', 'First pair', 'Days', 'Later pair', 'Days']} num={[1, 2, 3, 4]} rows={rows.map((x) => [x.name, usd(x.mid), String(x.sessions), usd(x.second.mid), String(x.second.sessions)])} />
+
+Accenture reported before the opening, the others after the close. We checked that in their own filings, since one wrong day spoils the sum.
+
+<Evening>Black's formula of 1976. We tried it on {d.formula.quotes.toLocaleString('en-US')} prices, and the middle case was {d.formula.median} percent off. Starting prices from the [archive of post-no-preference](https://www.dolthub.com/repositories/post-no-preference/options), CC BY-SA 4.0.</Evening>
+
+## Your assignment
+
+Take an hour and a spreadsheet. Okta is done above, to check your first row.
+
+1. Add the two asks of every company and divide by the share price.
+2. Take the ordinary days out with the second table. What was the report alone expected to do?
+3. Write down two guesses. How many of the eight shares moved further than that, and how many pairs were sold for more than they had cost?
+4. Open the evening after. How far did each share go, and what did each pair bring back, in percent of what was paid?
+5. Choose each company and its pair in the instrument, let the volatility fall by {d.drop} percent, as it did in the middle case of 2026, and read where the buyer comes out even. Write that move next to the one that came.
+6. Roughly how many times larger would all eight moves have to be, for eight equal sums to come back whole?
+7. Take a company that reports in January and do steps 1 and 2 with your broker's prices, before the report.
+
+One check: strike plus call minus put should land within a percent or so of the share price, or something is wrong with a quote.
+
+<div class="hints">
+<details>
+<summary>First hint, on the squares</summary>
+
+Put the first pair in percent into B2, its days into C2, the later pair into D2 and its days into E2. F2 is the ordinary day and G2 the report.
+
+<Eq lines={['F2: =SQRT((D2^2-B2^2)/(E2-C2))', 'G2: =SQRT(B2^2-(C2-1)*F2^2)']} />
+
+</details>
+<details><summary>Second hint, on coming out even</summary><p>There are two such prices. Take the one on the side to which the share went.</p></details>
+<details>
+<summary>The evening after, for step four</summary>
+
+<Table head={['', 'Share', 'Call, bid', 'Put, bid']} num={[1, 2, 3]} rows={rows.map((x) => [x.name, usd(x.share1), usd(x.call_bid), usd(x.put_bid)])} />
+
+</details>
+</div>
+
+<div class="halt"><b>Stop here and write your page</b><p>Below are the eight results and what we got wrong.</p></div>
+
+## None of the eight
+
+All eight buyers lost. On average they got {Math.round(100 + t.mean)} cents back for a dollar.
+
+<Figure title="The moves that were paid for and the moves that came" sub="Percent of the share price, reports of December 2026">
+<Priced slot="chart" rows={e} />
+Option prices from the [archive of post-no-preference](https://www.dolthub.com/repositories/post-no-preference/options), CC BY-SA 4.0, share prices from Yahoo Finance.
+</Figure>
+
+<Table head={['Pair', 'Result', 'Move needed', 'Move that came']} num={[1, 2, 3]} rows={e.map((x) => [x.name, sign(x.result, 0), sign(d.needed[x.s]), sign(x.move)])} />
+
+The prices expected {t.expected.toFixed(1)} percent from the average report and the shares did {t.moved.toFixed(1)}. None went further than its report had been priced, and only Micron and Oracle came near. The data firm Unusual Whales [had 11.2 percent for Oracle](https://unusualwhales.com/news/oracle-earnings-preview-implied-move-2026-12-14) at noon, and we get {by.ORCL.expected.toFixed(1)} from the close.
+
+Four of the shares went up, and three of the four calls lost money. Okta's lost most, which is how it got to the top of this page. On the day after, Okta rose another 10 percent, and our rule had already sold.
+
+### How many should have won
+
+If you guessed four, you thought of a coin. In 1938 the French mathematician Louis Bachelier printed how often the buyer of such a pair wins if its price is exactly fair and moves follow the bell curve.
+
+<Shot name="stellage" from="move" alt="A paragraph of a printed French book under the heading Stellage ou double prime. Its last line is marked and gives the buyer's probability of success as 0.425.">Bachelier, *La Spéculation et le calcul des probabilités*, page 17. A *stellage* is our pair, and the marked line gives its buyer 0.425. Scan: [BnF, through Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bachelier_-_La_Sp%C3%A9culation_et_le_Calcul_des_probabilit%C3%A9s,_1938.djvu).</Shot>
+
+So a fair pair loses more often than it wins, because a few large moves pay for many small ones. The number of winners says little until you ask how large they were.
+
+Our answer to step six is {t.larger.toFixed(1)}. Had each share gone {t.larger.toFixed(1)} times as far the same way, eight equal sums would have come back whole, with only {say[t.won_then]} winners among the eight. Dividing the averages of the last two columns gives about 3.
+
+## Was it a bad month or a bad idea?
+
+Eight is a small number, so we did the same for every month of 2026. Where the archive had a hole, we took the next company.
+
+<Figure title="One month can look like anything" sub="Average of eight pairs a month in 2026, percent of the money paid">
+<Eights slot="chart" months={d.months} all={all.mean} />
+Bought at the ask, then sold at the bid or exercised, whichever brought more. Prices from the [archive of post-no-preference](https://www.dolthub.com/repositories/post-no-preference/options), CC BY-SA 4.0.
+</Figure>
+
+<Figure title="Most pairs lose, and a few win a lot" sub={`All ${all.n} pairs, percent of the money paid`}>
+<Heap slot="chart" results={all.results} mean={all.mean} />
+The same pairs. Each column is ten percent wide.
+</Figure>
+
+Over the year {all.won} of the {all.n} buyers came out ahead, and the average pair lost {less(all.mean)} percent.
+
+The guess itself was good. The reports alone had been priced at {all.split.report.toFixed(1)} percent on average, and the shares moved {all.split.moved.toFixed(1)}. In {all.split.more} of the {all.split.n} cases with a second expiry they went further than the price said. That's {((100 * all.split.more) / all.split.n).toFixed(0)} percent, and Bachelier would have been pleased.
+
+The money went into the gap. Counted halfway between bid and ask on both evenings, the average pair of the year lost {Math.abs(all.middle).toFixed(1)} percent.
+
+Draw eight of the {all.n} at random, and nine times in ten their average lies between {sign(d.luck.low, 0)} and {sign(d.luck.high, 0)}. In {d.luck.none.toFixed(0)} draws of a hundred nobody wins at all. A draw as bad as December comes up {Math.round(10 * d.luck.as_bad)} times in a thousand, and yet November was nearly the same. Companies that report in one season share a market, so eight of them can be off by more than luck alone explains.
+
+## What went wrong
+
+### The ordinary day we had looked up
+
+Our first way to take out the ordinary days was the average daily move of the last 60 days. For Micron that was {by.MU.usual.day.toFixed(1)} percent, and eight such days cost more than the whole pair, which left nothing for the report. Marvell came out the same. Both had had a wild autumn, and the second expiry says what people expect now.
+
+### A bid above the ask
+
+The check in the assignment fails for Micron. Its call stood at $40.29 bid and $32.79 ask, which can't both be true. We let the buyer pay the higher number. At the printed asks Micron's pair would have lost {less(by.MU.printed)} percent and not {less(by.MU.result)}.
+
+### The winners had gone missing
+
+Our archive keeps only strikes near the share price. After a large jump the old strike is gone from the file, and with it some of the best pairs. We counted {say[all.gone]} of them as exercised on the spot. Without them the average of the year would be {sign(all.without_gone, 0)} and not {sign(all.mean, 0)}.
+
+In {all.bare.n} more cases the bid stood below what exercising brings, so we took that instead. At the bare bids the year comes to {sign(all.bare.mean, 0)}.
+
+## The page we would hand in
+
+> **Eight reports, and what people paid for them**
+>
+> The pairs cost {Math.min(...e.map((x) => x.pays)).toFixed(1)} to {Math.max(...e.map((x) => x.pays)).toFixed(1)} percent of the share price, and the reports alone {Math.min(...e.map((x) => x.expected)).toFixed(1)} to {Math.max(...e.map((x) => x.expected)).toFixed(1)}.
+>
+> **What came.** Moves of {Math.min(...e.map((x) => Math.abs(x.move))).toFixed(1)} to {Math.max(...e.map((x) => Math.abs(x.move))).toFixed(1)} percent. All eight buyers lost, {less(t.mean)} percent on average.
+>
+> **What would have been needed.** Moves {t.larger.toFixed(1)} times as large. Three winners would then have been enough.
+>
+> **How far to trust it.** Not far. Our {all.n} pairs of the year lost {less(all.mean)} percent, nearly all of it in the gap.
+>
+> **What we don't know.** Whether anybody could have traded at our quotes. In {all.late} of the {all.n} cases they don't fit the closing price, and we used the share price they imply.
+
+## Mark your page
+
+This scale is ours, there is no official one. It has 100 points.
+
+<Table head={['Points', 'For what']} rows={[
+  ['15', 'Eight pairs in percent, within 0.1 of ours'],
+  ['20', 'Eight reports without the ordinary days, within 0.3'],
+  ['10', 'Both guesses, made before step four'],
+  ['15', 'Eight results, from ask to bid'],
+  ['15', 'The move needed beside the move that came'],
+  ['10', 'A factor between 2 and 3.5, and why it says more than a count'],
+  ['15', 'A company of your own, written down before its report'],
+]} />
+
+## A second assignment, twenty minutes
+
+Somebody sees our December and decides to be the one who sells. On {z.report} 2026, before Palantir's report, they sell the pair with strike {usd(z.strike, 0)} and expiry {z.expiry}. The share stands at {usd(z.share0)}, the call at {usd(z.call[0])} bid and {usd(z.call[1])} ask, the put at {usd(z.put[0])} and {usd(z.put[1])}. On the next evening the share is at {usd(z.share1)}.
+
+1. What did they receive, what is the pair worth now at the least, and what has one contract of each cost them?
+2. What did the buyer make, in percent of the price paid?
+3. Our eight pairs of December earned their sellers {d.seller_mean.toFixed(0)} percent of what they had received, on average. How many such pairs pay for this one?
+
+<div class="hints">
+<details>
+<summary>The answer, for when you have yours</summary>
+
+They sold at the bids and received {usd(z.took)}. The call is the right to buy for {usd(z.strike, 0)} what now costs {usd(z.share1)}, so it's worth at least {usd(z.gave)}. The loss is {usd(z.gave - z.took)} a share, or {usd(100 * (z.gave - z.took), 0)} for one contract of each.
+
+The buyer paid {usd(z.paid)} and made {z.result.toFixed(0)} percent.
+
+The seller lost {less(z.seller)} percent of what they had received. At {d.seller_mean.toFixed(0)} percent a time it takes {Math.ceil(-z.seller / d.seller_mean)} average pairs to get that back.
+
+Over the year the sellers of our {all.n} pairs lost too, {less(all.seller.mean)} percent of what they had received. They pay the same gap.
+
+</details>
+</div>

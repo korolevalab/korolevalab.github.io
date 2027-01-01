@@ -1,0 +1,38 @@
+---
+/** On each day the highest value of an index and the dearest price of the future on it, on one scale. */
+interface Day { date: string; index: number; future: number; gap: number; days: number }
+interface Props { rows: Day[]; from: number; to: number }
+const { rows, from, to } = Astro.props, X = (v: number) => ((100 * (v - from)) / (to - from)).toFixed(3), ticks: number[] = [];
+for (let v = from; v <= to; v += 10) ticks.push(v);
+const name = (d: string) => new Date(`${d}T12:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+---
+<div class="vxd" role="img" aria-label={rows.map((r) => `${name(r.date)}: index ${r.index}, dearest future ${r.future}`).join('. ')}>
+  <div class="vxd-head" aria-hidden="true"><span class="vxd-fut">Dearest future</span><span class="vxd-idx">Highest index</span></div>
+  {rows.map((r) => <div class="vxd-row">
+    <span>{name(r.date)}</span>
+    <div class="vxd-track">{ticks.map((v) => <s style={`left:${X(v)}%`}></s>)}<u style={`left:${X(r.future)}%;width:${(Number(X(r.index)) - Number(X(r.future))).toFixed(3)}%`}></u><i class="vxd-fut" data-v={r.future} style={`left:${X(r.future)}%`}></i><i class="vxd-idx" data-v={r.index} style={`left:${X(r.index)}%`}></i></div>
+    <strong>{r.gap.toFixed(2)}</strong>
+  </div>)}
+  <div class="vxd-axis" aria-hidden="true"><div>{ticks.map((v) => <span style={`left:${X(v)}%`}>{v}</span>)}</div><span>apart</span></div>
+</div>
+<style>
+  .vxd { margin-top: 12px; font: 600 14px/1.2 Manrope, sans-serif; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .vxd-head { display: flex; gap: 20px; padding: 0 0 10px 104px; }
+  .vxd-head span::before { content: ''; display: inline-block; width: 11px; height: 11px; margin-right: 7px; border-radius: 50%; vertical-align: -1px; }
+  .vxd-head .vxd-fut::before { background: #fff; box-shadow: inset 0 0 0 2.5px var(--ink); }
+  .vxd-head .vxd-idx { color: var(--violet); }
+  .vxd-head .vxd-idx::before { background: var(--violet); }
+  .vxd-row { display: grid; grid-template-columns: 104px 1fr 64px; align-items: center; height: 36px; border-top: 1px solid #eeebf2; }
+  .vxd-row strong { text-align: right; font-weight: 700; }
+  .vxd-track { position: relative; height: 36px; }
+  .vxd-track s { position: absolute; top: 0; bottom: 0; border-left: 1px solid #f1eef5; }
+  .vxd-track u { position: absolute; top: 17px; height: 2px; background: #b3acbf; }
+  .vxd-track i { position: absolute; top: 11px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; }
+  .vxd-track .vxd-fut { background: #fff; border: 3px solid var(--ink); }
+  .vxd-track .vxd-idx { background: var(--violet); }
+  .vxd-axis { display: grid; grid-template-columns: 104px 1fr 64px; height: 24px; border-top: 1px solid #a8a2b3; font-weight: 500; font-size: 13.5px; color: var(--muted); }
+  .vxd-axis div { grid-column: 2; position: relative; }
+  .vxd-axis div span { position: absolute; top: 5px; transform: translateX(-50%); }
+  .vxd-axis > span { padding-top: 5px; text-align: right; }
+  @media (max-width: 600px) { .vxd { font-size: 13px; } .vxd-head { padding-left: 0; } .vxd-row, .vxd-axis { grid-template-columns: 82px 1fr 52px; } }
+</style>

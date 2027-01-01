@@ -1,0 +1,23 @@
+---
+/** Ten buyers, nine who guess and one who knows, and the price that makes the seller even with those who are left. */
+interface Props { steps: { guessers: number; price: number }[] }
+const { steps } = Astro.props, most = steps[0].guessers;
+---
+<div class="knstep">
+  {steps.map((s) => <div class="knstep-row">
+    <p class="knstep-people" role="img" aria-label={`${s.guessers} who guess and one who knows`}><i class="knstep-knows"></i>{Array.from({ length: most }, (_, k) => <i class:list={[k >= s.guessers && 'knstep-gone']}></i>)}</p>
+    <div><u data-cents={s.price} style={`width:${s.price}%`}></u><em>{s.price % 1 ? s.price.toFixed(1) : s.price}</em></div>
+  </div>)}
+</div>
+<style>
+  .knstep { margin-top: 16px; font: 500 14.5px/1.3 Manrope, sans-serif; font-variant-numeric: tabular-nums; }
+  .knstep-row { display: grid; grid-template-columns: 238px 1fr; align-items: center; min-height: 44px; border-top: 1px solid #eeebf2; }
+  .knstep-people { display: flex; gap: 6px; margin: 0; }
+  .knstep-people i { box-sizing: border-box; width: 15px; height: 15px; border-radius: 50%; background: #b3acbf; }
+  .knstep-people .knstep-knows { background: var(--violet); }
+  .knstep-people .knstep-gone { background: none; border: 1.5px solid #d6d1de; }
+  .knstep-row div { display: flex; align-items: center; margin-right: 46px; }
+  .knstep-row u { flex: none; height: 15px; background: var(--violet); }
+  .knstep-row em { margin-left: 8px; font-style: normal; font-weight: 700; color: var(--ink); }
+  @media (max-width: 700px) { .knstep-row { grid-template-columns: 128px 1fr; min-height: 50px; } .knstep-people { display: grid; grid-template-columns: repeat(5, 15px); gap: 4px 6px; } }
+</style>

@@ -1,0 +1,41 @@
+---
+/** The price of one pair of options from ten to four, in dollars, with what was paid for it and a few moments by name. Labels are text over the drawing, so that they stay readable on a phone. */
+interface Props { title: string; sub: string; alt: string; line: number[]; names: { k: number; text: string; under?: boolean; side?: 'left' | 'right' }[]; paid: string }
+const { title, sub, alt, line, names, paid } = Astro.props;
+const top = 900, X = (k: number) => (100 * k) / (line.length - 1), Y = (v: number) => 100 - (100 * v) / top, f = (v: number) => v.toFixed(2);
+---
+<figure>
+  <div class="frame">
+    <p class="fig-title">{title}</p><p class="fig-sub">{sub}</p>
+    <div class="hrlun" role="img" aria-label={alt}>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        {[0, 200, 400, 600, 800].map((v) => <path class="hrlun-rule" d={`M0 ${f(Y(v))}H100`} />)}
+        <path class="hrlun-paid" d={`M0 ${f(Y(line[0]))}H100`} />
+        <path class="hrlun-line" data-values={line.join(' ')} d={line.map((v, k) => `${k ? 'L' : 'M'}${f(X(k))} ${f(Y(v))}`).join('')} />
+      </svg>
+      {[0, 200, 400, 600, 800].map((v) => <i style={`top:${f(Y(v))}%`}>${v}</i>)}
+      <b class="hrlun-was" style={`top:${f(Y(line[0]))}%`}>{paid}</b>
+      {names.map((n) => <><u data-value={line[n.k]} style={`left:${f(X(n.k))}%;top:${f(Y(line[n.k]))}%`}></u><b class:list={[n.under && 'hrlun-under']} style={`${n.side === 'left' ? 'right' : 'left'}:${f(n.side === 'left' ? 100 - X(n.k) : X(n.k))}%;top:${f(Y(line[n.k]))}%`}>{n.text}</b></>)}
+    </div>
+    <div class="hrlun-hours" aria-hidden="true">{[10, 11, 12, 13, 14, 15, 16].map((h) => <span style={`left:${f(X((h - 10) * 12))}%`}>{h}:00</span>)}</div>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<style>
+  .hrlun { position: relative; height: 290px; margin: 16px 48px 0 0; font: 600 14px/1.25 Manrope, sans-serif; }
+  .hrlun svg { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; overflow: visible; }
+  .hrlun path { fill: none; vector-effect: non-scaling-stroke; }
+  .hrlun-rule { stroke: #eeebf2; }
+  .hrlun-paid { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .hrlun-line { stroke: var(--violet); stroke-width: 2.5; stroke-linejoin: round; }
+  .hrlun i { position: absolute; left: calc(100% + 8px); transform: translateY(-50%); font-style: normal; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .hrlun b { position: absolute; transform: translateY(calc(-100% - 8px)); white-space: nowrap; color: var(--violet); text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff; }
+  .hrlun b.hrlun-under { transform: translateY(12px); }
+  .hrlun b.hrlun-was { right: 30%; transform: translateY(7px); font-weight: 500; color: var(--ink); }
+  .hrlun u { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border: 2px solid #fff; border-radius: 50%; background: var(--violet); }
+  .hrlun-hours { position: relative; height: 24px; margin: 6px 48px 0 0; border-top: 1px solid #c9c4d2; font: 500 13.5px/1.3 Manrope, sans-serif; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .hrlun-hours span { position: absolute; top: 5px; transform: translateX(-50%); }
+  .hrlun-hours span:first-child { transform: none; }
+  .hrlun-hours span:last-child { transform: translateX(-100%); }
+  @media (max-width: 600px) { .hrlun { height: 240px; margin-right: 42px; font-size: 13px; } .hrlun-hours { margin-right: 42px; font-size: 12.5px; } .hrlun-hours span:nth-child(even) { display: none; } .hrlun i { left: calc(100% + 5px); } .hrlun b.hrlun-was { right: 34%; } }
+</style>

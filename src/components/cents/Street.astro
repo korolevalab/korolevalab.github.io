@@ -1,0 +1,56 @@
+---
+/** One day of one contract: what was paid for a Yes, and under it the temperature that decides it. Both share the hours of the day. */
+import data from '../../generated/cents.json';
+interface Props { title: string; sub: string; alt: string; line: number; seen: number }
+const { title, sub, alt, line, seen } = Astro.props;
+const { trades, hours } = data.case as unknown as { trades: [number, number, number, string][]; hours: number[] };
+const X = (h: number) => Number(((100 * h) / 24).toFixed(2)), cold = 36, warm = 78, T = (f: number) => Number(((100 * (warm - f)) / (warm - cold)).toFixed(2));
+---
+<figure>
+  <div class="frame">
+    <p class="fig-title">{title}</p><p class="fig-sub">{sub}</p>
+    <div class="strt" role="img" aria-label={alt}>
+      <p class="strt-what">Price of a Yes, in cents</p>
+      <div class="strt-plot strt-price">
+        {[0, 25, 50, 75, 100].map((v) => <s style={`top:${100 - v}%`}><i>{v}</i></s>)}
+        <em style={`left:${X(seen)}%`}></em>
+        {trades.map(([h, p, q]) => <u data-cents={p} style={`left:${X(h)}%;top:${100 - p}%;--d:${(5 + Math.sqrt(q) * 1.1).toFixed(1)}px`}></u>)}
+        <b style={`left:${X(trades[1][0])}%;top:${100 - trades[1][1]}%`} class="strt-two">2 cents at {trades[1][3].slice(0, 4)}</b>
+        <b style={`right:${100 - X(seen)}%;top:2%`} class="strt-top">98 cents at 15:47</b>
+      </div>
+      <p class="strt-what">Temperature, °F</p>
+      <div class="strt-plot strt-warm">
+        {[40, 50, 60, 70].map((v) => <s style={`top:${T(v)}%`}><i>{v}</i></s>)}
+        <div class="strt-line" style={`top:${T(line)}%`}><b>{line} and above counts as 73</b></div>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d={`M${hours.map((f, h) => `${X(h)} ${T(f)}`).join('L')}`} /></svg>
+        {hours.map((f, h) => <u data-warm={f} class:list={[f >= line && 'strt-over']} style={`left:${X(h)}%;top:${T(f)}%`}></u>)}
+      </div>
+      <div class="strt-hours" aria-hidden="true">{[0, 6, 12, 18, 24].map((h) => <span style={`left:${X(h)}%`}>{h}:00</span>)}</div>
+    </div>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<style>
+  .strt { margin-top: 12px; font: 600 13.5px/1.25 Manrope, sans-serif; color: var(--ink); }
+  .strt .strt-what { margin: 0 0 14px; font: inherit; color: var(--muted); }
+  .strt-plot { position: relative; margin-right: 40px; }
+  .strt-price { height: 250px; } .strt-warm { height: 170px; }
+  .strt .strt-price + .strt-what { margin-top: 26px; }
+  .strt s { position: absolute; left: 0; right: 0; border-top: 1px solid #eeebf2; text-decoration: none; }
+  .strt i { position: absolute; left: calc(100% + 10px); transform: translateY(-50%); font-style: normal; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .strt em { position: absolute; top: 0; bottom: 0; border-left: 1px dashed #a8a2b3; }
+  .strt u { position: absolute; border-radius: 50%; }
+  .strt-price u { width: var(--d); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); background: var(--violet); opacity: .72; }
+  .strt-warm u { width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; background: #8d8699; }
+  .strt-warm .strt-over { background: var(--violet); }
+  .strt b { position: absolute; white-space: nowrap; font-weight: 600; }
+  .strt-two { margin: -21px 0 0 2px; } .strt-top { margin-right: 12px; transform: translateY(-50%); }
+  .strt-line { position: absolute; left: 0; right: 0; border-top: 1.5px solid var(--ink); }
+  .strt-line b { left: 0; top: 5px; }
+  .strt svg { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; overflow: visible; }
+  .strt path { fill: none; stroke: #8d8699; stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+  .strt-hours { position: relative; height: 24px; margin: 6px 40px 0 0; border-top: 1px solid #c9c4d2; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .strt-hours span { position: absolute; top: 5px; transform: translateX(-50%); }
+  .strt-hours span:first-child { transform: none; } .strt-hours span:last-child { transform: translateX(-100%); }
+  @media (max-width: 600px) { .strt { font-size: 12.5px; } .strt-price { height: 220px; } .strt-plot, .strt-hours { margin-right: 30px; } .strt i { left: calc(100% + 7px); } .strt-warm u { width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; } }
+</style>

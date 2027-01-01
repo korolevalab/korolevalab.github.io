@@ -1,0 +1,26 @@
+---
+/** Where the price of one call went between two evenings: from what was paid to what came back, one thing under the other, in dollars for one share. */
+interface Props { paid: number; got: number; steps: [label: string, more: string, value: number][] }
+const { paid, got, steps } = Astro.props, usd = (v: number) => `$${Math.abs(v).toFixed(2)}`;
+let at = paid; const rows = steps.map(([label, more, v]) => { const from = at; at += v; return { label, more, v, from, to: at }; });
+const most = Math.max(paid, got, ...rows.map((r) => r.to)) * 1.02, pc = (v: number) => `${((100 * v) / most).toFixed(3)}%`;
+---
+<div class="mvstep" role="img" aria-label={`Paid ${usd(paid)}. ${rows.map((r) => `${r.label}: ${r.v < 0 ? 'minus' : 'plus'} ${usd(r.v)}`).join('. ')}. Got back ${usd(got)}.`}>
+  <div class="mvstep-row"><span><b>Paid</b></span><div><u class="mvstep-end" data-v={paid} style={`left:0;width:${pc(paid)}`}></u><em style={`left:${pc(paid)}`} class="mvstep-in">{usd(paid)}</em></div></div>
+  {rows.map((r) => <div class="mvstep-row"><span><b>{r.label}</b><small>{r.more}</small></span><div><u class:list={[r.v > 0 && 'mvstep-up']} data-v={r.v} style={`left:${pc(Math.min(r.from, r.to))};width:${pc(Math.abs(r.v))}`}></u><em style={`left:${pc(Math.min(r.from, r.to))}`} class="mvstep-before">{r.v < 0 ? '−' : '+'}{usd(r.v)}</em></div></div>)}
+  <div class="mvstep-row"><span><b>Got back</b></span><div><u class="mvstep-end" data-v={got} style={`left:0;width:${pc(got)}`}></u><em style={`left:${pc(got)}`} class="mvstep-in">{usd(got)}</em></div></div>
+</div>
+<style>
+  .mvstep { font: 500 14.5px/1.3 Manrope, sans-serif; }
+  .mvstep-row { display: grid; grid-template-columns: 210px 1fr; gap: 16px; align-items: center; padding: 7px 0; border-top: 1px solid #eeebf2; }
+  .mvstep-row b { display: block; font-weight: 700; color: var(--ink); }
+  .mvstep-row small { display: block; font-size: 13.5px; color: var(--muted); }
+  .mvstep-row > div { position: relative; height: 30px; }
+  .mvstep-row u { position: absolute; top: 3px; height: 24px; background: var(--stop); }
+  .mvstep-row .mvstep-up { background: var(--violet); }
+  .mvstep-row .mvstep-end { background: #b3acbf; }
+  .mvstep-row em { position: absolute; top: 6px; font-style: normal; font-weight: 700; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .mvstep-in { transform: translateX(calc(-100% - 9px)); }
+  .mvstep-before { transform: translateX(calc(-100% - 8px)); }
+  @media (max-width: 600px) { .mvstep-row { grid-template-columns: 118px 1fr; gap: 10px; font-size: 13.5px; } .mvstep-row small { font-size: 12.5px; } }
+</style>

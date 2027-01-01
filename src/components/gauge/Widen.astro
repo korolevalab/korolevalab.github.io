@@ -1,0 +1,117 @@
+---
+/** The instrument of the post on the VIX at 65: real options, whose bids and asks the reader raises, the index that follows from them, and a trade that changes nothing. Its first state comes from the server. The numbers are checked against python/gauge.py. */
+import data from '../../generated/gauge-row.json';
+import { ld } from '../../lib/site';
+import { dollars, highest, index, lowest, middle, width, type Row } from './row';
+const r = data as unknown as Row, shown = ['505p', '595p', '650p', '694p', '752c', '781c'];
+const rows = shown.map((n) => r.options.find((o) => `${o[0]}${o[1]}` === n)!), one = rows[1];
+const [b, m, a] = [lowest, middle, highest].map((p) => index(r, p, 1, 1));
+---
+<figure class="vxw" data-vxw>
+  <div class="vxw-in">
+    <p class="vxw-title">Raise the offers and watch the index</p>
+    <p class="vxw-sub">SPY on the evening of 31 December 2026, 29 days to go</p>
+    <dl class="vxw-sum" aria-live="polite">
+      <div class="vxw-big"><dt>Index from the middles</dt><dd data-vx="middle">{m.toFixed(1)}</dd></div>
+      <div><dt>From the bids</dt><dd data-vx="bids">{b.toFixed(1)}</dd></div>
+      <div><dt>From the asks</dt><dd data-vx="asks">{a.toFixed(1)}</dd></div>
+      <div><dt>Contracts traded</dt><dd data-vx="count">0</dd></div>
+    </dl>
+    <div class="vxw-strip" aria-hidden="true">
+      <i class="vxw-mark" style="left:65.73%"><b>65.73, 5 August 2024</b></i>
+      <span class="vxw-band" data-band style={`left:${b.toFixed(2)}%;width:${(a - b).toFixed(2)}%`}></span><span class="vxw-mid" data-mid style={`left:${m.toFixed(2)}%`}></span>
+      {[0, 20, 40, 60, 80, 100].map((v) => <em style={`left:${v}%`}>{v}</em>)}
+    </div>
+    <div class="vxw-slides">
+      <label><span>All asks <b data-say="asks">as quoted</b></span><input type="range" min="1" max="30" value="1" data-slide="asks" aria-valuetext="as quoted" /></label>
+      <label><span>All bids <b data-say="bids">as quoted</b></span><input type="range" min="1" max="10" value="1" data-slide="bids" aria-valuetext="as quoted" /></label>
+    </div>
+    <table class="vxw-tab">
+      <thead><tr><th>Option</th><th>Bid</th><th>Ask</th><th>Middle</th><th>Last paid</th></tr></thead>
+      <tbody>{rows.map((o) => <tr><th scope="row">{o[1] === 'p' ? 'Put' : 'Call'} {o[0]}</th><td data-bid>{dollars(o[2])}</td><td data-ask>{dollars(o[3])}</td><td data-middle>{dollars(middle(o[2], o[3]))}</td><td data-paid>none</td></tr>)}</tbody>
+    </table>
+    <p class="vxw-note">Six of {r.options.length - 1} strikes, the index uses all. The gap between bid and ask of the 595 put is <b data-width>{width(one[2], one[3])}</b> percent of its middle.</p>
+    <div class="vxw-deals"><button type="button" data-deal="sell">Sell one 595 put at <b data-at="sell">{dollars(one[2])}</b></button><button type="button" data-deal="buy">Buy one at <b data-at="buy">{dollars(one[3])}</b></button><button type="button" data-deal="reset">Start again</button></div>
+    <p class="vxw-note" data-done aria-live="polite">Nobody has traded yet.</p>
+    <noscript><p class="vxw-note">The sliders need JavaScript. What you see are the offers as they stood that evening.</p></noscript>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+<script is:inline type="application/json" data-vxw-row set:html={ld(data)} />
+
+<script>
+  import { dollars, highest, index, lowest, middle, width, type Option, type Row } from './row';
+  const box = document.querySelector<HTMLElement>('[data-vxw]')!, r = JSON.parse(document.querySelector('[data-vxw-row]')!.textContent!) as Row;
+  const at = <T extends HTMLElement>(q: string) => box.querySelector<T>(q)!, lines = [...box.querySelectorAll('tbody tr')], picks = ['505p', '595p', '650p', '694p', '752c', '781c'];
+  const rows = picks.map((n) => r.options.find((o) => `${o[0]}${o[1]}` === n)!) as Option[], one = rows[1];
+  const s = { bids: 1, asks: 1, count: 0, paid: null as number | null, side: '' };
+  const say = (e: Element, text: string) => { if (e.textContent !== text) e.textContent = text; }, times = (k: number) => (k === 1 ? 'as quoted' : `${k} times as high`);
+
+  function show() {
+    const [b, m, a] = [lowest, middle, highest].map((p) => index(r, p, s.bids, s.asks));
+    say(at('[data-vx="bids"]'), b.toFixed(1)); say(at('[data-vx="middle"]'), m.toFixed(1)); say(at('[data-vx="asks"]'), a.toFixed(1)); say(at('[data-vx="count"]'), String(s.count));
+    at('[data-band]').style.cssText = `left:${b.toFixed(2)}%;width:${(a - b).toFixed(2)}%`; at('[data-mid]').style.left = `${m.toFixed(2)}%`;
+    for (const name of ['bids', 'asks'] as const) { const slide = at<HTMLInputElement>(`[data-slide="${name}"]`); slide.value = String(s[name]); slide.setAttribute('aria-valuetext', times(s[name])); say(at(`[data-say="${name}"]`), times(s[name])); }
+    rows.forEach((o, k) => { const bid = o[2] * s.bids, ask = o[3] * s.asks, tr = lines[k]; say(tr.querySelector('[data-bid]')!, dollars(bid)); say(tr.querySelector('[data-ask]')!, dollars(ask)); say(tr.querySelector('[data-middle]')!, dollars(middle(bid, ask))); say(tr.querySelector('[data-paid]')!, o === one && s.paid !== null ? dollars(s.paid) : 'none'); });
+    say(at('[data-width]'), String(width(one[2] * s.bids, one[3] * s.asks)));
+    say(at('[data-at="sell"]'), dollars(one[2] * s.bids)); say(at('[data-at="buy"]'), dollars(one[3] * s.asks));
+    say(at('[data-done]'), s.paid === null ? 'Nobody has traded yet.' : `The last 595 put was ${s.side} at ${dollars(s.paid)}. Its middle is ${dollars(middle(one[2] * s.bids, one[3] * s.asks))}, and the index is still ${m.toFixed(1)}.`);
+  }
+  for (const name of ['bids', 'asks'] as const) at<HTMLInputElement>(`[data-slide="${name}"]`).addEventListener('input', (e) => {
+    s[name] = Number((e.target as HTMLInputElement).value);
+    if (s.asks < s.bids) { if (name === 'bids') s.asks = s.bids; else s.bids = s.asks; } // an ask never stands below the bid
+    show();
+  });
+  for (const b of box.querySelectorAll<HTMLElement>('[data-deal]')) b.addEventListener('click', () => {
+    const deal = b.dataset.deal;
+    if (deal === 'reset') Object.assign(s, { bids: 1, asks: 1, count: 0, paid: null, side: '' });
+    else { s.count++; s.side = deal === 'sell' ? 'sold' : 'bought'; s.paid = deal === 'sell' ? one[2] * s.bids : one[3] * s.asks; }
+    show();
+  });
+  show();
+</script>
+
+<style>
+  .vxw { margin: 2em 0; }
+  .vxw-in { border: 1px solid var(--line); border-radius: 10px; padding: 24px 24px 18px; font: 500 15px/1.45 Manrope, sans-serif; }
+  .vxw p { margin: 0; }
+  .vxw .vxw-title { font: 600 19px/1.35 Manrope, sans-serif; letter-spacing: -.015em; color: var(--ink); }
+  .vxw .vxw-sub { margin-top: 2px; color: var(--muted); }
+  .vxw-sum { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.1fr; gap: 12px; align-items: end; margin: 16px 0 0; padding: 14px 16px; border-radius: 8px; background: var(--tint); }
+  .vxw-sum dt { font-size: 14px; line-height: 1.3; color: var(--muted); }
+  .vxw-sum dd { margin: 2px 0 0; font-size: 20px; line-height: 1.2; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .vxw-sum .vxw-big dd { font-size: 38px; letter-spacing: -.03em; color: var(--violet); }
+  .vxw-strip { position: relative; height: 82px; margin: 14px 12px 0; }
+  .vxw-strip::before { content: ''; position: absolute; left: 0; right: 0; top: 41px; height: 2px; background: #d9d4e1; }
+  .vxw-band { position: absolute; top: 32px; height: 20px; min-width: 3px; border-radius: 3px; background: var(--lilac); }
+  .vxw-mid { position: absolute; top: 27px; width: 4px; height: 30px; margin-left: -2px; border-radius: 2px; background: var(--violet); }
+  .vxw-mark { position: absolute; top: 20px; height: 42px; border-left: 2px solid var(--ink); margin-left: -1px; font-style: normal; }
+  .vxw-mark b { position: absolute; right: -8px; bottom: 100%; white-space: nowrap; font-weight: 600; font-size: 14px; line-height: 20px; color: var(--ink); }
+  .vxw-strip em { position: absolute; top: 62px; transform: translateX(-50%); font-style: normal; font-size: 13.5px; line-height: 20px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .vxw-slides { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 28px; margin-top: 12px; }
+  .vxw-slides span { display: block; }
+  .vxw-slides b, .vxw-note b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .vxw input[type='range'] { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 0; background: transparent; cursor: ew-resize; }
+  .vxw input[type='range']::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--lilac); }
+  .vxw input[type='range']::-moz-range-track { height: 4px; border-radius: 2px; background: var(--lilac); }
+  .vxw input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; box-sizing: border-box; width: 24px; height: 24px; margin-top: -10px; border: 3px solid #fff; border-radius: 50%; background: var(--violet); box-shadow: 0 0 0 1px var(--violet); }
+  .vxw input[type='range']::-moz-range-thumb { box-sizing: border-box; width: 24px; height: 24px; border: 3px solid #fff; border-radius: 50%; background: var(--violet); box-shadow: 0 0 0 1px var(--violet); }
+  .vxw-tab { width: 100%; margin: 8px 0 0; border-collapse: collapse; font: 500 15px/1.3 Manrope, sans-serif; font-variant-numeric: tabular-nums; }
+  .vxw-tab th, .vxw-tab td { padding: 7px 0; border-top: 1px solid #eeebf2; text-align: right; color: var(--text); }
+  .vxw-tab thead th { border-top: 0; font-weight: 500; font-size: 14px; color: var(--muted); }
+  .vxw-tab th:first-child { text-align: left; }
+  .vxw-tab tbody th { font-weight: 700; color: var(--ink); }
+  .vxw-tab td:nth-child(4) { color: var(--violet); font-weight: 700; }
+  .vxw .vxw-note { margin-top: 10px; font-size: 14px; color: var(--muted); }
+  .vxw-deals { display: grid; grid-template-columns: 1.5fr 1fr .7fr; gap: 8px; margin-top: 14px; }
+  .vxw button { min-height: 44px; padding: 8px 12px; border: 1px solid #b8b3c1; border-radius: 8px; background: #fff; color: var(--text); font: inherit; cursor: pointer; font-variant-numeric: tabular-nums; }
+  .vxw button:hover { border-color: var(--violet); }
+  .vxw button b { font-weight: 700; color: var(--ink); }
+  @media (max-width: 600px) {
+    .vxw-in { padding: 18px 14px 14px; }
+    .vxw-sum { grid-template-columns: 1fr 1fr 1fr; gap: 10px; padding: 12px; }
+    .vxw-sum .vxw-big { grid-column: 1 / -1; }
+    .vxw-slides, .vxw-deals { grid-template-columns: 1fr; }
+    .vxw-tab { font-size: 14px; }
+  }
+</style>

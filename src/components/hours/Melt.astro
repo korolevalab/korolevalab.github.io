@@ -1,0 +1,25 @@
+---
+/** What a fresh pair of options costs at every half hour of its last day, as a part of its price at ten: the mean of many mornings as columns, and one real afternoon as marks. */
+interface Props { rows: [time: string, percent: number, share: number][]; marks: number[]; mark: string }
+const { rows, marks, mark } = Astro.props;
+---
+<div class="hrmel" role="img" aria-label={`Price of a fresh pair as a part of the price at ten: ${rows.map((r, k) => `${r[0]} ${Math.round(r[2])} percent, on 31 December ${Math.round(marks[k])}`).join('; ')}. At four nothing is left.`}>
+  {rows.map(([time, , share], k) => <div class="hrmel-col">
+    <span class="hrmel-box"><u data-share={share} style={`height:${share / 1.12}%`}><b>{Math.round(share)}</b></u><s data-mark={marks[k].toFixed(1)} style={`bottom:${(marks[k] / 1.12).toFixed(2)}%`}></s></span>
+    <em>{k % 2 ? '' : time}</em>
+  </div>)}
+  <div class="hrmel-col"><span class="hrmel-box"><b class="hrmel-none">0</b></span><em>16:00</em></div>
+</div>
+<p class="hrmel-key" aria-hidden="true"><s></s>{mark}</p>
+<style>
+  .hrmel { display: flex; gap: 5px; margin-top: 18px; font: 600 14px/1.2 Manrope, sans-serif; font-variant-numeric: tabular-nums; }
+  .hrmel-col { flex: 1 1 0; min-width: 0; }
+  .hrmel-box { position: relative; display: block; height: 250px; border-bottom: 1.5px solid #a8a2b3; }
+  .hrmel-box u { position: absolute; left: 0; right: 0; bottom: 0; background: var(--lilac); text-decoration: none; text-align: center; }
+  .hrmel-box b { position: absolute; left: 0; right: 0; bottom: 7px; font-weight: 700; color: var(--ink); text-align: center; }
+  .hrmel-box s { position: absolute; left: 0; right: 0; height: 3px; margin-bottom: -1.5px; background: var(--ink); }
+  .hrmel-col em { display: block; padding-top: 7px; font-style: normal; font-weight: 500; color: var(--muted); white-space: nowrap; }
+  .hrmel-key { margin: 10px 0 0; font: 500 14px/1.4 Manrope, sans-serif; color: var(--ink); }
+  .hrmel-key s { display: inline-block; width: 26px; height: 3px; margin-right: 8px; vertical-align: middle; background: var(--ink); }
+  @media (max-width: 600px) { .hrmel { gap: 3px; font-size: 12.5px; } .hrmel-box { height: 200px; } .hrmel-col:nth-child(4n + 3) em { visibility: hidden; } .hrmel-col:last-child em { margin-left: -14px; text-align: right; } }
+</style>

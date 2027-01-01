@@ -1,0 +1,210 @@
+---
+title: "When somebody on the other side already knows"
+search: "Insider trading on prediction markets"
+summary: "An American soldier bet on a raid he took part in. An exercise in finding out who could know the answer of an event contract, and what you can still pay for it."
+topic: "Trading"
+date: "2027-01-01"
+sources:
+  - "The case: <a href=\"https://www.justice.gov/usao-sdny/media/1437781/dl\">indictment</a> and <a href=\"https://www.cftc.gov/media/13761/download\">CFTC complaint</a>, both 23 April 2026. Verdict: <a href=\"https://www.aljazeera.com/news/2026/12/19/us-soldier-convicted-over-nicolas-maduro-polymarket-bets-acquitted-on-others\">Al Jazeera</a>, <a href=\"https://katv.com/news/nation-world/soldier-who-helped-capture-maduro-found-guilty-after-betting-on-missions-outcome\">KATV</a>"
+  - "Trades and prices: <a href=\"https://forecastex.com/data\">files of ForecastEx</a>, 30 and 31 December 2026. All sums are ours"
+  - "Glosten and Milgrom in the <a href=\"https://ideas.repec.org/a/eee/jfinec/v14y1985i1p71-100.html\">Journal of Financial Economics</a>, 1985"
+  - "Rules: <a href=\"https://www.cftc.gov/media/13351/Enf_AdvisoryKalshi022526/download\">CFTC advisory</a> of 25 February 2026, <a href=\"https://www.federalregister.gov/documents/2026/12/09/2026-25000/prediction-markets-public-interest-determinations\">91 Fed. Reg. 80646</a>, <a href=\"https://www.govinfo.gov/content/pkg/BILLS-119s4035enr/html/BILLS-119s4035enr.htm\">DEATH BETS Act</a>, <a href=\"https://www.whitehouse.gov/briefings-statements/2026/12/president-trump-signed-65-congressional-bills-into-law/\">signed in December 2026</a>"
+  - "Cuba: <a href=\"https://www.spokesman.com/stories/2026/dec/28/polymarket-bets-placed-before-us-strikes-on-cuba-r/\">Reuters</a>, 28 December, and <a href=\"https://www.adn.com/nation-world/2026/12/30/suspicious-polymarket-bets-hit-big-just-before-us-strike-on-cuba/\">Associated Press</a>, 30 December 2026"
+  - "Spanish prices: INE, <a href=\"https://www.ine.es/dyngs/Prensa/en/adIPC1226.htm\">estimate of 30 December 2026</a> and <a href=\"https://servicios.ine.es/wstempus/js/EN/DATOS_SERIE/IPC290751?nult=14&tip=AM\">index</a>. Temperature in Los Angeles: National Weather Service"
+---
+
+import Clock from '../../components/insider/Clock.astro';
+import Gap from '../../components/insider/Gap.astro';
+import Moves from '../../components/insider/Moves.astro';
+import Stairs from '../../components/insider/Stairs.astro';
+import Ten from '../../components/insider/Ten.astro';
+import Eq from '../../components/Eq.astro';
+import Figure from '../../components/Figure.astro';
+import Shot from '../../components/place/Shot.astro';
+import Table from '../../components/Table.astro';
+import d from '../../generated/insider.json';
+
+{/* All numbers come from python/insider.py. */}
+
+export const c = d.case;
+export const day = d.day;
+export const w = d.website;
+export const st = d.stairs;
+export const n = (v) => v.toLocaleString('en-US');
+export const usd = (v, digits = 0) => `$${v.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
+export const of = (k) => d.ten.find((r) => r.name.startsWith(k));
+export const money = (v) => usd(v, v % 1 ? 2 : 0);
+export const line = (k, text, who) => { const t = of(k).top; return [text, who, `${n(t.size)} at ${t.yes}, ${t.at}`, `${money(t.dollars[0])}, ${money(t.dollars[1])}`]; };
+export const bar = (k, text, read) => { const r = of(k); return { text, last: r.last, yes: r.yes, no: r.no, gap: r.gap, read }; };
+
+On the evening of 2 January 2026, between half past eight and ten in New York, somebody bought {n(c.evening.shares)} contracts on Nicolás Maduro. Each would pay a dollar if he was out of power in Venezuela by the end of the month, and nothing if he wasn't. They cost seven to eight cents apiece.
+
+Several people took the other side, says the [complaint](https://www.cftc.gov/media/13761/download) of the regulator CFTC. What they saw was a stranger who paid eight cents for something unlikely.
+
+At 4:21 in the morning the American president announced that Maduro had been captured. Four minutes later the contract stood at {c.post.after} cents. The stranger was a soldier who took part in the raid. He made more than {usd(c.lost)} on this contract, says the complaint, and every dollar of it came from whoever held the other side.
+
+<Figure title="Twenty thousand dollars moved his price by a cent. One post moved it by 58" sub="Average price he paid in each purchase, then the market's price around the announcement, cents"><Moves slot="chart" steps={c.steps} post={c.post} />Grey: his purchases of this contract, {usd(c.dollars)} by our sum. Data: <a href="https://www.justice.gov/usao-sdny/media/1437781/dl">indictment</a> and <a href="https://www.cftc.gov/media/13761/download">complaint</a>.</Figure>
+
+On 18 December 2026 a jury in Manhattan [found him guilty of wire fraud](https://www.aljazeera.com/news/2026/12/19/us-soldier-convicted-over-nicolas-maduro-polymarket-bets-acquitted-on-others). It acquitted him of four other charges, theft of government information among them. He had said in court that he [relied on public reports](https://katv.com/news/nation-world/soldier-who-helped-capture-maduro-found-guilty-after-betting-on-missions-outcome). The sentence is due on 25 June 2027. In the CFTC's own case we found no decision by 1 January 2027. The times and prices here are what the papers allege.
+
+Can you still trade with strangers? Yes, if your price leaves room for the ones who know. For an unlikely event, each of them among a hundred buyers raises the price you need by almost a cent. Where one room decides, no price may be high enough.
+
+<Shot name="price" from="insider" alt="A paragraph of the complaint. The price of a Yes share in the January contract was low for most of the time it was listed. It stayed below 30 cents until at least 11 PM on 2 January 2026, and below 13 cents from 29 December until 1:15 AM on 3 January, other than a momentary spike to approximately 22 cents at or around 10:42 PM on 2 January.">From the [complaint](https://www.cftc.gov/media/13761/download), paragraph 31. We marked some words.</Shot>
+
+The price gave no warning. His last purchase came at 9:58 PM, more than six hours before the post. The papers don't say who caused the jump at 10:42, or how many others were buying that evening.
+
+## If one in ten knows
+
+Such a contract has two halves. A Yes pays a dollar if the thing happens, a No pays a dollar if it doesn't, and together they cost a dollar. To sell a Yes at 20 cents is the same as to buy a No at 80. When the answer is official the dollars are paid out. That's the settlement.
+
+Say you believe in 20 cases out of 100. On a hundred different events you sell one Yes each, at 20 cents. If all your buyers guess, you take in $20 and pay out $20.
+
+Now ten of the hundred know. They only buy when the answer is yes, so all ten get their dollar. Ninety still guess, and 18 of those are lucky. You pay out $28, so you'd have needed 28 cents.
+
+If you are the buyer, ten of the hundred who sell to you know that their Yes is worth nothing. Of the other ninety 18 pay, so you can give 18 cents.
+
+One price of 20 has turned into two, 18 and 28. The distance between them is the number of people who know. [Lawrence Glosten and Paul Milgrom](https://ideas.repec.org/a/eee/jfinec/v14y1985i1p71-100.html) showed this for shares in 1985.
+
+<Eq lines={['buy: belief × guessers', 'sell: belief × guessers + knowers']} />
+
+Both groups count as parts of one, 0.9 and 0.1 here.
+
+Nobody tells you how many know, so turn it round. You believe 20 and sell at 30, ten cents better. A buyer who guesses costs you 20 cents on average, one who knows a whole dollar, 80 cents more. So you can bear one knower in eight.
+
+But at 28 cents some of the guessers won't buy anymore, while the one who knows would still pay 90.
+
+<Figure title="Every higher price sends guessers home, and the one who knows stays" sub="Price in cents at which the seller comes out even"><Stairs slot="chart" steps={st} />Invented buyers, and a seller who believes 20. Violet knows. The nine others guess and would pay 22 to 38 cents at most.</Figure>
+
+At 28 three guessers leave, and the seller needs {st[1].price}, so two more go. At the end only the one who knows is there. The sensible offer to that person is none.
+
+## Who can know, and what you see of it
+
+Some answers happen, like the weather or a share price at four o'clock. Some are counted, and an office full of people sees the figure before you. Some are decided by a board, a court or one person.
+
+The exchanges help. For its contract on new American tariffs ForecastEx [lists who may not trade](https://data.forecastex.com/product_filings/US%20Tariff%20Forecast%20Contract.pdf): the president, his staff, the cabinet and all their families. Read it as a list of people who could know.
+
+From outside there are only traces. Joshua Mitts, a law professor, and a colleague [searched two years of bets](https://www.law.columbia.edu/news/archive/professor-joshua-mitts-prediction-markets-and-informed-trading) on Polymarket for five of them: a bet that is large for the market, large for this trader, very profitable, in one direction only, or late. Of the 210,000 they flagged almost 70 percent had won. Mitts calls it "just a statistical screen".
+
+Before American forces struck Cuba on 28 December 2026, [61 new accounts](https://www.spokesman.com/stories/2026/dec/28/polymarket-bets-placed-before-us-strikes-on-cuba-r/) bet about $17,000 on it, says a research firm, one of them 70 minutes ahead. Such plans had also [been in the news](https://www.adn.com/nation-world/2026/12/30/suspicious-polymarket-bets-hit-big-just-before-us-strike-on-cuba/). As of 1 January 2027 we know of nobody who has been accused.
+
+In America, trading on information that somebody trusted you with is [already illegal](https://www.cftc.gov/media/13351/Enf_AdvisoryKalshi022526/download) on these markets, says the CFTC. An [act signed in December](https://www.govinfo.gov/content/pkg/BILLS-119s4035enr/html/BILLS-119s4035enr.htm) bars registered exchanges from contracts on war, terrorism, assassination and death. From 8 February 2027 a [rule](https://www.federalregister.gov/documents/2026/12/09/2026-25000/prediction-markets-public-interest-determinations) says how the CFTC judges doubtful ones. Bills about officials who bet are still bills.
+
+## What you have
+
+ForecastEx, a registered American exchange, [gives away](https://forecastex.com/data) every trade of a day: time, size, and the price of both halves. It doesn't say who traded. You need three files of 30 December 2026: the [trades](https://forecastex.com/api/download?type=pairs&date=20261230), the [kinds of contract](https://forecastex.com/api/download?type=summary&date=20261230) and the [prices](https://forecastex.com/api/download?type=prices&date=20261230).
+
+<Gap>One cent is what [ForecastEx charges](https://forecastex.com/regulatory/fee-schedules) each side.</Gap>
+
+## Your assignment
+
+Write one page about ten real contracts. Who could know the answer of each, and at which price would you still take the other side? Take an hour and a half.
+
+1. Choose the ten by a rule, and write it down before you look at a price. To compare with us, use ours: three contracts whose answer happens (`Environmental` and `Financial Markets`), three counted (`Economic Indicators`), four decided (`Government`, and the two products about a company, `ADDSP` and `IPOCO`). Take the products traded most, no two of a kind, and of each the contract traded most.
+2. Write down who could know each answer, and where it will first appear.
+3. Find the largest trade of each, and of several equal ones the last: time in New York, size, price, and what either side paid.
+4. Look for traces. The file can show three of the five: size, one direction, and timing. Find a harmless explanation for each.
+5. Believe the market's last price and guess the knowers in each group. After the fee, what is the most you'd pay for a Yes, and for a No?
+6. Only now open the [prices of 31 December](https://forecastex.com/api/download?type=prices&date=20261231) and see what became of the ten.
+
+<div class="hints">
+<details><summary>First hint, on reading the names</summary><p><code>GSNYK_010427_3.5</code> is a product, a date and a line. Will gas in New York cost more than $3.50 on 4 January 2027? The times are Chicago's, one hour behind New York.</p></details>
+<details><summary>Second hint, if you can't think of anybody who knows</summary><p>Go to the page on which the answer is going to appear, and read what is on it today.</p></details>
+</div>
+
+<div class="halt"><b>Stop here and write your page</b><p>Below are our contracts, alarms and prices.</p></div>
+
+## Our ten contracts
+
+<Table head={['Contract', 'Who could know', 'Largest trade, cents for a Yes', 'Paid for Yes, for No']} rows={[
+  line('YXLET', 'Ether below $1,000 in 2026', 'Nobody'),
+  line('UHLAX', 'Los Angeles above 60°F', 'Nobody'),
+  line('FES', 'S&P 500 future above 7,375', 'Nobody'),
+  line('UTLAO', 'UCLA above $55,000 a year', 'Some hundreds, we thought'),
+  line('CPISP', 'Spain\'s price index above 105', 'Some hundreds of statisticians'),
+  line('IJC', 'US jobless claims above 190,000', 'Some hundreds of officials'),
+  line('EUAIA', 'EU acts under its AI Act', 'One office'),
+  line('ADDSP', 'Zoom joins the S&P 500', 'One committee'),
+  line('USTRF', 'New US tariffs on the EU', 'One room'),
+  line('IPOCO', 'Discord goes public', 'One company and its banks'),
+]} />
+
+People mostly bet on what nobody can know. That day {n(day.groups.happens)} contracts on answers that happen changed hands, {n(day.groups.counted)} on counted ones and {day.groups.decided} on decided ones.
+
+## Three alarms, and nobody there
+
+**Size.** {day.big.trades} trades had 1,000 contracts or more. {day.big.happens} of them were on crypto, temperatures and the S&P 500, where there's nobody to ask.
+
+**Direction.** The Spanish contract fell all night, from {day.spain[0][1]} cents to 57, without one step back. At three in the morning, nine in Madrid, the statistics office [published a first estimate](https://www.ine.es/dyngs/Prensa/en/adIPC1226.htm), and it was low. By then the price had been falling for hours. We had our insider, we thought.
+
+<Figure title="Two cents a step, before the news and after it" sub="Spain's price index above 105: every trade, cents for a Yes, New York time"><Clock slot="chart" trades={day.spain} news="2026-12-30T03:00:00" text="3:00 AM, Madrid publishes its estimate" />Data: <a href="https://forecastex.com/data">ForecastEx</a>.</Figure>
+
+Then we looked at the clock. Most trades were for nine contracts, first every half hour, later every sixteen minutes. Trades of nine with a pause of {day.clock.seconds} seconds turn up in {['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'][day.clock.contracts]} contracts of that day. That looks like a program. All the Nos bought before three o'clock cost {usd(day.early.no, 2)} together. If there was an insider, it was a very modest one.
+
+**Timing.** At {of('UHLAX').top.at} on 29 December somebody paid {usd(of('UHLAX').top.dollars[0], 2)} to win {usd(of('UHLAX').top.dollars[1], 2)}, half of which went on the fee. The bet was on more than 60 degrees in Los Angeles. It was half past two there, and the airport had measured {w.airport[0][1]} at ten past ten. This buyer may well have known, like everybody with a weather page.
+
+## Three answers were on a website
+
+We had asked who would hear first, and forgotten to ask whether it was already out.
+
+The University of California [has a table](https://ucop.edu/operating-budget/_files/fees/202526/2025-26-total-charges-by-campus.pdf) for 2025-26, the year in question. A first-year student from another state pays UCLA {usd(w.tuition.without)}, or {usd(w.tuition.with)} with health insurance. The exchange goes by a government page that we couldn't read, so we don't know which of the two counts. At two in the morning somebody paid {usd(of('UTLAO').top.dollars[1])} for 600 Nos to win {usd(of('UTLAO').top.dollars[0])}. Perhaps they had looked it up.
+
+Spain's index stood at {w.november.toFixed(1)} in November. The estimate had prices down 0.2 percent, so about 104.8. The final figure comes on 14 January and can differ. Still, a quarter of an hour after the estimate a Yes cost 79 cents, and five hours later 57. Whoever bought there had everybody who reads press releases against them.
+
+## Our prices
+
+<Figure title="Two cents apart where nobody knows, 27 where one room does" sub="Black: last price of a Yes, in cents. Lilac: where we'd neither buy nor sell. Yes and No: our highest prices"><Ten slot="chart" groups={[
+  { name: 'It happens, nobody knows', rows: [bar('YXLET', 'Ether below $1,000'), bar('UHLAX', 'Los Angeles above 60°F', true), bar('FES', 'S&P 500 above 7,375')] },
+  { name: 'It is counted, 5 in 100 know', rows: [bar('UTLAO', 'UCLA above $55,000', true), bar('CPISP', 'Spain\'s index above 105', true), bar('IJC', 'US claims above 190,000')] },
+  { name: 'It is decided, 25 in 100 know', rows: [bar('EUAIA', 'EU acts under AI Act'), bar('ADDSP', 'Zoom in the S&P 500'), bar('USTRF', 'Tariffs on the EU'), bar('IPOCO', 'Discord goes public')] },
+]} />The numbers of knowers are our guesses. The fee is taken off. Data: <a href="https://forecastex.com/data">ForecastEx</a>.</Figure>
+
+We had no better opinion than the market, so we believed its last price. On the tariffs that leaves {of('USTRF').yes} cents for a Yes and {of('USTRF').no} for a No, with the market at 25 and 75. Nobody takes such an offer, unless something has happened that we haven't heard of, so we wouldn't leave one lying around. With 10 knowers instead of 25 it would be 21 and 66, and still no trade.
+
+By 31 December three of the ten were settled. Los Angeles and the S&P 500 came out Yes, the American claims No.
+
+## The page we would hand in
+
+> **Ten contracts** of 30 December 2026, largest trades from {usd(of('UHLAX').top.dollars[0])} on Los Angeles down to $9.20 on Discord. Nobody can know three of the answers, some hundreds three, one room four.
+>
+> **Traces.** Three, and all three look harmless.
+>
+> **Already public.** Los Angeles, Spain since three in the morning, most likely UCLA. No price before we've read the page.
+>
+> **Our prices.** One cent under the market for ether and the S&P 500, {of('IJC').yes} and {of('IJC').no} for the claims. No offer for the four that are decided.
+>
+> **What we don't know.** The 5 and the 25 in a hundred are guesses. One person may stand behind several trades.
+
+## Mark your page
+
+This scale is ours, there is no official one. It has 100 points.
+
+<Table head={['Points', 'For what']} rows={[
+  ['10', 'A rule for the choice, written before the prices'],
+  ['20', 'Who could know, and where the answer appears first'],
+  ['15', 'The largest trades, with the dollars of both sides'],
+  ['20', 'An answer that was already public, with its page'],
+  ['10', 'A harmless explanation for every trace'],
+  ['15', 'Prices after the fee, with the knowers named as guesses'],
+  ['10', 'A contract for which you offer no price, and why'],
+]} />
+
+## A second assignment, twenty minutes
+
+The president speaks at nine tonight. A contract pays a dollar if he says a certain word, and a Yes costs 45 cents plus a cent for the fee. You've read his last ten speeches and believe 60 percent. The numbers are ours.
+
+1. It's eight o'clock. Who knows the answer?
+2. How many knowers among a hundred sellers can you bear?
+3. At ten past eight somebody offers 2,000 Yes at 45, many times the usual size. Do you take them?
+
+<div class="hints">
+<details>
+<summary>The answer, for when you have yours</summary>
+
+Whoever wrote the speech, whoever approved it, and whoever runs the machine from which it's read. In August 2026 the CFTC [settled a case](https://www.cftc.gov/media/14536/download) with a teleprompter operator of the White House. Its order says that the operator usually had the speech an hour before, and made money on {d.speech.right} of {d.speech.of} such contracts.
+
+You pay 46 cents for what you think is worth 60. So you can bear {Math.floor(d.speech.spoils)} knowers in a hundred.
+
+We would let the 2,000 go. Until then you could hope that hardly anybody had seen the text. Now somebody wants to be rid of a great many Yes, an hour before the speech. Against the operator you'd have lost nine times in ten.
+
+</details>
+</div>

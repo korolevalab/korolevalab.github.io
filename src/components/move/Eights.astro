@@ -1,0 +1,30 @@
+---
+/** What came of eight pairs in every month, in percent of the money put in, above and below a line, and the average of all. */
+interface Props { months: { month: string; n: number; won: number; mean: number }[]; all: number }
+const { months, all } = Astro.props, up = Math.max(10, ...months.map((m) => m.mean)) + 6, down = -Math.min(-10, ...months.map((m) => m.mean)) + 7, whole = up + down, zero = (100 * up) / whole, pc = (v: number) => `${v.toFixed(3)}%`;
+const sign = (v: number) => `${v < 0 ? '−' : '+'}${Math.abs(Math.round(v))}`, best = Math.max(...months.map((m) => m.mean)), worst = Math.min(...months.map((m) => m.mean)), last = months.length - 1;
+---
+<div class="mvmon">
+  <div class="mvmon-plot" role="img" aria-label={months.map((m) => `${m.month}: ${m.won} of ${m.n} won, ${Math.round(m.mean)} percent`).join('. ')}>
+    {months.map((m, k) => <div class="mvmon-one"><u class:list={[k === last && 'mvmon-last']} data-v={m.mean} style={m.mean < 0 ? `top:${pc(zero)};height:${pc((100 * -m.mean) / whole)}` : `bottom:${pc(100 - zero)};height:${pc((100 * m.mean) / whole)}`}></u>{(k === last || m.mean === best || (m.mean === worst && k < last - 1)) && <b style={`top:${pc(m.mean < 0 ? zero + (100 * -m.mean) / whole : zero - (100 * m.mean) / whole)}`} class:list={[m.mean < 0 && 'mvmon-under', k === last && 'mvmon-last']}>{sign(m.mean)}%</b>}</div>)}
+    <s style={`top:${pc(zero)}`}></s><s class="mvmon-all" data-v={all} style={`top:${pc(zero - (100 * all) / whole)}`}><em>all together<br />{sign(all)}%</em></s>
+  </div>
+  <div class="mvmon-axis" aria-hidden="true">{months.map((m, k) => <span>{['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'][Number(m.month.slice(5)) - 1]}{(k === 0 || m.month.endsWith('-01')) && <b>{m.month.slice(0, 4)}</b>}</span>)}</div>
+</div>
+<style>
+  .mvmon { margin-top: 8px; font: 500 13.5px/1.25 Manrope, sans-serif; }
+  .mvmon-plot { position: relative; display: flex; height: 250px; padding-right: 92px; }
+  .mvmon-one { position: relative; flex: 1; }
+  .mvmon-one u { position: absolute; left: 12%; right: 12%; background: #b3acbf; }
+  .mvmon-one u.mvmon-last { background: var(--violet); }
+  .mvmon-one b { position: absolute; left: 50%; transform: translate(-50%, -19px); font-weight: 700; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .mvmon-one b.mvmon-under { transform: translate(-50%, 4px); }
+  .mvmon-one b.mvmon-last { color: var(--violet); }
+  .mvmon-plot s { position: absolute; left: 0; right: 0; border-top: 1.5px solid #a8a2b3; margin-top: -.75px; text-decoration: none; }
+  .mvmon-plot .mvmon-all { border-top: 1.5px dashed var(--ink); }
+  .mvmon-all em { position: absolute; right: 0; top: 4px; font-style: normal; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .mvmon-axis { display: flex; height: 40px; padding-right: 92px; margin-top: 8px; color: var(--muted); }
+  .mvmon-axis span { position: relative; flex: 1; text-align: center; }
+  .mvmon-axis b { position: absolute; left: 0; top: 19px; font-weight: 600; color: var(--ink); }
+  @media (max-width: 600px) { .mvmon { font-size: 12px; } .mvmon-plot { height: 220px; padding-right: 74px; } .mvmon-axis { padding-right: 74px; } .mvmon-one b { font-size: 11px; } }
+</style>

@@ -1,0 +1,30 @@
+---
+/** For every company what the pair cost, the part of it that was for the day of the report, and how far the share went, all in percent of the share price on one ruler. */
+interface Props { rows: { name: string; pays: number; expected: number; move: number }[] }
+const { rows } = Astro.props, most = 22, pc = (v: number) => `${((100 * v) / most).toFixed(3)}%`;
+---
+<div class="mvprc">
+  {rows.map((r, k) => <div class="mvprc-row" role="img" aria-label={`${r.name}: the pair cost ${r.pays.toFixed(1)} percent of the share price, about ${r.expected.toFixed(1)} of it for the day of the report. The share moved ${Math.abs(r.move).toFixed(1)} percent ${r.move < 0 ? 'down' : 'up'}.`}>
+    <b>{r.name}</b>
+    <div>
+      <u data-v={r.pays} style={`width:${pc(r.pays)}`}></u><u class="mvprc-day" data-v={r.expected} style={`width:${pc(r.expected)}`}></u>{k === 0 && <><small style="left:6px">the report</small><small style={`left:calc(${pc(r.expected)} + 6px)`}>the rest</small></>}
+      <s data-v={Math.abs(r.move)} style={`width:${pc(Math.abs(r.move))}`}></s>
+      <i style={`left:${pc(r.pays)}`}>{r.pays.toFixed(1)}%</i><em style={`left:${pc(Math.abs(r.move))}`}>{r.move < 0 ? '−' : '+'}{Math.abs(r.move).toFixed(1)}%{k === 0 && <span> the share</span>}</em>
+    </div>
+  </div>)}
+</div>
+<style>
+  .mvprc { font: 500 14px/1.25 Manrope, sans-serif; }
+  .mvprc-row { display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid #eeebf2; }
+  .mvprc-row > b { font-weight: 700; color: var(--ink); }
+  .mvprc-row > div { position: relative; height: 42px; }
+  .mvprc-row u { position: absolute; left: 0; top: 0; height: 20px; background: #dcd8e3; }
+  .mvprc-row .mvprc-day { background: var(--lilac); }
+  .mvprc-row s { position: absolute; left: 0; top: 24px; height: 12px; min-width: 2px; background: var(--violet); }
+  .mvprc-row i, .mvprc-row em { position: absolute; font-style: normal; font-weight: 600; color: var(--muted); white-space: nowrap; margin-left: 7px; font-variant-numeric: tabular-nums; }
+  .mvprc-row i { top: 1px; }
+  .mvprc-row em { top: 21px; color: var(--violet); font-weight: 700; }
+  .mvprc-row small { position: absolute; top: 2px; font-size: 12.5px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .mvprc-row em span { font-weight: 500; }
+  @media (max-width: 600px) { .mvprc-row { grid-template-columns: 78px 1fr; gap: 8px; font-size: 13px; } .mvprc-row small { font-size: 12px; } }
+</style>

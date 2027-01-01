@@ -1,0 +1,104 @@
+---
+/** What you believe, how many of the others know the answer, and the two prices between which no trade pays. */
+import data from '../../generated/insider.json';
+import { buy, cents, crowd, pays, say, sell, verdict, type Case } from './share';
+const c: Case = { ...data.start, fee: 0 }, v = verdict(c), b = Math.max(0, buy(c)), a = Math.min(100, sell(c));
+const sides = [['sell', 'A hundred people sell you a Yes'], ['buy', 'A hundred people buy a Yes from you']] as const;
+---
+<figure class="knbox" data-kn data-fee-cents={data.fee}>
+  <div class="knbox-in">
+    <p class="knbox-title">What you can pay when some of them know</p>
+    <div class="knbox-set">
+      <label><span>You believe that Yes comes true in <b><bdi data-believe-out>{c.believe}</bdi> of 100 cases</b></span><input type="range" min="1" max="99" value={c.believe} data-believe /></label>
+      <label><span>Of 100 people who trade with you <b><bdi data-know-out>{c.know}</bdi> know the answer</b></span><input type="range" min="0" max="100" value={c.know} data-know /></label>
+      <label><span>The market's price of a Yes is <b data-price-out>{cents(c.price)}</b></span><input type="range" min="1" max="99" value={c.price} data-price /></label>
+    </div>
+    <div class="knbox-fee" role="group" aria-label="Fee"><button type="button" data-fee="0" aria-pressed="true">No fee</button><button type="button" data-fee="1" aria-pressed="false">1 cent a contract</button></div>
+    <div class="knbox-bar">
+      <p class="knbox-ends"><span>Buying a Yes pays up to <b data-buy>{cents(b)}</b></span><span>Selling one pays from <b data-sell>{cents(a)}</b></span></p>
+      <div class="knbox-track" aria-hidden="true"><u data-buy-zone style={`width:${b}%`}></u><u data-sell-zone style={`left:${a}%`}></u><i data-mark style={`left:${c.price}%`}></i></div>
+      <p class="knbox-scale" aria-hidden="true"><span>0 cents</span><span data-gap>{`${cents(a - b)} in between`}</span><span>100</span></p>
+    </div>
+    <p class="knbox-say" aria-live="polite"><b data-head>{v.head}</b> <span data-rest>{v.rest}</span></p>
+    <div class="knbox-crowds">
+      {sides.map(([side, name]) => <div>
+        <p>{name}</p>
+        <div class="knbox-crowd" data-crowd={side} aria-hidden="true">{crowd(c).map((k) => <i class={k || undefined}></i>)}</div>
+        <p class="knbox-read" data-read={side}>{side === 'sell' ? `${say(c.know)} know that it pays nothing. ${say(pays(c))} of the others' pay, so a Yes is worth ${cents(pays(c))}.` : `${say(c.know)} know that it pays, ${say(pays(c))} more are lucky, so a Yes has to bring ${cents(pays(c) + c.know)}.`}</p>
+      </div>)}
+    </div>
+    <p class="knbox-note">Dark knows. Violet guesses and the Yes pays, grey and it doesn't. Before the fee.</p>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
+
+<script>
+  import { buy, cents, crowd, pays, say, sell, verdict, type Case } from './share';
+  const box = document.querySelector<HTMLElement>('[data-kn]')!, at = <T extends HTMLElement>(name: string) => box.querySelector<T>(`[data-${name}]`)!;
+  const slide = { believe: at<HTMLInputElement>('believe'), know: at<HTMLInputElement>('know'), price: at<HTMLInputElement>('price') }, fees = [...box.querySelectorAll<HTMLButtonElement>('[data-fee]')];
+  let fee = 0;
+  const write = (e: Element, text: string) => { if (e.textContent !== text) e.textContent = text; };
+
+  function show() {
+    const c: Case = { believe: Number(slide.believe.value), know: Number(slide.know.value), price: Number(slide.price.value), fee }, b = Math.max(0, buy(c)), a = Math.min(100, sell(c)), v = verdict(c), lucky = pays(c), people = crowd(c);
+    write(at('believe-out'), String(c.believe)); write(at('know-out'), String(c.know)); write(at('price-out'), cents(c.price));
+    slide.believe.setAttribute('aria-valuetext', `${c.believe} of 100 cases`); slide.know.setAttribute('aria-valuetext', `${c.know} of 100 know`); slide.price.setAttribute('aria-valuetext', cents(c.price));
+    write(at('buy'), b > 0 ? cents(b) : 'nothing'); write(at('sell'), a < 100 ? cents(a) : 'nowhere');
+    at('buy-zone').style.width = `${b}%`; at('sell-zone').style.left = `${a}%`; at('mark').style.left = `${c.price}%`;
+    write(at('gap'), `${cents(a - b)} in between`); write(at('head'), v.head); write(at('rest'), v.rest);
+    for (const e of box.querySelectorAll('[data-crowd]')) people.forEach((k, n) => { const one = e.children[n]; if (one.classList.value !== k) one.classList.value = k; });
+    write(box.querySelector('[data-read="sell"]')!, `${say(c.know)} know that it pays nothing. ${say(lucky)} of the others' pay, so a Yes is worth ${cents(lucky)}.`);
+    write(box.querySelector('[data-read="buy"]')!, `${say(c.know)} know that it pays, ${say(lucky)} more are lucky, so a Yes has to bring ${cents(lucky + c.know)}.`);
+    for (const one of fees) one.setAttribute('aria-pressed', String(Number(one.dataset.fee) === fee));
+  }
+  for (const one of Object.values(slide)) one.addEventListener('input', show);
+  for (const one of fees) one.addEventListener('click', () => { fee = Number(one.dataset.fee); show(); });
+  show();
+</script>
+
+<style>
+  .knbox { margin: 2em 0; }
+  .knbox-in { border: 1px solid var(--line); border-radius: 10px; padding: 24px 24px 18px; font: 500 15px/1.45 Manrope, sans-serif; }
+  .knbox p { margin: 0; }
+  .knbox .knbox-title { font: 600 19px/1.35 Manrope, sans-serif; letter-spacing: -.015em; color: var(--ink); }
+  .knbox-set { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 16px; }
+  .knbox-set label { display: flex; flex-direction: column; justify-content: space-between; line-height: 1.35; }
+  .knbox-set b { display: block; margin-top: 2px; font-size: 17px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .knbox-fee { display: flex; gap: 8px; margin-top: 6px; }
+  .knbox-fee button { min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--text); font: inherit; cursor: pointer; }
+  .knbox-fee button:hover { border-color: var(--violet); }
+  .knbox-fee button[aria-pressed='true'] { border-color: var(--violet); background: var(--pale); color: var(--ink); box-shadow: inset 0 0 0 1px var(--violet); }
+  .knbox-bar { margin-top: 24px; }
+  .knbox .knbox-ends { display: flex; justify-content: space-between; gap: 16px; }
+  .knbox-ends span + span { text-align: right; }
+  .knbox-ends b { display: block; font-size: 24px; line-height: 1.2; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .knbox-track { position: relative; height: 26px; margin-top: 10px; border-radius: 4px; background: #eeebf2; }
+  .knbox-track u { position: absolute; top: 0; bottom: 0; }
+  .knbox-track [data-buy-zone] { left: 0; border-radius: 4px 0 0 4px; background: var(--violet); }
+  .knbox-track [data-sell-zone] { right: 0; border-radius: 0 4px 4px 0; background: var(--lilac); }
+  .knbox-track i { position: absolute; top: -6px; bottom: -6px; width: 4px; margin-left: -2px; border-radius: 2px; background: var(--ink); box-shadow: 0 0 0 2px #fff; }
+  .knbox .knbox-scale { display: flex; justify-content: space-between; margin-top: 8px; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .knbox .knbox-say { margin-top: 16px; padding: 14px 16px; border-radius: 8px; background: var(--tint); min-height: 77px; }
+  .knbox-say b { display: block; font-size: 17px; color: var(--ink); }
+  .knbox-crowds { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 22px; }
+  .knbox-crowds p:first-child { font-weight: 700; color: var(--ink); }
+  .knbox-crowd { display: grid; grid-template-columns: repeat(20, 1fr); gap: 3px; margin: 10px 0; }
+  .knbox-crowd i { aspect-ratio: 1; border-radius: 2px; background: #dedae5; }
+  .knbox-crowd i:global(.true) { background: var(--violet); }
+  .knbox-crowd i:global(.knows) { background: var(--ink); }
+  .knbox .knbox-read { min-height: 65px; font-variant-numeric: tabular-nums; }
+  .knbox .knbox-note { margin-top: 12px; font-size: 14px; color: var(--muted); }
+  .knbox input[type='range'] { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 0; background: transparent; cursor: ew-resize; }
+  .knbox input[type='range']::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--lilac); }
+  .knbox input[type='range']::-moz-range-track { height: 4px; border-radius: 2px; background: var(--lilac); }
+  .knbox input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; box-sizing: border-box; width: 24px; height: 24px; margin-top: -10px; border: 3px solid #fff; border-radius: 50%; background: var(--violet); box-shadow: 0 0 0 1px var(--violet); }
+  .knbox input[type='range']::-moz-range-thumb { box-sizing: border-box; width: 24px; height: 24px; border: 3px solid #fff; border-radius: 50%; background: var(--violet); box-shadow: 0 0 0 1px var(--violet); }
+  .knbox input[type='range']:focus-visible { outline-offset: -5px; }
+  @media (max-width: 700px) {
+    .knbox-in { padding: 18px 14px 14px; }
+    .knbox-set { grid-template-columns: 1fr; gap: 10px; }
+    .knbox-ends b { font-size: 21px; }
+    .knbox-crowds { grid-template-columns: 1fr; gap: 18px; }
+    .knbox .knbox-read { min-height: 0; }
+  }
+</style>

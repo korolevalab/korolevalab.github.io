@@ -1,0 +1,33 @@
+---
+/** Days of an index as lines from the close up to the high, and beside some of them the high that a second source has. */
+interface Day { date: string; high: number; close: number; fall: number; yahoo: number | null; wrong: boolean }
+interface Props { days: Day[]; max: number }
+const { days, max } = Astro.props, X = (v: number) => ((100 * v) / max).toFixed(3);
+const name = (d: string) => new Date(`${d}T12:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).replace('Sept', 'Sep');
+---
+<div class="vxf" role="img" aria-label={days.map((d) => `${name(d.date)}: high ${d.high}, close ${d.close}${d.wrong ? `, and a high of ${d.yahoo} at Yahoo` : ''}`).join('. ')}>
+  {days.map((d) => <div class:list={['vxf-row', d.wrong && 'vxf-wrong']}>
+    <span>{name(d.date)}</span>
+    <div class="vxf-track"><u style={`left:${X(d.close)}%;width:${X(d.high - d.close)}%`}></u><i data-high={d.high} style={`left:${X(d.high)}%`}></i><b style={`left:${X(d.high)}%`}>{d.high.toFixed(2)}{d.wrong && <em>Yahoo {d.yahoo!.toFixed(2)}</em>}</b></div>
+    <strong>{d.fall.toFixed(1)}</strong>
+  </div>)}
+  <div class="vxf-axis" aria-hidden="true"><div>{[0, 20, 40, 60, 80].map((v) => <span style={`left:${X(v)}%`}>{v}</span>)}</div><span>fall</span></div>
+</div>
+<style>
+  .vxf { margin-top: 14px; font: 600 14px/1.2 Manrope, sans-serif; font-variant-numeric: tabular-nums; }
+  .vxf-row { display: grid; grid-template-columns: 104px 1fr 44px; align-items: center; height: 34px; border-top: 1px solid #eeebf2; color: var(--ink); }
+  .vxf-row strong { text-align: right; font-weight: 700; }
+  .vxf-track { position: relative; height: 34px; }
+  .vxf-track u { position: absolute; top: 13px; height: 8px; border-radius: 4px 0 0 4px; background: var(--lilac); }
+  .vxf-track i { position: absolute; top: 9px; width: 4px; height: 16px; margin-left: -2px; border-radius: 2px; background: var(--violet); }
+  .vxf-track b { position: absolute; top: 9px; margin-left: 8px; white-space: nowrap; line-height: 16px; }
+  .vxf-track em { margin-left: 8px; font-style: normal; font-weight: 500; color: var(--muted); }
+  .vxf-wrong u { background: repeating-linear-gradient(90deg, #cfc9d9 0 5px, transparent 5px 9px); border-radius: 0; }
+  .vxf-wrong i { background: #857d93; }
+  .vxf-wrong span, .vxf-wrong strong, .vxf-wrong .vxf-track b { color: var(--muted); }
+  .vxf-axis { display: grid; grid-template-columns: 104px 1fr 44px; height: 24px; border-top: 1px solid #a8a2b3; font-weight: 500; font-size: 13.5px; color: var(--muted); }
+  .vxf-axis div { grid-column: 2; position: relative; }
+  .vxf-axis div span { position: absolute; top: 5px; transform: translateX(-50%); }
+  .vxf-axis > span { padding-top: 5px; text-align: right; }
+  @media (max-width: 600px) { .vxf { font-size: 13px; } .vxf-row, .vxf-axis { grid-template-columns: 82px 1fr 34px; } .vxf-track b { margin-left: 5px; } .vxf-track em { margin-left: 5px; } .vxf-track { margin-right: 26px; } .vxf-axis div { margin-right: 26px; } }
+</style>

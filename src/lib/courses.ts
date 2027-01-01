@@ -56,6 +56,11 @@ export const COURSES: Record<Program, { title: string; search: string; lead: str
       'how-many-bets-do-you-hold',
       'how-to-size-a-prop-firm-evaluation',
       'trade-a-hidden-day-with-5x-leverage',
+      'how-to-find-the-expected-move-from-options',
+      'do-0dte-options-make-money',
+      'why-the-vix-jumped-to-65',
+      'are-prediction-market-prices-accurate',
+      'insider-trading-on-prediction-markets',
     ],
   },
 };

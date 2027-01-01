@@ -1,0 +1,221 @@
+---
+title: "Do options that expire this afternoon make money?"
+search: "Do 0DTE options make money"
+summary: "Two thirds of trading in S&P 500 options is in contracts on their last day. Follow one real pair until four, then keep the books of its buyer and its seller."
+topic: "Trading"
+date: "2027-01-01"
+sources:
+  - "The afternoon: candles of five minutes from Yahoo Finance for <a href=\"https://finance.yahoo.com/quote/SPY/history/\">SPY</a> and for its options with strikes from 714 to 739 that expired on 31 December 2026. The closing price also at <a href=\"https://stockanalysis.com/etf/spy/history/\">StockAnalysis</a>"
+  - "Quotes of 2016 to 2024: Grigory Vilkov (2023). <i>0DTE Trading Rules</i>. Working paper, <a href=\"https://ssrn.com/abstract=4641356\">SSRN 4641356</a>, with its <a href=\"https://osf.io/7q86u/\">data at OSF</a>, version of January 2024"
+  - "Cboe: <a href=\"https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX1D_History.csv\">daily values of the one-day VIX</a> and <a href=\"https://cdn.cboe.com/resources/indices/governance/Volatility_Index_Methodology_Cboe_1-Day_Volatility_Index.pdf\">how it is calculated</a>. Volumes in <a href=\"https://www.cboe.com/insights/posts/market-metrics-that-matter-derivatives-july-2026-volume-highlights\">July</a> and <a href=\"https://www.cboe.com/insights/posts/market-metrics-that-matter-derivatives-october-2026-volume-highlights\">October 2026</a>"
+  - "Commission of 65 cents an option: <a href=\"https://www.schwab.com/compare-us\">Schwab's comparison of American brokers</a>"
+  - "The index: <a href=\"https://finance.yahoo.com/quote/%5EGSPC/history/\">Yahoo Finance</a>"
+  - "Vincent Bogousslavsky and Dmitriy Muravyev (2024). <i>An Anatomy of Retail Option Trading</i>. <a href=\"https://www.lsu.edu/business/files/event-files/2025-finance-mardi-gras/retail_option_trading_v2.pdf\">Working paper</a> of 29 August 2024, tables 3 and IA.3"
+  - "The deposit: <a href=\"https://www.finra.org/rules-guidance/rulebooks/finra-rules/4210\">FINRA rule 4210</a>, (f)(2)(E) and (G), and Cboe's <a href=\"https://cdn.cboe.com/resources/membership/Margin_Manual.pdf\">margin manual</a>, pages 7 and 8. Shares or cash at the end: <a href=\"https://www.cboe.com/insights/posts/why-trade-xsp-vs-spy-a-breakdown-of-the-benefits\">Cboe</a>"
+  - "9 April 2025: <a href=\"https://www.govinfo.gov/content/pkg/FR-2025-04-15/pdf/2025-06462.pdf\">Executive Order 14266</a>, Federal Register of 15 April 2025, <a href=\"https://www.presidency.ucsb.edu/documents/truth-social-posts-april-9-2025\">posts of the American president</a> with their times, and the <a href=\"https://www.pbs.org/newshour/economy/u-s-stocks-shoot-to-historic-gains-after-trump-pauses-most-of-his-tariffs\">Associated Press</a>. 10 December 2026: <a href=\"https://www.timesfreepress.com/news/2026/dec/10/the-sp-500-sinks-2-9-and-the-dow-drops-1500-in-a-wipeout-on-wall-street-as-inflation-stays-high/\">Associated Press</a>"
+---
+
+import Afternoon from '../../components/hours/Afternoon.astro';
+import Even from '../../components/hours/Even.astro';
+import Lunch from '../../components/hours/Lunch.astro';
+import Melt from '../../components/hours/Melt.astro';
+import Mornings from '../../components/hours/Mornings.astro';
+import Eq from '../../components/Eq.astro';
+import Figure from '../../components/Figure.astro';
+import Shot from '../../components/place/Shot.astro';
+import Table from '../../components/Table.astro';
+import d from '../../generated/hours.json';
+
+{/* All numbers come from python/hours.py. */}
+
+export const a = d.afternoon.main;
+export const far = d.afternoon.far;
+export const r = d.real;
+export const m = d.december;
+export const e = d.evening;
+export const ap = d.april;
+export const n = (v) => v.toLocaleString('en-US');
+export const usd = (v, digits = 0) => `$${Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
+export const sign = (v) => `${v < 0 ? '−' : '+'}${usd(v)}`;
+export const hour = (k) => a.hours[k];
+
+At ten in the morning on 31 December 2026, a fund that holds the S&P 500 stood at {usd(a.start.fund, 2)}. Somebody bought two options on it. Their last day, the expiry, was that same day.
+
+The first was a call, the right to buy 100 shares of the fund for $727 each. The second was a put, the right to sell 100 shares at that price. $727 is their strike. The call cost {usd(a.start.call)} and the put {usd(a.start.put)}, and somebody else took the {usd(a.start.both)}.
+
+The buyer needed the fund to move. By {a.top.time} it had fallen to {usd(a.top.fund, 2)}, and the pair was worth {usd(a.top.both)}. Then the fund came part of the way back and closed at {usd(a.end.fund, 2)}. The call was worthless, and the put was worth {usd(a.end.both)}.
+
+<Lunch title="Doubled by lunch, back at the start by four" sub="One call and one put with the strike 727, in dollars for 100 shares, New York time" line={d.afternoon.line} paid={`Paid, ${usd(a.start.both)}`}
+  alt="The pair costs 373 dollars at ten, rises to 810 dollars at a quarter to one and falls back to 359 dollars at four."
+  names={[{ k: 33, text: `${usd(a.top.both)} at ${a.top.time}` }, { k: 72, text: usd(a.end.both), side: 'left', under: true }]}>Last trades of every five minutes, [Yahoo Finance](https://finance.yahoo.com/quote/SPY/history/).</Lunch>
+
+With five dollars of costs for each side, the buyer ended at minus {usd(a.buyer)} and the seller at plus {usd(a.seller)}.
+
+Options on their last day are called 0DTE, for zero days to expiration. In July 2026 they were [66.2 percent](https://www.cboe.com/insights/posts/market-metrics-that-matter-derivatives-july-2026-volume-highlights) of all trading in S&P 500 index options, and in October [3.58 million contracts](https://www.cboe.com/insights/posts/market-metrics-that-matter-derivatives-october-2026-volume-highlights) a day.
+
+## Who earned, over 1,284 mornings
+
+Before costs, neither side. Grigory Vilkov has [published quotes](https://osf.io/7q86u/) of S&P 500 options on their last day, from September 2016 to January 2024. We took the pair at the price of the index at ten on every such morning. On average it cost {r.paid.toFixed(3)} percent of the index, and it paid {r.got.toFixed(3)}.
+
+<Figure title="After seven years the seller is back at the start" sub="All results of a seller who sells one pair at ten and waits until four, added up, in percent of the index"><Even slot="chart" line={r.line} net={r.net} years={r.years} before="Before costs" after="After the spread" names={[{ k: 335, text: 'Dec 2018', left: true }, { k: 769, text: 'Sep 2021' }]} alt="The seller's sum falls to minus 16 percent in December 2018, climbs to plus 13 in September 2021 and ends at plus 1.4 in January 2024. After half the spread on each pair it ends at minus 23." />Computed from the data of <a href="https://osf.io/7q86u/">Vilkov (2023)</a>.</Figure>
+
+The seller won on {Math.round(r.won)} mornings in a hundred, mostly a little. Ten mornings took back {Math.abs(Math.round(r.ten))} percent of the index.
+
+And those are results without costs. Every option has a bid, at which you can sell, and a higher ask, at which you can buy. Each side pays half of that [spread](/luft/courses/what-a-trade-costs/). With it the seller ends at minus {Math.abs(Math.round(r.seller_net))} percent and the buyer at minus {Math.abs(Math.round(r.buyer_net))}, which is about ${Math.abs(r.spent).toFixed(2)} of every $100 the buyer paid. From May 2022, with an expiry every trading day and narrower spreads, the seller comes out at zero and the buyer at minus {Math.abs(r.new.buyer_net).toFixed(1)}.
+
+Private traders did no better. A [working paper](https://www.lsu.edu/business/files/event-files/2025-finance-mardi-gras/retail_option_trading_v2.pdf) looked at {n(5182)} of them who kept a trading journal, from 2020 to 2022. Their average 0DTE trade lost 4.6 percent, costs included, and nine in ten were purchases. Their other option trades broke even. Between similar trades the gap shrinks to 3 percent.
+
+## How an option melts
+
+The price of an option has two parts. One is what it would be worth if the day ended now. At ten that was {usd(a.start.now)} for our pair, because the fund stood 32 cents above 727. The other {usd(a.start.rest)} were paid for what could still happen before four, and by four that part is gone.
+
+<Figure title="At half past two, half of it is still there" sub="What a new pair costs at each half hour, as a percentage of its price at ten"><Melt slot="chart" rows={d.melt.rows} marks={d.afternoon.near.map((x) => (100 * x.both) / d.afternoon.near[0].both)} mark="31 December 2026, strike nearest to the price" />Columns: mean of {d.melt.mornings} mornings from May 2022 to January 2024, computed from the data of <a href="https://osf.io/7q86u/">Vilkov (2023)</a>. Marks: Yahoo Finance.</Figure>
+
+Time counts under a square root here. At half past two a quarter of it is left, and that costs half as much as the whole.
+
+So the seller is paid for waiting. The {usd(a.start.both)} are the most the seller can win. In return the seller carries whatever the fund does until four, and that has no limit: every further dollar up or down costs another $100. That is why a broker wants a deposit. The [published rule](https://www.finra.org/rules-guidance/rulebooks/finra-rules/4210) asks for 15 percent of the value of the shares and the price of both options. Here it's {usd(a.deposit)}, of which {usd(a.deposit - a.start.both)} is the seller's own money. Your broker may ask for more.
+
+Options on this fund [end in shares](https://www.cboe.com/insights/posts/why-trade-xsp-vs-spy-a-breakdown-of-the-benefits). A seller who didn't buy the put back owned 100 of them that evening, for $72,700. Index options are settled in cash.
+
+## What you have
+
+<Afternoon>The last trade before each moment, from candles of five minutes, for one contract of 100 shares, [Yahoo Finance](https://finance.yahoo.com/quote/SPY/history/). The deposit follows FINRA rule 4210.</Afternoon>
+
+You also have a month without option prices, which can be worked out. Cboe publishes a [one-day VIX](https://cdn.cboe.com/resources/indices/governance/Volatility_Index_Methodology_Cboe_1-Day_Volatility_Index.pdf), made from the prices of S&P 500 options that expire today and tomorrow. It says how much movement they pay for, written as if for a year. For the pair at ten, divide its first value of the day by {d.rule.ten.divisor}.
+
+<Eq lines={['cost in % = one-day VIX ÷ 23.35', 'worth in % = move, ten to close', 'in dollars = % × index ÷ 10']} />
+
+The divisor comes from {d.rule.ten.days} of Vilkov's mornings. On half of them it's less than {Math.ceil(d.rule.ten.typical)} percent off.
+
+<div class="hints">
+<details>
+<summary>The {m.rows.length} full trading days of December 2026</summary>
+
+<Table head={['December', 'One-day VIX', 'S&P 500 at ten', 'At the close']} num={[1, 2, 3]} rows={m.rows.map((x) => [x.day.replace(' December', ''), x.vix.toFixed(2), x.ten.toFixed(2), x.close.toFixed(2)])} />
+
+The 24th is missing because trading ended at one. The VIX is the column OPEN in [Cboe's file](https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX1D_History.csv), the index comes from Yahoo Finance.
+
+</details>
+</div>
+
+## Your assignment
+
+Write one page that somebody else can check, in an hour and a half.
+
+1. It is ten on 31 December. Where does the fund have to end for the buyer to get the money back, costs included? Give both prices.
+2. For every full hour, write down the price of the pair, what it would be worth if the day ended then, and the difference. When is less than a quarter of the difference left, and why so early?
+3. What part of the deposit had the seller lost on paper at the worst moment? And how far from 727 would the fund have to close for the whole deposit to be gone?
+4. Now December. Keep two columns, buyer and seller, for every pair bought at ten and held to the close, in dollars and with $5 of costs each.
+5. Add up both columns. Then strike out the worst day of each and add again.
+6. Set the seller's month against the deposit for one pair.
+7. On your next trading day, write down before ten how far the index will move by four. Then look up the pair in your practice account, and come back at four.
+
+<div class="hints">
+<details><summary>First hint, if the columns don't come out</summary><p>Together they lose $10 a day, the costs of both. On 1 December the pair cost {usd(m.rows[0].paid)} and was worth {usd(m.rows[0].worth)}.</p></details>
+<details><summary>Second hint, the seller's column in a spreadsheet</summary><p>With day, one-day VIX, price at ten and close in A to D, this goes into E2: =(B2/23.35-ABS(D2/C2-1)*100)*C2/10-5</p></details>
+</div>
+
+<div class="halt"><b>Stop here and write your page</b><p>Below are our own numbers.</p></div>
+
+## Our afternoon
+
+To get {usd(a.start.both + d.cost)} back, the fund has to end below $723.22 or above $730.78. It closed at {usd(a.end.fund, 2)}, and the buyer missed by 19 cents.
+
+<Table head={['Time', 'The fund', 'The pair', 'If it ended now', 'Still to melt']} num={[1, 2, 3, 4]} rows={a.hours.map((x) => [x.time, usd(x.fund, 2), usd(x.both), usd(x.now), usd(x.rest)])} />
+
+By eleven less than a quarter of the {usd(a.start.rest)} was left, because the fund had moved four dollars away from 727. Then one option is nearly dead and the other nearly settled.
+
+At {a.top.time} the seller was {usd(a.seller_top)} behind, {Math.round((-100 * a.seller_top) / a.deposit)} percent of the deposit. For all of it to go, the fund would have to close ${(a.deposit / 100).toFixed(0)} away from 727, about 15.5 percent.
+
+## Our December
+
+<Figure title="Three quarters of the seller's loss came on one day" sub="Result of one pair sold at ten, in dollars, December 2026, costs included"><Mornings slot="chart" rows={m.rows} name={`10 December, −${usd(m.worst.seller)}`} />Price from the one-day VIX of Cboe, index from Yahoo Finance.</Figure>
+
+<Table head={['', 'Seller', 'Buyer']} num={[1, 2]} rows={[
+  [`All ${m.rows.length} days`, sign(m.seller), sign(m.buyer)],
+  ['Without the worst day of each', sign(m.seller_without), sign(m.buyer_calm)],
+  ['Days won', String(m.won), String(m.won_buyer)],
+]} />
+
+The seller won on more days than not and lost {Math.abs(m.share)} percent of a deposit of {usd(m.deposit)}. Most of it went on the 10th, when the S&P 500 fell {m.worst.got.toFixed(1)} percent between ten and the close. The [Associated Press](https://www.timesfreepress.com/news/2026/dec/10/the-sp-500-sinks-2-9-and-the-dow-drops-1500-in-a-wipeout-on-wall-street-as-inflation-stays-high/) put it down to inflation.
+
+Our formula says {usd(d.check.ten)} for the 31st, where the real pair cost {usd(a.start.both)}. For the seller to come out even, every pair would have had to be {m.dearer} percent dearer.
+
+## The day the seller is paid for
+
+Cboe's file goes back to 13 May 2022. For all that time we have the index at the close but not at ten, so here the pair is sold in the evening and ends the next afternoon. At the close the one-day VIX speaks only of the next trading day, with the night or the weekend before it. The divisor is then {d.rule.evening.divisor}, from {d.rule.evening.days} evenings.
+
+<Table head={['Before costs, in percent of the index', 'Seller', 'Without the worst day', 'Days won']} num={[1, 2, 3]} rows={[
+  [`${n(r.days)} mornings, real quotes, 2016 to 2024`, `+${r.sum.toFixed(1)}`, `+${r.without_worst.toFixed(1)}`, `${Math.round(r.won)}%`],
+  [`${n(e.days)} evenings, worked out, since May 2022`, `+${e.sum.toFixed(1)}`, `+${e.without_worst.toFixed(1)}`, `${Math.round(e.won)}%`],
+]} />
+
+The buyer has the same with the signs turned round. The worst day for a seller was 9 April 2025. The evening before, a pair cost {ap.price.toFixed(2)} percent of the index, the second highest price in the file. At 1:18 in the afternoon the president [announced](https://www.presidency.ucsb.edu/documents/truth-social-posts-april-9-2025) a pause of 90 days for most of his new tariffs.
+
+<Shot name="order" from="hours" alt="Two passages of a printed document. The heading: Executive Order 14266 of April 9, 2025, Modifying Reciprocal Tariff Rates To Reflect Trading Partner Retaliation and Alignment. And the sentence saying that it is necessary to temporarily suspend, for a period of 90 days, except with respect to the PRC, the duties imposed for foreign trading partners.">From [Executive Order 14266](https://www.govinfo.gov/content/pkg/FR-2025-04-15/pdf/2025-06462.pdf) in the Federal Register, two passages one under the other. We marked some words.</Shot>
+
+The index closed [{ap.move.toFixed(1)} percent](https://www.pbs.org/newshour/economy/u-s-stocks-shoot-to-historic-gains-after-trump-pauses-most-of-his-tariffs) higher. A seller who had taken in {usd(ap.premium)} was {usd(ap.loss)} down, {ap.share} percent of their own money in the deposit, because of good news. Selling in the morning wouldn't have helped: from half past ten to the close the index rose 9 percent.
+
+## What went wrong
+
+### A fortune made of one number
+
+In our first table the seller was {Math.round(e.textbook)} percent ahead since 2022. We had used the textbook, where such a pair costs about 0.8 times the move expected for the day, a divisor of 19.9.
+
+On five real evenings at the end of December it was {Math.round(d.check.dear_textbook)} percent too dear. The one-day VIX also counts options far from the price, and people pay more for those. With the divisor from Vilkov's quotes three quarters of the fortune disappeared.
+
+The rest disappears if real pairs are {e.zero.toFixed(1)} percent cheaper than that, and on those five evenings they were {Math.round(d.check.dear)} percent cheaper. So we can't say that selling has paid since 2022. The free archive at DoltHub had nothing that expired within twelve days of the dates we tried.
+
+### Prices that were too old
+
+A candle holds the last trade, and a trade is no offer. In the afternoon the put at 727 was traded far less than at ten. At 15:55 its last price was $4.76, when the fund allowed $4.10.
+
+The check is that the call less the put has to equal the fund less the strike, or somebody could earn the difference without risk. Around the price it was typically {Math.round(100 * d.afternoon.off)} cents off. Where it was more than 15, we worked out the quiet option from the busy one, for our pair at {a.made} of 72 moments.
+
+## The page we would hand in
+
+> **31 December.** Buyer minus {usd(a.buyer)}, seller plus {usd(a.seller)}, costs included. At {a.top.time} the seller was {usd(a.seller_top)} behind.
+>
+> **December.** Seller {sign(m.seller)}, buyer {sign(m.buyer)}. Without the worst day of each, {sign(m.seller_without)} and {sign(m.buyer_calm)}. On a deposit of {usd(m.deposit)} the seller lost {Math.abs(m.share)} percent.
+>
+> **What the seller was paid for.** The 10th. It cost {usd(m.worst.seller)}, more than the four best days brought in.
+>
+> **How sure we are.** The afternoon is made of real trades, December's prices are worked out. On the one day we could check, the real pair was {usd(a.start.both - d.check.ten)} dearer. With that much more every day the seller would still have lost.
+>
+> **What we don't know.** What a real order would have paid. Of our $5, only the commission of $1.30 is known.
+
+## Mark your page
+
+This scale is ours, there is no official one. It has 100 points.
+
+<Table head={['Points', 'For what']} rows={[
+  ['10', 'Both prices at which the buyer gets the money back, costs included'],
+  ['15', 'Seven full hours with three numbers each, and why so fast'],
+  ['10', "The seller's worst moment against the deposit, and the distance that takes all of it"],
+  ['25', 'Two columns for December, each sum within $30 of ours'],
+  ['15', 'Both sums again without the worst day, and what that day was'],
+  ['10', 'The month set against the deposit'],
+  ['15', 'A day of your own, with your guess written down before the price'],
+]} />
+
+## A second assignment, twenty minutes
+
+Somebody finds the pair at 727 too risky and sells the call at 734 and the put at 720, both about 1 percent away.
+
+1. What do the two bring in at ten, when is the worst moment, and what is left at four?
+2. Work out the deposit. An option away from the price needs 15 percent of the shares less the distance. Take the greater side and add the price of both.
+3. Over {n(d.away.days)} of Vilkov's mornings such a pair won {d.away.won} times in a hundred. A win was {d.away.win.toFixed(3)} percent of the index on average, a loss {Math.abs(d.away.loss).toFixed(3)}. What does that make for one morning in dollars, after costs?
+4. The worst morning cost {Math.abs(d.away.worst).toFixed(2)} percent. How many average wins is that?
+
+<div class="hints">
+<details>
+<summary>The answer, for when you have yours</summary>
+
+They bring in {usd(far.start.both)}. At {far.top.time} they cost {usd(far.top.both)}, so {usd(far.top.both - far.start.both)} are lost on paper, more than three times what came in. At four both are worthless and the seller keeps {usd(far.seller)} after costs. It looks like free money, as it does on seven days in eight.
+
+The deposit is {usd(far.deposit)}. The call is $6.68 away, so its side is 15 percent of $72,732 less $668.
+
+An average morning brings 0.875 × {d.away.win.toFixed(3)} less 0.125 × {Math.abs(d.away.loss).toFixed(3)}, or 0.008 percent of the index. On $72,732 that's just under $6, and after costs less than a dollar. The worst morning, on 26 December 2018, was {Math.round(Math.abs(d.away.worst) / d.away.win)} average wins.
+
+</details>
+</div>
