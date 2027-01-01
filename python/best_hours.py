@@ -31,7 +31,8 @@ CITIES = [("New York", "America/New_York"), ("Chicago", "America/Chicago"), ("De
 LOCAL = {"es": [("Madrid", "Europe/Madrid"), ("Mexico City", "America/Mexico_City"), ("Bogotá", "America/Bogota"), ("Buenos Aires", "America/Argentina/Buenos_Aires")],
          "pt-br": [("São Paulo", "America/Sao_Paulo")],
          "fr": [("Paris", "Europe/Paris"), ("Montréal", "America/Toronto"), ("Dakar", "Africa/Dakar")],
-         "ar": [("الرياض", "Asia/Riyadh"), ("القاهرة", "Africa/Cairo")]}
+         "ar": [("الرياض", "Asia/Riyadh"), ("القاهرة", "Africa/Cairo")],
+         "zh-hant": [("台北、香港", "Asia/Taipei")]}
 
 
 def date(t):

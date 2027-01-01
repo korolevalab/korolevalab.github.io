@@ -5,7 +5,7 @@ import Languages from '../components/Languages.astro';
 import Queen from '../components/Queen.astro';
 import gothaLogo from '../assets/gotha.svg?url';
 import luftLogo from '../assets/luft.svg?url';
-import { at, bare, CODES, dirOf, langOf, langsOf, OG_LOCALES, to, words } from '../i18n';
+import { at, bare, CODES, dirOf, langOf, langsOf, OG_LOCALES, to, words, type Lang } from '../i18n';
 import { EMAIL, NAME, URL_, VIOLET, mail, programOf, signIn, signUp, ld as toLd } from '../lib/site';
 
 interface Props {
@@ -74,13 +74,13 @@ const all = langsOf(bare(path)), others = all.length > 1 ? all : [];
         ? <div class="drop"><a {...to(lang, href)} aria-current={on(href)}>{label}</a><ul>{ui.industries.map(([page, name, line]) => <li><a {...to(lang, page)} aria-current={on(page)}><b>{name}</b><span>{line}</span></a></li>)}</ul></div>
         : <a {...to(lang, href)} aria-current={on(href)}>{label}</a>)}<a {...to(lang, doors[0][0])} aria-current={on(doors[0][0])}>{doors[0][1]}</a><a class="btn" {...to(lang, doors[1][0])}>{doors[1][1]}</a></nav>
       <Languages />
-      <details class="menu"><summary>{ui.menu}</summary><nav aria-label={ui.menu}>{[...nav, ...doors].map(([href, label]) => <a {...to(lang, href)} aria-current={label === ui.access ? undefined : on(href)}>{label}</a>)}<Languages /></nav></details>
+      <details class="menu"><summary>{ui.menu}</summary><nav aria-label={ui.menu}>{[...nav, ...doors].map(([href, label]) => <a {...to(lang, href)} aria-current={label === ui.access ? undefined : on(href)}>{label}</a>)}<Languages plain /></nav></details>
     </div></header>
     <main id="main"><slot /></main>
     <footer class="foot"><div class="wrap">
       <div class="who"><a class="brand" href={at(lang, '/')}><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><Queen size={30} color="#fff" /></svg>{NAME}</a><p>{ui.motto}</p><a href={mail('Koroleva Lab')}>{EMAIL}</a></div>
       {ui.foot.map((x) => <nav aria-label={x.label}><b>{x.title}</b>{x.links.map(([href, label]) => <a {...to(lang, href)}>{label}</a>)}</nav>)}
-      <p class="small">© {new Date().getFullYear()} {NAME}{lang === 'ar' ? '،' : ','} <Fragment set:html={ui.small} /></p>
+      <p class="small">© {new Date().getFullYear()} {NAME}{({ ar: '، ', 'zh-hant': '，' } as Partial<Record<Lang, string>>)[lang] ?? ', '}<Fragment set:html={ui.small} /></p>
     </div></footer>
     <script>
       import { count } from '../lib/count';

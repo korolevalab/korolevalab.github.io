@@ -6,7 +6,7 @@
  */
 export const PROGRAMS = ['gotha', 'luft'];
 /** The languages that stand in an address, as in src/i18n/index.ts. */
-export const IN_ADDRESS = ['es', 'pt-br', 'de', 'fr', 'ar'];
+export const IN_ADDRESS = ['es', 'pt-br', 'de', 'fr', 'ar', 'zh-hant'];
 
 const LANG = `(/(?:${IN_ADDRESS.join('|')}))`;
 const FILE = new RegExp(`^${LANG}?/(${PROGRAMS.join('|')})(/.*)?$`), WITH_LANG = new RegExp(`^${LANG}(/.*)?$`);

@@ -1,0 +1,98 @@
+---
+title: "NQ 與 ES 期貨的最佳交易時段：逐小時實測"
+search: "NQ、ES 期貨最佳交易時間：逐小時實測"
+summary: "紐約開盤前後，NQ 走的距離將近是午夜時的四倍。本文以點數逐一列出 NQ 與 ES 期貨每個小時的波動幅度，以及每個半小時時段各需要放多遠的停損。"
+topic: "Trading risk"
+date: "2026-12-25"
+sources:
+  - "價格：E-mini 那斯達克 100（NQ）與 E-mini 標普 500（ES）的近月合約，來自 Yahoo Finance，每小時價格從 2024 年 12 月 26 日起，每 5 分鐘價格從 2026 年 10 月 15 日起，兩者都到 2026 年 12 月 24 日為止。為本文計算。"
+  - "聯準會（Federal Reserve）。<i>FOMC calendars, statements and minutes</i>。2025 與 2026 年的決策日。<a href=\"https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm\">federalreserve.gov</a>"
+---
+
+import Bars from '../../../components/Bars.astro';
+import Figure from '../../../components/Figure.astro';
+import Key from '../../../components/Key.astro';
+import Table from '../../../components/Table.astro';
+import { formats } from '../../../lib/format';
+import d from '../../../generated/best-hours.json';
+
+{/* Every number computed for this post comes from python/best_hours.py. */}
+
+export const f = formats('zh-hant');
+export const nq = d.NQ.hours.rows;
+export const es = d.ES.hours.rows;
+export const at = (rows, time) => rows.find((r) => r[0] === time);
+export const half = (key, time) => at(d[key].halves.rows, time);
+export const n0 = (x) => f.n(Math.round(x));
+export const part = (t) => { const h = parseInt(t); return h < 6 ? '凌晨' : h < 12 ? '上午' : h < 13 ? '中午' : h < 19 ? '下午' : '晚上'; };
+export const bare = (t) => { const [h, m] = t.split(':').map(Number); return `${h % 12 || 12}${m ? `:${String(m).padStart(2, '0')}` : ' 點'}`; };
+export const clock = (t) => (t === '0:00' ? '午夜' : `${part(t)} ${bare(t)}`);
+export const dollars = (points, each) => `$${n0(points * each)}`;
+export const picked = ['0:00', '3:00', '8:30', '9:00', '9:30', '10:00', '10:30', '11:00', '11:30', '12:00', '13:00', '14:00', '15:00', '15:30', '16:00', '18:00', '20:00', '22:00', '23:30'];
+export const cities = { 'New York': '紐約', Chicago: '芝加哥', Denver: '丹佛', Phoenix: '鳳凰城', 'Los Angeles': '洛杉磯', London: '倫敦', Berlin: '柏林', Johannesburg: '約翰尼斯堡', Dubai: '杜拜', Sydney: '雪梨' };
+export const hours = (t) => { const [a, b] = t.replace(', next day', '').split(' to '), past = parseInt(b) < parseInt(a); return `${t.includes('next day') ? '隔天' : ''}${clock(a)} 到${past ? `隔天${clock(b)}` : part(a) === part(b) ? ` ${bare(b)}` : clock(b)}`; };
+
+NQ 和 ES 波動最大的時段，是紐約時間上午 9:30 到 11:30。從上午 9 點、10 點和 11 點開始的這三個小時，NQ 通常會走 {n0(at(nq, '11:00')[2])} 到 {n0(at(nq, '9:00')[2])} 點，ES 會走 {n0(at(es, '11:00')[2])} 到 {n0(at(es, '10:00')[2])} 點。午夜前後，NQ 大約走 {n0(at(nq, '0:00')[2])} 點，ES 大約 {n0(at(es, '0:00')[2])} 點。
+
+波動讓看對的人賺錢，也把太早看對的人停損出場。NQ 的 40 點停損，開盤時進場，100 次有 {half('NQ', '9:30')[2]} 次在 15 分鐘內被觸及；下午 1 點進場，100 次有 {half('NQ', '13:00')[2]} 次。所以最好的時段，就是你的停損承受得住雜訊的時段。下面的表把這個選擇的兩面都列出來。
+
+<Key items={[
+  [`${n0(at(nq, '9:00')[2])} 點`, 'NQ，紐約時間上午 9 點起的一小時'],
+  [`${n0(at(nq, '13:00')[2])} 點`, 'NQ，下午 1 點起的一小時'],
+  [`${n0(at(nq, '0:00')[2])} 點`, 'NQ，午夜起的一小時'],
+]} />
+
+## NQ 和 ES 每個小時走多遠
+
+<Figure title="NQ 的一天，逐小時看" sub="典型的一小時裡，高點與低點相差幾點，紐約時間，最近 12 個月">
+  <Bars slot="chart" rows={nq.map((r) => [r[0], r[2]])} named={{ '9:00': '9 點', '13:00': '13 點', '20:00': '20 點' }} unit="點" ticks={['0:00', '6:00', '12:00', '18:00']} />
+  {f.date(d.NQ.hours.from)}到 {f.date(d.NQ.hours.to)}，每個時段約 250 個小時的波動幅度中位數。下午 5 點到 6 點休市。
+</Figure>
+
+下表用數字呈現同樣的一天。「十次才一次」是每十個小時只有一個小時會超過的幅度，也就是那個時段碰上劇烈的一天時，波動會有多大。
+
+<Table head={['時段起點（紐約時間）', 'NQ 典型幅度', 'NQ 十次才一次', 'ES 典型幅度', 'ES 十次才一次']} num={[1, 2, 3, 4]}
+  rows={nq.map((r, i) => [clock(r[0]), n0(r[2]), n0(r[3]), f.n(es[i][2]), f.n(es[i][3])])} />
+
+上午 9 點起的這一小時，只有 30 分鐘屬於正規交易時段，卻仍是 NQ 一天裡波動最大的一小時。點數會隨著指數的價格變大，但一天的形狀不變。再往前的 12 個月，各小時的排名幾乎相同（等級相關係數：NQ 為 {f.n(d.NQ.hours.same_order, 2)}，ES 為 {f.n(d.ES.hours.same_order, 2)}）。
+
+## 同樣的停損，不同的時段
+
+停損要撐得過進場後幾分鐘內的雜訊。我們在每根 5 分鐘 K 線收盤時進場，做多、放空各一次，再看停損會不會在 15 分鐘內被觸及。「四次觸及一次」的那兩欄把問題反過來問，列出雜訊在 100 次裡有 25 次會走到的距離。
+
+<Table head={['進場時間起點（紐約時間）', 'NQ 40 點停損，每 100 次觸及', 'NQ 停損，四次觸及一次', 'ES 10 點停損，每 100 次觸及', 'ES 停損，四次觸及一次']} num={[1, 2, 3, 4]}
+  rows={picked.map((t) => [clock(t), `${half('NQ', t)[2]} 次`, f.n(half('NQ', t)[3]), `${half('ES', t)[2]} 次`, f.n(half('ES', t)[3], 1)])} />
+
+開盤後的頭半小時，雜訊四次觸及一次的 NQ 停損是 {n0(half('NQ', '9:30')[3])} 點，以 1 口微型合約計算就是 {dollars(half('NQ', '9:30')[3], 2)}。下午 1 點是 {n0(half('NQ', '13:00')[3])} 點，也就是 {dollars(half('NQ', '13:00')[3], 2)}。想在兩筆交易上冒同樣金額的風險，開盤時的部位就得小得多，下午的部位大約是它的兩倍半。如果在上午 9:30 沿用平靜下午的部位和停損，下的就不是原本計畫的那個賭注了。
+
+## 沒有哪個小時偏向買方或賣方
+
+如果某個小時上漲的次數比其他小時多，這項發現會比任何波動幅度的表都值錢。我們在兩年的價格裡找過。視時段不同，NQ 有 {Math.min(...d.NQ.hours.tilt.map((x) => x[1]))}% 到 {Math.max(...d.NQ.hours.tilt.map((x) => x[1]))}% 的小時收高，ES 有 {Math.min(...d.ES.hours.tilt.map((x) => x[1]))}% 到 {Math.max(...d.ES.hours.tilt.map((x) => x[1]))}%。
+
+這樣的差距，光靠巧合就會出現。我們算了 46 個平均值，每個市場 23 個小時，其中離零最遠的相差 {f.n(Math.max(...[...d.NQ.hours.tilt, ...d.ES.hours.tilt].map((x) => Math.abs(x[2]))), 1)} 個標準誤。就算 46 個小時完全沒有偏向，也會有兩三個離得這麼遠。時鐘能告訴你價格大概會走多遠，對方向則隻字不提。
+
+## 紐約夜間，什麼時候最適合交易期貨
+
+紐約晚上最活躍的一小時從 8 點開始，那時亞洲正在上班。NQ 通常會走 {n0(at(nq, '20:00')[2])} 點，和下午 1 點差不多。歐洲的早晨，也就是紐約時間凌晨 3 點到 5 點，緊追在後，有 {n0(at(nq, '3:00')[2])} 到 {n0(at(nq, '4:00')[2])} 點。晚上 10 點到凌晨 1 點，兩個市場都沒什麼動靜。
+
+在平靜的時段，成本的份量更重。以常見的手續費加上兩邊各 1 個跳動點（tick）的滑價計算，ES 一進一出大約是 {f.n(d.ES.halves.cost, 1)} 點。開盤時進場後的頭 15 分鐘，價格通常會走 {f.n(half('ES', '9:30')[4])} 點，成本占這段距離的 {f.n(half('ES', '9:30')[5])}%。午夜過後只走 {f.n(half('ES', '0:30')[4])} 點，成本占 {f.n(half('ES', '0:30')[5])}%。NQ 的比例在任何時段都比較低，開盤時是 {f.n(half('NQ', '9:30')[5], 1)}%，午夜過後是 {f.n(half('NQ', '0:30')[5], 1)}%。
+
+## 聯準會決策日、數據公布與最後半小時
+
+- **聯準會決策，下午 2 點**：在 2025 和 2026 年的 {d.NQ.hours.fed.days} 個決策日，下午 2 點起的這一小時，NQ 的波動幅度是其他日子的 {f.n(d.NQ.hours.fed.with / d.NQ.hours.fed.without, 1)} 倍，ES 是 {f.n(d.ES.hours.fed.with / d.ES.hours.fed.without, 1)} 倍。[2027 年的日期](/zh-hant/calendar/fomc-meeting-dates-2027/)已經公布。
+- **美國數據，上午 8:30**：通膨和就業數據在開盤前一小時公布。[CPI 與就業報告的日期](/zh-hant/calendar/us-cpi-and-jobs-report-dates-2027/)會告訴你，哪些早上要用不同的方式應對。
+- **最後半小時，下午 3:30 起**：整個下午只有這一段接近早上的水準。NQ 的 40 點停損 100 次有 {half('NQ', '15:30')[2]} 次被觸及，和上午 11:30 到中午一樣頻繁。
+
+星期幾的影響遠不如時段。兩年裡，NQ 的正規交易時段都是星期四波動最大，最近 12 個月從高點到低點是價格的 {f.n(d.NQ.hours.week[3][2], 2)}%。波動最小的星期二也有 {d.NQ.hours.week[1][2]}%，而再前一年，最小的是星期一。
+
+## 紐約開盤時，你那裡是幾點
+
+最熱鬧的兩個小時，紐約時間上午 9:30 到 11:30，在其他城市是下列時間。美國、歐洲與澳洲調整日光節約時間的日期不同，所以在 3 月、10 月和 11 月，會有幾週相差一小時。
+
+<Table head={['城市', '1 月', '7 月']} rows={[d.clocks[0], ...d.local['zh-hant'], ...d.clocks.slice(1)].map(([city, ...times]) => [cities[city] ?? city, ...times.map(hours)])} />
+
+## 測量方法
+
+波動幅度來自最近 12 個月的每小時價格，停損來自 2026 年 10 月 15 日到 12 月 24 日之間 {d.NQ.halves.days} 個交易日的每 5 分鐘價格。這足以看出一天的形狀，要認識罕見的一天則太少。K 線碰到停損就算觸及，不計滑價。市場如果更劇烈或更平靜，表中的每個數字都會改變。
+
+以上是關於過去的數字，不是買賣建議。[Luft](/zh-hant/luft/) 會針對你眼前的這一分鐘做同樣的測量。它讀取最近的 K 線和當下的時段，在委託單送出之前，就顯示光是雜訊有多大的機率觸及你的停損。

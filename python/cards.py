@@ -82,6 +82,14 @@ TRANSLATED = {
         "blog": ("ملاحظات من المختبر", "المدونة"),
         "calendar": ("التقويم الاقتصادي 2027 بمواعيد الفيدرالي وCPI", "مواعيد 2027"),
     },
+    "zh-hant": {
+        "home": ("看清整盤棋", "洞悉人與市場"),
+        "gotha": ("每個名字，都通往某處", "Gotha，OSINT 與盡職調查"),
+        "luft": ("大多只是雜訊", "Luft，期貨交易者的風控台"),
+        "setups": ("32 種知名交易型態受審，無一倖存", "Luft"),
+        "blog": ("實驗室筆記", "部落格"),
+        "calendar": ("2027 年經濟行事曆：聯準會與 CPI 日期", "2027 年日期"),
+    },
 }
 
 # The topics of the posts, as src/i18n names them.
@@ -91,6 +99,7 @@ TOPICS = {
     "de": {"Due diligence": "Due Diligence", "Trading risk": "Risiko im Trading", "Testing strategies": "Strategien im Test", "Guides": "Anleitungen"},
     "fr": {"Due diligence": "Due diligence", "Trading risk": "Risque de trading", "Testing strategies": "Stratégies à l’épreuve", "Guides": "Guides"},
     "ar": {"Due diligence": "العناية الواجبة", "Trading risk": "مخاطر التداول", "Testing strategies": "اختبار الاستراتيجيات", "Guides": "أدلة الاستخدام"},
+    "zh-hant": {"Due diligence": "盡職調查", "Trading risk": "交易風險", "Testing strategies": "策略測試", "Guides": "指南"},
 }
 
 
@@ -108,18 +117,24 @@ def mark(size, colour=INK, stroke=None):
             f'<g clip-path="url(#b)">{rays(2.5 * c, 3.5 * c, size, s, colour, c * .9)}</g><rect x="{s / 2}" y="{s / 2}" width="{size - s}" height="{size - s}" fill="none" stroke="{colour}" stroke-width="{s}"/></svg>')
 
 
-def card(title, label, arabic=False):
-    """Arabic runs from the right and needs its own letters, more height and no tight spacing."""
+def card(title, label, lang="en"):
+    """Arabic runs from the right and needs its own letters, more height and no tight spacing. Chinese takes the letters of the computer."""
     fonts = PUBLIC / "fonts"
     font = (fonts / "manrope-latin.woff2").as_uri()
     other = f"""@font-face{{font-family:M;src:url({(fonts / "plex-arabic-600.woff2").as_uri()});font-weight:400 700;unicode-range:U+0600-06FF}}
-      body{{direction:rtl}}h1{{left:auto!important;right:72px;line-height:1.36!important;letter-spacing:0!important}}.f span:last-child{{margin:0 auto 0 0!important}}""" if arabic else ""
-    size = 104 if len(title) < 30 else 74 if len(title) < 50 else 64
-    return f"""<style>@font-face{{font-family:M;src:url({font});font-weight:400 700}}*{{box-sizing:border-box;margin:0}}
+      body{{direction:rtl}}h1{{left:auto!important;right:72px;line-height:1.36!important;letter-spacing:0!important}}.f span:last-child{{margin:0 auto 0 0!important}}""" if lang == "ar" else """
+      body,h1{font-family:M,"PingFang TC","Microsoft JhengHei","Noto Sans TC"!important}h1{line-height:1.3!important;letter-spacing:0!important;word-break:keep-all;overflow-wrap:anywhere}""" if lang == "zh-hant" else ""
+    long = len(title) + len(re.findall(r"[\u3000-\u9fff\uff00-\uffef]", title))  # a Chinese sign is as wide as two letters
+    size = 104 if long < 30 else 74 if long < 50 else 64
+    return f"""<html lang="{"zh-Hant" if lang == "zh-hant" else lang}"><style>@font-face{{font-family:M;src:url({font});font-weight:400 700}}*{{box-sizing:border-box;margin:0}}
       body{{width:1200px;height:630px;background:#fff;color:{INK};font:600 30px M;position:relative;overflow:hidden}}
       h1{{position:absolute;left:72px;top:72px;width:960px;font:600 {size}px/1.12 M;letter-spacing:-.035em;text-wrap:balance}}
       .f{{position:absolute;left:72px;right:72px;bottom:56px;padding-top:36px;border-top:2px solid #e3e0e9;display:flex;align-items:center;gap:20px}}.f span:last-child{{margin-left:auto;font-weight:500;color:#6a6476}}{other}</style>
       <h1>{escape(title)}</h1><div class="f">{mark(48, VIOLET)}<span>Koroleva Lab</span><span>{escape(label)}</span></div>"""
+
+
+# Where a Chinese heading may break, as on the pages.
+SPLIT = "() => { const h = document.querySelector('h1'); " + (ROOT / "src/lib/chinese.js").read_text().replace("export ", "") + " h.innerHTML = breaks(h.innerHTML); }"
 
 
 async def main(only=()):
@@ -140,9 +155,11 @@ async def main(only=()):
         for name, (title, label) in cards.items():
             if only and name not in only:
                 continue
-            work.write_text(card(title, label, name.startswith("ar/")))
+            work.write_text(card(title, label, name.split("/")[0] if "/" in name else "en"))
             await page.goto(work.as_uri())
             await page.evaluate("document.fonts.ready")
+            if name.startswith("zh-hant/"):
+                await page.evaluate(SPLIT)
             await page.screenshot(path=PUBLIC / "og" / f"{name}.png")
         if only:
             work.unlink()

@@ -1,5 +1,6 @@
 import { defineMiddleware } from 'astro:middleware';
 import { langOf } from './i18n';
+import { breaks } from './lib/chinese';
 
 /**
  * Links to the two other sites of Eva open in the language of the page they stand on. Texts and components hold the
@@ -8,10 +9,13 @@ import { langOf } from './i18n';
  */
 const SPEAKS: Record<string, string[]> = { 'evakoroleva.com': ['es'], 'modelsofmind.com': [] };
 
+/** Where a Chinese heading may break. */
+const marked = (html: string) => html.replace(/<h[1-3]\b[\s\S]*?<\/h[1-3]>/g, (heading) => heading.replace(/(?<=^|>)[^<]+/g, breaks));
+
 export const onRequest = defineMiddleware(async ({ url }, next) => {
   const page = await next(), lang = langOf(url.pathname);
   if (lang === 'en' || !page.headers.get('Content-Type')?.startsWith('text/html')) return page;
   const html = (await page.text()).replace(/(<a\b[^>]*?\shref=")https:\/\/(evakoroleva\.com|modelsofmind\.com)(\/[^"]*)"/g, (link, tag, site, path) =>
     SPEAKS[site].includes(lang) ? `${tag}https://${site}/${lang}${path}"` : `${link} referrerpolicy="no-referrer"`);
-  return new Response(html, page);
+  return new Response(lang === 'zh-hant' ? marked(html) : html, page);
 });

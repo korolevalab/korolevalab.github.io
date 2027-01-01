@@ -1,0 +1,130 @@
+---
+title: "Apex 與 Topstep 的移動回撤：同一批交易，三種底線"
+search: "Apex 與 Topstep 移動回撤（trailing drawdown）實測"
+summary: "三種 $50,000 考核帳戶都給你 $2,000 的虧損空間，底線的移動方式卻各不相同。我們用真實的 NQ 價格，讓 20,000 個帳戶把每一種都跑了一遍。"
+topic: "Trading risk"
+date: "2026-12-25"
+sources:
+  - "Topstep 說明中心。<a href=\"https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit\">最大虧損限額（Maximum Loss Limit）</a>、<a href=\"https://help.topstep.com/en/articles/8284197-trading-combine-parameters\">Trading Combine 參數</a>、<a href=\"https://help.topstep.com/en/articles/8284208-consistency-at-topstep\">一致性規則</a>。"
+  - "Apex Trader Funding 說明中心，收盤型帳戶（end of day）。<a href=\"https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-drawdown-explained/\">回撤說明</a>、<a href=\"https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/\">考核帳戶</a>、<a href=\"https://apextraderfunding.com/help-center/additional-helpful-items/daily-loss-limit-explained/\">單日虧損上限</a>。"
+  - "Apex Trader Funding 說明中心，盤中型帳戶（intraday）。<a href=\"https://apextraderfunding.com/help-center/intraday-trailing-drawdown-accounts/intraday-trailing-drawdown-explained/\">回撤說明</a>、<a href=\"https://apextraderfunding.com/help-center/evaluation-accounts-ea/intraday-trailing-drawdown-evaluations/\">考核帳戶</a>、<a href=\"https://apextraderfunding.com/help-center/intraday-trailing-drawdown-accounts/intraday-trailing-drawdown-performance-accounts-pa/\">績效帳戶</a>。"
+  - "價格：E-mini 那斯達克 100（NQ）近月合約，來自 Yahoo Finance，每 5 分鐘一筆，2026 年 10 月 15 日到 12 月 23 日。所有結果都是為本文計算的。"
+---
+
+import Figure from '../../../components/Figure.astro';
+import Key from '../../../components/Key.astro';
+import Table from '../../../components/Table.astro';
+import { formats, relabel } from '../../../lib/format';
+import d from '../../../generated/prop-limit.json';
+import account from '../../../generated/prop-limit-account.svg?raw';
+
+{/* Every number computed for this post comes from python/prop_limit.py. */}
+
+export const f = formats('zh-hant');
+export const n0 = (x) => f.n(Math.round(x));
+export const usd = (x) => `$${n0(x)}`;
+export const main = d.edge[d.main];
+export const coin = d.coin[d.main];
+export const names = { topstep: 'Topstep', close: 'Apex 收盤型', intraday: 'Apex 盤中型' };
+export const fate = (r) => [n0(r.hit), n0(r.passed), String(100 - Math.round(r.hit) - Math.round(r.passed))];
+export const acc = d.by_account.edge;
+export const drawing = relabel(account, {
+  'Balance and both limits against Trading day': '每個交易日的帳戶餘額、盤中底線與收盤底線',
+  'Trading day': '交易日', Balance: '餘額', 'Intraday limit': '盤中底線', 'End-of-day limit': '收盤底線',
+});
+
+Topstep 和 Apex 都賣 $50,000 的考核帳戶（evaluation）：最多可以虧 $2,000，必須賺到 $3,000。虧損底線從你的最高餘額往下算 $2,000，但兩家公司對「最高」的定義不同。Topstep 看的是每天收盤時的餘額。Apex 賣兩種帳戶，一種做法相同，另一種則一分鐘一分鐘地跟著未實現獲利走。
+
+我們把同一批交易放進這三種帳戶。以一個略有優勢、每次做 {d.main} 口 NQ 微型合約的交易者來說，每 100 個帳戶裡，盤中底線淘汰 {n0(main.intraday.hit)} 個，兩種收盤底線則是 {n0(main.close.hit)} 個和 {n0(main.topstep.hit)} 個。合約口數對結果的影響，遠大於選哪一家公司。
+
+<Key items={[
+  [`100 個中 ${n0(main.intraday.hit)} 個`, '帳戶被 Apex 的盤中底線淘汰'],
+  [`100 個中 ${n0(main.topstep.hit)} 個`, '帳戶被 Topstep 的底線淘汰，交易完全相同'],
+  [`${n0(d.edge[1].topstep.passed)} 對 ${n0(d.edge[10].topstep.passed)}`, '每 100 個 Topstep 帳戶的通過數，做 1 口微型合約與做 10 口相比'],
+]} />
+
+## 底線怎麼移動
+
+<Table head={['$50,000 考核帳戶', 'Topstep', 'Apex 收盤型', 'Apex 盤中型']}
+  rows={[
+    ['起始的虧損空間', '$2,000', '$2,000', '$2,000'],
+    ['獲利目標', '$3,000', '$3,000', '$3,000'],
+    ['底線跟著什麼走', '最高的收盤餘額', '最高的收盤餘額', '任何時刻的最高餘額，含未實現獲利'],
+    ['停止上移的位置', '$50,000', '$53,000', '$53,000，在 Tradovate 上永不停止'],
+    ['單日虧損上限', '可自行選用', '$1,000，只結束當天的交易', '無'],
+    ['期限', '沒有期限', '30 天', '30 天'],
+    ['最快通過', '兩天', '一天', '一天'],
+  ]} />
+
+三種底線都隨時檢查，未實現虧損也算在內。收盤底線在盤中不會移動，但只要一碰到，帳戶當下就結束，就算價格一分鐘後反轉也一樣。
+
+在 Topstep，獲利最好的一天最多只能占總獲利的 55%，否則目標會提高。Apex 的 $53,000 適用於 Rithmic 和 WealthCharts。Topstep 偶爾也賣底線固定不動的帳戶。
+
+## 未實現獲利也要付出代價
+
+在全新的帳戶裡買進 1 口 NQ，看著它往你的方向走 75 點，帳面上賺了 $1,500。接著價格回到進場價，你出場，不賺也不賠。
+
+在收盤底線下，你還有 $2,000 的虧損空間。在盤中底線下只剩 $500，因為底線跟著未實現獲利上移了 $1,500，而且不會再降回來。
+
+虧損的交易經常這樣。在我們的測試中，以 40 點停損收場的交易，有一半曾經至少賺到 {n0(d.losers.median_best)} 點。如果帳戶當時正處於高點，這樣一筆虧損會吃掉 {40 + Math.round(d.losers.median_best)} 點的空間，而不是 40 點。
+
+<Figure title="同一個帳戶，兩種底線" sub={`模擬帳戶，${d.main} 口 NQ 微型合約，含未實現損益`} svg={drawing}>
+  盤中底線在第 {d.drawing.closed_day} 天結束這個帳戶，當時餘額是 {usd(d.drawing.closed_at)}，還賺 {usd(d.drawing.closed_at - 50000)}。換成 Apex 的收盤底線，它會活下來，並在第 {d.drawing.passed_day} 天通過。在我們的測試中，每 100 個帳戶有 {n0(main.saved.hit_intraday_not_close)} 個被前者淘汰，卻沒有被後者淘汰。
+</Figure>
+
+## 帳戶多常碰到底線？
+
+我們測試了兩個交易者。一個每筆交易都擲硬幣。另一個略有優勢，扣除成本後平均每筆賺 0.10 R，也就是風險金額的十分之一。兩人都冒 40 點的風險去賺 60 點，每天最多三次，每次 {d.main} 口微型合約，所以每筆交易的風險是 {usd(80 * d.main)}。
+
+<Table head={['每 100 個帳戶', '碰到底線', '通過', '時間用完']} num={[1, 2, 3]}
+  rows={[...Object.keys(names).map((k) => [`略有優勢，${names[k]}`, ...fate(main[k])]), ...Object.keys(names).map((k) => [`擲硬幣，${names[k]}`, ...fate(coin[k])])]} />
+
+比較 Apex 的兩種帳戶，盤中底線讓較強的交易者每 100 次少通過 {f.n(main.close.passed - main.intraday.passed, 1)} 次，擲硬幣的則少 {f.n(coin.close.passed - coin.intraday.passed, 1)} 次。
+
+擲硬幣在 Topstep，每 100 次仍有 {n0(coin.topstep.passed)} 次通過。通過一次考核，說明不了方法有多好；失敗一次，同樣說明不了什麼。
+
+## 部位大小比選哪家公司更重要
+
+同一個交易者，同樣小小的優勢，只改變合約口數。表中是通過考核的帳戶比例。
+
+<Table head={['微型合約口數', '每筆風險', 'Topstep', 'Apex 收盤型', 'Apex 盤中型']} num={[1, 2, 3, 4]}
+  rows={Object.keys(d.edge).map((k) => [k, usd(80 * k), ...Object.keys(names).map((r) => `${n0(d.edge[k][r].passed)}%`)])} />
+
+在 Topstep，口數最少的成績最好，因為優勢要累積很多筆交易才看得出來，而這裡沒有人催你。代價是耐心。只做 1 口微型合約時，通過的帳戶有一半花了超過 {d.edge[1].topstep.day_passed} 個交易日，訂閱費也一路照收。做 2 口時是 {d.edge[2].topstep.day_passed} 天。
+
+在 Apex，30 天的期限讓情況反過來。1 口或 2 口微型合約很少能在期限內賺到 $3,000，帳戶就這樣到期了。表中成績最好的口數，盤中型是 4 口，收盤型是 6 口，而兩者都有超過一半的帳戶碰到底線。Apex 收盤型在 6 口時追平 Topstep，10 口時超前，因為在 Topstep，大賺一天只會讓目標提高。
+
+10 口微型合約等於 1 口 NQ。這時 40 點的停損是 $800，虧三筆就把 $2,000 用完。上午 9:30 時，光是雜訊就能在 15 分鐘內觸及這樣的停損，[100 次有 70 次](/zh-hant/blog/best-time-to-trade-nq-es-futures/)。
+
+## 帳戶越大，考核越難
+
+帳戶標示的金額放大時，虧損空間跟不上。$50,000 的帳戶要你賺到可虧金額的 1.5 倍，Apex 的 $150,000 帳戶則要 2.25 倍。我們讓每筆交易的風險固定占虧損空間的 16%，重新抽出一批帳戶，計算較強的交易者通過了幾個。
+
+<Table head={['帳戶', '虧損空間', '目標', '倍數', '收盤型', '盤中型']} num={[1, 2, 3, 4, 5]}
+  rows={[...Object.entries(acc.topstep).map(([k, v]) => [`Topstep ${usd(1000 * parseInt(k))}`, usd(v.limit), usd(v.target), f.n(v.target / v.limit, 2), `${n0(v.topstep.passed)}%`, '–']),
+    ...Object.entries(acc.apex).map(([k, v]) => [`Apex ${usd(1000 * parseInt(k))}`, usd(v.limit), usd(v.target), f.n(v.target / v.limit, 2), `${n0(v['apex-close'].passed)}%`, `${n0(v['apex-intraday'].passed)}%`])]} />
+
+擲硬幣有公式可以算。如果底線緊跟著每一筆未實現獲利，又沒有任何成本，通過的機率就是 e 的負 x 次方，x 是目標除以虧損空間。算出來，$50,000 的帳戶是 {f.n(d.theory.trailing)}%，Apex 的 $150,000 帳戶是 11%。如果底線永遠不動，$50,000 的帳戶有 {n0(d.theory.static)}% 的機率通過。
+
+## 通過之後
+
+- **Topstep** 的資金帳戶（funded account）從 $0 開始，底線在 −$2,000。只要有一天收盤時達到 $2,000 以上，底線就永遠停在 $0。第一次出金之後，底線無論如何都是 $0。
+- **Apex** 的 $50,000 績效帳戶（performance account），底線最高升到 $50,100，之後就停在那裡。盤中型在餘額碰到 $52,100 時到達這個位置，未實現獲利也算在內。
+- **出金會用掉你的虧損空間**。Topstep 帳戶裡有 $4,000、底線在 $0 時，你可以虧 $4,000。提走 $2,000，就只能再虧 $2,000。
+
+## 付考核費之前
+
+1. 把虧損空間除以一筆交易觸及停損時的虧損，手續費也要算進去。我們的 {d.main} 口微型合約容得下 {Math.floor(2000 / (82.2 * d.main))} 筆虧損，Topstep 每 100 個帳戶有 {n0(main.topstep.hit)} 個碰到底線。只做 1 口時容得下 {Math.floor(2000 / 82.2)} 筆，碰到底線的是 {n0(d.edge[1].topstep.hit)} 個。
+2. 確認未實現獲利會不會移動底線。如果會，把目標價放得很遠，或在回檔時繼續抱著，就算最後賺錢，也會用掉虧損空間。
+3. 拿目標和虧損空間相比，不必理會帳戶標示的金額。
+4. 算一算天數。如果照平常的口數，在期限內賺不到目標，加大口數只會讓你更快碰到底線。
+
+## 測量方法
+
+每個帳戶都由完整的交易日拼成，從 {f.date(d.from)}到 {f.date(d.to)}之間的 {d.days} 個 NQ 交易日隨機抽出。進場時間隨機落在紐約時間上午 9:30 到下午 3 點之間，所有交易最晚在下午 3:55 平倉。每口微型合約計入 $1.20 的手續費，每張市價單計入 1 個跳動點（tick）的滑價，停損則是 2 個。優勢是這樣加進去的：讓一部分交易落在較好的那一邊。每一列有 {n0(d.accounts)} 個帳戶，所有規則面對的都是同一批交易。30 個日曆天算作 21 個交易日，Topstep 的帳戶最多追蹤 250 個交易日。
+
+在一根 5 分鐘 K 線裡，高點和低點誰先出現，無從得知。如果先後順序永遠對交易者有利，或永遠不利，盤中底線淘汰的帳戶會是每 100 個中 {n0(d.checks.peak.edge.intraday.hit)} 到 {n0(d.checks.dip.edge.intraday.hit)} 個，和 Apex 收盤底線的差距則維持在 {n0(d.checks.dip.edge.intraday.hit - d.checks.dip.edge.close.hit)} 到 {n0(d.checks.peak.edge.intraday.hit - d.checks.peak.edge.close.hit)} 個。
+
+模擬的交易者從不生氣，從不加倍下注，也從不缺席任何一天。換一個停損、換一個目標價或換一個市場，這裡的每個數字都會改變。規則以我們 2026 年 12 月在兩家說明中心看到的為準。兩家公司都常常修改，付錢之前請先看最新的頁面。我們和這兩家公司都沒有關係。以上是關於過去的數字，不是買賣建議。
+
+[Luft](/zh-hant/luft/) 會算出你還剩多少虧損空間，底線可以固定不動、跟著收盤餘額走，或跟著未實現獲利走，並在委託單送出之前，拿它和觸及停損時的虧損比較。它看不到你那家公司的規則，所以要由你輸入一次。

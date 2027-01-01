@@ -17,6 +17,8 @@ export const all = async (lang: Lang = 'en') =>
 
 export const posts = async (lang?: Lang) => (await all(lang)).filter((p) => !isLesson(p));
 
-/** Reading time from an MDX body: components, tags and imports do not count. */
-export const minutes = (body = '') =>
-  Math.max(1, Math.round(body.replace(/^import .*$/gm, '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length / 230));
+/** Reading time from an MDX body: components, tags and imports do not count. Chinese has no spaces between words, so its signs are counted, 450 in a minute. */
+export const minutes = (body = '') => {
+  const text = body.replace(/^import .*$/gm, '').replace(/<[^>]+>/g, ' '), signs = text.match(/\p{Script=Han}/gu)?.length ?? 0;
+  return Math.max(1, Math.round(signs / 450 + text.replace(/\p{Script=Han}+/gu, ' ').split(/\s+/).filter((x) => (signs ? /[\p{L}\d]/u.test(x) : x)).length / 230));
+};

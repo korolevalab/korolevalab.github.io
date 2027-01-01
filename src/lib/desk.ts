@@ -79,8 +79,8 @@ const n = (x: number) => x.toFixed(1);
 export const num = (x: number, t: Speech, digits = 0) => x.toLocaleString(t.numbers, { minimumFractionDigits: digits, maximumFractionDigits: digits }).replace(/\u202f/g, '\u00a0');
 /** An invisible mark before a sign: in an Arabic line the sign would end up behind the number. */
 const mark = (t: Speech) => (t.dates.startsWith('ar') ? '\u200e' : '');
-/** A number as somebody typed it: in most languages the comma is the decimal sign. An Arabic keyboard may write ٣ for 3. */
-export const typed = (text: string, t: Speech) => Number((t.numbers === 'en' ? text.replace(/[٠-٩]/g, (x) => String(x.charCodeAt(0) - 0x660)) : text.replace(/\./g, '').replace(',', '.')).replace(/[^\d.]/g, ''));
+/** A number as somebody typed it: in most languages the comma is the decimal sign. An Arabic keyboard may write ٣ for 3, a Chinese one ３. */
+export const typed = (text: string, t: Speech) => Number((t.numbers === 'en' ? text.normalize('NFKC').replace(/[٠-٩]/g, (x) => String(x.charCodeAt(0) - 0x660)) : text.replace(/\./g, '').replace(',', '.')).replace(/[^\d.]/g, ''));
 const dollars = (x: number, t: Speech) => t.money.replace('{}', num(x, t));
 export const risk = (t: Speech) => dollars(RISK, t);
 const percent = (x: number, t: Speech, digits = 0) => t.percent.replace('{}', num(x, t, digits));

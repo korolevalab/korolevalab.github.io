@@ -1,9 +1,14 @@
 ---
-/** The page in the other languages, or the home page of this site if it is not in that language. It stands in the header, and on a phone in the menu. */
+/**
+ * The page in the other languages, or the home page of this site if it is not in that language. In the header the list opens from a
+ * button with the language of the page; in the menu of a phone it lies open (`plain`).
+ */
 import { at, bare, CODES, LANG_NAMES, LANGS, langOf, langsOf, words, type Lang } from '../i18n';
 import { programOf } from '../lib/site';
-const lang = langOf(Astro.url.pathname), path = bare(Astro.url.pathname), here = langsOf(path), program = programOf(path);
-/** Round flags. The British and the Spanish one are from circle-flags (MIT). Arabic has the flag of the Emirates: the Saudi one carries words of faith, which do not belong on a button. */
+const lang = langOf(Astro.url.pathname), path = bare(Astro.url.pathname), here = langsOf(path), program = programOf(path), { plain = false } = Astro.props as { plain?: boolean };
+/** "Português (Brasil)" is long for a menu, and there is one Portuguese here. */
+const name = (l: Lang) => LANG_NAMES[l].replace(/ \(.*/, '');
+/** Round flags. The British and the Spanish one are from circle-flags (MIT). Arabic has the flag of the Emirates: the Saudi one carries words of faith, which do not belong on a button. Traditional Chinese is read in Taiwan, Hong Kong and Macao, so it has the sign 中 and no flag. */
 const flags: Record<Lang, string> = {
   en: '<path fill="#eee" d="m0 0 8 22-8 23v23l32 54-32 54v32l32 48-32 48v32l32 54-32 54v68l22-8 23 8h23l54-32 54 32h32l48-32 48 32h32l54-32 54 32h68l-8-22 8-23v-23l-32-54 32-54v-32l-32-48 32-48v-32l-32-54 32-54V0l-22 8-23-8h-23l-54 32-54-32h-32l-48 32-48-32h-32l-54 32L68 0H0z"/><path fill="#0052b4" d="M336 0v108L444 0Zm176 68L404 176h108zM0 176h108L0 68ZM68 0l108 108V0Zm108 512V404L68 512ZM0 444l108-108H0Zm512-108H404l108 108Zm-68 176L336 404v108z"/><path fill="#d80027" d="M0 0v45l131 131h45L0 0zm208 0v208H0v96h208v208h96V304h208v-96H304V0h-96zm259 0L336 131v45L512 0h-45zM176 336 0 512h45l131-131v-45zm160 0 176 176v-45L381 336h-45z"/>',
   es: '<path fill="#d80027" d="M0 0h512v128l-39.8 130.3L512 384v128H0V384l37.8-124L0 128z"/><path fill="#ffda44" d="M0 128h512v256H0z"/>',
@@ -11,10 +16,25 @@ const flags: Record<Lang, string> = {
   de: '<path fill="#333" d="M0 0h512v171H0z"/><path fill="#d80027" d="M0 171h512v170H0z"/><path fill="#ffda44" d="M0 341h512v171H0z"/>',
   ar: '<path fill="#1e9447" d="M0 0h512v171H0z"/><path fill="#eee" d="M0 171h512v170H0z"/><path fill="#333" d="M0 341h512v171H0z"/><path fill="#d80027" d="M0 0h167v512H0z"/>',
   fr: '<path fill="#0052b4" d="M0 0h167v512H0z"/><path fill="#eee" d="M167 0h178v512H167z"/><path fill="#d80027" d="M345 0h167v512H345z"/>',
+  'zh-hant': '<path fill="#5b2da3" d="M0 0h512v512H0z"/><path fill="none" stroke="#fff" stroke-width="44" d="M142 192h228v128H142zM256 104v304"/>',
 };
+const link = (l: Lang) => ({ href: l === lang ? Astro.url.pathname : at(l, here.length > 1 && here.includes(l) ? path : program ? `/${program}/` : '/'), hreflang: CODES[l], lang: CODES[l], 'aria-current': l === lang ? 'true' as const : undefined });
 ---
-<ul class="langs" aria-label={words[lang].ui.language}>
-  {LANGS.map((l) => <li>{l === lang
-    ? <span aria-current="true" title={LANG_NAMES[l]}><svg viewBox="0 0 512 512" aria-hidden="true" set:html={flags[l]} /><b>{LANG_NAMES[l]}</b></span>
-    : <a href={at(l, here.length > 1 && here.includes(l) ? path : program ? `/${program}/` : '/')} hreflang={CODES[l]} lang={CODES[l]} title={LANG_NAMES[l]} aria-label={LANG_NAMES[l]}><svg viewBox="0 0 512 512" aria-hidden="true" set:html={flags[l]} /></a>}</li>)}
-</ul>
+{plain ? <ul class="langs" aria-label={words[lang].ui.language}>
+  {LANGS.map((l) => <li><a {...link(l)}><svg viewBox="0 0 512 512" aria-hidden="true" set:html={flags[l]} />{name(l)}</a></li>)}
+</ul> : <details class="lang">
+  <summary aria-label={`${words[lang].ui.language}: ${name(lang)}`}><svg viewBox="0 0 512 512" aria-hidden="true" set:html={flags[lang]} />{name(lang)}</summary>
+  <ul class="langs">
+    {LANGS.map((l) => <li><a {...link(l)}><svg viewBox="0 0 512 512" aria-hidden="true" set:html={flags[l]} />{name(l)}</a></li>)}
+  </ul>
+</details>}
+<script>
+  /* The list closes as soon as a person turns to something else. */
+  const list = document.querySelector<HTMLDetailsElement>('details.lang');
+  if (list) {
+    const away = (event: Event) => { if (!list.contains(event.target as Node)) list.open = false; };
+    document.addEventListener('pointerdown', away);
+    document.addEventListener('focusin', away);
+    list.addEventListener('keydown', (event) => { if (event.key === 'Escape' && list.open) { list.open = false; list.querySelector('summary')!.focus(); } });
+  }
+</script>

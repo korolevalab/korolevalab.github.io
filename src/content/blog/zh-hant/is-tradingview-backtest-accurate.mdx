@@ -1,0 +1,128 @@
+---
+title: "TradingView 回測準確嗎？我們用擲硬幣測試它的規則"
+search: "TradingView 回測準確嗎？"
+summary: "TradingView 的策略測試器只能猜測價格在一根 K 線裡怎麼走。我們重建了它的規則，量出移動停損、重繪和 Heikin Ashi 會讓回測結果偏離多少。"
+topic: "Testing strategies"
+date: "2026-12-25"
+sources:
+  - "TradingView. <i>Pine Script User Manual</i>：<a href=\"https://www.tradingview.com/pine-script-docs/concepts/strategies/\">Strategies</a>（經紀商模擬器、移動停損、手續費、滑價）、<a href=\"https://www.tradingview.com/pine-script-docs/concepts/repainting/\">Repainting</a>、<a href=\"https://www.tradingview.com/pine-script-docs/concepts/alerts/\">Alerts</a> 和 <a href=\"https://www.tradingview.com/pine-script-docs/concepts/other-timeframes-and-data/\">Other timeframes and data</a>"
+  - "TradingView 說明中心：<a href=\"https://www.tradingview.com/support/solutions/43000786180-detalization-and-execution/\"><i>Detalization and execution</i></a> 和 <a href=\"https://www.tradingview.com/support/solutions/43000628599-strategy-properties/\"><i>Strategy properties</i></a>"
+  - "價格：Yahoo Finance（NQ 和 ES 的近月合約，5 分鐘 K 線，2026 年 10 月 15 日至 12 月 24 日）與幣安（比特幣永續合約，一年的 5 分鐘 K 線，以及 2026 年 12 月 5 日至 25 日的 1 分鐘 K 線）。Yahoo 在 10 月 30 日有一根錯誤的 K 線，已剔除。所有結果均為本文計算。"
+---
+
+import Key from '../../../components/Key.astro';
+import Table from '../../../components/Table.astro';
+import { formats } from '../../../lib/format';
+import d from '../../../generated/backtest.json';
+
+{/* Every number computed for this post comes from python/backtest.py. */}
+
+export const f = formats('zh-hant');
+export const big = (x) => f.n(x);
+export const signed = (x) => `${x < 0 ? '−' : '+'}${f.n(Math.abs(x), 1)}`;
+export const at = (m, minutes) => { const x = d.coin[m].by.find((b) => b.minutes === minutes); return x ? signed(x.mean) : ''; };
+export const nq = d.coin.NQ;
+export const hour = nq.by[0].mean;
+export const hourly = d.bracket.filter((b) => b.minutes === 60);
+export const quarter = d.bracket.filter((b) => b.minutes === 15);
+export const side = (x) => [big(x.trades), `${x.won}%`, signed(x.mean)];
+
+要看交易發生在哪裡。如果腳本在 K 線收盤時決定，在下一根開盤時進場，也計入手續費和滑價，測試結果就和價格實際允許的成績相去不遠。K 線裡面發生的事，全是猜測。腳本如果知道未來，或是在 Heikin Ashi（平均 K 線）上交易，得到的就是任何人都拿不到的成績。
+
+我們從 TradingView 的說明文件取得規則，重新建構一遍，再拿更細的價格來對照。
+
+<Key items={[
+  [`${signed(hour)}`, `擲硬幣搭配移動停損，在 1 小時 K 線和預設規則下，NQ 每筆交易的點數`],
+  [`${hourly[0].right}%`, `停損和目標價落在同一根 1 小時 K 線裡時，測試器判對出場的比例`],
+  [`${d.vanish.high.futures[1]}%`, 'NQ 和 ES 在 1 小時 K 線途中出現的突破，到收盤時已經消失的比例'],
+]} />
+
+## 測試器看到什麼
+
+一根走完的 K 線只有四個價格。測試器不知道高點和低點哪個先出現，所以照一條規則走：如果開盤價離高點較近，就當作價格先到高點，再到低點；否則就是先到低點。在這四個點之間，價格走直線，沿途的每個價格都算成交過。
+
+如果是在開盤進場，這沒有任何影響。如果是停損、目標價和移動停損，結果就由它決定。
+
+## 會賺錢的硬幣
+
+每到整點，我們就買進一口 NQ，也放空一口 NQ，兩筆都設 {nq.distance} 點的移動停損。兩者的平均，就是靠擲硬幣決定方向的人會得到的結果。扣除成本前，這個結果是零，所以測試顯示的數字只要高於零，就是測試本身的誤差。
+
+<Table head={['一小時內使用的價格', 'NQ，點', 'ES，點', '比特幣，$']} num={[1, 2, 3]} rows={[
+  ['預設，4 個價格', at('NQ', 60), at('ES', 60), at('BTC', 60)],
+  ['10 分鐘 K 線', at('NQ', 10), at('ES', 10), at('BTC', 10)],
+  ['5 分鐘 K 線', at('NQ', 5), at('ES', 5), at('BTC', 5)],
+  ['1 分鐘 K 線', '', '', at('BTC', 1)],
+]} />
+
+移動停損在 NQ 是 {nq.distance} 點，在 ES 是 {d.coin.ES.distance} 點，在比特幣是 ${d.coin.BTC.distance}。同一欄的每一列，用的都是同一批交易，NQ 有 {big(nq.trades)} 筆。在 1 小時 K 線上，擲硬幣在 NQ 每筆賺 {hour} 點，做 1 口合約就是 ${Math.round(hour * 20)}。價格越細，剩下的越少。比特幣改用 1 分鐘 K 線後，幾乎什麼都不剩。
+
+問題出在那條直線。價格從低點走到高點，途中從不回檔，移動停損就一路跟到頂，再低 {nq.distance} 點賣出。真實的價格會回檔很多次，早早就觸發停損。NQ 典型的 1 小時 K 線長 {Math.round(nq.candle)} 點，是停損距離的六倍。
+
+10 分鐘 K 線那一列，是把 K 線精細度（bar detalization）切到 High 時，TradingView 在 1 小時圖上使用的價格，這需要 Premium 方案。這樣誤差會減半，但不會消失。
+
+## 停損和目標價在同一根 K 線裡
+
+如果一根 K 線既碰到停損，又碰到目標價，測試器就得二選一。我們用 5 分鐘價格查出哪一個先到。
+
+<Table head={['停損與目標價，NQ 點數', '兩者都碰到，1 小時', '測試器判對', '兩者都碰到，15 分鐘', '測試器判對']} num={[1, 2, 3, 4]}
+  rows={hourly.map((b, i) => [`${b.stop} / ${b.target}`, `${b.both}%`, `${b.right}%`, `${quarter[i].both}%`, `${quarter[i].right}%`])} />
+
+在 1 小時圖上用 {hourly[0].stop} 點的停損，將近一半的交易在第一根 K 線裡就同時碰到兩個價位。這種情況每 100 次，測試器選對 {hourly[0].right} 次。如果每次都直接記成虧損，會對 {hourly[0].stopped} 次。
+
+解法是拉開距離。在 15 分鐘 K 線上用 {quarter[2].stop} 點的停損，每 100 筆交易只有 {quarter[2].both} 筆在第一根 K 線裡碰到兩個價位。
+
+## 重繪：無害的那種，和另一種
+
+腳本在歷史 K 線和即時 K 線上表現不同，TradingView 把這種情況稱為重繪（repainting），並估計超過 95% 的指標都是如此。其中大部分很平常。RSI 在 K 線收盤前會隨每一次報價變動，最後只有收盤的數值留在圖上。
+
+這對訊號有多大影響，可以數出來。1 小時 K 線還在形成時，我們每 5 分鐘讀取一次三種訊號，收盤時再讀一次。
+
+<Table head={['1 小時 K 線上的訊號', '收盤時已消失，NQ 和 ES', '收盤時已消失，比特幣']} num={[1, 2]} rows={[
+  ['EMA 9 與 EMA 21 交叉', `${d.vanish.cross.futures[1]}%`, `${d.vanish.cross.BTC[1]}%`],
+  ['RSI(14) 回到 30 以上或 70 以下', `${d.vanish.rsi.futures[1]}%`, `${d.vanish.rsi.BTC[1]}%`],
+  ['價格離開 20 根 K 線的區間', `${d.vanish.high.futures[1]}%`, `${d.vanish.high.BTC[1]}%`],
+]} />
+
+採用預設設定的策略在收盤時動作，所以回測裡只有留下來的訊號。如果你在 K 線還沒收盤時就照著箭頭進場，另外那三分之一也會一起做進去。把快訊（alert）設為「Once Per Bar Close」，兩者就會一致。
+
+該避開的設定是 `calc_on_every_tick`。它讓策略在即時 K 線裡面交易。重新載入之後，同樣的 K 線就算走完了，裡面的逐筆報價已經不在，交易結果可能不一樣。
+
+## 知道未來的腳本
+
+好得過頭的曲線，來自兩種錯誤。我們替每種錯誤各設一條簡單的規則，各交易兩次，一次帶著錯誤，一次沒有。
+
+<Table head={['規則', '市場', '交易筆數', '勝率', '每筆點數']} num={[2, 3, 4]} rows={[
+  ['小時收盤高於均線，提早知道', 'NQ', ...side(d.leak.NQ.knows)],
+  ['同一規則，收盤時才知道', 'NQ', ...side(d.leak.NQ.honest)],
+  ['小時收盤高於均線，提早知道', 'ES', ...side(d.leak.ES.knows)],
+  ['同一規則，收盤時才知道', 'ES', ...side(d.leak.ES.honest)],
+  ['Heikin Ashi 顏色，用它自己的價格', 'NQ', ...side(d.heikin.NQ.made)],
+  ['同一規則，用真實價格', 'NQ', ...side(d.heikin.NQ.real)],
+  ['Heikin Ashi 顏色，用它自己的價格', 'ES', ...side(d.heikin.ES.made)],
+  ['同一規則，用真實價格', 'ES', ...side(d.heikin.ES.real)],
+]} />
+
+**較長的時間週期**：第一條規則在 5 分鐘 K 線上執行，只要小時收盤價高於 20 小時均線就做多。腳本如果用 `barmerge.lookahead_on` 取得小時資料，又沒有加上位移 `[1]`，在那個小時剛開始時就會拿到它的收盤價。這樣一來，在 NQ 每 100 筆會贏 {d.leak.NQ.knows.won} 筆。如果等那個小時結束才知道收盤價，就只贏 {d.leak.NQ.honest.won} 筆，而且虧錢。TradingView 不允許發布這種腳本，但私下流傳的那些就管不到了。
+
+**Heikin Ashi**：這種 K 線是平均值。在這種圖表上，測試器預設以平均後的價格成交，而從來沒有人在那些價格成交過。15 分鐘 K 線轉漲就做多、轉跌就放空，在 NQ 每筆賺 {d.heikin.NQ.made.mean} 點。改用同一批 K 線的真實開盤價，每筆虧 {Math.abs(d.heikin.NQ.real.mean)} 點。在策略屬性中，把 Heikin Ashi 模式設為「Standard bars」。
+
+## 成本在你輸入之前都是零
+
+手續費和滑價的預設值都是零。以 1 口 NQ 來說，來回手續費 $4.50，加上進出各一個跳動點，共 ${f.n(d.cost.NQ, 2)}。一個做了 500 筆交易的策略，就有 ${big(500 * d.cost.NQ)} 的成本沒有顯示在曲線上。
+
+限價單也受到優待。價格一碰到就算成交，但在市場上，前面還有別人在排隊。屬性裡有個選項，可以要求價格再多走一個跳動點才算成交。
+
+## 如何檢查策略
+
+1. **打開它的屬性**。查看手續費、滑價、限價單的成交方式和圖表類型。
+2. **檢查出場方式**。如果用了移動停損，或停損小於典型的 K 線，就改用較短的時間週期或 High 精細度再測一次。一測就垮的成績，是在 K 線裡面做出來的。
+3. **搜尋程式碼**。沒有搭配 `[1]` 的 `lookahead_on`，以及 `calc_on_every_tick`、`calc_on_order_fills` 和 `process_orders_on_close`，每一項都要有理由。
+4. **把交易清單匯出兩次**，中間隔一兩週。舊交易如果移動或消失，就是被改寫過。只有最前面的幾筆可能自行變動，因為圖表的歷史起點每天都會往後移。這個方法也適用於隱藏程式碼的腳本。
+5. **把勝率和持有時間放在一起看**。下一根 K 線十次有九次猜對的人，是已經看過它了。
+6. **從今天開始算**。挑選策略的時候，過去早已是已知。第一次匯出之後的交易則不是。漂亮的過去抵得上多少次嘗試，是[縮減夏普比率](/zh-hant/blog/deflated-sharpe-ratio/)那篇文章的主題。
+
+## 我們沒有測試的部分
+
+我們依照說明文件重建規則，沒有在 TradingView 裡執行這些交易，而它的價格也來自別的來源。期貨資料涵蓋十週，所以最後一張表裡沒有錯誤的那幾列，不太能說明這兩條規則好不好。誤差的大小則是另一回事，因為每一組用的都是相同的訊號。
+
+[Luft](/zh-hant/luft/) 會讀取匯出的交易清單，找出這些痕跡：從無人成交過的價格，到預先知道下一根 K 線的進場。我們自己做了 {big(d.detector.honest)} 份誠實的清單來試，沒有一份被誤指有這類痕跡。
