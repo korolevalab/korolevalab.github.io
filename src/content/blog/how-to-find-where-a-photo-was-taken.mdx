@@ -1,0 +1,234 @@
+---
+title: "How to find out where a photo was taken"
+search: "How to find where a photo was taken"
+summary: "A harbour, a steam train and a hill of painted houses, filed under Unidentified cities. An OSINT exercise that ends at the spot where the camera was."
+topic: "OSINT"
+date: "2026-12-31"
+sources:
+  - "The photo. Caidsltd, <i>AGA PHOTOGRAPHY 1</i>, 4 June 2022, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. <a href=\"https://commons.wikimedia.org/wiki/File:AGA_PHOTOGRAPHY_1.jpg\">Wikimedia Commons</a>. We made it smaller and cut details out of it."
+  - "Georgia Tech on Radu Casapu and his method, July 2026. <a href=\"https://news.research.gatech.edu/2026/07/06/researchers-use-geoguessr-champion-test-geolocation-accuracy-vlms\">research.gatech.edu</a>"
+  - "Wikipedia on the <a href=\"https://en.wikipedia.org/wiki/Great_Western_Railway\">Great Western Railway</a>, the <a href=\"https://en.wikipedia.org/wiki/Dartmouth_Steam_Railway\">Dartmouth Steam Railway</a> and the <a href=\"https://en.wikipedia.org/wiki/Red_Ensign\">Red Ensign</a>"
+  - "The Royal Household. <i>The Queen's Platinum Jubilee Central Weekend 2022</i>. <a href=\"https://www.royal.uk/platinum-jubilee-central-weekend\">royal.uk</a>"
+  - "Bristol Harbour Railway. <i>Locomotives and rolling stock</i>. <a href=\"https://bristolharbourrailway.co.uk/locomotives-and-rolling-stock/\">bristolharbourrailway.co.uk</a>"
+  - "Marinas, railways and houses from <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>, as they were on 31 December 2026. © OpenStreetMap contributors, ODbL."
+  - "Shaded heights of Kingswear from the <a href=\"https://environment.data.gov.uk/survey\">Environment Agency</a>, Open Government Licence v3.0. Heights near the marinas and in the Altai from the Copernicus DEM, © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under Copernicus by the European Union and ESA. England and Wales from NASA's Blue Marble."
+  - "The second photo. Aleksandr Kozlovskii, CC0. <a href=\"https://commons.wikimedia.org/wiki/File:Aleksandr_Kozlovskii_2014-11-11_(Unsplash_ZMOJit6rI6M).jpg\">Wikimedia Commons</a>. The figures for the road are from the <a href=\"https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D1%83-%D0%AF%D1%80%D1%8B%D0%BA\">Russian Wikipedia</a>."
+---
+
+import Britain from '../../components/place/Britain.astro';
+import Houses from '../../components/place/Houses.astro';
+import Road from '../../components/place/Road.astro';
+import Shot from '../../components/place/Shot.astro';
+import Views from '../../components/signals/Views.astro';
+import Table from '../../components/Table.astro';
+import large from '../../assets/place/photo-large.webp';
+import d from '../../generated/place.json';
+
+{/* The marinas, the heights, the position of the camera and the pictures come from python/place.py. */}
+
+export const [near, both, all] = d.tries;
+export const r = Math.round;
+
+Wikimedia Commons, where Wikipedia keeps its pictures, has a category called [Unidentified locations](https://commons.wikimedia.org/wiki/Category:Unidentified_locations).
+On 31 December 2026 it held 1,761 files. Unidentified cities is a separate shelf, with 233 more.
+
+In August 2026 somebody put this photo there.
+
+<Shot name="photo" first alt="Yachts in a marina. Behind them a train stands on the quay, and painted houses climb a steep green hill.">Photo: Caidsltd, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), made smaller. The original page is linked at the very end, because it gives a good part of the answer away.</Shot>
+
+There are boats in it, a train, a bus, a hill and several dozen houses. You are going to find the town, and then the spot where the camera was.
+
+You need a map, [Overpass Turbo](https://overpass-turbo.eu/), which lets you put questions to a map, and an evening.
+
+## What to look at first
+
+Radu Casapu won the world championship in GeoGuessr in 2025. The game drops you on a street somewhere in the world and asks where you are.
+He [starts with roads and electricity poles](https://news.research.gatech.edu/2026/07/06/researchers-use-geoguessr-champion-test-geolocation-accuracy-vlms), which a whole
+country has in common. Plants, landscape and houses come later, when the country is more or less clear.
+
+The order saves work. A road sign strikes out most of the world in a second. A pretty house strikes out nothing until you know where to look for it.
+
+<Table head={['What you see', 'What it can narrow down', 'How it can fool you']} rows={[
+  ['Road signs, poles, phone boxes', 'A country', 'They get exported, and collected'],
+  ['Trains, buses and their colours', 'A region, or one company', 'They are sold on and repainted'],
+  ['Plants, stone, roofs', 'A climate', 'People have gardens'],
+  ['The shape of a hill or a coast', 'One place', 'You need a map before you can use it'],
+  ['Names and phone numbers', 'One place', 'A van can be a long way from its office'],
+]} />
+
+Casapu also writes his guesses down, to see what he knew and why he guessed as he did. Do the same, and next to every clue write what else it could mean.
+
+## What the file says about itself
+
+A phone writes the time and the lens into every picture, and often the coordinates as well. Many sites throw this away when a picture is uploaded. Commons keeps it.
+
+If you ever get a file with such data in it, treat it as a witness. It may well be right, and it still has to agree with the picture. We have taken the data out of our copy, so that
+you have something to do.
+
+## Your assignment
+
+Write one page that a stranger can check. Work from the <a href={large.src}>large copy</a> of the photo, because half of the clues can't be seen in the small one.
+
+1. Which town is this? Give your reasons in the order in which you found them, and say how far each of them narrows things down.
+2. Where was the camera? Give the coordinates, and say how far off they could be.
+3. When was the photo taken? A few days is close enough.
+
+Mark each claim as established, likely or unknown. Leave reverse image search for the end. It may find this photo, and then it will have taught you nothing about the next one.
+
+Stop after three hours, wherever you are. If you are stuck for twenty minutes, open one hint.
+
+<div class="hints">
+<details><summary>First hint, on the train</summary><p>There is a steam engine in the picture, and its coaches have two colours. Find out which railway company painted its coaches like that, and where its lines ran.</p></details>
+<details><summary>Second hint, on asking the map</summary><p>A marina right beside a heritage railway is a rare thing. In OpenStreetMap the first is tagged <code>leisure=marina</code> and the tracks of the second <code>railway:preserved=yes</code>. Overpass Turbo can list every place where they come within 200 metres of each other.</p></details>
+<details><summary>Third hint, on the camera</summary><p>The photo was taken with the long lens of an iPhone 13 Pro, and its whole width is about 25 degrees. Look for two buildings that stand one behind the other. On the map, the camera is somewhere on the line through them. Two such lines cross at one spot, and the further apart the buildings of a pair are, the better.</p></details>
+</div>
+
+<div class="halt"><b>Stop here and write your page</b><p>Below are the town, the spot and the day.</p></div>
+
+## Which town it is
+
+<Views columns={4} from="place" items={[
+  { name: 'clue-ensign', title: 'A red flag', text: 'On the stern of a yacht', alt: 'A red flag with a small Union Jack in its corner, hanging from the stern of a yacht' },
+  { name: 'clue-bus', title: 'A red box', text: 'And a double-decker', alt: 'A red telephone box beside a yellow house, and a double-decker bus on a raised road' },
+  { name: 'clue-smoke', title: 'Smoke', text: 'Behind a boat on the quay', alt: 'White smoke rising from a black steam engine behind a boat' },
+  { name: 'clue-coach', title: 'Two colours', text: 'Brown and cream', alt: 'A railway coach painted brown and cream behind the masts of yachts' },
+]}>Details of the photo by Caidsltd, CC BY 4.0.</Views>
+
+**The flag.** A red flag with a small Union Jack in the corner is the Red Ensign, and British boats fly it. But boats travel, that's what they are for.
+
+**The phone box.** It doesn't travel much. With the flag and the double-decker next to it, we wrote down Britain. Some places that Britain used to run have such boxes too, so we wrote that down as well.
+
+**The train.** Black engine, smoke, coaches in brown and cream. The Great Western Railway called these colours chocolate and cream, and its trains ran from London to the west of England and to Wales.
+The company has been gone since the end of 1947. So this is a heritage railway, and probably one on its old lines.
+
+**The masts.** Yachts of this size came in from the sea. So we were looking for a marina on the coast or on a tidal river, with a heritage railway right behind it.
+
+That can be asked in one go. This is our question to Overpass Turbo:
+
+```
+[out:json][date:"2026-12-31T12:00:00Z"];
+area["ISO3166-1"="GB"][admin_level=2]->.uk;
+way["railway:preserved"="yes"](area.uk)->.lines;
+nwr["leisure"="marina"](area.uk)->.marinas;
+nwr.marinas(around.lines:200);
+out tags center;
+```
+
+In the whole United Kingdom there are twelve such marinas.
+
+<Britain>The twelve marinas, and how far the ground rises above the water within 600 metres of them. Bristol has three of them and the valley of the Nene two, and there the number is for the highest. Places: OpenStreetMap contributors. Heights: Copernicus DEM. Picture: NASA Blue Marble.</Britain>
+
+The houses in the photo stand in rows, one above the other, with a wood on top. So we asked how high the ground goes near each marina. For seven of the twelve it is less than 50 metres.
+
+Llangollen and Merthyr Tydfil have hills, but the water there lies 93 and 330 metres above the sea, and no yacht comes up there from the sea. The two that are left in Bristol
+stand beside a harbour railway that carries its passengers in [two open wagons](https://bristolharbourrailway.co.uk/locomotives-and-rolling-stock/).
+
+The last one is Dart Haven Marina, on the River Dart in Devon. The town is Kingswear, and the Dartmouth Steam Railway ends there.
+
+## What is written in the photo
+
+<Views from="place" items={[
+  { name: 'clue-sign', title: 'DARTHA', text: 'And an N behind a mast', alt: 'A white building with solar panels and pale capital letters on its wall, partly hidden by masts' },
+  { name: 'clue-letters', title: 'E and R', text: 'On the dark house by the road', alt: 'A house of dark stone with a letter E and a letter R standing in front of it' },
+  { name: 'clue-flags', title: 'Signal flags', text: 'All the way up the mast', alt: 'A line of coloured signal flags running up to the top of a wooden mast' },
+]}>Details of the photo by Caidsltd, CC BY 4.0.</Views>
+
+On the white building at the left edge there are some pale letters. They say DARTHA, then comes a mast, then an N. The marina calls itself [Darthaven](https://www.darthaven.co.uk/).
+
+You could have begun with that and been done in a minute. But the letters are about a dozen pixels high, and it is much easier to read a sign when you know what it ought to say. That makes it a good last
+clue and a risky first one.
+
+The other two letters are for the date. E R is *Elizabeth Regina*, and the yachts have put up lines of signal flags, as they do on holidays. Union Jacks hang between the masts.
+
+The Queen had a jubilee in 2002, in 2012 and in 2022, and each was celebrated in early June. Here the lens helps. The iPhone 13 Pro went on sale in September 2021, and the Queen died in September 2022. Between
+the two there is one such holiday, the Platinum Jubilee, from Thursday 2 to Sunday 5 June 2022.
+
+## Where the camera was
+
+Most houses in Kingswear are in OpenStreetMap, with the coordinates of their corners. We recognised fourteen of them in the photo and measured, in pixels, where their left and right edges are. Then a
+program looked for the spot and the direction from which all these edges fall into the right places.
+
+<Houses>Seven of the fourteen houses, in the photo and on the map. The relief was measured with a laser from an aeroplane, boats included. Photo: Caidsltd, CC BY 4.0. Relief: Environment Agency, Open Government Licence. Houses: OpenStreetMap contributors.</Houses>
+
+In fact we did this twice.
+
+The first time we used eight houses from the lower rows and got a spot on the river, near the opposite bank. Then we opened the data in the original file. It does have coordinates, and ours were about {r(d.first.off / 10) * 10} metres away from them.
+
+Two things had gone wrong. We had measured on a reduced copy, and one edge was simply false. And our eight houses all stand at about the same distance, between 420 and 510 metres. If you move ten metres back, they all get two percent
+smaller, and that looks very much like nothing at all.
+
+A house far behind the others is more useful, because it slides along behind them as you move. So we measured again and added two from higher up the hill, {d.houses[5].far} and {d.houses[6].far} metres away. In the picture they are 6 and 7.
+
+<Table head={['What we used', 'Distance to the coordinates in the file', 'Nine draws of ten lie within']} num={[1, 2]} rows={[
+  ['Eight near houses, first measurement', `${Math.floor(d.first.off)} m`, ''],
+  ['The same eight, measured again', `${near.off} m`, `${near.doubt} m`],
+  ['Two far houses added', `${both.off} m`, `${both.doubt} m`],
+  ['All fourteen', `${all.off} m`, `${all.doubt} m`],
+  ['All fourteen, but without knowing the lens', `${d.blind} m`, ''],
+]} />
+
+For the last column we drew houses at random from the list, a hundred times and with repeats, and looked at how far the answers scatter.
+
+By the second round we knew what ought to come out, and a reader should be told so. The program didn't know, but we had picked the houses.
+
+The file has its weak spots too. Its coordinates agree with the houses. Its compass doesn't. It says that the camera looked towards {r(d.file.bearing)} degrees, and the houses say {r(d.pin.bearing)}. And the time that came
+with the coordinates is 20:00 sharp, while the clock of the phone says 15:56. So one line of such data can be right and the next one wrong, and you have to check them one by one.
+
+## The page we would hand in
+
+> **A harbour with a steam train, from the shelf of unidentified cities**
+>
+> This is Kingswear in Devon, seen from the River Dart during the Platinum Jubilee.
+>
+> **Established.** The town. Fourteen houses from the map fit the photo with a typical error of {r(d.pin.miss)} pixels, and the photo is 4,032 pixels wide. The camera was at {d.pin.lat.toFixed(4)} N, {Math.abs(d.pin.lon).toFixed(4)} W, give or take ten metres, and looked towards {r(d.pin.bearing)} degrees.
+>
+> **Likely.** It was Saturday 4 June 2022, 15:56. The time comes from the clock of the phone, and the flags and the letters E R agree with the day. The photo was taken from a boat, because the map has water at this spot, and the file gives a speed of {r(d.file.speed)} kilometres an hour.
+>
+> **Unknown.** Which boat it was.
+>
+> **What would change our mind.** The nearest pontoon. On the map it lies {d.pontoon} metres from our spot. If it was moored somewhere else in June 2022, somebody may have been standing on it.
+
+The person who uploaded the photo had written "South Devon National Landscape" under it. Together with the coordinates in the file, that would have been enough. It went to the unidentified cities all the same.
+
+## Mark your page
+
+There is no official scale for this one either, so here is ours. It has 100 points.
+
+<Table head={['Points', 'For what']} rows={[
+  ['20', 'Your reasons stand in the order in which you found them, and each says what else it could mean'],
+  ['20', 'You found Kingswear'],
+  ['25', 'Your camera is within 50 metres of ours. Within 200 metres you get ten'],
+  ['10', 'You say how far off your spot could be, and ours lies inside'],
+  ['15', 'You have the right weekend, and a reason why it can’t be 2012'],
+  ['10', 'Established, likely and unknown are kept apart'],
+]} />
+
+Then read your reasons to a friend, one at a time and without the answer. Write down after which one they name the country, and after which one the county.
+
+When you are done with that, there are 1,761 more.
+
+## A second assignment, thirty minutes
+
+This one was among the [unidentified valleys](https://commons.wikimedia.org/wiki/Category:Unidentified_valleys).
+
+<Shot name="road" alt="A dirt road goes down a steep green slope in tight bends. Below, a river winds through a wide valley between cliffs.">Photo: Aleksandr Kozlovskii, CC0.</Shot>
+
+Find the valley and the road. Say in which direction the camera looked. The name of the file has a date in it, 11 November 2014. Could the photo have been taken on that day?
+
+<div class="hints">
+<details>
+<summary>Our answer, for when you have yours</summary>
+
+This is the Katu-Yaryk pass in the Altai Republic, in the south of Siberia. The road goes down 530 metres to the Chulyshman river and needs three and a half kilometres for it. The camera looked south-east, up the valley.
+
+We recognised the place, which isn't a method, so we checked it. We took the heights of the mountains and the course of the road from open data, and let a program look for the spot from which both of them fit the photo. It is at
+{d.pass.lat.toFixed(3)} N, {d.pass.lon.toFixed(4)} E, some 40 metres from the viewpoint that is marked on the map.
+
+<Road>The line is the road from OpenStreetMap, seen from the spot that we calculated. Below, the same line on a picture from 28 August 2026, with north at the top. Photo: Aleksandr Kozlovskii, CC0. Road: OpenStreetMap contributors. Contains modified Copernicus Sentinel data 2026.</Road>
+
+The wide zigzag in the north-west is a newer road, and the map has it as still under construction. We had first taken it for the one in the photo. From the viewpoint it would have been behind the photographer's back, and that is how we noticed.
+
+The 11 November is very probably not the day of the photo. The slopes are green and there are yellow flowers in the grass, at 1,200 metres above the sea in Siberia. It may be the day on which the picture was uploaded.
+
+</details>
+</div>

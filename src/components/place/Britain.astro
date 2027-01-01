@@ -1,0 +1,21 @@
+---
+/** The twelve marinas beside a heritage railway, with the highest ground near each. Places and heights come from python/place.py. */
+import { Picture } from 'astro:assets';
+import britain from '../../assets/place/britain.webp';
+import d from '../../generated/place.json';
+/** Marinas that stand too close together for this map share a label. */
+const labels: { of: string; name: string; side: 'left' | 'right' }[] = [
+  { of: 'Dart Haven Marina', name: 'Kingswear', side: 'right' }, { of: 'Watchet Harbour Marina', name: 'Watchet', side: 'left' }, { of: 'Harbour Inlet', name: 'Bristol', side: 'right' },
+  { of: 'Llangollen Moorings', name: 'Llangollen', side: 'left' }, { of: 'Merthyr Tydfil Sailing Club', name: 'Merthyr', side: 'left' }, { of: 'Victoria Basin', name: 'Gloucester', side: 'right' }, { of: 'Preston Marina', name: 'Preston', side: 'right' }, { of: 'Bosworth Marina', name: 'Bosworth', side: 'left' }, { of: 'Yarwell Mill', name: 'Nene', side: 'right' },
+];
+const spot = ([x, y]: number[]) => `left:${x}%;top:${y}%`;
+---
+<figure class="seamap">
+  <div class="sea">
+    <Picture src={britain} alt="England and Wales from space" formats={['avif']} fallbackFormat="webp" widths={[480, 760, 1140, 1520]} sizes="(max-width: 1000px) calc(100vw - 40px), 760px" quality={74} loading="lazy" />
+    {d.marinas.map((m) => <i class="dot" style={spot(m.at)}></i>)}
+    {labels.map(({ of, name, side }) => { const m = d.marinas.find((x) => x.name === of)!; return <span class:list={['tag', side]} style={spot(m.at)}><span><b>{name}</b> {m.hill} m</span></span>; })}
+    <span class="scale" style="width:14.6%">100 km</span>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>

@@ -712,6 +712,20 @@ dialog.seen img { max-width: min(100%, 1400px); max-height: calc(100dvh - 40px);
 .shipview .view { margin: 0; border-radius: 10px; }
 .shipview .view i { left: 18px; bottom: 15px; border-bottom-width: 3px; font-size: 13px; }
 .prose .measured svg, .prose .gulf svg { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; }
+.houses > div { position: relative; border-radius: 10px; overflow: hidden; }
+.houses > div + div { margin-top: 12px; }
+.houses img { display: block; width: 100%; height: auto; }
+.prose .houses svg { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; }
+.houses svg path, .houses svg ellipse { fill: none; stroke: #fff; stroke-width: 1; opacity: .7; }
+.houses svg .house { fill: var(--violet); stroke: #fff; stroke-width: 1.2; opacity: 1; }
+.houses svg .compass { stroke: var(--lilac); stroke-width: 2.4; stroke-dasharray: 7 6; opacity: 1; }
+.houses svg .shade { stroke: rgba(23, 19, 31, .55); stroke-width: 5; stroke-linejoin: round; opacity: 1; }
+.houses svg .road { stroke: var(--lilac); stroke-width: 2.2; stroke-linejoin: round; opacity: 1; }
+.houses .no { position: absolute; display: grid; place-items: center; width: 24px; height: 24px; border: 1.5px solid #fff; border-radius: 50%; background: var(--violet); color: #fff; font: 700 13px/1 Manrope, sans-serif; transform: translate(-50%, -50%); }
+.houses .dot { position: absolute; width: 14px; height: 14px; border: 2px solid #fff; border-radius: 50%; background: var(--violet); transform: translate(-50%, -50%); }
+.houses .dot.first { background: none; }
+.houses em { position: absolute; color: #fff; font-style: normal; font-weight: 600; font-size: 14px; line-height: 1.2; white-space: nowrap; text-shadow: 0 0 4px rgba(23, 19, 31, .95), 0 1px 2px rgba(23, 19, 31, .95); }
+.houses .scale { position: absolute; left: 18px; bottom: 15px; border-bottom: 3px solid #fff; color: #fff; font: 600 13px/1.5 Manrope, sans-serif; text-shadow: 0 0 3px rgba(23, 19, 31, .9); }
 .measured path { fill: none; stroke: #fff; stroke-width: 3; }
 .measured .ship { stroke: var(--lilac); stroke-width: 3.5; }
 .measured .line { stroke-dasharray: 9 8; stroke-width: 2.5; }
@@ -769,6 +783,8 @@ dialog.seen img { max-width: min(100%, 1400px); max-height: calc(100dvh - 40px);
   .views > div, .views.four > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .measured > div { grid-template-columns: minmax(0, 1fr); }
   .gulf em { font-size: 10px; } .gulf circle { stroke-width: 2; }
+  .houses .no { width: 16px; height: 16px; border-width: 1px; font-size: 9.5px; } .houses .dot { width: 10px; height: 10px; border-width: 1.5px; } .houses em { font-size: 11px; }
+  .houses svg .house { stroke-width: 2; } .houses .scale { left: 10px; bottom: 9px; font-size: 11px; }
   .views b, .views div > div > span:last-child, .gulf b, .gulf div > div > span:last-child { font-size: 14px; }
   .twosources > div { grid-template-columns: minmax(0, 1fr); }
   .twosources dl { padding: 20px 18px 12px; }

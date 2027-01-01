@@ -1,0 +1,28 @@
+---
+/** The two halves of the photo with the calculated ridges over them, and the same mountains on a satellite map with the lines of sight. The numbers come from python/ridge.py. */
+import { Picture } from 'astro:assets';
+import left from '../../assets/ridge/ridge-left.webp';
+import right from '../../assets/ridge/ridge-right.webp';
+import above from '../../assets/ridge/above.webp';
+import d from '../../generated/ridge.json';
+const halves = [{ src: left, alt: 'The left half of the mountains. Thin lines follow every ridge.' }, { src: right, alt: 'The right half of the mountains. The lines end at a round peak above the water.' }];
+const spot = ([x, y]: number[]) => `left:${x}%;top:${y}%`;
+/** In the photo the number stands above its summit. */
+const over = ([x, y]: number[]) => `left:${Math.min(97, Math.max(3, x))}%;top:${y - 7}%`;
+const line = (p: number[]) => `M${d.spot.at[0]} ${d.spot.at[1]} L${p[0]} ${p[1]}`;
+---
+<figure class="houses">
+  {halves.map(({ src, alt }, side) => <div>
+    <Picture src={src} alt={alt} formats={['avif']} fallbackFormat="webp" widths={[480, 760, 1140, 1520]} sizes="(max-width: 1000px) calc(100vw - 40px), 760px" quality={78} loading="lazy" />
+    {d.peaks.map((p, i) => p.side === side && <span class="no" style={over(p.at)}>{i + 1}</span>)}
+  </div>)}
+  <div>
+    <Picture src={above} alt="Skye and the Applecross peninsula from space. Six lines run from a spot on the peninsula across the water to six mountains." formats={['avif']} fallbackFormat="webp" widths={[480, 760, 1140, 1680]} sizes="(max-width: 1000px) calc(100vw - 40px), 760px" quality={76} loading="lazy" />
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{d.peaks.map((p) => <path d={line(p.map)} vector-effect="non-scaling-stroke" />)}</svg>
+    {d.peaks.map((p, i) => <span class="no" style={spot(p.map)}>{i + 1}</span>)}
+    <span class="dot" style={spot(d.spot.at)}></span>
+    <em style={`right:${100 - d.spot.at[0] + 2}%;top:${d.spot.at[1] - 2.5}%`}>The camera</em>
+    <span class="scale" style="width:22.22%">10 km</span>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>

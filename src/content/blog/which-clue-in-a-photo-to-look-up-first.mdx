@@ -1,0 +1,235 @@
+---
+title: "Which clue in a photo to look up first"
+search: "How to find the best clue in a photo"
+summary: "A photo named after a spider's poison, a man with a musket and four footbridges. An OSINT exercise in finding the detail that leaves the fewest places."
+topic: "OSINT"
+date: "2026-12-31"
+sources:
+  - "The photo of the road. BQUB16-BserraS, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>, Wikimedia Commons: <a href=\"https://commons.wikimedia.org/wiki/File:Argiotoxina.jpg\">Argiotoxina</a>. We blurred the faces, made it smaller and cut pieces out. Our versions are under the same licence."
+  - "The photo of the bus. John K Thorne, public domain, Wikimedia Commons: <a href=\"https://commons.wikimedia.org/wiki/File:GN15CWO_Ashford_Road_Maidstone.jpg\">GN15CWO Ashford Road Maidstone</a>"
+  - "Aerial photos of 2013 by the Institut Cartogràfic i Geològic de Catalunya (ICGC), under <a href=\"https://www.icgc.cat/en/ICGC/Public-Information/Transparency/Re-use-information\">CC BY 4.0</a>"
+  - "Roads, bridges, height signs, bus routes and place names from <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>, as they were on 31 December 2026. © OpenStreetMap contributors, ODbL."
+  - "Wikipedia on the Catalan Way in <a href=\"https://en.wikipedia.org/wiki/Catalan_Way\">English</a> and <a href=\"https://ca.wikipedia.org/wiki/Via_Catalana\">Catalan</a>, on <a href=\"https://en.wikipedia.org/wiki/Argiotoxin\">argiotoxin</a> and on <a href=\"https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_the_United_Kingdom\">British number plates</a>"
+  - "DIVER OSINT CTF 2026, the task <a href=\"https://github.com/diver-osint-ctf/writeups/tree/main/diver2026/transportation/telelens\">telelens</a> with its solution, in Japanese. <a href=\"https://www.aviationwire.jp/archives/337798\">Aviation Wire</a>, 10 February 2026, in Japanese. Hourly weather at Haneda from the <a href=\"https://www.data.jma.go.jp/stats/etrn/view/hourly_a1.php?prec_no=44&amp;block_no=0371&amp;year=2026&amp;month=02&amp;day=11&amp;view=p1\">Japan Meteorological Agency</a>"
+---
+
+import Lines from '../../components/clue/Lines.astro';
+import Shot from '../../components/place/Shot.astro';
+import Views from '../../components/signals/Views.astro';
+import Table from '../../components/Table.astro';
+import large from '../../assets/clue/large.webp';
+import d from '../../generated/clue.json';
+
+{/* The counts, the bridges, the camera, the shadow and the pictures come from python/clue.py. */}
+
+export const n = (v) => v.toLocaleString('en-GB');
+export const s = d.spot;
+
+On Wikimedia Commons this photo is called Argiotoxina. Argiotoxin is a poison made by certain spiders. The description says, in Catalan, "argiotoxin on a normal day".
+
+<Shot name="photo" from="clue" first alt="A main road beside the sea, closed to traffic. On the left stands a long line of people in yellow shirts with red and yellow flags, two dogs and a man in a blue and red historical costume with a musket. A footbridge full of people crosses the road far ahead. On the right are a blue railing, a headland with pines and the sea.">Photo: BQUB16-BserraS, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). We blurred the faces and made it smaller. The original page is linked at the very end.</Shot>
+
+On 31 December 2026 it was one of 330 files in the category [Unidentified streets](https://commons.wikimedia.org/wiki/Category:Unidentified_streets).
+
+You are going to find out on which day it was taken, where this road is and where the camera stood. Before any of that you will make a list, with the search engine closed.
+
+## Ask how many are left
+
+Most people begin with whatever catches the eye. Here that is probably the man with the musket. Try to look him up, though. Nobody keeps a list of roads on which men with muskets have stood.
+
+A detail helps when there is a list you can look it up in, and it helps more when little of that list remains. So we ask two things about everything we see. Where could we look this up? And how many places, or days, would be left?
+
+This one was in the same category.
+
+<Shot name="bus" from="clue" alt="A bright green bus comes out from under a green railway bridge. The bridge has two height signs. There are stone walls, ivy and two plants like small palms.">Photo: John K Thorne, public domain, made smaller. We blurred the driver.</Shot>
+
+We looked up every detail for the whole of the United Kingdom.
+
+<Table head={['What you see', 'Where you can look it up', 'What is left']} rows={[
+  ['A bright green bus', 'Nowhere that we know of', 'Everything'],
+  ['Plants like small palms', 'Nowhere that we know of', 'Everything'],
+  ['The number plate, GN15', 'The codes for number plates', 'A bus registered in the Maidstone area between March and August 2015. It can be driven anywhere'],
+  ['Route 4', 'OpenStreetMap', `${d.bus.four} bus routes, many of them drawn once for each direction`],
+  ['A height of 15 feet 6, or 4.7 metres', 'OpenStreetMap', `${d.bus.same} pieces of road, out of ${n(d.bus.signed)} with a height`],
+  ['Downswood', 'OpenStreetMap', 'One place'],
+]} />
+
+<Views from="clue" columns={4} items={[
+  { name: 'bus-plant', title: 'No list', text: 'A garden', alt: 'Two plants with long pointed leaves' },
+  { name: 'bus-height', title: `${d.bus.same} roads`, text: 'A height', alt: 'Two triangular signs on a bridge, 15 feet 6 and 4.7 metres' },
+  { name: 'bus-plate', title: 'One area', text: 'A number plate', alt: 'The number plate GN15 CWO' },
+  { name: 'bus-front', title: 'One place', text: 'A word', alt: 'The front of the bus with the words Ashford Road, Madginford, Downswood and the number 4' },
+]}>Four details of the same photo and what each of them leaves.</Views>
+
+You would start with Downswood. It's a suburb of Maidstone in Kent, and then you are stuck, because the bus could be anywhere on its way there.
+
+Now the height is worth something. The front of the bus also says Ashford Road. On the map there are only three places in the whole country where a road of that name has a height of 4.7 metres, and one of them is {d.bus.km} kilometres from Downswood. That's the bridge.
+
+On its own the height would have left you with {d.bus.same} roads to look at. It became useful once the word had brought you to the right town. So keep the weak details on your list, and come back to them when you have a short list from a strong one.
+
+The author, by the way, had written the road and the town into the title of the photo. Always read the title first. Ours has a spider in it.
+
+<Table head={['What you see', 'What it gives you', 'How it can fool you']} rows={[
+  ['A word, however small', 'A name you can type into a map', 'There may be six places called that'],
+  ['A bridge, a lighthouse, a station', 'The map has nearly all of them', 'It may have been built or pulled down since. A bridge that nobody has drawn isn’t on your list'],
+  ['A number on a sign', 'A list, if people have copied the signs into the map', 'It leaves hundreds until you know the town'],
+  ['A crowd with flags', 'The day', 'The same crowd may come every year'],
+  ['A costume, a dog, a colour', 'Seldom anything', 'It’s the first thing you see'],
+]} />
+
+## What you have
+
+Look closely at <a href={large.src}>the photo in a larger size</a>. The picture is whole, nobody has cut the edges off. The lens was as wide as a 28 millimetre one on an old film camera, so you see about 63 degrees.
+
+We removed the data that the camera had written into the file, because the day is among them. The page on Commons shows it too. Leave that page closed until you have finished.
+
+## Your assignment
+
+Write one page that a stranger can check.
+
+1. Before you search for anything, write down ten things you see. Next to each, write where you could look it up and how many places or days you think would be left. Put them in order, the fewest first.
+2. On which day was the photo taken?
+3. Which road is this, and near which town?
+4. Where did the camera stand, and how far off could you be?
+5. Go back to your order. Which detail did the work, and which one took your time and gave nothing?
+
+Mark each claim as established, likely or unknown. You don't need to know who the people are, so please don't try to find out.
+
+Stop after two hours, wherever you are. If you are stuck for twenty minutes, open one hint.
+
+<div class="hints">
+<details><summary>First hint, on the crowd</summary><p>Red and yellow stripes are the flag of Catalonia, and the word on the bridge means independence. Large crowds have come out for it on 11 September, Catalonia's national day. Usually they filled the streets of Barcelona. In one year they stood in a line.</p></details>
+<details>
+<summary>Second hint, on the footbridge</summary>
+
+You are looking for a footbridge over a main road, and the sea is right beside it. [Overpass Turbo](https://overpass-turbo.eu/) can ask the map for exactly that:
+
+```
+area["ISO3166-2"="ES-CT"]->.cat;
+way["natural"="coastline"](40.4,0.1,42.5,3.4)->.sea;
+way(around.sea:100)["highway"~"^(motorway|trunk|primary|secondary)$"](area.cat)->.road;
+way(around.road:5)["highway"="footway"]["bridge"](area.cat);
+out geom;
+```
+
+On 31 December 2026 this gave seven pieces. Two of them run beside a road, and two more are parts of the same bridge. Look at the rest from above.
+
+</details>
+<details><summary>Third hint, on the small blue sign</summary><p>There is a blue sign to the right of the road, in front of the palms. Enlarge it. You can read two words, a distance and an arrow. The first word is Roca.</p></details>
+<details><summary>Fourth hint, on the camera</summary><p>The mapping institute of Catalonia, ICGC, has aerial photos of all Catalonia for almost every year. Take the one from the right year. Then find two things in the photo that stand one behind the other, and draw a line through them.</p></details>
+</div>
+
+<div class="halt"><b>Stop here and write your page</b><p>Below are the day, the town and the spot.</p></div>
+
+## What each detail left
+
+<Views from="clue" columns={4} items={[
+  { name: 'clue-man', title: 'No list', text: 'A musket', alt: 'A man in a blue and red costume with a musket, seen from behind' },
+  { name: 'clue-shirts', title: 'One day', text: 'Yellow shirts, flags', alt: 'A line of people in yellow shirts, some with red and yellow stripes' },
+  { name: 'clue-bridge', title: 'Four bridges', text: 'A footbridge by the sea', alt: 'A footbridge with a crowd on it and a yellow banner that says Independència' },
+  { name: 'clue-sign', title: 'Six places', text: 'A name on a sign', alt: 'A blurred blue road sign with a caravan on it, the words Roca Grossa, 150 metres and an arrow to the right' },
+]}>Pieces of the photo by BQUB16-BserraS, CC BY-SA 4.0. The sign is about fifty pixels wide.</Views>
+
+The crowd gives the day. On 11 September 2013 people stood along the roads in a human chain of about 400 kilometres, from Le Perthus on the French border to Vinaròs, just past the southern end of Catalonia. It was called the Via Catalana, the Catalan Way. In 2012, 2014 and 2015 the big gatherings on that day were in Barcelona.
+
+That leaves one day and 400 kilometres of road.
+
+Next we looked at the road. It's a main road, and the sea is right beside it. Catalonia has about {d.sea.km} kilometres of main road less than a hundred metres from the sea.
+
+Then the footbridge. The map has {n(d.sea.all)} pieces of footbridge in Catalonia. We asked for those that cross a main road within a hundred metres of the sea, and four bridges were left.
+
+<Views from="clue" columns={4} bar="50 m" share={33.3} items={[
+  { name: 'bridge-1', title: 'Barcelona', text: 'By the old harbour', alt: 'A short footbridge with a round ramp between a promenade with palms and a harbour' },
+  { name: 'bridge-2', title: 'Barcelona', text: 'The next one along', alt: 'The same kind of bridge with a round ramp' },
+  { name: 'bridge-3', title: 'El Masnou', text: 'Over road and railway', alt: 'A straight footbridge across a wide road and two railway tracks to a narrow beach' },
+  { name: 'bridge-4', title: 'Calella', text: 'The one in the photo', alt: 'A long footbridge from a hillside across a curving road with hatched markings to a beach' },
+]}>Aerial photos: ICGC, 2013, CC BY 4.0.</Views>
+
+You can strike out three of them by looking. Only one has slopes on both sides and white hatching down the middle of the road. It crosses the N-II at Calella, about fifty kilometres up the coast from Barcelona.
+
+The hundred metres were our own guess. With a hundred and fifty there would have been {['four', 'five', 'six'][d.sea.wider - 4]} bridges, which is still a pleasant number.
+
+We have to admit that the evening was less tidy than this. We had read the blue sign first. It says Roca Grossa, "big rock", 150 metres, to the right. The map has six places of that name in Catalonia, among them two mountains and a bus stop, and only one is by the sea. It's a rock on the beach at Calella. A campsite across the road has the same name, which explains the caravan on the sign.
+
+We counted the bridges afterwards, to see whether we would have got there without the sign. If it had been turned the other way, the bridge would have been enough.
+
+## Where the camera stood
+
+We took five things that can be found both in the photo and on the aerial picture from the same year. From the photo you get the angles between them, and there is only one spot on the ground from which they all fit.
+
+<Lines>Photo: BQUB16-BserraS, CC BY-SA 4.0. Aerial photo: ICGC, 2013, CC BY 4.0.</Lines>
+
+Our first result was about fifteen metres off the road, on the slope among the trees. The photo disagrees, because the white line at the edge of the lane runs almost straight towards the camera. So we told the program that the camera was in the lane, and the five lines still fit. The worst of them passes {s.miss} metres from its mark.
+
+That puts the camera at {s.lat.toFixed(4)} N, {s.lon.toFixed(4)} E, {s.bridge} metres before the footbridge, looking towards {s.way} degrees. If you leave out any one of the five marks, the spot moves by {s.doubt} metres at the most. We set the marks by hand, so we would say fifteen.
+
+The town border runs across the road between the camera and the bridge. The photographer stood in Sant Pol de Mar and took a picture of Calella.
+
+The blue sign makes a good check. It stands somewhere between 55 and 85 metres ahead of the camera, and the turning on the right is {s.turn} metres ahead. That leaves 155 to 185 metres between them, and the sign says 150. That's close enough for a road sign.
+
+## What the musket was good for
+
+Now you can open the page on Commons. It has the day, 11 September 2013, and the camera wrote down the time as well, 17:37.
+
+That looked odd to us. The chain began at 17:14, and in the photo nobody is holding hands. Perhaps the clock was wrong.
+
+<Shot name="shade" from="clue" alt="The legs of the man in blue on the road, with a long shadow that runs away from him to the upper right. On the left are two dogs with flags.">Photo: BQUB16-BserraS, CC BY-SA 4.0, cut.</Shot>
+
+The man with the musket stands in the open, so you can see the whole of his shadow. It points to {d.shadow.way} degrees. On that day, on that road, shadows pointed that way at about {d.shadow.by_way}. It is also {d.shadow.ratio} times as long as the man is tall with his hat on, and that gives {d.shadow.by_length} too. We explain how to do this in [another exercise](/blog/how-to-find-when-a-photo-was-taken/).
+
+A shadow on a road that may not be quite level is good to a quarter of an hour or so. The clock was right, then, and the chain had begun some twenty minutes earlier.
+
+## The page we would hand in
+
+> **Argiotoxina**
+>
+> The photo shows the Catalan Way of 11 September 2013 on the N-II between Sant Pol de Mar and Calella, north-east of Barcelona. The camera stood on the road at about {s.lat.toFixed(4)} N, {s.lon.toFixed(4)} E and looked towards {s.way} degrees.
+>
+> **Established.** The place. The footbridge, the headland, the rocks and the markings on the road are the same on the aerial photo of 2013, and the sign has the name of a rock and a campsite that are there. The day. The chain passed through both towns, and the date in the camera agrees.
+>
+> **Likely.** The spot, to within 15 metres. The time, between 17:15 and 17:45, from the camera and from a shadow.
+>
+> **Unknown.** Why nobody is holding hands. The chain may have been over at this point of the road, or people may have been waiting for something. And why the photo is named after a spider's poison.
+>
+> **What would change our mind.** A second event with the same banner on the same bridge. We don't know of one.
+
+## Mark your page
+
+This scale is ours, there is no official one. It has 100 points.
+
+<Table head={['Points', 'For what']} rows={[
+  ['15', 'You have ten details, written down before the first search'],
+  ['20', 'Each of them has a place to look it up and a number, even if the number is a guess'],
+  ['15', 'The day'],
+  ['20', 'The road and one of the two towns'],
+  ['15', 'Your spot is within 50 metres of ours. Anywhere else on that straight gets five'],
+  ['10', 'You went back to your order and said where it was wrong'],
+  ['5', 'Established, likely and unknown are kept apart'],
+]} />
+
+The category has a few hundred more. If you can place one of them, write the street on the page of the photo, and there will be one fewer.
+
+## A second assignment, thirty minutes
+
+In 2026 the teams at DIVER, a Japanese OSINT competition, were given [a video of 33 seconds](https://youtu.be/3O09qFWkjBs). Somebody had filmed an airport through a long lens in bad weather. The question was the date. Of 865 teams, 145 solved it.
+
+There are a great many aircraft in it. Write your list first, put it in order, and then name the day.
+
+<div class="hints">
+<details>
+<summary>The answer, for when you have yours</summary>
+
+The first seconds show a building with the letters JGAS. It's a company with offices at several airports, and the surroundings fit the one at Haneda, in Tokyo.
+
+Most of the aircraft belong to JAL and ANA. They are at Haneda every day, so they leave you with every day.
+
+About thirteen seconds in there is a smaller one with a red tail. It belongs to Air Niugini, from Papua New Guinea. On 10 February 2026 the Japanese magazine Aviation Wire wrote that the airline's new Airbus A220 had arrived at Haneda the day before for a demonstration flight, and that it would leave on the morning of the 11th. That's three days.
+
+Now the weather, which would have been hopeless to start with. The ground in the video is wet. The table for Haneda has this:
+
+<Table head={['February 2026', 'Rain at Haneda, millimetres']} num={[1]} rows={['9', '10', '11', '12'].map((day) => [day, d.rain[day][0].toFixed(1)])} />
+
+It rained between six in the morning and one in the afternoon on the 11th, and the aircraft was still there. The answer is 11 February 2026, and the [official solution](https://github.com/diver-osint-ctf/writeups/tree/main/diver2026/transportation/telelens) has the same. One aircraft and one table of rain were enough.
+
+</details>
+</div>

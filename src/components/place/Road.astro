@@ -1,0 +1,27 @@
+---
+/** The road down the pass as OpenStreetMap has it, laid over the photo and over a satellite picture. The numbers come from python/place.py. */
+import { Picture } from 'astro:assets';
+import road from '../../assets/place/road.webp';
+import above from '../../assets/place/road-above.webp';
+import d from '../../generated/place.json';
+const p = d.pass;
+const line = (points: number[][]) => `M${points.map((q) => q.join(' ')).join(' L')}`;
+const photo = p.photo.map(line).join(' '), map = line(p.above.map(([x, y]) => [x * 9, y * 6]));
+/** Where the camera looked, as a short line from the spot. */
+const turn = (p.bearing * Math.PI) / 180, eye = [p.at[0] * 9, p.at[1] * 6], to = [eye[0] + 150 * Math.sin(turn), eye[1] - 150 * Math.cos(turn)];
+const spot = ([x, y]: number[]) => `left:${x}%;top:${y}%`;
+---
+<figure class="houses">
+  <div>
+    <Picture src={road} alt="The photo again, with the road from the map drawn over it. The line follows the bends." formats={['avif']} fallbackFormat="webp" widths={[480, 760, 1140, 1680]} sizes="(max-width: 1000px) calc(100vw - 40px), 760px" quality={78} loading="lazy" />
+    <svg viewBox="0 0 1280 713" aria-hidden="true"><path class="shade" d={photo} style="stroke-width:7" /><path class="road" d={photo} style="stroke-width:3.4" /></svg>
+  </div>
+  <div>
+    <Picture src={above} alt="The slope from above. The road comes down in tight bends south-east of the camera. A wider zigzag lies to the north-west." formats={['avif']} fallbackFormat="webp" widths={[480, 760, 1140, 1500]} sizes="(max-width: 1000px) calc(100vw - 40px), 760px" quality={78} loading="lazy" />
+    <svg viewBox="0 0 900 600" aria-hidden="true"><path class="shade" d={map} /><path class="road" d={map} /><path class="compass" d={line([eye, to])} style="stroke:#fff" /></svg>
+    <span class="dot" style={spot(p.at)}></span><em style={`right:${102.5 - p.at[0]}%;top:${p.at[1] - 1.8}%`}>Camera</em>
+    <em style="left:6%;top:41%">New road</em><em style="left:67%;top:76%">Old road</em>
+    <span class="scale" style={`width:${30000 / 2700}%`}>300 m</span>
+  </div>
+  <figcaption><slot /></figcaption>
+</figure>
