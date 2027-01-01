@@ -5,7 +5,7 @@ import Languages from '../components/Languages.astro';
 import Queen from '../components/Queen.astro';
 import gothaLogo from '../assets/gotha.svg?url';
 import luftLogo from '../assets/luft.svg?url';
-import { at, bare, CODES, langOf, langsOf, OG_LOCALES, to, words } from '../i18n';
+import { at, bare, CODES, dirOf, langOf, langsOf, OG_LOCALES, to, words } from '../i18n';
 import { EMAIL, NAME, URL_, VIOLET, mail, programOf, signIn, signUp, ld as toLd } from '../lib/site';
 
 interface Props {
@@ -36,7 +36,7 @@ const doors: [string, string][] = program ? [[signIn(lang, program), ui.enter], 
 const all = langsOf(bare(path)), others = all.length > 1 ? all : [];
 ---
 <!doctype html>
-<html lang={CODES[lang]}>
+<html lang={CODES[lang]} dir={dirOf(lang)}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -62,6 +62,7 @@ const all = langsOf(bare(path)), others = all.length > 1 ? all : [];
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#ffffff" />
     <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
+    {lang === 'ar' && [400, 600].map((w) => <link rel="preload" href={`/fonts/plex-arabic-${w}.woff2`} as="font" type="font/woff2" crossorigin />)}
     {ld.map((x) => <script is:inline type="application/ld+json" set:html={toLd(x)} />)}
   </head>
   <body>
@@ -77,7 +78,7 @@ const all = langsOf(bare(path)), others = all.length > 1 ? all : [];
     <footer class="foot"><div class="wrap">
       <div class="who"><a class="brand" href={at(lang, '/')}><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><Queen size={30} color="#fff" /></svg>{NAME}</a><p>{ui.motto}</p><a href={mail('Koroleva Lab')}>{EMAIL}</a></div>
       {ui.foot.map((x) => <nav aria-label={x.label}><b>{x.title}</b>{x.links.map(([href, label]) => <a {...to(lang, href)}>{label}</a>)}</nav>)}
-      <p class="small">© {new Date().getFullYear()} {NAME}, <Fragment set:html={ui.small} /></p>
+      <p class="small">© {new Date().getFullYear()} {NAME}{lang === 'ar' ? '،' : ','} <Fragment set:html={ui.small} /></p>
     </div></footer>
     <script>
       import { count } from '../lib/count';

@@ -1,0 +1,121 @@
+---
+title: "بدائل Maltego، مرتبة حسب المهمة التي تريد إنجازها"
+search: "بدائل برنامج Maltego"
+summary: "أسعار Maltego في 2026، والأدوات المجانية التي تحل محل أجزاء منه، ومدى حداثة شيفرتها، والأدوات المدفوعة. وإحدى هذه الأدوات من صنعنا."
+topic: "Due diligence"
+date: "2026-12-25"
+sources:
+  - "الشيفرة المصدرية وتواريخ الإصدارات لأدوات Flowsint وOGI وSpiderFoot وtheHarvester وRecon-ng وGephi وMaigret وSherlock على GitHub، قُرئت في 25 ديسمبر 2026. أُجري العد من أجل هذا المقال."
+  - "Maltego. <i>Pricing</i>، الخطط والأرصدة. <a href=\"https://www.maltego.com/pricing/\">maltego.com</a>"
+  - "Maltego. <i>What is Maltego Graph Community Edition (CE)?</i> حدود الخطة المجانية، 20 فبراير 2026. <a href=\"https://docs.maltego.com/en/support/solutions/articles/15000018947-what-is-maltego-graph-community-edition-ce-\">docs.maltego.com</a>"
+  - "Maltego. <i>FAQ</i> و<i>Release notes for Maltego Graph (Desktop)</i>. الاستخدام التجاري للنسخة المجانية، والخطط التي لم تعد تُباع. <a href=\"https://www.maltego.com/maltego-faq/\">maltego.com</a>، <a href=\"https://support.maltego.com/en/support/solutions/articles/15000053036-release-notes-for-maltego-graph-desktop-\">support.maltego.com</a>"
+  - "Intel 471. <i>Intel 471 Acquires SpiderFoot</i>، 2 نوفمبر 2022. <a href=\"https://www.intel471.com/blog/intel-471-acquires-spiderfoot\">intel471.com</a>"
+  - "صفحات الأسعار: <a href=\"https://lampyre.io/pricing/\">Lampyre</a>، <a href=\"https://www.osint.industries/pricing\">OSINT Industries</a>، <a href=\"https://linkurious.com/pricing/\">Linkurious</a>، <a href=\"https://hunch.ly/pricing\">Hunchly</a>، <a href=\"https://www.flowsint.io/en/pricing\">Flowsint</a>. قُرئت في 25 ديسمبر 2026."
+---
+
+import Key from '../../../components/Key.astro';
+import Table from '../../../components/Table.astro';
+import { formats } from '../../../lib/format';
+import d from '../../../generated/osint-tools.json';
+
+{/* Every number about the open-source tools comes from python/osint_tools.py. */}
+
+export const f = formats('ar');
+export const link = (url, name) => `<a href="${url}">${name}</a>`;
+
+يرسم Maltego شبكة ويملؤها بالاستعلامات، فالبديل المناسب يتوقف على النصف الذي تستخدمه. لمخطط شبكي مع استعلامات خذ Flowsint. ولفحص آلي لنطاق خذ SpiderFoot. ولرسم بيانات لديك أصلًا خذ Gephi. والثلاثة مجانية.
+
+وإذا كان السعر هو ما جاء بك إلى هنا، فانظر أولًا في الخطة المجانية لدى Maltego نفسه. فالاستخدام التجاري مسموح به فيها منذ أغسطس 2024.
+
+إحدى الأدوات أدناه، Gotha، من صنعنا. وهو يتحقق من الشركات والأشخاص. أما لرسم خريطة الخوادم والنطاقات، فابقَ مع Maltego.
+
+<Key items={[
+  ['€3,000 سنويًا', 'سعر أول خطة مدفوعة لدى Maltego'],
+  [`${f.n(d.spiderfoot.keys)} من ${f.n(d.spiderfoot.modules)}`, 'عدد وحدات SpiderFoot التي تقبل مفتاح API'],
+  [f.monthYear(d.spiderfoot.release[1]), 'آخر إصدار من SpiderFoot'],
+]} />
+
+## كم يكلّف Maltego في 2026
+
+<Table head={['الخطة', 'السعر', 'الرصيد الشهري']} num={[2]}
+  rows={[
+    ['Basic', 'مجانية، مع التسجيل', '200'],
+    ['Entry', '€3,000 سنويًا، لمستخدمين جرى التحقق منهم', '10,000'],
+    ['Professional', '€7,500 سنويًا لكل مقعد، حتى 5 مستخدمين', '20,000 أو 40,000'],
+    ['Enterprise', 'عند الطلب', 'بالاتفاق'],
+  ]} />
+
+يُدفع الرصيد (credits) مقابل بيانات Maltego الخاصة. ولا يظهر كم يستهلك الاستعلام الواحد منه إلا بعد تسجيل الدخول. وتشمل الخطتان Entry وProfessional أداة Hunchly، التي تحتفظ بنسخ من الصفحات التي تزورها، وسعرها وحدها 149 يورو سنويًا.
+
+وتشمل الخطة المجانية برنامج سطح المكتب. وهو يعيد ما يصل إلى 24 نتيجة لكل استعلام، ويتسع المخطط فيه لما يصل إلى 10,000 كيان، ويصدّر إلى PDF وصور وجداول. ويمكن لأصحاب عنوان رسمي لدى جهة حكومية أو منظمة أن يطلبوا رصيدًا قدره 1,000. والتسجيل مغلق في بعض البلدان، ولا يذكر Maltego أسماءها.
+
+أما الصفحات التي تذكر نحو 999 دولارًا سنويًا فتصف خطة Pro القديمة. وقد توقف Maltego عن بيعها في مايو 2024.
+
+## أي بديل عن Maltego لأي مهمة
+
+<Table head={['المهمة', 'الأداة', 'السعر']}
+  rows={[
+    ['مخطط شبكي مع استعلامات', `${link('https://github.com/flowsint/flowsint', 'Flowsint')}، ${link('https://github.com/khashashin/ogi', 'OpenGraph Intel (OGI)')}`, 'مجاني، مفتوح المصدر'],
+    ['فحص آلي لنطاق', `${link('https://github.com/smicallef/spiderfoot', 'SpiderFoot')}، ${link('https://github.com/laramies/theHarvester', 'theHarvester')}`, 'مجاني، مفتوح المصدر'],
+    ['رسم شبكة وقياسها', link('https://gephi.org/', 'Gephi'), 'مجاني، مفتوح المصدر'],
+    ['الحسابات خلف اسم مستخدم', `${link('https://github.com/soxoj/maigret', 'Maigret')}، ${link('https://github.com/sherlock-project/sherlock', 'Sherlock')}`, 'مجاني، مفتوح المصدر'],
+    ['الحسابات خلف بريد إلكتروني أو رقم هاتف', link('https://www.osint.industries/', 'OSINT Industries'), 'من ‎£19 إلى ‎£99 شهريًا'],
+    ['البحث في خلفية شركة أو شخص', '<a href="/ar/gotha/">Gotha</a>، من صنعنا', 'الوصول عند الطلب'],
+    ['البحث في مجموعات كبيرة من الوثائق', link('https://openaleph.org/', 'OpenAleph'), 'مجاني، مفتوح المصدر'],
+    ['العمل على القضايا في الشرطة والفرق الكبيرة', `${link('https://i2group.com/solutions/i2-analysts-notebook', "i2 Analyst's Notebook")}، ${link('https://sociallinks.io/products/sl-crimewall', 'SL Crimewall')}، ${link('https://blackdotsolutions.com/videris/', 'Videris')}`, 'عند الطلب'],
+  ]} />
+
+## ما مدى حداثة الأدوات مفتوحة المصدر
+
+نادرًا ما تذكر قوائم البدائل هل ما زال أحد يعمل على الأداة. قرأنا الشيفرة المصدرية لخمس منها وعددنا ما فيها. وما يسمّى module أو enricher أو transform هو نوع واحد من الاستعلام. وكثير منها يطلب مفتاحًا من الخدمة التي يعتمد عليها، وبعض هذه الخدمات يتقاضى ثمنًا له.
+
+<Table head={['الأداة', 'آخر إصدار', 'الاستعلامات', 'تطلب مفتاحًا']} num={[2, 3]}
+  rows={[
+    ['Flowsint', f.monthYear(d.flowsint.release[1]), f.n(d.flowsint.modules), f.n(d.flowsint.keys)],
+    ['OGI مع مستودعه (hub)', f.monthYear(d.ogi.release[1]), f.n(d.ogi.modules), f.n(d.ogi.keys)],
+    ['theHarvester', f.monthYear(d.harvester.release[1]), f.n(d.harvester.modules), f.n(d.harvester.keys)],
+    ['SpiderFoot', f.monthYear(d.spiderfoot.release[1]), f.n(d.spiderfoot.modules), f.n(d.spiderfoot.keys)],
+    ['Recon-ng', `لا إصدارات، أحدث وحدة: ${f.monthYear(d.recon.newest)}`, f.n(d.recon.modules), f.n(d.recon.keys)],
+  ]} />
+
+**SpiderFoot** حاضر في كل قائمة بدائل تقريبًا، وما زال صاحب أكبر عدد من الاستعلامات. وقد اشترت Intel 471 الشركة التي تقف خلفه في نوفمبر 2022. ويعود آخر تغيير في النسخة الرئيسية إلى {f.date(d.spiderfoot.commit)}، وعدد البلاغات والتغييرات المقترحة المفتوحة {f.n(d.spiderfoot.open)}. ويبلغ عدد الوحدات التي تسأل خدمة ويب محددة بالاسم {f.n(d.spiderfoot.asked)}، منها {f.n(d.spiderfoot.gone.length)} تسأل خدمة لم يعد عنوانها موجودًا: {d.spiderfoot.gone.slice(0, -1).join('، ')}، و{d.spiderfoot.gone.at(-1)}. وربما غيّرت خدمات أخرى واجهتها منذ ذلك الحين. وفي يونيو 2026 نُشرت نسخة متفرعة عنه (fork) اسمها spiderfoot-ng، يتولى صيانتها شخص واحد. ولم نجرّبها.
+
+**Flowsint** هو الأقرب في طريقة العمل. تضع نطاقًا أو شخصًا أو محفظة على لوحة، وتبدأ الاستعلام من هناك. وتعمل النسخة مفتوحة المصدر داخل Docker على جهازك، ويصفها مؤلفوها بأنها في مرحلة تطوير مبكرة. وإلى جانبها يوجد الآن تطبيق مجاني لسطح المكتب يحفظ المخطط على حاسوبك ويرسل الاستعلامات إلى خوادم Flowsint، حيث العشرة الأولى مجانية.
+
+**OGI** أحدث عهدًا وأصغر، فعدد نجومه على GitHub {f.n(d.ogi.stars)} مقابل {f.n(d.flowsint.stars)} لدى Flowsint. وبحسب توثيقه يفتح ملفات Maltego نفسها (MTGX)، فيمكن للمخطط القديم أن ينتقل إليه.
+
+**Gephi** لا يجمع شيئًا. فهو يرسم الشبكات الكبيرة ويرتّبها، ويحسب من يقع في مركزها وإلى أي مجموعات تنقسم. وآخر إصدار منه في {f.date(d.gephi.release[1])}.
+
+## بدائل مدفوعة بسعر معلن
+
+<Table head={['الأداة', 'ما تفعله', 'السعر']}
+  rows={[
+    ['Lampyre', 'استعلامات ومخطط شبكي على سطح المكتب', '$807 سنويًا لجهاز واحد، وحزم صغيرة من ‎$8 شهريًا'],
+    ['OSINT Industries', 'استعلامات بالبريد الإلكتروني والهاتف واسم المستخدم والمحفظة، من دون مخطط', 'من ‎£19 إلى ‎£99 شهريًا، لرصيد من 30 إلى 300'],
+    ['Linkurious', 'مخطط شبكي فوق قاعدة بيانات تشغّلها أصلًا', '€490 شهريًا لكل مستخدم'],
+  ]} />
+
+أما i2 وSL Crimewall وVideris فلا تعرض سعرًا، بل تقدّم عرضًا تجريبيًا. وهي تُباع للأجهزة الحكومية والبنوك والشركات الكبيرة.
+
+## التحقق من الشركات نقطة ضعف الأدوات المجانية
+
+إذا جئت إلى Maltego لتعرف من يقف خلف شركة، فلن يفيدك معظم ما في هذه الصفحة. فمن بين الاستعلامات التي عددناها، لدى SpiderFoot اثنان لبيانات الشركات: OpenCorporates وفهرس LEI العالمي. ولدى Flowsint اثنان للسجل الفرنسي. ولم نجد أي استعلام من هذا النوع في OGI أو theHarvester أو Recon-ng. ويذكر Maltego نفسه OpenCorporates وOrbis بين مصادر بياناته، ولا يقول في تلك الصفحات كم يكلّفان.
+
+ولهذا العمل بنينا Gotha.
+
+- يسأل سجلات الشركات في 20 بلدًا وإقليمًا مباشرة، ويقارن الأسماء بست قوائم عقوبات. و[القائمة الكاملة](/ar/gotha/sources/) منشورة للجميع.
+- ويضيف أحكام المحاكم والعقود الحكومية وسجلات جماعات الضغط وتسريبات الأوفشور التي نشرها الصحفيون، وما تنشره الصحافة.
+- كل معلومة تحمل مصدرها ونسخة مؤرخة من الصفحة. ومن يحملون الاسم نفسه يبقون منفصلين، والتطابقات المشكوك فيها تُعرض عليك سؤالًا.
+- تبقى السجلات في نسخة من Gotha لك وحدك، في المتصفح أو على جهاز Mac لديك. والنتيجة تقرير يمكنك طباعته، مع شبكة علاقات وخريطة للسجلات التي بُني عليها.
+
+يُفتح في المتصفح ويعمل تطبيقًا على Mac. والوصول عند الطلب. ويمكنك أن تحكم على النتيجة من دون أن تسألنا: [العرض التجريبي](/gotha/demo/) (بالإنجليزية) يفتح ملف شركة نموذجية في المتصفح.
+
+## متى تبقى مع Maltego
+
+ابقَ معه إذا كنت تحقق في البنى التحتية والتهديدات، أو كان فريقك يدفع أصلًا ثمن بيانات تتصل ببرنامج Maltego، أو كان على عدة محللين أن يعملوا على مخطط واحد في الوقت نفسه. والنسخة المجانية تغطي النقطة الأخيرة أيضًا، إذ يمكنها مشاركة المخطط لحظة بلحظة. وللعمل من حين إلى آخر، جرّب الخطة المجانية مع إحدى الأدوات مفتوحة المصدر أعلاه قبل أن تدفع ثمن أي منهما.
+
+وللتحقق من شركة من دون أي برنامج خاص، ابدأ بالسجلات نفسها. فقد شرحنا [كيف تجد مالك الشركة](/ar/blog/how-to-find-out-who-owns-a-company/) و[أي البلدان ما زالت تُظهر الملاك](/ar/blog/beneficial-ownership-register-by-country/).
+
+## كيف قارنّا
+
+الأسعار والحدود والخطط مأخوذة من صفحات المزوّدين أنفسهم في {f.date(d.asOf)}. والأعداد من الشيفرة المصدرية العامة في اليوم نفسه. وتُعدّ الخدمة مختفية حين لا تعرف لها ثلاثة خوادم DNS عامة أي عنوان. ولم نختبر الأدوات بعضها مقابل بعض، فهذه الصفحة لا تقول شيئًا عن أيها يجد أكثر. أما Epieos فغائب لأن موقعه لم يتح لنا قراءة الأسعار. ولا نتقاضى شيئًا مقابل أي من الروابط.

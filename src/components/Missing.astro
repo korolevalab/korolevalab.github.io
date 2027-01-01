@@ -6,7 +6,7 @@ import { programOf } from '../lib/site';
 import PageHead from './PageHead.astro';
 
 const lang = langOf(Astro.url.pathname), t = words[lang].missing, program = programOf(bare(Astro.url.pathname));
-const ways = [[program ? `/${program}/` : '/', t.home], ['/gotha/', 'Gotha'], ['/luft/', 'Luft'], ['/blog/', 'Blog']].filter(([href], i) => i === 0 || href !== `/${program}/`);
+const ways = [[program ? `/${program}/` : '/', t.home], ['/gotha/', 'Gotha'], ['/luft/', 'Luft'], ['/blog/', words[lang].home.blog]].filter(([href], i) => i === 0 || href !== `/${program}/`);
 ---
 <Base title={t.title} description={t.description} noindex>
   <PageHead title={t.h1} lead={t.lead}>

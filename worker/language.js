@@ -15,6 +15,7 @@ const COUNTRIES = {
   'pt-br': 'BR PT AO MZ CV GW ST',
   de: 'DE AT CH LI',
   fr: 'FR MC LU GP MQ GF RE YT PM BL MF WF PF NC CI SN CM BJ TG BF ML NE GN TD CF GA CG CD DJ KM MG BI HT',
+  ar: 'SA KW BH OM YE IQ JO LB SY PS EG SD LY TN DZ MA MR', // AE and QA stay with English: most people there come from elsewhere and work in it
 };
 /** With everything below them, such as gotha.korolevalab.com. */
 const SITES = /^https:\/\/(?:[a-z]+\.)*(?:evakoroleva|korolevalab|modelsofmind)\.com\//;

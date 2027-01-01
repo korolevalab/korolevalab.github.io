@@ -1,0 +1,122 @@
+---
+title: "كيف تعرف من يملك شركة: المملكة المتحدة وأيرلندا وتكساس وكولومبيا البريطانية"
+search: "كيفية معرفة مالك الشركة"
+summary: "المملكة المتحدة تذكر أسماء الملاك مجانًا، وأيرلندا تبيع قائمة المساهمين بسعر 2.50 يورو، وتكساس تبيّن من يدير الشركة، وكولومبيا البريطانية تُبقي الملاك سرًّا."
+topic: "Due diligence"
+date: "2026-12-25"
+sources:
+  - "Companies House. <i>People with significant control</i>، محدّث في 30 يوليو 2026. <a href=\"https://www.gov.uk/guidance/people-with-significant-control-pscs\">gov.uk</a>"
+  - "Department for Business and Trade. <i>Register of People with Significant Control. Guidance for registered and unregistered companies</i>، الإصدار 5، الأقسام 1.2 و2.2 و5.1 و6.4. <a href=\"https://assets.publishing.service.gov.uk/media/691c9c97e39a085bda43ef2b/register-of-people-with-significant-control-guidance-for-registered-unregistered-companies.pdf\">gov.uk, PDF</a>"
+  - "Companies House. <i>Confirmation statement</i>. <a href=\"https://www.gov.uk/running-a-limited-company/confirmation-statement\">gov.uk</a>"
+  - "Companies Registration Office. <i>Company fees</i>. <a href=\"https://cro.ie/publications/fees/company/\">cro.ie</a>. محتوى الإقرار السنوي: <a href=\"https://cro.ie/annual-return/filing-an-annual-return/\">cro.ie</a>"
+  - "Register of Beneficial Ownership. <i>Search facility access</i>. <a href=\"https://rbo.gov.ie/faqs/access-to-the-search-facility-on-the-rbo-register/\">rbo.gov.ie</a>. قواعد المصلحة المشروعة: <a href=\"https://www.irishstatutebook.ie/eli/2026/si/406/made/en/print\">S.I. No. 406 of 2026</a>"
+  - "Texas Comptroller. <i>Public Information Report and Ownership Information Report</i>. <a href=\"https://comptroller.texas.gov/taxes/franchise/pir-oir-filing-req.php\">من يقدّمهما</a> و<a href=\"https://comptroller.texas.gov/help/franchise/public-info-report.php?category=taxes\">ما يُكتب فيهما</a>"
+  - "Texas Secretary of State. <i>Search and order records</i>. <a href=\"https://www.sos.texas.gov/business/search-and-order-records\">sos.texas.gov</a>"
+  - "FinCEN. <i>Beneficial ownership information reporting</i>، محدّث في 11 أغسطس 2026. <a href=\"https://www.fincen.gov/boi\">fincen.gov</a>"
+  - "مقاطعة كولومبيا البريطانية. <a href=\"https://www2.gov.bc.ca/gov/content/employment-business/business/managing-a-business/permits-licences/businesses-incorporated-companies/searches-certificates\">طلبات سجلات الشركات</a>، و<a href=\"https://www2.gov.bc.ca/gov/content/employment-business/business/bc-companies/transparency-register\">سجل الشفافية</a>، و<a href=\"https://www2.gov.bc.ca/gov/content/justice/anti-money-laundering/quick-glance-government-actions/corporate-ownership-transparency\">خطة إنشاء سجل عام</a>، محدّثة في 21 أبريل 2026"
+  - "كولومبيا البريطانية. <i>Bill 20, Business Corporations Amendment Act, 2023</i>، المادة 399.44. <a href=\"https://www.bclaws.gov.bc.ca/civix/document/id/bills/billsprevious/4th42nd:gov20-1\">bclaws.gov.bc.ca</a>"
+  - "Electronic Arts. <i>Completion of acquisition by PIF, Silver Lake, and Affinity Partners</i>، 4 أغسطس 2026. <a href=\"https://www.ea.com/news/ea-announces-completion-of-acquisition\">ea.com</a>"
+  - "البيانات المفتوحة لكل من <a href=\"https://opendata.cro.ie/dataset/companies\">أيرلندا</a> و<a href=\"https://data.texas.gov/d/9cir-efmm\">تكساس</a> و<a href=\"https://orgbook.gov.bc.ca/\">كولومبيا البريطانية</a>، وصفحة <a href=\"https://find-and-update.company-information.service.gov.uk/company/02057591/persons-with-significant-control\">Electronic Arts Limited</a> لدى Companies House، في 25 ديسمبر 2026. قُرئت من أجل هذا المقال."
+---
+
+import Key from '../../../components/Key.astro';
+import Table from '../../../components/Table.astro';
+import d from '../../../generated/owners.json';
+import { formats } from '../../../lib/format';
+
+{/* The counts and dates of Ireland, Texas and British Columbia come from python/owners.py. The British lines were read on the page of the company. */}
+
+export const f = formats('ar');
+export const link = (url, text) => `<a href="${url}">${text}</a>`;
+export const llc = Math.round((100 * d.texas.llc) / d.texas.taxpayers);
+export const now = d.canada.find((c) => c.active);
+export const chain = d.canada.filter((c) => c.same);
+
+من بين هذه السجلات الأربعة، لا يذكر اسم المالك في صفحة مجانية سوى السجل البريطاني. أيرلندا تبيع قائمة المساهمين ضمن وثيقة ثمنها 2.50 يورو. وتكساس تبيّن من يدير الشركة، وفي تقرير عليك أن تطلبه تبيّن أيضًا الشركات الأخرى التي تملك 10% منها أو أكثر. أما كولومبيا البريطانية فلا تفصح عن شيء يخص الملاك.
+
+<Key items={[
+  ['1 من 4', 'سجلات يذكر اسم المالك في صفحة مجانية، وهو Companies House في المملكة المتحدة'],
+  ['€2.50', 'ثمن الإقرار السنوي الأيرلندي، وهو الوثيقة التي تسرد المساهمين'],
+  [`${llc}%`, 'من المكلّفين الضريبيين النشطين في تكساس شركات ذات مسؤولية محدودة (LLC)، وهي غير ملزمة بذكر الشركاء فيها إلا إذا كانوا هم من يديرون الشركة'],
+]} />
+
+## ما الذي يعطيه كل سجل
+
+<Table head={['السجل', 'الملاك', 'المديرون', 'السعر']} rows={[
+  [link('https://find-and-update.company-information.service.gov.uk/', 'المملكة المتحدة، Companies House'), 'كل من يملك أكثر من 25%', 'نعم', 'مجاني'],
+  [link('https://core.cro.ie/', 'أيرلندا، CRO'), 'المساهمون، في الإقرار السنوي', 'في الإقرار نفسه', '€2.50'],
+  [link('https://comptroller.texas.gov/taxes/franchise/account-status/search', 'تكساس، Comptroller'), 'الشركات التي تملك 10% أو أكثر فقط، عند الطلب', 'نعم', 'البحث مجاني'],
+  [link('https://orgbook.gov.bc.ca/', 'كولومبيا البريطانية، OrgBook'), 'لا شيء', 'في ملخص مدفوع', 'البحث مجاني'],
+]} />
+
+قد يكون المساهم والمالك شخصين مختلفين. فالمساهم هو الاسم المقيّد في دفاتر الشركة، وقد يكون شركة قابضة أو مساهمًا اسميًا (nominee). أما المستفيد الحقيقي فهو الشخص الذي يقف في آخر السلسلة. أيرلندا تبيع الأول وتقيّد الوصول إلى الثاني، بينما تنشر المملكة المتحدة كليهما، لكن في مكانين مختلفين.
+
+## مجموعة واحدة في أربعة سجلات
+
+في {f.date(d.date)} بحثنا في السجلات الأربعة عن شركات Electronic Arts، صانعة ألعاب الفيديو.
+
+<Table head={['السجل', 'الشركة', 'ما يقوله عن المالك']} rows={[
+  ['المملكة المتحدة', 'Electronic Arts Limited', 'لا أحد يمكن قيده منذ 4 أغسطس 2026. وحتى ذلك اليوم: Electronic Arts, Inc. من ديلاوير، بنسبة 75% أو أكثر'],
+  ['أيرلندا', 'Electronic Arts Ireland Limited', `لا شيء في البيانات المفتوحة. سُجّلت في ${f.date(d.ireland.since)}، وآخر إقرار سنوي لها في ${f.date(d.ireland.returned)}`],
+  ['تكساس', 'Electronic Arts Inc.', `لا شيء في البيانات المفتوحة. شركة مساهمة من خارج تكساس، سُجّلت فيها في ${f.date(d.texas.since)}`],
+  ['كولومبيا البريطانية', 'Electronic Arts (Canada), Inc.', `لا شيء. نشطة، سُجّلت في ${f.date(now.since)}`],
+]} />
+
+قرأنا الصفحات المجانية والبيانات المفتوحة. ولم نشترِ الإقرار السنوي الأيرلندي ولم نطلب تقرير تكساس.
+
+في 4 أغسطس 2026 اكتمل بيع Electronic Arts لثلاثة مستثمرين وتوقف تداول أسهمها. ومنذ ذلك اليوم لا مالك في السجل لشركتها البريطانية التابعة. والقواعد البريطانية تسمح بذلك. فالشركة الأم الأجنبية لا تُقيَّد إلا ما دامت أسهمها متداولة في سوق تعترف بها تلك القواعد، والبورصات الأمريكية من هذه الأسواق. ومن دون إدراج في البورصة، على الشركة أن تبحث في المستويات الأعلى عمّن يملك الأغلبية، وإن لم تجد أحدًا يمكن قيده فعليها أن تصرّح بذلك.
+
+ولا يقول السجل من يقف بين الطرفين. فأسماء المستثمرين، وهم صندوق الاستثمارات العامة (PIF) وSilver Lake وAffinity Partners، جاءت من بيان صحفي. وما زالت الشركة الأم السابقة في الصفحة وبجانبها علامة انتهاء (ceased)، فاقرأ القيود المنتهية قبل أن تحكم بأن السجل لا يعرف شيئًا.
+
+والسطر الكندي يضلل بطريقة أخرى. فيوم {f.date(now.since)} هو تاريخ اندماج داخل المجموعة. وفي OrgBook {['لا تسجيلات', 'تسجيل واحد', 'تسجيلان', 'ثلاثة تسجيلات', 'أربعة تسجيلات', 'خمسة تسجيلات'][chain.length]} تحت رقم الأعمال نفسه، يعود أقدمها إلى {f.date(chain[0].since)}. فالشركة التي يبدو عمرها هناك أربع سنوات قد يكون عمرها ثلاثين.
+
+## المملكة المتحدة
+
+1. ابحث في [Companies House](https://find-and-update.company-information.service.gov.uk/) بالاسم أو بالرقم، وافتح People ثم Persons with significant control (أصحاب السيطرة المؤثرة).
+2. اقرأ طبيعة السيطرة (nature of control). الأسهم وحقوق التصويت في ثلاث شرائح: أكثر من 25% وحتى 50%، وأكثر من 50% وأقل من 75%، و75% أو أكثر. أما حق تعيين أغلبية أعضاء مجلس الإدارة أو عزلهم فيُذكر على حدة.
+3. إذا كان المالك شركة بريطانية، فافتح صفحة تلك الشركة وكرّر الخطوات.
+4. للحصص الأصغر افتح Filing history (سجل الإيداعات). المساهمون مذكورون في مستندات التأسيس، والتغييرات في بيانات التأكيد السنوية (confirmation statements). وكلها ملفات PDF مجانية.
+
+لا تُظهر الصفحة من يملك 25% أو أقل، ولا الشركة الأم الأجنبية غير المدرجة في البورصة، ولا من مُنح الحماية بسبب خطر تعرضه للعنف. ويبقى يوم الميلاد وعنوان السكن محجوبين دائمًا.
+
+ومنذ 18 نوفمبر 2025 على الأشخاص المقيّدين في هذا السجل أن يوثّقوا هويتهم. هذا يبيّن من هم، لكنه لا يبيّن أن النسبة صحيحة، ويذكر Companies House في صفحاته أنه لا يتحقق من دقة ما يُودَع لديه.
+
+## أيرلندا
+
+لدى أيرلندا سجلان. يعرض [مكتب تسجيل الشركات (Companies Registration Office)](https://core.cro.ie/) اسم الشركة وعنوانها وحالتها مجانًا. أما المساهمون ففي الإقرار السنوي (annual return)، وهو النموذج B1، مع المديرين وأمين السر ورأس المال. خذ أحدث إقرار. وإذا أُودعت قائمة المساهمين ملحقًا ولم تكن في نسختك، فإن المكتب يرسلها بطلب إلى info@cro.ie.
+
+والأشخاص الذين يقفون خلف المساهمين في [سجل المستفيدين الحقيقيين (Register of Beneficial Ownership)](https://rbo.gov.ie/). ولا يرى الجمهور هناك سوى عدد المستفيدين الحقيقيين الذين صرّحت بهم الشركة. وللحصول على الأسماء تحتاج إلى شهادة مصلحة مشروعة، أي مصلحة في منع غسل الأموال. وتحدد لوائح صدرت عام 2026 من يُفترض أن لديه هذه المصلحة، ومنهم الصحفيون ومنظمات المجتمع المدني ممن يعملون على هذا الموضوع، ومن يوشك أن يتعامل مع شركة ويريد أن يستبعد صلتها بغسل الأموال. ومنذ 10 نوفمبر 2026 على السجل أن يرد خلال 12 يوم عمل، وفي مدة أطول حين تصله طلبات كثيرة دفعة واحدة. وتسري الشهادة حتى ثلاث سنوات وتشمل أي شركة. وهي تكشف الاسم، وشهر الميلاد وسنته، والجنسية، وبلد الإقامة، وحجم الحصة.
+
+أما [البيانات المفتوحة](https://opendata.cro.ie/dataset/companies) المجانية للسجل فعدد الشركات فيها {f.n(d.ireland.companies)}، منها {f.n(d.ireland.normal)} بحالة عادية (Normal). وعدد أعمدتها {d.ireland.columns}، وليس بينها عمود واحد عن شخص.
+
+## تكساس
+
+[البحث لدى مراقب الحسابات العامة (Comptroller)](https://comptroller.texas.gov/taxes/franchise/account-status/search) مجاني، ويبيّن هل يحق للشركة أن تزاول أعمالها في تكساس. ويعطي أيضًا أسماء المسؤولين وأعضاء مجلس الإدارة من أحدث تقرير للمعلومات العامة (Public Information Report).
+
+والتقرير نفسه يقول أكثر مما يقوله البحث. ففيه قسم لكل شركة تملك 10% أو أكثر من هذه الشركة، مع النسبة، وقسم آخر للشركات التي تملك هذه الشركة حصصًا فيها. وهو متاح للجمهور، ويرسل مكتب المراقب نسخًا منه بطلب إلى open.records@cpa.texas.gov. أما الشخص الذي يملك أسهمًا في شركة مساهمة (corporation) فلا يظهر في أي من القسمين.
+
+وفي الشركة ذات المسؤولية المحدودة (LLC) يتوقف الأمر على من يديرها. فالمديرون مذكورون دائمًا، والشركاء (members) لا يُذكرون إلا حين يديرون الشركة بأنفسهم. وفي [البيانات المفتوحة للولاية](https://data.texas.gov/d/9cir-efmm) يبلغ عدد المكلّفين النشطين {f.n(d.texas.taxpayers)}، منهم {f.n(d.texas.llc)} من شركات LLC. وتذكر شركة التوصية البسيطة (limited partnership) الشركاء المتضامنين فيها. أما شركات الأشخاص الأخرى فتقدّم تقرير معلومات الملكية (Ownership Information Report)، وهذا التقرير سري.
+
+ومستندات التأسيس لدى [سكرتير الولاية (Secretary of State)](https://www.sos.texas.gov/business/search-and-order-records)، بسعر دولار واحد لكل بحث و10 سنتات لكل صفحة من النسخ العادية. ولن يسد سجل اتحادي هذه الفجوة. فثمة قاعدة نهائية سارية منذ 14 أغسطس 2026 تعفي الشركات الأمريكية من إبلاغ شبكة مكافحة الجرائم المالية (FinCEN) عن ملاكها.
+
+## كولومبيا البريطانية
+
+[OrgBook](https://orgbook.gov.bc.ca/) مجاني، ويعطي الاسم والرقم والحالة وتاريخ التسجيل والموطن الأصلي للشركة (home jurisdiction). ولا أشخاص فيه. فأسماء المديرين في ملخص عن الشركة تبيعه BC Registries، ولطلب واحد يبلغك المكتب بالسعر عبر الهاتف أو البريد الإلكتروني. وتضيف صفحته أن معلومات المساهمين غير متاحة، وتحيلك إلى المقر المسجّل للشركة.
+
+ومنذ أكتوبر 2020 على كل شركة خاصة في المقاطعة أن تمسك سجل شفافية بالأشخاص الذين يسيطرون عليها. ويبقى هذا السجل في مكتب حفظ سجلات الشركة، ولا يجوز أن يطّلع عليه سوى المديرين والشرطة والسلطات الضريبية والجهات الرقابية.
+
+وينص قانون صدر عام 2023 على إنشاء سجل عام فيه الاسم وسنة الميلاد والجنسية. وتقول بعض المواقع إنه افتُتح في أكتوبر 2025. لكن صفحة المقاطعة نفسها، المحدّثة في 21 أبريل 2026، ما زالت تصفه بأنه خطة، ولم نجد أي إعلان عن بدء العمل به.
+
+وحتى ذلك الحين يفيدك أمران:
+
+- **الموطن الأصلي.** إذا أظهر OrgBook أن الشركة قادمة من مكان آخر، فابحث هناك. وللشركات الخاضعة للقانون الاتحادي تجمع [Corporations Canada](https://ised-isde.canada.ca/site/corporations-canada/en/individuals-significant-control) منذ يناير 2024 بيانات الأفراد أصحاب السيطرة المؤثرة، وتنشر جزءًا منها.
+- **الأراضي.** إذا كانت الشركة تملك أرضًا في المقاطعة، فإن [سجل شفافية ملاك الأراضي (Land Owner Transparency Registry)](https://www2.gov.bc.ca/gov/content/housing-tenancy/real-estate-bc/land-owner-transparency-registry) يذكر أسماء الأشخاص الذين يقفون خلفها، والبحث فيه مجاني.
+
+## حين لا يذكر السجل أحدًا
+
+1. **اقرأ ما انتهى.** يبقى الملاك السابقون في الصفحة البريطانية، وتبقى الإقرارات السنوية القديمة محفوظة في أيرلندا. والتغيير الذي يسبق صفقتك بقليل يستحق سؤالًا.
+2. **اصعد درجة.** ابحث عن الشركة الأم في بلدها. [فهرس LEI](https://search.gleif.org/) مجاني، ويذكر الشركة الأم لكثير من الشركات التي لديها معرّف.
+3. **تحقق هل المجموعة مدرجة في البورصة.** التقارير السنوية وبيانات التوكيل (proxy statements) تذكر أسماء كبار المساهمين.
+4. **اسأل الشركة.** اطلب مخططًا للملكية ينزل حتى الأشخاص، مع وثيقة لكل خطوة. هذا طلب عادي في أي عقد جاد، والرفض معلومة تدخل في قرارك.
+
+يسأل [Gotha](/ar/gotha/) هذه السجلات الأربعة مع [السجلات الأخرى التي يقرؤها](/ar/gotha/sources/)، ويحتفظ برابط كل قيد، فتستطيع أن تفتح مصدر كل اسم.

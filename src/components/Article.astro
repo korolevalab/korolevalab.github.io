@@ -19,7 +19,7 @@ const p = post.data, t = words[lang].blog, f = formats(lang);
 const { Content, headings } = await render(post);
 const path = Astro.url.pathname, address = of(post), isOne = isLesson(post);
 /** What it is a part of: the blog, or the course. */
-const whole: [name: string, path: string][] = isOne ? [['Gotha', '/gotha/'], ['Courses', '/gotha/courses/']] : [['Blog', '/blog/']];
+const whole: [name: string, path: string][] = isOne ? [['Gotha', '/gotha/'], ['Courses', '/gotha/courses/']] : [[words[lang].home.blog, '/blog/']];
 /* Drawings without words: Google shows them small beside a result. The card with the title stays for links in messages. */
 const pictures = ['16x9', '4x3', '1x1'].map((shape) => `/pictures/${slug(post.id)}-${shape}.png`);
 for (const x of pictures) if (!existsSync(`public${x}`)) throw new Error(`public${x} is missing. Draw it with python/pictures.py (see README.md).`);

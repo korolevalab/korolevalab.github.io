@@ -1,0 +1,165 @@
+---
+title: "سجلات المستفيدين الحقيقيين حسب البلد: أيها مفتوح"
+search: "سجل المستفيد الحقيقي حسب البلد"
+summary: "خمسة من 27 سجلًا في الاتحاد الأوروبي تُظهر ملاك الشركات من دون أن تسأل عن السبب. القائمة حسب البلد، وكيف تقدّم طلبًا حيث يلزم سبب، وما العمل في غير ذلك."
+topic: "Due diligence"
+date: "2026-12-25"
+sources:
+  - "التوجيه (EU) 2024/1640، المواد من 11 إلى 15. <a href=\"https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A32024L1640\">eur-lex.europa.eu</a>"
+  - "المفوضية الأوروبية. <i>Infringements decisions</i>، 25 سبتمبر 2026: رسائل إلى 18 بلدًا لم تبلّغ عن نقل هذه المواد كاملة إلى قوانينها. <a href=\"https://ec.europa.eu/commission/presscorner/api/files/document/print/es/inf_26_1834/INF_26_1834_EN.pdf\">ec.europa.eu, PDF</a>"
+  - "إستونيا. <i>Change in access to beneficial ownership data from 10 July 2026</i>. <a href=\"https://abiinfo.rik.ee/en/node/366\">abiinfo.rik.ee</a>. الملفات، بتاريخ 25 ديسمبر 2026: <a href=\"https://avaandmed.ariregister.rik.ee/en/downloading-open-data\">avaandmed.ariregister.rik.ee</a>"
+  - "لاتفيا. <i>Beneficial owners</i>، بيانات مفتوحة برخصة CC0. <a href=\"https://data.gov.lv/dati/lv/dataset/patiesie-labuma-guveji\">data.gov.lv</a>. القاعدة الخاصة بالملاك المعرّضين للخطر: <a href=\"https://www.ur.gov.lv/en/explanation-beneficial-owners\">ur.gov.lv</a>"
+  - "Gazeta Prawna، عن القوانين العشرة التي وقّعها رئيس بولندا في 22 ديسمبر 2026، بالبولندية. <a href=\"https://www.gazetaprawna.pl/prawnik/legislacja/artykuly/11421712,prezydent-karol-nawrocki-podpisal-dziesiec-ustaw-zamrozenie-cen-gazu-2027-leki-esg-zabytki.html\">gazetaprawna.pl</a>"
+  - "BTA. <i>Government approves amendments to Measures Against Money Laundering Act</i>، 16 ديسمبر 2026، قُرئ في نتيجة بحث. <a href=\"https://www.bta.bg/en/news/bulgaria/1268737-government-approves-amendments-to-measures-against-money-laundering-act\">bta.bg</a>"
+  - "هيئة الأعمال الدنماركية. إرشادات عن الوصول إلى بيانات المستفيدين الحقيقيين، القسم 1.3.3، بالدنماركية. <a href=\"https://erhvervsstyrelsen.dk/vejledning-adgang-til-oplysninger-om-reelle-ejere\">erhvervsstyrelsen.dk</a>"
+  - "هولندا. مرسوم 2 ديسمبر 2026، Staatsblad 2026, 440، بالهولندية. <a href=\"https://zoek.officielebekendmakingen.nl/stb-2026-440.html\">officielebekendmakingen.nl</a>"
+  - "سلوفاكيا. القانون 73/2026، المادة 7b، بالسلوفاكية. <a href=\"https://static.slov-lex.sk/pdf/SK/ZZ/2026/73/ZZ_2026_73.pdf\">slov-lex.sk, PDF</a>"
+  - "وحدة الاستخبارات المالية التشيكية. معلومات عن السجل بعد 17 ديسمبر 2025، بالتشيكية. <a href=\"https://fau.gov.cz/assets/cs/cmsmedia/Souhrnn%C3%A9%20informace%20k%20ESM.pdf\">fau.gov.cz, PDF</a>"
+  - "Transparency International. <i>Testing progress on legitimate interest access</i>، 30 سبتمبر 2025. <a href=\"https://www.transparency.org/en/news/countdown-to-new-eu-beneficial-ownership-rules\">transparency.org</a>"
+  - "Kyckr، بائع لبيانات الشركات. اختبارات للسجلات السبعة والعشرين كلها من بريطانيا، في يوليو وأغسطس ونوفمبر 2026. <a href=\"https://kyckr.com/guides-and-reports/eu-ubo-register-access-for-obliged-entities\">kyckr.com</a>"
+  - "Cayman Finance، عن أول 14 شهرًا من إتاحة الوصول، 30 يونيو 2026. <a href=\"https://caymanfinance.ky/2026/06/30/legitimate-access-to-caymans-beneficial-ownership-regime-in-practice-what-the-first-14-months-tell-us/\">caymanfinance.ky</a>"
+  - "ألمانيا. <a href=\"https://www.gesetze-im-internet.de/gmbhg/__40.html\">المادة 40 من قانون GmbHG</a>، عن قائمة الشركاء، و<a href=\"https://www.gesetze-im-internet.de/hgb/__9.html\">المادة 9 من قانون HGB</a>، عمّن يجوز له قراءتها، بالألمانية"
+---
+
+import Key from '../../../components/Key.astro';
+import Table from '../../../components/Table.astro';
+import d from '../../../generated/registers.json';
+import { formats } from '../../../lib/format';
+
+{/* The Latvian counts come from python/registers.py. The rules were read on the pages the tables link to. */}
+
+export const f = formats('ar');
+export const link = (url, text) => `<a href="${url}">${text}</a>`;
+export const share = f.n((100 * d.limited.with_owner) / d.limited.active, 1);
+export const tested = 'https://kyckr.com/guides-and-reports/eu-ubo-register-access-for-obliged-entities';
+export const names = { Lithuania: 'ليتوانيا', Estonia: 'إستونيا', Germany: 'ألمانيا', Sweden: 'السويد', Denmark: 'الدنمارك', Italy: 'إيطاليا', Finland: 'فنلندا', Netherlands: 'هولندا', Cyprus: 'قبرص' };
+
+حتى {f.date(d.date)}، كانت خمسة من بلدان الاتحاد الأوروبي السبعة والعشرين تُظهر من يملك الشركة من دون أن تسألك لماذا تريد أن تعرف. وهي لاتفيا وإستونيا وبولندا وبلغاريا وكرواتيا. وفي عشرين بلدًا عليك أن تقدّم طلبًا وتذكر سببًا. أما إيطاليا فقد علّقت سجلها، وفي التشيك على الفرد العادي أن يمر بالمحكمة.
+
+والصفحات الرسمية لا تصيب دائمًا في ما تقوله عن سجلها. فقد أعلنت إستونيا أن سجلها سيُغلق في 10 يوليو 2026. وفي 25 ديسمبر فتحنا فيه صفحة أحد البنوك، من دون تسجيل دخول، وكان قسم الملاك لا يزال فيها.
+
+<Key items={[
+  ['5 من 27', 'سجلًا في الاتحاد الأوروبي تُظهر الملاك من دون أن تطلب سببًا'],
+  ['1 أكتوبر 2027', 'اليوم الذي تغلق فيه بولندا سجلها أمام الجمهور'],
+  [f.n(d.closed.n), 'عدد قيود سجل لاتفيا المفتوح التي تخص أشخاصًا يعيشون في بلد من الاتحاد الأوروبي لا يفتح سجله'],
+]} />
+
+## سجلات الاتحاد الأوروبي المفتوحة للجميع
+
+<Table head={['البلد', 'كيف تبحث', 'ما الذي يتغير']} rows={[
+  [link('https://data.gov.lv/dati/lv/dataset/patiesie-labuma-guveji', 'لاتفيا'), 'السجل كله في ملف، من دون تسجيل دخول', 'منذ 1 يوليو 2026 يستطيع المالك المعرّض للخطر أن يطلب حجب بياناته'],
+  [link('https://ariregister.rik.ee/eng', 'إستونيا'), 'في صفحة كل شركة، وفي ملف', 'أُعلن إغلاقه في 10 يوليو 2026، ولم يُنفَّذ حتى الآن'],
+  [link('https://crbr.podatki.gov.pl/adcrbr/#/', 'بولندا'), 'بالشركة، أو برقم الشخص أو تاريخ ميلاده', 'يُغلق في 1 أكتوبر 2027'],
+  [link('https://portal.registryagency.bg/CR/en/Reports/VerificationPersonOrg', 'بلغاريا'), 'في صفحة كل شركة', 'مشروع قانون يقيّد الوصول، وافقت عليه الحكومة في 16 ديسمبر 2026'],
+  [link('https://gov.hr/hr/registar-stvarnih-vlasnika/2170?lang=hr', 'كرواتيا'), 'مجاني، بعد تسجيل الدخول بهوية إلكترونية كرواتية أو من بلد آخر في الاتحاد الأوروبي', 'لم نجد أي خطة لإغلاقه'],
+]} />
+
+فتحنا الأربعة الأولى بأنفسنا. وفي لاتفيا يختلف الملف عن الموقع. فالموقع يطلب تسجيل الدخول قبل أن يُظهر أي شخص، أما الملف الذي يضم الأسماء نفسها فمفتوح للجميع.
+
+## سجلات الاتحاد الأوروبي التي تطلب سببًا
+
+تعني النجمة أننا لم نجد صفحة رسمية تمكّنا من قراءتها، وأن السطر يستند إلى مكتب محاماة أو إلى [اختبارات أُجريت من بريطانيا](https://kyckr.com/guides-and-reports/eu-ubo-register-access-for-obliged-entities) في النصف الثاني من عام 2026.
+
+<Table head={['البلد', 'ما الذي ينتظرك']} rows={[
+  [link('https://www.mjusticia.gob.es/ciudadania/tramites/registro-central-titularidades-reales', 'إسبانيا'), 'منذ أكتوبر 2023. عبر الإنترنت فقط، بهوية إلكترونية'],
+  [link('https://files.diariodarepublica.pt/1s/2025/10/20700/0002200025.pdf', 'البرتغال'), 'مرسوم صدر في أكتوبر 2025 يطلب سببًا. أما طريقة تقديم الطلب فمتروكة لقرار لاحق'],
+  [link('https://erhvervsstyrelsen.dk/vejledning-adgang-til-oplysninger-om-reelle-ejere', 'الدنمارك'), 'منذ 1 سبتمبر 2025. سجّل الدخول بهوية MitID أو بهوية أخرى من الاتحاد الأوروبي، واختر السبب ووقّع إقرارًا'],
+  [link('https://data.riksdagen.se/dokument/HD01FiU35.html', 'السويد'), 'قواعد أشد منذ 1 يوليو 2026. يلزمك إذن قبل أن تتمكن من البحث عبر الإنترنت'],
+  [link('https://www.gesetze-im-internet.de/gwg_2017/__23.html', 'ألمانيا'), 'سجّل عبر الإنترنت وأثبت مصلحتك. ولكل مستخرج رسم'],
+  [link('https://net.jogtar.hu/jogszabaly?docid=a2100043.tv', 'المجر'), 'يقرر وزير خلال 30 يومًا. برسم'],
+  [link('https://www.bmf.gv.at/services/wiereg/berechtigtes-Interesse.html', 'النمسا'), 'منذ 5 نوفمبر 2026. عبر الإنترنت بهوية إلكترونية من الاتحاد الأوروبي، مع إثبات'],
+  [link(tested, 'اليونان') + '&nbsp;*', 'منذ ديسمبر 2025. يتطلب تسجيل الدخول حسابًا ضريبيًا يونانيًا'],
+  [link('https://www.irishstatutebook.ie/eli/2026/si/406/made/en/print', 'أيرلندا'), 'شهادة تسري حتى ثلاث سنوات'],
+  [link('https://www.legal500.com/intelligence/belgium/corporate-commercial-law/can-anyone-access-the-ubo-register', 'بلجيكا') + '&nbsp;*', 'شركة واحدة في كل مرة، بهوية إلكترونية بلجيكية أو من بلد آخر في الاتحاد الأوروبي'],
+  [link(tested, 'رومانيا') + '&nbsp;*', 'منذ مايو 2025. عبر الإنترنت، مع وثيقة تثبت مصلحتك، مقابل رسم'],
+  [link('https://static.slov-lex.sk/pdf/SK/ZZ/2026/73/ZZ_2026_73.pdf', 'سلوفاكيا'), 'منذ 1 يونيو 2026. طلب مكتوب يشمل عشر شركات على الأكثر'],
+  [link('https://www.ajpes.si/Registri/Drugi_registri/Register_dejanskih_lastnikov/Pogosta_vprasanja', 'سلوفينيا'), 'طلب موقّع، عبر الإنترنت أو بالبريد الإلكتروني أو بالبريد العادي'],
+  [link('https://www.inpi.fr/ressources/formalites-dentreprises/beneficiaires-effectifs', 'فرنسا'), 'مجاني. نموذج يُرسل إلى INPI، فيمنحك الوصول لمدة ثلاث سنوات'],
+  [link('https://www.prh.fi/en/companiesandorganisations/beneficial_owner_details/information_services_and_details.html', 'فنلندا'), 'مستخرج لشركة واحدة، ولأغراض قانون مكافحة غسل الأموال فقط'],
+  [link(tested, 'قبرص') + '&nbsp;*', 'في القانون منذ مارس 2026. وفي أغسطس لم تكن هناك بعد طريقة لتقديم الطلب'],
+  [link('https://www.aoshearman.com/en/insights/ao-shearman-in-luxembourg/luxembourg-adapts-its-rcs-and-rbe-legislations-after-cjeu-ruling', 'لوكسمبورغ') + '&nbsp;*', 'منذ فبراير 2025. لا تُفتح البوابة إلا بشهادة إلكترونية'],
+  [link(tested, 'ليتوانيا') + '&nbsp;*', 'تسجيل دخول بهوية إلكترونية من الاتحاد الأوروبي، مع رسم'],
+  [link('https://www.mbr.mt/post/informative-note-entry-into-force-of-legislation-3', 'مالطا'), 'قواعد جديدة منذ 10 يوليو 2026. طلب بالبريد الإلكتروني'],
+  [link('https://zoek.officielebekendmakingen.nl/stb-2026-440.html', 'هولندا'), 'قواعد سارية منذ 10 ديسمبر 2026. وكان السجل قد نبّه إلى أنه لن يكون جاهزًا في الموعد'],
+]} />
+
+ويبقى بلدان:
+
+- **إيطاليا.** علّق مجلس الدولة العمل بالسجل، و[لا أحد يستطيع الاطلاع عليه](https://titolareeffettivo.registroimprese.it/home). و[الجلسة المقبلة](https://www.cn.camcom.it/registro-imprese/titolare-effettivo) محددة في مايو 2027.
+- **التشيك.** أُغلق [السجل](https://esm.justice.cz/) أمام الجمهور في 17 ديسمبر 2025. وما زال متاحًا للسلطات وللشركات الملزمة بواجبات مكافحة غسل الأموال. وعلى كل من سواها أن يثبت مصلحته أمام محكمة.
+
+ويعود هذا كله إلى حكم أصدرته محكمة العدل الأوروبية في 22 نوفمبر 2022 وأنهى الالتزام بإظهار الملاك للجميع. وكان يجب إدخال القواعد الجديدة في القوانين الوطنية بحلول 10 يوليو 2026. وفي سبتمبر كتبت المفوضية الأوروبية إلى 18 بلدًا لم تبلّغ عن إدخالها كلها، فتوقع مزيدًا من التغييرات.
+
+## ما الذي يُعدّ سببًا
+
+يسمّيه التوجيه الأوروبي «مصلحة مشروعة»، ويربطه بغسل الأموال والجرائم التي تقف خلفه. ويذكر ثلاث فئات تهم القارئ العادي:
+
+- الصحفيون الذين يعملون على هذا الموضوع؛
+- منظمات المجتمع المدني والباحثون الذين يعملون عليه؛
+- كل من يُرجَّح أن يتعامل مع الشركة ويريد أن يستبعد صلتها بغسل الأموال.
+
+ويمكن لغيرهم أن يقدّموا طلبًا أيضًا، ويُنظر في كل حالة على حدة. وتشرح الهيئة الدنماركية الفئة الثالثة بمثال السقف: إذا طلبت عرض سعر من ثلاثة مقاولين، فلك أن تبحث عن ملاك الشركات الثلاث. أما الفضول لمعرفة مالك شركة منافسة فليس سببًا.
+
+ما الذي تجهّزه:
+
+1. **من أنت وماذا تعمل.** وثيقة هوية أو هوية إلكترونية، وإثبات لمهنتك إذا تقدمت بصفتك صحفيًا أو باحثًا.
+2. **صلتك بهذه الشركة.** يقبل القانون السلوفاكي مسودات العقود. وإن لم تكن لديك مسودة بعد، فأرسل العرض أو المراسلات الخاصة بالصفقة.
+3. **الشركة بعينها.** اسمها ورقم تسجيلها. فمعظم السجلات تبتّ في كل شركة على حدة.
+
+تحصل على الاسم، وشهر الميلاد وسنته، وبلد الإقامة، والجنسية، وحجم الحصة ونوعها. ولا تحصل على عنوان.
+
+ومنذ 10 نوفمبر 2026 على السجل أن يرد خلال 12 يوم عمل، وله أن يمدد هذه المهلة مرتين حين تصله طلبات أكثر مما يستوعب. وتسري الموافقة ثلاث سنوات، ولا يستغرق أي طلب لاحق بعدها أكثر من 7 أيام عمل. والإثبات الصادر عن سجل في الاتحاد الأوروبي يكفي لدى السجلات الأخرى أيضًا لتأكيد من أنت. أما صلتك بكل شركة فتُفحص من جديد.
+
+**قد يعرف المالك أنك بحثت عنه.** لا ينبّه السجل الشركة. لكنه يحتفظ بقائمة بمن اطّلعوا، وإذا طلبها المالك بموجب قانون حماية البيانات وجب إخباره. أما الصحفيون ومنظمات المجتمع المدني فلا يظهر منهم سوى مهنتهم.
+
+## ماذا حدث لمن جرّبوا
+
+قدّمت منظمة الشفافية الدولية (Transparency International) طلبات في 14 بلدًا عام 2025، قبل المهل الجديدة. ردت السويد فورًا، وبلجيكا في أقل من أسبوع، وفرنسا والنمسا بعد نحو 20 يومًا. ورفضت أيرلندا في اليوم نفسه، والمجر بعد أربعة أشهر.
+
+والهوية الإلكترونية من بلد في الاتحاد الأوروبي لا تقل أهمية عن السبب. فمن أجرى الاختبار من بريطانيا لم يستطع تجاوز صفحة تسجيل الدخول في النمسا وبلجيكا وليتوانيا ولوكسمبورغ ورومانيا وسلوفينيا وإسبانيا والسويد. وتقبل الدنمارك ومالطا الطلب بالبريد الإلكتروني، وتقبله سلوفينيا، بحسب سجلها، بالبريد العادي.
+
+## خارج الاتحاد الأوروبي
+
+هذه مختارات، لا العالم كله.
+
+<Table head={['البلد', 'من يرى الملاك']} rows={[
+  [link('https://www.gov.uk/guidance/people-with-significant-control-pscs', 'المملكة المتحدة'), 'الجميع، مجانًا. الحصص التي تزيد على 25%'],
+  [link('https://bor.cac.gov.ng/', 'نيجيريا'), 'الجميع. الحصص من 5% فأكثر'],
+  [link('https://ised-isde.canada.ca/site/corporations-canada/en/individuals-significant-control', 'كندا، الشركات الاتحادية'), 'الجميع، لكن جزءًا من البيانات فقط. الحصص من 25% فأكثر'],
+  [link('https://www.quebec.ca/en/businesses-and-self-employed-workers/find-information-about-enterprise/search-enterprise-register/find-an-enterprise', 'كندا، كيبيك'), 'الجميع، مجانًا. ويمكنك البحث باسم شخص أيضًا'],
+  [link('https://lovdata.no/dokument/SF/forskrift/2021-06-21-2056', 'النرويج'), 'السلطات، والشركات الملزمة بواجبات مكافحة غسل الأموال، ووسائل الإعلام، والجامعات، وبعض منظمات المجتمع المدني'],
+  [link('https://caymanfinance.ky/2026/06/30/legitimate-access-to-caymans-beneficial-ownership-regime-in-practice-what-the-first-14-months-tell-us/', 'جزر كايمان'), 'من لديه سبب، مقابل نحو US$91 للشركة. وصل إلى السجل 12 طلبًا حتى 7 مايو 2026، بعد 14 شهرًا'],
+  [link('https://www.sif.admin.ch/en/anti-money-laundering-act-amla', 'سويسرا'), 'ليس الجمهور. القانون سارٍ منذ 1 أكتوبر 2026'],
+  [link('https://www.acra.gov.sg/news-events/news-announcements/563/', 'سنغافورة'), 'جهات إنفاذ القانون فقط'],
+  [link('https://www.cr.gov.hk/en/legislation/scr/faq.htm', 'هونغ كونغ'), 'جهات إنفاذ القانون فقط. وتمسك كل شركة سجلها بنفسها'],
+  [link('https://www.fincen.gov/boi', 'الولايات المتحدة'), 'لا أحد، في حالة الشركات الأمريكية. فهي غير ملزمة بالإبلاغ عن ملاكها'],
+]} />
+
+ولمكانين من خارج الاتحاد دليلان خاصان هنا: [كولومبيا البريطانية](/ar/blog/how-to-find-out-who-owns-a-company/#كولومبيا-البريطانية) و[الإمارات العربية المتحدة](/ar/blog/how-to-check-if-a-company-is-legit-in-uae/).
+
+## ملاك من بلدان مغلقة في سجل مفتوح
+
+السجل المغلق في بلد الشخص لا يخفي ما يملكه في البلد المجاور. ولاتفيا تحدّث ملفها كل يوم، فأحصينا ما فيه في {f.date(d.date)}.
+
+يبلغ عدد القيود فيه {f.n(d.owners)}، وهي تخص شركات وجهات أخرى عددها {f.n(d.firms)}. أما الشركات ذات المسؤولية المحدودة النشطة فعددها {f.n(d.limited.active)}، ولدى {share}% منها مالك مقيّد. ومن بين القيود {f.n(d.abroad.n)} تخص أشخاصًا يعيشون خارج لاتفيا، منها {f.n(d.closed.n)} لأشخاص في بلدان الاتحاد الأوروبي الاثنين والعشرين التي لا تفتح سجلها.
+
+<Table num={[1, 2]} head={['المالك يعيش في', 'القيود', 'الشركات اللاتفية']} rows={d.places.map(([c, n, x]) => [names[c] ?? c, f.n(n), f.n(x)])} />
+
+والقيد ليس شخصًا. فمن يملك ثلاث شركات موجود في الملف ثلاث مرات. ولا يقول الملف أيضًا شيئًا عمّا يملكه الشخص نفسه في بلده. ما يعطيك إياه هو الاسم الكامل والجنسية وبلد الإقامة، ومعها شهر الميلاد وسنته في {Math.round((100 * d.born) / d.abroad.n)}% من قيود المقيمين في الخارج. وهذا يساعد على التمييز بين شخصين يحملان الاسم نفسه.
+
+## حين يكون السجل مغلقًا أمامك
+
+1. **ابحث عن المساهمين بدلًا من ذلك.** كثيرًا ما تجدهم في سجل آخر. فعلى الشركة الألمانية ذات المسؤولية المحدودة (GmbH) أن تودع قائمة بالشركاء فيها وأسمائهم وتواريخ ميلادهم وأماكن إقامتهم، ويعرضها السجل التجاري على كل من يطلبها للاستعلام.
+2. **ابحث عن شركة تابعة في بلد مفتوح.** تذكر صفحة Nestlé Bulgaria في السجل البلغاري الشركتين السويسريتين فوقها، إحداهما برقم تسجيلها، وصولًا إلى الشركة الأم المدرجة في البورصة.
+3. **راجع العقود الحكومية.** لدى سلوفاكيا [سجل مفتوح لشركاء القطاع العام](https://rpvs.gov.sk/rpvs/)، يذكر ملاك الشركات التي تتعامل مع الدولة.
+4. **اطلب من الشركة مستخرجها هي.** في فنلندا يستطيع من يديرون الشركة تنزيله مجانًا وبالإنجليزية. والشريك الذي يرفض يكون قد أخبرك بشيء أيضًا.
+
+ولا يثبت أي من هذه السجلات أن المالك المذكور هو المالك الفعلي. ففيها ما صرّحت به الشركة.
+
+## ما لم نتمكن من تأكيده
+
+- السطور التي عليها نجمة، وكرواتيا التي لم نسجّل الدخول فيها.
+- لماذا ما زال سجل إستونيا مفتوحًا. تقول الاختبارات التي أُجريت من بريطانيا إن الوزارة أجّلت التغيير في يوليو. ولم نجد أي صفحة رسمية عن ذلك، فقد يُغلق السجل في أي يوم.
+- هل بدأ السجلان الهولندي والسلوفاكي يردّان على طلبات الجمهور. القواعد تتيح ذلك، لكن الهولندي قال إنه سيتأخر، وفي سلوفاكيا لم تجد اختبارات أغسطس أي مدخل.
+
+يقرأ [Gotha](/ar/gotha/) سجلات 20 بلدًا وإقليمًا، منها لاتفيا وإستونيا، ويحتفظ برابط كل قيد. وهذه [القائمة الكاملة](/ar/gotha/sources/).

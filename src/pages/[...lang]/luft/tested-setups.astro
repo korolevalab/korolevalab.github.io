@@ -4,7 +4,7 @@ import PageHead from '../../../components/PageHead.astro';
 import data from '../../../data/setups.json';
 import { at, fill, langPaths, rich, words, type Lang } from '../../../i18n';
 import Base from '../../../layouts/Base.astro';
-import { formats } from '../../../lib/format';
+import { formats, LRM } from '../../../lib/format';
 import { breadcrumbs } from '../../../lib/schema';
 import { KINDS, r as signed, TFS } from '../../../lib/setups';
 
@@ -13,8 +13,8 @@ const { lang } = Astro.props as { lang: Lang };
 const { setups: t, ui } = words[lang];
 type Cell = { n: number; r: number; faded: boolean };
 const cell = (s: (typeof data.setups)[number], tf: string) => (s.cells as Record<string, Cell | undefined>)[tf];
-const point = (x: string) => (lang === 'en' ? x : x.replace('.', ','));
-const r = (x: number) => point(signed(x));
+const point = formats(lang).point;
+const r = (x: number) => (lang === 'ar' ? LRM : '') + point(signed(x));
 const noise = words[lang].desk.percent.replace('{}', point((data.noise * 100).toFixed(1)));
 const setup = (s: (typeof data.setups)[number]) => {
   const w = lang === 'en' ? [s.name, s.buys] : t.words[s.key];

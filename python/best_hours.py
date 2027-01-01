@@ -30,7 +30,8 @@ CITIES = [("New York", "America/New_York"), ("Chicago", "America/Chicago"), ("De
 # Cities of the readers of the translated posts. They stand first in the table there.
 LOCAL = {"es": [("Madrid", "Europe/Madrid"), ("Mexico City", "America/Mexico_City"), ("Bogotá", "America/Bogota"), ("Buenos Aires", "America/Argentina/Buenos_Aires")],
          "pt-br": [("São Paulo", "America/Sao_Paulo")],
-         "fr": [("Paris", "Europe/Paris"), ("Montréal", "America/Toronto"), ("Dakar", "Africa/Dakar")]}
+         "fr": [("Paris", "Europe/Paris"), ("Montréal", "America/Toronto"), ("Dakar", "Africa/Dakar")],
+         "ar": [("الرياض", "Asia/Riyadh"), ("القاهرة", "Africa/Cairo")]}
 
 
 def date(t):

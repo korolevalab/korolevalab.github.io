@@ -173,7 +173,7 @@ const fr: Words = {
     ask: 'Quel nom saisiriez-vous en premier\u00a0?', demo: 'Entrer dans la démo',
   },
   tour: {
-    name: 'Une affaire, cinq étapes', label: 'Une affaire, étape par étape', demo: 'Ouvrir la démo', file: 'Lire tout le dossier',
+    name: 'Une affaire, cinq étapes', label: 'Une affaire, étape par étape', demo: 'Démo', file: 'Lire tout le dossier',
     steps: {
       ask: { label: 'Demander', title: 'Une société solaire au Chili réclame un acompte', text: 'Son site est superbe. Vous avez un nom.', alt: 'Le champ de recherche de Gotha avec le nom Solar Altiplano SpA, dans lequel Gotha reconnaît une société' },
       dig: { label: 'Creuser', title: 'Deux fournisseurs l’ont traînée en justice. Une autorité lui a infligé une amende', text: 'Le site ne parle ni de l’un ni de l’autre.', alt: 'Le rapport sur Solar Altiplano\u00a0: un procès pour retards de paiement et une amende pour travaux sans permis environnemental, tous deux de gravité moyenne' },

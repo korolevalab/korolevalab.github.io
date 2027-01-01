@@ -67,6 +67,14 @@ TRANSLATED = {
         "blog": ("Notes du labo", "Blog"),
         "calendar": ("Calendrier économique 2027 avec les dates de la Fed et du CPI", "Dates de 2027"),
     },
+    "ar": {
+        "home": ("شاهد الرقعة كاملة", "استخبارات عن الناس والأسواق"),
+        "gotha": ("كل اسم يقود إلى ما وراءه", "Gotha للعناية الواجبة وOSINT"),
+        "luft": ("معظم الحركة ضجيج", "Luft، مكتب مخاطر لمتداولي العقود الآجلة"),
+        "setups": ("32 نموذج تداول شهيرًا خضعت للاختبار، ولم ينجُ أي منها", "Luft"),
+        "blog": ("ملاحظات من المختبر", "المدونة"),
+        "calendar": ("التقويم الاقتصادي 2027 بمواعيد الفيدرالي وCPI", "مواعيد 2027"),
+    },
 }
 
 # The topics of the posts, as src/i18n names them.
@@ -75,6 +83,7 @@ TOPICS = {
     "pt-br": {"Due diligence": "Due diligence", "Trading risk": "Risco no trading", "Testing strategies": "Teste de estratégias", "Guides": "Guias"},
     "de": {"Due diligence": "Due Diligence", "Trading risk": "Risiko im Trading", "Testing strategies": "Strategien im Test", "Guides": "Anleitungen"},
     "fr": {"Due diligence": "Due diligence", "Trading risk": "Risque de trading", "Testing strategies": "Stratégies à l’épreuve", "Guides": "Guides"},
+    "ar": {"Due diligence": "العناية الواجبة", "Trading risk": "مخاطر التداول", "Testing strategies": "اختبار الاستراتيجيات", "Guides": "أدلة الاستخدام"},
 }
 
 
@@ -92,13 +101,17 @@ def mark(size, colour=INK, stroke=None):
             f'<g clip-path="url(#b)">{rays(2.5 * c, 3.5 * c, size, s, colour, c * .9)}</g><rect x="{s / 2}" y="{s / 2}" width="{size - s}" height="{size - s}" fill="none" stroke="{colour}" stroke-width="{s}"/></svg>')
 
 
-def card(title, label):
-    font = (PUBLIC / "fonts" / "manrope-latin.woff2").as_uri()
+def card(title, label, arabic=False):
+    """Arabic runs from the right and needs its own letters, more height and no tight spacing."""
+    fonts = PUBLIC / "fonts"
+    font = (fonts / "manrope-latin.woff2").as_uri()
+    other = f"""@font-face{{font-family:M;src:url({(fonts / "plex-arabic-600.woff2").as_uri()});font-weight:400 700;unicode-range:U+0600-06FF}}
+      body{{direction:rtl}}h1{{left:auto!important;right:72px;line-height:1.36!important;letter-spacing:0!important}}.f span:last-child{{margin:0 auto 0 0!important}}""" if arabic else ""
     size = 104 if len(title) < 30 else 74 if len(title) < 50 else 64
     return f"""<style>@font-face{{font-family:M;src:url({font});font-weight:400 700}}*{{box-sizing:border-box;margin:0}}
       body{{width:1200px;height:630px;background:#fff;color:{INK};font:600 30px M;position:relative;overflow:hidden}}
       h1{{position:absolute;left:72px;top:72px;width:960px;font:600 {size}px/1.12 M;letter-spacing:-.035em;text-wrap:balance}}
-      .f{{position:absolute;left:72px;right:72px;bottom:56px;padding-top:36px;border-top:2px solid #e3e0e9;display:flex;align-items:center;gap:20px}}.f span:last-child{{margin-left:auto;font-weight:500;color:#6a6476}}</style>
+      .f{{position:absolute;left:72px;right:72px;bottom:56px;padding-top:36px;border-top:2px solid #e3e0e9;display:flex;align-items:center;gap:20px}}.f span:last-child{{margin-left:auto;font-weight:500;color:#6a6476}}{other}</style>
       <h1>{escape(title)}</h1><div class="f">{mark(48, VIOLET)}<span>Koroleva Lab</span><span>{escape(label)}</span></div>"""
 
 
@@ -120,7 +133,7 @@ async def main(only=()):
         for name, (title, label) in cards.items():
             if only and name not in only:
                 continue
-            work.write_text(card(title, label))
+            work.write_text(card(title, label, name.startswith("ar/")))
             await page.goto(work.as_uri())
             await page.evaluate("document.fonts.ready")
             await page.screenshot(path=PUBLIC / "og" / f"{name}.png")

@@ -15,7 +15,7 @@ const blog = {
   blogPost: all.map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: URL_ + at(lang, address(p)), datePublished: p.data.date })),
 };
 ---
-<Base title={t.title} description={t.lead} card="blog" ld={[blog, breadcrumbs([['Blog', '/blog/']], lang)]}>
+<Base title={t.title} description={t.lead} card="blog" ld={[blog, breadcrumbs([[words[lang].home.blog, '/blog/']], lang)]}>
   <PageHead title={t.h1} lead={t.lead} />
   <div class="wrap"><div class="list" style="padding:28px 0 104px">
     {all.map((p) => <PostRow post={p} level="h2" />)}

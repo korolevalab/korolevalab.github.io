@@ -77,8 +77,10 @@ export const under = (s: State, l: Look, x: number) => Math.min(BEFORE + s.shown
 const n = (x: number) => x.toFixed(1);
 /** The narrow space between French thousands is missing in the typeface. */
 export const num = (x: number, t: Speech, digits = 0) => x.toLocaleString(t.numbers, { minimumFractionDigits: digits, maximumFractionDigits: digits }).replace(/\u202f/g, '\u00a0');
-/** A number as somebody typed it: in most languages the comma is the decimal sign. */
-export const typed = (text: string, t: Speech) => Number((t.numbers === 'en' ? text : text.replace(/\./g, '').replace(',', '.')).replace(/[^\d.]/g, ''));
+/** An invisible mark before a sign: in an Arabic line the sign would end up behind the number. */
+const mark = (t: Speech) => (t.dates.startsWith('ar') ? '\u200e' : '');
+/** A number as somebody typed it: in most languages the comma is the decimal sign. An Arabic keyboard may write ٣ for 3. */
+export const typed = (text: string, t: Speech) => Number((t.numbers === 'en' ? text.replace(/[٠-٩]/g, (x) => String(x.charCodeAt(0) - 0x660)) : text.replace(/\./g, '').replace(',', '.')).replace(/[^\d.]/g, ''));
 const dollars = (x: number, t: Speech) => t.money.replace('{}', num(x, t));
 export const risk = (t: Speech) => dollars(RISK, t);
 const percent = (x: number, t: Speech, digits = 0) => t.percent.replace('{}', num(x, t, digits));
@@ -87,7 +89,7 @@ const clock = (t: number) => new Date(t * 1000).toLocaleTimeString('en-GB', { ho
 /** Open, high, low, close and the change of a candle. */
 export function candle(s: State, i: number, t: Speech) {
   const b = HOURS[s.hour].bars[i], change = b[3] - b[0];
-  return { o: num(b[0], t, 1), h: num(b[1], t, 1), l: num(b[2], t, 1), c: num(b[3], t, 1), up: change >= 0, change: `${change < 0 ? '−' : '+'}${num(Math.abs(change), t, 1)} (${change < 0 ? '−' : '+'}${percent(Math.abs((100 * change) / b[0]), t, 2)})`, time: clock(HOURS[s.hour].at + (i - BEFORE) * 300) };
+  return { o: num(b[0], t, 1), h: num(b[1], t, 1), l: num(b[2], t, 1), c: num(b[3], t, 1), up: change >= 0, change: `${mark(t)}${change < 0 ? '−' : '+'}${num(Math.abs(change), t, 1)} (${mark(t)}${change < 0 ? '−' : '+'}${percent(Math.abs((100 * change) / b[0]), t, 2)})`, time: clock(HOURS[s.hour].at + (i - BEFORE) * 300) };
 }
 
 export const odds = (k: number, t: Speech) => t.odds.replace('{}', String(k));
@@ -133,7 +135,7 @@ export function draw(s: State, l: Look, t: Speech, cross?: { x: number; y: numbe
   </svg>`;
 }
 
-const money = (x: number, t: Speech) => `${x < 0 ? '−' : '+'}${dollars(Math.abs(x), t)}`;
+const money = (x: number, t: Speech) => `${mark(t)}${x < 0 ? '−' : '+'}${dollars(Math.abs(x), t)}`;
 export interface Report { stopped: string; reached: string; share: string; split: number; verdict: 'no' | 'ok' | 'win' | 'lose'; title: string; text: string; size: string; cost: string; when: string; button: string }
 
 export function words(s: State, t: Speech): Report {
