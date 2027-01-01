@@ -18,9 +18,9 @@
     constructive: "Constructive relationship", neutral: "Neutral relationship",
     adverse: "Adverse relationship", known: "Known personally, not rated",
   };
-  // Where people live: the empty south would take a quarter of the picture.
-  const INHABITED = {type: "MultiPoint", coordinates: [[-168, 20], [178, 20], [20, 74], [20, -54]]};
-  const MAX_ZOOM = 120;
+  // The middle of the first view: the empty south would take a quarter of the picture.
+  const MIDDLE = [0, 30];
+  const MAX_ZOOM = 2048;
   const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
   const FACE = 15; // radius of a face, in pixels like everything below
   const MERGE = 36; // places nearer than this merge
@@ -42,12 +42,14 @@
   const svg = d3.select(container).append("svg");
   svg.append("defs").append("clipPath").attr("id", "round").attr("clipPathUnits", "objectBoundingBox")
     .append("circle").attr("cx", .5).attr("cy", .5).attr("r", .5);
-  const projection = d3.geoNaturalEarth1();
+  const projection = d3.geoMercator();
   const path = d3.geoPath(projection);
+  let marks = []; // the boxes that names of places on a picture from above keep clear of
+  const ground = RealMap.under(container, {
+    avoid: () => marks, controls: container.querySelector(".ground-controls"),
+  });
   const world = svg.append("g");
-  const lines = world.append("path").datum(d3.geoGraticule10()).attr("class", "grid-lines");
   const land = world.append("g");
-  const names = svg.append("g").attr("class", "map-names");
   const arcs = svg.append("g");
   const markers = svg.append("g").attr("class", "map-markers");
   const labels = svg.append("g").attr("class", "map-labels");
@@ -57,6 +59,8 @@
     .on("zoom", event => {
       transform = event.transform;
       world.attr("transform", transform);
+      land.classed("is-near", transform.k > 7);
+      drawGround();
       tooltip.hidden = true;
       schedule();
     })
@@ -91,21 +95,19 @@
   const counted = count => `${count} ${noun(count)}`;
   const membersOf = group => group.sites.flatMap(site => site.points);
 
-  // A country's largest polygon: overseas territories must not pull its centre into the sea.
-  function mainland(feature) {
-    if (feature.geometry.type !== "MultiPolygon") return feature;
-    const largest = d3.greatest(feature.geometry.coordinates,
-      polygon => d3.geoArea({type: "Polygon", coordinates: polygon}));
-    return {type: "Polygon", coordinates: largest};
-  }
-
   function anchor(place) {
     if (place.lat !== null) return [place.lon, place.lat];
     const feature = features.get(place.country);
-    return feature ? d3.geoCentroid(mainland(feature)) : null;
+    return feature ? feature.middle : null;
   }
 
   const screen = site => [transform.applyX(site.x), transform.applyY(site.y)];
+  // Where the world lies: it is as wide as the map at the smallest zoom, and a square.
+  function drawGround() {
+    if (!width) return;
+    const [left, top] = [transform.applyX(0), transform.applyY(projection.translate()[1] - width / 2)];
+    ground.draw(left, top, transform.k * width);
+  }
   const inside = (x, y, margin = 0) => x > -margin && x < width + margin && y > -margin && y < height + margin;
 
   /* Drawing */
@@ -201,7 +203,8 @@
     if (fan) drawFan(boxes);
     if (chosen) drawChosen(boxes);
     if (!fan) drawLabels(shown, boxes);
-    drawCountryNames(boxes);
+    marks = boxes;
+    ground.names();
   }
 
   function shape(item, organization, radius) {
@@ -344,21 +347,6 @@
     for (const group of [...shown].sort((a, b) => b.count - a.count)) {
       labelNear(titleOf(group), group.sx, group.sy, group.r, boxes, group.count > 1 ? "strong" : "");
     }
-  }
-
-  // Names of countries, once a country is wide enough to hold its own.
-  function drawCountryNames(boxes) {
-    const wide = [];
-    for (const feature of transform.k < 1.7 ? [] : features.values()) {
-      const [x, y] = [transform.applyX(feature.cx), transform.applyY(feature.cy)];
-      const name = feature.properties.name.toUpperCase();
-      const half = name.length * 4.2;
-      if (feature.wide * transform.k < 2.2 * half || !inside(x, y)) continue;
-      const box = [x - half, y - 7, x + half, y + 7];
-      if (!boxes.some(other => overlap(box, other))) wide.push({x, y, name});
-    }
-    names.selectAll("text").data(wide, d => d.name).join("text")
-      .attr("x", d => d.x).attr("y", d => d.y).attr("dy", "0.32em").text(d => d.name);
   }
 
   /* What a pointer shows */
@@ -583,16 +571,15 @@
     const centre = width ? projection.invert(transform.invert([width / 2, height / 2])) : null;
     [width, height] = [wide, high];
     svg.attr("viewBox", [0, 0, width, height]);
-    projection.fitExtent([[14, 14], [width - 14, height - 14]], INHABITED);
-    zoom.extent([[0, 0], [width, height]]).translateExtent([[-width * .1, -height * .1], [width * 1.1, height * 1.1]]);
-    lines.attr("d", path);
+    projection.scale(width / (2 * Math.PI)).translate([width / 2, 0]);
+    // The world is a square: what is shown of it first has the middle at the height of `MIDDLE`.
+    const half = width / 2;
+    const middle = Math.max(height / 2 - half, Math.min(half - height / 2, projection(MIDDLE)[1]));
+    projection.translate([half, height / 2 - middle]);
+    const [top, bottom] = [height / 2 - middle - half, height / 2 - middle + half];
+    zoom.extent([[0, 0], [width, height]]).translateExtent([[0, top], [width, bottom]]);
     land.selectAll("path").attr("d", path);
-    for (const feature of features.values()) {
-      const main = mainland(feature);
-      const [[x0], [x1]] = path.bounds(main);
-      feature.wide = x1 - x0;
-      [feature.cx, feature.cy] = path.centroid(main);
-    }
+    drawGround();
     place();
     if (centre) {
       const [x, y] = projection(centre);
@@ -611,17 +598,14 @@
     if (chosen) chosen.targets = targetsOf(chosen.targets.flatMap(target => target.links));
   }
 
-  d3.json("/static/data/countries-50m.json").then(atlas => {
-    const countries = topojson.feature(atlas, atlas.objects.countries).features;
-    features = new Map(countries.filter(feature => feature.id !== "010").map(feature => [feature.id, feature]));
+  RealMap.countries().then(countries => {
+    features = new Map(countries.map(feature => [feature.id, feature]));
     data.points.forEach((point, order) => { point.order = order; });
     const counts = d3.rollup(data.points, points => points.length, point => point.country);
     const shade = d3.scaleSequentialLog([1, Math.max(2, d3.max(counts.values()) || 2)],
-      d3.interpolateRgb("#382c49", "#5f467e"));
-    land.selectAll("path").data([...features.values()]).join("path")
-      .attr("class", feature => (counts.has(feature.id) ? "land has" : "land"))
-      .style("fill", feature => (counts.has(feature.id) ? shade(counts.get(feature.id)) : null))
-      .filter(feature => counts.has(feature.id))
+      d3.interpolateRgb("#7d5aa8", "#b98af0"));
+    land.selectAll("path").data([...features.values()].filter(feature => counts.has(feature.id))).join("path")
+      .attr("class", "land has").style("fill", feature => shade(counts.get(feature.id)))
       .on("click", (event, feature) => openCountry(feature.id))
       .each(function (feature) { hover(d3.select(this), [countryName(feature.id), counted(counts.get(feature.id))]); });
     const byPlace = d3.group(data.points, point => point.place);

@@ -17,10 +17,13 @@ body { grid-template-rows: auto minmax(0, 1fr); }
 .demo-toast[hidden] { display: none; }
 .demo-toast a { flex: none; color: var(--accent-text); font-weight: 620; }
 
+/* The copy has one kind of map. */
+.ground-layers { display: none !important; }
+
 /* No page of the copy stands behind these: text stays text, and buttons go. */
 a[data-off] { color: inherit; cursor: default; }
 li:has(> a[data-off]):not(.contact-icons li), nav a[data-off], .page-header a[data-off], .button[data-off], .page-actions details.menu, details.confirm,
-.quiet-link[data-off], form[action$="/photo"], form[action$="/copies"], form[action$="/delete"], form[action="/pictures/missing"] { display: none !important; }
+.home-block:has(.tool-list):not(:has(.tool-list a:not([data-off]))), .quiet-link[data-off], form[action$="/photo"], form[action$="/copies"], form[action$="/delete"], form[action="/pictures/missing"] { display: none !important; }
 
 @media (max-width: 860px) {
   body { grid-template-rows: auto auto; align-content: start; }
