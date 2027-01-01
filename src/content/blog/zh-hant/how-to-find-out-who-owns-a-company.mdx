@@ -1,0 +1,122 @@
+---
+title: "如何查出公司是誰的：英國、愛爾蘭、德州、卑詩省"
+search: "如何查公司老闆是誰：股東與實質受益人"
+summary: "英國免費公開公司的擁有者，愛爾蘭以 €2.50 出售股東名單，德州看得到誰在經營公司，加拿大卑詩省則不公開擁有者。本文逐一說明這四地的查詢方法。"
+topic: "Due diligence"
+date: "2026-12-25"
+sources:
+  - "Companies House. <i>People with significant control</i>, 2026 年 7 月 30 日更新。<a href=\"https://www.gov.uk/guidance/people-with-significant-control-pscs\">gov.uk</a>"
+  - "Department for Business and Trade. <i>Register of People with Significant Control. Guidance for registered and unregistered companies</i>, 第 5 版，第 1.2、2.2、5.1 和 6.4 節。<a href=\"https://assets.publishing.service.gov.uk/media/691c9c97e39a085bda43ef2b/register-of-people-with-significant-control-guidance-for-registered-unregistered-companies.pdf\">gov.uk，PDF</a>"
+  - "Companies House. <i>Confirmation statement</i>. <a href=\"https://www.gov.uk/running-a-limited-company/confirmation-statement\">gov.uk</a>"
+  - "Companies Registration Office. <i>Company fees</i>. <a href=\"https://cro.ie/publications/fees/company/\">cro.ie</a>。年度申報書的內容：<a href=\"https://cro.ie/annual-return/filing-an-annual-return/\">cro.ie</a>"
+  - "Register of Beneficial Ownership. <i>Search facility access</i>. <a href=\"https://rbo.gov.ie/faqs/access-to-the-search-facility-on-the-rbo-register/\">rbo.gov.ie</a>。關於正當利益的規定：<a href=\"https://www.irishstatutebook.ie/eli/2026/si/406/made/en/print\">S.I. No. 406 of 2026</a>"
+  - "Texas Comptroller. <i>Public Information Report and Ownership Information Report</i>. <a href=\"https://comptroller.texas.gov/taxes/franchise/pir-oir-filing-req.php\">由誰申報</a>，以及<a href=\"https://comptroller.texas.gov/help/franchise/public-info-report.php?category=taxes\">要寫哪些內容</a>"
+  - "Texas Secretary of State. <i>Search and order records</i>. <a href=\"https://www.sos.texas.gov/business/search-and-order-records\">sos.texas.gov</a>"
+  - "FinCEN. <i>Beneficial ownership information reporting</i>, 2026 年 8 月 11 日更新。<a href=\"https://www.fincen.gov/boi\">fincen.gov</a>"
+  - "Province of British Columbia. <a href=\"https://www2.gov.bc.ca/gov/content/employment-business/business/managing-a-business/permits-licences/businesses-incorporated-companies/searches-certificates\">申請公司紀錄</a>、<a href=\"https://www2.gov.bc.ca/gov/content/employment-business/business/bc-companies/transparency-register\">透明度名冊</a>，以及<a href=\"https://www2.gov.bc.ca/gov/content/justice/anti-money-laundering/quick-glance-government-actions/corporate-ownership-transparency\">設立公開登記的計畫</a>，2026 年 4 月 21 日更新"
+  - "British Columbia. <i>Bill 20, Business Corporations Amendment Act, 2023</i>, 第 399.44 條。<a href=\"https://www.bclaws.gov.bc.ca/civix/document/id/bills/billsprevious/4th42nd:gov20-1\">bclaws.gov.bc.ca</a>"
+  - "Electronic Arts. <i>Completion of acquisition by PIF, Silver Lake, and Affinity Partners</i>, 2026 年 8 月 4 日。<a href=\"https://www.ea.com/news/ea-announces-completion-of-acquisition\">ea.com</a>"
+  - "<a href=\"https://opendata.cro.ie/dataset/companies\">愛爾蘭</a>、<a href=\"https://data.texas.gov/d/9cir-efmm\">德州</a>和<a href=\"https://orgbook.gov.bc.ca/\">卑詩省</a>的開放資料，以及 Companies House 上 <a href=\"https://find-and-update.company-information.service.gov.uk/company/02057591/persons-with-significant-control\">Electronic Arts Limited</a> 的頁面，2026 年 12 月 25 日為本文查閱。"
+---
+
+import Key from '../../../components/Key.astro';
+import Table from '../../../components/Table.astro';
+import d from '../../../generated/owners.json';
+import { formats } from '../../../lib/format';
+
+{/* The counts and dates of Ireland, Texas and British Columbia come from python/owners.py. The British lines were read on the page of the company. */}
+
+export const f = formats('zh-hant');
+export const link = (url, text) => `<a href="${url}">${text}</a>`;
+export const llc = Math.round((100 * d.texas.llc) / d.texas.taxpayers);
+export const now = d.canada.find((c) => c.active);
+export const chain = d.canada.filter((c) => c.same);
+
+這四個登記機關裡，只有英國在免費頁面上寫出公司的擁有者。愛爾蘭把股東名單放在一份 €2.50 的文件裡出售。德州看得到誰在經營公司，另有一份需要申請的報告，列出哪些公司持有它 10% 以上的股權。加拿大卑詩省（British Columbia）則不提供任何擁有者的資料。
+
+<Key items={[
+  ['1 / 4', '個登記機關在免費頁面上寫出擁有者，就是英國的 Companies House'],
+  ['€2.50', '是愛爾蘭年度申報書的價格，股東名單就在這份文件裡'],
+  [`${llc}%`, '的德州有效納稅戶是 LLC，只有成員自己經營公司時，才必須列出成員'],
+]} />
+
+## 各登記機關提供什麼
+
+<Table head={['登記機關', '擁有者', '董事', '價格']} rows={[
+  [link('https://find-and-update.company-information.service.gov.uk/', '英國 Companies House'), '持有超過 25% 的人', '有', '免費'],
+  [link('https://core.cro.ie/', '愛爾蘭 CRO'), '股東，列在年度申報書裡', '在同一份申報書裡', '€2.50'],
+  [link('https://comptroller.texas.gov/taxes/franchise/account-status/search', '德州 Comptroller'), '僅限持有 10% 以上股權的公司，須申請', '有', '免費查詢'],
+  [link('https://orgbook.gov.bc.ca/', '卑詩省 OrgBook'), '無', '在付費的摘要裡', '免費查詢'],
+]} />
+
+股東和擁有者可能是兩個不同的人。股東是公司名冊上的名字，可能是控股公司，也可能是名義持有人（nominee）。實質受益人則是整條鏈末端的那個人。愛爾蘭出售前者、限制後者，英國兩者都公開，放在不同的地方。
+
+## 同一個集團，四個登記機關
+
+我們在 {f.date(d.date)}到這四個登記機關，查了電玩公司 Electronic Arts 旗下的公司。
+
+<Table head={['登記機關', '公司', '關於擁有者的記載']} rows={[
+  ['英國', 'Electronic Arts Limited', '2026 年 8 月 4 日起，沒有可登記的人。在那之前是德拉瓦州的 Electronic Arts, Inc.，持有 75% 以上'],
+  ['愛爾蘭', 'Electronic Arts Ireland Limited', `開放資料裡沒有。${f.date(d.ireland.since)}登記，最近一份年度申報書是 ${f.date(d.ireland.returned)}`],
+  ['德州', 'Electronic Arts Inc.', `開放資料裡沒有。德州以外的公司，${f.date(d.texas.since)}在當地登記`],
+  ['卑詩省', 'Electronic Arts (Canada), Inc.', `沒有。營運中，${f.date(now.since)}登記`],
+]} />
+
+我們讀的是免費頁面和開放資料，沒有購買愛爾蘭的年度申報書，也沒有申請德州的報告。
+
+2026 年 8 月 4 日，Electronic Arts 賣給三家投資者的交易完成，股票停止交易。從同一天起，它的英國子公司在登記資料上就沒有擁有者了。英國的規則允許這種情況。外國母公司只有在股票於規則認可的市場交易時才會列入，美國的交易所也在認可之列。不再上市之後，公司必須往更上層找握有過半數股權的人，如果找不到可以登記的人，就得寫明。
+
+登記資料沒有說中間還有誰。PIF、Silver Lake 和 Affinity Partners 這幾個投資者的名字，來自一篇新聞稿。前母公司還在頁面上，標示為已終止（ceased）。所以，先讀完已終止的項目，再斷定登記資料什麼都沒寫。
+
+加拿大那一列也容易讓人誤會，原因卻不一樣。{f.date(now.since)}是集團內部一次合併的日期。在 OrgBook 裡，同一個商業號碼（business number）底下有{['零筆', '一筆', '兩筆', '三筆', '四筆', '五筆'][chain.length]}登記，最早的一筆是 {f.date(chain[0].since)}。一家在那裡看起來只有四年的公司，實際上可能已經三十年了。
+
+## 英國
+
+1. 到 [Companies House](https://find-and-update.company-information.service.gov.uk/) 用名稱或編號搜尋，打開「People」，再打開「Persons with significant control」（具重大控制權者）。
+2. 讀「Nature of control」（控制性質）。股份和表決權分成三級：超過 25% 到 50%、超過 50% 但不到 75%、75% 以上。任免多數董事的權利另外列出。
+3. 如果擁有者是一家英國公司，就打開那家公司，再做一次。
+4. 要找較小的持股，打開「Filing history」（申報紀錄）。股東寫在設立文件裡，後來的異動寫在每年的確認聲明（confirmation statement）裡。這些都是免費的 PDF。
+
+頁面上看不到持有 25% 以下的人、沒有上市的外國母公司，也看不到因為有暴力風險而獲准保護的人。出生日期的「日」和住家地址一律隱藏。
+
+自 2025 年 11 月 18 日起，登記在上面的人必須驗證身分。這說明他們是誰，並不說明持股比例正確。Companies House 在自己的網頁上寫明，它不查核申報內容是否正確。
+
+## 愛爾蘭
+
+愛爾蘭有兩個登記機關。[Companies Registration Office](https://core.cro.ie/)（CRO）免費顯示公司的名稱、地址和狀態。股東列在年度申報書（表格 B1）裡，同一份文件還有董事、公司秘書和股本。請買最近的一份。如果股東名單是以附件申報，而你買到的那份裡沒有，寫信到 info@cro.ie 索取，CRO 就會寄來。
+
+股東背後的人，登記在 [Register of Beneficial Ownership](https://rbo.gov.ie/)（實質受益人登記處）。一般民眾在那裡只看得到公司申報了幾位實質受益人。要看姓名，就需要一份正當利益證明，這裡的正當利益是指防制洗錢方面的利益。2026 年的法規列出哪些人推定具有正當利益，其中包括投入這個主題的記者和公民社會組織，以及即將與某家公司往來、想排除洗錢關聯的人。自 2026 年 11 月 10 日起，登記機關必須在 12 個工作天內答覆，同時湧入大量申請時則可以更久。證明最長三年有效，適用於任何公司。有了證明，就能看到姓名、出生年月、國籍、居住國和權益大小。
+
+CRO 免費的[開放資料](https://opendata.cro.ie/dataset/companies)涵蓋 {f.n(d.ireland.companies)} 家公司，其中 {f.n(d.ireland.normal)} 家狀態正常。{d.ireland.columns} 個欄位裡，沒有一個和人有關。
+
+## 德州
+
+州主計長辦公室（Comptroller）的[查詢系統](https://comptroller.texas.gov/taxes/franchise/account-status/search)免費，可以看到公司能不能在德州營業，也列出最近一份 Public Information Report（公開資訊報告）裡的高階主管和董事。
+
+報告本身的內容比查詢結果多。凡是持有這家公司 10% 以上股權的公司，各有一欄寫明比例，這家公司持有的其他公司也另有一欄。報告對外公開，寫信到 open.records@cpa.texas.gov 申請，州主計長辦公室就會寄來副本。個人持有股份有限公司（corporation）的股份時，兩欄裡都不會出現。
+
+LLC 則要看由誰經營。經理人一定會列出，成員只有在自己經營公司時才會列出。該州[開放資料](https://data.texas.gov/d/9cir-efmm)裡的 {f.n(d.texas.taxpayers)} 個有效納稅戶中，有 {f.n(d.texas.llc)} 個是 LLC。有限合夥（limited partnership）會列出普通合夥人。其他合夥申報的是 Ownership Information Report（所有權資訊報告），這一份不公開。
+
+設立文件在[州務卿辦公室](https://www.sos.texas.gov/business/search-and-order-records)（Secretary of State），每次查詢 $1，普通副本每頁 10 美分。聯邦的登記資料也補不上這個缺口。自 2026 年 8 月 14 日起生效的最終規則，免除美國公司向 FinCEN 申報擁有者的義務。
+
+## 卑詩省
+
+[OrgBook](https://orgbook.gov.bc.ca/) 免費，提供公司的名稱、編號、狀態、登記日期和原始註冊地，裡面沒有任何人的資料。董事列在 BC Registries 出售的公司摘要裡，單次申請的價格要用電話或電子郵件詢問。它的網頁還寫著，股東資料無法提供，請洽公司的註冊辦事處。
+
+自 2020 年 10 月起，省內每一家私人公司都必須備有一份透明度名冊（transparency register），記載控制公司的人。名冊放在公司的文件保存處，只有董事、警方、稅務機關和監管機關可以查看。
+
+2023 年的一項法律規定要設立公開的登記，載明姓名、出生年份和公民身分。有些網站說它在 2025 年 10 月已經開放。省政府自己的網頁在 2026 年 4 月 21 日更新，仍把它寫成計畫，我們也沒有找到啟用的公告。
+
+在那之前，有兩樣東西幫得上忙：
+
+- **原始註冊地**：如果 OrgBook 顯示公司來自別處，就去那裡查。對於依聯邦法設立的公司，[Corporations Canada](https://ised-isde.canada.ca/site/corporations-canada/en/individuals-significant-control) 自 2024 年 1 月起蒐集具重大控制權個人的資料，並公開其中一部分。
+- **土地**：如果公司在省內擁有土地，[Land Owner Transparency Registry](https://www2.gov.bc.ca/gov/content/housing-tenancy/real-estate-bc/land-owner-transparency-registry)（土地擁有者透明度登記處）會寫出背後的人，查詢免費。
+
+## 登記資料沒有寫出任何人時
+
+1. **讀已終止的項目**：以前的擁有者會留在英國的頁面上，愛爾蘭也保存舊的年度申報書。交易前不久才發生的變動，值得問一句。
+2. **往上一層查**：到母公司自己的國家去找。[LEI 索引](https://search.gleif.org/)免費，許多有識別碼的公司都查得到母公司。
+3. **查集團有沒有上市**：年報和股東會委託書（proxy statement）會列出大股東。
+4. **直接問公司**：請對方提供一張一路畫到個人的持股結構圖，每一層都附上文件。對重要的合約來說，這是很平常的要求，對方要是拒絕，也該納入你的判斷。
+
+[Gotha](/zh-hant/gotha/) 會同時查詢這四個登記機關和[它讀取的其他機關](/zh-hant/gotha/sources/)，並保留每筆紀錄的連結，讓你打開每個名字的來源。

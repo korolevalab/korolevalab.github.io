@@ -1,0 +1,121 @@
+---
+title: "Maltego 替代工具：依你要做的事來選"
+search: "Maltego 替代工具比較"
+summary: "Maltego 在 2026 年的價格、能取代其中一部分的免費工具、這些工具的程式碼更新到什麼時候，以及付費的選擇。文中列出的工具裡，有一個是我們自己開發的。"
+topic: "Due diligence"
+date: "2026-12-25"
+sources:
+  - "Flowsint、OGI、SpiderFoot、theHarvester、Recon-ng、Gephi、Maigret 和 Sherlock 在 GitHub 上的原始碼和發布日期，2026 年 12 月 25 日查閱，由我們為本文統計。"
+  - "Maltego. <i>Pricing</i>, 方案與點數。<a href=\"https://www.maltego.com/pricing/\">maltego.com</a>"
+  - "Maltego. <i>What is Maltego Graph Community Edition (CE)?</i> 免費方案的限制，2026 年 2 月 20 日。<a href=\"https://docs.maltego.com/en/support/solutions/articles/15000018947-what-is-maltego-graph-community-edition-ce-\">docs.maltego.com</a>"
+  - "Maltego. <i>FAQ</i> 和 <i>Release notes for Maltego Graph (Desktop)</i>. 免費版的商業用途，以及已停售的方案。<a href=\"https://www.maltego.com/maltego-faq/\">maltego.com</a>、<a href=\"https://support.maltego.com/en/support/solutions/articles/15000053036-release-notes-for-maltego-graph-desktop-\">support.maltego.com</a>"
+  - "Intel 471. <i>Intel 471 Acquires SpiderFoot</i>, 2022 年 11 月 2 日。<a href=\"https://www.intel471.com/blog/intel-471-acquires-spiderfoot\">intel471.com</a>"
+  - "價格頁面：<a href=\"https://lampyre.io/pricing/\">Lampyre</a>、<a href=\"https://www.osint.industries/pricing\">OSINT Industries</a>、<a href=\"https://linkurious.com/pricing/\">Linkurious</a>、<a href=\"https://hunch.ly/pricing\">Hunchly</a>、<a href=\"https://www.flowsint.io/en/pricing\">Flowsint</a>。2026 年 12 月 25 日查閱。"
+---
+
+import Key from '../../../components/Key.astro';
+import Table from '../../../components/Table.astro';
+import { formats } from '../../../lib/format';
+import d from '../../../generated/osint-tools.json';
+
+{/* Every number about the open-source tools comes from python/osint_tools.py. */}
+
+export const f = formats('zh-hant');
+export const link = (url, name) => `<a href="${url}">${name}</a>`;
+
+Maltego 畫出關係網，再用查詢結果把它填滿，所以哪個替代工具合適，要看你用的是哪一半。想要附查詢功能的關係圖，選 Flowsint。想自動掃描一個網域，選 SpiderFoot。想把手上已有的資料畫出來，選 Gephi。三個都免費。
+
+如果你是因為價格才來的，先看看 Maltego 自己的免費方案。從 2024 年 8 月起，它就允許商業用途。
+
+下面的工具裡，Gotha 是我們自己的。它查核公司和人。要盤點伺服器和網域，就留在 Maltego。
+
+<Key items={[
+  ['每年 €3,000', '是 Maltego 第一級付費方案的價格'],
+  [`${f.n(d.spiderfoot.keys)} / ${f.n(d.spiderfoot.modules)}`, '個 SpiderFoot 模組可使用 API 金鑰'],
+  [f.monthYear(d.spiderfoot.release[1]), '是 SpiderFoot 最近一次發布的時間'],
+]} />
+
+## 2026 年 Maltego 要多少錢
+
+<Table head={['方案', '價格', '每月點數']} num={[2]}
+  rows={[
+    ['Basic', '免費，須註冊', '200'],
+    ['Entry', '每年 €3,000，限通過審核的使用者', '10,000'],
+    ['Professional', '每席每年 €7,500，最多 5 位使用者', '20,000 或 40,000'],
+    ['Enterprise', '洽詢報價', '依協議'],
+  ]} />
+
+點數用來支付 Maltego 自家的資料。單次查詢要花多少點，登入後才看得到。Entry 和 Professional 都包含 Hunchly，這個工具會保留你造訪過的網頁副本，單獨購買每年 €149。
+
+免費方案包含桌面程式。每次查詢最多傳回 24 筆結果，一張圖最多放 10,000 個實體，可以匯出成 PDF、圖片和表格。持有政府或組織官方電子郵件地址的人，可以申請 1,000 點。有些國家不開放註冊，Maltego 沒有說是哪些。
+
+寫著每年約 $999 的網頁，說的是舊的 Pro 方案。Maltego 在 2024 年 5 月就停售了。
+
+## 哪一種工作用哪個 Maltego 替代工具
+
+<Table head={['工作', '工具', '價格']}
+  rows={[
+    ['附查詢功能的關係圖', `${link('https://github.com/flowsint/flowsint', 'Flowsint')}、${link('https://github.com/khashashin/ogi', 'OpenGraph Intel (OGI)')}`, '免費、開源'],
+    ['自動掃描網域', `${link('https://github.com/smicallef/spiderfoot', 'SpiderFoot')}、${link('https://github.com/laramies/theHarvester', 'theHarvester')}`, '免費、開源'],
+    ['繪製並測量關係網', link('https://gephi.org/', 'Gephi'), '免費、開源'],
+    ['使用者名稱背後的帳號', `${link('https://github.com/soxoj/maigret', 'Maigret')}、${link('https://github.com/sherlock-project/sherlock', 'Sherlock')}`, '免費、開源'],
+    ['電子郵件或電話號碼背後的帳號', link('https://www.osint.industries/', 'OSINT Industries'), '每月 £19 至 £99'],
+    ['公司或個人的背景調查', '<a href="/zh-hant/gotha/">Gotha</a>，我們自己的工具', '須申請使用'],
+    ['搜尋大量文件', link('https://openaleph.org/', 'OpenAleph'), '免費、開源'],
+    ['警方和大型團隊的案件工作', `${link('https://i2group.com/solutions/i2-analysts-notebook', "i2 Analyst's Notebook")}、${link('https://sociallinks.io/products/sl-crimewall', 'SL Crimewall')}、${link('https://blackdotsolutions.com/videris/', 'Videris')}`, '洽詢報價'],
+  ]} />
+
+## 開源工具更新到什麼時候
+
+替代工具的清單很少提到工具是否還在開發。我們讀了其中五個的原始碼，數了數裡面有什麼。一個 module、enricher 或 transform，就是一種查詢。許多查詢需要背後服務的金鑰，其中有些服務會收費。
+
+<Table head={['工具', '最近一次發布', '查詢種類', '需要金鑰']} num={[2, 3]}
+  rows={[
+    ['Flowsint', f.monthYear(d.flowsint.release[1]), f.n(d.flowsint.modules), f.n(d.flowsint.keys)],
+    ['OGI，含它的 hub', f.monthYear(d.ogi.release[1]), f.n(d.ogi.modules), f.n(d.ogi.keys)],
+    ['theHarvester', f.monthYear(d.harvester.release[1]), f.n(d.harvester.modules), f.n(d.harvester.keys)],
+    ['SpiderFoot', f.monthYear(d.spiderfoot.release[1]), f.n(d.spiderfoot.modules), f.n(d.spiderfoot.keys)],
+    ['Recon-ng', `沒有發布版本，最新的模組是 ${f.monthYear(d.recon.newest)}`, f.n(d.recon.modules), f.n(d.recon.keys)],
+  ]} />
+
+**SpiderFoot** 幾乎出現在每一份替代工具清單上，查詢種類也仍然最多。2022 年 11 月，Intel 471 買下了它背後的公司。主要版本最後一次修改是在 {f.date(d.spiderfoot.commit)}，目前有 {f.n(d.spiderfoot.open)} 個 issue 和修改提案還沒處理完。有 {f.n(d.spiderfoot.asked)} 個模組會查詢指定的網路服務，其中 {f.n(d.spiderfoot.gone.length)} 個所查的服務，位址已經不存在：{d.spiderfoot.gone.slice(0, -1).join('、')} 和 {d.spiderfoot.gone.at(-1)}。其他服務的介面，後來也可能改過。名為 spiderfoot-ng 的分支版本在 2026 年 6 月發布，由一個人維護。我們沒有試過。
+
+**Flowsint** 的用法最接近。把一個網域、一個人或一個錢包放到畫布上，就從那裡開始查詢。開源版本用 Docker 在你自己的電腦上執行，作者說它還在早期開發階段。現在另外有一個免費的桌面應用程式，把關係圖留在你的電腦上，查詢則送到 Flowsint 的伺服器，前十次免費。
+
+**OGI** 比較年輕，規模也比較小，在 GitHub 上有 {f.n(d.ogi.stars)} 顆星，Flowsint 有 {f.n(d.flowsint.stars)} 顆。根據它的說明文件，它能打開 Maltego 自己的檔案（MTGX），所以舊的關係圖可以搬過去。
+
+**Gephi** 不蒐集任何資料。它替大型網路排版，計算誰位在中心、可以分成哪些群組。最近一次發布是 {f.date(d.gephi.release[1])}。
+
+## 公開標價的付費替代工具
+
+<Table head={['工具', '功能', '價格']}
+  rows={[
+    ['Lampyre', '桌面上的查詢和關係圖', '一台裝置每年 $807，小型方案每月 $8 起'],
+    ['OSINT Industries', '用電子郵件、電話、使用者名稱和錢包查詢，沒有關係圖', '每月 £19 至 £99，含 30 至 300 點'],
+    ['Linkurious', '架在你現有資料庫上的關係圖', '每位使用者每月 €490'],
+  ]} />
+
+i2、SL Crimewall 和 Videris 沒有標價，提供示範。它們的客戶是政府機關、銀行和大型企業。
+
+## 查核公司是免費工具的弱點
+
+如果你用 Maltego 是為了查公司背後是誰，這一頁的大部分內容都幫不上忙。在我們數過的查詢裡，SpiderFoot 有兩種用於公司資料：OpenCorporates 和全球 LEI 索引。Flowsint 有兩種，查的是法國的登記資料。OGI、theHarvester 和 Recon-ng 裡，我們一種也沒找到。Maltego 自己把 OpenCorporates 和 Orbis 列為資料來源，但沒有在那些頁面上寫出費用。
+
+我們開發 Gotha，就是為了這件事。
+
+- 它直接查詢 20 個國家和地區的公司登記機關，並拿名字和六份制裁名單比對。[完整清單](/zh-hant/gotha/sources/)是公開的。
+- 它還加上法院判決、政府採購合約、遊說登記、記者公布的境外外洩資料，以及新聞報導。
+- 每個事實都附有來源和標明日期的網頁副本。同名的人會分開處理，有疑問的比對結果會以問題的形式交給你。
+- 檔案存放在只屬於你的一份 Gotha 裡，在瀏覽器中或你的 Mac 上。成果是一份可以列印的報告，附有關係網，以及報告所依據的檔案地圖。
+
+它在瀏覽器裡打開，在 Mac 上則以應用程式執行。使用須申請。成果好不好，不必問我們也能判斷。[示範](/gotha/demo/)（英文）會在瀏覽器裡打開一家範例公司的檔案。
+
+## 什麼時候該留在 Maltego
+
+如果你調查的是基礎設施和威脅，團隊已經付費購買能接上 Maltego 的資料，或好幾位分析師必須同時處理同一張圖，就留下來。最後一點連免費版也做得到，因為它能即時共用關係圖。只是偶爾要用的話，先拿免費方案搭配上面的某個開源工具試試，再考慮要不要付費。
+
+不用任何專門軟體也能查公司，從登記資料庫本身開始就行。我們寫過[如何查出公司是誰的](/zh-hant/blog/how-to-find-out-who-owns-a-company/)，以及[哪些國家仍然公開實質受益人](/zh-hant/blog/beneficial-ownership-register-by-country/)。
+
+## 我們怎麼比較
+
+價格、限制和方案取自各廠商自己的網頁，以 {f.date(d.asOf)}為準。各項數量取自同一天的公開原始碼。三個公共名稱伺服器都查不到位址的服務，就算已經消失。我們沒有讓這些工具互相比試，所以這一頁沒有說哪一個找到的最多。沒有列入 Epieos，是因為它的網站不讓我們讀取價格。這些連結都不會替我們帶來任何收入。

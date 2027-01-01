@@ -24,7 +24,7 @@ Everything but the last row is one build of this repository at Cloudflare. **Lin
 - `app.` and `account.` are apart because a program shows pages of strangers: what one of these might do in it does not reach a password. Nobody has to know these addresses, the buttons lead there.
 - The old addresses, such as `korolevalab.com/gotha/help/…` and the lessons at `/blog/…`, lead to the new ones for good (301). Posts and other sites link to them: keep this. A link in a text that still has an old address is put right by the build.
 - Every site has its own 404 page, `sitemap.xml` and `robots.txt`. The footer is the same everywhere.
-- A third program: `PROGRAMS` in `worker/hosts.js` and `src/lib/help.ts`, `Program` in `src/lib/site.ts`, `ui.own` and `home.sites` in all six languages, `routes` in `wrangler.jsonc`, both `security.txt` and the privacy statement. Its pages go into the list in `src/lib/sitemap.ts` and, if they are translated, into `PAGES` of `src/i18n/index.ts`.
+- A third program: `PROGRAMS` in `worker/hosts.js` and `src/lib/help.ts`, `Program` in `src/lib/site.ts`, `ui.own` and `home.sites` in all seven languages, `routes` in `wrangler.jsonc`, both `security.txt` and the privacy statement. Its pages go into the list in `src/lib/sitemap.ts` and, if they are translated, into `PAGES` of `src/i18n/index.ts`.
 - To look at it all with the subdomains, as it will be:
 
   ```bash
@@ -89,7 +89,7 @@ Before this goes to `main`:
    - Backups: `age` is there, `BACKUP_FOLDER` and `BACKUP_KEY` are set, `BACKUP_KEEP` is 7 and `./lab-server timetable` has an hour. After `./lab-server nightly` the files in the folder end in `.age`.
    - `SIGN_UP=ask`, `SLEEP_AFTER_DAYS=14`, `LUFT_YAHOO=off`, and a model for Gotha in `gotha.env` with its prices and `GOTHA_BUDGET`. `PARTNERS.model` is the company behind that key, `PARTNERS.post` the one in `post.env`.
    - The secret `INBOX` is set at Cloudflare, or the letters of the watch below go nowhere.
-   - If the backups also go to another company (`after-backup`), the statement has to name it in all six languages.
+   - If the backups also go to another company (`after-backup`), the statement has to name it in all seven languages.
 4. The day in `updated` of the documents in `src/content/legal/` is the day of the opening, and `TERMS_DATE` on the server is the same.
 
 When the terms, the privacy statement or the rules for Gotha change later, change `TERMS_DATE` as well: whoever has an account is then asked once more.
@@ -98,12 +98,12 @@ Every five minutes the Worker looks whether the server is there (`worker/watch.j
 
 ## Languages
 
-The whole site stands in English, Spanish (`/es/`), Brazilian Portuguese (`/pt-br/`), German (`/de/`), French (`/fr/`) and Arabic (`/ar/`). The demo of Gotha, the documentation, the courses, their pictures and the jobs are in English only. A page keeps its English address after the language.
+The whole site stands in English, Spanish (`/es/`), Brazilian Portuguese (`/pt-br/`), German (`/de/`), French (`/fr/`), Arabic (`/ar/`) and Traditional Chinese (`/zh-hant/`). The demo of Gotha, the documentation, the courses, their pictures and the jobs are in English only. A page keeps its English address after the language.
 
-A person who opens an English address from outside is led to the language of their country, if the page exists in it (`worker/language.js`, the same file as in evakoroleva.com and modelsofmind.com). In the header, or in the menu on a phone, they can choose another.
+A person who opens an English address from outside is led to the language of their country, if the page exists in it (`worker/language.js`, the same file as in evakoroleva.com and modelsofmind.com). In the header, or in the menu on a phone, they can choose another: `src/components/Languages.astro` is the list, with a flag for each. Chinese has a round sign with 中 in place of a flag, because people in Taiwan, Hong Kong and Macau read it.
 
 - The words of a page are in `src/i18n/<language>.ts`, the page itself is in `src/pages/[...lang]/`. English is `en.ts`; the others have its shape.
-- A change in `en.ts` needs the same change in the other four. The build stops if a sentence, a link or a `{place for a number}` is missing.
+- A change in `en.ts` needs the same change in the other six. The build stops if a sentence, a link or a `{place for a number}` is missing.
 - It also stops if a registry in `src/data/registries.json`, a setup in `src/data/setups.json` or a version in `src/data/releases.json` has no words in a language: they go under `sources.words`, `setups.words` and `releases.words`.
 - Links to evakoroleva.com and modelsofmind.com are written with the English address. `src/middleware.ts` puts in the language of the page where that site speaks it.
 - Posts are in `src/content/blog/<language>/` and documents in `src/content/legal/<language>/`, under the file name of the English one. A post without a translation stands in English only.
@@ -111,6 +111,7 @@ A person who opens an English address from outside is led to the language of the
 - French puts a no-break space (U+00A0) before `:` `;` `?` `!` `%` `$` `€`, inside « » and between thousands. The narrow one (U+202F) is missing in the typeface.
 - Arabic runs from right to left: `dirOf` in `src/i18n/index.ts` turns the page. Write styles with `inline-start` and `inline-end` in place of left and right, and the page follows by itself. Charts, formulas, code and pictures of the programs stay as they are; the exceptions stand together at the end of `src/styles/global.css`.
 - Arabic is written with Western digits, a decimal point and `1,234`. Before a sign such as `−0.20`, `+$168` or `$250` goes the invisible mark U+200E, or the sign ends up on the wrong side of the number: `formats('ar').signed` puts it there, in a post it is `LRM` from `src/lib/format.ts`. The letters are IBM Plex Sans Arabic, called Plex Arabic in `src/styles/fonts.css`. It stands after Manrope in every font stack.
+- Chinese is written with traditional letters and the words of Taiwan, full-width marks (`，` `。` `：` `（）` `「」`) and a space between Chinese letters and Latin ones or digits. Pages and posts say 你, documents say 您. The letters are the ones of the device; `lang="zh-Hant"` picks the right ones. `src/lib/chinese.js` decides where a heading may break. Mainland China and Singapore read simplified letters, so their visitors get English.
 - A change in an English post or document needs the same change in its translations. Nothing checks that.
 - It cannot see a number that is out of date. How many registries and countries there are stands in every language, on the home page, on Gotha and on its sources.
 - Pictures for links in messages are in `public/og/<language>/`, with their headings in `python/cards.py`.
@@ -129,11 +130,11 @@ A person who opens an English address from outside is led to the language of the
 | What | Where |
 |---|---|
 | Colours and all styles | `src/styles/global.css` |
-| Texts of the pages, in six languages | `src/i18n/*.ts` |
+| Texts of the pages, in seven languages | `src/i18n/*.ts` |
 | Name and address | `src/lib/site.ts` |
 | Data for search engines | `src/lib/schema.ts` |
-| Privacy, terms and the other documents | `src/content/legal/`, in six languages; change `updated` with every change in what they say |
-| Google Analytics | `src/lib/count.ts`: not loaded where cookies need consent first (European Economic Area, United Kingdom, Switzerland). `/privacy/` describes it in six languages: change them together |
+| Privacy, terms and the other documents | `src/content/legal/`, in seven languages; change `updated` with every change in what they say |
+| Google Analytics | `src/lib/count.ts`: not loaded where cookies need consent first (European Economic Area, United Kingdom, Switzerland). `/privacy/` describes it in seven languages: change them together |
 | Versions of the programs | `src/data/releases.json`, from the changelogs of Gotha and Luft |
 | Address for security reports | `public/.well-known/security.txt` and its copy `public/security.txt`; renew `Expires` before December 2027 |
 | Logos, screenshots and the archive on `/press/` | `public/press`, written by `python/cards.py` |

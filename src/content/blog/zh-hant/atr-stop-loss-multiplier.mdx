@@ -1,0 +1,120 @@
+---
+title: "ATR 停損倍數：1.5、2 和 3 ATR 的停損多常被觸及"
+search: "ATR 停損倍數怎麼設？1.5、2、3 ATR 實測"
+summary: "2 ATR 的停損，抱 3 根 K 線時 100 筆交易有 9 筆被雜訊觸及，抱 48 根時有 65 筆。我們統計了 32 張圖表的觸及次數，也看了進場時段的影響。"
+topic: "Trading risk"
+date: "2026-12-25"
+sources:
+  - "價格：八個市場的 5 分鐘、15 分鐘、1 小時與日 K 線。期貨（NQ、ES、CL、GC、ZN）來自 Yahoo Finance，比特幣、以太幣與 Solana 來自幣安，全部到 2026 年 12 月 24 日為止。為本文計算。"
+  - "Wilder, J. W. (1978). <i>New Concepts in Technical Trading Systems</i>. Trend Research. 首次提出 ATR 的書。"
+  - "StockCharts. <i>Average True Range (ATR)</i>. Wilder 的定義與他的平滑法。<a href=\"https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/average-true-range-atr-and-average-true-range-percent-atrp\">chartschool.stockcharts.com</a>"
+  - "TradingView. <i>Average True Range (ATR)</i>. 其圖表預設的長度與平滑法。<a href=\"https://www.tradingview.com/support/solutions/43000501823-average-true-range-atr/\">tradingview.com</a>"
+  - "列出常用倍數的教學：<a href=\"https://www.daytrading.com/calculators/atr-stop-loss\">DayTrading.com</a>、<a href=\"https://www.quantvps.com/blog/atr-stop-loss\">QuantVPS</a>、<a href=\"https://crosstrade.io/learn/risk-management/stop-loss-placement\">CrossTrade</a>。2026 年 12 月 25 日查閱。"
+---
+
+import Bars from '../../../components/Bars.astro';
+import Eq from '../../../components/Eq.astro';
+import Figure from '../../../components/Figure.astro';
+import Key from '../../../components/Key.astro';
+import Table from '../../../components/Table.astro';
+import { formats } from '../../../lib/format';
+import d from '../../../generated/atr-stop.json';
+
+{/* Every number computed for this post comes from python/atr_stop.py. */}
+
+export const f = formats('zh-hant');
+export const hit = (m, k, of = d.hits) => of[d.held.indexOf(k)][d.times.indexOf(m)];
+export const quarter = (k) => f.n(d.quarter[d.held.indexOf(k)][0], 1);
+export const span = (k) => d.quarter_span.map((x) => f.n(x[d.held.indexOf(k)], 1)).join(' 到 ');
+export const nq = d.time.NQ;
+export const es = d.time.ES;
+export const at = (m, time) => m.rows.find((r) => r[0] === time);
+export const clock = (t) => { if (t === '0:00') return '午夜'; const [h, m] = t.split(':').map(Number); return `${h < 6 ? '凌晨' : h < 12 ? '上午' : h < 13 ? '中午' : h < 19 ? '下午' : '晚上'} ${h % 12 || 12}${m ? `:${String(m).padStart(2, '0')}` : ' 點'}`; };
+export const picked = ['0:00', '3:00', '6:30', '8:30', '9:00', '9:30', '10:00', '11:00', '12:30', '14:00', '15:00', '18:00', '20:00', '22:30'];
+export const lasts = { 3: '15 分鐘', 6: '30 分鐘', 12: '1 小時', 24: '2 小時', 48: '4 小時' };
+export const names = { NQ: '那斯達克 100（NQ）', ES: '標普 500（ES）', CL: '原油（CL）', GC: '黃金（GC）' };
+
+2 ATR 的停損，抱 3 根 K 線時，100 筆交易有 {hit(2, 3)} 筆被雜訊觸及，抱 12 根時有 {hit(2, 12)} 筆，抱 48 根時有 {hit(2, 48)} 筆。所以倍數要看你打算抱多久。如果希望雜訊每四次才觸及一次，抱 3 根 K 線大約用 {quarter(3)} ATR，6 根用 {quarter(6)}，12 根用 {quarter(12)}，24 根用 {quarter(24)}。
+
+在期貨的日內圖表上，時段同樣重要。同樣是 NQ 的 2 ATR 停損，紐約時間上午 9 點到 9:30 進場時，100 次有 {at(nq, '9:00')[1]} 次在一小時內被觸及；11 點到 11:30 進場時，100 次有 {at(nq, '11:00')[1]} 次。換什麼倍數都補救不了，因為 ATR 只認得已經走完的 K 線。
+
+<Key items={[
+  [`100 筆中 ${hit(2, 3)} 筆`, '2 ATR 的停損在 3 根 K 線內被觸及'],
+  [`100 筆中 ${hit(2, 12)} 筆`, '在 12 根 K 線內'],
+  [`100 筆中 ${hit(2, 48)} 筆`, '在 48 根 K 線內'],
+]} />
+
+## 1、1.5、2 或 3 ATR 的停損多常被觸及
+
+我們取了 {d.charts} 張圖表：八個市場，各有 5 分鐘、15 分鐘、1 小時與日 K 線，總共 {f.n(1000 * Math.floor(d.candles / 1000))} 根。每根 K 線收盤時，我們做多、放空各開一筆，停損設在 ATR(14) 的某個倍數。這些交易沒有任何看法，所以碰到停損的都是雜訊。
+
+<Table head={['抱幾根 K 線', '1 ATR', '1.5 ATR', '2 ATR', '3 ATR']} num={[1, 2, 3, 4]}
+  rows={d.held.map((k) => [String(k), ...[1, 1.5, 2, 3].map((m) => String(hit(m, k)))])} />
+
+表中是每 100 筆交易的觸及次數，取 {d.charts} 張圖表的平均。結果幾乎不受市場影響。有一半的圖表，結果和平均相差不超過 {d.typical} 次；抱 12 根 K 線的 2 ATR 停損，視圖表不同，100 筆交易有 {hit(2, 12, d.low)} 到 {hit(2, 12, d.high)} 筆被觸及。如果價格完全由擲硬幣產生，2 ATR 那一欄在 3、12、48 根 K 線時會是 {hit(2, 3, d.coin)}、{hit(2, 12, d.coin)} 和 {hit(2, 48, d.coin)}。
+
+一般的教學建議當沖用 1.5 到 2 ATR，波段用 2 到 3 ATR。我們讀的三篇都沒有說是抱幾根 K 線，而結果就取決於這一點。在 5 分鐘圖上做兩小時的當沖，前面還有 24 根 K 線。雜訊觸及 1.5 ATR 停損的情況是 100 次有 {hit(1.5, 24)} 次，2 ATR 的停損是 {hit(2, 24)} 次。
+
+## ATR 倍數該用多少
+
+先決定這筆交易可以抱多久，以及你能接受多常被雜訊停損出場，再從表中讀出倍數。
+
+<Table head={['抱幾根 K 線', '5 分鐘圖上的時間', '4 次觸及 1 次', '2 次觸及 1 次']} num={[2, 3]}
+  rows={d.held.map((k, i) => [String(k), lasts[k], `${f.n(d.quarter[i][0], 1)} ATR`, `${f.n(d.quarter[i][1], 1)} ATR`])} />
+
+4 次觸及 1 次的倍數有個簡短的公式，和表中數字相差不到 {d.rule_off}%：
+
+<Eq lines={['倍數 = 0.75 × √(K 線根數)', '12 根 K 線：0.75 × 3.46 = 2.6 ATR']} />
+
+開根號的意思是，倍數加倍，時間就能拉長到四倍。個別圖表和平均會有出入：抱 12 根 K 線需要 {span(12)} ATR，抱 48 根需要 {span(48)} ATR。
+
+停損放寬，部位就要縮小，否則撐住的機會提高了，虧損也跟著變大。從 1.5 ATR 換到 3 ATR，又想冒同樣金額的風險，部位就得減半。
+
+## ATR 停損與進場時段
+
+上面的表是所有時段的平均。在期貨的日內圖表上，這樣會蓋住最大的誤差。用 5 分鐘 K 線計算的 ATR(14)，有一半的數值來自最近 50 分鐘左右。紐約開盤前，它看到的是平靜的早晨；到了上午 11 點，它還記得開盤。
+
+<Figure title="NQ 同樣的 2 ATR 停損，依進場時段比較" sub="每 100 次進場，一小時內觸及停損的次數，5 分鐘圖，紐約時間">
+  <Bars slot="chart" rows={nq.rows.map((r) => [r[0], r[1]])} named={{ '9:00': '9 點', '11:00': '11 點', '20:00': '20 點' }} unit="次（每 100 次）" ticks={['0:00', '6:00', '12:00', '18:00']} />
+  {f.date(nq.from)}到 {f.date(nq.to)}，共 {nq.days} 個交易日，每根 5 分鐘 K 線收盤時各做多、放空一次。下午 4 點到 6 點以及晚上 11 點之後的進場沒有列入，因為後面大多不足一小時的價格。
+</Figure>
+
+<Table head={['進場時間起點（紐約時間）', 'NQ，每 100 次觸及', 'NQ，停損點數', 'ES，每 100 次觸及', 'ES，停損點數']} num={[1, 2, 3, 4]}
+  rows={picked.map((t) => [clock(t), String(at(nq, t)[1]), f.n(at(nq, t)[3]), String(at(es, t)[1]), f.n(at(es, t)[3], 1)])} />
+
+危險還在前面時，停損很窄；危險過去了，停損才變寬。上午 9 點到 9:30，NQ 的 2 ATR 停損是 {f.n(at(nq, '9:00')[3])} 點，而開盤還沒到。上午 11 點是 {f.n(at(nq, '11:00')[3])} 點，將近兩倍，市場卻正在平靜下來。
+
+原油和黃金也有同樣的規律。視半小時時段不同，100 次進場裡，原油觸及 {d.time.CL.atr[0]} 到 {d.time.CL.atr[1]} 次，黃金觸及 {d.time.GC.atr[0]} 到 {d.time.GC.atr[1]} 次。
+
+## 換 ATR 長度或交易時段也解決不了
+
+- **長度**：用 ATR(7)，NQ 一天之中每 100 次觸及 {nq.lengths[7][0]} 到 {nq.lengths[7][1]} 次，用 ATR(14) 是 {nq.lengths[14][0]} 到 {nq.lengths[14][1]} 次，用 ATR(50) 是 {nq.lengths[50][0]} 到 {nq.lengths[50][1]} 次。平均的期間越長，曲線越平滑，反應也越慢。
+- **夜盤 K 線**：只顯示正規交易時段的圖表，開盤後的 ATR 比較大，因為它記得的是昨天的正規時段，而不是夜盤。上午 9:35 到 9:55 進場的 NQ 交易，ATR 是 {f.n(nq.session[0][3])} 點，而不是 {f.n(nq.session[0][1])} 點；2 ATR 的停損 100 次有 {nq.session[0][4]} 次被觸及，而不是 {nq.session[0][2]} 次。到了下午 1 點，兩種圖表就一致了。
+
+第二點說明了為什麼兩個交易者設定相同，停損卻可能不同。如果你的停損在開盤時看起來不對，先檢查圖表有沒有包含夜盤。
+
+## 用前幾天的同一時段來設停損
+
+接下來的一小時，也可以用前幾天的同一時段來判斷。我們取最近兩週的交易日，量出每個進場時間之後一小時的波動幅度，再用平均值的一部分當作停損。
+
+<Table head={['每 100 次觸及，依半小時時段', '2 ATR', '前幾天的同一時段']} num={[1, 2]}
+  rows={Object.keys(names).map((k) => [names[k], `${d.time[k].atr[0]} 到 ${d.time[k].atr[1]}`, `${d.time[k].hour[0]} 到 ${d.time[k].hour[1]}`])} />
+
+以一整天來看，兩種停損被觸及的次數一樣，NQ 是 100 次有 {nq.share} 次。但在每個時段，第二種都更接近這個數字。每個半小時時段只有大約 {nq.days} 天，所以上下約 {nq.off} 次的差距屬於巧合。
+
+這四個市場可以套用一條簡單的規則：取那個小時平均波動幅度的 70% 當停損，一小時內 100 筆交易有 {Math.min(...Object.values(d.time).map((x) => x.seventy[0]))} 到 {Math.max(...Object.values(d.time).map((x) => x.seventy[0]))} 筆被觸及。NQ 和 ES 每個小時的典型波動幅度，在我們談[最佳交易時段](/zh-hant/blog/best-time-to-trade-nq-es-futures/)的文章裡。
+
+## ATR 停損太窄的代價
+
+- **本來會回來的交易**：在 12 根 K 線內觸及 1 ATR 停損的交易，100 筆裡有 {hit(1, 12, d.back)} 筆到第 12 根結束時其實是賺錢的。2 ATR 是 {hit(2, 12, d.back)} 筆，3 ATR 是 {hit(3, 12, d.back)} 筆。被停損的交易，大多數本來就會以虧損收場。
+- **手續費**：以常見的手續費加上兩邊各 1 個跳動點（tick）的滑價計算，ES 一進一出大約是 {f.n(d.cost.ES.points, 1)} 點。它的 5 分鐘圖上，典型的 ATR 是 {f.n(d.cost.ES.atr, 1)} 點，所以用 1 ATR 停損時，成本占風險的 {d.cost.ES.share[0]}%，用 2 ATR 時占 {d.cost.ES.share[2]}%。NQ 則是 {Math.round(d.cost.NQ.share[0])}% 和 {Math.round(d.cost.NQ.share[2])}%。
+
+這些數字都沒有說寬停損賺得比較多。它比較少被觸及，但每次虧得更多。
+
+## 測量方法
+
+ATR(14) 採用 Wilder 的平滑法，也就是 TradingView 的預設。K 線碰到停損就算觸及。期貨的日線圖回溯到 2000 年，小時圖回溯兩年，5 分鐘圖回溯兩個月。依時段統計的數字從 {f.date(nq.from)}開始。加密貨幣的日線圖回溯到 2019 年，小時圖回溯五年，5 分鐘圖回溯六個月。這 {d.charts} 張圖表並非彼此獨立，因為 NQ 和 ES 會一起動，同樣的幾週也會出現在不同週期的 K 線裡。我們排除了 {d.left_out} 根價格明顯有誤的 K 線。
+
+四個市場那張表所用的波動幅度比例，是用受測的同兩個月訂出來的，拿來比較的 ATR 倍數也一樣。真正有優勢的交易，被停損的次數會比這些少。你的交易有多常被停損，只有你自己的交易紀錄能回答。
+
+以上是關於過去的數字，不是買賣建議。[Luft](/zh-hant/luft/) 用兩種來源估計雜訊：最近的 K 線，以及前幾天的同一時段。要求它給出 ES 在 15 分鐘內 4 次觸及 1 次的停損時，實際觸及的比例視時段不同，是 22% 到 28%。用 ATR 則是 9% 到 49%。

@@ -1,0 +1,165 @@
+---
+title: "各國實質受益人登記：哪些對外開放"
+search: "各國實質受益人登記資料庫查詢"
+summary: "歐盟 27 國的實質受益人登記資料庫中，有五個不問理由就公開公司的擁有者。本文列出各國現況，說明需要理由時如何申請，以及歐盟以外的國家該怎麼查。"
+topic: "Due diligence"
+date: "2026-12-25"
+sources:
+  - "Directive (EU) 2024/1640, 第 11 至 15 條。<a href=\"https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A32024L1640\">eur-lex.europa.eu</a>"
+  - "European Commission. <i>Infringements decisions</i>, 2026 年 9 月 25 日：去函 18 個尚未通報完整轉化這些條文的國家。<a href=\"https://ec.europa.eu/commission/presscorner/api/files/document/print/es/inf_26_1834/INF_26_1834_EN.pdf\">ec.europa.eu，PDF</a>"
+  - "愛沙尼亞。<i>Change in access to beneficial ownership data from 10 July 2026</i>. <a href=\"https://abiinfo.rik.ee/en/node/366\">abiinfo.rik.ee</a>。2026 年 12 月 25 日的檔案：<a href=\"https://avaandmed.ariregister.rik.ee/en/downloading-open-data\">avaandmed.ariregister.rik.ee</a>"
+  - "拉脫維亞。<i>Beneficial owners</i>, 以 CC0 授權的開放資料。<a href=\"https://data.gov.lv/dati/lv/dataset/patiesie-labuma-guveji\">data.gov.lv</a>。關於處境危險的實質受益人的規定：<a href=\"https://www.ur.gov.lv/en/explanation-beneficial-owners\">ur.gov.lv</a>"
+  - "Gazeta Prawna, 關於波蘭總統 2026 年 12 月 22 日簽署的十項法律，波蘭文。<a href=\"https://www.gazetaprawna.pl/prawnik/legislacja/artykuly/11421712,prezydent-karol-nawrocki-podpisal-dziesiec-ustaw-zamrozenie-cen-gazu-2027-leki-esg-zabytki.html\">gazetaprawna.pl</a>"
+  - "BTA. <i>Government approves amendments to Measures Against Money Laundering Act</i>, 2026 年 12 月 16 日，讀自搜尋結果。<a href=\"https://www.bta.bg/en/news/bulgaria/1268737-government-approves-amendments-to-measures-against-money-laundering-act\">bta.bg</a>"
+  - "丹麥商業管理局。查閱實質受益人資料的指引，第 1.3.3 節，丹麥文。<a href=\"https://erhvervsstyrelsen.dk/vejledning-adgang-til-oplysninger-om-reelle-ejere\">erhvervsstyrelsen.dk</a>"
+  - "荷蘭。2026 年 12 月 2 日的法令，Staatsblad 2026, 440, 荷蘭文。<a href=\"https://zoek.officielebekendmakingen.nl/stb-2026-440.html\">officielebekendmakingen.nl</a>"
+  - "斯洛伐克。第 73/2026 號法律，第 7b 條，斯洛伐克文。<a href=\"https://static.slov-lex.sk/pdf/SK/ZZ/2026/73/ZZ_2026_73.pdf\">slov-lex.sk，PDF</a>"
+  - "捷克金融情報中心。2025 年 12 月 17 日以後登記資料庫的相關資訊，捷克文。<a href=\"https://fau.gov.cz/assets/cs/cmsmedia/Souhrnn%C3%A9%20informace%20k%20ESM.pdf\">fau.gov.cz，PDF</a>"
+  - "Transparency International. <i>Testing progress on legitimate interest access</i>, 2025 年 9 月 30 日。<a href=\"https://www.transparency.org/en/news/countdown-to-new-eu-beneficial-ownership-rules\">transparency.org</a>"
+  - "Kyckr, 販售公司資料的業者。2026 年 7 月、8 月和 11 月從英國測試全部 27 個登記資料庫。<a href=\"https://kyckr.com/guides-and-reports/eu-ubo-register-access-for-obliged-entities\">kyckr.com</a>"
+  - "Cayman Finance, 關於開放查閱的頭 14 個月，2026 年 6 月 30 日。<a href=\"https://caymanfinance.ky/2026/06/30/legitimate-access-to-caymans-beneficial-ownership-regime-in-practice-what-the-first-14-months-tell-us/\">caymanfinance.ky</a>"
+  - "德國。<a href=\"https://www.gesetze-im-internet.de/gmbhg/__40.html\">GmbHG 第 40 條</a>，股東名單，以及 <a href=\"https://www.gesetze-im-internet.de/hgb/__9.html\">HGB 第 9 條</a>，誰可以查閱，德文"
+---
+
+import Key from '../../../components/Key.astro';
+import Table from '../../../components/Table.astro';
+import d from '../../../generated/registers.json';
+import { formats } from '../../../lib/format';
+
+{/* The Latvian counts come from python/registers.py. The rules were read on the pages the tables link to. */}
+
+export const f = formats('zh-hant');
+export const link = (url, text) => `<a href="${url}">${text}</a>`;
+export const share = f.n((100 * d.limited.with_owner) / d.limited.active, 1);
+export const tested = 'https://kyckr.com/guides-and-reports/eu-ubo-register-access-for-obliged-entities';
+export const names = { Lithuania: '立陶宛', Estonia: '愛沙尼亞', Germany: '德國', Sweden: '瑞典', Denmark: '丹麥', Italy: '義大利', Finland: '芬蘭', Netherlands: '荷蘭', Cyprus: '賽普勒斯' };
+
+截至 {f.date(d.date)}，歐盟 27 國中有五國讓人查詢公司的實質受益人，而且不問你為什麼想知道：拉脫維亞、愛沙尼亞、波蘭、保加利亞和克羅埃西亞。另外二十國必須提出申請並說明理由。義大利的登記資料庫暫停使用，捷克的一般民眾則得透過法院。
+
+官方網頁對自家登記資料庫的說法，不一定正確。愛沙尼亞曾宣布在 2026 年 7 月 10 日關閉。12 月 25 日，我們沒有登入就打開了當地一家銀行的頁面，實質受益人那一欄還在上面。
+
+<Key items={[
+  ['5 / 27', '個歐盟國家的登記資料庫不問理由就公開實質受益人'],
+  ['2027/10/1', '波蘭的登記資料庫從這一天起不再對一般民眾開放'],
+  [f.n(d.closed.n), '筆拉脫維亞的公開登記，當事人住在登記資料庫不開放的歐盟國家'],
+]} />
+
+## 歐盟：人人都能查的登記資料庫
+
+<Table head={['國家', '如何查詢', '變動']} rows={[
+  [link('https://data.gov.lv/dati/lv/dataset/patiesie-labuma-guveji', '拉脫維亞'), '整個資料庫就是一個檔案，不必登入', '自 2026 年 7 月 1 日起，處境危險的實質受益人可以申請隱藏資料'],
+  [link('https://ariregister.rik.ee/eng', '愛沙尼亞'), '在每家公司的頁面上，也有檔案', '宣布 2026 年 7 月 10 日關閉，至今沒有執行'],
+  [link('https://crbr.podatki.gov.pl/adcrbr/#/', '波蘭'), '用公司查詢，或用個人識別號碼或出生日期查詢', '2027 年 10 月 1 日關閉'],
+  [link('https://portal.registryagency.bg/CR/en/Reports/VerificationPersonOrg', '保加利亞'), '在每家公司的頁面上', '政府在 2026 年 12 月 16 日通過限制查閱的法案'],
+  [link('https://gov.hr/hr/registar-stvarnih-vlasnika/2170?lang=hr', '克羅埃西亞'), '免費，須以克羅埃西亞或其他歐盟國家的電子身分登入', '我們沒有找到關閉的計畫'],
+]} />
+
+前四個我們都親自打開過。拉脫維亞的檔案和網站並不一致：網站要先登入才顯示個人，載有同樣姓名的檔案卻人人都能打開。
+
+## 歐盟：需要說明理由的登記資料庫
+
+星號表示我們找不到可以閱讀的官方網頁，該列的內容依據律師事務所的資料，或是 2026 年下半年[從英國所做的測試](https://kyckr.com/guides-and-reports/eu-ubo-register-access-for-obliged-entities)。
+
+<Table head={['國家', '實際情形']} rows={[
+  [link('https://www.bmf.gv.at/services/wiereg/berechtigtes-Interesse.html', '奧地利'), '自 2026 年 11 月 5 日起。以歐盟電子身分線上申請，須附證明'],
+  [link('https://www.legal500.com/intelligence/belgium/corporate-commercial-law/can-anyone-access-the-ubo-register', '比利時') + '&nbsp;*', '一次查一家公司，須有比利時或其他歐盟國家的電子身分'],
+  [link(tested, '賽普勒斯') + '&nbsp;*', '2026 年 3 月已經入法。到了 8 月，仍然沒有申請管道'],
+  [link('https://erhvervsstyrelsen.dk/vejledning-adgang-til-oplysninger-om-reelle-ejere', '丹麥'), '自 2025 年 9 月 1 日起。以 MitID 或其他歐盟電子身分登入，選擇理由，並簽署聲明'],
+  [link('https://www.prh.fi/en/companiesandorganisations/beneficial_owner_details/information_services_and_details.html', '芬蘭'), '單一公司的登記摘錄，只限洗錢防制法所定的用途'],
+  [link('https://www.inpi.fr/ressources/formalites-dentreprises/beneficiaires-effectifs', '法國'), '免費。向 INPI 提交表格，之後可查閱三年'],
+  [link('https://www.gesetze-im-internet.de/gwg_2017/__23.html', '德國'), '線上註冊並證明正當利益。每份摘錄都要收費'],
+  [link(tested, '希臘') + '&nbsp;*', '自 2025 年 12 月起。登入需要希臘的稅務帳號'],
+  [link('https://net.jogtar.hu/jogszabaly?docid=a2100043.tv', '匈牙利'), '由部長在 30 天內決定。須付費'],
+  [link('https://www.irishstatutebook.ie/eli/2026/si/406/made/en/print', '愛爾蘭'), '須取得證明，最長三年有效'],
+  [link(tested, '立陶宛') + '&nbsp;*', '以歐盟電子身分登入，須付費'],
+  [link('https://www.aoshearman.com/en/insights/ao-shearman-in-luxembourg/luxembourg-adapts-its-rcs-and-rbe-legislations-after-cjeu-ruling', '盧森堡') + '&nbsp;*', '自 2025 年 2 月起。入口網站要有電子憑證才打得開'],
+  [link('https://www.mbr.mt/post/informative-note-entry-into-force-of-legislation-3', '馬爾他'), '自 2026 年 7 月 10 日起適用新規則。以電子郵件申請'],
+  [link('https://zoek.officielebekendmakingen.nl/stb-2026-440.html', '荷蘭'), '規則自 2026 年 12 月 10 日起生效。登記機關先前預告，無法及時就緒'],
+  [link('https://files.diariodarepublica.pt/1s/2025/10/20700/0002200025.pdf', '葡萄牙'), '2025 年 10 月的法令要求說明理由。申請方式留待另一項命令規定'],
+  [link(tested, '羅馬尼亞') + '&nbsp;*', '自 2025 年 5 月起。線上申請，附上證明正當利益的文件，須付費'],
+  [link('https://static.slov-lex.sk/pdf/SK/ZZ/2026/73/ZZ_2026_73.pdf', '斯洛伐克'), '自 2026 年 6 月 1 日起。書面申請，最多十家公司'],
+  [link('https://www.ajpes.si/Registri/Drugi_registri/Register_dejanskih_lastnikov/Pogosta_vprasanja', '斯洛維尼亞'), '簽名的申請書，可以線上、用電子郵件或郵寄提出'],
+  [link('https://www.mjusticia.gob.es/ciudadania/tramites/registro-central-titularidades-reales', '西班牙'), '自 2023 年 10 月起。只能線上申請，須有電子身分'],
+  [link('https://data.riksdagen.se/dokument/HD01FiU35.html', '瑞典'), '自 2026 年 7 月 1 日起規則更嚴。要先獲得許可，才能線上查詢'],
+]} />
+
+剩下的兩國：
+
+- **義大利**：最高行政法院（Consiglio di Stato）下令登記資料庫暫停使用，[目前誰都無法查詢](https://titolareeffettivo.registroimprese.it/home)。[下次開庭](https://www.cn.camcom.it/registro-imprese/titolare-effettivo)定在 2027 年 5 月。
+- **捷克**：[登記資料庫](https://esm.justice.cz/)自 2025 年 12 月 17 日起不再對一般民眾開放。政府機關和負有洗錢防制義務的業者仍可查閱，其他人必須向法院證明正當利益。
+
+這一切都源自歐盟法院 2022 年 11 月 22 日的判決，它終結了向所有人公開實質受益人的義務。新規則應在 2026 年 7 月 10 日以前納入各國法律。9 月，歐盟執委會去函 18 個尚未全部通報的國家，所以預料還會有變動。
+
+## 什麼算是理由
+
+指令稱之為「正當利益」（legitimate interest），並把它和洗錢及其背後的犯罪連在一起。指令列出的對象中，有三類和一般讀者有關：
+
+- 報導這個主題的記者；
+- 投入這個主題的公民社會組織和研究人員；
+- 可能與這家公司往來、想排除洗錢關聯的任何人。
+
+其他人也可以申請，由機關逐案審查。丹麥的主管機關用修屋頂來解釋第三類：如果你請三家業者估價，就可以查這三家的實質受益人。對競爭對手的老闆感到好奇，不算理由。
+
+需要準備的東西：
+
+1. **你是誰、做什麼**：身分證明文件或電子身分。以記者或研究人員的身分申請時，還要附上職業證明。
+2. **你和這家公司的關係**：斯洛伐克的法律接受合約草稿。還沒有草稿的話，就附上報價，或討論這筆交易的信件。
+3. **確切的公司**：名稱和登記編號。多數登記機關逐家審核。
+
+你會得到姓名、出生年月、居住國、國籍，以及權益的大小和種類，不會得到地址。
+
+自 2026 年 11 月 10 日起，登記機關必須在 12 個工作天內答覆，申請太多時可以延長兩次。核准的效力為三年，之後再申請，最多 7 個工作天。歐盟某一國登記機關對你身分的認定，在其他國家也算數，你和每家公司的關係則要重新審查。
+
+**對方可能會知道你查過**：登記機關不會通知公司，但會保留查閱者名單。實質受益人若依個人資料保護法要求查看，登記機關就必須告知。記者和公民社會組織只會以職業顯示。
+
+## 實際申請的結果
+
+國際透明組織（Transparency International）在 2025 年向 14 國提出申請，當時新的期限還沒有生效。瑞典立刻答覆，比利時不到一週，法國和奧地利約 20 天。愛爾蘭當天就拒絕，匈牙利在四個月後拒絕。
+
+歐盟國家的電子身分，和理由同樣重要。在英國測試的人，過不了奧地利、比利時、立陶宛、盧森堡、羅馬尼亞、斯洛維尼亞、西班牙和瑞典的登入關卡。丹麥和馬爾他接受用電子郵件申請，斯洛維尼亞的登記機關則說可以郵寄。
+
+## 歐盟以外
+
+這裡只列出一部分，不是全世界。
+
+<Table head={['國家或地區', '誰看得到實質受益人']} rows={[
+  [link('https://www.gov.uk/guidance/people-with-significant-control-pscs', '英國'), '任何人，免費。持有超過 25%'],
+  [link('https://bor.cac.gov.ng/', '奈及利亞'), '任何人。持有 5% 以上'],
+  [link('https://ised-isde.canada.ca/site/corporations-canada/en/individuals-significant-control', '加拿大，聯邦公司'), '任何人，但只看得到部分紀錄。持有 25% 以上'],
+  [link('https://www.quebec.ca/en/businesses-and-self-employed-workers/find-information-about-enterprise/search-enterprise-register/find-an-enterprise', '加拿大，魁北克'), '任何人，免費。也可以用人名搜尋'],
+  [link('https://lovdata.no/dokument/SF/forskrift/2021-06-21-2056', '挪威'), '政府機關、負有洗錢防制義務的業者、媒體、大學和部分公民社會組織'],
+  [link('https://caymanfinance.ky/2026/06/30/legitimate-access-to-caymans-beneficial-ownership-regime-in-practice-what-the-first-14-months-tell-us/', '開曼群島'), '有理由的人，每家公司約 US$91。開放 14 個月，到 2026 年 5 月 7 日為止收到 12 件申請'],
+  [link('https://www.sif.admin.ch/en/anti-money-laundering-act-amla', '瑞士'), '一般民眾看不到。法律自 2026 年 10 月 1 日起生效'],
+  [link('https://www.acra.gov.sg/news-events/news-announcements/563/', '新加坡'), '僅限執法機關'],
+  [link('https://www.cr.gov.hk/en/legislation/scr/faq.htm', '香港'), '僅限執法機關。每家公司自行備存登記冊'],
+  [link('https://www.fincen.gov/boi', '美國'), '美國公司的資料，誰都看不到。這些公司不必申報實質受益人'],
+]} />
+
+有兩個地方另有專文：[卑詩省](/zh-hant/blog/how-to-find-out-who-owns-a-company/#卑詩省)和[阿拉伯聯合大公國](/zh-hant/blog/how-to-check-if-a-company-is-legit-in-uae/)。
+
+## 本國查不到的人，出現在開放的資料庫裡
+
+本國的登記資料庫關閉了，也遮不住一個人在鄰國擁有什麼。拉脫維亞的檔案每天更新，所以我們在 {f.date(d.date)}數了一遍。
+
+檔案裡有 {f.n(d.owners)} 筆登記，涵蓋 {f.n(d.firms)} 家公司和其他組織。{f.n(d.limited.active)} 家營運中的有限公司裡，{share}% 登記了實質受益人。有 {f.n(d.abroad.n)} 筆登記的當事人住在拉脫維亞境外，其中 {f.n(d.closed.n)} 筆的當事人住在 22 個登記資料庫不開放的歐盟國家。
+
+<Table num={[1, 2]} head={['實質受益人的居住國', '登記筆數', '拉脫維亞公司數']} rows={d.places.map(([c, n, x]) => [names[c] ?? c, f.n(n), f.n(x)])} />
+
+一筆登記不等於一個人。擁有三家公司的人，在檔案裡會出現三次。檔案也沒有說同一個人在本國擁有什麼。它給你的是全名、國籍、居住國，而在境外人士的登記中，{Math.round((100 * d.born) / d.abroad.n)}% 還有出生年月。這有助於區分兩個同名的人。
+
+## 登記資料庫不對你開放時
+
+1. **改找股東**：股東往往在另一個登記資料庫裡。德國的 GmbH（有限公司）必須申報股東名單，載明姓名、出生日期和居住地，任何人為了了解情況而查閱，商業登記處都會提供。
+2. **找開放國家的子公司**：在保加利亞，Nestlé Bulgaria 的頁面寫出它上面的兩家瑞士公司，其中一家附有登記編號，一路通到上市的母公司。
+3. **查政府採購合約**：斯洛伐克有公開的[公部門合作對象登記](https://rpvs.gov.sk/rpvs/)，寫出和政府做生意的公司背後的實質受益人。
+4. **請公司提供自己的登記摘錄**：在芬蘭，公司的經營者可以免費下載，而且有英文版。對方要是拒絕，也等於告訴了你一些事。
+
+這些登記資料庫都不能證明上面寫的就是真正的實質受益人。裡面存的是公司自己申報的內容。
+
+## 我們無法確認的事
+
+- 標有星號的各列，以及克羅埃西亞，我們沒有在那裡登入。
+- 愛沙尼亞為什麼還開放。從英國所做的測試說，主管部會在 7 月延後了這項變更。我們沒有找到相關的官方網頁，所以資料庫隨時可能關閉。
+- 荷蘭和斯洛伐克的登記機關，是否已經開始答覆一般民眾的申請。規則允許，但荷蘭的登記機關說過會延遲，而 8 月的測試在斯洛伐克找不到申請管道。
+
+[Gotha](/zh-hant/gotha/) 讀取 20 個國家和地區的登記資料，包括拉脫維亞和愛沙尼亞，並保留每筆紀錄的連結。請看[完整清單](/zh-hant/gotha/sources/)。

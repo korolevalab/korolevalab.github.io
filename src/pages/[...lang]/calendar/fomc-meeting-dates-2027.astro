@@ -13,7 +13,7 @@ const t = words[lang].calendar.fomc, f = formats(lang);
 const SEP = ['03', '06', '09', '11'];
 const rows = S.fomc.map((m) => [
   f.span(m.date), isDecision(m) ? f.day(m.date) : t.none, isDecision(m) ? f.day(addDays(m.date, 21)) : '–',
-  [SEP.includes(m.date.slice(5, 7)) && t.sep, m.note && word(t.notes, m.note)].filter(Boolean).join('. ') || '–',
+  [SEP.includes(m.date.slice(5, 7)) && t.sep, m.note && word(t.notes, m.note)].filter(Boolean).join(lang === 'zh-hant' ? '。' : '. ') || '–',
 ]);
 const values = { n: decisions.length, count: f.word(decisions.length), last: f.inText(decisions.at(-1)!.date) };
 const urls = [S.sources.fed, S.sources.press, 'https://www.federalreserve.gov/newsevents/pressreleases/monetary20250905a.htm'];

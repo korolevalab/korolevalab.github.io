@@ -1,0 +1,106 @@
+---
+title: "RSI 在 5 分鐘圖上有用嗎？我們統計了 14,335 筆交易"
+search: "RSI 在 5 分鐘 K 線上有用嗎？"
+summary: "我們在八個市場測試 RSI(14)、RSI(2) 和 RSI 背離。扣除成本前，這些訊號幾乎沒有價值。扣除成本後，平均每筆交易虧掉所承擔風險的三分之一。"
+topic: "Testing strategies"
+date: "2026-12-25"
+sources:
+  - "價格：幣安永續合約（比特幣、以太幣、Solana）與 Yahoo Finance（近月期貨合約），截至 2026 年 12 月 24 日。所有結果均為本文和 Luft 的檢驗而計算。"
+  - "Wilder, J. W. (1978). <i>New Concepts in Technical Trading Systems</i>. Trend Research. 首次介紹 RSI 與 ATR 的書。"
+  - "Connors, L. and Alvarez, C. (2009). <i>Short Term Trading Strategies That Work</i>. TradingMarkets. 兩期 RSI。"
+---
+
+import Key from '../../../components/Key.astro';
+import Table from '../../../components/Table.astro';
+import { formats } from '../../../lib/format';
+import { r as R, TFS } from '../../../lib/setups';
+import d from '../../../generated/rsi.json';
+
+{/* Every number computed for this post comes from python/rsi.py and from the exam of Luft. */}
+
+export const f = formats('zh-hant');
+export const big = (x) => f.n(x);
+export const v = d.versions;
+export const net = ['rsi', 'rsi2', 'divergence'].reduce((sum, k) => sum + d.setups[k]['5m'].n * d.setups[k]['5m'].net, 0) / d.total;
+export const market = (name) => d.markets.find((m) => m.name === name);
+export const btc = market('Bitcoin perpetual');
+export const es = market('E-mini S&P 500');
+export const nq = market('E-mini Nasdaq 100');
+export const names = { 'Bitcoin perpetual': '比特幣永續合約', 'Ether perpetual': '以太幣永續合約', 'Solana perpetual': 'Solana 永續合約', 'E-mini S&P 500': 'E-mini 標普 500', 'E-mini Nasdaq 100': 'E-mini 那斯達克 100', 'Crude oil': '原油', Gold: '黃金', '10-year Treasury note': '10 年期美國公債' };
+export const frames = { '5m': '5 分鐘', '15m': '15 分鐘', '1h': '1 小時', '4h': '4 小時', '1d': '1 天' };
+
+單獨使用的話，沒有用。我們挑出多數交易者都知道的三種 RSI 訊號，在八個市場的 5 分鐘 K 線上照著交易，總共 {big(d.total)} 筆。扣除成本前，這些訊號幾乎沒有價值。扣除手續費和滑價後，平均每筆交易虧掉約三分之一的風險金額。
+
+細節比結論更有用。在成本低的市場，RSI 造成的損害最小。其中一個版本在指數期貨上的表現夠好，值得再看一次。還有，在回測中勝出的設定，之後很少還是贏家。
+
+<Key items={[
+  [big(d.total), '筆依 RSI 訊號所做的 5 分鐘 K 線交易'],
+  [`${R(net)} R`, '扣除成本後，每筆交易的平均結果'],
+  [`${v.all.older_up} / ${v.all.tried}`, '八個市場合計有賺錢的 RSI 設定'],
+]} />
+
+結果以 R 表示，也就是進場價到停損價的距離。如果承擔 $250 的風險，{R(net)} R 就是每筆虧損約 ${Math.round(-net * 250)}。
+
+## 我們測試了什麼
+
+- **RSI(14)，以 30 和 70 為界**：RSI 回升到 30 以上時買進，回落到 70 以下時放空。
+- **RSI(2) 加上趨勢濾網**：價格位於 200 根 K 線的均線之上，且兩根 K 線的 RSI 跌破 10 時買進，放空則相反。這條規則因 Larry Connors 而流行。
+- **RSI 背離**：價格的低點更低、RSI 的低點卻更高時買進，高點則相反。
+
+每筆交易都在下一根 K 線開盤時進場。停損距離是兩根平均 K 線（ATR），目標價與停損等距，16 根 K 線後平倉。每次成交都計入手續費和滑價，停損單的滑價是其他委託單的兩倍。
+
+## RSI(14) 在各市場的結果
+
+<Table head={['市場', '交易筆數', '勝率', '扣除成本前', '扣除成本後', '成本占停損的比例']} num={[1, 2, 3, 4, 5]}
+  rows={d.markets.map((m) => [names[m.name] ?? m.name, big(m.n), `${m.win}%`, R(m.gross), R(m.net), `${m.cost}%`])} />
+
+「扣除成本前」那一欄都是零上下的小數字，「扣除成本後」則跟著最後一欄走。在 5 分鐘圖上，停損很近，手續費卻不變，所以一筆比特幣交易才剛開始，就已經花掉 {btc.cost}% 的風險額度。那斯達克期貨則是 {nq.cost}%。
+
+這就是 RSI 在 NQ 和 ES 上看起來無害的原因。它在 NQ 每筆虧 {R(Math.abs(nq.net)).slice(1)} R，在 ES 每筆虧 {R(Math.abs(es.net)).slice(1)} R。獲利和虧損在這兩個市場幾乎互相抵銷，交易者可能要花上好幾個月，才發現什麼都沒剩下。
+
+## 接下來一小時，價格怎麼走
+
+RSI 低於 30 一般解讀為「超賣」，照理接著該反彈。我們統計了 RSI 重新站上 30 一小時後，價格走高的比例。
+
+<Table head={['市場', 'RSI 回到 30 以上，一小時後走高', 'RSI 跌回 70 以下之後', '任一根 K 線之後']} num={[1, 2, 3]}
+  rows={d.next.map((m) => [names[m.name] ?? m.name, `${big(m.after30[0])} 次中的 ${m.after30[1]}%`, `${big(m.after70[0])} 次中的 ${m.after70[1]}%`, `${m.any[1]}%`])} />
+
+在 ES，100 次中有 {d.next[0].after30[1]} 次走高，而任一根 K 線之後是 {d.next[0].any[1]} 次。訊號只有 {d.next[0].after30[0]} 個時，公正的硬幣大約每 11 輪就有一輪能擲出同樣好的成績。比特幣的訊號將近五倍之多，反彈就完全看不到了。
+
+RSI 跌回 70 以下，應該是下跌的預告。但在 ES 和 NQ，一小時後價格仍然走高的情況超過一半。只有比特幣跌的次數比漲的略多。
+
+## 換別的設定會更好嗎？
+
+關於 RSI 的建議，多半是在談設定：用 9 取代 14，用 20 和 80 取代 30 和 70，只順著趨勢做。所以我們試了 168 個版本：期數從 2 到 21，界線從 10/90 到 35/65，在進入超買超賣區時或離開時進場，加上或不加 200 根 K 線的均線。其中 {v.all.tried} 個交易次數夠多，足以在全部八個市場評判。我們把歷史資料切成兩半，先看較舊的一半。
+
+**八個市場合計，{v.all.tried} 個版本中{v.all.older_up === 0 ? '沒有一個' : `有 ${v.all.older_up} 個`}賺錢**，而且我們還可以任意挑最好的那個。
+
+**只看 ES 和 NQ，{v.index.tried} 個版本中有 {v.index.older_up} 個賺錢**。其中最好的十個，在較舊的一半每筆賺 {R(v.index.top_older)} R。同樣這十個，在較新的一半每筆賺 {R(v.index.top_newer)} R。優勢中約有四分之三，只是搜尋時的運氣。
+
+有一個版本守住了成績。RSI({v.held.period}) 回到 {v.held.level} 以上時買進、跌回 {100 - v.held.level} 以下時放空，在較舊的一半每筆賺 {R(v.held.older)} R，在較新的一半賺 {R(v.held.newer)} R，60 天內共 {v.held.n} 筆交易。為了看出這代表多少意義，我們把所有版本的訊號隨機移到其他時間，再把整個搜尋重複 {v.luck.runs} 次。每 100 次搜尋中有 {v.luck.as_good} 次，即使訊號毫無意義，也有某個版本在兩半資料上都至少一樣好。一般的界線是 100 次中 5 次。這個版本值得拿新的價格繼續觀察，但還不足以投入資金。
+
+## 15 分鐘、1 小時和日線圖上的 RSI
+
+同樣三種訊號，八個市場全部計入，扣除成本後的平均結果，單位為 R。
+
+<Table head={['訊號', ...TFS.map(([tf]) => frames[tf])]} num={[1, 2, 3, 4, 5]}
+  rows={[['RSI(14)', 'rsi'], ['RSI(2)', 'rsi2'], ['背離', 'divergence']].map(([name, k]) => [name, ...TFS.map(([tf]) => R(d.setups[k][tf].net))])} />
+
+較長的 K 線虧得較少，因為停損較寬，同樣的成本占比就較小。15 個結果沒有一個高於零。
+
+RSI 最接近有效的地方，就是 Connors 使用它的地方：標普 500 日線上的 RSI(2)。歷史資料自 {d.daily.from} 年開始，它在較舊的一半每筆賺 {R(d.daily.older)} R，在較新的一半賺 {R(d.daily.newer)} R，總共 {d.daily.n} 筆交易。標普 500 在這段期間大部分時候也在上漲。和在其他任何一天買進相比，較新那一半的優勢，單憑運氣在 100 次中也會出現 {d.daily.p.toFixed(0)} 次。
+
+我們沒有測試 1 分鐘圖。那裡的交易成本一樣，停損又更近，所以看各市場的那張表，就大致知道會是什麼結果。
+
+## 如何測試你自己的 RSI 規則
+
+1. **先把規則寫下來**，包括進場、停損、出場和市場，寫到電腦也能照著交易。
+2. **計入真實成本**。把一次來回的手續費和滑價，除以進場價到停損價的距離。超過 10% 時，規則要有很大的優勢才撐得下去。
+3. **數清楚你試過幾個版本**。試了四十種設定、留下一種，就是一次搜尋，而四十種裡最好的那個，就算毫無優勢也會很好看。[縮減夏普比率](/zh-hant/blog/deflated-sharpe-ratio/)能把這件事變成數字。
+4. **把最新的價格鎖起來**，等規則定案後再看，而且只看一次。
+
+## 這項測試沒有回答的問題
+
+期貨的 5 分鐘 K 線只涵蓋 60 天，RSI(14) 在每個市場約有 250 筆交易，所以 ES 或 NQ 的微小優勢可能還藏在裡面。每種訊號的出場方式都相同，而把 RSI 和其他資訊結合的交易者，做的是我們沒有測試過的交易。「未獲證明」的分量，比不上「證明無用」。
+
+這些結果都是模擬，是事後算出來的，不構成買賣建議。這三種 RSI 訊號都在 [Luft](/zh-hant/luft/) 檢驗過的 [32 種熱門交易型態](/zh-hant/luft/tested-setups/)之列，至今沒有一種通過。沒有通過的交易型態，Luft 絕不會建議用來交易。

@@ -47,23 +47,30 @@ details.menu summary { list-style: none; cursor: pointer; font-weight: 700; padd
 details.menu summary::-webkit-details-marker { display: none; }
 details.menu nav { position: absolute; left: 20px; right: 20px; top: 62px; background: var(--ink); color: #fff; border-radius: 10px; padding: 10px 0; }
 details.menu nav > a { display: block; padding: 13px 22px; font-weight: 600; font-size: 18px; }
-details.menu .langs { gap: clamp(0px, (100vw - 312px) / 5, 10px); margin-top: 8px; padding: 12px 16px 8px; border-top: 1px solid var(--plum-line); }
-details.menu .langs a, details.menu .langs span { width: 40px; height: 44px; }
-details.menu .langs svg { width: 25px; height: 25px; }
-details.menu .langs span svg { box-shadow: 0 0 0 2.5px var(--ink), 0 0 0 4px var(--lilac); }
-/* the languages: round flags, the current one in a ring */
-.langs { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
-.langs a, .langs span { display: grid; place-items: center; width: 28px; height: 36px; }
-.langs svg { display: block; width: 19px; height: 19px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(23, 19, 31, .12); transition: transform .2s; }
-.langs a:hover svg { transform: scale(1.14); }
-.langs span svg { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--violet); }
-.langs b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-header.top .wrap > .langs { margin-block: 0; margin-inline: 22px -5px; }
+details.menu .langs { display: grid; grid-template-columns: 1fr 1fr; margin-top: 8px; padding: 10px 10px 4px; border-top: 1px solid var(--plum-line); }
+details.menu .langs a { gap: 10px; padding: 11px 12px; font-size: 16px; color: var(--soft); }
+details.menu .langs svg { width: 21px; height: 21px; }
+details.menu .langs [aria-current] { color: #fff; }
+/* the languages: a button with the one of the page, and the list below it */
+.langs { margin: 0; padding: 0; list-style: none; }
+.langs a { display: flex; align-items: center; gap: 11px; white-space: nowrap; }
+.langs svg, .lang summary svg { flex: none; display: block; width: 19px; height: 19px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(23, 19, 31, .12); }
+.lang { position: relative; margin-inline-start: 20px; font-weight: 500; font-size: 15px; color: var(--ink); }
+.lang summary { display: flex; align-items: center; gap: 8px; margin-inline-end: -10px; padding: 9px 10px; border-radius: 6px; list-style: none; cursor: pointer; white-space: nowrap; }
+.lang summary::-webkit-details-marker { display: none; }
+.lang summary::after { content: ""; width: 6px; height: 6px; margin: -3px 2px 0; border: solid var(--muted); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.lang[open] summary::after { margin-top: 4px; transform: rotate(225deg); }
+.lang summary:hover, .lang[open] summary { background: var(--tint); }
+.lang .langs { position: absolute; top: calc(100% + 8px); inset-inline-end: -10px; min-width: 196px; padding: 6px; border: 1px solid var(--line); border-radius: 10px; background: #fff; box-shadow: 0 14px 36px rgba(23, 19, 31, .12); }
+.lang .langs a { padding: 9px 12px; border-radius: 6px; }
+.lang .langs a:hover { background: var(--tint); }
+.lang .langs [aria-current] { font-weight: 700; }
+.lang .langs [aria-current]::after { content: ""; width: 5px; height: 10px; margin-block: -3px 0; margin-inline: auto 3px; border: solid var(--violet); border-width: 0 2px 2px 0; transform: rotate(45deg); }
 nav.main a { white-space: nowrap; }
-@media (max-width: 880px) { nav.main { gap: 18px; } header.top .wrap > .langs { margin-inline-start: 12px; } }
+@media (max-width: 880px) { nav.main { gap: 18px; } .lang { margin-inline-start: 10px; } }
 /* with sign-in the row is longer, so the menu takes over earlier */
 @media (max-width: 1080px) { .doors nav.main { gap: 24px; } }
-@media (max-width: 1020px) { .doors nav.main, .doors .wrap > .langs { display: none; } .doors details.menu { display: block; } }
+@media (max-width: 1020px) { .doors nav.main, .doors .lang { display: none; } .doors details.menu { display: block; } }
 
 /* the head of a page */
 .head { background: var(--tint); border-bottom: 1px solid var(--line); }
@@ -285,7 +292,7 @@ table.tbl .down { color: var(--muted); }
   body { font-size: 16.5px; }
   .wrap { padding: 0 20px; }
   header.top .wrap { height: 68px; }
-  nav.main, header.top .wrap > .langs { display: none; }
+  nav.main, .lang { display: none; }
   details.menu { display: block; }
   .head .wrap { padding-top: 40px; padding-bottom: 40px; }
   .head .lead { margin-top: 20px; font-size: 18px; }
@@ -864,3 +871,16 @@ html[lang="ar"] :is(.plain h2, .prose h2) { line-height: 1.4; }
 html[lang="ar"] :is(.shot figcaption, .prose figcaption, .prose .marked figcaption, .prose .fig-sub, .prose .key span, .refs, .cols aside a, table.tbl, .desk .verdict, .groups p) { line-height: 1.7; }
 html[lang="ar"] em { font-style: normal; font-weight: 600; }
 @media (max-width: 760px) { html[lang="ar"] .panel h2 { font-size: 29px; } }
+
+/* Chinese signs fill their square: no tight spacing, more air between the lines, no slanted signs. The letters are those of the device (PingFang, JhengHei, Noto Sans), which `lang` chooses; a font of our own would weigh megabytes. */
+[lang="zh-Hant"] :not(.brand, .app, .crumbs) { letter-spacing: 0 !important; }
+html[lang="zh-Hant"] body { line-height: 1.75; line-break: strict; }
+/* a heading breaks between words, where src/lib/chinese.js has put its marks */
+html[lang="zh-Hant"] :is(h1, h2, h3, .btn) { word-break: keep-all; overflow-wrap: anywhere; }
+html[lang="zh-Hant"] h1 { font-size: clamp(32px, 4vw, 54px); line-height: 1.28; }
+html[lang="zh-Hant"] h2 { line-height: 1.36; }
+html[lang="zh-Hant"] :is(h3, .uses dt, .asks li, .qa summary, .tour .say h3) { line-height: 1.5; }
+html[lang="zh-Hant"] .prose { line-height: 1.85; }
+html[lang="zh-Hant"] :is(.panel h2, .gate h2) { line-height: 1.28; }
+html[lang="zh-Hant"] :is(.shot figcaption, .prose figcaption, .prose .marked figcaption, .prose .fig-sub, .prose .key span, .refs, .cols aside a, table.tbl, .desk .verdict, .groups p) { line-height: 1.65; }
+html[lang="zh-Hant"] em { font-style: normal; font-weight: 600; }

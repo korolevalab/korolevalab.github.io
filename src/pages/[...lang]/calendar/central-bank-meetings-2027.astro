@@ -17,7 +17,7 @@ const all = [...new Set(banks.flatMap((b) => b.dates.map((x) => x.date)))].sort(
 const shared = all.map((date) => ({ date, names: banks.filter((b) => b.dates.some((x) => x.date === date)).map((b) => b.name) })).filter((x) => x.names.length > 1);
 const biggest = shared.reduce((a, b) => (b.names.length > a.names.length ? b : a));
 const values = {
-  total: banks.reduce((n, b) => n + b.dates.length, 0), shared: f.word(shared.length), days: shared.map((x) => `${f.inText(x.date)} (${x.names.join(', ')})`).join('; '),
+  total: banks.reduce((n, b) => n + b.dates.length, 0), shared: f.word(shared.length), days: f.parts(shared.map((x) => f.inText(x.date) + f.aside(f.names(x.names)))),
   busiest: f.inText(biggest.date), most: f.word(biggest.names.length),
 };
 ---

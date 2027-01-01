@@ -1,0 +1,143 @@
+---
+title: "縮減夏普比率如何把嘗試次數算進回測"
+search: "縮減夏普比率（Deflated Sharpe Ratio）與 Python 程式碼"
+summary: "一百個沒有優勢的策略裡，表現最好的那個，五年下來的夏普比率會超過 1。縮減夏普比率（deflated Sharpe ratio）把這段搜尋過程算進去，據此修正回測結果。"
+topic: "Testing strategies"
+date: "2026-12-25"
+sources:
+  - "Bailey, D. H. and López de Prado, M. (2012). The Sharpe ratio efficient frontier. <i>Journal of Risk</i>, 15(2), 3–44. <a href=\"https://doi.org/10.21314/JOR.2012.255\">doi:10.21314/JOR.2012.255</a>"
+  - "Bailey, D. H. and López de Prado, M. (2014). The deflated Sharpe ratio: correcting for selection bias, backtest overfitting and non-normality. <i>Journal of Portfolio Management</i>, 40(5), 94–107. <a href=\"https://doi.org/10.3905/jpm.2014.40.5.094\">doi:10.3905/jpm.2014.40.5.094</a>"
+  - "Bailey, D. H., Borwein, J. M., López de Prado, M. and Zhu, Q. J. (2017). The probability of backtest overfitting. <i>Journal of Computational Finance</i>, 20(4). <a href=\"https://doi.org/10.21314/JCF.2016.322\">doi:10.21314/JCF.2016.322</a>"
+  - "Harvey, C. R., Liu, Y. and Zhu, H. (2016). … and the cross-section of expected returns. <i>Review of Financial Studies</i>, 29(1), 5–68. <a href=\"https://doi.org/10.1093/rfs/hhv059\">doi:10.1093/rfs/hhv059</a>"
+  - "López de Prado, M. and Lewis, M. J. (2019). Detection of false investment strategies using unsupervised learning methods. <i>Quantitative Finance</i>, 19(9), 1555–1565. <a href=\"https://doi.org/10.1080/14697688.2019.1622311\">doi:10.1080/14697688.2019.1622311</a>"
+  - "McLean, R. D. and Pontiff, J. (2016). Does academic research destroy stock return predictability? <i>Journal of Finance</i>, 71(1), 5–32. <a href=\"https://doi.org/10.1111/jofi.12365\">doi:10.1111/jofi.12365</a>"
+  - "Mertens, E. (2002). Comments on variance of the IID estimator in Lo (2002). 工作論文，巴塞爾大學。"
+---
+
+import Eq from '../../../components/Eq.astro';
+import Figure from '../../../components/Figure.astro';
+import Key from '../../../components/Key.astro';
+import Table from '../../../components/Table.astro';
+import { relabel } from '../../../lib/format';
+import d from '../../../generated/deflated-sharpe.json';
+import bestOfN from '../../../generated/deflated-sharpe-best-of-n.svg?raw';
+import curve from '../../../generated/deflated-sharpe-curve.svg?raw';
+
+{/* Every number computed for this post comes from python/build_data.py: run `npm run data` after changing it. */}
+
+export const x = d.example;
+export const psrRows = d.psrRows.map(([years, ...shares]) => [years.replace(/ years?/, ' 年'), ...shares]);
+export const best = relabel(bestOfN, {
+  'Best annualised Sharpe ratio against Number of strategies tried (log scale)': '最佳年化夏普比率與嘗試的策略數量（對數刻度）',
+  'Number of strategies tried (log scale)': '嘗試的策略數量（對數刻度）',
+  'Best annualised Sharpe ratio': '最佳年化夏普比率',
+  Formula: '公式', Simulation: '模擬', '1.13 for 100 tries': '嘗試 100 次為 1.13',
+});
+export const deflated = relabel(curve, {
+  'Deflated Sharpe ratio against Number of independent trials N (log scale)': '縮減夏普比率與獨立試驗次數 N（對數刻度）',
+  'Number of independent trials N (log scale)': '獨立試驗次數 N（對數刻度）',
+  'Deflated Sharpe ratio': '縮減夏普比率',
+  '95% bar': '95% 門檻', 'below 95% from N = 47': 'N = 47 起低於 95%', '0.900 at N = 100': 'N = 100 時為 0.900',
+});
+
+發表出來的回測，看起來往往像是唯一做過的一次。實際上，研究者會試不同的回顧期間、標的池、門檻和持有期間，留下看起來最好的版本，再報告它的夏普比率。投影片上的那個數字，是許多估計值中的最大值。估計值帶有雜訊，從許多個裡面取最大的一個，結果就會偏高，即使其中沒有任何策略具有優勢。
+
+Bailey 與 López de Prado（2014）把這個問題變成一項檢定。他們的縮減夏普比率（deflated Sharpe ratio）只問一件事：已知試過多少策略、績效紀錄有多長、報酬偏離常態分配多遠，那麼真實夏普比率高於「光靠搜尋就會得到的水準」，機率有多大？本文逐一拆解這個問題，用的都是你可以自行重現的數字，並附上 Python 程式碼。
+
+## 一百個無效策略中最好的一個
+
+假設有一批策略，日報酬純屬雜訊，平均值為零，真實夏普比率因此也是零。每個策略都用 {d.years} 年的日資料（{d.days} 個交易日）衡量，只留下最好的一個。我們對每一種策略數量各模擬了 400 次。最佳年化夏普比率隨試過的策略數量快速上升：十個策略約為 {d.sim[10]}，一百個約為 {d.sim[100]}，一千個約為 {d.sim[1000]}。
+
+<Figure title="N 個雜訊策略中最好的一個" sub={`最佳年化夏普比率的平均值，${d.years} 年日報酬，真實夏普比率為零`} svg={best}>
+  線是下文的期望最大值公式，每個點代表 400 次模擬搜尋。為本文計算。
+</Figure>
+
+這種上升來自極值統計。假設有 N 個夏普比率估計值，散布在真實值零的周圍，變異數為 V，那麼它們的期望最大值約為
+
+<Eq lines={["E[max SR] ≈ √V · ( (1 − γ) · Φ⁻¹(1 − 1/N) + γ · Φ⁻¹(1 − 1/(N·e)) )"]} />
+
+其中 Φ⁻¹ 是標準常態分配函數的反函數，e 是自然對數的底數，γ ≈ 0.5772 是歐拉–馬斯刻若尼常數。若雜訊涵蓋 T 個期間，夏普比率估計值的每期變異數接近 1/T，以 {d.years} 年的日資料來說，年化後為 {d.variance}。代入公式，一百次試驗會得到 {d.formula[100]}，而圖上所有的點，公式與模擬的差距都在 {d.gap} 以內。
+
+也就是說，五年下來年化夏普比率約為 1，通常會被當成好成績，但光是在五十個沒有優勢的策略裡搜尋，預期就會得到這個數字（依公式為 {d.formula[50]}）。
+
+真實價格也是同樣的情形。在[一項以十二種加密貨幣測試 792 條教科書規則的研究](https://modelsofmind.com/blog/2026/ai-crypto-trading/#the-backtest-that-flatters)中，2021–2023 年表現最好的二十條規則，在那幾年的平均夏普比率為 1.56，之後為 0.19。
+
+## 單一夏普比率有多可信
+
+第二個要素，是單一估計值的不確定性。用 T 筆報酬估計出來的夏普比率，標準誤會隨 √T 縮小；報酬若有偏態或厚尾，標準誤則會變大。Bailey 與 López de Prado（2012）採用 Mertens（2002）針對非常態報酬推導的漸近分配，定義出機率夏普比率（probabilistic Sharpe ratio），也就是真實夏普比率高於基準 SR* 的機率：
+
+<Eq lines={["PSR(SR*) = Φ( (SR − SR*) · √(T − 1) / √(1 − γ₃·SR + (γ₄ − 1)/4 · SR²) )"]} />
+
+這裡的 SR 是每期夏普比率的估計值（未年化），γ₃ 是報酬的偏態，γ₄ 是峰態（常態分配為 3）。負偏態與厚尾會放大分母，使機率降低。
+
+下表把年化夏普比率固定在 1.0，看真實值高於零的機率有多大。影響最大的是紀錄的長度。厚尾對月資料有影響，對日資料則幾乎沒有，因為修正的幅度取決於每期夏普比率，而日報酬的每期夏普比率很小。
+
+<Table head={['紀錄長度', '日資料，常態', '月資料，常態', '月資料，偏態 −1，峰態 6', '月資料，偏態 −2，峰態 10']} rows={psrRows} num={[1, 2, 3, 4]} />
+
+五年的夏普比率為 1，是反駁「真實值為零」的有力證據。難處在於，只要經過搜尋，零就不再是正確的基準。
+
+## 縮減如何用預期最佳值取代零
+
+縮減夏普比率把這兩部分合在一起。它仍是機率夏普比率，只是比較的對象換成光靠搜尋預期會達到的水準：DSR = PSR(SR₀)，其中 SR₀ = E[max SR]，依實際做過的試驗計算。
+
+在論文的計算範例中，研究者做了 N = {x.n} 次獨立試驗，這些試驗的年化夏普比率變異數為 {x.variance}。最好的一次試驗涵蓋 {x.days} 筆日觀測值，年化夏普比率為 {x.sr}，偏態為 {x.skew}，峰態為 {x.kurt}。與零相比，它的機率夏普比率{x.psr.replace('above', '高於')}。這次搜尋的預期最佳值 SR₀ 為每日 {x.sr0}，年化後為 {x.sr0Annual}，縮減夏普比率則為 {x.dsr}。
+
+<Key items={[
+  [x.sr, `報告的年化夏普比率，${x.n} 次試驗中最好的一次`],
+  [x.sr0Annual, '光靠搜尋預期會得到的年化夏普比率'],
+  [x.dsrPct, '縮減後具有實力的機率，未達慣用的 95%'],
+]} />
+
+同一個策略、同一份紀錄，搜尋規模小的時候過得了 95% 的門檻，規模一大就過不了。下圖固定其他條件，畫出縮減夏普比率如何隨試驗次數增加而變化。
+
+<Figure title="同一份回測，搜尋規模越大，縮減越多" sub={`年化 SR ${x.sr}，${x.days} 筆日觀測值，偏態 ${x.skew}，峰態 ${x.kurt}，各次試驗 SR 的變異數 ${x.variance}`} svg={deflated}>
+  以上述公式和論文範例的輸入值，為本文計算。虛線為 0.95。
+</Figure>
+
+## 用 Python 計算
+
+整套方法只需要三個函式和標準函式庫。最後一行重現論文的範例。
+
+```python
+from math import e, sqrt
+from statistics import NormalDist
+
+N01 = NormalDist()
+EULER_GAMMA = 0.5772156649015329
+
+
+# 真實夏普比率高於 sr_star 的機率。夏普比率都是每期的數值。
+def psr(sr, sr_star, t, skew=0.0, kurt=3.0):
+    return N01.cdf((sr - sr_star) * sqrt(t - 1) / sqrt(1 - skew * sr + (kurt - 1) / 4 * sr**2))
+
+
+# n 次沒有實力的試驗中，預期的最佳夏普比率。var_sr 是各次試驗之間的變異數。
+def expected_max_sr(n, var_sr):
+    return sqrt(var_sr) * ((1 - EULER_GAMMA) * N01.inv_cdf(1 - 1 / n)
+                           + EULER_GAMMA * N01.inv_cdf(1 - 1 / (n * e)))
+
+
+def dsr(sr, t, n, var_sr, skew=0.0, kurt=3.0):
+    return psr(sr, expected_max_sr(n, var_sr), t, skew, kurt)
+
+
+print(dsr(2.5 / sqrt(250), t=1250, n=100, var_sr=0.5 / 250, skew=-3, kurt=10))  # 0.9004
+```
+
+## 如何決定 N 和 V
+
+這項檢定需要兩個只有研究者自己知道的數字。N 是評估過的獨立設定有多少組，每個捨棄的版本、每個測試過的標的池、參數掃描中的每一個點都要算進去。只微調回顧期間的試驗彼此高度相關，每次都算不上完整的一次。López de Prado 與 Lewis（2019）把各次試驗的報酬序列分群，以群數估計有效的試驗次數。
+
+V 是這些試驗的夏普比率變異數，要實際量出來，不能用假設的。要量，就得留下每一次回測的紀錄，這正是這套方法的實務意義：嘗試的紀錄也是結果的一部分。只保留贏家的研究流程，算不出自己的縮減夏普比率。
+
+## 手上有每次試驗的報酬時
+
+縮減夏普比率只需要幾個摘要數字。如果每次試驗的報酬都留著，就能做更直接的檢查。Bailey、Borwein、López de Prado 與 Zhu（2017）把歷史資料切成區塊，列出選取其中一半的所有組合，每種組合都重新挑選一次，再統計樣本內的贏家有多常在另一半資料上落到所有試驗的中位數以下。這個比例就是回測過度配適的機率（probability of backtest overfitting）。如果搜尋的全是雜訊，平均會是二分之一；挑選流程若真的找到了什麼，這個比例就會往零靠近。
+
+[Luft](/zh-hant/luft/) 用另一種方式防範同樣的問題：歷史資料中較晚的一段始終鎖住，每個策略只能向它提問一次。[32 種熱門交易型態的檢驗](/zh-hant/luft/tested-setups/)顯示，把嘗試次數算進去之後，從 1,234 種組合裡搜尋會得到什麼結果。
+
+## 縮減抓不到的問題
+
+縮減夏普比率修正的是挑選過程和非常態報酬。它偵測不到前視偏誤、標的池裡的倖存者偏誤，也偵測不到漏算的交易成本。策略只要有其中一個問題，還沒進入統計就已經失敗了。
+
+它也不會告訴你優勢能不能持續。McLean 與 Pontiff（2016）追蹤 97 個已發表的報酬預測因子，發現報酬在樣本外低了 26%，在發表後低了 58%。Harvey、Liu 與 Zhu（2016）為整個領域下了結論：既然已經有數百個因子受過檢定，新因子的 t 統計量就應該超過約 3.0，而不是慣用的 2.0。

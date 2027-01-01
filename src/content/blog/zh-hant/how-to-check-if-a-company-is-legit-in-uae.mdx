@@ -1,0 +1,118 @@
+---
+title: "如何查證杜拜與阿聯公司是否合法可靠"
+search: "如何查證杜拜、阿聯公司是否合法"
+summary: "阿聯（阿拉伯聯合大公國）有數十個公司登記資料庫。查杜拜、自由區或金融業的公司，各該打開哪一個？本文說明每個資料庫看得到什麼，以及哪些資料依法不公開。"
+topic: "Due diligence"
+date: "2026-12-25"
+sources:
+  - "UAE Government. <i>Verify business licences</i>, 2026 年 10 月 27 日更新。<a href=\"https://u.ae/en/information-and-services/business/important-digital-services/inquire-about-licences-names-and-activities\">u.ae</a>"
+  - "Cabinet Decision No. 109 of 2023 on regulating the beneficial owner procedures, 第 3、4、5、13 和 16 條，英譯本。<a href=\"https://dda.gov.ae/-/media/C7E07BE214574CDF87DA256B57575056.pdf\">dda.gov.ae</a>"
+  - "Capital Market Authority. <i>New CMA law</i>, 關於 2025 年第 32 號和第 33 號聯邦法令。<a href=\"https://www.uaecma.gov.ae/en/new-cma-law\">uaecma.gov.ae</a>"
+  - "DFSA 的警示：<a href=\"https://www.dfsa.ae/alerts/false-claim-dfsa-authorisation-and-use-cloned-public-register-lyfelete-ltd\">仿冒的公開登記資料庫</a>和<a href=\"https://www.dfsa.ae/alerts/fake-licence-used-scam-impersonating-dfsa-1\">偽造的執照</a>。"
+  - "Khaleej Times 的報導：<a href=\"https://www.khaleejtimes.com/life-and-living/dubai-trade-licence\">杜拜的執照查詢</a>（2025 年 3 月 15 日）和<a href=\"https://www.khaleejtimes.com/business/price-looks-normal-it-could-still-be-a-scam-dubai-residents-warned\">杜拜消費者保護機關的建議</a>（2026 年 12 月 15 日）。"
+  - "UAE Government. <i>Tips to stay safe from labour and visa fraud</i>, 2026 年 11 月 10 日更新。<a href=\"https://u.ae/en/information-and-services/visa-and-emirates-id/Visa-information/tips-to-avoid-labour-and-visa-fraud\">u.ae</a>"
+  - "GLEIF 的全球 LEI 索引，2026 年 12 月 25 日，開放資料。<a href=\"https://search.gleif.org/\">search.gleif.org</a>。各公司所列的登記機關由我們為本文統計。"
+  - "<a href=\"https://sanctionssearch.ofac.treas.gov/\">美國</a>、<a href=\"https://search-uk-sanctions-list.service.gov.uk/\">英國</a>和<a href=\"https://data.europa.eu/apps/eusanctionstracker/\">歐盟</a>的制裁名單，以及<a href=\"https://www.trade.gov/consolidated-screening-list\">美國出口管制名單</a>，2026 年 12 月 25 日，由我們為本文統計。"
+---
+
+import Key from '../../../components/Key.astro';
+import Table from '../../../components/Table.astro';
+import d from '../../../generated/uae.json';
+import { formats } from '../../../lib/format';
+
+{/* The counts come from python/uae.py. */}
+
+export const f = formats('zh-hant');
+export const link = (url, text) => `<a href="${url}">${text}</a>`;
+export const names = { 'Dubai mainland (DET)': '杜拜本土（DET）', 'Abu Dhabi mainland (ADDED)': '阿布達比本土（ADDED）' };
+
+先向對方要商業執照（trade licence），看看最上方是哪個機關核發的。接著自己輸入網址，打開該機關的登記資料庫，核對名稱、執照號碼、營業項目和到期日。如果這家公司經手金錢或投資，也要到它的監管機關查核。
+
+出錯的往往是第二步。阿拉伯聯合大公國（阿聯）沒有統一的公司登記。每個邦各自核發執照，每個自由區各有自己的名單，在某個資料庫裡找不到的公司，可能登記在另一個。
+
+<Key items={[
+  [f.n(d.registers), '個阿聯的登記與主管機關，出現在全球 LEI 索引的公司資料裡'],
+  ['2', '個金融自由區（DIFC 和 ADGM）不適用聯邦要求擁有者資料保密的規定'],
+  [f.n(d.lists.us.n), '個地址在阿聯的組織，列在美國制裁名單上'],
+]} />
+
+## 該打開哪個登記資料庫
+
+<Table head={['執照核發地', '到哪裡查', '可以查到什麼']} rows={[
+  ['任何一個邦', link('https://growth.gov.ae/g2c/', 'National Economic Register（國家經濟登記）'), '用英文或阿拉伯文名稱查詢。這是經濟與旅遊部的聯邦查詢系統，適合先試'],
+  ['杜拜本土（mainland）', link('https://eservices.dubaided.gov.ae/Pages/Anon/GstHme.aspx?dedqs=+hIT8PbbhgiVs8aemgXW4hlVuaoANJCU', 'Dubai Economy and Tourism 的執照查詢'), '用名稱或執照號碼查詢：狀態、到期日、法律形式、營業項目和聯絡方式'],
+  ['杜拜本土', link('https://app.invest.dubai.ae/wip/search', 'Invest in Dubai'), '商號、聯絡方式、辦公室地點和核准的營業項目'],
+  ['阿布達比本土', link('https://www.tamm.abudhabi/wb/ded/tahaqaq/reference-number', 'TAMM 的經濟執照查詢'), '用參考編號查詢'],
+  ['沙迦本土', link('https://eservices.sedd.ae/eservicesweb/general-inquiry/trade-name-inquiry/trade-name-inquiry.xhtml', '商號查詢'), '用商號查詢'],
+  ['DIFC', link('https://www.difc.com/business/public-register', 'DIFC 公開登記'), '用名稱或登記編號查詢：狀態、執照效期、董事、股東、股本、會計師，以及附日期的歷任董事'],
+  ['ADGM', link('https://www.adgm.com/public-registers', 'ADGM 公開登記'), '各公司及其資料，另有一份金融業者名單'],
+  ['DMCC', link('https://dmcc.ae/public-register', 'DMCC 公開登記'), '該自由區的會員公司，據它自己統計超過 26,000 家'],
+]} />
+
+這些連結取自官方網頁，以 2026 年 12 月 25 日為準。如果有連結已經改變，就從[政府整理的執照查詢清單](https://u.ae/en/information-and-services/business/important-digital-services/inquire-about-licences-names-and-activities)開始找，裡面也有阿吉曼（Ajman）、歐姆庫溫（Umm Al Quwain）和富傑拉（Fujairah）。拉斯海瑪（Ras Al Khaimah）不在其中，請改查聯邦的登記資料庫。其他自由區，就到該區的網站找公司名錄或執照查驗。如果都沒有，就用該區網站上的地址寫信去，問執照是否有效。
+
+## 為什麼只查一個永遠不夠
+
+全球 LEI（法人識別碼）索引收錄因為金融市場而需要識別碼的公司，並寫明每家公司是在哪個登記機關找到的。在 2026 年 12 月 25 日，索引裡有 {f.n(d.companies)} 家法定地址在阿聯的公司，所列的阿聯登記與主管機關共有 {f.n(d.registers)} 個。
+
+<Table head={['公司所列的登記機關', 'LEI 索引中的公司數']} num={[1]} rows={d.top.map(([name, n]) => [names[name] ?? name, f.n(n)])} />
+
+只有 {Math.round((100 * d.top[0][1]) / d.companies)}% 列的是聯邦的登記資料庫。所以，在知道執照由哪個機關核發之前，一次「查無資料」說明不了什麼。[LEI 索引](https://search.gleif.org/)本身就是免費的第二個來源。它收錄的公司，都會顯示法定名稱、地址、登記機關和在該機關的編號。狀態也要看，因為阿聯的資料有 {Math.round((100 * d.lapsed) / d.companies)}% 已經失效，不再更新。
+
+## 如何看懂商業執照
+
+1. **名稱和法律形式**：必須和合約、發票、銀行帳戶一字不差。只差在 LLC、FZE 或 FZCO 的名稱，可能是另一家公司。
+2. **執照號碼**：資料庫可以用號碼查的話，就用號碼查。偽造的執照會借用真公司的號碼，這時查到的會是另一個名稱或另一個地址。
+3. **營業項目**：執照只涵蓋寫明的營業項目。一般貿易執照（general trading）不准替你管理積蓄。
+4. **到期日**：執照必須續期。影本過期了，就請對方提供現行的執照。
+5. **地址和聯絡方式**：和登記資料核對，並撥打登記資料上的電話，不要打你收到的訊息裡的那個。
+
+有效的執照說明公司存在，而且可以做執照上寫的事。它不說明公司付得出錢，也不說明會交貨。
+
+## 公司是誰的
+
+阿聯大多數的公司是誰的，一般民眾查不到。2023 年第 109 號內閣決議（Cabinet Decision 109 of 2023）要求每家公司申報實質受益人，也就是持有 25% 以上、或以其他方式控制公司的人。第 16 條規定，沒有擁有者的書面同意，登記機關不得揭露這份紀錄，也不得揭露股東名冊。
+
+依第 13 條必須公開的是基本資料，也就是名稱、法律形式、章程、地址，以及有權替公司作決定的經理人姓名。
+
+金融自由區 DIFC 和 ADGM 不適用這項決議，各有自己的公司法。DIFC 的登記資料庫向任何人顯示私人公司的董事和股東。如果其中一個股東又是一家本土公司，線索就斷在那裡。
+
+所以，直接問公司。經擁有者同意，公司可以給你一份股東和實質受益人的摘錄。對重要的合約來說，這是很平常的要求，對方要是拒絕，也該納入你的判斷。
+
+## 如果公司經手金錢或投資
+
+經紀商、投資顧問、交易所或放款業者，光有商業執照還不夠，還需要以下五個監管機關之一的執照。
+
+<Table head={['監管機關', '登記資料', '負責範圍']} rows={[
+  ['中央銀行', link('https://www.centralbank.ae/', '持照機構名冊'), '銀行、換匯業者、融資公司和保險公司。名冊以 PDF 公布'],
+  ['Capital Market Authority', `${link('https://www.uaecma.gov.ae/en/open-data/licensed-companies', '持照公司')}和${link('https://www.uaecma.gov.ae/en/open-data/warnings', '警示')}`, '金融自由區以外的經紀商、基金和顧問。直到 2026 年都叫 Securities and Commodities Authority'],
+  ['DFSA', link('https://www.dfsa.ae/public-register/firms', '公開登記'), 'DIFC 內的金融業者'],
+  ['FSRA', link('https://www.adgm.com/public-registers/fsra', '公開登記'), 'ADGM 內的金融業者'],
+  ['VARA', link('https://www.vara.ae/en/licenses-and-register/public-register/', '公開登記'), '杜拜的加密貨幣業者。取得「原則性核准」（in-principle approval）還不能營業'],
+]} />
+
+DFSA 曾經警告，有偽造的執照冒用真公司的號碼和地址，也有人把公開登記資料庫複製到另一個網域，列出虛構的公司。真正的登記資料庫在 dfsa.ae，別無他處。這就是要自己輸入網址的原因。賣方傳來的「登記資料庫」連結，什麼也證明不了。
+
+## 制裁名單
+
+阿聯的地址在制裁名單上很常見。2026 年 12 月 25 日，我們統計了地址在阿聯的組織：美國財政部的名單上有 {f.n(d.lists.us.n)} 個，英國的名單上有 {f.n(d.lists.uk.n)} 個，歐盟的名單上有 {f.n(d.lists.eu.n)} 個。美國的出口管制名單上，另有 {f.n(d.lists.us_trade.n)} 個名稱的地址在阿聯。
+
+到[美國](https://sanctionssearch.ofac.treas.gov/)、[英國](https://search-uk-sanctions-list.service.gov.uk/)和[歐盟的名單](https://data.europa.eu/apps/eusanctionstracker/)查詢這家公司，以及它的董事和股東。光是名稱相同不算證據，因為同名的人和公司很多。下結論之前，先比對地址、出生日期或執照號碼。
+
+## 如果公司要給你工作
+
+根據阿聯政府的說明，就業的第一步是人力資源與阿聯化部（Ministry of Human Resources and Emiratisation）的錄取通知書。上面的參考編號，可以在[該部的查詢服務](https://inquiry.mohre.gov.ae/)核對。依法，招募費用由雇主負擔，所以只要有人向你收簽證費、訓練費或手續費，就該停下來。遇到假職缺，可以到 [ecrimehub.gov.ae](https://www.ecrimehub.gov.ae/) 向杜拜警方檢舉。
+
+## 該停下來問清楚的跡象
+
+- 銀行帳戶是個人的，或屬於另一個名稱的公司。杜拜的消費者保護機關說，付給持照業者的錢，應該進公司自己的帳戶。
+- 賣方把登記資料庫的連結和執照一起傳來。
+- 網站的網域比公司自稱的成立時間還新，或和登記資料上的網域差一個字母。
+- 執照是一張照片或裁切過的掃描檔，而完整的影本「正在續期」。
+- 執照上的營業項目和對方提供的東西毫無關係。
+
+## 查不到的東西
+
+私人公司的帳目、債務和大部分的擁有者，在阿聯都不公開。付款金額大的時候，要補上登記資料給不了的東西，例如銀行對帳戶持有人的確認、你自己找到的客戶的意見，以及一位能向公司索取文件的律師。
+
+[Gotha](/zh-hant/gotha/) 把這類線索拼在一起。遇到阿聯的公司，它會讀取 LEI 索引和制裁名單，把找到的人和公司拿到[其他國家](/zh-hant/gotha/sources/)的登記資料庫查核，並附上官方查詢頁面的連結，由你自己打開。
