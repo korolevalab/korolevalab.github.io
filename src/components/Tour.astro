@@ -3,7 +3,7 @@
 import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
 import focus from '../data/tour.json';
-import { to, words, type Lang } from '../i18n';
+import { at, to, words, type Lang } from '../i18n';
 
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/tour/*.webp', { eager: true });
 const file = (name: string) => files[`../assets/tour/${name}.webp`].default;
@@ -21,7 +21,8 @@ const steps = story === 'photo'
   : account
   ? (['who', 'owner', 'past', 'letter'] as const).map((name) => ({ name, ...accounts.steps[name] }))
   : (['ask', 'dig', 'connect', 'suspect', 'prove'] as const).map((name) => ({ name, ...tour.steps[name] }));
-const last = account ? { href: '#browser' } : story === 'trade' ? { href: '#try' } : to(lang, first ? '/gotha/demo/reports/8/' : '/gotha/demo/');
+/** The button for the browser is shown on the page of Gotha, and the story of the account also stands elsewhere. */
+const last = account ? { href: at(lang, '/gotha/') === Astro.url.pathname ? '#browser' : at(lang, '/gotha/#browser') } : story === 'trade' ? { href: '#try' } : to(lang, first ? '/gotha/demo/reports/8/' : '/gotha/demo/');
 const srcset = async (src: ImageMetadata, widths: number[], format: 'avif' | 'webp') =>
   (await Promise.all(widths.map(async (w) => `${(await getImage({ src, width: w, format, quality: 70 })).src} ${w}w`))).join(', ');
 const shots = await Promise.all(steps.map(async ({ name }) => {

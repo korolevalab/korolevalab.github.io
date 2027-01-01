@@ -31,6 +31,13 @@ CARDS = {
     "osint": ("Find the place, the hour and the aircraft", "Course in OSINT"),
     "help-luft": ("Every screen, every number", "Luft Docs"),
     "help-gotha": ("From a name to a report", "Gotha Docs"),
+    "industries": ("Six desks, one question", "Gotha, OSINT by industry"),
+    "industry-government": ("Public money leaves a trail", "Gotha for government"),
+    "industry-defence": ("The fourth name behind the supplier", "Gotha for defence and national security"),
+    "industry-police": ("The case is in the dates", "Gotha for law enforcement"),
+    "industry-cyber": ("One letter away from your name", "Gotha for cyber threat intelligence"),
+    "industry-banking": ("24 percent is a number somebody chose", "Gotha for banks"),
+    "industry-insurance": ("Bad luck rarely shares a director", "Gotha for insurers"),
 }
 
 # The same pages in the other languages (src/i18n), drawn into a folder of their own: public/og/es and so on.

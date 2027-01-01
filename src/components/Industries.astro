@@ -1,0 +1,13 @@
+---
+/** The six industries as cards: large with a line each on the entry page, or a row of small ones at the end of a page, where the current one is marked. */
+import Scheme from './Scheme.astro';
+import { addressOf, INDUSTRIES, nameOf } from '../lib/industries';
+interface Props { current?: string }
+const { current } = Astro.props;
+---
+<ul class:list={['fields', current && 'row6']}>
+  {INDUSTRIES.map((p) => <li><a href={addressOf(p)} aria-current={p.slug === current ? 'page' : undefined}>
+    <Scheme small={p.scheme} />
+    {current ? <b>{nameOf(p)}</b> : <Fragment><h2>{nameOf(p)}</h2><p>{p.h1}</p></Fragment>}
+  </a></li>)}
+</ul>

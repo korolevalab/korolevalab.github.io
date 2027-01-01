@@ -90,6 +90,11 @@ const { gotha: t, ui } = words[lang];
     {t.case.map(([title, ...texts]) => <div class="copy"><h2>{title}</h2>{texts.map((p) => <p>{p}</p>)}</div>)}
   </div></section>
 
+  <section class="sec"><div class="wrap">
+    <div class="copy"><h2>{t.fields}</h2><p>{t.fieldsText}</p></div>
+    <div class="grid3">{ui.industries.map(([href, name, line]) => <div><h3><a {...to(lang, href)}>{name}</a></h3><p>{line}</p></div>)}</div>
+  </div></section>
+
   <section class="sec"><div class="wrap pair even">
     <div class="copy"><h2>{t.open}</h2><p>{t.openText}</p></div>
     <div class="copy"><h2>{t.anywhere}</h2><p>{t.anywhereText}</p><div class="row"><a class="btn" href={signIn(lang, 'gotha')}>{fill(ui.into, { program: 'Gotha' })}</a><a class="btn line" href={signUp(lang, 'gotha')}>{ui.access}</a></div></div>

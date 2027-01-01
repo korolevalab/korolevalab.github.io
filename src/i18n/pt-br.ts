@@ -6,11 +6,19 @@ const pt: Words = {
     skip: 'Ir para o conteúdo', enlarge: 'Ampliar a imagem', main: 'Menu principal', menu: 'Menu', crumbs: 'Trilha de navegação', language: 'Idioma', access: 'Solicitar acesso', enter: 'Entrar', into: 'Entrar no {program}', motto: 'Inteligência para pessoas e mercados.',
     nav: [['/gotha/', 'Gotha'], ['/luft/', 'Luft'], ['/blog/', 'Blog'], ['/about/', 'Sobre']],
     own: {
-      gotha: [['/gotha/demo/', 'Demo'], ['/gotha/sources/', 'Registros'], ['/gotha/docs/', 'Docs'], ['/gotha/courses/', 'Cursos']],
+      gotha: [['/gotha/demo/', 'Demo'], ['/gotha/industries/', 'Setores'], ['/gotha/sources/', 'Registros'], ['/gotha/docs/', 'Docs'], ['/gotha/courses/', 'Cursos']],
       luft: [['/luft/#try', 'Demo'], ['/luft/tested-setups/', 'Setups testados'], ['/luft/docs/', 'Docs']],
     },
+    industries: [
+      ['/gotha/industries/government/', 'Setor público', 'Licitações, subsídios, conflitos de interesse'],
+      ['/gotha/industries/defence-and-national-security/', 'Defesa e segurança nacional', 'Cadeias de suprimentos, controle de exportações, influência estrangeira'],
+      ['/gotha/industries/law-enforcement/', 'Forças policiais', 'Fraude, contas, bens, provas'],
+      ['/gotha/industries/cyber-threat-intelligence/', 'Inteligência de ameaças cibernéticas', 'Domínios parecidos, phishing, autores'],
+      ['/gotha/industries/banking/', 'Bancos', 'KYB, beneficiários finais, crédito'],
+      ['/gotha/industries/insurance/', 'Seguros', 'Sinistros, subscrição, danos forjados'],
+    ],
     foot: [
-      { label: 'Produtos', title: 'Produtos', links: [['/gotha/', 'Gotha'], ['/gotha/demo/', 'Demo do Gotha'], ['/gotha/sources/', 'Registros por país'], ['/luft/', 'Luft'], ['/luft/tested-setups/', '32 setups testados'], ['/luft/docs/', 'Docs do Luft (em inglês)'], ['/gotha/docs/', 'Docs do Gotha (em inglês)'], ['/releases/', 'Versões']] },
+      { label: 'Produtos', title: 'Produtos', links: [['/gotha/', 'Gotha'], ['/gotha/demo/', 'Demo do Gotha'], ['/gotha/industries/', 'Gotha por setor (em inglês)'], ['/gotha/sources/', 'Registros por país'], ['/luft/', 'Luft'], ['/luft/tested-setups/', '32 setups testados'], ['/luft/docs/', 'Docs do Luft (em inglês)'], ['/gotha/docs/', 'Docs do Gotha (em inglês)'], ['/releases/', 'Versões']] },
       { label: 'Pesquisa', title: 'Pesquisa', links: [['/gotha/courses/', 'Curso de OSINT (em inglês)'], ['/blog/', 'Blog'], ['/calendar/', 'Calendário econômico 2027'], ['/research-standards/', 'Padrões de pesquisa'], ['/feed.xml', 'Feed RSS']] },
       { label: 'Empresa', title: 'Empresa', links: [['/about/', 'Sobre'], ['/contact/', 'Contato'], ['/jobs/', 'Vagas'], ['/press/', 'Imprensa'], ['https://github.com/korolevalab', 'GitHub']] },
       { label: 'Confiança e termos legais', title: 'Confiança', links: [['/security/', 'Segurança'], ['/responsible-use/', 'Uso responsável'], ['/privacy/', 'Privacidade'], ['/terms/', 'Termos de uso'], ['/risk-disclosure/', 'Aviso de risco'], ['/accessibility/', 'Acessibilidade']] },
@@ -160,6 +168,7 @@ const pt: Words = {
     yoursText: 'A sua cópia tem banco de dados, arquivos e chaves próprios, protegidos pela sua senha e, se você quiser, por um código do seu telefone. As listas oficiais de sanções são baixadas inteiras e consultadas ali mesmo, então nenhuma das autoridades que as publicam fica sabendo quem você está pesquisando.',
     mac: 'Também no Mac',
     macText: 'Ali o Gotha é um aplicativo, e as fichas são arquivos no seu próprio computador. Um único arquivo as leva para o navegador, com todas as fontes, todos os casos e todos os relatórios.',
+    fields: 'Seis mesas, uma pergunta', fieldsText: 'Quem está por trás do nome? Todos perguntam, cada um em outro momento.',
     fine: 'As letras miúdas',
     facts: [
       ['Acesso', 'Mediante solicitação, enquanto o Gotha está em desenvolvimento privado. Abre no navegador e funciona como aplicativo no Mac.'],

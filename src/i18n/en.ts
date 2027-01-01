@@ -6,11 +6,20 @@ const en = {
     skip: 'Skip to the text', enlarge: 'Enlarge the picture', main: 'Main', menu: 'Menu', crumbs: 'Breadcrumb', language: 'Language', access: 'Request access', enter: 'Sign in', into: 'Sign in to {program}', motto: 'Intelligence for people and markets.',
     nav: [['/gotha/', 'Gotha'], ['/luft/', 'Luft'], ['/blog/', 'Blog'], ['/about/', 'About']] as Pairs,
     own: {
-      gotha: [['/gotha/demo/', 'Demo'], ['/gotha/sources/', 'Registries'], ['/gotha/docs/', 'Docs'], ['/gotha/courses/', 'Courses']] as Pairs,
+      gotha: [['/gotha/demo/', 'Demo'], ['/gotha/industries/', 'Industries'], ['/gotha/sources/', 'Registries'], ['/gotha/docs/', 'Docs'], ['/gotha/courses/', 'Courses']] as Pairs,
       luft: [['/luft/#try', 'Demo'], ['/luft/tested-setups/', 'Tested setups'], ['/luft/docs/', 'Docs']] as Pairs,
     },
+    /** The pages under /gotha/industries/: in the menu of Gotha and on its page, with a line for each. In the order of src/lib/industries.ts. */
+    industries: [
+      ['/gotha/industries/government/', 'Government', 'Tenders, grants, conflicts of interest'],
+      ['/gotha/industries/defence-and-national-security/', 'Defence and national security', 'Supply chains, export control, foreign influence'],
+      ['/gotha/industries/law-enforcement/', 'Law enforcement', 'Fraud, accounts, assets, evidence'],
+      ['/gotha/industries/cyber-threat-intelligence/', 'Cyber threat intelligence', 'Look-alike domains, phishing, actors'],
+      ['/gotha/industries/banking/', 'Banking', 'KYB, beneficial owners, credit'],
+      ['/gotha/industries/insurance/', 'Insurance', 'Claims, underwriting, staged losses'],
+    ] as [href: string, name: string, line: string][],
     foot: [
-      { label: 'Products', title: 'Products', links: [['/gotha/', 'Gotha'], ['/gotha/demo/', 'Demo of Gotha'], ['/gotha/sources/', 'Registries by country'], ['/luft/', 'Luft'], ['/luft/tested-setups/', '32 tested trading setups'], ['/luft/docs/', 'Luft Docs'], ['/gotha/docs/', 'Gotha Docs'], ['/releases/', 'Releases']] as Pairs },
+      { label: 'Products', title: 'Products', links: [['/gotha/', 'Gotha'], ['/gotha/demo/', 'Demo of Gotha'], ['/gotha/industries/', 'Gotha by industry'], ['/gotha/sources/', 'Registries by country'], ['/luft/', 'Luft'], ['/luft/tested-setups/', '32 tested trading setups'], ['/luft/docs/', 'Luft Docs'], ['/gotha/docs/', 'Gotha Docs'], ['/releases/', 'Releases']] as Pairs },
       { label: 'Research', title: 'Research', links: [['/gotha/courses/', 'Course in OSINT'], ['/blog/', 'Blog'], ['/calendar/', 'Economic calendar 2027'], ['/research-standards/', 'Research standards'], ['/feed.xml', 'RSS feed']] as Pairs },
       { label: 'Company', title: 'Company', links: [['/about/', 'About'], ['/contact/', 'Contact'], ['/jobs/', 'Jobs'], ['/press/', 'Press'], ['https://github.com/korolevalab', 'GitHub']] as Pairs },
       { label: 'Trust and legal', title: 'Trust', links: [['/security/', 'Security'], ['/responsible-use/', 'Responsible use'], ['/privacy/', 'Privacy'], ['/terms/', 'Terms of use'], ['/risk-disclosure/', 'Risk disclosure'], ['/accessibility/', 'Accessibility']] as Pairs },
@@ -162,6 +171,7 @@ const en = {
     yoursText: 'Your copy has its own database, files and keys, behind your password and, if you like, a code from your phone. The official sanctions lists are downloaded whole and searched there, so none of their publishers learns whom you are looking at.',
     mac: 'On a Mac as well',
     macText: 'There Gotha is an app, and the records are files on your own computer. One file carries them into the browser, with every source, every case and every report.',
+    fields: 'Six desks, one question', fieldsText: 'Who stands behind the name? Everybody asks, each at another moment.',
     fine: 'The fine print',
     facts: [
       ['Access', 'By request, while Gotha is in private development. It opens in the browser and runs as an app on a Mac.'],

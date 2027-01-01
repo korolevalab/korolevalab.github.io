@@ -5,7 +5,7 @@ lead: "A program that finds people can also be turned against them. These rules 
 short: "What Gotha never collects, and what nobody may use it for."
 group: "Trust"
 order: 1
-updated: "2026-12-31"
+updated: "2027-01-01"
 ---
 
 ## What it is for
@@ -30,7 +30,7 @@ An accusation stays an accusation in Gotha, with the name of the one who makes i
 
 - Stalking, harassing, threatening or exposing a person.
 - Finding out where a private person lives or is staying.
-- Deciding on employment, credit, insurance or housing. A report by Gotha is not a consumer report as defined in the US Fair Credit Reporting Act.
+- Deciding on employment or housing. A report by Gotha is not a consumer report as defined in the US Fair Credit Reporting Act.
 - Judging people by origin, religion, politics, health or sexual orientation.
 - Collecting data on people under 18.
 - Fraud, impersonation or preparing an attack on a system.

@@ -1,0 +1,8 @@
+---
+/** A drawing of src/lib/schemes.ts, written into the page: the large one of an industry in two cuts, its second one, or the small one without words. */
+import { DETAILS, mini, SCHEMES, type Detail, type Industry } from '../lib/schemes';
+interface Props { name?: Industry; detail?: Detail; small?: Industry; /** What it shows, in words. The small one goes without, since its name stands beside it. */ alt?: string }
+const { name, detail, small, alt } = Astro.props;
+const cuts = name ? [{ cut: 'broad', d: SCHEMES[name].wide() }, { cut: 'narrow', d: SCHEMES[name].phone() }] : [{ cut: detail ? 'detail' : 'mini', d: detail ? DETAILS[detail]() : mini(small!) }];
+---
+{cuts.map(({ cut, d }) => <svg class:list={['scheme', cut]} viewBox={`0 0 ${d.w} ${d.h}`} role={alt ? 'img' : undefined} aria-label={alt} aria-hidden={alt ? undefined : 'true'} set:html={d.body} />)}
