@@ -7,30 +7,36 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Solar Altiplano — Gotha</title>
-  <link rel="icon" href="/gotha/demo/static/img/icon-48.png?v=97171b5c5511" sizes="48x48" type="image/png">
-  <link rel="icon" href="/gotha/demo/static/img/logo.svg?v=403898fdea06" sizes="any" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/gotha/demo/static/img/icon-180.png?v=12acb6f05aac">
-  <link rel="stylesheet" href="/gotha/demo/static/css/gotha.css?v=e7aa77830d8d">
-  <script src="/gotha/demo/static/js/jump.js?v=60a94278138e" defer></script>
+  <link rel="icon" href="/gotha/demo/static/img/icon-48.png?v=3b24d7500d18" sizes="48x48" type="image/png">
+  <link rel="icon" href="/gotha/demo/static/img/favicon.svg?v=9ea719e5c27b" sizes="any" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/gotha/demo/static/img/icon-180.png?v=12334ab40a47">
+  <link rel="stylesheet" href="/gotha/demo/static/css/gotha.css?v=4674594aa684">
+  <link rel="stylesheet" href="/gotha/demo/static/css/simple.css?v=09a55e3da887">
+  <script src="/gotha/demo/static/js/jump.js?v=cb7e5b44e3a1" defer></script>
   <script src="/gotha/demo/static/js/pictures.js?v=bf283b60bcf4" defer></script>
-  <script src="/gotha/demo/static/js/live.js?v=e3ab2760d55a" defer></script><script src="/gotha/demo/static/js/dialog.js?v=03eaf6dc236d" defer></script><script src="/gotha/demo/static/js/record.js?v=fb6e0251c600" defer></script>
+  <script src="/gotha/demo/static/js/once.js?v=6ef2354d9137" defer></script>
+  <script src="/gotha/demo/static/js/notify.js?v=4b14b16dc555" defer></script>
+  
+  
+  <script src="/gotha/demo/static/js/live.js?v=3747cd5ee096" defer></script><script src="/gotha/demo/static/js/dialog.js?v=4c0b92df12ca" defer></script><script src="/gotha/demo/static/js/record.js?v=9b66e5df3baf" defer></script>
   <link rel="stylesheet" href="/gotha/demo/demo.css">
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to the page</a>
 <aside class="sidebar">
-  <a class="brand" href="/gotha/demo/"><img src="/gotha/demo/static/img/logo.svg?v=403898fdea06" alt="" width="28" height="28">Gotha</a>
+  <a class="brand" href="/gotha/demo/"><img src="/gotha/demo/static/img/logo-word.svg?v=e74eacccae4d" alt="Gotha" width="127" height="42"></a>
   <button type="button" class="jump-button" data-jump aria-keyshortcuts="Meta+K Control+K"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Go to…</span><kbd data-jump-key>Ctrl K</kbd></button>
   <nav class="menu" aria-label="Main">
-    <a href="/gotha/demo/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="/gotha/demo/research/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Search</span></a><a href="/gotha/demo/review/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13l3-8h10l3 8v6H4zM4 13h5l1 2.5h4l1-2.5h5"/></svg><span>Review</span><span class="menu-count" aria-label="3 to review">3</span></a><a href="/gotha/demo/people/" class="active" aria-current="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 20c0-3.6 2.7-5.5 6-5.5s6 1.9 6 5.5M16 5.5a3.5 3.5 0 010 6M18 15c2 .7 3 2.4 3 5"/></svg><span>Records</span></a><a href="/gotha/demo/reports/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6zM9 12h6M9 16h6"/></svg><span>Reports</span></a>
+    <a href="/gotha/demo/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="/gotha/demo/people/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 20c0-3.6 2.7-5.5 6-5.5s6 1.9 6 5.5M16 5.5a3.5 3.5 0 010 6M18 15c2 .7 3 2.4 3 5"/></svg><span>People</span></a><a href="/gotha/demo/organizations/" class="active" aria-current="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 21V4h9v17M14 9h5v12M3 21h18M8 8h3M8 12h3M8 16h3M16.5 13h.1M16.5 17h.1"/></svg><span>Companies</span></a><a data-off><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-6h4v6"/></svg><span>Property</span></a><a data-off data-wide><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10.5 13.5L3 10l1.5-1.5 7 .5L16 4.5c1-1 3.5-1.5 4-1s0 3-1 4L14.5 12l.5 7-1.5 1.5-3.5-7zM10.5 13.5l-4 4M4 16.5l3.5 3.5"/></svg><span>Jets &amp; yachts</span></a><a href="/gotha/demo/graph/" data-wide><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="6" r="2.5"/><circle cx="5.5" cy="17" r="2.5"/><circle cx="18.5" cy="17" r="2.5"/><path d="M10.7 8.2L6.8 14.8M13.3 8.2l3.9 6.600M8 17h8"/></svg><span>Network</span></a><a data-off data-wide><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8h3.5L9 5.5h6L16.5 8H20v11H4z"/><circle cx="12" cy="13" r="3.3"/></svg><span>Check a photo</span></a><a href="/gotha/demo/questions/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11h-9l-4.5 4v-4H4z"/><path d="M10 9a2 2 0 113 1.7c-.7.4-1 .7-1 1.500M12 13.9v.1"/></svg><span>Questions</span><span class="menu-count" aria-label="3 to review">3</span></a><a href="/gotha/demo/tools/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><path d="M16.8 13.5v6.500M13.5 16.8h6.5"/></svg><span>More tools</span></a>
   </nav>
   <nav class="menu service" aria-label="Service">
     <a data-off><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg><span>Activity</span></a><a href="/gotha/sources/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Sources</span></a>
   </nav>
+  
 </aside>
 <main id="content">
 
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/gotha/demo/organizations/">Records</a><span class="crumb-separator" aria-hidden="true">/</span><span aria-current="page">Solar Altiplano</span></nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/gotha/demo/organizations/">Companies</a><span class="crumb-separator" aria-hidden="true">/</span><span aria-current="page">Solar Altiplano</span></nav>
 <header class="page-header record-header">
   <div class="record-id">
     <div class="avatar big logo avatar placeholder">SA</div>
@@ -41,21 +47,28 @@
       
       <p class="record-place"><a href="/gotha/demo/organizations/city-santiago/">Santiago</a>, <a href="/gotha/demo/organizations/country-cl/">Chile</a>&nbsp;<span class="evidence-mark confirmed" role="img" aria-label="Confirmed" title="Confirmed: an official, filing, registry or reference source, or two independent sites"></span></p>
       
-      <ul class="contact-icons" aria-label="Profiles and contacts"><li><a class="contact-icon" href="https://www.linkedin.com/company/solar-altiplano-example" title="LinkedIn: solar-altiplano-example" aria-label="LinkedIn: solar-altiplano-example" rel="noopener noreferrer" target="_blank"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8.1 11v5.3M11.7 16.3V11M11.7 13.6c0-3.4 4.5-3.5 4.5-.1v2.8"/><circle cx="8.1" cy="7.9" r="1.1" fill="currentColor" stroke="none"/></svg></a></li><li><a class="contact-icon" href="https://solaraltiplano.example/" title="Website: solaraltiplano.example" aria-label="Website: solaraltiplano.example" rel="noopener noreferrer" target="_blank"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.4 3.8 5.3 3.8 8.5s-1.3 6.1-3.8 8.5c-2.5-2.4-3.8-5.3-3.8-8.5s1.3-6.1 3.8-8.5z"/></svg></a></li><li><a class="contact-icon" href="mailto:press@solaraltiplano.example" title="Email: press@solaraltiplano.example" aria-label="Email: press@solaraltiplano.example"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5.5" width="17" height="13" rx="2.8"/><path d="M4.4 7.6l7.6 5.6 7.6-5.6"/></svg></a></li><li><a class="contact-icon" href="tel:+56255500142" title="Phone: +56 2 5550 0142" aria-label="Phone: +56 2 5550 0142"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.3 4h2.9l1.6 4.1-2 1.5a12 12 0 005.6 5.6l1.5-2 4.1 1.6v2.9c0 1.3-1 2.3-2.3 2.2C10.5 19.3 4.7 13.5 4.1 6.3 4 5 5 4 6.3 4z"/></svg></a></li></ul>
+      
     </div>
   </div>
   <div class="page-actions">
+    
     <button type="button" data-dialog="investigate">Investigate</button>
-    <a class="button secondary" href="/gotha/demo/entities/2/reports/">Risk report</a>
+    <a class="button secondary" href="/gotha/demo/reports/">Risk report</a>
+    
     <details class="menu plain">
       <summary class="button secondary" aria-label="More actions">•••</summary>
       <div class="menu-panel">
-        <button type="button" class="menu-button" data-dialog="research" data-research="profile">One search…</button>
         <a data-off>Edit</a>
         <a data-off>Add a connection</a>
-        <a data-off>Link a Wikidata item</a>
-        <form method="post" action="/entities/2/photo"><button type="submit" class="menu-button">Find a logo</button></form>
+        <button type="button" class="menu-button" data-dialog="add-to-case">Add to a case…</button>
         <a data-off>Merge into another record…</a>
+        <p class="menu-heading">Look for one thing</p>
+        
+        <button type="button" class="menu-button" data-dialog="research" data-research="profile">Profile, connections or risks…</button>
+        <form method="post" action="/entities/2/photo"><button type="submit" class="menu-button">A logo</button></form>
+        <form method="post" action="/entities/2/contacts"><button type="submit" class="menu-button" title="Free. Reads its own site and what is stored about it">Contacts</button></form>
+        <a data-off>Wikidata item</a>
+        <hr>
         <details class="confirm danger"><summary>Delete…</summary>
           <form method="post" action="/entities/2/delete"><button type="submit" class="small">Delete Solar Altiplano and its connections</button></form>
         </details>
@@ -65,66 +78,193 @@
 </header>
 
 
+
+
 <div id="record-now">
+  
   
   
 </div>
 
-<details class="strip news" open><summary><strong>2 changes</strong> <span class="soft">since the last check</span></summary>
+<details class="strip news" open><summary><strong>1 change</strong> <span class="soft">since the last check</span></summary>
   <div class="rows news-rows">
   <div class="row">
     
-    <div class="row-text"><strong><a href="https://solaraltiplano.example/" rel="noopener noreferrer" target="_blank">Website and mail security: A browser may still open it without encryption</a></strong><span class="row-sub">The site does not send the Strict-Transport-Security header.</span>
-      <span class="row-sub">25 December 2026</span></div>
-    <form method="post" action="/updates/seen"><input type="hidden" name="id" value="2"><input type="hidden" name="record" value="2"><button type="submit" class="small secondary" aria-label="Seen: Website and mail security: A browser may still open it without encryption">Seen</button></form>
-  </div>
-  <div class="row">
-    
     <div class="row-text"><strong><a href="https://contratos.example/4711" rel="noopener noreferrer" target="_blank">Colombian public contracts: Solar modules for 40 rural schools</a></strong><span class="row-sub">2026-12, COP 3.1 billion</span>
-      <span class="row-sub">25 December 2026</span></div>
+      <span class="row-sub">1 January 2027</span></div>
     <form method="post" action="/updates/seen"><input type="hidden" name="id" value="1"><input type="hidden" name="record" value="2"><button type="submit" class="small secondary" aria-label="Seen: Colombian public contracts: Solar modules for 40 rural schools">Seen</button></form>
   </div>
 </div>
 </details>
 
-<nav class="subnav" aria-label="Solar Altiplano"><a href="/gotha/demo/entities/2/">Overview</a><a href="/gotha/demo/entities/2/connections/">Connections <span class="muted">5</span></a><a href="/gotha/demo/entities/2/reports/">Risks</a><a href="/gotha/demo/entities/2/security/">Security <span class="muted">2</span></a><a href="/gotha/demo/entities/2/sources/" class="active" aria-current="page">Sources <span class="muted">2</span></a><a data-off>History</a></nav>
+
+<div class="tabs">
+<nav class="subnav" aria-label="Solar Altiplano"><a href="/gotha/demo/entities/2/">Overview</a><a href="/gotha/demo/entities/2/facts/">Profile</a><a href="/gotha/demo/entities/2/connections/">Connections <span class="muted">5</span></a><a href="/gotha/demo/entities/2/reports/">Risks</a><a href="/gotha/demo/entities/2/sources/" class="active" aria-current="page">Sources <span class="muted">2</span></a></nav>
+<details class="menu tabs-more">
+  <summary>More</summary>
+  <nav class="menu-panel" aria-label="More about Solar Altiplano"><a data-off>Assets<span class="row-sub">Aircraft, yachts, property</span></a><a data-off>Posts<span class="row-sub">What it published, and earlier profiles</span></a><a data-off>Pictures<span class="row-sub">What the posts and pages show</span></a><a data-off>History<span class="row-sub">What changed, and every search</span></a></nav>
+</details>
+</div>
 
 
 <div class="copies-bar">
-  <p class="muted">0 of 2 pages have a saved copy. A page that refuses to be read by programs gets none.</p>
-  <form method="post" action="/entities/2/copies"><button type="submit" class="small secondary">Save copies now</button></form>
+  <p class="muted">0 of 4 pages have a saved copy. For a page that lets no program in, add a screenshot or save it from your browser.
+    </p>
+  <form method="post" action="/entities/2/copies"><button type="submit" class="small secondary">Save the pages now</button></form>
 </div>
 
+<p class="muted small">Saving also asks the Web Archive for its first copy of each page, and so tells it the addresses. A first copy says since when a page was certainly online, not when it was published.</p>
+<p class="evidence-link">For somebody else: <a data-off>an evidence package</a> with these pages, the facts and a log.</p>
+
+<section class="home-block" id="doubts">
+  <h2>What speaks against it <span class="muted">6</span></h2>
+  
+  <p class="muted">Questions that somebody would ask who doubts this record, found by fixed rules. Nothing of the kind stands against 9 of 15 facts.</p>
+  <div class="rows">
+  <div class="row"><div class="row-text"><ul class="doubted"><li><strong>Allegation</strong> <span class="soft">Litigation: sued by two suppliers over late payments at the Calama site</span></li></ul>
+    <ul class="weigh"><li class="contra">It is a claim by Energía Diaria, not a finding.</li><li class="contra">Only one source says it.</li></ul></div></div>
+
+  <div class="row"><div class="row-text"><ul class="doubted"><li><strong>Allegation</strong> <span class="soft">Regulatory action: fined for work without an environmental permit</span></li></ul>
+    <ul class="weigh"><li class="contra">It is a claim by Environmental authority, not a finding.</li></ul></div></div>
+
+  <div class="row"><div class="row-text"><ul class="doubted"><li><strong>Owned by (22%)</strong> <span class="soft">Harlan Ridge</span></li><li><strong>Founder</strong> <span class="soft">Elena Márquez, since 2016</span></li><li><strong>CEO</strong> <span class="soft">Andrés Quiroga, since 2020</span></li><li><strong>Partner with</strong> <span class="soft">Costa Grid, since 2024</span></li></ul>
+    <ul class="weigh"><li class="contra">Only one source says it.</li></ul></div></div>
+</div>
+  
+  
+</section>
+<h2>Pages</h2>
+
 <div class="rows sources-rows">
+  
   
   <div class="row">
     <div class="row-text"><strong><a href="https://registro.example/solar-altiplano" rel="noopener noreferrer" target="_blank">Company register</a></strong>
       <span class="row-sub">registro.example · 2026-10-14 · Supports: City, Country, Founded, Organization type, Sector, Public role</span>
-      <span class="row-sub copy-line">No copy · <a href="https://web.archive.org/web/20261224/https://registro.example/solar-altiplano" target="_blank" rel="noopener noreferrer">Web Archive</a></span>
+      <span class="row-sub copy-line">No copy · <a href="https://web.archive.org/web/20270101/https://registro.example/solar-altiplano" target="_blank" rel="noopener noreferrer">Web Archive</a></span>
       <q>Solar Altiplano operates 1.2 GW of solar plants.</q>
       
     </div>
+    <details class="menu plain row-menu">
+      <summary class="button small secondary" aria-label="More about Company register">•••</summary>
+      <div class="menu-panel">
+        <form method="post" action="/entities/2/screenshots" enctype="multipart/form-data" class="own-shot">
+          <input type="hidden" name="url" value="https://registro.example/solar-altiplano">
+          <p><strong>Your own screenshot</strong></p>
+          <p class="muted small">For a page that asks for a login or lets no program in. <a data-off>The browser button</a> does it for you.</p>
+          <label>Picture<input type="file" name="picture" accept="image/png,image/jpeg,image/webp" required></label>
+          <label>How you took it<input name="note" maxlength="500" placeholder="Safari, signed in, on 20 December"></label>
+          <button type="submit" class="small">Add</button>
+        </form>
+      </div>
+    </details>
     <span class="row-state">Registry</span>
   </div>
+
+  
   
   <div class="row">
     <div class="row-text"><strong><a href="https://energiadiaria.example/solar-altiplano" rel="noopener noreferrer" target="_blank">Solar Altiplano: profile</a></strong>
       <span class="row-sub">energiadiaria.example · 2026-10-14 · Supports: City, Country, Founded, Organization type, Sector, Public role</span>
-      <span class="row-sub copy-line">No copy · <a href="https://web.archive.org/web/20261224/https://energiadiaria.example/solar-altiplano" target="_blank" rel="noopener noreferrer">Web Archive</a></span>
+      <span class="row-sub copy-line">No copy · <a href="https://web.archive.org/web/20270101/https://energiadiaria.example/solar-altiplano" target="_blank" rel="noopener noreferrer">Web Archive</a></span>
       <q>Solar Altiplano operates 1.2 GW of solar plants.</q>
       
     </div>
+    <details class="menu plain row-menu">
+      <summary class="button small secondary" aria-label="More about Solar Altiplano: profile">•••</summary>
+      <div class="menu-panel">
+        <form method="post" action="/entities/2/screenshots" enctype="multipart/form-data" class="own-shot">
+          <input type="hidden" name="url" value="https://energiadiaria.example/solar-altiplano">
+          <p><strong>Your own screenshot</strong></p>
+          <p class="muted small">For a page that asks for a login or lets no program in. <a data-off>The browser button</a> does it for you.</p>
+          <label>Picture<input type="file" name="picture" accept="image/png,image/jpeg,image/webp" required></label>
+          <label>How you took it<input name="note" maxlength="500" placeholder="Safari, signed in, on 20 December"></label>
+          <button type="submit" class="small">Add</button>
+        </form>
+      </div>
+    </details>
     <span class="row-state">News</span>
   </div>
+
   
 </div>
 
+<section class="home-block">
+  <h2>Behind its connections <span class="muted">2</span></h2>
+  <p class="muted">Pages that say something about a connection of Solar Altiplano and support nothing else here.</p>
+  <div class="rows sources-rows">
+  <div class="row">
+    <div class="row-text"><strong><a href="https://registro.example/sector-report" rel="noopener noreferrer" target="_blank">Company register</a></strong>
+      <span class="row-sub">registro.example · 2026-10-14</span>
+      <span class="row-sub copy-line">No copy · <a href="https://web.archive.org/web/20270101/https://registro.example/sector-report" target="_blank" rel="noopener noreferrer">Web Archive</a></span>
+      <q>The report lists owners, boards and founders.</q>
+      
+    </div>
+    <details class="menu plain row-menu">
+      <summary class="button small secondary" aria-label="More about Company register">•••</summary>
+      <div class="menu-panel">
+        <form method="post" action="/entities/2/screenshots" enctype="multipart/form-data" class="own-shot">
+          <input type="hidden" name="url" value="https://registro.example/sector-report">
+          <p><strong>Your own screenshot</strong></p>
+          <p class="muted small">For a page that asks for a login or lets no program in. <a data-off>The browser button</a> does it for you.</p>
+          <label>Picture<input type="file" name="picture" accept="image/png,image/jpeg,image/webp" required></label>
+          <label>How you took it<input name="note" maxlength="500" placeholder="Safari, signed in, on 20 December"></label>
+          <button type="submit" class="small">Add</button>
+        </form>
+      </div>
+    </details>
+    <span class="row-state">Registry</span>
+  </div>
+
+  <div class="row">
+    <div class="row-text"><strong><a href="https://energiadiaria.example/sector-report" rel="noopener noreferrer" target="_blank">Sector report: profile</a></strong>
+      <span class="row-sub">energiadiaria.example · 2026-10-14</span>
+      <span class="row-sub copy-line">No copy · <a href="https://web.archive.org/web/20270101/https://energiadiaria.example/sector-report" target="_blank" rel="noopener noreferrer">Web Archive</a></span>
+      <q>The report lists owners, boards and founders.</q>
+      
+    </div>
+    <details class="menu plain row-menu">
+      <summary class="button small secondary" aria-label="More about Sector report: profile">•••</summary>
+      <div class="menu-panel">
+        <form method="post" action="/entities/2/screenshots" enctype="multipart/form-data" class="own-shot">
+          <input type="hidden" name="url" value="https://energiadiaria.example/sector-report">
+          <p><strong>Your own screenshot</strong></p>
+          <p class="muted small">For a page that asks for a login or lets no program in. <a data-off>The browser button</a> does it for you.</p>
+          <label>Picture<input type="file" name="picture" accept="image/png,image/jpeg,image/webp" required></label>
+          <label>How you took it<input name="note" maxlength="500" placeholder="Safari, signed in, on 20 December"></label>
+          <button type="submit" class="small">Add</button>
+        </form>
+      </div>
+    </details>
+    <span class="row-state">News</span>
+  </div>
+</div>
+</section>
+
+
+
+
+
+
+
+
+<dialog class="dialog" id="add-to-case" aria-labelledby="add-to-case-title">
+  <form method="post" action="/entities/2/cases">
+    <h2 id="add-to-case-title">Add Solar Altiplano to a case</h2>
+    
+    
+    <label>Name of the new case<input name="name" maxlength="200" value="" placeholder="Sale of Fjord Holding" required autofocus></label>
+    <label>Why is it in the case?<input name="reason" maxlength="500" value="" placeholder="The company that is for sale"></label>
+    <div class="dialog-actions"><button type="button" class="secondary" data-close>Cancel</button><button type="submit">Add</button></div>
+  </form>
+</dialog>
 
 <dialog class="dialog" id="investigate" aria-labelledby="investigate-title">
   <form method="post" action="/entities/2/investigate">
     <h2 id="investigate-title">Investigate Solar Altiplano</h2>
     <p class="soft">Gotha makes every search it has, and each one follows what the others proved: a registry record leads to owners, their names to news and court cases. You get one page with what is proven and what only you can decide.</p>
     <label class="goal"><input type="checkbox" name="risks" checked><span><strong>Check for risks too</strong><span class="row-sub">Sanctions, courts, news, offshore leaks, public money</span></span></label>
+    <label>Why? <span class="muted">For the search log, if you like</span><input name="reason" maxlength="500" placeholder="Who stands behind the sale of 2021"></label>
     <label class="limit">Spend at most, in US dollars <input name="budget" inputmode="decimal" value="1.00"></label>
     <p class="muted small">It takes a few minutes, and you can close the page meanwhile. Nothing is saved without your decision.</p>
     <div class="dialog-actions"><button type="button" class="secondary" data-close>Cancel</button><button type="submit">Start</button></div>
@@ -137,7 +277,7 @@
     
     <label class="goal"><input type="checkbox" name="goal" value="profile" checked><span><strong>Fill in the profile</strong><span class="row-sub">Registration, business, website, logo, contacts</span></span></label>
     
-    <label class="goal"><input type="checkbox" name="goal" value="connections"><span><strong>Find connections</strong><span class="row-sub">Officers, owners, subsidiaries, partners</span></span></label>
+    <label class="goal"><input type="checkbox" name="goal" value="connections"><span><strong>Find connections</strong><span class="row-sub">Officers, owners, subsidiaries, partners, donations</span></span></label>
     
     <label class="goal"><input type="checkbox" name="goal" value="risks"><span><strong>Check for risks</strong><span class="row-sub">Sanctions, courts, news, offshore leaks, public money</span></span></label>
     
@@ -148,21 +288,26 @@
         <label class="toggle"><input type="checkbox" name="connector" value="web"><span>Web research</span></label>
         
         <label class="toggle" title="Official registers: registration, capital, officers and owners"><input type="checkbox" name="connector" value="registry"><span>Company registries</span></label>
+        <label class="toggle" title="LittleSis, gifts to members of the UK Parliament, US political donations and papers at the SEC. For connections"><input type="checkbox" name="connector" value="influence"><span>Influence and donations</span></label>
         <label class="toggle" title="A model searches corporate, registry and government pages for the profile"><input type="checkbox" name="connector" value="business"><span>Business sources</span></label>
         
       </span>
     </details>
-    <p class="muted small">Company registries and Wikidata are free; the rest uses API credits. Nothing is saved without your decision.</p>
+    <label>Why? <span class="muted">For the search log, if you like</span><input name="reason" maxlength="500" placeholder="Does the biography hold?"></label>
+    <p class="muted small">Company registries, influence and Wikidata are free; the rest uses API credits. Nothing is saved without your decision.</p>
     <div class="dialog-actions"><button type="button" class="secondary" data-close>Cancel</button><button type="submit">Start</button></div>
   </form>
 </dialog>
 </main>
 <dialog class="jump" id="jump" aria-label="Go to">
-  <input type="search" id="jump-query" role="combobox" aria-expanded="true" aria-controls="jump-results" aria-label="Person, company, page, domain or username" placeholder="Person, company, page, domain or username" autocomplete="off" spellcheck="false">
+  <input type="search" id="jump-query" role="combobox" aria-expanded="true" aria-controls="jump-results" maxlength="300" aria-label="Person, company, page, domain or username" placeholder="Person, company, page, domain or username" autocomplete="off" spellcheck="false">
   <ul id="jump-results" role="listbox" aria-label="Results">
-    <li role="option" data-page><a href="/gotha/demo/" tabindex="-1">Home</a></li><li role="option" data-page><a href="/gotha/demo/research/" tabindex="-1">Search</a></li><li role="option" data-page><a href="/gotha/demo/review/" tabindex="-1">Review</a></li><li role="option" data-page><a href="/gotha/demo/people/" tabindex="-1">Records</a></li><li role="option" data-page><a href="/gotha/demo/reports/" tabindex="-1">Reports</a></li><li role="option" data-page><a data-off tabindex="-1">Activity</a></li><li role="option" data-page><a href="/gotha/sources/" tabindex="-1">Sources</a></li>
-    <li role="option" data-page><a href="/gotha/demo/organizations/" tabindex="-1">Organizations</a></li><li role="option" data-page><a href="/gotha/demo/graph/" tabindex="-1">Network</a></li><li role="option" data-page><a href="/gotha/demo/map/" tabindex="-1">Map</a></li><li role="option" data-page><a href="/gotha/demo/links/" tabindex="-1">Hidden links</a></li><li role="option" data-page><a data-off tabindex="-1">What&#39;s new</a></li>
-    <li role="option" data-quick hidden><form method="post" action="/lookups"><input type="hidden" name="q"><button type="submit" tabindex="-1"><strong>Quick check: <span></span></strong><span class="row-sub">In open sources, as a domain, a username, an IP address, a wallet or a name</span></button></form></li>
+    <li role="option" data-page><a href="/gotha/demo/" tabindex="-1">Home</a></li><li role="option" data-page><a href="/gotha/demo/people/" tabindex="-1">People</a></li><li role="option" data-page><a href="/gotha/demo/organizations/" tabindex="-1">Companies</a></li><li role="option" data-page><a data-off tabindex="-1">Property</a></li><li role="option" data-page><a data-off tabindex="-1">Jets &amp; yachts</a></li><li role="option" data-page><a href="/gotha/demo/graph/" tabindex="-1">Network</a></li><li role="option" data-page><a data-off tabindex="-1">Check a photo</a></li><li role="option" data-page><a href="/gotha/demo/questions/" tabindex="-1">Questions</a></li><li role="option" data-page><a href="/gotha/demo/tools/" tabindex="-1">More tools</a></li><li role="option" data-page><a data-off tabindex="-1">Activity</a></li><li role="option" data-page><a href="/gotha/sources/" tabindex="-1">Sources</a></li>
+    <li role="option" data-page><a href="/gotha/demo/research/" tabindex="-1">Search with all options</a></li><li role="option" data-page><a href="/gotha/demo/review/" tabindex="-1">All proposals at once</a></li><li role="option" data-page><a data-off tabindex="-1">Cases</a></li><li role="option" data-page><a href="/gotha/demo/reports/" tabindex="-1">Reports</a></li><li role="option" data-page><a href="/gotha/demo/map/" tabindex="-1">Map</a></li><li role="option" data-page><a href="/gotha/demo/links/" tabindex="-1">Hidden links</a></li><li role="option" data-page><a data-off tabindex="-1">What a picture file gives away</a></li><li role="option" data-page><a data-off tabindex="-1">Check a letter</a></li><li role="option" data-page><a data-off tabindex="-1">Saved pages</a></li><li role="option" data-page><a data-off tabindex="-1">Find in notes, pages and reports</a></li><li role="option" data-page><a data-off tabindex="-1">Export records and connections</a></li><li role="option" data-page><a data-off tabindex="-1">What&#39;s new</a></li><li role="option" data-page><a data-off tabindex="-1">Notifications</a></li>
+    
+    
+    <li role="option" data-words="find" hidden><form method="get" action="/find"><input type="hidden" name="q"><button type="submit" tabindex="-1"><strong>Find: <span></span></strong><span class="row-sub">In your notes, saved pages, reports and records</span></button></form></li>
+    <li role="option" data-words="search" hidden><form method="post" action="/research" enctype="multipart/form-data"><input type="hidden" name="text"><button type="submit" tabindex="-1"><strong>Search: <span></span></strong><span class="row-sub">In open sources. Gotha sees by itself what it is</span></button></form></li>
   </ul>
   <p class="muted small" id="jump-empty" hidden>Nothing found.</p>
 </dialog>

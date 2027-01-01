@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" role="img" aria-label="Gotha">
+  <!-- The tile for small sizes: larger, and with every edge on a whole pixel at 16, 32 and 48. -->
+  <rect width="16" height="16" rx="3.75" fill="#12103E"/>
+  <path d="M14 3H3V13H13V8H11" fill="none" stroke="#fff" stroke-width="2"/><path d="M6 6h4v4H6z" fill="#FBC173"/>
+</svg>

@@ -15,6 +15,7 @@
           [part, page.getElementById(part.id)],
           [document.querySelector(".sidebar .menu"), page.querySelector(".sidebar .menu")],
         ]) if (next) old.replaceWith(document.importNode(next, true));
+        document.dispatchEvent(new Event("gotha:refreshed"));
       }
     }
     setTimeout(refresh, pause());
