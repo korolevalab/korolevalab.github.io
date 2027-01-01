@@ -16,6 +16,7 @@ const flags: Record<Lang, string> = {
   de: '<path fill="#333" d="M0 0h512v171H0z"/><path fill="#d80027" d="M0 171h512v170H0z"/><path fill="#ffda44" d="M0 341h512v171H0z"/>',
   ar: '<path fill="#1e9447" d="M0 0h512v171H0z"/><path fill="#eee" d="M0 171h512v170H0z"/><path fill="#333" d="M0 341h512v171H0z"/><path fill="#d80027" d="M0 0h167v512H0z"/>',
   fr: '<path fill="#0052b4" d="M0 0h167v512H0z"/><path fill="#eee" d="M167 0h178v512H167z"/><path fill="#d80027" d="M345 0h167v512H345z"/>',
+  ru: '<path fill="#eee" d="M0 0h512v171H0z"/><path fill="#0052b4" d="M0 171h512v170H0z"/><path fill="#d80027" d="M0 341h512v171H0z"/>',
   'zh-hant': '<path fill="#5b2da3" d="M0 0h512v512H0z"/><path fill="none" stroke="#fff" stroke-width="44" d="M142 192h228v128H142zM256 104v304"/>',
 };
 const link = (l: Lang) => ({ href: l === lang ? Astro.url.pathname : at(l, here.length > 1 && here.includes(l) ? path : program ? `/${program}/` : '/'), hreflang: CODES[l], lang: CODES[l], 'aria-current': l === lang ? 'true' as const : undefined });

@@ -9,10 +9,11 @@ import en, { type IndustryWords, type PageWords } from '../i18n/industries/en';
 import es from '../i18n/industries/es';
 import fr from '../i18n/industries/fr';
 import pt from '../i18n/industries/pt-br';
+import ru from '../i18n/industries/ru';
 import zh from '../i18n/industries/zh-hant';
 import { address as postAddress, all } from './blog';
 
-const TEXTS: Record<Lang, IndustryWords> = { en, es, 'pt-br': pt, de, fr, ar, 'zh-hant': zh };
+const TEXTS: Record<Lang, IndustryWords> = { en, es, 'pt-br': pt, de, fr, ru, ar, 'zh-hant': zh };
 for (const lang of LANGS) same(en, TEXTS[lang], `industries/${lang}`);
 
 const docs = (topic: string) => `/gotha/docs/${topic}/`, lesson = (slug: string) => `/gotha/courses/${slug}/`, post = (slug: string) => `/blog/${slug}/`;

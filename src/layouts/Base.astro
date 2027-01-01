@@ -62,6 +62,7 @@ const all = langsOf(bare(path)), others = all.length > 1 ? all : [];
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#ffffff" />
     <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
+    {lang === 'ru' && <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin />}
     {lang === 'ar' && [400, 600].map((w) => <link rel="preload" href={`/fonts/plex-arabic-${w}.woff2`} as="font" type="font/woff2" crossorigin />)}
     {ld.map((x) => <script is:inline type="application/ld+json" set:html={toLd(x)} />)}
   </head>

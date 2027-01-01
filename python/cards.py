@@ -103,6 +103,21 @@ TRANSLATED = {
         "industry-banking": ("On ne tombe pas sur 44,95 % par hasard", "Gotha pour les banques"),
         "industry-insurance": ("Chaque sinistre a son témoin", "Gotha pour les assureurs"),
     },
+    "ru": {
+        "home": ("Видеть всю доску", "Понимать людей и рынки"),
+        "gotha": ("Каждое имя куда-то ведёт", "Gotha, OSINT и проверка контрагентов"),
+        "luft": ("Большая часть — шум", "Luft, риск-менеджер для трейдеров фьючерсов"),
+        "setups": ("32 знаменитых сетапа предстали перед судом. Не устоял ни один", "Luft"),
+        "blog": ("Записки из лаборатории", "Блог"),
+        "calendar": ("Экономический календарь 2027 с датами ФРС и CPI", "Даты 2027 года"),
+        "industries": ("Шесть кабинетов, один вопрос", "Gotha, OSINT по отраслям"),
+        "industry-government": ("Бюджетные деньги оставляют след", "Gotha для госсектора"),
+        "industry-defence": ("Четвёртое имя за спиной поставщика", "Gotha для обороны и нацбезопасности"),
+        "industry-police": ("Всё дело в датах", "Gotha для правоохранительных органов"),
+        "industry-cyber": ("В одной букве от вашего имени", "Gotha для киберразведки"),
+        "industry-banking": ("44,95% — это чей-то выбор", "Gotha для банков"),
+        "industry-insurance": ("У каждого убытка есть свидетель", "Gotha для страховщиков"),
+    },
     "ar": {
         "home": ("شاهد الرقعة كاملة", "استخبارات عن الناس والأسواق"),
         "gotha": ("كل اسم يقود إلى ما وراءه", "Gotha للعناية الواجبة وOSINT"),
@@ -141,6 +156,7 @@ TOPICS = {
     "pt-br": {"Due diligence": "Due diligence", "Trading risk": "Risco no trading", "Testing strategies": "Teste de estratégias", "Guides": "Guias"},
     "de": {"Due diligence": "Due Diligence", "Trading risk": "Risiko im Trading", "Testing strategies": "Strategien im Test", "Guides": "Anleitungen"},
     "fr": {"Due diligence": "Due diligence", "Trading risk": "Risque de trading", "Testing strategies": "Stratégies à l’épreuve", "Guides": "Guides"},
+    "ru": {"Due diligence": "Проверка контрагентов", "Trading risk": "Риски в торговле", "Testing strategies": "Проверка стратегий", "Guides": "Руководства"},
     "ar": {"Due diligence": "العناية الواجبة", "Trading risk": "مخاطر التداول", "Testing strategies": "اختبار الاستراتيجيات", "Guides": "أدلة الاستخدام"},
     "zh-hant": {"Due diligence": "盡職調查", "Trading risk": "交易風險", "Testing strategies": "策略測試", "Guides": "指南"},
 }
@@ -161,12 +177,12 @@ def mark(size, colour=INK, stroke=None):
 
 
 def card(title, label, lang="en"):
-    """Arabic runs from the right and needs its own letters, more height and no tight spacing. Chinese takes the letters of the computer."""
+    """Arabic runs from the right and needs its own letters, more height and no tight spacing. Chinese takes the letters of the computer. Russian has its letters in a file of their own."""
     fonts = PUBLIC / "fonts"
     font = (fonts / "manrope-latin.woff2").as_uri()
     other = f"""@font-face{{font-family:M;src:url({(fonts / "plex-arabic-600.woff2").as_uri()});font-weight:400 700;unicode-range:U+0600-06FF}}
       body{{direction:rtl}}h1{{left:auto!important;right:72px;line-height:1.36!important;letter-spacing:0!important}}.f span:last-child{{margin:0 auto 0 0!important}}""" if lang == "ar" else """
-      body,h1{font-family:M,"PingFang TC","Microsoft JhengHei","Noto Sans TC"!important}h1{line-height:1.3!important;letter-spacing:0!important;word-break:keep-all;overflow-wrap:anywhere}""" if lang == "zh-hant" else ""
+      body,h1{font-family:M,"PingFang TC","Microsoft JhengHei","Noto Sans TC"!important}h1{line-height:1.3!important;letter-spacing:0!important;word-break:keep-all;overflow-wrap:anywhere}""" if lang == "zh-hant" else f"""@font-face{{font-family:M;src:url({(fonts / "manrope-cyrillic.woff2").as_uri()});font-weight:400 700;unicode-range:U+0400-045F}}""" if lang == "ru" else ""
     long = len(title) + len(re.findall(r"[\u3000-\u9fff\uff00-\uffef]", title))  # a Chinese sign is as wide as two letters
     size = 104 if long < 30 else 74 if long < 50 else 64
     return f"""<html lang="{"zh-Hant" if lang == "zh-hant" else lang}"><style>@font-face{{font-family:M;src:url({font});font-weight:400 700}}*{{box-sizing:border-box;margin:0}}
@@ -178,6 +194,8 @@ def card(title, label, lang="en"):
 
 # Where a Chinese heading may break, as on the pages.
 SPLIT = "() => { const h = document.querySelector('h1'); " + (ROOT / "src/lib/chinese.js").read_text().replace("export ", "") + " h.innerHTML = breaks(h.innerHTML); }"
+# Which words of a Russian heading stay together, as on the pages.
+JOIN = "() => { const h = document.querySelector('h1'); " + (ROOT / "src/lib/russian.js").read_text().replace("export ", "") + " h.innerHTML = words(h.innerHTML); }"
 
 
 async def main(only=()):
@@ -203,6 +221,8 @@ async def main(only=()):
             await page.evaluate("document.fonts.ready")
             if name.startswith("zh-hant/"):
                 await page.evaluate(SPLIT)
+            if name.startswith("ru/"):
+                await page.evaluate(JOIN)
             await page.screenshot(path=PUBLIC / "og" / f"{name}.png")
         if only:
             work.unlink()

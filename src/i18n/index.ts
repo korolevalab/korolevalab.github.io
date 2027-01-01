@@ -6,16 +6,17 @@ import en, { type Words } from './en';
 import es from './es';
 import fr from './fr';
 import pt from './pt-br';
+import ru from './ru';
 import zh from './zh-hant';
 
-/** The languages of the site. English lives at the root, the others under /es/, /pt-br/, /de/, /fr/, /ar/ and /zh-hant/, with the same addresses after that. */
-export const LANGS = ['en', 'es', 'pt-br', 'de', 'fr', 'ar', 'zh-hant'] as const;
+/** The languages of the site. English lives at the root, the others under /es/, /pt-br/, /de/, /fr/, /ru/, /ar/ and /zh-hant/, with the same addresses after that. */
+export const LANGS = ['en', 'es', 'pt-br', 'de', 'fr', 'ru', 'ar', 'zh-hant'] as const;
 export type Lang = (typeof LANGS)[number];
 if (LANGS.slice(1).join() !== IN_ADDRESS.join()) throw new Error('worker/hosts.js has other languages than src/i18n/index.ts');
-export const LANG_NAMES: Record<Lang, string> = { en: 'English', es: 'Español', 'pt-br': 'Português (Brasil)', de: 'Deutsch', fr: 'Français', ar: 'العربية', 'zh-hant': '繁體中文' };
+export const LANG_NAMES: Record<Lang, string> = { en: 'English', es: 'Español', 'pt-br': 'Português (Brasil)', de: 'Deutsch', fr: 'Français', ru: 'Русский', ar: 'العربية', 'zh-hant': '繁體中文' };
 /** The codes for `lang`, `hreflang` and links in messages. */
-export const CODES: Record<Lang, string> = { en: 'en', es: 'es', 'pt-br': 'pt-BR', de: 'de', fr: 'fr', ar: 'ar', 'zh-hant': 'zh-Hant' };
-export const OG_LOCALES: Record<Lang, string> = { en: 'en_US', es: 'es_ES', 'pt-br': 'pt_BR', de: 'de_DE', fr: 'fr_FR', ar: 'ar_AR', 'zh-hant': 'zh_TW' };
+export const CODES: Record<Lang, string> = { en: 'en', es: 'es', 'pt-br': 'pt-BR', de: 'de', fr: 'fr', ru: 'ru', ar: 'ar', 'zh-hant': 'zh-Hant' };
+export const OG_LOCALES: Record<Lang, string> = { en: 'en_US', es: 'es_ES', 'pt-br': 'pt_BR', de: 'de_DE', fr: 'fr_FR', ru: 'ru_RU', ar: 'ar_AR', 'zh-hant': 'zh_TW' };
 /** Arabic runs from right to left. */
 export const dirOf = (lang: Lang) => (lang === 'ar' ? 'rtl' : undefined);
 /** The pages that exist in every language. Posts and documents are found by their files. */
@@ -26,7 +27,7 @@ const translated = Object.fromEntries(LANGS.map((l) => [l, new Set([...PAGES, ..
 /** The languages in which the page at an English address can be read, English first. */
 export const langsOf = (path: string) => LANGS.filter((l) => l === 'en' || translated[l].has(path));
 
-export const words: Record<Lang, Words> = { en, es, 'pt-br': pt, de, fr, ar, 'zh-hant': zh };
+export const words: Record<Lang, Words> = { en, es, 'pt-br': pt, de, fr, ru, ar, 'zh-hant': zh };
 
 /** Types see a missing key. This sees a list that is too short, and a link or a gap that a translation lost. */
 const marks = (s: string) => [...(s.match(/href="[^"]*"|\{\w*\}/g) ?? [])].sort().join(' ');

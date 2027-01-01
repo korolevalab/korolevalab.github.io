@@ -32,6 +32,7 @@ LOCAL = {"es": [("Madrid", "Europe/Madrid"), ("Mexico City", "America/Mexico_Cit
          "pt-br": [("São Paulo", "America/Sao_Paulo")],
          "fr": [("Paris", "Europe/Paris"), ("Montréal", "America/Toronto"), ("Dakar", "Africa/Dakar")],
          "ar": [("الرياض", "Asia/Riyadh"), ("القاهرة", "Africa/Cairo")],
+         "ru": [("Москва, Минск", "Europe/Moscow"), ("Екатеринбург, Алматы", "Asia/Yekaterinburg"), ("Новосибирск", "Asia/Novosibirsk")],
          "zh-hant": [("台北、香港", "Asia/Taipei")]}
 
 
