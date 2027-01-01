@@ -1,6 +1,6 @@
 ---
 /** Luft's practice desk on real hours of Bitcoin: the chart with the reach of noise, a stop, a target and the ticket. */
-import logo from '../assets/luft.svg?url';
+import Logo from '../assets/luft-logo.svg';
 import { words as dictionary, type Lang } from '../i18n';
 import { begin, candle, BEFORE, draw, entry, HOURS, look, num, risk, words } from '../lib/desk';
 import { ld } from '../lib/site';
@@ -10,7 +10,7 @@ const s = begin(0), w = words(s, t), c = candle(s, BEFORE - 1, t);
 ---
 <div class="screen desk" id="try" data-desk>
   <div class="screen-bar">
-    <span class="app"><img src={logo} alt="" width="26" height="26" />Luft</span>
+    <span class="app"><Logo /></span>
     <div class="hour"><button type="button" data-hour="-1" aria-label={t.before}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" /></svg></button><span><b data-when>{w.when}</b> <small><span class="long">{t.hour}</span><i data-number>1</i> {t.of} {HOURS.length}</small></span><button type="button" data-hour="1" aria-label={t.after}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" /></svg></button></div>
     <button type="button" class="enter play" data-play><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" /></svg><span data-play-word>{t.play}</span></button>
   </div>

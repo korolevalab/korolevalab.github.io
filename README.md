@@ -89,7 +89,9 @@ A person who opens an English address from outside is led to the language of the
 | Prices and forecasts of the demo on `/luft/` | `src/data/luft-demo.json`, written by `python/luft_demo.py` from a checkout of Luft |
 | The copy of Gotha in `/gotha/demo/` | `public/gotha/demo`, written by `python/gotha_demo.py` from a running Gotha that holds invented records only |
 | The bar, the messages and the search in that copy | `python/gotha_demo_files` |
-| Pictures of the case and of the account on `/gotha/` and of the network on the home page | `src/assets/tour`, `src/data/tour.json` and `src/assets/home/gotha.webp`, written by `python/gotha_tour.py` from the same Gotha |
+| Pictures of the case and of the account on `/gotha/` | `src/assets/tour` and `src/data/tour.json`, written by `python/gotha_tour.py` from the same Gotha |
+| The network on the home page | `src/assets/home/gotha.webp` and `gotha-phone.webp`, drawn by `python/home_network.py`; it repeats the people and the ties of the case above |
+| Logos of Gotha and Luft | `src/assets/gotha.svg` and `luft.svg` are the icons, `gotha-logo.svg` and `luft-logo.svg` the logos with the word for dark grounds; `python/cards.py` copies the icons to `/press/` |
 | Pictures of the villa, the jet, the yacht, the money, the accounts, the photo and the world map on `/gotha/` | `src/assets/tour`, written by `python/gotha_finds.py` with the menu and the maps of a running Gotha; the maps are real, and their sources stay named on the pictures |
 | Pictures of the trade on `/luft/`, from the plan to the result | `src/assets/tour` and `src/assets/luft-trade.webp`, written by `python/luft_tour.py` from a running Luft with live prices and practice money |
 | Pictures of the search box, the browser button, the saved page and the keys on `/gotha/` | `src/assets/gotha-box.webp`, `gotha-button.webp`, `gotha-saved.webp` and `gotha-connect.webp`, written by `python/gotha_button.py` from the same Gotha and the folder of its extension |
