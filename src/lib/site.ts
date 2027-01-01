@@ -24,8 +24,8 @@ export const signUp = (lang: string, program: Program) => `${door(program)}/sign
  * built for its real address before all three are known.
  */
 export const PARTNERS = {
-  server: { company: '', country: '' },
-  post: { company: '', country: '' },
+  server: { company: 'Servers Tech FZCO', country: 'AE' }, // VDSina
+  post: { company: 'Plus Five Five, Inc.', country: 'US' }, // Resend
   model: { company: '', country: '' },
 };
 
